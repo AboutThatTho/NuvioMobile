@@ -22,6 +22,7 @@ import com.nuvio.tv.livetv.ondemand.OnDemandRepository
 import com.nuvio.tv.livetv.sports.SportsRepository
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.ui.screens.settings.SideMenuSettingsContent
+import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.internal.GeneratedComponent
@@ -83,13 +84,14 @@ class PhoneMenuPageTest {
     }
 
     @Test
-    fun `an upright phone gets the choice to follow the launcher first`() {
+    fun `an upright phone gets the choice to follow the launcher`() {
         show()
         compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists()
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(1)
         compose.onNodeWithText(text(R.string.phone_same_menu)).assertExists()
         var part = 0
         compose.assertTapsFit {
-            if (++part > 2) return@assertTapsFit false // The start page, the pages, the usual order
+            if (++part > 1) return@assertTapsFit false // The pages, then what the app starts on
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(part)
             compose.waitForIdle()
             true
@@ -102,7 +104,7 @@ class PhoneMenuPageTest {
         show()
         var part = 0
         compose.assertTapsFit {
-            if (++part > 2) return@assertTapsFit false // The start page, the pages, the usual order
+            if (++part > 2) return@assertTapsFit false // The pages, what the app starts on, the look
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(part)
             compose.waitForIdle()
             true
@@ -111,10 +113,17 @@ class PhoneMenuPageTest {
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
-    fun `a TV keeps the sidebar page as it was`() {
+    fun `on a TV nothing in the three groups is cut off`() {
         MobileMode.phoneDevice = false
         show()
         compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists()
         assertEquals(0, compose.onAllNodesWithText(text(R.string.phone_same_menu)).fetchSemanticsNodes().size)
+        for (group in 0..2) {
+            compose.onNode(hasScrollToIndexAction()).performScrollToIndex(group)
+            compose.assertNothingCutOff {
+                compose.mainClock.advanceTimeBy(1_000)
+                compose.waitForIdle()
+            }
+        }
     }
 }

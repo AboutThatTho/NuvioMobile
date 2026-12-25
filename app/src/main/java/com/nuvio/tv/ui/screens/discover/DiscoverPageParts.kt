@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.semantics.selected
@@ -182,11 +184,13 @@ internal fun DiscoverCircle(
     size: Dp = CIRCLE,
     on: Boolean = false,
     enabled: Boolean = true,
+    /** On the button and its name together, for the menu that opens from it. */
+    place: Modifier = Modifier,
     icon: @Composable () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     Column(
-        modifier = Modifier.alpha(if (enabled) 1f else .45f),
+        modifier = place.alpha(if (enabled) 1f else .45f),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
     ) {
@@ -228,10 +232,10 @@ internal fun DiscoverCircle(
 
 internal val CIRCLE = 44.dp
 
-internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
+internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null, /** Opens a menu, which drops down from it. */ val menu: Boolean = false)
 
 /**
- * The second row of tabs, under the page's main ones. [under] is for a [DiscoverDropDown] below one of them.
+ * The second row of tabs, under the page's main ones.
  * [room]: what is left above and below for the focused tab to grow into.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -245,8 +249,7 @@ internal fun DiscoverTabs(
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
     down: FocusRequester? = null,
-    room: Dp = NuvioTheme.spacing.sm,
-    under: @Composable (DiscoverTabItem) -> Unit = {}
+    room: Dp = NuvioTheme.spacing.sm
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -255,20 +258,21 @@ internal fun DiscoverTabs(
         LazyRow(
             state = list,
             modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
-            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = room),
+            contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = room, bottom = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
-                Box {
-                    DiscoverTab(item, focus(item.key), {
-                        onFocused(item)
-                        if (whole) scope.launch { list.showWhole(index) }
-                    }, {
-                        if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
-                        onClick(item)
-                    })
-                    under(item)
+                val focused = {
+                    onFocused(item)
+                    if (whole) scope.launch { list.showWhole(index) }
+                    Unit
                 }
+                val press = {
+                    if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
+                    onClick(item)
+                }
+                if (item.menu) MenuButton(press) { place, open -> DiscoverTab(item, place.then(focus(item.key)), focused, open) }
+                else DiscoverTab(item, focus(item.key), focused, press)
             }
         }
     }
@@ -282,14 +286,16 @@ internal fun DiscoverTabs(
 @Composable
 internal fun DiscoverStrip(tileHeight: Dp, up: FocusRequester, first: FocusRequester?, whole: LazyListState? = null, tiles: LazyListScope.() -> Unit) {
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole != null) DiscoverNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
+        val list = whole ?: rememberLazyListState()
         LazyRow(
-            state = whole ?: rememberLazyListState(),
+            state = list,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(tileHeight + NuvioTheme.spacing.sm)
+                .rowEdgeFade(list, DiscoverFocusRoom)
                 .discoverRowBounds(up = up)
                 .then(first?.let { Modifier.focusRestorer(it) } ?: Modifier),
-            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.xs),
+            contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(if (whole != null) NuvioTheme.spacing.xl else NuvioTheme.spacing.md),
             content = tiles
         )

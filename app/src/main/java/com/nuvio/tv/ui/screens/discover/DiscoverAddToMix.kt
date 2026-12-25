@@ -1,13 +1,9 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioMenuDialog
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -41,7 +37,6 @@ import com.nuvio.tv.domain.model.DiscoverMixes
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
-import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -142,13 +137,12 @@ fun DiscoverAddToMixLine(item: MetaPreview, onDone: () -> Unit) {
     }
 }
 
-/** Which of the viewer's channels a show goes in, or a new one. [dropDown] opens it below the button beside it. */
+/** Which of the viewer's channels a show goes in, or a new one. */
 @Composable
 internal fun DiscoverAddToMixDialog(
     item: MetaPreview,
     onDismiss: () -> Unit,
     onDone: () -> Unit,
-    dropDown: Boolean = false,
     viewModel: DiscoverAddToMixViewModel = hiltViewModel()
 ) {
     val mixes by viewModel.mixes.collectAsStateWithLifecycle()
@@ -167,41 +161,26 @@ internal fun DiscoverAddToMixDialog(
         )
         return
     }
-    val choices: @Composable () -> Unit = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (mixes.isNotEmpty()) {
-                LazyColumn(modifier = Modifier.heightIn(max = 240.dp), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                    itemsIndexed(mixes) { index, mix ->
-                        val holds = viewModel.holds(mix, item)
-                        val detail = if (holds) stringResource(R.string.discover_mixes_already_in)
-                        else pluralStringResource(R.plurals.discover_mixes_shows, mix.shows.size, mix.shows.size)
-                        NuvioMenuRow(
-                            label = "${mix.name} • $detail",
-                            modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
-                            onClick = {
-                                viewModel.toggle(mix, item)
-                                onDone()
-                            }
-                        )
-                    }
-                }
-            }
+    NuvioMenuDialog(title = stringResource(R.string.discover_mixes_add_title, item.name), onDismiss = onDismiss) {
+        mixes.forEachIndexed { index, mix ->
+            val holds = viewModel.holds(mix, item)
+            val detail = if (holds) stringResource(R.string.discover_mixes_already_in)
+            else pluralStringResource(R.plurals.discover_mixes_shows, mix.shows.size, mix.shows.size)
             NuvioMenuRow(
-                label = stringResource(R.string.discover_mixes_new),
-                modifier = if (mixes.isEmpty()) Modifier.focusRequester(focus) else Modifier,
-                onClick = { naming = true }
+                label = "${mix.name} • $detail",
+                modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
+                onClick = {
+                    viewModel.toggle(mix, item)
+                    onDone()
+                }
             )
         }
+        NuvioMenuRow(
+            label = stringResource(R.string.discover_mixes_new),
+            modifier = if (mixes.isEmpty()) Modifier.focusRequester(focus) else Modifier,
+            onClick = { naming = true }
+        )
     }
-    if (dropDown) DiscoverDropDown(onDismiss) { choices() }
-    else NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.discover_mixes_add_title, item.name)) { choices() }
-}
-
-private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexed(
-    mixes: List<DiscoverMix>,
-    content: @Composable (Int, DiscoverMix) -> Unit
-) {
-    items(mixes.withIndex().toList(), key = { it.value.id }) { (index, mix) -> content(index, mix) }
 }
 
 @Composable

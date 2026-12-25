@@ -10,8 +10,8 @@
 <string name="app_action_hide_from_home">Hide from Home</string>
     
 <string name="app_action_hide_from_page">Hide from Apps Page</string>
-<string name="app_action_pin_to_menu">Pin App to Menu</string>
-<string name="app_action_unpin_from_menu">Unpin App from Menu</string>
+<string name="app_action_pin_to_sidebar">Pin to Sidebar</string>
+<string name="app_action_unpin_from_sidebar">Unpin from Sidebar</string>
 <string name="now_playing_play">Play</string>
 <string name="now_playing_pause">Pause</string>
 <string name="now_playing_next">Next</string>
@@ -700,9 +700,9 @@
     <string name="ambient_mode_album_all">All Photos</string>
     <string name="ambient_mode_album_missing">Not Found</string>
     <string name="side_menu_line_above_nutube">Line Above nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">The thin line above nuTube in the side menu. When off, the pages sit a little closer together.</string>
+    <string name="side_menu_line_above_nutube_desc">"The thin line above nuTube in the side menu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon. When off, the pages fill the menu.</string>
+    <string name="side_menu_logo_desc">"The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon."</string>
     <string name="launcher_settings_interface_size">Interface Size</string>
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>
@@ -722,7 +722,7 @@
     <string name="launcher_settings_resume_after_video">Continue Music After a Video</string>
     <string name="launcher_settings_resume_after_video_desc">Music or radio that a video interrupted plays again by itself when you leave the video, in Spotify and other apps too. When off, it waits on Now Playing until you press play.</string>
     <string name="app_action_pin_to_gear_panel">Pin to Quick Settings</string>
-    <string name="app_action_unpin_from_gear_panel">Unpin From Quick Settings</string>
+    <string name="app_action_unpin_from_gear_panel">Unpin from Quick Settings</string>
     <string name="gear_panel_recent_apps">Recent Apps</string>
     <string name="gear_panel_all_apps">All Apps</string>
     <string name="now_playing_previous">Previous</string>

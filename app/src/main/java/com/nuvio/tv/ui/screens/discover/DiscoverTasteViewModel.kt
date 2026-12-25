@@ -36,7 +36,6 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 private const val SHAPING_TITLES = 12
-private const val RECENT_TITLES = 20
 private const val TASTE_ROW_SAVE_MS = 1_000L
 
 internal data class TasteRowChoice(val profileId: Int, val row: String)
@@ -132,10 +131,9 @@ class DiscoverTasteViewModel @Inject constructor(
 
     val state: StateFlow<DiscoverTasteState> = combine(store.profile, engine.pool, progress, skipped, watched) { profile, pool, p, skip, items ->
         val distinct = items.filter { it.contentId.isNotBlank() }.distinctBy { it.contentId }
-        val recent = distinct.sortedByDescending { it.watchedAt }.take(RECENT_TITLES).map { it.contentId }.toSet()
         DiscoverTasteState(
             profile = profile,
-            summary = discoverTasteSummary(p.titles, profile.ratings, recent, discoverWatchCounts(items)),
+            summary = discoverTasteSummary(p.titles, profile.ratings, discoverWatchCounts(items)),
             done = p.done,
             total = p.total,
             titlesUsed = p.titles.size,

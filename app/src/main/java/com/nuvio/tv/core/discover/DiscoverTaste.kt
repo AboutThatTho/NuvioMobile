@@ -59,9 +59,6 @@ private const val SAVE_EVERY = 10
 private const val LOVE_WEIGHT = 3.0
 private const val LIKE_WEIGHT = 2.0
 private const val WATCHED_WEIGHT = 1.0
-private const val RECENT_TITLES = 20
-private const val MIN_RECENT = 10
-private const val LATELY_RISE = 0.15
 
 @JsonClass(generateAdapter = true)
 data class DiscoverTastePerson(val id: Int, val name: String, val crew: Boolean = false, val photo: String? = null)
@@ -109,9 +106,7 @@ data class DiscoverTasteSummary(
     val countries: List<DiscoverTasteBar> = emptyList(),
     val directors: List<DiscoverTastePerson> = emptyList(),
     val actors: List<DiscoverTastePerson> = emptyList(),
-    val backdrops: List<String> = emptyList(),
-    val latelyGenre: Int? = null,
-    val latelyCountry: String? = null
+    val backdrops: List<String> = emptyList()
 ) {
     val isEmpty: Boolean get() = genres.isEmpty() && decades.isEmpty() && countries.isEmpty()
 
@@ -141,20 +136,9 @@ private fun bars(weights: Map<String, Double>): List<DiscoverTasteBar> {
         .map { DiscoverTasteBar(it.key, (it.value / top).toFloat()) }
 }
 
-private fun <K> shareRise(all: List<DiscoverTasteTitle>, recent: List<DiscoverTasteTitle>, of: (DiscoverTasteTitle) -> List<K>): K? {
-    if (recent.size < MIN_RECENT || all.size <= recent.size) return null
-    fun shares(list: List<DiscoverTasteTitle>) = list.flatMap { of(it).distinct() }.groupingBy { it }.eachCount()
-        .mapValues { it.value.toDouble() / list.size }
-    val before = shares(all)
-    return shares(recent).mapValues { (key, share) -> share - (before[key] ?: 0.0) }
-        .filterValues { it >= LATELY_RISE }
-        .maxByOrNull { it.value }?.key
-}
-
 fun discoverTasteSummary(
     titles: List<DiscoverTasteTitle>,
     ratings: Map<String, DiscoverRatingEntry>,
-    recentIds: Set<String> = emptySet(),
     watches: Map<String, Int> = emptyMap()
 ): DiscoverTasteSummary {
     val genres = HashMap<String, Double>()
@@ -188,7 +172,6 @@ fun discoverTasteSummary(
     val topDecade = decades.values.maxOrNull()?.takeIf { it > 0 } ?: 1.0
     val shownDecades = decades.entries.sortedByDescending { it.key }.take(DECADES).sortedBy { it.key }
         .map { DiscoverTasteBar(it.key.toString(), (it.value / topDecade).toFloat()) }
-    val recent = titles.filter { it.contentId in recentIds }.take(RECENT_TITLES)
     return DiscoverTasteSummary(
         genres = bars(genres),
         decades = shownDecades,
@@ -197,9 +180,7 @@ fun discoverTasteSummary(
         actors = people(crew = false, count = ACTORS),
         backdrops = titles.filter { it.backdrop != null && discoverTasteWeight(ratings[it.contentId]?.rating) > 0 }
             .sortedByDescending { discoverTasteWeight(ratings[it.contentId]?.rating) }
-            .take(3).mapNotNull { it.backdrop },
-        latelyGenre = shareRise(titles, recent) { it.genres },
-        latelyCountry = shareRise(titles, recent) { it.countries }
+            .take(3).mapNotNull { it.backdrop }
     )
 }
 

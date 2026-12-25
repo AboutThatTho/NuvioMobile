@@ -68,9 +68,31 @@ Menu rules:
   (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
   It drops down from the button (`rememberSettingsButton` on the button, `NuvioSettingsDropDown` for the panel; nuTube's
   profile picture: `NuvioMenuDropDown`), with five or six short rows and no descriptions, so it fits without scrolling.
+- A menu that opens from a button on the page is a drop-down (below). One that opens by holding OK stays in the middle.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).
+
+### Drop-downs
+
+A menu that opens from a button looks like nuTube's settings menu (John, Dec 24): one shape that closes round the
+button and extends from it, with the title beside the button. This is the default for sort orders, filters, choosers
+and "⋯" menus.
+
+Wrap the button in `MenuButton`; the menu it opens drops down from it by itself:
+
+```kotlin
+MenuButton({ sorting = true }) { place, open -> NuvioActionButton(label, open, place, icon = Icons.Filled.SwapVert) }
+if (sorting) NuvioChoiceMenu(title, choices, selected, onPick = { ... }, onDismiss = { sorting = false })
+```
+
+- To pick one thing: `NuvioChoiceMenu` (`ui/components/NuvioDropDown.kt`); it puts the tick and the highlight on the one
+  in use. For actions: `NuvioMenuDialog`, or `MuiMenu` on the redesigned pages. All three drop down the same way.
+- `place` goes on the whole button, its name under it included, or the panel cuts the name in half.
+- `field = true` for a wide box that already shows its own name and value (Library's filters).
+- The panel finds its own room: to the side with the most of it, and up from a button low on the screen. A tap on the
+  button or beside the panel closes it.
+- Not drop-downs: confirmations, text entry, forms, full-page lists and hold-OK menus.
 
 ## 3. Other dialogs use `NuvioDialog`
 
@@ -89,6 +111,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Every button is `NuvioActionButton` (a name, an optional icon), `NuvioRoundButton` (only an icon) or, for an inside of
   its own, `NuvioButtonSurface` (`ui/components/NuvioButtons.kt`). They take their size, colours, edge and highlight
   from the theme, and handle the remote, a tap and a long press. Don't draw one, and don't add `mobileTap` to one.
+- On a page drawn in a colour of its own (Now Playing), buttons and tabs are glass like the Home hero's, so they take it on:
+  wrap them in `LocalGlassButtons provides true`; don't give them a colour.
 - `selected`: it is on, or the choice in use (a tab's look). `primary`: the main action of a pop-up, in the accent.
 - `SettingsDialogActionButton`, `NuvioDialogButton`, `MusicButton`, `MusicRoundButton`, `PillButton` (Recordings) and
   `SportsAction` are names ported code uses; inside they only call these. New code uses the shared ones.

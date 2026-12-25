@@ -46,8 +46,8 @@
     <string name="app_background_default">"Bruk standardbakgrunn"</string>
     <string name="app_action_hide_from_home">"Skjul fra Hjem"</string>
     <string name="app_action_hide_from_page">"Skjul fra Apper-siden"</string>
-    <string name="app_action_pin_to_menu">"Fest appen i menyen"</string>
-    <string name="app_action_unpin_from_menu">"Løsne appen fra menyen"</string>
+    <string name="app_action_pin_to_sidebar">"Fest til sidefeltet"</string>
+    <string name="app_action_unpin_from_sidebar">"Løsne fra sidefeltet"</string>
     <string name="launcher_app_open_failed">"Den appen kan ikke åpnes"</string>
     <string name="app_action_info">"Appdetaljer (avinstaller)"</string>
     <string name="app_action_move">"Flytt"</string>
@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">Alle bilder</string>
     <string name="ambient_mode_album_missing">Ikke funnet</string>
     <string name="side_menu_line_above_nutube">Linje over nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Den tynne linjen over nuTube i sidemenyen. Når den er av, står sidene litt tettere.</string>
+    <string name="side_menu_line_above_nutube_desc">"Den tynne linjen over nuTube i sidemenyen."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Nuvio Launcher-logoen øverst i sidemenyen, i fargen som er valgt for appikonet. Når den er av, fyller sidene menyen.</string>
+    <string name="side_menu_logo_desc">"Nuvio Launcher-logoen øverst i sidemenyen, i fargen som er valgt for appikonet."</string>
     <string name="launcher_settings_interface_size">Grensesnittstørrelse</string>
     <string name="launcher_settings_interface_size_desc">Hvor stort alt på Hjem er. Mindre gir plass til mer på skjermen. Størrelsene på appfliser og plakater gjelder fortsatt.</string>
     <string name="launcher_settings_text_size">Tekststørrelse</string>

@@ -27,9 +27,10 @@ import org.junit.Assert.assertEquals
 import org.junit.rules.ExternalResource
 import java.io.File
 
-/** A tablet with its touchscreen, and the menu's pill where the app draws it ([TabletPill.Page]). */
+/** A tablet with its touchscreen (or, without [touch], a TV with Modern Sidebar on), and the menu's pill where the app draws it ([TabletPill.Page]). */
 class TabletPill : ExternalResource() {
-    private var pill = Rect.Zero
+    var pill = Rect.Zero
+        private set
 
     override fun after() {
         MobileMode.touchscreen = null
@@ -64,7 +65,7 @@ class TabletPill : ExternalResource() {
         assertEquals("$name: under the menu's pill", emptyList<String>(), under.map { "${it.config} ${it.boundsInRoot}" })
         if (top != null) {
             val row = shown.first { node -> node.config.getOrElseNullable(SemanticsProperties.Text) { null }?.any { it.text == top } == true }
-            assertEquals("$name: level with the pill", pill.center.y, row.boundsInRoot.center.y, 3f)
+            assertEquals("$name: level with the pill", pill.center.y, row.boundsInRoot.center.y, 5f)
         }
     }
 

@@ -51,8 +51,8 @@
     <string name="app_background_default">"デフォルトの背景を使う"</string>
     <string name="app_action_hide_from_home">"ホームで非表示"</string>
     <string name="app_action_hide_from_page">"アプリページで非表示"</string>
-    <string name="app_action_pin_to_menu">"アプリをメニューに固定"</string>
-    <string name="app_action_unpin_from_menu">"アプリの固定を解除"</string>
+    <string name="app_action_pin_to_sidebar">"サイドバーに固定"</string>
+    <string name="app_action_unpin_from_sidebar">"サイドバーから固定を解除"</string>
     <string name="launcher_app_open_failed">"そのアプリを開けません"</string>
     <string name="app_action_info">"アプリの詳細(アンインストール)"</string>
     <string name="app_action_move">"移動"</string>
@@ -552,9 +552,9 @@
     <string name="ambient_mode_album_all">すべての写真</string>
     <string name="ambient_mode_album_missing">見つかりません</string>
     <string name="side_menu_line_above_nutube">nuTubeの上の区切り線</string>
-    <string name="side_menu_line_above_nutube_desc">サイドメニューのnuTubeの上にある細い線です。オフにすると、ページの間隔が少し詰まります。</string>
+    <string name="side_menu_line_above_nutube_desc">"サイドメニューのnuTubeの上にある細い線です。"</string>
     <string name="side_menu_logo">ロゴ</string>
-    <string name="side_menu_logo_desc">サイドメニュー上部のNuvio Launcherロゴです。アプリアイコン用に選んだ色で表示されます。オフにすると、ページがメニュー全体に広がります。</string>
+    <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Launcherロゴです。"</string>
     <string name="launcher_settings_interface_size">表示サイズ</string>
     <string name="launcher_settings_interface_size_desc">ホーム画面全体の大きさです。小さくするほど多く表示できます。アプリタイルとポスターのサイズ設定も引き続き反映されます。</string>
     <string name="launcher_settings_text_size">文字サイズ</string>

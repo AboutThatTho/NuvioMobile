@@ -53,8 +53,8 @@
     <string name="app_background_default">"Стандартный фон"</string>
     <string name="app_action_hide_from_home">"Скрыть с главной"</string>
     <string name="app_action_hide_from_page">"Скрыть со страницы приложений"</string>
-    <string name="app_action_pin_to_menu">"Закрепить приложение в меню"</string>
-    <string name="app_action_unpin_from_menu">"Открепить приложение от меню"</string>
+    <string name="app_action_pin_to_sidebar">"Закрепить на боковой панели"</string>
+    <string name="app_action_unpin_from_sidebar">"Открепить от боковой панели"</string>
     <string name="launcher_app_open_failed">"Не удалось открыть это приложение"</string>
     <string name="app_action_info">"О приложении (удаление)"</string>
     <string name="app_action_move">"Переместить"</string>
@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">Все фото</string>
     <string name="ambient_mode_album_missing">Не найдено</string>
     <string name="side_menu_line_above_nutube">Линия над nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Тонкая линия над nuTube в боковом меню. Если выключено, страницы располагаются чуть плотнее.</string>
+    <string name="side_menu_line_above_nutube_desc">"Тонкая линия над nuTube в боковом меню."</string>
     <string name="side_menu_logo">Логотип</string>
-    <string name="side_menu_logo_desc">Логотип Nuvio Launcher вверху бокового меню в цвете, выбранном для значка приложения. Если выключено, страницы заполняют всё меню.</string>
+    <string name="side_menu_logo_desc">"Логотип Nuvio Launcher вверху бокового меню в цвете, выбранном для значка приложения."</string>
     <string name="launcher_settings_interface_size">Размер интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Размер всего на главной. Чем меньше, тем больше помещается на экране. Размеры плиток приложений и постеров по-прежнему учитываются.</string>
     <string name="launcher_settings_text_size">Размер текста</string>

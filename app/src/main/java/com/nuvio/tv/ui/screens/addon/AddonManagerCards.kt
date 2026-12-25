@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.skinControlRing
@@ -271,7 +272,7 @@ private fun AddonReorderButton(
     NuvioRowButton(
         onClick = if (isMoving) onConfirmMove else onStartMove,
         enabled = isMoving || canMove,
-        modifier = Modifier.semantics { role = Role.Button },
+        modifier = Modifier.rowDragHandle().semantics { role = Role.Button },
         strong = isMoving
     ) {
         Icon(

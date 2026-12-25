@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">Slutter snartest</string>
     <string name="home_rows_option_next">Vis, hvad der kommer næst</string>
     <string name="home_rows_option_hide_empty">Skjul kanaler uden guide</string>
-    <string name="home_rows_option_hide_empty_hint">Udelader kanaler, der viser \\\"Ingen information\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Udelader kanaler, der viser \"Ingen information\"</string>
     <string name="home_rows_option_ok">Tryk på OK</string>
     <string name="home_rows_option_ok_full">Afspiller i fuld skærm</string>
     <string name="home_rows_option_ok_guide">Åbner guiden</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Vælg, hvad rækken viser.</string>
     <string name="home_rows_pick_sports_all_detail">Kampe, der er i gang nu og har en kanal, derefter kampe, der snart starter. Når intet er i gang, de næste kommende kampe. Samme kort som på Sportsiden.</string>
     <string name="home_rows_vod_continue_hint">Filmene og afsnittene fra din udbyder, som du har startet og ikke afsluttet, sidst sete først. OK fortsætter, hvor du slap</string>
-    <string name="home_rows_limit_all">\"Alle\"</string>
+    <string name="home_rows_limit_all">"Alle"</string>
     <string name="home_rows_sports_live_title">Live nu i Sport</string>
     <string name="home_rows_started_at">Startet %1$s</string>
 </resources>

@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Nuk u arrit dot Google Drive (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"Qasja në Google Drive u hoq. Lidhu përsëri për të vazhduar sinkronizimin."</string>
     <string name="iptv_status_google_detail">" Google thotë: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Google nuk e njeh klientin e hyrjes të këtij versioni. Kontrollo që ID-ja e klientit dhe sekreti të jenë të sakta, dhe që lloji i tij të jetë \"TVs and Limited Input devices\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Ky klient hyrjeje nuk lejohet të përdorë hyrjen TV. Krijo një të llojit \"TVs and Limited Input devices\".%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Google nuk e njeh klientin e hyrjes të këtij versioni. Kontrollo që ID-ja e klientit dhe sekreti të jenë të sakta, dhe që lloji i tij të jetë \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Ky klient hyrjeje nuk lejohet të përdorë hyrjen TV. Krijo një të llojit \"TVs and Limited Input devices\".%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Google refuzoi lejen Drive për këtë aplikacion.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Ky aplikacion është i kufizuar në një organizatë. Vendose audiencën në External në Google Cloud.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"Shumë përpjekje. Prit një minutë dhe provo përsëri."</string>

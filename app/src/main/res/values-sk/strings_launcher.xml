@@ -52,8 +52,8 @@
     <string name="app_background_default">"Použiť predvolené pozadie"</string>
     <string name="app_action_hide_from_home">"Skryť z Domov"</string>
     <string name="app_action_hide_from_page">"Skryť zo stránky aplikácií"</string>
-    <string name="app_action_pin_to_menu">"Pripnúť aplikáciu do menu"</string>
-    <string name="app_action_unpin_from_menu">"Odopnúť aplikáciu z menu"</string>
+    <string name="app_action_pin_to_sidebar">"Pripnúť na bočný panel"</string>
+    <string name="app_action_unpin_from_sidebar">"Odopnúť z bočného panela"</string>
     <string name="launcher_app_open_failed">"Túto aplikáciu sa nedá otvoriť"</string>
     <string name="app_action_info">"Podrobnosti aplikácie (odinštalovať)"</string>
     <string name="app_action_move">"Presunúť"</string>
@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">Všetky fotky</string>
     <string name="ambient_mode_album_missing">Nenájdené</string>
     <string name="side_menu_line_above_nutube">Čiara nad nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Tenká čiara nad nuTube v bočnom menu. Keď je vypnutá, stránky sú o niečo bližšie pri sebe.</string>
+    <string name="side_menu_line_above_nutube_desc">"Tenká čiara nad nuTube v bočnom menu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launcher v hornej časti bočného menu, vo farbe zvolenej pre ikonu aplikácie. Keď je vypnuté, stránky vyplnia menu.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launcher v hornej časti bočného menu, vo farbe zvolenej pre ikonu aplikácie."</string>
     <string name="launcher_settings_interface_size">Veľkosť rozhrania</string>
     <string name="launcher_settings_interface_size_desc">Aké veľké je všetko na Domov. Menšie znamená viac na obrazovke. Veľkosti dlaždíc aplikácií a plagátov stále platia.</string>
     <string name="launcher_settings_text_size">Veľkosť textu</string>

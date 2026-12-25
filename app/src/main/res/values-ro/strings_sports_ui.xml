@@ -245,7 +245,7 @@
     <string name="sportsui_league_standings">Clasamentul %1$s</string>
     <string name="sportsui_league_table" formatted="true">Clasament %1$s</string>
     <string name="sportsui_leagues_found">%1$d găsite</string>
-    <string name="sportsui_leagues_hidden">„%1$d ascunse”</string>
+    <string name="sportsui_leagues_hidden">"%1$d ascunse"</string>
     <string name="sportsui_lineups">Echipe de start</string>
     <string name="sportsui_lineups_caps">FORMAȚII</string>
     <string name="sportsui_listed_by_espn">%1$s listat de ESPN</string>

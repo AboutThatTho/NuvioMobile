@@ -54,8 +54,8 @@
     <string name="app_background_default">"Usar el fondo predeterminado"</string>
     <string name="app_action_hide_from_home">"Ocultar de Inicio"</string>
     <string name="app_action_hide_from_page">"Ocultar de la página de apps"</string>
-    <string name="app_action_pin_to_menu">"Fijar app al menú"</string>
-    <string name="app_action_unpin_from_menu">"Quitar app del menú"</string>
+    <string name="app_action_pin_to_sidebar">"Fijar en la barra lateral"</string>
+    <string name="app_action_unpin_from_sidebar">"Quitar de la barra lateral"</string>
     <string name="launcher_app_open_failed">"Esa app no se puede abrir"</string>
     <string name="app_action_info">"Detalles de la app (desinstalar)"</string>
     <string name="app_action_move">"Mover"</string>
@@ -558,9 +558,9 @@
     <string name="ambient_mode_album_all">Todas las fotos</string>
     <string name="ambient_mode_album_missing">No encontrado</string>
     <string name="side_menu_line_above_nutube">Línea encima de nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">La línea fina encima de nuTube en el menú lateral. Si se desactiva, las páginas quedan un poco más juntas.</string>
+    <string name="side_menu_line_above_nutube_desc">"La línea fina encima de nuTube en el menú lateral."</string>
     <string name="side_menu_logo">Logotipo</string>
-    <string name="side_menu_logo_desc">El logotipo de Nuvio Launcher en la parte superior del menú lateral, en el color elegido para el icono de la app. Si se desactiva, las páginas llenan el menú.</string>
+    <string name="side_menu_logo_desc">"El logotipo de Nuvio Launcher en la parte superior del menú lateral, en el color elegido para el icono de la app."</string>
     <string name="launcher_settings_interface_size">Tamaño de la interfaz</string>
     <string name="launcher_settings_interface_size_desc">El tamaño de todo en Inicio. Más pequeño permite ver más en pantalla. Se siguen respetando los tamaños de tus mosaicos de apps y pósteres.</string>
     <string name="launcher_settings_text_size">Tamaño del texto</string>

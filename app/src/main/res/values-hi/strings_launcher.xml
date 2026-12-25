@@ -47,8 +47,8 @@
     <string name="app_background_default">"डिफ़ॉल्ट बैकग्राउंड इस्तेमाल करें"</string>
     <string name="app_action_hide_from_home">"होम से छिपाएँ"</string>
     <string name="app_action_hide_from_page">"ऐप्स पेज से छिपाएँ"</string>
-    <string name="app_action_pin_to_menu">"ऐप को मेनू में पिन करें"</string>
-    <string name="app_action_unpin_from_menu">"ऐप को मेनू से अनपिन करें"</string>
+    <string name="app_action_pin_to_sidebar">"साइडबार में पिन करें"</string>
+    <string name="app_action_unpin_from_sidebar">"साइडबार से अनपिन करें"</string>
     <string name="launcher_app_open_failed">"वह ऐप खोला नहीं जा सकता"</string>
     <string name="app_action_info">"ऐप विवरण (अनइंस्टॉल)"</string>
     <string name="app_action_move">"खिसकाएँ"</string>
@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">सभी फ़ोटो</string>
     <string name="ambient_mode_album_missing">नहीं मिला</string>
     <string name="side_menu_line_above_nutube">nuTube के ऊपर लाइन</string>
-    <string name="side_menu_line_above_nutube_desc">साइड मेनू में nuTube के ऊपर की पतली लाइन। बंद होने पर पेज थोड़े पास-पास रहते हैं।</string>
+    <string name="side_menu_line_above_nutube_desc">"साइड मेनू में nuTube के ऊपर की पतली लाइन।"</string>
     <string name="side_menu_logo">लोगो</string>
-    <string name="side_menu_logo_desc">साइड मेनू में सबसे ऊपर Nuvio Launcher का लोगो, ऐप आइकन के लिए चुने रंग में। बंद होने पर पेज पूरा मेनू भर लेते हैं।</string>
+    <string name="side_menu_logo_desc">"साइड मेनू में सबसे ऊपर Nuvio Launcher का लोगो, ऐप आइकन के लिए चुने रंग में।"</string>
     <string name="launcher_settings_interface_size">इंटरफ़ेस का आकार</string>
     <string name="launcher_settings_interface_size_desc">होम पर सब कुछ कितना बड़ा हो। छोटा रखने पर स्क्रीन पर ज़्यादा दिखता है। ऐप टाइल और पोस्टर के आपके चुने आकार भी लागू रहते हैं।</string>
     <string name="launcher_settings_text_size">टेक्स्ट का आकार</string>

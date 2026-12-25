@@ -1675,7 +1675,6 @@
     <string name="autoplay_next_episode_fallback_sub">"Velg første tilgjengelige strøm automatisk hvis binge-gruppen ikke finnes. Når det er av, vises strømvelgeren i stedet."</string>
     <string name="autoplay_reuse_binge_group">"Gjenbruk binge-gruppe"</string>
     <string name="autoplay_reuse_binge_group_sub">"Husk og gjenbruk siste binge-gruppe mellom økter (Fortsett å se, Detaljer osv.)."</string>
-    <string name="layout_section_sidebar">"Sidefelt og navigering"</string>
     <string name="layout_section_card_depth_desc">"Kantlys og glans på bildekort."</string>
     <string name="layout_section_custom_poster_desc">"Bruk bilder fra en ekstern plakattjeneste."</string>
     <string name="layout_hide_calendar">"Skjul kalenderen"</string>

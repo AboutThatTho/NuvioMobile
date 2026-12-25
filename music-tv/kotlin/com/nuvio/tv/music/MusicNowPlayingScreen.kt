@@ -6,10 +6,12 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.MenuButton
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -56,6 +58,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -64,6 +67,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -71,6 +75,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.key.Key
@@ -79,6 +84,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -94,19 +100,23 @@ import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.livetv.ui.spokenSeekBar
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.radio.RadioLiveBar
 import com.nuvio.tv.radio.RadioNowPlayingBackdrop
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.rememberRadioLiked
+import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioTabRow
+import com.nuvio.tv.ui.components.blurredArt
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.screens.player.LocalControlLabelAbove
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -209,7 +219,7 @@ internal fun MusicNowPlayingScreen(
 
     val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onOpenSettings)
     val topButtons: @Composable () -> Unit = {
-        MusicNuvioSize { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (song != null && song.localUri.isNullOrBlank()) {
                 MusicRoundButton(
                     icon = when {
@@ -255,23 +265,25 @@ internal fun MusicNowPlayingScreen(
                 modifier = gear.modifier,
                 onClick = gear.onClick
             )
-        } }
+        } } }
     }
 
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint)
+        if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint, song?.thumbnailUrl)
 
         Column(Modifier.fillMaxSize().padding(horizontal = sizes.sidePadding, vertical = 14.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                MusicRoundButton(
-                    icon = Icons.Default.KeyboardArrowDown,
-                    label = stringResource(R.string.music_p2_close),
-                    modifier = Modifier.focusProperties { down = playFocus },
-                    onClick = onClose
-                )
+                GlassButtons {
+                    MusicRoundButton(
+                        icon = Icons.Default.KeyboardArrowDown,
+                        label = stringResource(R.string.music_p2_close),
+                        modifier = Modifier.focusProperties { down = playFocus },
+                        onClick = onClose
+                    )
+                }
                 Spacer(Modifier.width(14.dp))
                 val source = song?.let {
                     state.playbackSource?.takeIf { name -> name.isNotBlank() }
@@ -290,9 +302,11 @@ internal fun MusicNowPlayingScreen(
                     color = MusicLook.OnImage.copy(alpha = 0.62f),
                     fontSize = MusicType.Small,
                     letterSpacing = MusicType.LabelSpacing,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp)
                 )
-                Spacer(Modifier.weight(1f))
                 topButtons()
             }
 
@@ -358,7 +372,8 @@ internal fun MusicNowPlayingScreen(
                             Spacer(Modifier.height(4.dp))
                             // Up from the buttons comes back to the artist, whichever is right above.
                             Row(
-                                Modifier.onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && likeFocus.tryRequestFocus() },
+                                // A link has room round it for its highlight; its name still starts right under the title's.
+                                Modifier.offset(x = if (canOpenArtist) -LINK_ROOM else 0.dp).onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && likeFocus.tryRequestFocus() },
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 NowPlayingLink(
@@ -401,11 +416,9 @@ internal fun MusicNowPlayingScreen(
                                     active = isLiked,
                                     onClick = { if (station != null) RadioSongLike.likeOnAir(context, station) else song?.let(MusicLikes::toggle) }
                                 )
-                                MusicPlayerButton(
-                                    icon = Icons.Default.PlaylistAdd,
-                                    label = stringResource(R.string.music_screen_playlist),
-                                    onClick = { if (song != null) panels.showPlaylistPicker = true }
-                                )
+                                MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
+                                    Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
+                                }
                                 song?.let { MusicNowPlayingPins(it) }
                                 if (song?.localUri == null) {
                                     MusicPlayerButton(
@@ -428,7 +441,6 @@ internal fun MusicNowPlayingScreen(
                                 }
                             } }
 
-                            Spacer(Modifier.height(8.dp))
                             val duration = state.durationMs.coerceAtLeast(1L)
                             if (station != null) RadioLiveBar() else NowSeekBar(
                                 progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
@@ -510,13 +522,13 @@ internal fun MusicNowPlayingScreen(
                     },
                     panel = { shape ->
                         Column(shape) {
-                            MusicNuvioSize {
+                            MusicNuvioSize { GlassButtons {
                                 NuvioTabRow(compact = onPhone) {
                                     tabs.forEach { tab ->
                                         NuvioTab(stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab }, compact = onPhone)
                                     }
                                 }
-                            }
+                            } }
                             Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp)) {
                                 when (nowTab) {
                                     NowPlayingTab.LYRICS -> LyricsPanel(
@@ -554,17 +566,42 @@ internal fun MusicNowPlayingScreen(
     }
 }
 
-/** The song's own colour behind its player, changing slowly from song to song. */
+/** Now Playing's buttons, as glass that takes on the song's colour ([LocalGlassButtons]). */
 @Composable
-private fun NowPlayingBackdrop(tint: Color?) {
+private fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
+
+/**
+ * The song's cover as frosted light behind its player, changing slowly from song to song: a tiny copy, blurred once per
+ * song ([blurredArt]) and then only drawn. The cover's main colour stands in until it is there.
+ */
+@Composable
+private fun NowPlayingBackdrop(tint: Color?, cover: String?) {
     val page = MusicPalette.background
+    val context = LocalContext.current
+    // The last song's stays until the next one is ready, so the page doesn't blink.
+    val light by produceState<ImageBitmap?>(null, cover) {
+        value = cover?.takeIf { it.isNotBlank() }?.let { url -> runCatching { blurredArt(context, url) }.onFailure { if (it is CancellationException) throw it }.getOrNull() }
+    }
     val colour by animateColorAsState(tint ?: MusicPalette.surfaceRaised, tween(600))
     Box(
         Modifier.fillMaxSize().behindStatusBar().drawBehind {
             drawRect(Brush.linearGradient(listOf(lerp(colour, page, 0.45f), lerp(colour, page, 0.72f), lerp(colour, page, 0.9f))))
         }
     )
+    Crossfade(light, Modifier.fillMaxSize().behindStatusBar(), tween(600), label = "nowPlayingLight") { art -> // theme-check: ok: an animation name, not shown
+        // Darkened, more so at the bottom, so white text and buttons read over any cover.
+        if (art != null) Image(
+            art, null,
+            Modifier.fillMaxSize().drawWithContent {
+                drawContent()
+                drawRect(Brush.verticalGradient(listOf(page.copy(alpha = 0.3f), page.copy(alpha = 0.55f))))
+            },
+            contentScale = ContentScale.Crop
+        )
+    }
 }
+
+private val LINK_ROOM = 6.dp
 
 /** The song's artist or album: opens their page when there is one ([onClick]). */
 @Composable
@@ -575,7 +612,7 @@ private fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onCl
         .musicHighlight(focused, RoundedCornerShape(8.dp))
         .onFocusChanged { focused = it.isFocused }
         .clickable(role = Role.Button, onClickLabel = opens, onClick = onClick)
-        .padding(horizontal = 6.dp, vertical = 2.dp)
+        .padding(horizontal = LINK_ROOM, vertical = 2.dp)
     Text(name, color = color, fontSize = MusicType.Title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier.then(link))
 }
 

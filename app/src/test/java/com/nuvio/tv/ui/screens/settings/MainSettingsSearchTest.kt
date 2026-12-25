@@ -28,4 +28,14 @@ class MainSettingsSearchTest {
         assertEquals(SettingsSearchDestination(SettingsCategory.LIVE_TV, "layout", LiveTvPage.GUIDE), result.destination)
         assertTrue(catalogue.all { it.category == SettingsCategory.LIVE_TV })
     }
+
+    @Test
+    fun `sidebar settings are found by the names they had before`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SIDE_MENU to "Sidebar"), false) { "resource $it" }
+        fun found(query: String) = findSettings(catalogue, query).map { it.title }
+        assertEquals(listOf("resource ${R.string.iptv_side_menu_put_back_the_usual_order}"), found("Put Back the Usual Order"))
+        assertEquals(listOf("resource ${R.string.iptv_settings_open_the_app_on}"), found("When the App Starts"))
+        assertTrue("resource ${R.string.iptv_settings_line_above_live_tv}" in found("How the Menu Looks"))
+        assertTrue("resource ${R.string.layout_modern_sidebar_blur}" in found("Sidebar & Navigation"))
+    }
 }

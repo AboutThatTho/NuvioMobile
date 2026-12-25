@@ -262,12 +262,12 @@ fun DiscoverMixOwnScreen(
                 .mobilePageScroll()
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
-                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
+                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverEndRoom,
                     top = NuvioTheme.spacing.lg,
                     bottom = NuvioTheme.spacing.lg
                 )
         ) {
-            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(horizontal = DiscoverFocusRoom))
+            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(DiscoverRowRoom))
             Spacer(Modifier.height(NuvioTheme.spacing.xl))
             lines.forEach { line ->
                 MobileTwoLines(Modifier, 0.dp, start = {
@@ -295,7 +295,7 @@ fun DiscoverMixOwnScreen(
             }
             Spacer(Modifier.height(NuvioTheme.spacing.xs))
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = DiscoverFocusRoom),
+                modifier = Modifier.fillMaxWidth().padding(DiscoverRowRoom),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
@@ -327,7 +327,7 @@ fun DiscoverMixOwnScreen(
                 state = strip,
                 // On a TV the posters take the height the choices leave, so they are always whole.
                 modifier = (if (scrolls) Modifier.height(POSTER_HEIGHT) else Modifier.weight(1f)).tabStripEdgeFade(strip),
-                contentPadding = PaddingValues(horizontal = DiscoverFocusRoom),
+                contentPadding = DiscoverRowRoom,
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 userScrollEnabled = !com.nuvio.tv.mobile.keyHintsShown
             ) {

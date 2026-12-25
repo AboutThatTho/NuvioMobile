@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">விரைவில் முடிபவை</string>
     <string name="home_rows_option_next">அடுத்து என்ன வருகிறது என்பதைக் காட்டவும்</string>
     <string name="home_rows_option_hide_empty">வழிகாட்டி இல்லாத சேனல்களை மறைக்கவும்</string>
-    <string name="home_rows_option_hide_empty_hint">\\\"No information\\\" காட்டும் சேனல்களை விட்டுவிடுகிறது</string>
+    <string name="home_rows_option_hide_empty_hint">\"No information\" காட்டும் சேனல்களை விட்டுவிடுகிறது</string>
     <string name="home_rows_option_ok">OK ஐ அழுத்துதல்</string>
     <string name="home_rows_option_ok_full">முழுத் திரையில் இயக்குகிறது</string>
     <string name="home_rows_option_ok_guide">வழிகாட்டியைத் திறக்கிறது</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">வரிசை எதைக் காட்டுகிறது என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="home_rows_pick_sports_all_detail">சேனல் உள்ள இப்போது நடக்கும் விளையாட்டுகள், பின்னர் தொடங்கவிருக்கும் விளையாட்டுகள். எதுவும் இல்லாதபோது, அடுத்து வரும் விளையாட்டுகள். விளையாட்டுப் பக்கத்தில் உள்ள அதே அட்டைகள்.</string>
     <string name="home_rows_vod_continue_hint">நீங்கள் தொடங்கி முடிக்காத உங்கள் வழங்குநரின் திரைப்படங்கள் மற்றும் அத்தியாயங்கள், கடைசியாகப் பார்த்தவை முதலில். OK நீங்கள் விட்ட இடத்திலிருந்து தொடர்கிறது</string>
-    <string name="home_rows_limit_all">\"அனைத்தும்\"</string>
+    <string name="home_rows_limit_all">"அனைத்தும்"</string>
     <string name="home_rows_sports_live_title">விளையாட்டில் இப்போது நேரலை</string>
     <string name="home_rows_started_at">%1$s-இல் தொடங்கியது</string>
 </resources>

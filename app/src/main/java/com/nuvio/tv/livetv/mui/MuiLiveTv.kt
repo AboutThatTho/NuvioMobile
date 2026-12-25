@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.refresh
@@ -1175,7 +1176,7 @@ private fun MuiBrowse(
                 MuiRoundButton(Icons.Filled.Search, stringResource(R.string.nav_search), onClick = onSearch)
                 Spacer(Modifier.width(MuiTopBarGap))
             } else Spacer(Modifier.weight(1f))
-            MuiTopRound(Icons.Filled.Tune, stringResource(R.string.mui_guide_tools), requester = toolsFocus, onClick = onTools)
+            MenuButton(onTools) { place, open -> MuiTopRound(Icons.Filled.Tune, stringResource(R.string.mui_guide_tools), modifier = place, requester = toolsFocus, onClick = open) }
             Spacer(Modifier.width(18.dp))
             if (guide) {
                 BoxWithConstraints(Modifier.weight(1f)) {

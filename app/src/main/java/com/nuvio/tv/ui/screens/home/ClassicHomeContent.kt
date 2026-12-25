@@ -89,7 +89,9 @@ private class FocusSnapshot(
 
 private const val CLASSIC_CATALOG_POSTER_SCALE = 1.35f
 private const val CLASSIC_SECONDARY_ROW_POSTER_SCALE = 1.2f
-private val CLASSIC_ROW_HEADER_FOCUS_INSET = 85.dp
+/** Where the highlighted row's tiles rest: its title's top, and the room the title takes above the tiles. */
+private val CLASSIC_ROW_TITLE_TOP = 44.dp
+private val CLASSIC_ROW_TITLE_ROOM = 41.dp
 private val CLASSIC_IMMERSIVE_FADE_DISTANCE = 180.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -175,8 +177,9 @@ fun ClassicHomeContent(
     )
     // Fork: the launcher's top bar fades while the rows are scrolled under it (HomeTopBarHeader.kt).
     ReportHomeContentScrolled(remember { derivedStateOf { columnListState.firstVisibleItemIndex > 0 || columnListState.firstVisibleItemScrollOffset > 0 } }.value)
-    val verticalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, columnListState) {
-        val topInsetPx = with(density) { CLASSIC_ROW_HEADER_FOCUS_INSET.toPx() }
+    val rowTitleTop = com.nuvio.tv.mobile.underMenuPill(CLASSIC_ROW_TITLE_TOP)
+    val verticalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, columnListState, rowTitleTop) {
+        val topInsetPx = with(density) { (rowTitleTop + CLASSIC_ROW_TITLE_ROOM).toPx() }
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
         object : BringIntoViewSpec {
             override val scrollAnimationSpec: AnimationSpec<Float> =

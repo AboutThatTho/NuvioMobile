@@ -55,8 +55,8 @@
     <string name="app_background_default">"שימוש ברקע ברירת המחדל"</string>
     <string name="app_action_hide_from_home">"הסתרה ממסך הבית"</string>
     <string name="app_action_hide_from_page">"הסתרה מעמוד האפליקציות"</string>
-    <string name="app_action_pin_to_menu">"הצמדת האפליקציה לתפריט"</string>
-    <string name="app_action_unpin_from_menu">"ביטול הצמדת האפליקציה לתפריט"</string>
+    <string name="app_action_pin_to_sidebar">"הצמדה לסרגל הצד"</string>
+    <string name="app_action_unpin_from_sidebar">"ביטול ההצמדה לסרגל הצד"</string>
     <string name="launcher_app_open_failed">"לא ניתן לפתוח את האפליקציה הזו"</string>
     <string name="app_action_info">"פרטי האפליקציה (הסרת התקנה)"</string>
     <string name="app_action_move">"העברה"</string>
@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">כל התמונות</string>
     <string name="ambient_mode_album_missing">לא נמצא</string>
     <string name="side_menu_line_above_nutube">קו מעל nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">הקו הדק מעל nuTube בתפריט הצד. כשכבוי, הדפים קרובים מעט יותר זה לזה.</string>
+    <string name="side_menu_line_above_nutube_desc">"הקו הדק מעל nuTube בתפריט הצד."</string>
     <string name="side_menu_logo">לוגו</string>
-    <string name="side_menu_logo_desc">הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה. כשכבוי, הדפים ממלאים את התפריט.</string>
+    <string name="side_menu_logo_desc">"הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
     <string name="launcher_settings_interface_size">גודל הממשק</string>
     <string name="launcher_settings_interface_size_desc">כמה גדול כל מה שבמסך הבית. קטן יותר מכניס יותר למסך. גודלי אריחי האפליקציות והפוסטרים עדיין תקפים.</string>
     <string name="launcher_settings_text_size">גודל הטקסט</string>

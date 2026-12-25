@@ -114,6 +114,11 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
     }
     private val parallelStartupPrefetchUnlocked = AtomicBoolean(true)
 
+    /** The current stream's parallel connections; null when it uses only one. */
+    @Volatile
+    var connectionMeter: ParallelConnectionMeter? = null
+        private set
+
     fun unlockStartupPrefetch() {
         parallelStartupPrefetchUnlocked.set(true)
     }
@@ -278,9 +283,12 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         )
         val useChunkSessionSource = stalkerMediaPolicy == null && !nativeUsenet && useParallelConnections && !isHls && !isDash
         parallelStartupPrefetchUnlocked.set(!useChunkSessionSource)
+        val meter = if (useChunkSessionSource) ParallelConnectionMeter(parallelConnectionCount) else null
+        connectionMeter = meter
         val networkProgressiveFactory: DataSource.Factory = if (useChunkSessionSource) {
             val sessionConnections = parallelConnectionCount
             val okHttpFactory = OkHttpDataSource.Factory(com.nuvio.vpn.android.VpnHttpClient.wrap(playbackHttpClient)).apply {
+                setTransferListener(meter)
                 setDefaultRequestProperties(sanitizedHeaders)
                 if (sanitizedHeaders.none { it.key.equals("User-Agent", ignoreCase = true) }) {
                     setUserAgent(DEFAULT_USER_AGENT)

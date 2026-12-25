@@ -50,8 +50,8 @@
     <string name="app_background_default">"Gunakan latar bawaan"</string>
     <string name="app_action_hide_from_home">"Sembunyikan dari Beranda"</string>
     <string name="app_action_hide_from_page">"Sembunyikan dari Halaman Aplikasi"</string>
-    <string name="app_action_pin_to_menu">"Sematkan Aplikasi ke Menu"</string>
-    <string name="app_action_unpin_from_menu">"Lepas Aplikasi dari Menu"</string>
+    <string name="app_action_pin_to_sidebar">"Sematkan ke Bilah Samping"</string>
+    <string name="app_action_unpin_from_sidebar">"Lepas dari Bilah Samping"</string>
     <string name="launcher_app_open_failed">"Aplikasi itu tidak dapat dibuka"</string>
     <string name="app_action_info">"Detail Aplikasi (Copot)"</string>
     <string name="app_action_move">"Pindahkan"</string>
@@ -552,9 +552,9 @@
     <string name="ambient_mode_album_all">Semua Foto</string>
     <string name="ambient_mode_album_missing">Tidak Ditemukan</string>
     <string name="side_menu_line_above_nutube">Garis di Atas nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Garis tipis di atas nuTube pada menu samping. Jika mati, halaman-halaman sedikit lebih rapat.</string>
+    <string name="side_menu_line_above_nutube_desc">"Garis tipis di atas nuTube pada menu samping."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi. Jika mati, halaman mengisi menu.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi."</string>
     <string name="launcher_settings_interface_size">Ukuran Antarmuka</string>
     <string name="launcher_settings_interface_size_desc">Seberapa besar semua elemen di Beranda. Lebih kecil memuat lebih banyak di layar. Ukuran ubin aplikasi dan poster tetap berlaku.</string>
     <string name="launcher_settings_text_size">Ukuran Teks</string>

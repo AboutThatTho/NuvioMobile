@@ -2448,7 +2448,6 @@
     <string name="autoplay_next_episode_fallback_sub">"binge group கிடைக்கவில்லை எனில் கிடைக்கும் முதல் ஸ்ட்ரீமைத் தானாகத் தேர்ந்தெடு. அணைத்தால் ஸ்ட்ரீம் தேர்வி காட்டப்படும்."</string>
     <string name="autoplay_reuse_binge_group">"Binge Group ஐ மீண்டும் பயன்படுத்து"</string>
     <string name="autoplay_reuse_binge_group_sub">"கடைசி binge group ஐ நினைவில் வைத்து அமர்வுகளுக்கிடையே மீண்டும் பயன்படுத்து (தொடர்ந்து பார்த்தல், விவரங்கள் போன்றவை)."</string>
-    <string name="layout_section_sidebar">"பக்கப்பட்டி &amp; வழிசெலுத்தல்"</string>
     <string name="layout_section_card_depth_desc">"பட அட்டைகளில் விளிம்பொளியும் பளபளப்பும்."</string>
     <string name="layout_section_custom_poster_desc">"வெளி போஸ்டர் சேவையின் படங்களைப் பயன்படுத்து."</string>
     <string name="layout_hide_calendar">"நாட்காட்டியை மறை"</string>

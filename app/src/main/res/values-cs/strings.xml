@@ -2859,7 +2859,6 @@
     <string name="autoplay_post_play_movie_threshold_sub">"Zvolte, kdy se zobrazí doporučení filmů. Epizody se řídí nastavením prahu další epizody."</string>
     <string name="autoplay_next_episode_fallback">"Náhrada při selhání binge skupiny"</string>
     <string name="autoplay_next_episode_fallback_sub">"Když se nenajde binge skupina, automaticky vybrat první dostupný stream. Když je vypnuto, zobrazí se výběr streamu."</string>
-    <string name="layout_section_sidebar">"Boční panel a navigace"</string>
     <string name="layout_section_card_depth_desc">"Světelná hrana a lesk na obrázkových kartách."</string>
     <string name="layout_section_custom_poster_desc">"Používat grafiku z externí služby plakátů."</string>
     <string name="layout_hide_calendar">"Skrýt Kalendář"</string>

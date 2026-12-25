@@ -822,6 +822,8 @@ internal fun SettingsActionRow(
     onFocused: () -> Unit = {},
     enabled: Boolean = true,
     trailingIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+    /** On the icon at the end (a handle to drag the row by). */
+    trailingModifier: Modifier = Modifier,
     titleTrailingIcon: ImageVector? = null,
     titleTrailingIconTint: Color = NuvioTheme.colors.TextPrimary,
     leadingIcon: ImageVector? = null,
@@ -928,7 +930,7 @@ internal fun SettingsActionRow(
                 imageVector = trailingIcon,
                 contentDescription = null,
                 tint = NuvioTheme.colors.TextTertiary.copy(alpha = contentAlpha),
-                modifier = Modifier.size(18.dp)
+                modifier = trailingModifier.size(18.dp)
             )
         }
     }

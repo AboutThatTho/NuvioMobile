@@ -143,7 +143,7 @@
     <string name="iptv_guide_cancel_reminder">Prekliči opomnik</string>
     <string name="iptv_guide_catch_up">Zamik</string>
     <string name="iptv_guide_change_logo_menu">Spremeni logotip …</string>
-    <string name="iptv_guide_channel_title">\"%1$d  %2$s\"</string>
+    <string name="iptv_guide_channel_title">"%1$d  %2$s"</string>
     <string name="iptv_guide_clear_recent">Počisti nedavno gledano</string>
     <string name="iptv_guide_copied_channels_one">Kopiran %1$d kanal v %2$s</string>
     <string name="iptv_guide_copied_channels_other">Kopiranih %1$d kanalov v %2$s</string>
@@ -219,7 +219,7 @@
     <string name="iptv_guide_logo_from_phone">Logotip s telefona</string>
     <string name="iptv_guide_logo_libraries">Knjižnice logotipov</string>
     <string name="iptv_guide_logo_phone_prompt">Prilepite spletni naslov logotipa (povezava do slike, ki se konča z .png, .jpg, .svg …), nato tapnite Pošlji na TV.</string>
-    <string name="iptv_guide_logo_phone_steps">1. Povežite telefon na isto Wi-Fi omrežje kot ta televizor.\\n2. Skenirajte kodo s kamero telefona.\\n3. Prilepite spletni naslov logotipa in tapnite Pošlji na TV.</string>
+    <string name="iptv_guide_logo_phone_steps">1. Povežite telefon na isto Wi-Fi omrežje kot ta televizor.\n2. Skenirajte kodo s kamero telefona.\n3. Prilepite spletni naslov logotipa in tapnite Pošlji na TV.</string>
     <string name="iptv_guide_logo_sources_hint">Kje Spremeni logotip išče. Izklopite tiste, ki jih ne želite na seznamu.</string>
     <string name="iptv_guide_looking_in_libraries">Iskanje po knjižnicah logotipov in TMDB …</string>
     <string name="iptv_guide_manage_visibility_menu">Upravljaj vidnost …</string>

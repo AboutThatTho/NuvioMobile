@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -770,6 +771,7 @@ private fun CollectionListItem(
             ) {
                 NuvioRowButton(
                     onClick = if (isMoving) onConfirmMove else onStartMove,
+                    modifier = Modifier.rowDragHandle(),
                     enabled = isMoving || (canMove && actionsEnabled),
                     strong = isMoving
                 ) {

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 59 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -24,7 +24,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MultiviewScreen.kt`
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
-  - `OnDemandHomeScreen.kt`
 - `livetv/sports/`
   - `SportsDesign.kt`
   - `SportsGameStrip.kt`
@@ -45,7 +44,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MobileScaffold.kt` ×2
 - `ui/components/`
   - `NuvioDialog.kt`
-  - `NuvioMenu.kt`
+  - `NuvioDropDown.kt`
   - `P2pConsentDialog.kt`
   - `RewatchPromptOverlay.kt`
   - `TrackingAddonConsentDialog.kt`
@@ -53,8 +52,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AuthSignInScreen.kt`
   - `SyncCodeClaimScreen.kt`
   - `SyncCodeGenerateScreen.kt`
-- `ui/screens/discover/`
-  - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
 - `ui/screens/library/`
@@ -91,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 305 in 181 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 180 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -113,7 +110,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiLeagueNetworks.kt`
   - `MuiLiveTv.kt` ×2
   - `MuiMenus.kt` ×5
-  - `MuiNuvioMenus.kt` ×7
+  - `MuiNuvioMenus.kt` ×6
   - `MuiProgramInfoDialog.kt`
   - `MuiRecordGame.kt`
   - `MuiScheduleRecording.kt` ×3
@@ -127,7 +124,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlaylistDownloadFolderPicker.kt`
   - `PlaylistDownloadsScreen.kt` ×5
   - `VodFindCopy.kt`
-  - `VodSortPicker.kt`
 - `livetv/record/`
   - `ManualRecordingDialog.kt` ×4
   - `RecordingRenameDialog.kt`
@@ -136,7 +132,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvReminderHost.kt`
 - `livetv/sports/`
   - `SportsChannelDialogs.kt` ×3
-  - `SportsChannelRegion.kt`
   - `SportsGameParts.kt`
   - `SportsHost.kt` ×2
   - `SportsHub.kt`
@@ -165,6 +160,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AppIconChoiceDialog.kt`
   - `ContinueWatchingOptionsDialog.kt`
   - `InstalledAppActionsDialog.kt` ×2
+  - `NuvioDropDown.kt` ×2
   - `NuvioMenu.kt`
   - `NuvioSettingsDrop.kt`
   - `PlayManualOverrideDialog.kt`
@@ -309,7 +305,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 190 in 48 files.
+`NuvioMenuRow`. 190 in 49 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -333,7 +329,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/components/`
   - `AppIconChoiceDialog.kt` ×5
   - `ContinueWatchingOptionsDialog.kt` ×7
-  - `InstalledAppActionsDialog.kt` ×13
+  - `InstalledAppActionsDialog.kt` ×12
+  - `NuvioDropDown.kt`
   - `PlayManualOverrideDialog.kt` ×2
 - `ui/components/posteroptions/`
   - `PosterOptionsDialog.kt` ×7
@@ -598,7 +595,7 @@ Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 39 in 14 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 37 in 13 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -609,8 +606,6 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 39 in 14 files.
   - `AuthQrSignInScreen.kt` ×8
 - `ui/screens/detail/`
   - `EpisodesSeasonTabs.kt` ×2
-- `ui/screens/library/`
-  - `LibrarySelectors.kt` ×2
 - `ui/screens/party/`
   - `PartyCode.kt` ×2
 - `ui/screens/player/`
@@ -671,7 +666,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 160 in 78 files.
+Other values of the theme (`NuvioTheme.skin`). 159 in 78 files.
 
 - `./`
   - `MainActivity.kt`
@@ -690,6 +685,7 @@ Other values of the theme (`NuvioTheme.skin`). 160 in 78 files.
   - `ModernPlayBar.kt`
 - `mobile/`
   - `MobileCameras.kt`
+  - `MobileWelcome.kt`
 - `ui/components/`
   - `HeroMetaBadges.kt` ×4
   - `InstalledAppCard.kt` ×2
@@ -730,7 +726,6 @@ Other values of the theme (`NuvioTheme.skin`). 160 in 78 files.
   - `LibraryCloud.kt` ×3
   - `LibraryListDialogs.kt`
   - `LibraryScreen.kt`
-  - `LibrarySelectors.kt` ×2
 - `ui/screens/player/`
   - `DisplayModeOverlay.kt`
   - `EpisodesSidePanel.kt` ×2

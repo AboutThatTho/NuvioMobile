@@ -1,34 +1,27 @@
 package com.nuvio.tv.livetv.ondemand
 
-import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.NuvioRoundButton
-import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
-import com.nuvio.tv.livetv.ui.muiRowFocus
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -43,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.nuvio.tv.domain.model.stableKey
@@ -53,20 +45,15 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Icon
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
-import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.home.ClassicHomeContent
 import com.nuvio.tv.ui.screens.home.GridHomeContent
 import com.nuvio.tv.ui.screens.home.GridItem
@@ -84,7 +71,6 @@ import com.nuvio.tv.ui.navigation.HOME_MARGIN
 import com.nuvio.tv.ui.navigation.PageBesideMenu
 import com.nuvio.tv.ui.navigation.insetForMargin
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -492,7 +478,7 @@ fun OnDemandHomeScreen(
                     val choices by viewModel.playlistChoices.collectAsStateWithLifecycle()
                     val picked by viewModel.pickedPlaylist.collectAsStateWithLifecycle()
                     MuiTidyHeader(
-                        playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, onPick = { viewModel.pickPlaylist(it) }, modern = true) }) else null,
+                        playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, onPick = { viewModel.pickPlaylist(it) }) }) else null,
                         moviesSelected = shownKind == VodKind.MOVIE,
                         showKinds = hasMovies && hasSeries,
                         onMovies = { switchTo(VodKind.MOVIE) },
@@ -820,113 +806,23 @@ internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: ()
 private fun TopButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
     NuvioRoundButton(icon, label, onClick, modifier)
 
-/** The playlist button at the top of the page and its list, opened just below it. */
+/** The playlist button at the top of the page and its list, dropping down from it. */
 @Composable
 private fun PlaylistPicker(
     choices: List<OnDemandViewModel.VodPlaylistChoice>,
     picked: String?,
-    onPick: (String?) -> Unit,
-    /** The Modern Interface's button ("Playlist  All playlists ▾"); the list it opens is the same. */
-    modern: Boolean = false
+    onPick: (String?) -> Unit
 ) {
-    val colors = NuvioTheme.colors
     var open by remember { mutableStateOf(false) }
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(24.dp)
     val label = choices.firstOrNull { it.id == picked }?.name ?: stringResource(R.string.iptv_od_all_playlists)
-    Box {
-        if (modern) {
-            MuiPlaylistButton(label, onClick = { open = true })
-        } else {
-        Row(
-            modifier = Modifier
-                .height(40.dp)
-                .nuvioRowLook(focused, shape, LiveLook.Shade.copy(alpha = 0.45f), androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)))
-                .onFocusChanged { focused = it.isFocused }
-                .clickable(role = Role.DropdownList, interactionSource = remember { MutableInteractionSource() }, indication = null) { open = true }
-                .padding(start = 18.dp, end = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = colors.TextPrimary, maxLines = 1)
-            Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = colors.TextPrimary, modifier = Modifier.size(20.dp))
-        }
-        }
-        if (open) {
-            val gap = with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.roundToPx() }
-            androidx.compose.ui.window.Popup(
-                popupPositionProvider = remember(gap) { BelowButton(gap) },
-                onDismissRequest = { open = false },
-                properties = androidx.compose.ui.window.PopupProperties(focusable = true)
-            ) {
-                val first = remember { androidx.compose.ui.focus.FocusRequester() }
-                Column(
-                    Modifier
-                        .width(340.dp)
-                        .skinPanel(RoundedCornerShape(18.dp), border = null)
-                        .padding(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    LiveText(stringResource(R.string.iptv_od_show_from), size = LiveType.Small, weight = FontWeight.SemiBold, color = colors.TextSecondary,
-                        modifier = Modifier.padding(start = 12.dp, top = 6.dp, bottom = 6.dp))
-                    PlaylistChoiceRow(stringResource(R.string.iptv_od_all_playlists), null, selected = picked == null, enabled = true,
-                        modifier = if (picked == null) Modifier.focusRequester(first) else Modifier) { open = false; onPick(null) }
-                    choices.forEach { c ->
-                        PlaylistChoiceRow(c.name, c.detail, selected = c.id == picked, enabled = !c.hidden,
-                            modifier = if (c.id == picked) Modifier.focusRequester(first) else Modifier) { open = false; onPick(c.id) }
-                    }
-                }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PlaylistChoiceRow(name: String, detail: String?, selected: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val colors = NuvioTheme.colors
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
-    val text = when {
-        !enabled -> colors.TextTertiary
-        else -> colors.TextPrimary
-    }
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(52.dp)
-            .muiRowFocus(focused, shape)
-            .onFocusChanged { focused = it.isFocused }
-            // A hidden playlist can still be highlighted (to read why it's dimmed) but not picked.
-            .spokenChosen(selected)
-            .semantics { if (!enabled) disabled() }
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) { if (enabled) onClick() }
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-            if (selected) Icon(Icons.Default.Check, contentDescription = null, tint = colors.Secondary, modifier = Modifier.size(20.dp))
-        }
-        Column(Modifier.weight(1f)) {
-            LiveText(name, size = LiveType.Title, weight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = text, maxLines = 1)
-            if (detail != null) LiveText(detail, size = LiveType.Small, color = colors.TextSecondary, maxLines = 1)
-        }
-    }
-}
-
-/** Puts a list just below its button, left edges lined up, kept on screen and [edgePx] from its sides. */
-internal class BelowButton(private val gapPx: Int, private val edgePx: Int = 0) : androidx.compose.ui.window.PopupPositionProvider {
-    override fun calculatePosition(
-        anchorBounds: androidx.compose.ui.unit.IntRect,
-        windowSize: androidx.compose.ui.unit.IntSize,
-        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
-        popupContentSize: androidx.compose.ui.unit.IntSize
-    ): androidx.compose.ui.unit.IntOffset {
-        val x = anchorBounds.left.coerceIn(edgePx, (windowSize.width - popupContentSize.width - edgePx).coerceAtLeast(edgePx))
-        val y = (anchorBounds.bottom + gapPx).coerceAtMost((windowSize.height - popupContentSize.height).coerceAtLeast(0))
-        return androidx.compose.ui.unit.IntOffset(x, y)
-    }
+    MenuButton({ open = true }) { place, press -> MuiPlaylistButton(label, place, press) }
+    if (open) NuvioChoiceMenu(
+        title = stringResource(R.string.iptv_od_show_from),
+        // A hidden playlist stays in the list, to read why it can't be picked.
+        choices = listOf(NuvioChoice<String?>(null, stringResource(R.string.iptv_od_all_playlists))) +
+            choices.map { NuvioChoice(it.id, it.name, it.detail, enabled = !it.hidden) },
+        selected = picked, onPick = { open = false; onPick(it) }, onDismiss = { open = false }
+    )
 }
 
 /** Home's trailer lookup, shared with the On Demand page (results keyed by the real title id). */

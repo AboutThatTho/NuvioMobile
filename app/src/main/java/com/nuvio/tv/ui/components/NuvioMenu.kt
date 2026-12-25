@@ -3,38 +3,17 @@
 package com.nuvio.tv.ui.components
 
 import android.view.KeyEvent as AndroidKeyEvent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.toSize
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import com.nuvio.tv.sidebarLabelInline
-import com.nuvio.tv.sidebarLabelText
-import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
-import com.nuvio.tv.ui.theme.AppColors
-import com.nuvio.tv.ui.theme.NuvioMotion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -60,7 +41,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * Nuvio's long-press menu (docs/THEME.md): a NuvioDialog with the item's name, then one Nuvio button per action,
@@ -68,7 +48,7 @@ import com.nuvio.tv.ui.util.spokenHeading
  */
 
 /**
- * A long-press menu. The rows scroll (focus carries them) when there are more than fit. NuvioDialog ignores the
+ * A menu of actions: over the page, or dropping down from the [MenuButton] that opened it. The rows scroll (focus carries them) when there are more than fit. NuvioDialog ignores the
  * select key still down from the long-press. [onHome]: Home was pressed.
  */
 @Composable
@@ -84,6 +64,18 @@ fun NuvioMenuDialog(
     suppressFirstKeyUp: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val onKey = Modifier.onPreviewKeyEvent { event ->
+        val native = event.nativeKeyEvent
+        if (onHome == null || native.keyCode != AndroidKeyEvent.KEYCODE_HOME) return@onPreviewKeyEvent false
+        if (native.action == AndroidKeyEvent.ACTION_UP) onHome()
+        true
+    }
+    // Opened by a button: it drops down from it.
+    val from = remember { MenuButtonSpot.take() }
+    if (from != null) return DropDownFrom(from, title, subtitle, onDismiss) {
+        if (details != null) Column(Modifier.padding(horizontal = NuvioTheme.spacing.xl), content = details)
+        DropDownRows(onKey, content)
+    }
     NuvioDialog(
         onDismiss = onDismiss,
         title = title,
@@ -98,12 +90,7 @@ fun NuvioMenuDialog(
                 .verticalScroll(rememberScrollState())
                 // Room for the focused button, which grows a little: the scroll clips at its edges.
                 .padding(vertical = NuvioTheme.spacing.sm)
-                .onPreviewKeyEvent { event ->
-                    val native = event.nativeKeyEvent
-                    if (onHome == null || native.keyCode != AndroidKeyEvent.KEYCODE_HOME) return@onPreviewKeyEvent false
-                    if (native.action == AndroidKeyEvent.ACTION_UP) onHome()
-                    true
-                },
+                .then(onKey),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             content = content
         )
@@ -191,10 +178,7 @@ fun NuvioMenuRow(
     }
 }
 
-/**
- * A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture
- * ([anchor], its place on the screen in pixels), which stays where it was, now in the panel's top corner beside the [title].
- */
+/** A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels). */
 @Composable
 internal fun NuvioMenuDropDown(
     title: String,
@@ -202,68 +186,13 @@ internal fun NuvioMenuDropDown(
     onDismiss: () -> Unit,
     picture: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit
-) = AppColors {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        AmbientDialogEffect(onDismiss)
-        // The dialog's own place on the screen, to line the panel up with the page under it.
-        var window by remember { mutableStateOf<Rect?>(null) }
+) = DropDownPanel(
+    title, anchor, onDismiss,
+    button = { close ->
         Box(
-            Modifier.fillMaxSize().onGloballyPositioned { window = Rect(it.positionOnScreen(), it.size.toSize()) },
-            contentAlignment = Alignment.TopEnd
-        ) {
-            val screen = window ?: return@Box
-            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-            val density = LocalDensity.current
-            val gap = NuvioTheme.spacing.md
-            val side = with(density) { anchor.width.toDp() }
-            val top = (with(density) { (anchor.top - screen.top).toDp() } - gap).coerceAtLeast(0.dp)
-            val end = (with(density) { (if (rtl) anchor.left - screen.left else screen.right - anchor.right).toDp() } - gap).coerceAtLeast(0.dp)
-            // Stays as wide as it has been: a row whose value gets shorter ("No Sound" to "Off") must not pull the panel in.
-            var widest by remember { mutableStateOf(280.dp) }
-            val opened = remember { Animatable(0f) }
-            LaunchedEffect(Unit) { opened.animateTo(1f, tween(NuvioMotion.tokens.durations.fast)) }
-            Column(
-                Modifier
-                    .padding(top = top, end = end, bottom = gap)
-                    .graphicsLayer {
-                        transformOrigin = TransformOrigin(if (rtl) 0f else 1f, 0f) // out of the picture's corner
-                        alpha = opened.value
-                        scaleX = 0.85f + 0.15f * opened.value
-                        scaleY = scaleX
-                    }
-                    .widthIn(min = widest, max = 460.dp)
-                    .width(IntrinsicSize.Max)
-                    .onSizeChanged { widest = maxOf(widest, with(density) { it.width.toDp() }) }
-                    .skinPanel(RoundedCornerShape(side / 2 + gap), fill = NuvioTheme.colors.BackgroundElevated, borderWidth = NuvioTheme.spacing.hairline) // round the picture
-                    .padding(top = gap)
-            ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xl, end = gap),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        sidebarLabelText(title),
-                        inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = NuvioTheme.colors.TextPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.spokenHeading().weight(1f).padding(end = NuvioTheme.spacing.md)
-                    )
-                    Box(
-                        Modifier.size(side).skinCard(CircleShape, NuvioTheme.colors.BackgroundCard).clip(CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) { picture() }
-                }
-                Column(
-                    Modifier
-                        .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    content = content
-                )
-            }
-        }
-    }
-}
+            Modifier.size(with(LocalDensity.current) { anchor.width.toDp() }).skinCard(CircleShape, NuvioTheme.colors.BackgroundCard).clip(CircleShape)
+                .pointerInput(close) { detectTapGestures { close() } },
+            contentAlignment = Alignment.Center
+        ) { picture() }
+    },
+) { DropDownRows(content = content) }

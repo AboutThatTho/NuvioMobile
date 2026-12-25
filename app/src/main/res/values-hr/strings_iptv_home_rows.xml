@@ -164,7 +164,7 @@
     <string name="home_rows_add_hint">Odaberi što red prikazuje.</string>
     <string name="home_rows_pick_sports_all_detail">Utakmice koje su upravo sada na programu i imaju kanal, zatim utakmice koje uskoro počinju. Kad ništa nije na programu, sljedeće nadolazeće utakmice. Iste kartice kao na stranici Sport.</string>
     <string name="home_rows_vod_continue_hint">Filmovi i epizode tvog pružatelja koje si započeo i nisi završio, zadnje gledano prvo. OK nastavlja gdje si stao</string>
-    <string name="home_rows_limit_all">\"Sve\"</string>
+    <string name="home_rows_limit_all">"Sve"</string>
     <string name="home_rows_sports_live_title">Uživo sada u Sportu</string>
     <string name="home_rows_started_at">Počelo %1$s</string>
 </resources>

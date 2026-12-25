@@ -2467,7 +2467,6 @@
     <string name="autoplay_next_episode_fallback_sub">"Ersten verfügbaren Stream wählen, wenn die Binge-Gruppe nicht gefunden wird. Wenn aus, erscheint die Stream-Auswahl."</string>
     <string name="autoplay_reuse_binge_group">"Binge-Gruppe wiederverwenden"</string>
     <string name="autoplay_reuse_binge_group_sub">"Die letzte Binge-Gruppe merken und erneut nutzen (Weiter ansehen, Details usw.)."</string>
-    <string name="layout_section_sidebar">"Seitenleiste &amp; Navigation"</string>
     <string name="layout_section_card_depth_desc">"Kantenlicht und Glanz auf Bildkarten."</string>
     <string name="layout_section_custom_poster_desc">"Bilder von einem externen Posterdienst nutzen."</string>
     <string name="layout_hide_floating_pill">"Pille ausblenden"</string>

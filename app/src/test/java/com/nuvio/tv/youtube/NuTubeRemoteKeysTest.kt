@@ -170,6 +170,13 @@ class NuTubeRemoteKeysTest {
     private fun screen(): Rect = compose.onRoot().fetchSemanticsNode().boundsInRoot
 
     @Test
+    fun `on a TV with Modern Sidebar the top line stands beside the menu's pill`() {
+        onTablet = true
+        show(YtUiState(rows = listOf(row("A"), row("B"))))
+        tablet.assertClear(compose, "tv-nutube", top = "Home")
+    }
+
+    @Test
     @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
     fun `on a tablet the top line stands beside the menu's pill`() {
         tablet.touch()

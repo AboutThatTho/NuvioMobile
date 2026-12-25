@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hidden_apps_title">Hidden apps</string>
+    <string name="hidden_apps_title">Hidden Apps</string>
     <string name="hidden_apps_desc">Apps you\'ve hidden from the Home row, the Apps page or Quick Settings. Select one to show it again.</string>
     <string name="hidden_apps_none">None</string>
     <string name="hidden_apps_dialog_sub">Where each app is hidden</string>
@@ -11,5 +11,5 @@
     <string name="hidden_apps_show_home">Show on the Home row</string>
     <string name="hidden_apps_show_page">Show on the Apps page</string>
     <string name="hidden_apps_show_gear">Show in Quick Settings</string>
-    <string name="app_action_hide_from_gear">Hide From Quick Settings</string>
+    <string name="app_action_hide_from_gear">Hide from Quick Settings</string>
 </resources>

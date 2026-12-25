@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -133,6 +135,12 @@ private val HERO_PLACE = BiasAlignment(-1f, 0f)
 /** Room for the focus edge. Goes inside a scroll modifier, which clips, and comes off the padding outside it. */
 internal val DiscoverFocusRoom = 20.dp
 private val FOCUS_ROOM = DiscoverFocusRoom
+
+/** [DiscoverFocusRoom] at the end of a row: only what a highlight needs, so rows fade out where the page's other parts end. */
+internal val DiscoverEndRoom = 8.dp
+
+/** Both rooms, for what stands between a page's margins. */
+internal val DiscoverRowRoom = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom)
 
 /** Sentences to read at the small size, spaced like the episode card descriptions. */
 @Composable
@@ -287,7 +295,7 @@ fun DiscoverScreen(
                 .fillMaxSize()
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
-                    end = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
+                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverEndRoom,
                     top = top
                 )
         ) {
@@ -297,7 +305,7 @@ fun DiscoverScreen(
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
         val mixTileHeight = if (phone) stripHeight else (discoverTileHeight(maxWidth, ROW_TILES) - .5.dp) * cardScale
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
-        val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)
+        val heroBox = Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
         val builtTabs = discoverTabItems(state)
         val tabs = remember(builtTabs) { builtTabs }
@@ -430,7 +438,7 @@ fun DiscoverScreen(
                     modifier = Modifier.weight(1f)
                 )
             } else {
-                if (state.asking) Box(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM)) {
+                if (state.asking) Box(Modifier.fillMaxWidth().padding(DiscoverRowRoom)) {
                     AskInputBar(onAsk = viewModel::ask, focusIn = entry(ASK_INPUT), down = entry(DISCOVER_FOCUS_FOR_YOU))
                 }
                 key(state.surprise, state.asking) {
@@ -533,7 +541,7 @@ private fun moodOf(key: String) = DiscoverMood.entries.firstOrNull { it.code == 
 /** The height that makes [count] tiles fill the row exactly, each the same size. */
 @Composable
 private fun discoverTileHeight(rowWidth: Dp, count: Int): Dp =
-    (rowWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.xl * (count - 1)) / count * 9f / 16f
+    (rowWidth - FOCUS_ROOM - DiscoverEndRoom - NuvioTheme.spacing.xl * (count - 1)) / count * 9f / 16f
 
 @Composable
 private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> {
@@ -611,14 +619,14 @@ internal fun DiscoverTopRow(
         }
     }
     val icons: @Composable () -> Unit = {
-        Row(Modifier.padding(end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Row(Modifier.padding(end = DiscoverEndRoom), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (onAsk != null) {
                 NuvioRoundButton(Icons.Default.Mic, stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), selected = asking)
             }
-            Box {
-                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), onLength, focus("word_length"), selected = answers.time != DiscoverTime.ANY)
-                if (lengthOpen) DiscoverLengthDropDown(answers, onChoose = onTime, onDismiss = { onTime(null) })
+            MenuButton(onLength) { place, open ->
+                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), open, place.then(focus("word_length")), selected = answers.time != DiscoverTime.ANY)
             }
+            if (lengthOpen) DiscoverLengthMenu(answers, onChoose = onTime, onDismiss = { onTime(null) })
             NuvioRoundButton(Icons.Default.Insights, stringResource(R.string.discover_your_taste), onOpenTaste, focus(TAB_TASTE), selected = onTaste)
             val joined = profiles.filter { it.id in others }
             val active = profiles.firstOrNull { it.id == activeId }
@@ -632,7 +640,9 @@ internal fun DiscoverTopRow(
             val picture: (@Composable () -> Unit)? = active?.takeIf { !together }?.let { me ->
                 { ProfileAvatarCircle(me.name, me.avatarColorHex, size = NUVIO_TAB_ROUND - NuvioTheme.spacing.sm, avatarImageUrl = pictures[me.id]) }
             }
-            NuvioRoundButton(Icons.Default.Groups, who, onWho, focus("word_who").semantics { contentDescription = who }, selected = together, content = picture)
+            MenuButton(onWho) { place, open ->
+                NuvioRoundButton(Icons.Default.Groups, who, open, place.then(focus("word_who")).semantics { contentDescription = who }, selected = together, content = picture)
+            }
         }
     }
     val exits = Modifier.discoverRowExit(down = down)

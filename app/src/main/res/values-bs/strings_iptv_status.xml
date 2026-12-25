@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Nije moguće doseći Google Drive (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"Pristup Google Drive-u je uklonjen. Povežite se ponovo da nastavite sinhronizaciju."</string>
     <string name="iptv_status_google_detail">" Google kaže: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Google ne prepoznaje klijenta za prijavu ove verzije. Provjerite da li su ID klijenta i tajna ispravni i da li je njegov tip \"TVs and Limited Input devices\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Ovaj klijent za prijavu ne smije koristiti TV prijavu. Napravite jednog tipa \"TVs and Limited Input devices\".%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Google ne prepoznaje klijenta za prijavu ove verzije. Provjerite da li su ID klijenta i tajna ispravni i da li je njegov tip \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Ovaj klijent za prijavu ne smije koristiti TV prijavu. Napravite jednog tipa \"TVs and Limited Input devices\".%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Google je odbio dozvolu za Drive za ovu aplikaciju.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Ova aplikacija je ograničena na jednu organizaciju. Postavite publiku na External u Google Cloud-u.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"Previše pokušaja. Sačekajte minutu i pokušajte ponovo."</string>
