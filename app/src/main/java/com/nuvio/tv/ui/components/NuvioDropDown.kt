@@ -196,7 +196,7 @@ internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @C
 /**
  * The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels). It extends to the
  * side with the most room, and down, or up from a button in the lower part of the screen. The [title] goes beside the
- * button, or under it when there is no room.
+ * button, or under it when there is no room or [titleUnder].
  */
 @Composable
 internal fun DropDownPanel(
@@ -205,6 +205,7 @@ internal fun DropDownPanel(
     onDismiss: () -> Unit,
     button: @Composable (close: () -> Unit) -> Unit,
     subtitle: String? = null,
+    titleUnder: Boolean = false,
     width: Dp? = null,
     /** The corner of the button, when it isn't round. */
     corner: Dp? = null,
@@ -282,7 +283,7 @@ internal fun DropDownPanel(
                     content()
                     DropDownHead(place, false, { button(close) }, {})
                 } else {
-                    DropDownHead(place, true, { button(close) }, name)
+                    DropDownHead(place, !titleUnder, { button(close) }, name)
                     more()
                     content()
                     Box(Modifier.padding(bottom = NuvioTheme.spacing.sm))

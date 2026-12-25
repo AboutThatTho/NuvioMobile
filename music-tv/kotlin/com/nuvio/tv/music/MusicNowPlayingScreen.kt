@@ -73,6 +73,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -85,6 +86,8 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -92,6 +95,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
@@ -108,6 +112,7 @@ import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.rememberRadioLiked
 import com.nuvio.tv.ui.components.LocalGlassButtons
+import com.nuvio.tv.ui.components.MenuBar
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioTabRow
 import com.nuvio.tv.ui.components.blurredArt
@@ -131,6 +136,8 @@ internal fun MusicNowPlayingScreen(
     panels: NowPlayingPanels,
     onClose: () -> Unit,
     onOpenSettings: () -> Unit,
+    /** Quick settings while they are open, given the top buttons they close round. */
+    settings: (@Composable (MenuBar) -> Unit)?,
     onOpenMusicVideo: (Song, Long) -> Unit,
     onOpenArtist: (Song) -> Unit,
     onOpenAlbum: (Song) -> Unit,
@@ -217,7 +224,7 @@ internal fun MusicNowPlayingScreen(
         }
     }
 
-    val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onOpenSettings)
+    // The top right buttons, drawn again in the quick settings panel, which closes round them.
     val topButtons: @Composable () -> Unit = {
         MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (song != null && song.localUri.isNullOrBlank()) {
@@ -262,11 +269,12 @@ internal fun MusicNowPlayingScreen(
             MusicRoundButton(
                 icon = Icons.Default.Settings,
                 label = stringResource(R.string.music_settings_screen_title),
-                modifier = gear.modifier,
-                onClick = gear.onClick
+                onClick = onOpenSettings
             )
         } } }
     }
+    var topButtonsAt by remember { mutableStateOf(Rect.Zero) }
+    settings?.invoke(MenuBar(topButtonsAt, topButtons))
 
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint, song?.thumbnailUrl)
@@ -307,7 +315,7 @@ internal fun MusicNowPlayingScreen(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(end = 8.dp)
                 )
-                topButtons()
+                Box(Modifier.onGloballyPositioned { topButtonsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { topButtons() }
             }
 
             Spacer(Modifier.height(10.dp))
