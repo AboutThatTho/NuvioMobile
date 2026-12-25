@@ -226,7 +226,8 @@ internal fun MetaDetailsContent(
     onNavigateToCastDetail: (personId: Int, personName: String, preferCrew: Boolean) -> Unit = { _, _, _ -> },
     onNavigateToTmdbEntityBrowse: (entityKind: String, entityId: Int, entityName: String, sourceType: String) -> Unit = { _, _, _, _ -> },
     onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit = { _, _, _ -> },
-    onPosterLongPress: (MetaPreview) -> Unit = {}
+    onPosterLongPress: (MetaPreview) -> Unit = {},
+    onScrolledPastHero: (Boolean) -> Unit = {}
 ) {
     val playbackAvailability = LocalPlaybackAvailability.current
     val canLoadMoreComments = commentsCurrentPage in 1 until commentsPageCount
@@ -866,6 +867,7 @@ internal fun MetaDetailsContent(
             (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset > 200)
         }
     }
+    LaunchedEffect(isScrolledPastHero) { onScrolledPastHero(isScrolledPastHero) }
 
     val belowHeroAlpha = animateFloatAsState(
         targetValue = if (isTrailerPlaying) 0f else 1f,
@@ -1413,6 +1415,7 @@ internal fun MetaDetailsContent(
             onTrailerProgressChanged = onTrailerProgressChanged,
             onTrailerEnded = onTrailerEnded,
             isScrolledPastHero = isScrolledPastHero,
+            pageScroll = { if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else backdropHeightPx },
             leftGradient = leftGradientBitmap,
             bottomGradient = bottomGradientBitmap,
         )

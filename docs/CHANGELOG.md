@@ -26,6 +26,9 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: Discover has no Back arrow at the top any more, so its picture reaches the top of the screen. Swipe back to leave it.
 - Phones, and tablets held upright: Discover's picture shows its subject at the top of the page, with the title and buttons under it instead of over it.
 - Phones, and tablets held upright: Your Taste shows its picture at the top, with your picks and Your Stats at the bottom of the page.
+- Phones, and tablets held upright: a title's page shows the main part of its picture across the top, with the name at its foot and everything else on the plain page below.
+- Phones, and tablets held upright: a title's buttons sit in even, centered rows, and its year, country and ratings go on to a second line instead of running off the screen.
+- Phones, and tablets held upright: the Back arrow on a title's page no longer covers the text when you scroll down.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.

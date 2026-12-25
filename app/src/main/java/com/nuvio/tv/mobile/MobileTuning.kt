@@ -149,8 +149,7 @@ fun MobileWrapRow(
     }
 }
 
-/** The detail page's buttons: a Row on a TV; on a phone they wrap, so Play can take a whole line and the rest sit below. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** The detail page's buttons: a Row on a TV; on a phone Play takes a whole line and the rest sit centred below, on lines of about as many each. */
 @Composable
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
@@ -159,11 +158,24 @@ fun MobileActionRow(
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
-        androidx.compose.foundation.layout.FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-        ) { content() }
+        androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+            val gap = 10.dp.roundToPx()
+            val placed = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+            val rest = placed.drop(1)
+            fun width(line: List<androidx.compose.ui.layout.Placeable>) = line.sumOf { it.width } + gap * (line.size - 1)
+            val lines = placed.take(1).map { listOf(it) } + (1..rest.size).map { count -> rest.chunked((rest.size + count - 1) / count) }
+                .firstOrNull { split -> split.all { width(it) <= constraints.maxWidth } }.orEmpty()
+            val height = lines.sumOf { line -> line.maxOf { it.height } } + gap * (lines.size - 1).coerceAtLeast(0)
+            layout(constraints.maxWidth, height) {
+                var y = 0
+                lines.forEach { line ->
+                    val tall = line.maxOf { it.height }
+                    var x = (constraints.maxWidth - width(line)) / 2
+                    line.forEach { it.placeRelative(x, y + (tall - it.height) / 2); x += it.width + gap }
+                    y += tall + gap
+                }
+            }
+        }
     } else {
         androidx.compose.foundation.layout.Row(
             modifier = tvModifier,

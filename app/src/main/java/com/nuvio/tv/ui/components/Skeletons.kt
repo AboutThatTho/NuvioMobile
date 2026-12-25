@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.mobile.MOBILE_DETAIL_NAME_ROOM
+import com.nuvio.tv.mobile.mobileDetailPictureHeight
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.faded
 import androidx.compose.runtime.mutableFloatStateOf
 import com.nuvio.tv.core.performance.PerformanceMode
@@ -124,7 +128,7 @@ fun MetaDetailsSkeleton(backdropAware: Boolean = false) {
             .fillMaxSize()
             .background(if (backdropAware) Color.Transparent else NuvioTheme.colors.Background)
     ) {
-        if (backdropAware) {
+        if (backdropAware && !rememberIsMobileView()) { // An upright phone has its page's own shading
             BackdropLoadingScrim()
         }
 
@@ -218,17 +222,20 @@ private fun BackdropLoadingScrim() {
 
 @Composable
 private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
+    val upright = rememberIsMobileView()
+    val side = mobileDp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(540.dp),
+            .then(if (upright) Modifier.padding(top = mobileDetailPictureHeight() - MOBILE_DETAIL_NAME_ROOM) else Modifier.height(540.dp)),
         verticalArrangement = Arrangement.Bottom
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg),
-            verticalArrangement = Arrangement.Bottom
+                .padding(start = side, end = side, bottom = NuvioTheme.spacing.lg),
+            verticalArrangement = Arrangement.Bottom,
+            horizontalAlignment = if (upright) Alignment.CenterHorizontally else Alignment.Start
         ) {
             ShimmerBar(
                 width = 0.4f,
