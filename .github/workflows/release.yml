@@ -189,9 +189,16 @@ jobs:
         run: |
           if [ -z "$LIVETV_APP_KEY" ]; then echo "::warning::No LIVETV_APP_KEY secret: this build reads the public sports files."; fi
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx14336m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.compiler.execution.strategy=in-process \
-            -PlivetvBuildNumber=${{ github.run_number }} \
-            -PlivetvVersionName=${{ inputs.version }}
+          # Two runs, so the compiler's memory is given back before R8 shrinks the app: together they need more than the machine has.
+          build() {
+            ./gradlew --console=plain "$@" --stacktrace --no-daemon --build-cache \
+              -Dorg.gradle.jvmargs="-Xmx11g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+              -Pkotlin.compiler.execution.strategy=in-process \
+              -PlivetvBuildNumber=${{ github.run_number }} \
+              -PlivetvVersionName=${{ inputs.version }}
+          }
+          build --max-workers=2 :app:transformFullReleaseClassesWithAsm :app:mergeFullReleaseJavaResource :app:lintVitalFullRelease
+          build --max-workers=1 :app:assembleFullRelease
 
       # Users on 1.1.x can only update in place if this APK is signed with the same key.
       - name: Check the signing certificate matches 1.1.x
