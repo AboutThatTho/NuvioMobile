@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.util.spokenButton
@@ -26,13 +27,17 @@ import com.nuvio.tv.ui.util.spokenButton
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
-/** Home's title logo: big on the upright phone, small on one held sideways, where the TV's ran off the top. */
+/** Home's title logo: small on a phone held sideways, where the TV's ran off the top. Upright it is [MobileHomeHero]'s. */
 @Composable
-fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsMobileView()) 130.dp else if (rememberIsCompact()) 64.dp else tv
+fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsCompact()) 64.dp else tv
 
-/** Home on a phone: the share of the screen height the rows get (two rows show under the hero picture). */
+/** Home on a phone: the share of the screen height the rows get. Two rows show under the hero, one on a short phone, where the hero needs the room. */
 @Composable
-fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.475f else tv
+fun mobileHomeRowsFraction(tv: Float): Float =
+    if (rememberIsMobileView()) minOf(0.475f, 1f - MIN_HERO_DP / LocalConfiguration.current.screenHeightDp).coerceAtLeast(0.3f) else tv
+
+/** [MobileHomeHero]'s text and button take about 270 dp; the rest is picture. */
+private const val MIN_HERO_DP = 420f
 
 /**
  * A finger tap on a TV card. The TV cards act on D-pad select and accessibility clicks only, so on a phone a tap did

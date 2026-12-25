@@ -18,7 +18,11 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileFullscreen.kt` | Players sideways, and the cover that hides the app while the phone turns back (`MobileOrientationHold`, `MobileRotationCover`) |
 | `MobileHold.kt` | `mobileHold`: press and hold on a card whose menu only answered the remote's OK key |
 | `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), a page's top row starts beside it (`besideMenuPill`) or the page below it (`underMenuPill`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
-| `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero; `rememberTouchHome`: Home's hero and rows scroll as one page |
+| `MobileHomeHero.kt` | `MobileHomeHero`: the top of Home upright, a layout of its own (picture, text, View Details, dots). What it shows comes from `PhoneHero` in `ui/screens/home/PhoneHero.kt` |
+| `MobileHeroTurn.kt` | Which title that hero shows (`MobileHeroTurn`), and turning it as a finger drags (`mobileHeroDrag`) |
+| `BackdropFocus.kt` | Finds the subject of a wide picture, so an upright phone shows that part of it (`rememberBackdropFocusState`, `focusedAlignment`) |
+| `MobileHomeRows.kt` | The ">" at the end of a row's title line (`MobileRowArrow`); a collection page's top (`MobileFolderHeader`) |
+| `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero (sideways); `rememberTouchHome`: Home's hero and rows scroll as one page |
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
 | `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows |
@@ -34,6 +38,23 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
 
 New phone code goes here. A file outside this package gets one line that calls in.
+
+## Which layout a screen gets
+
+One app, three layouts. Only `MobileMode.kt` decides which, so no screen works it out from sizes itself:
+
+| Held | Ask | Layout |
+|---|---|---|
+| Phone or tablet, upright | `rememberIsMobileView()` | The phone's |
+| Tablet, sideways | neither | The TV's sizes, with touch (`rememberIsPhoneDevice()`) |
+| Phone, sideways | `rememberIsCompact()` for sizes | The TV's, smaller, with touch |
+| TV | none of them | The TV's |
+
+- A page that differs a lot upright gets a composable of its own here (`MobileHomeHero`), chosen by one `if` where the
+  page is drawn. Don't put a phone `if` on every alignment and size inside the TV's composable.
+- What the layouts show is worked out once, outside them (a view model, or plain functions such as `phoneHeroTitles`),
+  and handed to each as finished values. A layout only draws and reports taps.
+- Never change the TV's or a sideways tablet's look while fixing the phone's: render both after.
 
 ## Hooks in other files (keep each one line)
 
@@ -54,7 +75,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/settings/SettingsScrollIndicators.kt` | The horizontal scroll arrows over the tab rail are not drawn in the mobile view |
 | `ui/screens/profile/ProfileSelectionScreen.kt`, `ProfileSelectionGrid.kt`, `ProfileSelectionEditor.kt`, `ProfileSelectionPin.kt` | `mobileTitleLineHeight` on the "Who's watching?" title so it does not overlap when it wraps; `MobileWrapRow` in place of the tiles' `Row` so all profiles and the + tile show (two per line) |
 | `ui/screens/account/AccountSettingsContent.kt` | `mobileDp` narrows the name columns of the sync overview so the stat labels fit; labels never wrap |
-| `ui/screens/home/ModernHomeContent.kt` (hero) | phone: full-width hero picture, rows pushed down, `MobileHomeHeroActions` (View Details, page dots) from `mobile/MobileHomeHero.kt` |
+| `ui/screens/home/ModernHomeContent.kt` (hero) | Upright: `PhoneHero` in place of the TV's hero, and the rows pushed down under it |
 | `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt` | `mobileTap` on the Play button and the action icon buttons (library, notify, watched, trailer, shuffle); `RatingActionButton.kt` the same for the rate button |
@@ -68,7 +89,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `MainActivity.kt` (third hook) | `LocalLandscapePosterMode` is forced off on the phone, so posters are always vertical |
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
 | `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |
-| `ui/screens/home/ModernHomeContent.kt` (hero) | phone: full-width hero picture, rows pushed down, `MobileHomeHeroActions` (View Details, page dots) from `mobile/MobileHomeHero.kt` |
 | `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt`, `MetaDetailsScreen.kt` | phone detail page: tall picture, centred logo and genres, full-width Play (`MobileActionRow`), meta line before the description, back arrow (`MobileBackArrow`) |
@@ -79,8 +99,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 
 `grep -rn "tv.mobile" app/src --include=*.kt` lists every place outside this package that calls in.
 | `ui/screens/home/ModernHomeRowsList.kt` | No blank scroll past the last row on a phone (`contentPadding` bottom) |
-| `ui/screens/home/ModernHomeHero.kt` | Phone hero: centred logo and meta, bigger logo, no description |
-| `ui/screens/home/ModernHomeContent.kt` | Phone hero is static: first catalog row's first title; full-width centred text; asks for its artwork once |
 | `ui/screens/collection/FolderDetailScreen.kt` | Back arrow over the collection page on a phone (Modern layout) |
 | `livetv/sports/SportsScreen.kt`, `SportsHub.kt`, `SportsGamePage.kt` | Phone: Follow Teams in the scrolling chip bar, player stacked under the bars, no Multiview chip |
 | `livetv/sports/SportsMyTeams.kt` | Phone: player sits under the hero card at full width |

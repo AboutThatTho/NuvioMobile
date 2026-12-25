@@ -664,9 +664,9 @@ private fun HeroTitleContent(
     }
 
     Column(
-        modifier = (if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier).then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxWidth() else Modifier), // Fork
+        modifier = if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier,
         verticalArrangement = Arrangement.spacedBy(titleSpacing),
-        horizontalAlignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterHorizontally else Alignment.Start // Centred hero on a phone
+        horizontalAlignment = Alignment.Start
     ) {
         var logoLoadFailed by remember(preview.logo) { mutableStateOf(false) }
         val showLogo = !preview.logo.isNullOrBlank() && !logoLoadFailed
@@ -677,10 +677,10 @@ private fun HeroTitleContent(
                 onError = { logoLoadFailed = true },
                 modifier = Modifier
                     .height(com.nuvio.tv.mobile.mobileHeroLogoHeight(100.dp)) // Its own size on a phone
-                    .widthIn(min = 100.dp, max = com.nuvio.tv.mobile.mobileDp(220.dp, 300.dp))
+                    .widthIn(min = 100.dp, max = 220.dp)
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
-                alignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.Center else Alignment.CenterStart
+                alignment = Alignment.CenterStart
             )
         } else if (preview.title.isNotBlank()) {
             NuvioFastText(
@@ -717,11 +717,10 @@ private fun HeroTitleContent(
         val hasImdbRatingForLayout = !preview.imdbText.isNullOrBlank()
         val hasMdbListRatings = mdbListShowOnHero && preview.mdbListRatings != null && !preview.mdbListRatings.isEmpty()
         // When MDBList ratings are shown, don't reserve space for standalone IMDb badge.
-        val phoneImdbLine = com.nuvio.tv.mobile.rememberIsMobileView() // On a phone the rating sits on its own line, like Nuvio
-        val reserveImdbInPrimary = !phoneImdbLine && !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
+        val reserveImdbInPrimary = !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
         val reserveImdbInPrimaryWithHighlight = reserveImdbInPrimary && secondaryHighlightText == null
         val reserveImdbInSecondary = !hasMdbListRatings && hasImdbRatingForLayout &&
-            (phoneImdbLine || preview.isSeries || hasSecondaryBadge || secondaryHighlightText != null)
+            (preview.isSeries || hasSecondaryBadge || secondaryHighlightText != null)
         val showImdbInPrimaryWithHighlight = showImdbRatings && reserveImdbInPrimaryWithHighlight
         val showImdbInSecondary = showImdbRatings && reserveImdbInSecondary
 
@@ -730,7 +729,7 @@ private fun HeroTitleContent(
                 .fillMaxWidth()
                 .graphicsLayer { alpha = metaAlpha },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = if (com.nuvio.tv.mobile.rememberIsMobileView()) Arrangement.spacedBy(metaSpacing, Alignment.CenterHorizontally) else Arrangement.spacedBy(metaSpacing)
+            horizontalArrangement = Arrangement.spacedBy(metaSpacing)
         ) {
             val leadingMetaText = remember(preview.contentTypeText, preview.genres, context) {
                 buildList {
@@ -814,7 +813,7 @@ private fun HeroTitleContent(
                     .fillMaxWidth()
                     .graphicsLayer { alpha = metaAlpha },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = if (com.nuvio.tv.mobile.rememberIsMobileView()) Arrangement.spacedBy(metaSpacing, Alignment.CenterHorizontally) else Arrangement.spacedBy(metaSpacing)
+                horizontalArrangement = Arrangement.spacedBy(metaSpacing)
             ) {
                 val semiBoldLabelMedium = remember(labelMedium) { labelMedium.copy(fontWeight = FontWeight.SemiBold) }
         secondaryHighlightText?.let { text ->
@@ -893,7 +892,7 @@ private fun HeroTitleContent(
             HeroLogoRow(preview.logos, metaScale, Modifier.graphicsLayer { alpha = metaAlpha })
         }
 
-        preview.description?.takeIf { it.isNotBlank() && !com.nuvio.tv.mobile.MobileMode.scaffoldShown }?.let { description -> // No description on the phone hero
+        preview.description?.takeIf { it.isNotBlank() }?.let { description ->
             val descriptionStyle = remember(description, scaledDescriptionStyle) {
                 scaledDescriptionStyle.copy(textDirection = description.contentTextDirection())
             }
@@ -911,7 +910,7 @@ private fun HeroTitleContent(
 }
 
 @Composable
-private fun HeroImdbMeta(
+internal fun HeroImdbMeta(
     imdbText: String,
     textStyle: androidx.compose.ui.text.TextStyle,
     textColor: Color,

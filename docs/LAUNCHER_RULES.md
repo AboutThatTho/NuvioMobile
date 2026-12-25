@@ -32,6 +32,7 @@ Demand, Recordings, Downloads and Calendar use their redesigned pages (`Mui*.kt`
 | Gradle values | `launcher.gradle` (see section 2) |
 | Tests | Next to the code they test |
 | A file on the way to Home or used while it's open | Add its class pattern to `app/src/main/baselineProfiles/launcher-baseline-prof.txt`, so it's compiled at install |
+| How a page looks on a phone or an upright tablet | `mobile/`: a layout of its own where it differs a lot. Which layout a screen gets is decided only in `mobile/MobileMode.kt`; what a page shows is worked out outside the layouts, once for all of them (`mobile/README.md`, "Which layout a screen gets") |
 | A timer or refresh loop | Wait on `LauncherInFront.await()` each round, so it stops while another app is in front |
 
 ## 2. Manifest and Gradle

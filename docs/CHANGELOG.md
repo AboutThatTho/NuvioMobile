@@ -20,6 +20,9 @@ Everything since 1.3.0-beta.1.
 - Button Mapper: holding Home shows Quick Settings as its default.
 - Keep Videos Playing When You Back Out moved from Music's settings to nuTube's.
 - Player: closing a video while Parallel Connections is still downloading frees all its memory.
+- Phones, and tablets held upright: Home's carousel shows the main part of the picture instead of a zoomed-in corner, and the picture ends where the rows start.
+- Phones, and tablets held upright: the carousel's text is centered and easy to read on bright pictures, and it follows your finger as you swipe.
+- Phones, and tablets held upright: the arrow that opens a whole row is at the right edge, and rows no longer go dark at the side.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
