@@ -43,9 +43,12 @@ import com.nuvio.tv.ui.util.spokenHeading
  * shows when it has nothing, the look of a text box and of a list's row, and the heading of a page's section. The loading spinner is LoadingIndicator.
  */
 
-/** An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch). */
+/**
+ * An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
+ * [ink]: the knob's colour; in a button, which can turn white when highlighted, the colour of its text.
+ */
 @Composable
-fun NuvioSwitch(on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun NuvioSwitch(on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, ink: Color = Color.White) { // theme-check: ok: the switch's knob
     val part = if (enabled) 1f else OFF_PART
     val soft = settingsRowsAreSoft()
     val accent = NuvioTheme.colors.Secondary
@@ -54,7 +57,7 @@ fun NuvioSwitch(on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = t
         on -> accent.copy(alpha = 0.35f * part)
         else -> NuvioTheme.colors.Border.faded(part)
     }
-    val knob = if (soft && on) NuvioTheme.colors.OnSecondary.copy(alpha = part) else Color.White.copy(alpha = part) // theme-check: ok: the switch's knob
+    val knob = if (soft && on) NuvioTheme.colors.OnSecondary.copy(alpha = part) else ink.copy(alpha = part)
     Box(
         modifier
             .width(46.dp).height(NuvioTheme.spacing.xl)

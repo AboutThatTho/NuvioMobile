@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -698,7 +698,7 @@ fun OnDemandHomeScreen(
             }
             KindTab(stringResource(R.string.iptv_od_downloads), selected = false, modifier = Modifier.focusRequester(downloadsFocus), onClick = openDownloads)
             TopButton(Icons.Default.Search, stringResource(R.string.nav_search), Modifier.focusRequester(searchFocus), onClick = openSearch)
-            TopButton(Icons.Default.Tune, stringResource(R.string.mui_od_settings), gear.modifier, onClick = gear.onClick)
+            TopButton(Icons.Default.Settings, stringResource(R.string.mui_od_settings), gear.modifier, onClick = gear.onClick)
         }
     }
 
@@ -841,7 +841,7 @@ object OnDemandHomeTab {
 /** "Tidy View" with a small on/off switch: Trending rows and Genres / Directors instead of the groups. */
 @Composable
 private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = com.nuvio.tv.ui.components.NuvioActionButton(
-    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { com.nuvio.tv.ui.components.NuvioSwitch(on) }
+    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { com.nuvio.tv.ui.components.NuvioSwitch(on, ink = androidx.tv.material3.LocalContentColor.current) }
 )
 
 /** Movies, Series or Downloads: Nuvio's tab (ui/components/NuvioTabs.kt). */

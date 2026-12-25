@@ -48,6 +48,7 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: Cloud Library's Refresh is an icon, so the Downloads button beside it fits.
 - Phones, and tablets held upright: the message about a playlist or guide that couldn't update fits the screen.
 - Phones, and tablets held upright: Discover's tabs are easier to read over a bright picture.
+- On Demand: the Tidy View switch stays easy to see when it is highlighted, and the settings button is a gear like everywhere else.
 - Phones and tablets: the title and buttons over a Short are easier to read on a bright video.
 - Themes you add on one device are kept when another device on the same profile has themes of its own.
 - nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
