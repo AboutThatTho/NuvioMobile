@@ -203,6 +203,7 @@
     <string name="nutube_code_hint">"Vai receber um código para introduzir em %1$s."</string>
     <string name="nutube_scan_code_hint">"Leia com o telemóvel ou visite %1$s e escreva este código:"</string>
     <string name="nutube_phone_code_hint">"Visite %1$s num telemóvel ou computador e escreva este código:"</string>
+    <string name="nutube_phone_code_copied">O código está copiado. Cole-o na página do %1$s e aprove. Volta aqui quando terminar.</string>
     <string name="nutube_delete_video_confirm">"Apagar \"%1$s\" da sua conta YouTube? Não é possível anular."</string>
     <string name="nutube_chapters_recommendations">"Capítulos e mais vídeos"</string>
     <string name="nutube_save_to_playlist">"Guardar numa playlist"</string>

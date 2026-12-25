@@ -205,6 +205,7 @@
     <string name="nutube_code_hint">"你将获得一个代码，在 %1$s 输入。"</string>
     <string name="nutube_scan_code_hint">"用手机扫描，或访问 %1$s 并输入此代码："</string>
     <string name="nutube_phone_code_hint">"在手机或电脑上访问 %1$s 并输入此代码："</string>
+    <string name="nutube_phone_code_copied">代码已复制。请在 %1$s 页面粘贴并批准，完成后会回到这里。</string>
     <string name="nutube_delete_video_confirm">"从你的 YouTube 账户删除“%1$s”？此操作无法撤销。"</string>
     <string name="nutube_chapters_recommendations">"章节和更多视频"</string>
     <string name="nutube_save_to_playlist">"保存到播放列表"</string>

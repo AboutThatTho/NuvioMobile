@@ -203,6 +203,7 @@
     <string name="nutube_code_hint">"Vei primi un cod de introdus la %1$s."</string>
     <string name="nutube_scan_code_hint">"Scanează cu telefonul sau accesează %1$s și scrie acest cod:"</string>
     <string name="nutube_phone_code_hint">"Accesează %1$s pe telefon sau computer și scrie acest cod:"</string>
+    <string name="nutube_phone_code_copied">Codul este copiat. Lipește-l pe pagina %1$s și aprobă. Revii aici când s-a terminat.</string>
     <string name="nutube_delete_video_confirm">"Ștergi \"%1$s\" din contul tău YouTube? Acțiunea nu poate fi anulată."</string>
     <string name="nutube_chapters_recommendations">"Capitole și alte videoclipuri"</string>
     <string name="nutube_save_to_playlist">"Salvează într-un playlist"</string>

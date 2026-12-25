@@ -65,6 +65,7 @@
     <string name="nutube_code_hint">Je krijgt een code die je moet invoeren op %1$s.</string>
     <string name="nutube_scan_code_hint">Scan de code met je telefoon, of ga naar %1$s en voer in:</string>
     <string name="nutube_phone_code_hint">Ga op je telefoon of computer naar %1$s en voer het volgende in:</string>
+    <string name="nutube_phone_code_copied">De code is gekopieerd. Plak hem op de pagina van %1$s en keur het goed. Daarna kom je hier terug.</string>
     <string name="nutube_delete_video_confirm">"%1$s" verwijderen uit uw YouTube-account? Dit kan niet ongedaan worden gemaakt.</string>
     <string name="nutube_chapters_recommendations">Hoofdstukken &amp; aanbevelingen</string>
     <string name="nutube_save_to_playlist">Opslaan in afspeellijst</string>

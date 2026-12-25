@@ -204,6 +204,7 @@
     <string name="nutube_code_hint">"Gausite kodą, kurį reikės įvesti %1$s."</string>
     <string name="nutube_scan_code_hint">"Nuskaitykite telefonu arba apsilankykite %1$s ir įveskite šį kodą:"</string>
     <string name="nutube_phone_code_hint">"Telefone ar kompiuteryje apsilankykite %1$s ir įveskite šį kodą:"</string>
+    <string name="nutube_phone_code_copied">Kodas nukopijuotas. Įklijuokite jį %1$s puslapyje ir patvirtinkite. Baigę grįšite čia.</string>
     <string name="nutube_delete_video_confirm">"Ištrinti „%1$s“ iš jūsų „YouTube“ paskyros? To anuliuoti negalima."</string>
     <string name="nutube_chapters_recommendations">"Skyriai ir daugiau įrašų"</string>
     <string name="nutube_save_to_playlist">"Įrašyti į grojaraštį"</string>

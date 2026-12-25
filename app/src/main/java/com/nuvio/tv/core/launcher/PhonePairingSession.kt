@@ -133,8 +133,8 @@ internal class PhonePairingSession(
         fun notifications() = com.nuvio.tv.core.notification.LauncherNotificationListenerService.isAccessGranted(appContext)
         kotlinx.coroutines.withTimeoutOrNull(VERIFY_MS) { while (!home() || !notifications()) delay(500) }
         if (!home()) return State.Failed("The TV was reached, but Home still opens its own launcher.")
-        val message = if (notifications()) "Press Home on your remote."
-        else "One step left. It's on your TV."
+        val message = if (notifications()) "Press Home on your remote to try it."
+        else "Home is ready. Notifications didn't switch on: the TV shows that step next."
         return State.Done(listOf(message, checks).filter { it.isNotEmpty() }.joinToString("\n\n"), incomplete = !notifications())
     }
 

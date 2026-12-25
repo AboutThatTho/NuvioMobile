@@ -72,6 +72,7 @@
     <string name="nutube_code_hint">You\'ll get a code to enter at %1$s.</string>
     <string name="nutube_scan_code_hint">Scan with your phone, or visit %1$s and type this code:</string>
     <string name="nutube_phone_code_hint">Visit %1$s on a phone or computer and type this code:</string>
+    <string name="nutube_phone_code_copied">The code is copied. Paste it on %1$s\'s page and approve it. You come back here when it\'s done.</string>
     <string name="nutube_delete_video_confirm">Delete "%1$s" from your YouTube account? This can\'t be undone.</string>
     <string name="nutube_chapters_recommendations">Chapters and more videos</string>
     <string name="nutube_save_to_playlist">Save to a playlist</string>

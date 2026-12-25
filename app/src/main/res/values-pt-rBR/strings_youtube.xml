@@ -276,6 +276,7 @@
     <string name="nutube_nothing_here_sub">"O YouTube devolveu uma página vazia. Geralmente funciona na segunda tentativa."</string>
     <string name="nutube_scan_code_hint">"Escaneie com o celular, ou acesse %1$s e digite este código:"</string>
     <string name="nutube_phone_code_hint">"Acesse %1$s em um celular ou computador e digite este código:"</string>
+    <string name="nutube_phone_code_copied">O código foi copiado. Cole na página do %1$s e aprove. Você volta para cá quando terminar.</string>
     <string name="nutube_delete_video_confirm">"Excluir \"%1$s\" da sua conta do YouTube? Não dá para desfazer."</string>
     <string name="nutube_sign_in_like_comments">"Vincule uma conta do YouTube nas configurações do nuTube para curtir comentários."</string>
     <string name="nutube_sign_in_first">"Primeiro vincule uma conta do YouTube nas configurações do nuTube."</string>

@@ -204,6 +204,7 @@
     <string name="nutube_code_hint">"Ще получите код, който да въведете на %1$s."</string>
     <string name="nutube_scan_code_hint">"Сканирайте с телефона или отворете %1$s и въведете този код:"</string>
     <string name="nutube_phone_code_hint">"Отворете %1$s на телефон или компютър и въведете този код:"</string>
+    <string name="nutube_phone_code_copied">Кодът е копиран. Поставете го в страницата на %1$s и одобрете. Ще се върнете тук, когато приключи.</string>
     <string name="nutube_delete_video_confirm">"Да се изтрие ли \"%1$s\" от профила ви в YouTube? Това не може да се отмени."</string>
     <string name="nutube_chapters_recommendations">"Глави и още видеа"</string>
     <string name="nutube_save_to_playlist">"Запазване в плейлист"</string>

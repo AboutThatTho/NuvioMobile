@@ -213,6 +213,7 @@
     <string name="nutube_code_hint">"आपको %1$s पर डालने के लिए कोड मिलेगा।"</string>
     <string name="nutube_scan_code_hint">"फ़ोन से स्कैन करें, या %1$s पर जाकर यह कोड लिखें:"</string>
     <string name="nutube_phone_code_hint">"फ़ोन या कंप्यूटर पर %1$s पर जाएँ और यह कोड लिखें:"</string>
+    <string name="nutube_phone_code_copied">कोड कॉपी हो गया है। इसे %1$s के पेज पर पेस्ट करके मंज़ूरी दें। पूरा होने पर आप यहाँ लौट आएँगे।</string>
     <string name="nutube_delete_video_confirm">"अपने YouTube अकाउंट से \"%1$s\" मिटाएँ? इसे वापस नहीं किया जा सकता।"</string>
     <string name="nutube_chapters_recommendations">"चैप्टर और अन्य वीडियो"</string>
     <string name="nutube_related_videos">"मिलते-जुलते वीडियो"</string>

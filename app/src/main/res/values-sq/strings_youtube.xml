@@ -203,6 +203,7 @@
     <string name="nutube_code_hint">"Do të marrësh një kod për ta futur te %1$s."</string>
     <string name="nutube_scan_code_hint">"Skano me telefon, ose hap %1$s dhe shkruaj këtë kod:"</string>
     <string name="nutube_phone_code_hint">"Hap %1$s në telefon ose kompjuter dhe shkruaj këtë kod:"</string>
+    <string name="nutube_phone_code_copied">Kodi u kopjua. Ngjite në faqen e %1$s dhe miratoje. Do të kthehesh këtu kur të përfundojë.</string>
     <string name="nutube_delete_video_confirm">"Të fshihet \"%1$s\" nga llogaria jote YouTube? Kjo nuk mund të zhbëhet."</string>
     <string name="nutube_chapters_recommendations">"Kapitujt dhe video të tjera"</string>
     <string name="nutube_save_to_playlist">"Ruaj në listë"</string>
