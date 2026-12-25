@@ -213,6 +213,7 @@
     <string name="nutube_code_hint">"%1$s இல் உள்ளிட வேண்டிய குறியீடு கிடைக்கும்."</string>
     <string name="nutube_scan_code_hint">"ஃபோனால் ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று இந்தக் குறியீட்டைத் தட்டச்சு செய்யவும்:"</string>
     <string name="nutube_phone_code_hint">"ஃபோன் அல்லது கணினியில் %1$s க்குச் சென்று இந்தக் குறியீட்டைத் தட்டச்சு செய்யவும்:"</string>
+    <string name="nutube_phone_code_copied">குறியீடு நகலெடுக்கப்பட்டது. அதை %1$s பக்கத்தில் ஒட்டி அனுமதியுங்கள். முடிந்ததும் இங்கே திரும்புவீர்கள்.</string>
     <string name="nutube_delete_video_confirm">"\"%1$s\" ஐ உங்கள் YouTube கணக்கிலிருந்து நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது."</string>
     <string name="nutube_chapters_recommendations">"அத்தியாயங்கள், மேலும் வீடியோக்கள்"</string>
     <string name="nutube_related_videos">"தொடர்புடைய வீடியோக்கள்"</string>

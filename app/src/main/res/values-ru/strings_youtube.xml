@@ -65,6 +65,7 @@
     <string name="nutube_code_hint">Вы получите код для входа в %1$s.</string>
     <string name="nutube_scan_code_hint">Отсканируйте код с помощью телефона или перейдите в %1$s и введите:</string>
     <string name="nutube_phone_code_hint">На телефоне или компьютере перейдите в раздел %1$s и введите:</string>
+    <string name="nutube_phone_code_copied">Код скопирован. Вставьте его на странице %1$s и подтвердите. После этого вы вернётесь сюда.</string>
     <string name="nutube_delete_video_confirm">Удалить «%1$s» из своей учетной записи YouTube? Это невозможно отменить.</string>
     <string name="nutube_chapters_recommendations">Главы и рекомендации</string>
     <string name="nutube_save_to_playlist">Сохранить в плейлист</string>

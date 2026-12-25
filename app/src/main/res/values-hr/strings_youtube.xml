@@ -202,6 +202,7 @@
     <string name="nutube_code_hint">"Dobit ćeš kod koji upisuješ na %1$s."</string>
     <string name="nutube_scan_code_hint">"Skeniraj mobitelom ili posjeti %1$s i upiši ovaj kod:"</string>
     <string name="nutube_phone_code_hint">"Posjeti %1$s na mobitelu ili računalu i upiši ovaj kod:"</string>
+    <string name="nutube_phone_code_copied">Kod je kopiran. Zalijepi ga na stranici %1$s i odobri. Vratit ćeš se ovdje kad završi.</string>
     <string name="nutube_delete_video_confirm">"Izbrisati „%1$s“ s tvog YouTube računa? To se ne može poništiti."</string>
     <string name="nutube_chapters_recommendations">"Poglavlja i još videozapisa"</string>
     <string name="nutube_save_to_playlist">"Spremi na popis"</string>

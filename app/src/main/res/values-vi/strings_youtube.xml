@@ -203,6 +203,7 @@
     <string name="nutube_code_hint">"Bạn sẽ nhận được mã để nhập tại %1$s."</string>
     <string name="nutube_scan_code_hint">"Quét bằng điện thoại, hoặc truy cập %1$s và nhập mã này:"</string>
     <string name="nutube_phone_code_hint">"Truy cập %1$s trên điện thoại hoặc máy tính và nhập mã này:"</string>
+    <string name="nutube_phone_code_copied">Đã sao chép mã. Dán mã vào trang của %1$s rồi chấp thuận. Bạn sẽ quay lại đây khi hoàn tất.</string>
     <string name="nutube_delete_video_confirm">"Xóa \"%1$s\" khỏi tài khoản YouTube của bạn? Không thể hoàn tác."</string>
     <string name="nutube_chapters_recommendations">"Các phần và video khác"</string>
     <string name="nutube_save_to_playlist">"Lưu vào danh sách phát"</string>

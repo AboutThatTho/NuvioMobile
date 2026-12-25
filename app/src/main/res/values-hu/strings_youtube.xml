@@ -204,6 +204,7 @@
     <string name="nutube_code_hint">"Kapsz egy kódot, amelyet itt kell beírnod: %1$s."</string>
     <string name="nutube_scan_code_hint">"Olvasd be telefonnal, vagy nyisd meg a(z) %1$s címet, és írd be ezt a kódot:"</string>
     <string name="nutube_phone_code_hint">"Nyisd meg a(z) %1$s címet telefonon vagy számítógépen, és írd be ezt a kódot:"</string>
+    <string name="nutube_phone_code_copied">A kód a vágólapon van. Illeszd be a(z) %1$s oldalán, és hagyd jóvá. Ha kész, ide térsz vissza.</string>
     <string name="nutube_delete_video_confirm">"Törlöd a(z) \"%1$s\" elemet a YouTube-fiókodból? Nem vonható vissza."</string>
     <string name="nutube_chapters_recommendations">"Fejezetek és további videók"</string>
     <string name="nutube_save_to_playlist">"Mentés lejátszási listára"</string>

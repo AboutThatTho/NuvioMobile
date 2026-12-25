@@ -65,6 +65,7 @@
     <string name="nutube_code_hint">سوف تحصل على رمز لإدخاله في %1$s.</string>
     <string name="nutube_scan_code_hint">امسح الرمز ضوئيًا بهاتفك، أو انتقل إلى %1$s وأدخل:</string>
     <string name="nutube_phone_code_hint">على هاتفك أو جهاز الكمبيوتر، انتقل إلى %1$s وأدخل:</string>
+    <string name="nutube_phone_code_copied">تم نسخ الرمز. الصقه في صفحة %1$s ثم وافق. ستعود إلى هنا عند الانتهاء.</string>
     <string name="nutube_delete_video_confirm">هل تريد حذف "%1$s" من حسابك في YouTube؟ لا يمكن التراجع عن هذا.</string>
     <string name="nutube_chapters_recommendations">الفصول والتوصيات</string>
     <string name="nutube_save_to_playlist">حفظ في قائمة التشغيل</string>
