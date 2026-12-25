@@ -143,7 +143,7 @@ internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>,
         scoreCheckpoint(l.id)
         sportsCatching { feeds.scoreboardDayRaw(l, d) }.onFailure { if (directWhy == null) directWhy = describe(it) }.getOrNull()
     } else emptyList()
-    val all = have + direct
+    val all = (have + direct).ifEmpty { feeds.spare.scoreboards(l.id, days, now, feeds::get) }
     if (all.isEmpty()) {
         val provider = SportsScoreProvider.forPath(l.espnPath).label
         val reason = directWhy ?: feeds.scoreboardRefusal(l, now)?.let { "HTTP $it" }

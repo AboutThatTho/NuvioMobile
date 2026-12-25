@@ -28,6 +28,9 @@ Everything since 1.3.0-beta.1.
 - nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
 - The marks for the playing source, episode and speed in the player use your accent color instead of gray.
 - Typing a profile name on the TV: the keyboard's right arrow moves within the name instead of jumping to the pictures.
+- Sports: when the usual sources for scores, team colors or wrestling can't be reached, the app now asks a spare of our own.
+- Sports: players and team colors show again for many teams.
+- On Demand: movies and shows are sorted into genres from a full genre list again.
 
 ## 1.3.0-beta.1
 

@@ -1,0 +1,41 @@
+name: Genre file
+
+# Makes On Demand's genre file from TMDB and puts it on the "data" branch, which holds nothing else.
+# The monthly run only happens once this file is on the default branch.
+on:
+  push:
+    branches: ["1.3.0"]
+    paths: ["backend/genres/**", ".github/workflows/genre-file.yml"]
+  schedule:
+    - cron: "17 4 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genre-file
+
+jobs:
+  make:
+    if: github.repository == 'Br0ck25/NuvioTVLauncher'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the file
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python3 backend/genres/genres.py "$RUNNER_TEMP/data/genres"
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add genres
+          git commit -q -m "Genre file"
+          # One commit, replaced each time, so old copies don't pile up in the repository.
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data

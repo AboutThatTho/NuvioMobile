@@ -89,12 +89,23 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BuiltInCatalogs.kt`: BuiltInCatalogProvider, BuiltInCatalogs, BuiltInCatalogsModule
 
+## tv/core/cloud
+
+- `AllDebridCloudLibraryProviderApi.kt`: AllDebridCloudLibraryProviderApi, toCloudFiles()
+- `RealDebridCloudLibraryProviderApi.kt`: RealDebridCloudLibraryProviderApi, cloudFiles(), cloudResult()
+
+## tv/core/debrid
+
+- `AllDebridSignIn.kt`: AllDebridSignIn
+- `RealDebridSignIn.kt`: DebridSignInEndedException, RealDebridSignIn
+
 ## tv/core/deeplink
 
 - `AreaLink.kt`: AreaLink
 
 ## tv/core/di
 
+- `CloudDebridModule.kt`: CloudDebridModule
 - `MusicGeminiModule.kt`: MusicGeminiModule
 
 ## tv/core/discover
@@ -310,7 +321,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/remote/api
 
+- `AllDebridApi.kt`: AllDebridApi
 - `DiscoverTmdbModels.kt`: DiscoverTitleFacts, DiscoverCollectionRef, DiscoverKeywordList
+- `RealDebridSignInApi.kt`: RealDebridSignInApi, RealDebridDeviceCodeDto, RealDebridClientDto, RealDebridTokenDto
+
+## tv/data/remote/dto
+
+- `AllDebridDto.kt`: AllDebridEnvelopeDto, AllDebridErrorDto, AllDebridPinDto, AllDebridPinCheckDto, AllDebridMagnetsDto, AllDebridMagnetDto, AllDebridFileDto, AllDebridLinksDto, AllDebridSavedLinkDto, AllDebridUnlockDto, +1
 
 ## tv/data/repository
 
@@ -484,6 +501,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/sports
 
 - `SportsBackdrop.kt`: SportsBackdropPainter, SportsBackdrop(), gameGlowColors(), SportsTableGlow
+- `SportsBackend.kt`: SportsBackend
 - `SportsChannelDialogs.kt`: FixChannelDialog(), ChannelLine(), EndedGameChannelsDialog(), ChannelPickerDialog()
 - `SportsFeedsEspn.kt`: parseIso(), hexColor(), team(), pickLogo(), parseTeams(), brandLogo(), parseSchedule(), parseScoreboard(), overallRecord(), offensiveTeam(), +1
 - `SportsFeedsFootball.kt`: safeFileId(), clubColor(), clubAbbr(), parseFootballIndex(), clubTeam(), parseFootballLeague(), tsdbSummary()
@@ -1122,6 +1140,10 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
 
+## app/src/test/java/com/nuvio/tv/core/cloud
+
+- `CloudDebridLibraryTest.kt`: CloudDebridLibraryTest
+
 ## app/src/test/java/com/nuvio/tv/core/deeplink
 
 - `AreaLinkTest.kt`: AreaLinkTest
@@ -1295,6 +1317,11 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/player
 
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+
+## app/src/test/java/com/nuvio/tv/livetv/sports
+
+- `SportsBackendTest.kt`: SportsBackendTest
+- `SportsSharedFilesTest.kt`: SportsSharedFilesTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
@@ -1856,19 +1883,16 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/cloud
 
-- `AllDebridCloudLibraryProviderApi.kt`: AllDebridCloudLibraryProviderApi, toCloudFiles()
 - `CloudLibraryModels.kt`: CloudLibraryItemType, CloudLibraryFile, CloudLibraryItem, CloudLibraryProviderState, CloudLibraryUiState, CloudLibraryPlaybackResult, CloudLibraryPlaybackInfo, CloudLibraryPlaybackContext, TorboxCloudLibraryPosterUrl, PremiumizeCloudLibraryPosterUrl, +1
 - `CloudLibraryPlaybackProgressStore.kt`: CloudLibraryFileProgress, CloudLibraryPlaybackProgressStore
 - `CloudLibraryPlaybackSessionStore.kt`: CloudLibraryPlaybackSessionStore
 - `CloudLibraryProviderApi.kt`: CloudLibraryProviderApi
 - `CloudLibraryRepository.kt`: CloudLibraryRepository
 - `PremiumizeCloudLibraryProviderApi.kt`: PremiumizeCloudLibraryProviderApi, premiumizeCloudItemsFromFiles()
-- `RealDebridCloudLibraryProviderApi.kt`: RealDebridCloudLibraryProviderApi, cloudFiles(), cloudResult()
 - `TorboxCloudLibraryProviderApi.kt`: TorboxCloudLibraryProviderApi, toCloudLibraryItem(), toCloudLibraryFile(), torboxRequestIdParameterName(), scalarString(), isPlayableCloudFile()
 
 ## tv/core/debrid
 
-- `AllDebridSignIn.kt`: AllDebridSignIn
 - `DebridDeviceAuth.kt`: DebridDeviceAuthorization, DebridDeviceAuthorizationTokenResult
 - `DebridFileSelection.kt`: selectDebridFile(), hasDebridVideoExtension()
 - `DebridMagnetBuilder.kt`: DebridMagnetBuilder
@@ -1886,7 +1910,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PremiumizeDirectDownloadFileSelector.kt`: PremiumizeDirectDownloadFileSelector
 - `RealDebridDirectDebridResolver.kt`: RealDebridDirectDebridResolver
 - `RealDebridFileSelector.kt`: RealDebridFileSelector
-- `RealDebridSignIn.kt`: DebridSignInEndedException, RealDebridSignIn
 - `StreamTextSizeParser.kt`: StreamTextSizeParser
 - `TorboxDirectDebridResolver.kt`: TorboxDirectDebridResolver, DirectDebridResolveResult
 - `TorboxFileSelector.kt`: TorboxFileSelector
@@ -1899,7 +1922,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/di
 
-- `CloudDebridModule.kt`: CloudDebridModule
 - `LibrarySyncModule.kt`: LibrarySyncModule
 - `MdbListModule.kt`: MdbListModule
 - `MediaServerModule.kt`: MediaServerModule
@@ -2385,14 +2407,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/remote/api
 
 - `AddonApi.kt`: AddonApi
-- `AllDebridApi.kt`: AllDebridApi
 - `GitHubReleaseApi.kt`: GitHubReleaseApi
 - `MDBListApi.kt`: MDBListApi
 - `ParentalGuideApi.kt`: ParentalGuideApi, ImdbApiParentsGuideResponse, ImdbApiParentsGuideCategory, ImdbApiSeverityBreakdown, ImdbApiParentsGuideReview
 - `PlaybackIssueReportApi.kt`: PlaybackIssueReportApi
 - `PremiumizeApi.kt`: PremiumizeApi
 - `RealDebridApi.kt`: RealDebridApi
-- `RealDebridSignInApi.kt`: RealDebridSignInApi, RealDebridDeviceCodeDto, RealDebridClientDto, RealDebridTokenDto
 - `SeriesGraphApi.kt`: SeriesGraphEpisodeRatingDto, SeriesGraphSeasonRatingsDto, SeriesGraphApi
 - `SkipIntroApi.kt`: IntroDbApi, IntroDbSegmentsResponse, IntroDbSegment, AniSkipApi, AniSkipResponse, AniSkipResult, AniSkipInterval, AnimeSkipApi, AnimeSkipRequest, AnimeSkipResponse, +5
 - `SupportersApi.kt`: SupportersApi
@@ -2405,7 +2425,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/remote/dto
 
 - `AddonManifestDto.kt`: AddonManifestDto, CatalogDescriptorDto, AddonBehaviorHintsDto, StremioAddonsConfigDto
-- `AllDebridDto.kt`: AllDebridEnvelopeDto, AllDebridErrorDto, AllDebridPinDto, AllDebridPinCheckDto, AllDebridMagnetsDto, AllDebridMagnetDto, AllDebridFileDto, AllDebridLinksDto, AllDebridSavedLinkDto, AllDebridUnlockDto, +1
 - `CatalogResponseDto.kt`: CatalogResponseDto, MetaPreviewDto
 - `GitHubContributorDto.kt`: GitHubContributorDto, UniqueContributionsResponseDto, UniqueContributorDto
 - `GitHubReleaseDto.kt`: GitHubReleaseDto, GitHubAssetDto
