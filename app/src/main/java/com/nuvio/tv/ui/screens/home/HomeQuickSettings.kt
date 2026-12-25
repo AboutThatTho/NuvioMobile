@@ -608,13 +608,15 @@ private fun formatQuickSettingsTime(context: Context, millis: Long): String {
 }
 
 /**
- * Android TV's audio output picker (TV system UI), or null where the TV doesn't have it. Asked for by its action, not
- * by class name: Android 16 renamed the class, and the Audio Output tile then fell back to Display & Sound.
+ * Android TV's audio output picker (TV system UI), or null where the TV doesn't have it. Asked for by its action first:
+ * Android 16 renamed the class, and the Audio Output tile then fell back to Display & Sound. The old class name still
+ * serves a TV whose picker doesn't answer to the action.
  */
 internal fun audioOutputPickerIntent(context: Context): Intent? = runCatching {
-    Intent("com.android.systemui.TV_MEDIA_OUTPUT_DIALOG").setPackage("com.android.systemui")
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        .takeIf { context.packageManager.resolveActivity(it, 0) != null }
+    listOf(
+        Intent("com.android.systemui.TV_MEDIA_OUTPUT_DIALOG").setPackage("com.android.systemui"),
+        Intent().setClassName("com.android.systemui", "com.android.systemui.media.dialog.tv.TvMediaOutputDialogActivity")
+    ).firstOrNull { context.packageManager.resolveActivity(it, 0) != null }?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }.getOrNull()
 
 /** Google TV's Google Home panel, or null where the TV doesn't have it. */

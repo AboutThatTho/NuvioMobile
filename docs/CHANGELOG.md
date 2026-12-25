@@ -8,6 +8,17 @@ Everything since 1.3.0-beta.1.
 
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
+- OK on the Now Playing card, and Open in Music on a song on Home, open Music's player instead of the Music or Radio page.
+- An app with both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
+- Quick Settings: Audio Output opens the TV's list of outputs again on Android 16, and pinned apps are in place as soon as it opens.
+- Radio: pressing the heart again takes the song back out of Liked Songs.
+- Add a Row: your music playlists show without waiting for all your liked songs.
+- Discover: Who Is Watching is clearer with the remote, with a Done button when there are more profiles.
+- Reorder Home Catalogs: a row you switched off no longer squeezes its text.
+- Debrid & Cloud: going back up shows the top of the page again.
+- Button Mapper: holding Home shows Quick Settings as its default.
+- Keep Videos Playing When You Back Out moved from Music's settings to nuTube's.
+- Player: closing a video while Parallel Connections is still downloading frees all its memory.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
@@ -90,9 +101,6 @@ Everything since 1.2.6-beta.1.
 - Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
 - Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
 - The Now Playing card has a heart that adds the song to your Liked Songs.
-- OK on the Now Playing card opens Music's player for a song or radio station, instead of the Music or Radio page.
-- Open in Music (hold OK on a song on Home) plays the song in its row and opens Music's player.
-- An app that has both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
 - New rows for Home: any playlist, Your Music (what you pinned in Music), and your favorite, recent, popular and collected radio stations.
 - Music and radio tiles are the same size as app tiles, with sharper covers and the artist's picture faded in on the right, away from the text.
 - Hold OK on a song, album or station on Home for its options, without opening Music.
@@ -206,7 +214,6 @@ Everything since 1.2.6-beta.1.
 - Radio: New Radio tab in Music with free stations from all over the world, by country and genre.
 - Radio: Favorite stations, make your own collections, and put them on Home.
 - Radio: Rows for favorites, recently played and popular stations, plus an A to Z list of your country's 300 most liked stations.
-- Radio: Pressing the heart again takes the song back out of Liked Songs.
 - Radio: See the song that's on, like it or add it to a playlist. Next and previous switch to another station in the same row.
 - Radio: Stations show up in Music search, with their own filter.
 - Radio: Set a standard country, and send songs you hear on the radio to Last.fm (both optional).
@@ -234,7 +241,6 @@ Everything since 1.2.6-beta.1.
 - Send a VPN file to the TV from your phone.
 - Hold the Home button to open Quick Settings anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
 - When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
-- Pinned apps are in place as soon as the panel opens, so its tiles no longer move down.
 - Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
@@ -243,7 +249,6 @@ Everything since 1.2.6-beta.1.
 - "Pin App to Menu" is now called "Pin to Sidebar", in every language.
 - Long app names in Quick Settings' Apps list no longer break in the middle of a word.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
-- Audio Output in Quick Settings opens the TV's list of outputs on Android 16 too, instead of Display & Sound.
 
 ### Profiles and settings
 
@@ -277,8 +282,6 @@ Everything since 1.2.6-beta.1.
 - The side menu no longer opens without a highlight, ignoring the remote, when Left and Right are pressed quickly.
 - Smooth Volume Buttons is on by default.
 - Button Mapper can open recent apps, and a normal Back press works when a long or double press is mapped.
-- Button Mapper says what holding the Home button does by default: it opens Quick Settings.
-- Going up from the first button in Debrid & Cloud also shows the top of the page again.
 - Links that open Music, Live TV, nuTube or a search from other apps.
 - Updated to Nuvio 1.2.0-beta.9.
 - Turning off the TV's own launcher no longer risks a black screen: Google's setup app, which was taking over Home, is turned off with it, and if Home doesn't end up on Nuvio everything is turned back on.
