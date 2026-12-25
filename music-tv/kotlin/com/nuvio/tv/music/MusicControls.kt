@@ -223,14 +223,16 @@ internal fun NowPlayingChip(
     }
 }
 
-/** A player's button (play, skip, shuffle, like), the same as the video player's. [active]: it is on. */
+/** A player's button (play, skip, shuffle, like), the same as the video player's. [active]: it is on. [main]: a phone's Play, larger and on a white disc. [quiet]: dimmer until it is on, for the buttons round it. */
 @Composable
 internal fun MusicPlayerButton(
     icon: ImageVector,
     label: String,
     onClick: () -> Unit,
     focusRequester: FocusRequester? = null,
-    active: Boolean = false
+    active: Boolean = false,
+    main: Boolean = false,
+    quiet: Boolean = false
 ) = MusicNuvioSize {
     val own = focusRequester ?: remember { FocusRequester() }
     ControlButton(
@@ -239,9 +241,13 @@ internal fun MusicPlayerButton(
         onClick = onClick,
         focusRequester = own,
         onFocused = { MuiFocusMemory.last = own }, // Where a menu it opens gives the highlight back.
-        contentColor = if (active) NuvioTheme.colors.Secondary else MusicLook.OnImage
+        contentColor = if (main) MusicLook.Shade else if (active) NuvioTheme.colors.Secondary else MusicLook.OnImage.copy(alpha = if (quiet) 0.6f else 1f),
+        containerColor = if (main) MusicLook.OnImage else Color.Transparent,
+        size = if (main) MAIN_BUTTON else NuvioTheme.spacing.xxxl
     )
 }
+
+private val MAIN_BUTTON = 68.dp
 
 /** A filter or a part of a page, under Music's tabs. */
 @Composable

@@ -78,9 +78,8 @@ class TabletPill(private val byFinger: Boolean = false) : ExternalResource() {
         val folder = System.getenv("TABLET_SHOTS") ?: return
         // A menu or dialog is a window of its own, drawn over the page.
         val views = compose.onAllNodes(isRoot()).fetchSemanticsNodes().map { (it.root as ViewRootForTest).view }
-        val view = views.first()
         compose.runOnUiThread {
-            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            val bitmap = Bitmap.createBitmap(views.maxOf { it.width }, views.maxOf { it.height }, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
             views.forEach { window ->
                 val at = IntArray(2).also(window::getLocationOnScreen)

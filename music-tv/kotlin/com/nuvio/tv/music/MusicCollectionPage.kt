@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -72,18 +73,21 @@ import kotlinx.coroutines.flow.map
  * header, what is behind it, and its songs in columns.
  */
 
-/** What is behind the open page's top: an artist's photo, or the cover's colour. The page sets it, [MusicPageBackdrop] draws it. */
+/** What the open page puts at the top of the screen: an artist's photo or the cover's colour behind it ([MusicPageBackdrop]), and an upright phone's Back in the top line. */
 @Stable
 internal class MusicPageArt {
     var photo by mutableStateOf<String?>(null)
     var tint by mutableStateOf<Color?>(null)
+    /** Leaves the open page; null while none is open. */
+    var back by mutableStateOf<(() -> Unit)?>(null)
     /** 1 at the page's top, 0 once its header has scrolled away. */
     var shown by mutableFloatStateOf(1f)
 }
 
-/** Puts this page's [photo] or [tint] behind it for as long as it is open, fading out as [list] scrolls. */
+/** Puts this page's [photo] or [tint] behind it for as long as it is open, fading out as [list] scrolls, and [onBack] in a phone's top line. */
 @Composable
-internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState) {
+internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState, onBack: () -> Unit) {
+    val leave by rememberUpdatedState(onBack)
     LaunchedEffect(photo, tint) {
         this@Show.photo = photo
         this@Show.tint = tint
@@ -95,7 +99,10 @@ internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState
         }.collect { shown = it.coerceIn(0f, 1f) }
     }
     DisposableEffect(Unit) {
+        val back = { leave() }
+        this@Show.back = back
         onDispose {
+            if (this@Show.back === back) this@Show.back = null
             this@Show.photo = null
             this@Show.tint = null
         }
@@ -189,7 +196,7 @@ internal fun MusicCollectionHeader(
         }
     }
     Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        MusicBackButton(onBack, Modifier.focusRequester(backFocus))
+        if (!upright) MusicBackButton(onBack, Modifier.focusRequester(backFocus)) // Upright it is in the top line ([MusicPageArt.back]).
         // An artist's name stands under the face, a fifth of the way down the page.
         Spacer(Modifier.height(if (cover == null) (LocalConfiguration.current.screenHeightDp * 0.2f).dp else 14.dp))
         if (upright || cover == null) Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {

@@ -83,7 +83,7 @@ internal fun MusicDetailScreen(
     }
     val artist = state.type == BrowseType.ARTIST
     val (tint, onArt) = rememberArtTint(state.thumbnailUrl)
-    pageArt.Show(photo = state.thumbnailUrl.takeIf { artist }, tint = tint, list = listState)
+    pageArt.Show(photo = state.thumbnailUrl.takeIf { artist }, tint = tint, list = listState, onBack = onBack)
     val playFocus = remember { FocusRequester() }
     val firstTrackFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }

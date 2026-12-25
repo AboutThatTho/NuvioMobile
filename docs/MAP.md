@@ -531,11 +531,17 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sync
 
+- `DeviceSecret.kt`: DeviceSecret, AndroidDeviceSecret
 - `DiscoverSync.kt`: DiscoverSync, DiscoverList
 - `DriveSetupFile.kt`: DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
 - `NuTubeListMerge.kt`: NuTubeListMerge
+- `SetupLock.kt`: SetupLock
+- `SetupServer.kt`: SetupRefused, url64(), fromUrl64(), SetupServer
+- `SetupStore.kt`: DriveSave, DriveCopy, SetupStore
+- `SetupVault.kt`: SetupJoin, SetupApproval, SetupVault
+- `SetupVaultDialogs.kt`: SyncDialog(), SetupJoinDialog(), SetupApproveDialog(), SetupCodeDialog(), SetupMovedDialog()
 
 ## tv/livetv/thumbs
 
@@ -1345,6 +1351,9 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
+- `SetupLockTest.kt`: SetupLockTest
+- `SetupVaultDialogsTest.kt`: SetupVaultDialogsTest
+- `SetupVaultServerTest.kt`: SetupVaultServerTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/thumbs
 

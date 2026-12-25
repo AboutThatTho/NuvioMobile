@@ -247,7 +247,7 @@ internal fun MusicLibraryScreen(
     Column(modifier.fillMaxSize().padding(horizontal = mobileDp(26.dp, 16.dp), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         MusicTextAndActions(
             text = { width ->
-                Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                Row(width.mobileScrollX(fade = true), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                     LibChip.entries.forEach { c ->
                         MusicSubTab(stringResource(c.label), selected = chip == c, onClick = { chip = if (chip == c) null else c })
                     }
@@ -522,7 +522,7 @@ private fun SongListPage(
     val playFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }
     val listState = rememberLazyListState()
-    pageArt.Show(photo = null, tint = tint, list = listState)
+    pageArt.Show(photo = null, tint = tint, list = listState, onBack = onBack)
     LaunchedEffect(Unit) {
         focusSoon(if (list.isEmpty()) backFocus else playFocus)
     }
@@ -561,7 +561,7 @@ private fun SongListPage(
             MusicTextAndActions(
                 modifier = page.padding(bottom = 8.dp),
                 text = { width ->
-                    Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                    Row(width.mobileScrollX(fade = true), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                         SongFilter.entries.forEach { f ->
                             MusicSubTab(stringResource(f.label), selected = filter == f, onClick = { filter = f })
                         }
