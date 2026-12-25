@@ -62,7 +62,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
-        repeat(10) { Thread.sleep(30); compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
+        repeat(10) { Thread.sleep(5); compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
     @Composable

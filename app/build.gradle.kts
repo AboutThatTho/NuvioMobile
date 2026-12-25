@@ -406,6 +406,8 @@ android {
         unitTests.isReturnDefaultValues = true
         // Robolectric tests read the app's own strings (Sports labels, storage names).
         unitTests.isIncludeAndroidResources = true
+        // Three test JVMs side by side where there are 4 cores (the full run: 16 minutes down to 10); fewer on smaller machines.
+        unitTests.all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3) }
     }
 }
 
@@ -483,8 +485,9 @@ androidComponents {
     }
     // Only the full flavor ships the in-app updater.
     onVariants(selector().withFlavor("distribution" to "full")) { variant ->
-        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway.
-        if (variant.debuggable) return@onVariants
+        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway. Debug builds are
+        // left out even when they are not debuggable: with it, every test run dexed the whole app first.
+        if (variant.debuggable || variant.buildType == "debug") return@onVariants
         val variantName = variant.name.replaceFirstChar { it.uppercase() }
         val embedTask = tasks.register<EmbedUpdateDexMetadataTask>("embed${variantName}UpdateDexMetadata") {
             dexMetadataDirectory.from(provider {

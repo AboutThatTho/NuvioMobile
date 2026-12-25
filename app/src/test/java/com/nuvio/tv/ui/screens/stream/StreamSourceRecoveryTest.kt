@@ -95,7 +95,7 @@ class StreamSourceRecoveryTest {
                 directDebridStreamPreparer = mockk(relaxed = true),
                 debridStreamPresentation = mockk(relaxed = true),
                 youTubeStreamResolver = mockk(relaxed = true),
-                externalPlaybackTracker = mockk(relaxed = true),
+                externalPlaybackTracker = mockk(relaxed = true) { every { _autoNextOverlay } returns MutableStateFlow(null) },
                 rewatchConsentRepository = mockk(relaxed = true),
                 subtitleRepository = mockk(relaxed = true),
                 subtitleFileCache = mockk(relaxed = true),

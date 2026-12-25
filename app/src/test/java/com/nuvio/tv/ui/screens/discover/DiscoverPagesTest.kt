@@ -218,7 +218,7 @@ class DiscoverPagesTest {
 
     private val ratings = mockk<DiscoverRatingViewModel>(relaxed = true)
 
-    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(30); compose.waitForIdle() }
+    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(5); compose.waitForIdle() }
     private fun press(keys: List<Key>) = keys.forEach { key -> compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle(3) }
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)

@@ -156,6 +156,10 @@ if (providers.environmentVariable("CI").orNull != "true") {
         p.tasks.matching { it.name.startsWith("lintVital") && it.name.endsWith("Debug") }.configureEach { enabled = false }
     }
 }
+// Test builds (-PlivetvTestBuild=true) leave it out as well, 3 to 5 minutes on GitHub: real releases run it.
+if ((project.findProperty("livetvTestBuild") as String)?.toBoolean() == true) {
+    rootProject.allprojects { p -> p.tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }
+}
 // vpn-android keeps its CMake state in .cxx but its fetched OpenVPN sources under build/, which clean deletes. CMake
 // then took the sources as fetched and ran git in an empty folder, reaching this repository: the next build failed.
 rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == "clean" }?.configureEach {
