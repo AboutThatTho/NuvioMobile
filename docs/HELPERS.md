@@ -570,6 +570,11 @@ to change a line, change the KDoc.
   - `NuvioSettingsSizes`
   - `NuvioSizeTokens`
   - `NuvioSizes`
+- `SkinReadable.kt`
+  - `contrast()`: How well [a] is told apart from [b], 1 to 21.
+  - `asSurface()`: This colour as a surface over [page], darkened until white text on it can be read; as see-through as it was.
+  - `readable()`
+  - `ReadableOn`: The colours beside the palette that have to be read on it.
 - `SkinTone.kt`
   - `SkinTone`: One colour of a theme.
   - `SkinPaint`: A colour, or several running into each other: from the top down, or from corner to corner ([diagonal]).
@@ -611,6 +616,11 @@ to change a line, change the KDoc.
 - `ThemeColors.kt`
   - `ThemeColorPalette`
   - `ThemeColors`
+- `ThemeFile.kt`
+  - `UserTheme`: A theme someone made.
+  - `ReadTheme`: What reading a file gave: the [theme], and the settings in it that were left out or pulled into range.
+  - `ThemeFile`
+  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
 - `Type.kt`
   - `DMSansFamily`
   - `InterFamily`

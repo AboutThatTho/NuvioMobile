@@ -66,8 +66,11 @@ internal class SkinToneMixer(private val base: ThemeColorPalette) {
         is SkinTone.Clear -> color(tone.tone).copy(alpha = tone.alpha)
     }
 
-    fun brush(paint: SkinPaint): Brush {
-        val stops = paint.stops.map { (at, tone) -> at to color(tone) }.toTypedArray()
+    fun brush(paint: SkinPaint): Brush = brush(paint) { it }
+
+    /** [fix] puts right each of its colours. */
+    fun brush(paint: SkinPaint, fix: (Color) -> Color): Brush {
+        val stops = paint.stops.map { (at, tone) -> at to fix(color(tone)) }.toTypedArray()
         return when {
             stops.size == 1 -> SolidColor(stops[0].second)
             paint.diagonal -> Brush.linearGradient(*stops, start = Offset.Zero, end = Offset.Infinite)

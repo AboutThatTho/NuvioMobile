@@ -209,40 +209,47 @@ object NuvioSkins {
 
     fun classic(palette: ThemeColorPalette) = of(AppSkin.CLASSIC, palette)
 
-    /** [spec] worked out for one colour theme. */
-    fun resolve(id: AppSkin, spec: SkinSpec, base: ThemeColorPalette): NuvioSkin {
+    /** [spec] worked out for one colour theme. [checked]: someone else's theme, whose colours are moved until they can be read. */
+    fun resolve(id: AppSkin, spec: SkinSpec, base: ThemeColorPalette, checked: Boolean = false): NuvioSkin {
         val mixer = SkinToneMixer(base)
         fun SkinTone.color() = mixer.color(this)
-        fun SkinPaint.brush() = mixer.brush(this)
-        fun SkinNavSpec.entry() = SkinNavEntry(fill.color(), content.color())
+        val picked = if (spec.palette == SkinPaletteSpec()) base else palette(spec.palette, base, mixer)
+        val palette = if (checked) picked.readable() else picked
+        val on = if (checked) ReadableOn(palette) else null
+        fun SkinPaint.brush() = mixer.brush(this) { on?.surface(it) ?: it }
+        fun SkinNavSpec.entry(stands: Boolean) = SkinNavEntry(fill.color(), content.color()).let { on?.entry(it, stands) ?: it }
+        val overlay = spec.overlayButton.color()
         return NuvioSkin(
             id = id,
-            palette = if (spec.palette == SkinPaletteSpec()) base else palette(spec.palette, base, mixer),
+            palette = palette,
             border = spec.border.color(),
-            textSecondary = spec.textSecondary.color(),
-            textTertiary = spec.textTertiary.color(),
-            inset = spec.inset?.color(),
+            textSecondary = spec.textSecondary.color().let { on?.text(it) ?: it },
+            textTertiary = spec.textTertiary.color().let { on?.quietText(it) ?: it },
+            inset = spec.inset?.color()?.let { on?.surface(it) ?: it },
             softRows = spec.softRows,
             panel = spec.panel?.run {
-                SkinPanel(fill.brush(), fillOverFrost.brush(), fillResting.brush(), fillInPage.brush(), rim.brush(), sheen?.brush(), frost)
+                SkinPanel(fill.brush(), fillOverFrost.brush(), fillResting.brush(), fillInPage.brush(), mixer.brush(rim), sheen?.let { mixer.brush(it) }, frost)
             },
             drawerScrim = spec.drawerScrim,
             drawerCorner = spec.drawerCorner,
-            navFocus = spec.navFocus?.entry(),
-            navSelected = spec.navSelected?.entry(),
+            navFocus = spec.navFocus?.entry(stands = true),
+            navSelected = spec.navSelected?.entry(stands = false),
             sideMenuPill = spec.sideMenuPill,
             navIcon = spec.navIcon?.color(),
-            overlayButton = spec.overlayButton.color(),
-            overlayInk = spec.overlayInk.color(),
+            overlayButton = overlay,
+            overlayInk = spec.overlayInk.color().let { on?.ink(it, overlay) ?: it },
             overlayEdge = spec.overlayEdge.color(),
             overlayRaised = spec.overlayRaised.color(),
             controlRim = spec.controlRim?.color(),
-            controlFocusRing = spec.controlFocusRing?.color(),
-            pages = spec.pages?.run { SkinPageColors(card.color(), raised.color(), focus.color(), line.color(), track.color()) },
+            controlFocusRing = spec.controlFocusRing?.color()?.let { on?.ring(it) ?: it },
+            pages = spec.pages?.run {
+                fun SkinTone.surface() = color().let { on?.surface(it) ?: it }
+                SkinPageColors(card.surface(), raised.surface(), focus.surface(), line.color(), track.color())
+            },
             glow = spec.glow,
             outlinedTabs = spec.outlinedTabs,
             litPages = spec.litPages,
-            pageLight = spec.pageLight,
+            pageLight = spec.pageLight?.let { light -> on?.let { light.copy(light = it.surface(light.light)) } ?: light },
             headings = spec.headings?.family,
             parts = spec.parts
         )
