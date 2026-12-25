@@ -683,6 +683,7 @@ private fun SportsTitleLine(day: Int, hideScores: Boolean, memory: FocusMemory) 
             modifier = memory.track("hide"),
         ) { SportsRepository.setHideScores(!hideScores) }
         Spacer(Modifier.width(14.dp))
+        com.nuvio.tv.thor.avatar.NuvitarPresence()
         ThorText(clockText(now), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
     }
 }

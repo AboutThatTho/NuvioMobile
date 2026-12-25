@@ -1807,7 +1807,8 @@ private fun LegacySidebarScaffold(
                                             colorHex = activeProfileColorHex,
                                             size = profileAvatarSize,
                                             avatarImageUrl = activeProfileAvatarImageUrl,
-                                            imageCrossfade = false
+                                            imageCrossfade = false,
+                                            nuvitarProfileId = com.nuvio.tv.core.profile.ActiveProfile.id
                                         )
                                         Spacer(modifier = Modifier.width(profileGapAfterAvatar))
                                         Text(
@@ -2624,7 +2625,8 @@ private fun CollapsedSidebarPill(
                             colorHex = profile.colorHex,
                             size = NuvioTheme.sizes.sidebar.leadingVisual - NuvioTheme.spacing.xs,
                             avatarImageUrl = profile.avatarImageUrl,
-                            imageCrossfade = false
+                            imageCrossfade = false,
+                            nuvitarProfileId = com.nuvio.tv.core.profile.ActiveProfile.id
                         )
                     } else DrawerItemIcon(
                         iconRes = iconRes,

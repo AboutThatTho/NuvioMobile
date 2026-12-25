@@ -1220,7 +1220,8 @@ private fun ProfileCard(
                     name = profile.name,
                     colorHex = profile.avatarColorHex,
                     size = avatarSize,
-                    avatarImageUrl = avatarImageUrl
+                    avatarImageUrl = avatarImageUrl,
+                    nuvitarProfileId = profile.id
                 )
             }
 

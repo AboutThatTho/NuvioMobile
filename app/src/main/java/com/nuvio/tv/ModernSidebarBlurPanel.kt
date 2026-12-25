@@ -449,7 +449,8 @@ private fun SidebarProfileItem(
                 colorHex = profileColorHex,
                 size = SidebarLeadingVisualSize,
                 avatarImageUrl = profileAvatarImageUrl,
-                imageCrossfade = false
+                imageCrossfade = false,
+                nuvitarProfileId = com.nuvio.tv.core.profile.ActiveProfile.id
             )
         }
         Spacer(modifier = Modifier.width(SidebarProfileContentGap))

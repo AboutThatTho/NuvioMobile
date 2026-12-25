@@ -200,6 +200,40 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                         ThorButton(stringResource(R.string.thor_home_make), quiet = true) { AvatarStore.studioOpen.value = true }
                     }
                 }
+                // The Wii Fit way: a line about you, not a stats page.
+                val lately = listOfNotNull(
+                    (profile.minutes / 60).takeIf { it > 0 }?.let { "$it h watched" },
+                    profile.episodes.takeIf { it > 0 }?.let { "$it episodes" },
+                    profile.movies.takeIf { it > 0 }?.let { "$it movies" },
+                    profile.streakDays.takeIf { it > 1 }?.let { "$it-day streak" },
+                )
+                if (lately.isNotEmpty()) {
+                    Spacer(Modifier.height(16.dp))
+                    ThorText(lately.joinToString("  ·  "), 15.sp, Thor.Muted, FontWeight.Medium)
+                }
+                // Everyone else at home, as their Nuvitars, the way a Wii shows the family's Miis.
+                val household by produceState(emptyList<Pair<String, Int>>(), profile.face) {
+                    value = runCatching {
+                        val pm = dagger.hilt.android.EntryPointAccessors.fromApplication(context.applicationContext, HomeDeps::class.java).profileManager()
+                        pm.profiles.value.filter { it.id != pm.activeProfileId.value }.map { it.name to it.id }
+                    }.getOrDefault(emptyList())
+                }
+                val others = remember(household) { household.mapNotNull { (who, id) -> NuvitarFaces.faceOf(context, id)?.let { Triple(who, id, it) } } }
+                if (others.isNotEmpty()) {
+                    Spacer(Modifier.height(26.dp))
+                    ThorText(stringResource(R.string.thor_home_household), 13.sp, Brass, FontWeight.Bold, tracking = 2.sp)
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                        others.take(5).forEach { (who, id, face) ->
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                NuvitarFaces.decode(face)?.let { NuvitarHead(it, 52.dp, ring = Thor.Line) }
+                                Spacer(Modifier.height(6.dp))
+                                ThorText(who, 13.sp, Color.White, FontWeight.SemiBold)
+                                ThorText("Lv ${NuvitarFaces.levelOf(context, id)}", 11.sp, Brass, FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
             }
         }
 

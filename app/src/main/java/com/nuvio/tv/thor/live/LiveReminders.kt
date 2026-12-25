@@ -147,7 +147,9 @@ fun LiveReminderNote() {
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(LiveLook.Amber))
+                val face = com.nuvio.tv.thor.avatar.rememberNuvitarFace()
+                if (face != null) com.nuvio.tv.thor.avatar.NuvitarHead(face, 34.dp, ring = LiveLook.Amber)
+                else Box(Modifier.size(10.dp).clip(CircleShape).background(LiveLook.Amber))
                 Spacer(Modifier.width(12.dp))
                 Column {
                     ThorText(n.kicker, 13.sp, LiveLook.Amber, FontWeight.Bold)

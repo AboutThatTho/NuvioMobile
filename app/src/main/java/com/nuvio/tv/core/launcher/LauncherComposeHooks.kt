@@ -205,7 +205,8 @@ fun BoxScope.LauncherRailProfileAvatar(
             colorHex = colorHex,
             size = avatarSize,
             avatarImageUrl = avatarImageUrl,
-            imageCrossfade = false
+            imageCrossfade = false,
+            nuvitarProfileId = com.nuvio.tv.core.profile.ActiveProfile.id
         )
     }
 }

@@ -189,6 +189,7 @@ fun ThorHeader(title: String, modifier: Modifier = Modifier, subtitle: String? =
         Spacer(Modifier.width(18.dp))
         extra()
         Spacer(Modifier.weight(1f))
+        com.nuvio.tv.thor.avatar.NuvitarPresence()
         ThorText(clockText(now), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
     }
 }

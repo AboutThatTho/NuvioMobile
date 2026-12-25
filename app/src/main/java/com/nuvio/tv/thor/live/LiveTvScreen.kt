@@ -248,6 +248,7 @@ private fun LiveHeader(tab: Int, onSelect: (Int) -> Unit) {
             else -> null
         }
         if (note != null) { ThorText(note, 13.sp, LiveLook.Soft); Spacer(Modifier.width(16.dp)) }
+        com.nuvio.tv.thor.avatar.NuvitarPresence()
         ThorText(clockText(now), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
     }
 }

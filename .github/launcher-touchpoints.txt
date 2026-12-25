@@ -54,3 +54,5 @@ launcher-manifest/build.gradle.kts
 app/src/main/java/com/nuvio/tv/core/party/PartyChannel.kt
 app/src/main/java/com/nuvio/tv/ModernSidebarBlurPanel.kt
 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+app/src/main/java/com/nuvio/tv/ui/components/ProfileAvatarCircle.kt
+app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionScreen.kt

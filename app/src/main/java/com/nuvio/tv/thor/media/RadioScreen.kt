@@ -287,6 +287,7 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                 Spacer(Modifier.width(20.dp))
                 ThorButton(stringResource(R.string.thor_music_search), icon = Icons.Default.Search, quiet = true, modifier = memory.track("search"), onClick = onSearch)
                 Spacer(Modifier.weight(1f))
+                com.nuvio.tv.thor.avatar.NuvitarPresence()
                 ThorText(com.nuvio.tv.thor.live.clockText(com.nuvio.tv.thor.live.rememberNow(15_000L)), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
             }
             Column(Modifier.padding(start = Thor.PageX, top = 12.dp).widthIn(max = 480.dp)) {

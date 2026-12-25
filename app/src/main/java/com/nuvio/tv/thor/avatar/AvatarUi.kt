@@ -401,6 +401,19 @@ fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null, showAvat
                 }
             }
         }
+        item {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val setting by NuvitarFaces.on.collectAsState()
+            val asPicture = setting ?: remember { NuvitarFaces.enabled(context) }
+            FocusRow(selected = false, modifier = Modifier, onFocus = {}, onClick = { NuvitarFaces.setEnabled(context, !asPicture) }) { _ ->
+                Column(Modifier.weight(1f)) {
+                    Text("Use my Nuvitar as my profile picture", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Your Nuvitar is you on \"Who's watching?\", in the sidebar, beside the clock and on Live TV's notes.", color = Muted, fontSize = 13.sp)
+                }
+                Spacer(Modifier.width(16.dp))
+                Text(if (asPicture) "On" else "Off", color = if (asPicture) Gold else Muted, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            }
+        }
         item { Text("Badges", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp)) }
         AvatarStore.BADGES.chunked(3).forEach { row ->
             item {
