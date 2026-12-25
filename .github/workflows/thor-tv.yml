@@ -2,7 +2,7 @@ name: Build Nuvio TV Thor
 
 # Builds Nuvio TV Thor (Nuvio TV Launcher + the AYN Thor link) for the Shield and other Android TVs.
 # Every build is published twice:
-#   - as a versioned release (1.2.0-beta.6.thor.N) that the app's own updater offers, and
+#   - as a versioned release (1.2.0-beta.10.thor.N) that the app's own updater offers, and
 #   - as the fixed "tv-latest" release, whose NuvioTVThor.apk link never changes (for the Downloader code).
 on:
   push:
