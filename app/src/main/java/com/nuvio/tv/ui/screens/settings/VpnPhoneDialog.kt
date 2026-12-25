@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.util.readAppLogoBytes
@@ -139,6 +140,7 @@ internal fun VpnPhoneDialog(onDismiss: () -> Unit, onProfile: (ByteArray, String
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = stringResource(R.string.action_close), onClick = onDismiss)
             }

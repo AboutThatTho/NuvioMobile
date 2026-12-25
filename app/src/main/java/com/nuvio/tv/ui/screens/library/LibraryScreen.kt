@@ -330,12 +330,7 @@ fun LibraryScreen(
                 trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     if (viewMode == LibraryViewMode.Cloud) {
-                        NuvioTab(
-                            text = stringResource(if (uiState.cloudLibrary.isRefreshing) R.string.library_syncing_btn else R.string.cloud_library_refresh),
-                            selected = false,
-                            onClick = viewModel::refreshCloudLibrary,
-                            enabled = !uiState.cloudLibrary.isRefreshing
-                        )
+                        CloudRefreshButton(uiState.cloudLibrary.isRefreshing, viewModel::refreshCloudLibrary)
                     }
                     NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
                     }

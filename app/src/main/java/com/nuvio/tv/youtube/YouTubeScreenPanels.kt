@@ -1,5 +1,7 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +36,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun SignInPanel(account: YouTubeAccountState, onReturn: () -> Unit, onCancel: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val qr = remember(account.activateLink) {
         account.activateLink?.let { link ->
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
@@ -60,7 +63,10 @@ internal fun SignInPanel(account: YouTubeAccountState, onReturn: () -> Unit, onC
                 )
                 Text(account.code.orEmpty(), style = androidx.tv.material3.MaterialTheme.typography.displaySmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary)
                 Text(stringResource(R.string.nutube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
-                TabChip(stringResource(R.string.action_cancel), selected = false, onClick = onCancel)
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                    TabChip(stringResource(R.string.action_cancel), selected = false, onClick = onCancel)
+                    account.activateLink?.let { link -> TabChip(openLinkLabel(account.url), selected = false, onClick = { context.openLink(link, account.code) }) }
+                }
             }
         }
     }

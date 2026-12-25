@@ -120,8 +120,12 @@ class LiveTvSettingsViewModel @Inject constructor(
     /** Saves a backup on this TV; [onDone] gets where it went (null if it couldn't be saved). */
     fun saveBackupOnTv(onDone: (String?) -> Unit) = viewModelScope.launch {
         val where = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val (name, bytes) = backupFile()
-            com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+            try {
+                val (name, bytes) = backupFile()
+                com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+            } catch (_: com.nuvio.tv.settings.sharing.SettingsBusyException) {
+                null
+            }
         }
         onDone(where)
     }

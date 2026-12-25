@@ -248,6 +248,11 @@ to change a line, change the KDoc.
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
   - `NuvioRowCard()`: A row of a list, or a card of text, drawn as a card: a line round it at rest, and the theme's highlight and ring.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
+- `OpenLink.kt`
+  - `openLink()`: Opens [link] in this device's browser, with [copy] (a sign-in code) ready to paste; says so when it can't, as on a TV without a browser.
+  - `OpenLinkButton()`: Beside every QR code, on a TV, tablet or phone: the same page opened here, without a second device to scan it with.
+  - `openLinkLabel()`
+  - `shownLink()`: An address as people read it: no "https://", and none of the code that follows a "?".
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
 - `PageCards.kt`

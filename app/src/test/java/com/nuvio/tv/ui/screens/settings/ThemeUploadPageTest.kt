@@ -52,9 +52,9 @@ class ThemeUploadPageTest {
     }
 
     @Test
-    fun `a TV has no browser to open the page in`() {
+    fun `a TV can open the page too`() {
         compose.setContent { NuvioTheme { ThemeUploadPage(ThemeUpload(address = "http://192.168.1.20:8114"), onClose = {}) } }
-        compose.onNodeWithText("Open").assertDoesNotExist()
+        compose.onNodeWithText("Open").assertIsDisplayed()
     }
 
     @Test

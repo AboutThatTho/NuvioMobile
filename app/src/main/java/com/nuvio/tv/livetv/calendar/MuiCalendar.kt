@@ -359,9 +359,10 @@ internal fun muiCardLine(e: CalendarEntry): String? {
     return (base + listOfNotNull(channel)).joinToString(" · ").ifBlank { null }
 }
 
+/** A title for a narrow line: a game by its teams' short names ([muiGameTitle] has them in full). */
 @Composable
 internal fun muiCardTitle(e: CalendarEntry): String =
-    if (!e.spoiler && e.kind == CalendarKind.GAME && e.teams.size == 2) stringResource(R.string.sports_match_vs, e.teams[0].let { it.abbr ?: it.name }, e.teams[1].let { it.abbr ?: it.name })
+    if (!e.spoiler && e.kind == CalendarKind.GAME && e.teams.size == 2) stringResource(R.string.sports_match_vs, e.teams[0].let { it.abbr.ifBlank { it.name } }, e.teams[1].let { it.abbr.ifBlank { it.name } })
     else e.title
 
 /** The picture of an entry: its still or backdrop with the title logo on top ([logoWidth] 0: no logo); games show both teams. */
@@ -383,25 +384,6 @@ internal fun MuiCalArt(e: CalendarEntry, modifier: Modifier, logoWidth: androidx
                         modifier = Modifier.width(logoWidth).height(logoWidth * 0.42f),
                     )
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MuiCalGameArt(e: CalendarEntry, crest: androidx.compose.ui.unit.Dp) {
-    if (e.teams.isEmpty()) {
-        if (e.poster != null) AsyncImage(model = e.poster, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(crest * 1.4f))
-        return
-    }
-    Row(Modifier.fillMaxSize()) {
-        e.teams.take(2).forEach { t ->
-            Box(
-                Modifier.weight(1f).fillMaxHeight().background(t.color?.let { androidx.compose.ui.graphics.Color(it).copy(alpha = 0.6f) } ?: Mui.Raised),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (t.logo != null) AsyncImage(model = t.logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(crest))
-                else MuiText(t.abbr ?: t.name.take(3), size = 13, strong = true)
             }
         }
     }
@@ -474,7 +456,7 @@ internal fun MuiCalCard(
                 MuiChannelChip(e, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
             Column(Modifier.padding(horizontal = 8.dp).padding(bottom = 7.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                MuiText(muiCardTitle(e), size = titleSize, strong = true, marquee = focused)
+                MuiText(muiGameTitle(e), size = titleSize, strong = true, marquee = focused)
                 val line = if (st.recording || st.series) stringResource(R.string.iptv_gear_recording) else muiCardLine(e)
                 if (line != null) MuiText(line, size = titleSize - 2, color = if (st.recording || st.series) Mui.Live else Mui.Dim, marquee = focused)
             }
@@ -537,11 +519,11 @@ private fun MuiCalBanner(
                     modifier = Modifier.height(38.dp).width(220.dp),
                 )
             } else {
-                MuiText(muiCardTitle(e), size = 22, strong = true)
+                MuiText(muiGameTitle(e), size = 22, strong = true)
             }
             val name = when {
                 e.spoiler -> null
-                e.kind == CalendarKind.GAME -> if (e.teams.size == 2) stringResource(R.string.sports_match_vs, e.teams[0].name, e.teams[1].name) else e.score
+                e.kind == CalendarKind.GAME -> e.score
                 else -> e.episodeTitle
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -975,7 +957,7 @@ private fun MuiMonthDayPanel(
                 MuiChannelChip(top, Modifier.align(Alignment.BottomEnd).padding(8.dp), 14.dp)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                MuiText(muiCardTitle(top), size = 15, strong = true)
+                MuiText(muiGameTitle(top), size = 15, strong = true)
                 val line = muiCardLine(top)
                 if (line != null) MuiText(line, size = 12, color = Mui.Dim, maxLines = 2)
             }

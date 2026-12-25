@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -517,6 +519,7 @@ internal fun LogoFromPhoneDialog(channelName: String, onDismiss: () -> Unit, onU
             }
         }
         Spacer(Modifier.height(12.dp))
+        handle?.url?.let { link -> MenuItem(openLinkLabel(link)) { context.openLink(link) } }
         MenuItem(stringResource(R.string.iptv_menu_close), onClick = onDismiss)
     }
 }

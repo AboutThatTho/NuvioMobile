@@ -41,10 +41,10 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.discover.ask.AskProvider
 import com.nuvio.tv.ui.screens.discover.discoverReadingStyle
-import com.nuvio.tv.mobile.mobileOpenLink
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 internal fun AskProvider.initial(): String? = when (this) {
@@ -144,8 +144,9 @@ internal fun ChooseAiContent(state: AskUiState, viewModel: AskViewModel) {
                 Image(
                     bitmap = it.asImageBitmap(),
                     contentDescription = stringResource(R.string.cd_qr_code),
-                    modifier = Modifier.size(150.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm)).mobileOpenLink(state.phoneUrl.orEmpty()) // Tapped on a phone, which can't scan itself
+                    modifier = Modifier.size(150.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm))
                 )
+                state.phoneUrl?.let { link -> OpenLinkButton(link, page = link) }
             }
             Text(
                 stringResource(R.string.discover_ai_add_title, state.selected.displayName()),
@@ -224,9 +225,12 @@ private fun OneKeyPanel(state: AskUiState, viewModel: AskViewModel, testModifier
             Image(
                 bitmap = it.asImageBitmap(),
                 contentDescription = stringResource(R.string.cd_qr_code),
-                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm)).mobileOpenLink(state.phoneUrl.orEmpty()) // Tapped on a phone, which can't scan itself
+                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm))
             )
-            Text(stringResource(R.string.discover_ai_openrouter_replace), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+            Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                Text(stringResource(R.string.discover_ai_openrouter_replace), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+                state.phoneUrl?.let { link -> OpenLinkButton(link, page = link) }
+            }
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {

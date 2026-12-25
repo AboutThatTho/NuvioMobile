@@ -56,10 +56,11 @@ internal fun NowPlayingHalves(
     val scroll = rememberScrollState()
     val under = Modifier.fillMaxWidth().height(sizes.panel)
     when {
-        sizes.scrolls -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
+        sizes.scrolls -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp - LINK_ROOM), verticalAlignment = Alignment.CenterVertically) {
             // A little wider than the artwork: the record peeks out at its side.
             artwork(Modifier.width(sizes.art * 1.07f).fillMaxHeight())
-            Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(scroll)) {
+            // What scrolls is cut at its edges: the artist's link starts a little before the rest.
+            Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(scroll).padding(start = LINK_ROOM)) {
                 details(Modifier.fillMaxWidth())
                 panel(under)
             }

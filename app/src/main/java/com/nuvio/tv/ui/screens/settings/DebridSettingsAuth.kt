@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.livetv.ui.isPlainSentence
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -238,6 +239,7 @@ internal fun DebridDeviceAuthDialog(
         }
 
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (!isConnected && !isStarting) session?.let { OpenLinkButton(it.friendlyVerificationUrl, copy = it.userCode) }
             SettingsDialogActionButton(
                 text = stringResource(R.string.action_cancel),
                 onClick = onDismiss

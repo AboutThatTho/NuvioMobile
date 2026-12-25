@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -1153,6 +1154,7 @@ private fun ContributorDetailsDialog(
                         .clip(RoundedCornerShape(NuvioTheme.radii.xxl))
                 )
             }
+            supportLink?.kofiUrl?.let { OpenLinkButton(it, page = it) }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {

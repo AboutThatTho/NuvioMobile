@@ -47,6 +47,7 @@ internal fun MobileSheet(onDismiss: () -> Unit, content: @Composable ColumnScope
         onDismissRequest = onDismiss,
         sheetState = state,
         containerColor = Color.Transparent,
+        contentColor = NuvioTheme.colors.TextPrimary, // Also decides the clock's colour: light on a dark page
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0) }, // The panel itself goes down behind the phone's own bar
     ) {

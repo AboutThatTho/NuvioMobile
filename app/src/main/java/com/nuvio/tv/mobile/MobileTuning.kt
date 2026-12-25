@@ -1,7 +1,6 @@
 package com.nuvio.tv.mobile
 
 import com.nuvio.tv.youtube.tabStripEdgeFade
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -67,17 +66,6 @@ fun Modifier.mobileScrollX(fade: Boolean = false): Modifier {
 @Composable
 fun Modifier.mobileRowScroll(): Modifier =
     if (rememberIsPhoneDevice()) horizontalScroll(rememberScrollState()) else this
-
-/** On a phone, a tap opens [url] in the browser (the phone cannot scan its own QR code). No-op elsewhere. */
-@androidx.compose.runtime.Composable
-fun Modifier.mobileOpenLink(url: String): Modifier {
-    if (!rememberIsPhoneDevice()) return this
-    val context = androidx.compose.ui.platform.LocalContext.current
-    return this.clickable(role = androidx.compose.ui.semantics.Role.Button) {
-        val target = if (url.startsWith("http")) url else "https://$url"
-        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(target))) }
-    }
-}
 
 /**
  * Touch seeking for the player's progress bar (mobile view only): a tap jumps to that point, a drag scrubs.

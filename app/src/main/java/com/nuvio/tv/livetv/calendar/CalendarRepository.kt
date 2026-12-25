@@ -286,21 +286,6 @@ class CalendarRepository @Inject constructor(
         /** The words to look for in the guide (the name before any subtitle). */
         fun searchWord(title: String): String = title.substringBefore(": ").replace(Regex("\\s*\\([^)]*\\)\\s*$"), "").trim()
 
-        /** A team colour that reads on a dark card: the other colour when the main one is near white (or missing). */
-        fun readableColor(main: Long?, alt: Long?): Long? {
-            fun light(c: Long): Boolean {
-                val r = (c shr 16 and 0xFF) / 255.0
-                val g = (c shr 8 and 0xFF) / 255.0
-                val b = (c and 0xFF) / 255.0
-                return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.62
-            }
-            return when {
-                main == null -> alt
-                light(main) && alt != null && !light(alt) -> alt
-                else -> main
-            }?.let { it or 0xFF000000L }
-        }
-
         @Suppress("unused")
         /**
          * An add-on's release value: its day here, and its time when it gives a real one (a bare

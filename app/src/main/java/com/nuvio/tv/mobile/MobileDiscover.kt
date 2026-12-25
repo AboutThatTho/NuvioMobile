@@ -69,7 +69,8 @@ internal fun BoxScope.MobileDiscoverBackdrop(url: String?, share: Float) {
                 Modifier.fillMaxSize().background(
                     remember(page) {
                         Brush.verticalGradient(
-                            0f to page.copy(alpha = .5f), .22f to page.copy(alpha = .1f), .42f to page.copy(alpha = .1f),
+                            // Dark enough at the top for the two tab rows, also over a light picture.
+                            0f to page.copy(alpha = .78f), .2f to page.copy(alpha = .62f), .34f to page.copy(alpha = .1f), .42f to page.copy(alpha = .1f),
                             .62f to page.copy(alpha = .66f), .8f to page.copy(alpha = .92f), 1f to page
                         )
                     }

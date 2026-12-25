@@ -521,7 +521,8 @@ class LiveTvCloudSync @Inject constructor(
     }
 
     private suspend fun syncIfChanged() {
-        val hash = sha(localView().toString())
+        // Another copy or restore kept the settings busy: the next change or the regular check picks this up.
+        val hash = try { sha(localView().toString()) } catch (_: com.nuvio.tv.settings.sharing.SettingsBusyException) { return }
         if (hash == store.getString(KEY_LOCAL_HASH, null) && SharingPolicy.current.switches.values.none { it.startsWith("L") }) return
         mutex.withLock {
             val uid = userId ?: return@withLock

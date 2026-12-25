@@ -40,6 +40,7 @@ import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.OutlinedButtonDefaults
 import androidx.tv.material3.OutlinedIconButton
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.LauncherLogo
@@ -123,7 +124,9 @@ private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: Phon
                 modifier = Modifier.weight(1f, fill = false).heightIn(max = 184.dp).aspectRatio(1f, matchHeightConstraintsFirst = true)
                     .clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
+            OpenLinkButton(phoneUrl.orEmpty(), page = phoneUrl)
+            Spacer(Modifier.height(12.dp))
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val dot = when (tone) {

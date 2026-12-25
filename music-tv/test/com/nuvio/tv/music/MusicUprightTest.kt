@@ -176,6 +176,14 @@ open class MusicUprightTest {
         assertEquals(1, closed)
     }
 
+    @Config(qualifiers = "w924dp-h411dp-land-xhdpi")
+    @Test fun `held sideways, the player's top buttons are clear of the clock`() {
+        playing(song(1))
+        nowPlaying()
+        look("sideways")
+        assertTrue(compose.onNodeWithContentDescription("Close").place().top >= (STATUS_BAR / 2).dp)
+    }
+
     @Test fun `a long name, paused, without a video`() {
         playing(song(3)) { copy(isPlaying = false, videoAvailable = false, shuffle = true, repeatMode = RepeatMode.ONE) }
         nowPlaying()

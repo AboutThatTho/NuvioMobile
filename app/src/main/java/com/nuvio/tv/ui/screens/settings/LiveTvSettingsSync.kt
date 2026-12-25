@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.readAppLogoBytes
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
+import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -89,7 +91,8 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
                 contentScale = androidx.compose.ui.layout.ContentScale.Fit
             )
         }
-        Text(
+        // One line at any width: a phone broke the code in two.
+        AutoResizeText(
             text = prompt.userCode,
             style = MaterialTheme.typography.displaySmall,
             color = NuvioTheme.colors.Secondary,
@@ -111,19 +114,7 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
             modifier = Modifier.fillMaxWidth()
         )
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
-            // On a phone there is no second screen to scan it with: open Google's page here, with the code ready to paste.
-            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
-                SettingsDialogActionButton(text = context.getString(R.string.app_action_open), onClick = {
-                    runCatching {
-                        context.getSystemService(android.content.ClipboardManager::class.java)
-                            ?.setPrimaryClip(android.content.ClipData.newPlainText(prompt.userCode, prompt.userCode))
-                        context.startActivity(
-                            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(prompt.qrUrl))
-                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    }
-                })
-            }
+            OpenLinkButton(prompt.qrUrl, copy = prompt.userCode)
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(cancelFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onCancel)
             }
@@ -228,6 +219,7 @@ internal fun BackupPhoneDialog(
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_close), onClick = onDismiss)
             }
@@ -269,7 +261,7 @@ internal fun BackupsOnTvDialog(
         }
         if (!list.isNullOrEmpty()) {
             LazyColumn(
-                modifier = Modifier.heightIn(max = 360.dp),
+                modifier = Modifier.weight(1f, fill = false).heightIn(max = 360.dp), // Close keeps its room under a full list
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
                 itemsIndexed(list, key = { _, s -> s.ref }) { i, s ->
@@ -481,6 +473,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = if (added.isEmpty()) context.getString(R.string.action_close) else context.getString(R.string.iptv_settings_done), onClick = onDismiss)
             }

@@ -24,6 +24,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), a page's top row starts beside it (`besideMenuPill`) or the page below it (`underMenuPill`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
 | `MobileHomeHero.kt` | `MobileHomeHero`: the top of Home upright, a layout of its own (picture, text, View Details, dots). What it shows comes from `PhoneHero` in `ui/screens/home/PhoneHero.kt` |
 | `MobileHeroTurn.kt` | Which title that hero shows (`MobileHeroTurn`), and turning it as a finger drags (`mobileHeroDrag`) |
+| `BackdropFaces.kt` | The faces in a picture, from Android's own face finder, counted into `BackdropFocus.kt`'s choice |
 | `BackdropFocus.kt` | Finds the subject of a wide picture, so an upright phone shows that part of it (`rememberBackdropFocusState`, `focusedAlignment`) |
 | `MobileHomeRows.kt` | The ">" at the end of a row's title line (`MobileRowArrow`); a collection page's top (`MobileFolderHeader`) |
 | `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero (sideways); `rememberTouchHome`: Home's hero and rows scroll as one page |
@@ -73,7 +74,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/detail/MetaDetailsScreen.kt`, `MetaDetailsBackdrop.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab, and a tap-to-close surface over the trailer (both the controls surface and the hero trailer without controls) |
 | `ui/screens/setup/LauncherHostCompose.kt` | `LauncherSetupGate` returns early in the mobile view (and marks the setup done): no launcher setup |
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
-| `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
+| `ui/screens/account/AuthQrSignInScreen.kt` | an Open button under the QR code (`OpenLinkButton`, on every device), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
 | `ui/screens/player/PlayerScreen.kt`, `PlayerProgressControls.kt`, `PlayerIndicators.kt`, `PlayerDialogs.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileTap` on the shared control, overlay and dialog buttons and the option cards; `SkipIntroButton.kt` has one too; `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `SettingsValueRows.kt` | `mobileTap` on the shared settings cards (rail items, tabs, toggle, action, option, multi-select and value rows), so most settings pages take taps |

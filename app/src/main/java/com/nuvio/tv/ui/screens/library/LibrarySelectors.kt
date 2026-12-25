@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.library
 
+import androidx.compose.material.icons.filled.Refresh
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -90,6 +93,15 @@ internal fun LibraryViewModeRow(
         }
         trailing?.invoke()
     } }
+}
+
+/** Asks the cloud accounts again. An upright phone has room for its icon only, beside the tabs and Downloads. */
+@Composable
+internal fun CloudRefreshButton(refreshing: Boolean, onClick: () -> Unit) {
+    val label = stringResource(if (refreshing) R.string.library_syncing_btn else R.string.cloud_library_refresh)
+    if (rememberIsMobileView()) {
+        NuvioRoundButton(Icons.Default.Refresh, label, onClick, enabled = !refreshing)
+    } else NuvioTab(text = label, selected = false, onClick = onClick, enabled = !refreshing)
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
