@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinControlRing
@@ -975,6 +976,7 @@ fun FolderEditorContent(
                     }
                     Button(
                         onClick = if (isMoving) onConfirmMove else onStartMove,
+                        modifier = Modifier.rowDragHandle(),
                         enabled = isMoving || (sourceItems.size > 1 && !reorderActive),
                         colors = ButtonDefaults.colors(
                             containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,

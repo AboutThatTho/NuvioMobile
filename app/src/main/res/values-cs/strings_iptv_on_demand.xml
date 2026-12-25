@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Spravovat skupiny VOD</string>
     <string name="iptv_od_fix_scope">Jeho plakát, obrázky a podrobnosti a co otevře</string>
     <string name="iptv_od_all_playlists">Všechny playlisty</string>
-    <string name="iptv_od_show_from">ZOBRAZIT ON DEMAND Z</string>
+    <string name="iptv_od_show_from">Zobrazit On Demand z</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Skrytý pro tento profil</string>
     <string name="iptv_od_pl_both">Filmy a seriály</string>

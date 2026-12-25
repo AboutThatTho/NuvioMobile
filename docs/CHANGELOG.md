@@ -19,6 +19,7 @@ Everything since 1.2.6-beta.1.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
+- On Demand's playlist menu no longer has its title in all capitals, and rows that scroll in a menu keep clear of the text above them.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
@@ -258,6 +259,7 @@ Everything since 1.2.6-beta.1.
 - TV with Modern Sidebar on: nuTube, Discover, Library, Apps, On Demand's See All and the Classic and Grid Home layouts make room for the menu button too, so it no longer covers anything.
 - Tablets and phones held sideways: The back arrow stands beside the menu button, in line with the page's tabs, instead of under it.
 - Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
+- Tablets and phones: Hold the lines at the right of a row and drag to reorder it: Home's rows, add-ons, collections and their folders and sources, ratings and Channel Order.
 - Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.
 - Tablets and phones: Home scrolls as one page, with the hero moving away with the rows, and the clock and buttons at the top step aside.
 - Tablets and phones: Swipe the hero left or right for the next or previous title. Its Play, Library and Rate buttons take taps, and it moves on by itself.
@@ -266,6 +268,7 @@ Everything since 1.2.6-beta.1.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
 - Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.
 - The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
+- Latin American Spanish, Brazilian Portuguese and Tamil: The last few texts with the old app name now say Nuvio Launcher too.
 - New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
 - New TV banner with the new logo, in all six icon colors.
 - The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
