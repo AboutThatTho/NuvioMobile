@@ -2,6 +2,8 @@ package com.nuvio.tv.core.launcher
 
 /** The steps of the automatic setup, in order, as the phone page ticks them off. */
 internal enum class SetupStep(val id: String) {
+    /** Fire TV: the phone says what the TV will ask, while the setup waits for Nuvio to be on the TV's screen. */
+    PROMPTS_AHEAD("ahead"),
     /** Connecting to the TV's own debugging service. */
     CONNECT("connect"),
     /** Fire TV: Android's "Connection request" for the setup tunnel waits for Down, then OK on the remote. */

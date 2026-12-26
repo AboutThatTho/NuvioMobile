@@ -60,6 +60,7 @@ button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .step.ok{opacity:1}.step.ok .ic{border:0;background:#f2eefa}
 .step.ok .ic:after{content:'';width:9px;height:5px;border-left:2px solid #150c25;border-bottom:2px solid #150c25;transform:rotate(-45deg) translate(1px,-1px)}
 .step.no{opacity:1}.step.no .ic{border:0;color:#f3c579;font-size:22px}.step.no .ic:after{content:'\26A0'}
+.step.ask2{opacity:1}.step.ask2 .ic{font-size:13px;font-weight:700}.step.ask2 span b{display:inline;font-size:inherit;line-height:inherit;color:#f2eefa}
 .ask{background:rgba(243,197,121,.10);border-radius:14px;padding:14px 16px;color:#f3d79c;font-size:15px;line-height:1.45;margin:0 0 20px}
 #code{font-size:32px;letter-spacing:12px;text-indent:12px;text-align:center;width:100%;padding:14px 0;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-family:inherit}
 .chip{color:#b9b0cd;font-size:14px;margin:14px 0 0;text-align:center}.chip b{color:#fff;letter-spacing:1px;white-space:nowrap;user-select:all;-webkit-user-select:all}
@@ -120,10 +121,20 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <button class="primary" id="pairBtn">Pair</button>
 </div>
 
+<div id="ahead" class="page hide">
+<div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8"/></svg></div><h1 id="aheadTitle"></h1>
+<p id="aheadBody"></p>
+<div class="steps">
+<div class="step ask2"><div class="ic">1</div><div><b>Connection request</b><span>Press <b>Down</b>, then <b>OK</b>. It only lets the setup reach this TV and closes when setup ends.</span></div></div>
+<div class="step ask2"><div class="ic">2</div><div><b>Allow debugging?</b><span>Tick <b>Always allow</b>, then choose <b>OK</b> (some TVs say <b>Allow</b>). If nothing is highlighted, press <b>Down</b> first.</span></div></div>
+</div>
+<div class="wait"><div class="spin"></div><span id="aheadWait"></span></div>
+</div>
+
 <div id="work" class="page hide">
 <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8"/></svg></div><h1>Almost Done</h1>
 <div class="ask hide" id="tunnel">Your TV is showing a <b>Connection request</b> from Nuvio. It only lets the setup reach this TV and closes when setup ends. On the remote, press <b>Down</b>, then <b>OK</b>.</div>
-<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote. If nothing is highlighted, press <b>Down</b> first.</div>
+<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>OK</b> or <b>Allow</b> with your remote. If nothing is highlighted, press <b>Down</b> first.</div>
 <div class="steps">
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to Your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking Over the Home Button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
@@ -150,7 +161,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <li>On the TV, choose <b>?</b> on the setup screen, then <b>Check TV Settings</b>. When it says <b>Ready for Launch!</b>, you're good to go.</li>
 <li>Put your phone and the TV on the same Wi-Fi. Turn off any VPN on the phone, and don't use a guest network.</li>
 <li class="tWireless">Pairing codes change every time. Type the one on the TV right now, and leave its box open while you pair.</li>
-<li class="tNetwork">If the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b>, then choose <b>Allow</b> with the remote.</li>
+<li class="tNetwork">If the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b>, then choose <b>OK</b> or <b>Allow</b> with the remote.</li>
 <li>Still stuck? Switch debugging off and on again on the TV, then try again.</li>
 </ul>
 <button class="primary" id="retry">Try Again</button>
@@ -165,7 +176,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <script>
 var signTab=null,tabFor='',accId='',lostSince=0,info=null,started=false,asked=false,setupDone=false,signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
-function show(id){['welcome','dev','debug','pair','work','signin','account','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)});
+function show(id){['welcome','dev','debug','pair','ahead','work','signin','account','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)});
  el('more').classList.toggle('hide',['welcome','done','fail'].indexOf(id)<0);
  var at=id==='signin'?0:id==='account'?(accId==='sync'?1:2):id==='welcome'||id==='fail'?-1:3;
  el('dots').classList.toggle('hide',at<0);el('dots').querySelectorAll('i').forEach(function(i,n){i.className=n<=at?'on':''})}
@@ -181,6 +192,9 @@ function render(d){
  // First run: Nuvio sign-in comes first (or Skip), so the account syncs on the TV while the rest runs.
  if(d.signInPending&&!signinDone&&d.state==='idle'){signIn(d);return}
  if(d.accountsPending&&d.state==='idle'){if(d.account)account(d.account);return}
+ if(d.state==='working'&&d.step==='ahead'){show('ahead');var o=d.nuvioOpen;el('aheadTitle').textContent=o?'Look at Your TV':'Go Back to Nuvio on Your TV';
+  el('aheadBody').innerHTML=o?'It may ask two questions, one after the other:':'Press <b>Back</b> on the remote until you see Nuvio. The TV may then ask two questions, one after the other:';
+  el('aheadWait').textContent=o?'Starting in a moment':'Waiting for Nuvio on the TV';return}
  if(d.state==='working'){show('work');ticks(d.step||'connect');return}
  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';asked=false;return}
  if(d.state==='done'){setupDone=true;show('done');el('doneMsg').textContent=(d.message||'').replace(/\n/g,'\n\n');return}
@@ -215,6 +229,7 @@ function answer(yes){post('/api/account','id='+accId+'&yes='+(yes?1:0)).then(pol
 function unreachable(){
  if(setupDone||!started)return;
  if(!lostSince)lostSince=Date.now();var gone=Date.now()-lostSince;
+ if(last==='ahead')return;
  if(last==='needs_code'){el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';return}
  if(gone<5000||((last==='home'||last==='notifications'||last==='checks')&&gone<40000))return;
  if(last==='home'||last==='notifications'||last==='checks')fail('Nuvio restarted on the TV while finishing, so this page can\'t confirm the last steps. Look at the TV: its setup screen puts a check next to everything that is on.');

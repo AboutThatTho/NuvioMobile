@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- Fire TV setup: your phone shows the two questions the TV will ask and which buttons to press, and setup waits until you're back in Nuvio before it asks them.
+- Fire TV setup: you get 3 minutes for each question, and setup tries once more by itself if the TV drops the connection.
+- Fire TV setup: "Connection failed" now says what went wrong and what to do next.
 - nuTube: downloading a video or a song works again. It stopped at once when YouTube sent the download on to another of its servers. If YouTube refuses a video's links partway, it gets new ones and goes on.
 - nuTube and Music: a video or song no longer stops after some seconds, with a long pause or an error, because YouTube refuses its links.
 - nuTube: a short video no longer shows "This Link Isn't Working".

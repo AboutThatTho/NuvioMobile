@@ -108,7 +108,10 @@ internal class PhonePairingSession(
         if (!begin()) return false
         scope.launch {
             val result = guarded {
-                setup.setUp(watcher.pairingPort, pairingCode, null) { step -> mutableState.value = State.Working(step) }
+                setup.setUp(watcher.pairingPort, pairingCode, null) { step ->
+                    workingSince = System.currentTimeMillis()
+                    mutableState.value = State.Working(step)
+                }
             }
             // After Home and notifications: what the TV plays and the line speed, about 10 seconds, never failing the setup.
             val checks = if (result.isSuccess) {
@@ -142,7 +145,7 @@ internal class PhonePairingSession(
     /** How long since the phone last asked anything (its page asks every second while open). */
     fun idleForMs(): Long = System.currentTimeMillis() - lastRequestMs
 
-    /** Marks the session busy. A run that has been "working" for over two minutes is treated as lost. */
+    /** Marks the session busy. A run whose step has been going for longer than any step can take is treated as lost. */
     private fun begin(): Boolean = synchronized(this) {
         val now = System.currentTimeMillis()
         if (mutableState.value is State.Working && now - workingSince < STALE_MS) return false
@@ -195,6 +198,7 @@ internal class PhonePairingSession(
             "devOptions" to switches.devOptions,
             "debugging" to switches.debugging,
             "wireless" to wireless,
+            "nuvioOpen" to LauncherInFront.isOnScreen,
             "pairingOpen" to (watcher.pairingPort != null),
             "setUpBefore" to LauncherSelfSetup.wasSetUpFromPhone(appContext),
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
@@ -256,9 +260,9 @@ internal class PhonePairingSession(
     private companion object {
         const val START_PORT = 8091
         const val MAX_ATTEMPTS = 10
-        /** Long enough for network debugging's "Allow debugging?" prompt to be answered on the remote. */
-        const val RUN_TIMEOUT_MS = 120_000L
-        const val STALE_MS = 150_000L
+        /** The whole run: coming back to Nuvio (5 minutes) and each of the TV's questions (3) have their own limits. */
+        const val RUN_TIMEOUT_MS = 15 * 60_000L
+        const val STALE_MS = 7 * 60_000L
         /** How long the TV gets to show each switch as on after the commands ran. */
         const val VERIFY_MS = 8_000L
         const val LOGO_WIDTH_PX = 720

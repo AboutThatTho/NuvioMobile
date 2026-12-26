@@ -114,4 +114,4 @@ internal suspend fun runDeviceTool(context: Context, setup: LocalAdbSetup, actio
 }
 
 /** Long enough for the TV's "Allow debugging?" prompt to be answered on the remote. */
-private const val RUN_TIMEOUT_MS = 120_000L
+private const val RUN_TIMEOUT_MS = 7 * 60_000L // Fire TV can ask two questions first, 3 minutes each.

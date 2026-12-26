@@ -91,6 +91,7 @@ internal fun PhoneSetupWelcome(
     val status = when (val s = state) {
         is PhonePairingSession.State.Working -> stringResource(
             when (s.step) {
+                SetupStep.PROMPTS_AHEAD -> R.string.preflight_debug_fire_note
                 SetupStep.TUNNEL -> R.string.self_setup_step_tunnel
                 SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
                 SetupStep.HOME -> R.string.self_setup_step_home

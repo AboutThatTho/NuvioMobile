@@ -24,6 +24,8 @@
 4. When the download finishes, select **Install**. If Android says it can't install apps from this source, select **Settings**, turn on **Install unknown apps** for Downloader, go back, and select **Install** again.
 5. Select **Open** when it finishes. You can delete the downloaded APK when Downloader offers to.
 
+**Fire TV:** use the newest beta from the [releases page](https://github.com/Br0ck25/NuvioTVLauncher/releases) (marked **Pre-release**, `armeabi-v7a`) until the next stable release. The stable 1.2.5 can't set up the Home button from the TV on newer Fire OS versions.
+
 Requires **Android 7.0 or newer** (Fire OS 6 or later). It has its own app ID (`com.nuvio.tv.launcher`), so it installs **alongside** the official Nuvio app and *Nuvio + IPTV*. If you already have Nuvio Launcher 1.1.x, this updates it in place (Settings → About, or install over it) and keeps your sign-in.
 
 **Updating:** updates appear **inside the app** (Settings → About) from this repository's releases. Stable releases go to everyone. Beta builds are marked **Pre-release** on the releases page and are only offered to people who opted in to betas.

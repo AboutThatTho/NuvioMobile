@@ -1,7 +1,13 @@
 package com.nuvio.tv.ui.screens.setup
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
@@ -12,10 +18,12 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.DeviceAction
 import com.nuvio.tv.core.launcher.LocalAdbSetup
 import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.SetupStep
+import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.net.URL
 import org.junit.After
@@ -83,5 +91,26 @@ class PhoneSetupWelcomeTest {
         compose.onNodeWithText("Check TV Settings").assertDoesNotExist()
         URL(url).readText()
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Check TV Settings")).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun `the longest Fire TV texts leave nothing cut off`() {
+        val failure = "\"Allow debugging?\" wasn't answered on the TV. Try again, tick Always allow, then choose OK. If the TV doesn't ask, turn ADB debugging off and on first."
+        var failed by mutableStateOf(false)
+        compose.setContent {
+            NuvioTheme {
+                PhoneSetupPage(
+                    phoneUrl = "http://192.168.100.100:8091",
+                    body = stringResource(if (failed) R.string.setup_failed_retry else R.string.setup_scan_body),
+                    status = if (failed) stringResource(R.string.self_setup_failed, failure) else stringResource(R.string.preflight_debug_fire_note),
+                    tone = if (failed) PhoneSetupTone.FAILED else PhoneSetupTone.BUSY,
+                    helpFocus = remember { FocusRequester() }, onSkip = {}, onHelp = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.assertNothingCutOff { compose.waitForIdle() }
+        failed = true
+        compose.waitForIdle()
+        compose.assertNothingCutOff { compose.waitForIdle() }
     }
 }
