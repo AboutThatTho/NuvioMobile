@@ -960,6 +960,7 @@ fun ModernHomeContent(
             ) {
                 derivedStateOf {
                     isScrollStoppedState.value &&
+                        heroPeek?.rowsHeroWhole() != false && // Not under the Full Hero Carousel
                         effectiveAutoplayEnabled &&
                         !isSidebarExpanded.value &&
                         !isRapidHorizontalNav.value &&
@@ -979,6 +980,7 @@ fun ModernHomeContent(
                     val collectionUrl = collectionHeroVideoUrlState.value
                     val collectionPlaybackKey = collectionHeroVideoPlaybackKeyState.value
                     isScrollStoppedState.value &&
+                        heroPeek?.rowsHeroWhole() != false &&
                         !isSidebarExpanded.value &&
                         !showingLive && !collectionUrl.isNullOrBlank() &&
                         collectionPlaybackKey != null &&
@@ -1157,15 +1159,17 @@ fun ModernHomeContent(
                         .height(screenHeight - rowsViewportHeight - 32.dp)
                         .aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
                 )
-            } else ModernHeroSection(
-                heroSceneState = heroSceneStateLambda,
-                isFullScreen = isFullScreenLambda,
-                heroMediaWidthPx = heroMediaWidthPx,
-                heroMediaHeightPx = heroMediaHeightPx,
-                modifier = heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier).hiddenUnderAppsRowBackdrop(),
-                onTrailerEnded = onTrailerEndedLambda,
-                onFirstFrameRendered = onFirstFrameRenderedLambda
-            )
+            } else Box(heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier.fadesWithItsShade(heroPeek))) { // Full-screen there is no edge to see
+                ModernHeroSection(
+                    heroSceneState = heroSceneStateLambda,
+                    isFullScreen = isFullScreenLambda,
+                    heroMediaWidthPx = heroMediaWidthPx,
+                    heroMediaHeightPx = heroMediaHeightPx,
+                    modifier = Modifier.fillMaxSize().hiddenUnderAppsRowBackdrop(),
+                    onTrailerEnded = onTrailerEndedLambda,
+                    onFirstFrameRendered = onFirstFrameRenderedLambda
+                )
+            }
             // A highlighted Apps-row app replaces the hero picture with its own artwork.
             val appsRowShowing = AppsRowBackdrop(coverHero = true)
 

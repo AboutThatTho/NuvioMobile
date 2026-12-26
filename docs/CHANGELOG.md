@@ -2,10 +2,13 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
-## 1.3.0-beta.3
+## Next beta
 
 Everything since 1.3.0-beta.2.
 
+- Home: with Full Hero Carousel on, a highlighted title's trailer plays in the picture above the rows again. It had gone black there.
+- Home: moving between the Full Hero Carousel and the rows, the edges of the picture above the rows no longer show for a moment.
+- Music: skipping ahead in a song keeps playing. When YouTube refuses the rest of a song, the app now gets it another way instead of asking the same way again and stopping with "Could not connect to server".
 - Setup Sync: on devices updated from an older version, launcher, nuTube and Music settings had been left out of sync without telling you. They now sync everywhere, hidden Quick Settings included; the first time, the saved setup's choices win.
 - Setup Sync also carries nuTube's SponsorBlock choices, "Are You Still Watching?" time, videos marked Not Interested and upright player, the order and hidden sports of the Sports row, Watch Stats on or off, TorBox for list channels, and a phone's choice of channel list or timeline.
 - Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.

@@ -112,7 +112,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var trackSelector: DefaultTrackSelector? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
     private var resolutionJob: Job? = null
-    private var recovery = HttpStreamRecovery("Music")
+    private var recovery = HttpStreamRecovery("Music", timeoutMs = 30_000L)
     private var onlineTrack: ResolvedMusicStream? = null
     private var prefetchJob: Job? = null
     private var videoJob: Job? = null
@@ -686,7 +686,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private fun playCurrent() {
         recovery.cancel()
         onlineTrack = null
-        recovery = HttpStreamRecovery("Music")
+        recovery = HttpStreamRecovery("Music", timeoutMs = 30_000L)
         val song = _state.value.queue.getOrNull(_state.value.index) ?: return
         val p = player ?: return
         val paused = startPaused

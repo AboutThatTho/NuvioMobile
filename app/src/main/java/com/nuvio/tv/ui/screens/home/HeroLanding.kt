@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
@@ -104,6 +105,9 @@ internal class HeroPeek {
 
     /** How much of the rows' own hero shows. */
     fun rowsHeroAlpha(): Float = if (touchScroll != null) 0f else rowsHeroAlphaAt(scrolled()) * (1f - drawerShown())
+
+    /** The rows' own hero shows alone, all of it: only then does it play trailers. */
+    fun rowsHeroWhole(): Boolean = touchScroll == null && pastHero()
 
     /** Settings › Layout › Center a Short First Row. */
     var centresShortRow by mutableStateOf(false)
@@ -334,7 +338,6 @@ internal fun HeroLandingHost(
                 slideIndex = Math.floorMod(slideIndex + if (forward) 1 else -1, slides.size)
                 pagedByHand = true
             }
-            .then(if (active) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
                 if (event.type == KeyEventType.KeyDown && !active) landing = false
@@ -342,6 +345,14 @@ internal fun HeroLandingHost(
             }
     ) {
         if (active) {
+            val trailers = LocalBackgroundTrailerController.current
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    // The rows' hero plays its trailer behind the whole page (BackgroundTrailerLayer): nothing solid over it.
+                    .graphicsLayer { alpha = if (peek.rowsHeroWhole() && trailers?.isRenderingFor(HOME_HERO_TRAILER_OWNER) == true) 0f else 1f }
+                    .pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background))
+            )
             Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -474,4 +485,12 @@ internal fun Modifier.hiddenUnderHeroLanding(peek: HeroPeek?): Modifier = if (pe
     alpha = peek.rowsHeroAlpha()
     translationY = -peek.rowsOffsetPx(size.height, PEEK_BOTTOM_MARGIN.toPx())
     compositingStrategy = CompositingStrategy.ModulateAlpha // each part by itself: saves a full-screen buffer
+}
+
+/**
+ * Around the rows' hero picture and the shade that blends its edges into the page: while [hiddenUnderHeroLanding] fades
+ * them they are drawn as one picture. Faded each by itself, the shade is too weak halfway and the picture's edges show.
+ */
+internal fun Modifier.fadesWithItsShade(peek: HeroPeek?): Modifier = if (peek == null) this else graphicsLayer {
+    compositingStrategy = if (peek.rowsHeroAlpha() > 0f && !peek.rowsHeroWhole()) CompositingStrategy.Offscreen else CompositingStrategy.Auto
 }
