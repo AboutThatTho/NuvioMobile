@@ -243,9 +243,9 @@ void Vr::preview(){
   const int W=1280,H=800;GLuint f,rb[2];glGenFramebuffers(1,&f);glGenRenderbuffers(2,rb);glBindRenderbuffer(GL_RENDERBUFFER,rb[0]);glRenderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,W,H);glBindRenderbuffer(GL_RENDERBUFFER,rb[1]);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W,H);
   glBindFramebuffer(GL_FRAMEBUFFER,f);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,rb[0]);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,rb[1]);glBindFramebuffer(GL_FRAMEBUFFER,0);
   s.Q=1;placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
-  while(run){drain();s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();s.step((float)std::min(.1,t-last));last=t;
+  int n=0;while(run){double t0=nowS();drain();s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
     if(t-shot>1.0&&s.room){shot=t;glBindFramebuffer(GL_FRAMEBUFFER,f);glViewport(0,0,W,H);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);s.view(mul(persp(fy,W/(float)H,.05f,250),rigidInv(cam)),{cam.m[12],cam.m[13],cam.m[14]},0,H/2/tanf(fy/2));
-      glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";if(FILE*o=fopen(p.c_str(),"wb")){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
+      glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";FILE*o=fopen(p.c_str(),"wb");LOGI("preview drew in %.2fs, file %d",nowS()-t,o!=nullptr);if(o){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
     std::this_thread::sleep_for(std::chrono::milliseconds(30));}
 }
 void Vr::loop(){

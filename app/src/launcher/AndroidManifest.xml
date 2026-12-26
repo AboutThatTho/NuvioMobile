@@ -87,10 +87,12 @@
         <receiver android:name=".livetv.home.LauncherRowsReceiver" tools:node="remove" />
         <provider android:name=".livetv.home.LauncherImageProvider" tools:node="remove" />
 
+        <!-- Off in Nuvio VR (enabled=false): a headset keeps its own Home button and starts with its own home. -->
         <!-- Brings the app up on the Home button when Android won't deliver it as the Home app,
              and re-enables itself after a reboot or update. Authorised by the user (or the phone setup). -->
         <receiver
             android:name=".core.launcher.LauncherBootReceiver"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -100,6 +102,7 @@
 
         <service
             android:name=".core.launcher.LauncherAccessibilityService"
+            android:enabled="false"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>

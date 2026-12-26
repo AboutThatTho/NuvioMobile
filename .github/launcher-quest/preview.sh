@@ -4,14 +4,7 @@ mkdir -p shots
 A=com.nuvio.vr/com.nuvio.tv.quest.QuestVrActivity
 F=/sdcard/Android/data/com.nuvio.vr/files
 go() { adb shell am start -n $A "$@" >/dev/null 2>&1; }
-shot() { sleep "${2:-4}"; adb pull $F/eye.rgba shots/$1.rgba >/dev/null 2>&1 && python3 - "shots/$1" <<'PY'
-import sys, zlib, struct
-d = open(sys.argv[1] + '.rgba', 'rb').read(); w, h = 1280, 800
-rows = b''.join(b'\0' + bytes(b for i in range(y * w * 4, (y + 1) * w * 4, 4) for b in d[i:i + 3]) for y in range(h - 1, -1, -1))
-c = lambda t, b: struct.pack('>I', len(b)) + t + b + struct.pack('>I', zlib.crc32(t + b))
-open(sys.argv[1] + '.png', 'wb').write(b'\x89PNG\r\n\x1a\n' + c(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + c(b'IDAT', zlib.compress(rows, 6)) + c(b'IEND', b''))
-PY
-rm -f shots/$1.rgba; }
+shot() { sleep "${2:-4}"; adb pull $F/eye.rgba shots/$1.rgba 2>&1 | tail -1; [ -f shots/$1.rgba ] && python3 .github/launcher-quest/png.py "shots/$1"; rm -f shots/$1.rgba; }
 tap() { go --es point "$1,1,$2,$3"; sleep 0.3; go --es point "$1,3,$2,$3"; }
 adb wait-for-device; sleep 5
 adb install -g NuvioVR.apk || { sleep 20; adb install -g NuvioVR.apk; }
