@@ -17,6 +17,9 @@ Everything since 1.3.0-beta.2.
 - Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
 - Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
 - Setup Sync's texts say your setup is encrypted instead of locked, in every language.
+- TV guide: closing the side menu goes back to the group you were on, instead of jumping to the Guide button at the top.
+- TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
+- After an automatic update, "Updated to" is a banner across the top of the page instead of a pop-up, and its Release Notes button is always there and opens them.
 
 ## 1.3.0-beta.2
 

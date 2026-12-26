@@ -221,7 +221,6 @@
     <string name="launcher_settings_weather_city_hint">"Nhập thành phố rồi nhấn Xong (để trống nếu muốn tự động)"</string>
     <string name="launcher_settings_weather_city_not_found">"Không tìm thấy thành phố đó"</string>
     <string name="update_banner_updated_to">"Đã cập nhật lên %1$s"</string>
-    <string name="update_banner_see_notes">"Mở Ghi chú phát hành để xem có gì mới."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ứng dụng này là bản phân nhánh của Nuvio + IPTV do homelessbrian làm (GPL-3.0): lịch phát sóng Live TV, trung tâm Thể thao, dịch vụ đồng bộ và dữ liệu thể thao đều từ đó. Không liên kết với Nuvio + IPTV và không được Nuvio + IPTV bảo trợ."</string>
     <string name="apps_row_wallpaper_title">"Nền hàng ứng dụng"</string>

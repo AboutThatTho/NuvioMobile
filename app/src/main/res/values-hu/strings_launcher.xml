@@ -220,7 +220,6 @@
     <string name="launcher_settings_weather_city_hint">"Írj be egy várost, majd nyomd meg a Kész gombot (automatikushoz hagyd üresen)"</string>
     <string name="launcher_settings_weather_city_not_found">"Ez a város nem található"</string>
     <string name="update_banner_updated_to">"Frissítve erre: %1$s"</string>
-    <string name="update_banner_see_notes">"Az újdonságokat a Kiadási megjegyzéseknél találod."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ez az app a homelessbrian által készített Nuvio + IPTV forkja (GPL-3.0): onnan jön a Live TV műsorújság, a Sport központ, valamint a szinkronizálási és sportadat-szolgáltatás. Nem áll kapcsolatban a Nuvio + IPTV-vel, és az nem támogatja."</string>
     <string name="apps_row_wallpaper_title">"Alkalmazássor háttere"</string>

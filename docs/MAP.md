@@ -34,7 +34,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## full/tv/updater/ui
 
-- `LauncherUpdateBanner.kt`: LauncherUpdateBanner(), LauncherUpdateBannerHost(), readableNotes()
+- `LauncherUpdateBanner.kt`: LauncherUpdateBanner(), UpdateBar(), LauncherUpdateBannerHost(), readableNotes()
 
 ## app/src/main/java/com/k2fsa/sherpa/onnx
 
@@ -1465,6 +1465,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
+- `HeroLandingPictureTest.kt`: HeroLandingPictureTest
 - `HeroLandingTest.kt`: HeroLandingTest
 - `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
@@ -1808,6 +1809,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
+- `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
@@ -1897,6 +1899,7 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBanner.kt`: UpdateBanner()
 - `UpdateBannerHost.kt`: UpdateBannerHost()
 - `UpdateDialogs.kt`: UpdateReleaseNotesDialog(), UpdateOptimizedInstallDialog(), UpdateUnknownSourcesDialog()
+- `UpdatedBanner.kt`: UpdatedBanner()
 
 ## app/src/main/java/androidx/media3/decoder/ffmpeg
 

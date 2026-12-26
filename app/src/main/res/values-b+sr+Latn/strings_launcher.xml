@@ -220,7 +220,6 @@
     <string name="launcher_settings_weather_city_hint">"Upiši grad, pa pritisni Gotovo (ostavi prazno za automatski)"</string>
     <string name="launcher_settings_weather_city_not_found">"Taj grad nije pronađen"</string>
     <string name="update_banner_updated_to">"Ažurirano na %1$s"</string>
-    <string name="update_banner_see_notes">"Otvori napomene o izdanju da vidiš šta je novo."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ova aplikacija je ogranak Nuvio + IPTV autora homelessbrian (GPL-3.0): Live TV vodič, sportski centar i usluge sinhronizacije i sportskih podataka dolaze iz njega. Nije povezano sa Nuvio + IPTV niti ga on podržava."</string>
     <string name="apps_row_wallpaper_title">"Pozadina reda aplikacija"</string>

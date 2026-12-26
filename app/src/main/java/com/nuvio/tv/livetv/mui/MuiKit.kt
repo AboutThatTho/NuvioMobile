@@ -805,14 +805,16 @@ internal fun MuiFocusBox(
     val long by rememberUpdatedState(onLong)
     val focusChange by rememberUpdatedState(onFocusChange)
     // Every box can be found again: a side panel or menu that opens from it sends the highlight back here
-    // when it closes (MuiFocusMemory).
-    val own = requester ?: remember { FocusRequester() }
+    // when it closes (MuiFocusMemory), and so does the side menu (PageHighlight). Never [requester]: a page can hand
+    // that to another box meanwhile (the guide's picked group), and the highlight then had nowhere to go back to.
+    val own = remember { FocusRequester() }
     Box(
         modifier = modifier
             // The focused item is raised above its neighbours, so a neighbour never paints over its ring.
             .zIndex(if (focused) 1f else 0f)
             .then(zoom)
             .focusRequester(own)
+            .then(if (requester != null) Modifier.focusRequester(requester) else Modifier)
             .onFocusChanged {
                 if (focused != it.isFocused) {
                     focused = it.isFocused

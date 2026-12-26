@@ -224,7 +224,6 @@
     <string name="launcher_settings_weather_city_hint">"Bir şehir yaz, sonra Bitti\'ye bas (otomatik için boş bırak)"</string>
     <string name="launcher_settings_weather_city_not_found">"O şehir bulunamadı"</string>
     <string name="update_banner_updated_to">"%1$s sürümüne güncellendi"</string>
-    <string name="update_banner_see_notes">"Yenilikleri görmek için sürüm notlarını aç."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Bu uygulama homelessbrian\'ın Nuvio + IPTV uygulamasının bir çatalıdır (GPL-3.0): Canlı TV rehberi, Spor merkezi, eşitleme ve spor verisi hizmetleri oradan gelir. Nuvio + IPTV ile bağlantılı değildir ve onun tarafından desteklenmez."</string>
     <string name="apps_row_wallpaper_title">"Uygulama Satırı Arka Planı"</string>

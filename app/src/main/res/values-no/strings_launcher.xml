@@ -214,7 +214,6 @@
     <string name="launcher_settings_weather_city_hint">"Skriv en by og trykk Ferdig (la stå tomt for automatisk)"</string>
     <string name="launcher_settings_weather_city_not_found">"Fant ikke den byen"</string>
     <string name="update_banner_updated_to">"Oppdatert til %1$s"</string>
-    <string name="update_banner_see_notes">"Åpne versjonsmerknadene for å se hva som er nytt."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Denne appen er en fork av Nuvio + IPTV av homelessbrian (GPL-3.0): Live TV-guiden, sportssenteret og tjenestene for synkronisering og sportsdata kommer derfra. Ikke tilknyttet eller godkjent av Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Bakgrunn for appraden"</string>

@@ -40,6 +40,7 @@ another TV's remote. A deliberate file or Drive backup includes the layout for a
 | **OK** on an earlier time with nothing listed (catch-up channels) | Play that hour from catch-up |
 | **◀** (tap) on what's on now | Open the groups |
 | **◀** (hold) | Scroll back through earlier shows (catch-up channels) |
+| **◀** with **Hold Left for Groups** on | Tap on what's on now: the side menu · hold on any show: the groups |
 | **▲ / ▼** · **CH+ / CH−** | Channels · page up / down |
 | **0–9** | Jump to a channel number |
 | **Long-press OK** | Channel menu: favorites, **Remind me**, **Add to Multiview**, **Choose stream** (a station with several copies, when **Group duplicate channels** is on), **Record**, **Watch from the beginning**, find & stream, **Fix match** (wrong poster or title: pick the right show or movie), hide, **Manage visibility**, **Reorder**, **Copy**, rename, renumber, **Assign EPG** |

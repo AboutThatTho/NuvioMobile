@@ -90,6 +90,15 @@ class UpdateRepository @Inject constructor(
         }
     }
 
+    /** The release notes of the version already installed, or null when they can't be had. */
+    suspend fun releaseNotes(tag: String): String? = runCatching {
+        if (BuildConfig.NUVIO_CHANNEL == "test") {
+            latestTestBuild(UpdateChannel.BETA).takeIf { it.tag == tag }?.notes
+        } else {
+            gitHubReleaseApi.getReleaseByTag(BuildConfig.GITHUB_OWNER, BuildConfig.GITHUB_REPO, tag).body()?.body
+        }
+    }.getOrNull()?.takeIf { it.isNotBlank() }
+
     /** The newest test build, from the tester-only service (needs the tester key the build was made with). */
     private suspend fun latestTestBuild(channel: UpdateChannel): AppUpdate = withContext(Dispatchers.IO) {
         val key = BuildConfig.TESTER_KEY

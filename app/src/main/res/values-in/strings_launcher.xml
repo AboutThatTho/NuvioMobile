@@ -218,7 +218,6 @@
     <string name="launcher_settings_weather_city_hint">"Ketik nama kota, lalu tekan Selesai (kosongkan untuk otomatis)"</string>
     <string name="launcher_settings_weather_city_not_found">"Kota itu tidak ditemukan"</string>
     <string name="update_banner_updated_to">"Diperbarui ke %1$s"</string>
-    <string name="update_banner_see_notes">"Buka catatan rilis untuk melihat yang baru."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Aplikasi ini adalah fork dari Nuvio + IPTV oleh homelessbrian (GPL-3.0): panduan Live TV, pusat Olahraga, serta layanan sinkronisasi dan data olahraga semuanya berasal darinya. Tidak berafiliasi dengan atau didukung oleh Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Latar Baris Aplikasi"</string>

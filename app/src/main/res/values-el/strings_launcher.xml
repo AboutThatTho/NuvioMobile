@@ -220,7 +220,6 @@
     <string name="launcher_settings_weather_city_hint">"Γράψτε μια πόλη και πατήστε Τέλος (αφήστε το κενό για αυτόματο)"</string>
     <string name="launcher_settings_weather_city_not_found">"Δεν βρέθηκε αυτή η πόλη"</string>
     <string name="update_banner_updated_to">"Ενημερώθηκε σε %1$s"</string>
-    <string name="update_banner_see_notes">"Ανοίξτε τις Σημειώσεις έκδοσης για να δείτε τα νέα."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Η εφαρμογή είναι fork του Nuvio + IPTV του homelessbrian (GPL-3.0): από εκεί προέρχονται ο οδηγός Live TV, το κέντρο Αθλητικών και οι υπηρεσίες συγχρονισμού και αθλητικών δεδομένων. Χωρίς σχέση με το Nuvio + IPTV ή έγκριση από αυτό."</string>
     <string name="apps_row_wallpaper_title">"Φόντο σειράς εφαρμογών"</string>
