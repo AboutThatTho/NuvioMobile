@@ -861,7 +861,7 @@ open class MainActivity : ComponentActivity() {
                     } else if (needsOnboardingSignIn) {
                         startupDestination = StartupDestination.Setup
                         AuthQrSignInScreen(
-                            onBackPress = { finish() },
+                            onBackPress = { if (!com.nuvio.tv.quest.QuestVr.on) finish() },
                             onContinue = finishOnboardingSignIn
                         )
                     } else {
@@ -1380,7 +1380,7 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
                     val handleExitApp: () -> Unit = {
-                        if (!confirmExitEnabled || backPressedOnce) {
+                        if (com.nuvio.tv.quest.QuestVr.on) Unit else if (!confirmExitEnabled || backPressedOnce) {
                             finishAffinity()
                             finishAndRemoveTask()
                             // Full exit can close the UI, but the DVR shares this process.

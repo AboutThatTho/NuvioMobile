@@ -171,6 +171,14 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         QuestNative.picture = null
     }
 
+    private var leaving = false
+    private fun leave() { leaving = true; finishAndRemoveTask() }
+
+    /** Back never leaves the theater: the headset's own button does that. */
+    override fun finish() { if (leaving || !started) super.finish() else Log.i("NuvioVR", "stayed open") }
+    override fun finishAffinity() { if (leaving || !started) super.finishAffinity() else Log.i("NuvioVR", "stayed open") }
+    override fun finishAndRemoveTask() { if (leaving || !started) super.finishAndRemoveTask() else Log.i("NuvioVR", "stayed open") }
+
     /** The launcher reopens itself in places: here that is this activity, not the flat one. */
     @Suppress("DEPRECATION")
     override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
@@ -285,12 +293,12 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
 
     override fun state(code: Int, text: String) {
         when (code) {
-            EXITED -> finishAndRemoveTask()
+            EXITED -> leave()
             READY -> room?.push()
             FAILED -> {
                 Log.e("NuvioVR", text)
                 android.widget.Toast.makeText(applicationContext, text, android.widget.Toast.LENGTH_LONG).show()
-                finishAndRemoveTask()
+                leave()
             }
         }
     }
