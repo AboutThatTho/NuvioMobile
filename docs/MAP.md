@@ -11,6 +11,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `language-packs.gradle`
 - `launcher.gradle`
+- `quest.gradle`
 
 ## app/src/androidTest/java/com/nuvio/tv/ui/screens/discover
 
@@ -616,7 +617,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
 - `MobileScaffold.kt`: MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
-- `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
+- `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, tapTargetAt(), findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
@@ -632,6 +633,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +9
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
+- `QuestDevice.kt`: QuestDevice
+- `QuestPointer.kt`: questPointer()
 - `SameMenuRow.kt`: SameMenuRow()
 - `SignInPage.kt`: SignInPage
 
@@ -1391,6 +1394,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
+- `QuestDeviceTest.kt`: QuestDeviceTest
 - `RowDragTest.kt`: RowDragTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
