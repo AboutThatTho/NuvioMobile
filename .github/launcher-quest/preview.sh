@@ -5,7 +5,8 @@ A=com.nuvio.vr/com.nuvio.tv.quest.QuestVrActivity
 F=/sdcard/Android/data/com.nuvio.vr/files
 go() { adb shell am start -n $A "$@" >/dev/null 2>&1; }
 shot() { sleep "${2:-4}"; adb pull $F/eye.rgba shots/$1.rgba 2>&1 | tail -1; [ -f shots/$1.rgba ] && python3 .github/launcher-quest/png.py "shots/$1"; rm -f shots/$1.rgba; }
-do_() { printf '%s\n' "$*" > do.txt; adb push do.txt $F/do.tmp >/dev/null 2>&1; adb shell "chmod 666 $F/do.tmp; mv $F/do.tmp $F/do.txt"; sleep 0.6; }
+R=/data/media/0/Android/data/com.nuvio.vr/files
+do_() { adb shell "echo '$*' > $R/do.new; chown \$(stat -c %u:%g $R) $R/do.new; chmod 660 $R/do.new; mv $R/do.new $R/do.txt"; sleep 0.6; }
 tap() { do_ tap "$1" "$2" "$3"; }
 adb wait-for-device; sleep 5; adb root; sleep 5; adb wait-for-device
 adb install -g NuvioVR.apk || { sleep 20; adb install -g NuvioVR.apk; }
