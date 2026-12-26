@@ -56,6 +56,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         val vr = QuestNative.load()
         if (vr) openScreen()
         QuestVr.on = screen != null
+        if (screen != null) com.nuvio.tv.mobile.QuestDevice.isQuest = true // A preview on another device too
         redirect = screen != null
         // Added first, so everything else comes before it: Back with nowhere to go does nothing, instead of closing the theater.
         if (screen != null) onBackPressedDispatcher.addCallback(object : androidx.activity.OnBackPressedCallback(true) { override fun handleOnBackPressed() = Unit })
