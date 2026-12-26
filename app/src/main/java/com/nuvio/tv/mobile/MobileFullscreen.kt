@@ -37,7 +37,7 @@ internal object MobileOrientationHold {
     fun release(activity: android.app.Activity) {
         holders = (holders - 1).coerceAtLeast(0)
         if (holders > 0) return
-        if (isUpright(activity)) {
+        if (QuestDevice.isQuest || isUpright(activity)) { // A headset's window never turns
             turnBack(activity)
             finish(activity)
         } else {
@@ -105,7 +105,7 @@ fun MobileFullscreenFollowRotation(active: Boolean, fullScreen: Boolean, sideway
         onDispose { MobileOrientationHold.release(activity) }
     }
     DisposableEffect(activity, phone, active, sideways) {
-        if (activity != null && phone && active) {
+        if (activity != null && phone && active && !QuestDevice.isQuest) {
             activity.requestedOrientation = when (sideways) {
                 true -> android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 false -> android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
@@ -160,7 +160,7 @@ private const val TURN_GIVE_UP_MS = 900L
  */
 @Composable
 fun MobileRotationCover(route: String?) {
-    if (!rememberIsPhoneDevice()) return
+    if (QuestDevice.isQuest || !rememberIsPhoneDevice()) return
     val activity = LocalContext.current as? android.app.Activity
     val liveFull = com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState().value
     val leaving = MobileMode.hold && !liveFull && route?.substringBefore('?')?.substringBefore('/') !in routesHoldingLandscape

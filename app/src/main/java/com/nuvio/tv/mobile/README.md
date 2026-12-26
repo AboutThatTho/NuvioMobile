@@ -18,6 +18,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileRowDrag.kt` | `mobileRowDrag` and `rowDragHandle`: dragging a row of a `TvReorderList` by the lines at its end |
 | `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrub` (sliders), `mobileReorderDrag` (moving a picked-up row), `mobileScrollX`, `mobileRowScroll`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
 | `MobileSemanticTap.kt` | Tap and press-and-hold for every TV button, either way up (`mobileSemanticTap`, `MobileTouch`) |
+| `QuestDevice.kt`, `QuestPointer.kt` | A Quest headset: the TV's pages with touch (`QuestDevice.isQuest`), and the ring around what the controller points at (`questPointer`) |
 | `MobileTouchDialog.kt` | `MobileTouchDialog` (import it `as Dialog`: a dialog is its own window and needs its own touch), `mobileDialogMargin`, `mobileDialogScroll` |
 | `MobileFullscreen.kt` | Players sideways, and the cover that hides the app while the phone turns back (`MobileOrientationHold`, `MobileRotationCover`) |
 | `MobileHold.kt` | `mobileHold`: press and hold on a card whose menu only answered the remote's OK key |

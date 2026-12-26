@@ -35,7 +35,7 @@ fun Modifier.mobileSemanticTap(): Modifier {
     if (!rememberIsMobileView() && !phone) return this
     val view = LocalView.current
     val originHolder = remember { arrayOf(Offset.Zero) }
-    return (if (phone) noTouchHighlight(view) else this)
+    return (if (phone) noTouchHighlight(view).questPointer(view) else this)
         .onGloballyPositioned { originHolder[0] = it.positionInRoot() }
         .pointerInput(Unit) {
             awaitEachGesture {
@@ -84,6 +84,12 @@ private fun runClickAt(view: View, point: Offset): Boolean {
     val hit = clickableAt(top, point) ?: nearestSmallAt(top, point) ?: return false
     hit.config[SemanticsActions.OnClick].action?.invoke()
     return true
+}
+
+/** Where the component that a tap at [point] would run is drawn, in the window; null when there is none. */
+internal fun tapTargetAt(view: View, point: Offset): androidx.compose.ui.geometry.Rect? {
+    val top = findRoot(view)?.semanticsOwner?.rootSemanticsNode ?: return null
+    return (clickableAt(top, point) ?: nearestSmallAt(top, point))?.boundsInRoot
 }
 
 private fun runLongClickAt(view: View, point: Offset): Boolean {

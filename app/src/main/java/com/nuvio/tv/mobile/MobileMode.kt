@@ -52,6 +52,7 @@ object MobileMode {
 
     /** [rememberIsPhoneDevice] outside Compose (a view model): a phone or tablet. */
     fun isPhoneDevice(c: Context): Boolean {
+        if (QuestDevice.isQuest) return true // Its pointer is touch, whatever screen it says it has
         val config = c.resources.configuration
         return isHandheld(
             isTv = (config.uiMode and Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION,
@@ -76,14 +77,15 @@ object MobileMode {
         ).also { touchscreen = it }
 
     /** The screen is taller than it is wide: show the mobile view. */
-    fun isMobileView(c: Context): Boolean = heldView ?: (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT)
+    fun isMobileView(c: Context): Boolean =
+        !QuestDevice.isQuest && (heldView ?: (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT))
 }
 
 /** [MobileMode.isMobileView] for the current composition; follows a rotation (the Activity handles the change itself). */
 @Composable
 fun rememberIsMobileView(): Boolean {
     val upright = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
-    return MobileMode.heldView ?: upright
+    return !QuestDevice.isQuest && (MobileMode.heldView ?: upright)
 }
 
 /**
@@ -93,7 +95,7 @@ fun rememberIsMobileView(): Boolean {
 @Composable
 fun rememberIsCompact(): Boolean {
     val mobile = rememberIsMobileView()
-    return rememberIsPhoneDevice() && (mobile || LocalConfiguration.current.smallestScreenWidthDp < TABLET_DP)
+    return !QuestDevice.isQuest && rememberIsPhoneDevice() && (mobile || LocalConfiguration.current.smallestScreenWidthDp < TABLET_DP)
 }
 
 /** Multiview is offered on a TV and a tablet held sideways: a phone, or a tablet upright, is too small for several pictures. */

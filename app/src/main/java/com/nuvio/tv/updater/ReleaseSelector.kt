@@ -5,6 +5,7 @@ import com.nuvio.tv.data.remote.dto.GitHubReleaseDto
 
 internal object ReleaseSelector {
     private const val RETURN_PREFIX = "stable-return-"
+    private const val QUEST_TAG = "nlquest-"
     private val publicBeta = Regex("""(\d+)\.(\d+)\.(\d+)-beta\.([1-9]\d{0,2})""")
 
     // A return is a re-signed copy of the published Stable APK. Only
@@ -37,6 +38,8 @@ internal object ReleaseSelector {
     ): List<GitHubReleaseDto> = releases
         .asSequence()
         .filterNot(GitHubReleaseDto::draft)
+        // Nuvio Launcher Quest: only its own releases ("nlquest-<version>"), read as plain versions.
+        .mapNotNull { r -> r.tagName?.takeIf { it.startsWith(QUEST_TAG) }?.let { r.copy(tagName = it.removePrefix(QUEST_TAG)) } }
         .mapNotNull { published ->
             // Older apps opted everyone into prereleases. Only the new updater
             // understands test-* tags. Keep titles non-versioned for the same reason.
@@ -56,7 +59,7 @@ internal object ReleaseSelector {
                 prerelease = isPrerelease(release, version)
             )
         }
-        .filter { candidate -> channel == UpdateChannel.BETA || !candidate.prerelease }
+        // Nuvio Launcher Quest has one track: every build is offered on either channel.
         .sortedByDescending(ReleaseCandidate::version)
         .map(ReleaseCandidate::release)
         .toList()
