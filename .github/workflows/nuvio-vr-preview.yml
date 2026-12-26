@@ -19,9 +19,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github
+          sparse-checkout: |
+            .github
+            app/src/main/cpp/vr
+            app/src/main/assets/vr
       - name: Newest build
         run: gh release download nuvio-vr-latest -R "$GITHUB_REPOSITORY" -p NuvioVR.apk && ls -la
+      - name: Put this commit's native code and rooms in it
+        run: |
+          B=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
+          mkdir -p t/lib/arm64-v8a t/assets && cp -r app/src/main/assets/vr t/assets/
+          (cd app/src/main/cpp/vr && $B/aarch64-linux-android24-clang++ -std=c++17 -O2 -fPIC -shared -static-libstdc++ -Wl,-soname,libnuviovr.so scene.cpp xr.cpp -o "$GITHUB_WORKSPACE/t/lib/arm64-v8a/libnuviovr.so" -landroid -ljnigraphics -lEGL -lGLESv3 -llog -ldl)
+          T=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          zip -q -d NuvioVR.apk 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' || true
+          unzip -Z1 NuvioVR.apk | grep nuviovr
+          (cd t && zip -q -0 -r ../NuvioVR.apk lib && zip -q -r ../NuvioVR.apk assets)
+          $T/zipalign -f -p 4 NuvioVR.apk a.apk
+          $T/apksigner sign --ks .github/launcher-quest/quest.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android a.apk
+          mv a.apk NuvioVR.apk
       - name: Allow hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

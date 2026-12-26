@@ -91,6 +91,7 @@ bool Vr::initGl(){
   // By hand: eglChooseConfig may add multisampling behind our back.
   EGLConfig all[256];EGLint n=0;eglGetConfigs(dpy,all,256,&n);cfg=nullptr;const EGLint need[]={EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_DEPTH_SIZE,0,EGL_STENCIL_SIZE,0,EGL_SAMPLES,0};
   for(int i=0;i<n&&!cfg;i++){EGLint v=0;eglGetConfigAttrib(dpy,all[i],EGL_RENDERABLE_TYPE,&v);if(!(v&EGL_OPENGL_ES3_BIT))continue;eglGetConfigAttrib(dpy,all[i],EGL_SURFACE_TYPE,&v);if(!(v&EGL_PBUFFER_BIT))continue;bool ok=true;for(int k=0;k<14;k+=2){eglGetConfigAttrib(dpy,all[i],need[k],&v);if(v!=need[k+1])ok=false;}if(ok)cfg=all[i];}
+  if(!cfg){const EGLint w[]={EGL_RENDERABLE_TYPE,EGL_OPENGL_ES3_BIT,EGL_SURFACE_TYPE,EGL_PBUFFER_BIT,EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_NONE};EGLint c=0;if(!eglChooseConfig(dpy,w,&cfg,1,&c)||c<1)cfg=nullptr;LOGI("no exact EGL config of %d; took another: %d",n,c);}
   if(!cfg){LOGE("no EGL config");return false;}
   ctx=eglCreateContext(dpy,cfg,EGL_NO_CONTEXT,CTX);const EGLint ps[]={EGL_WIDTH,16,EGL_HEIGHT,16,EGL_NONE};pb=eglCreatePbufferSurface(dpy,cfg,ps);if(ctx==EGL_NO_CONTEXT||!eglMakeCurrent(dpy,pb,pb,ctx)){LOGE("EGL %x",eglGetError());return false;}
   const char*ex=(const char*)glGetString(GL_EXTENSIONS);if(!ex)ex="";srgbCtl=strstr(ex,"GL_EXT_sRGB_write_control")!=nullptr;

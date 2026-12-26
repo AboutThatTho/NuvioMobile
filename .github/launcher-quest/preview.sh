@@ -13,12 +13,15 @@ open(sys.argv[1] + '.png', 'wb').write(b'\x89PNG\r\n\x1a\n' + c(b'IHDR', struct.
 PY
 rm -f shots/$1.rgba; }
 tap() { go --es point "$1,1,$2,$3"; sleep 0.3; go --es point "$1,3,$2,$3"; }
-adb install -g NuvioVR.apk
+adb wait-for-device; sleep 5
+adb install -g NuvioVR.apk || { sleep 20; adb install -g NuvioVR.apk; }
 adb logcat -c
 go --ez preview true
 shot 01-start 45
 adb exec-out screencap -p > shots/02-real-window.png
 source .github/launcher-quest/preview-steps.sh
+adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+adb shell dumpsys window windows | grep -E "Window #|mDisplayId" > shots/windows.txt
 adb logcat -d -v time > shots/log.txt
 grep -E "NuvioVR|AndroidRuntime|FATAL|DEBUG  " shots/log.txt | tail -80
 true
