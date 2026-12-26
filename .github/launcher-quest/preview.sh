@@ -6,7 +6,7 @@ F=/sdcard/Android/data/com.nuvio.vr/files
 go() { adb shell am start -n $A "$@" >/dev/null 2>&1; }
 shot() { sleep "${2:-4}"; adb pull $F/eye.rgba shots/$1.rgba 2>&1 | tail -1; [ -f shots/$1.rgba ] && python3 .github/launcher-quest/png.py "shots/$1"; rm -f shots/$1.rgba; }
 tap() { go --es point "$1,1,$2,$3"; sleep 0.3; go --es point "$1,3,$2,$3"; }
-adb wait-for-device; sleep 5
+adb wait-for-device; sleep 5; adb root; sleep 5; adb wait-for-device
 adb install -g NuvioVR.apk || { sleep 20; adb install -g NuvioVR.apk; }
 adb logcat -c
 go --ez preview true
