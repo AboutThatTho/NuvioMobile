@@ -638,6 +638,16 @@ shared helpers: `docs/HELPERS.md`.
 - `SameMenuRow.kt`: SameMenuRow()
 - `SignInPage.kt`: SignInPage
 
+## tv/quest
+
+- `QuestBass.kt`: QuestBass, QuestBassProcessor
+- `QuestDialog.kt`: HostDialog(), QuestDialog
+- `QuestNative.kt`: QuestNative
+- `QuestRoom.kt`: QuestRoom
+- `QuestTablets.kt`: QuestTablets
+- `QuestVr.kt`: QuestVr, QuestScaffold(), TheaterContext
+- `QuestVrActivity.kt`: QuestVrActivity
+
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
