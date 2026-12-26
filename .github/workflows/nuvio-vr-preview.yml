@@ -8,7 +8,7 @@ on:
     branches: [vr-preview]
 
 permissions:
-  contents: read
+  contents: write # Keeps the pictures on the branch vr-preview-shots
 
 jobs:
   look:
@@ -36,8 +36,9 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/launcher-quest/preview.sh
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures
         if: always()
-        with:
-          name: preview
-          path: shots
+        run: |
+          cd shots && git init -q -b vr-preview-shots && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Nuvio VR preview pictures"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" vr-preview-shots
