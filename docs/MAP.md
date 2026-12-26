@@ -644,6 +644,7 @@ shared helpers: `docs/HELPERS.md`.
 - `QuestDialog.kt`: HostDialog(), QuestDialog
 - `QuestMediaKeys.kt`: QuestMediaKeys()
 - `QuestNative.kt`: QuestNative
+- `QuestParty.kt`: QuestParty
 - `QuestRoom.kt`: QuestRoom
 - `QuestTablets.kt`: QuestTablets
 - `QuestVr.kt`: QuestVr, QuestScaffold(), TheaterContext

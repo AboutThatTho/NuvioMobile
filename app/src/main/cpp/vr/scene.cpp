@@ -213,7 +213,7 @@ void Scene::guests(const M4&PV,V3 eye,const float*G,float H,float V,float Fl,flo
   for(auto&g:guest){i++;if(g.a<.02f||!g.vao)continue;int s=g.seat;if(s<0||s>=N){float best=1e9f;s=0;for(int k=0;k<N;k++){float d=len(R.seat(k)-g.at);if(d<best){best=d;s=k;}}}
     float K[36];const float*p=R.probes.data()+s*9*15;if((size_t)(s+1)*9*15>R.probes.size())continue;for(int k=0;k<9;k++,p+=15){float fs=0,a=0;for(int c=0;c<3;c++){float f=p[c]*G[c]+p[3+c]*G[3+c]+p[6+c]*G[6+c],h=p[9+c]*(H+Fl)+p[12+c]*V;K[k*4+c]=f+h;fs+=f;a+=f+h;}K[k*4+3]=a>1e-5f?fs/a:0;}
     float w=T-g.wave,up=w>0&&w<2.6f?std::min(1.f,std::min(w*4,(2.6f-w)*3)):0;up=up*up*(3-2*up);
-    glUniform4fv(u["uK"],9,K);glUniform3f(u["uAt"],g.at.x,g.at.y,g.at.z);glUniform3f(u["uNeck"],g.neck.x,g.neck.y,g.neck.z);glUniform3f(u["uShoulder"],g.shoulder.x,g.shoulder.y,g.shoulder.z);glUniform4f(u["uMove"],g.yaw,g.pitch,sinf(T*1.35f+i*1.9f)*.0045f,.5f+.5f*g.a);glUniform2f(u["uArm"],up*2.55f,up*(sinf(w*9)*.22f-.12f));
+    glUniform4fv(u["uK"],9,K);glUniform3f(u["uAt"],g.at.x,g.at.y,g.at.z);glUniform3f(u["uNeck"],g.neck.x,g.neck.y,g.neck.z);glUniform3f(u["uShoulder"],g.shoulder.x,g.shoulder.y,g.shoulder.z);glUniform4f(u["uMove"],g.yaw,g.pitch,sinf(T*1.35f+i*1.9f)*.0045f,.5f+.5f*g.a);glUniform2f(u["uArm"],up*2.05f,up*(sinf(w*9)*.24f-.42f));
     glBindVertexArray(g.vao);glDrawElements(GL_TRIANGLES,g.n,GL_UNSIGNED_SHORT,nullptr);}
 }
 void Scene::tags(const M4&PV,V3 eye,float b){

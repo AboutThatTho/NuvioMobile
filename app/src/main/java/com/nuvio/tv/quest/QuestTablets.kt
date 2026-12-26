@@ -504,8 +504,8 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.button(c, cell(1, 1), pick(R.string.quest_rumble_4d, R.string.quest_rumble_all, R.string.quest_off, at = room.rumble), note = s(R.string.quest_rumble)) { room.rumble = (room.rumble + 1) % 3 }
         t.button(c, cell(2, 1), if (room.timing == 0) s(R.string.quest_timing_normal) else s(R.string.quest_timing_ms, room.timing * 40), note = s(R.string.quest_timing)) { room.timing = if (room.timing >= 6) -6 else room.timing + 1 }
         t.slider(c, RectF(44f, 400f, 1156f, 490f), s(R.string.quest_brightness), s(R.string.quest_percent, 25 + (room.dim * 7.5f).toInt()), room.dim / 10f) { room.dim = (it * 10 + 0.5f).toInt() }
-        t.slider(c, RectF(44f, 516f, 1156f, 606f), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = (it * 10 + 0.5f).toInt() }
-        t.slider(c, RectF(44f, 632f, 1156f, 722f), s(R.string.quest_room_light), if (room.glow == 0) s(R.string.quest_theater_dark) else s(R.string.quest_percent, room.glow * 10), room.glow / 20f) { room.glow = (it * 20 + 0.5f).toInt() }
+        t.slider(c, RectF(44f, 632f, 1156f, 722f), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = (it * 10 + 0.5f).toInt() }
+        t.slider(c, RectF(44f, 516f, 1156f, 606f), s(R.string.quest_room_light), if (room.glow == 0) s(R.string.quest_theater_dark) else s(R.string.quest_percent, room.glow * 10), room.glow / 20f) { room.glow = (it * 20 + 0.5f).toInt() }
     }
 
     // ---- the watch party ----
