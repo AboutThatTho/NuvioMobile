@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">שומר על הגדרת Nuvio זהה בכל המכשירים שלך. היא מוצפנת במכשיר הזה לפני השמירה, ורק המכשירים שלך יכולים לפתוח אותה. אף אחד אחר לא יכול לקרוא אותה, גם לא אנחנו.</string>
+    <string name="setup_vault_about">שומר על הגדרת Nuvio זהה בכל המכשירים שלך. היא מוצפנת לפני השמירה, ורק חשבון Nuvio שלך יכול לפתוח אותה.</string>
     <string name="setup_vault_needs_nuvio">קודם יש להתחבר ל-Nuvio. כך נמצאת ההגדרה השמורה שלך.</string>
     <string name="setup_vault_join_title">אישור המכשיר הזה</string>
-    <string name="setup_vault_join_body">במכשיר שכבר מסתנכרן, יש לפתוח את הגדרות, אחר כך \"%1$s\", ולבחור \"%2$s\".</string>
+    <string name="setup_vault_join_body">פתיחת הגרסה העדכנית של האפליקציה במכשיר שכבר מסתנכרן תצרף את המכשיר הזה מעצמו.</string>
     <string name="setup_vault_compare">יש לבדוק ששני המכשירים מציגים את המספר הזה, ואז לאשר בשניהם.</string>
     <string name="setup_vault_match">המספרים זהים</string>
     <string name="setup_vault_no_match">המספרים לא זהים</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">יש להפעיל סנכרון במכשיר החדש. מספר להשוואה יופיע כאן.</string>
     <string name="setup_vault_added">המכשיר החדש שלך יכול עכשיו לפתוח את ההגדרה.</string>
     <string name="setup_vault_code">קוד שחזור</string>
-    <string name="setup_vault_code_note">פותח את ההגדרה השמורה אם כל המכשירים שלך אבדו</string>
-    <string name="setup_vault_code_new_body">קוד שחזור פותח את ההגדרה השמורה אם כל המכשירים שלך אבדו. יצירת קוד חדש מבטלת את הישן.</string>
+    <string name="setup_vault_code_note">פותח את ההגדרה השמורה אם חשבון Nuvio שלך לא יכול</string>
+    <string name="setup_vault_code_new_body">יצירת קוד חדש מבטלת את הישן.</string>
     <string name="setup_vault_code_show">הצגת קוד חדש</string>
     <string name="setup_vault_code_body">יש לרשום אותו ולשמור במקום בטוח. הוא לא יוצג שוב, ואין לנו אפשרות לשחזר אותו עבורך.</string>
     <string name="setup_vault_code_saved">רשמתי אותו</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">העותק השמור נמחק, והסנכרון כבה בכל המכשירים שלך. כל מכשיר שומר על ההגדרה שלו.</string>
     <string name="setup_vault_account">חשבון Nuvio שאיתו ההגדרה שלך נשמרת</string>
     <string name="setup_vault_moved_title">ההגדרה שלך מוצפנת עכשיו</string>
-    <string name="setup_vault_moved_body">ההגדרה נשמרת במקום חדש, מוצפנת כך שרק המכשירים שלך יכולים לפתוח אותה. כדאי לשמור קוד שחזור למקרה שכולם יאבדו.</string>
+    <string name="setup_vault_moved_body">ההגדרה נשמרת במקום חדש, מוצפנת כך שרק חשבון Nuvio שלך יכול לפתוח אותה.</string>
     <string name="setup_vault_devices">המכשירים שלך</string>
     <string name="setup_vault_devices_note">הצגת המכשירים שמסתנכרנים והסרת מכשיר שאבד</string>
     <string name="setup_vault_devices_body">המכשיר הזה הוא %1$s. יש לבחור מכשיר אחר כדי להסיר אותו.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, נוסף ב-%2$s</string>
     <string name="setup_vault_remove">הסרת המכשיר</string>
     <string name="setup_vault_remove_title">להסיר את %1$s?</string>
-    <string name="setup_vault_remove_body">הוא לא יוכל יותר לפתוח את ההגדרה השמורה שלך. מה שכבר נמצא בו נשאר שם, לכן כדאי לשנות פרטי התחברות שמדאיגים אותך. קוד השחזור מפסיק לפעול, לכן יש לשמור אחר כך קוד חדש.</string>
+    <string name="setup_vault_remove_body">הוא לא יוכל יותר לפתוח את ההגדרה השמורה שלך. מה שכבר נמצא בו נשאר שם, לכן כדאי לשנות פרטי התחברות שמדאיגים אותך. קוד השחזור מפסיק לפעול, לכן יש לשמור אחר כך קוד חדש. אם המכשיר אבד, כדאי להחליף גם את סיסמת Nuvio.</string>
     <string name="setup_vault_remove_done">%1$s לא יכול יותר לפתוח את ההגדרה השמורה שלך. יש לשמור קוד שחזור חדש, כי הישן כבר לא פועל.</string>
-    <string name="setup_vault_no_code">אין לך קוד שחזור. אם כל המכשירים שלך יאבדו, אף אחד לא יוכל לפתוח את ההגדרה השמורה שלך, גם לא אנחנו.</string>
     <string name="setup_vault_approve_again">יש לאשר שוב את המכשיר הזה. יש להפעיל את הסנכרון ואז לאשר אותו ממכשיר שכבר מסתנכרן.</string>
 </resources>

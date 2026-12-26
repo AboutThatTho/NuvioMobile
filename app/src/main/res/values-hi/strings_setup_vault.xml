@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">आपके सभी डिवाइस पर Nuvio सेटअप एक जैसा रखता है। सेव होने से पहले यह इसी डिवाइस पर एन्क्रिप्ट होता है और इसे सिर्फ़ आपके डिवाइस खोल सकते हैं। कोई और इसे नहीं पढ़ सकता, हम भी नहीं।</string>
+    <string name="setup_vault_about">आपके सभी डिवाइस पर Nuvio सेटअप एक जैसा रखता है। सेव होने से पहले यह एन्क्रिप्ट होता है और इसे सिर्फ़ आपका Nuvio खाता खोल सकता है।</string>
     <string name="setup_vault_needs_nuvio">पहले Nuvio में साइन इन करें। इसी से आपका सहेजा गया सेटअप मिलता है।</string>
     <string name="setup_vault_join_title">इस डिवाइस को मंज़ूरी दें</string>
-    <string name="setup_vault_join_body">पहले से सिंक हो रहे डिवाइस पर सेटिंग्स खोलें, फिर “%1$s”, और “%2$s” चुनें।</string>
+    <string name="setup_vault_join_body">पहले से सिंक हो रहे डिवाइस पर ऐप का नया वर्शन खोलें, यह डिवाइस अपने आप जुड़ जाएगा।</string>
     <string name="setup_vault_compare">जाँचें कि दोनों डिवाइस पर यही नंबर दिख रहा है, फिर दोनों पर पुष्टि करें।</string>
     <string name="setup_vault_match">मेल खाते हैं</string>
     <string name="setup_vault_no_match">मेल नहीं खाते</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">नए डिवाइस पर सेटअप सिंक चालू करें। मिलाने के लिए नंबर यहाँ दिखेगा।</string>
     <string name="setup_vault_added">आपका नया डिवाइस अब आपका सेटअप खोल सकता है।</string>
     <string name="setup_vault_code">रिकवरी कोड</string>
-    <string name="setup_vault_code_note">सभी डिवाइस खो जाने पर सहेजा गया सेटअप खोलता है</string>
-    <string name="setup_vault_code_new_body">सभी डिवाइस खो जाने पर रिकवरी कोड आपका सहेजा गया सेटअप खोलता है। नया कोड बनाने पर पुराना काम नहीं करता।</string>
+    <string name="setup_vault_code_note">अगर आपका Nuvio खाता न खोल पाए तो सहेजा गया सेटअप खोलता है</string>
+    <string name="setup_vault_code_new_body">नया कोड बनाने पर पुराना काम नहीं करता।</string>
     <string name="setup_vault_code_show">नया कोड दिखाएँ</string>
     <string name="setup_vault_code_body">इसे लिख लें और सुरक्षित रखें। यह दोबारा नहीं दिखेगा और हम इसे वापस नहीं ला सकते।</string>
     <string name="setup_vault_code_saved">मैंने लिख लिया</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">सहेजी गई कॉपी मिटा दी जाती है और आपके सभी डिवाइस पर सिंक बंद हो जाता है। हर डिवाइस का सेटअप बना रहता है।</string>
     <string name="setup_vault_account">वह Nuvio अकाउंट जिससे आपका सेटअप सहेजा जाता है</string>
     <string name="setup_vault_moved_title">आपका सेटअप अब एन्क्रिप्टेड है</string>
-    <string name="setup_vault_moved_body">आपका सेटअप नई जगह सहेजा जाता है और एन्क्रिप्टेड रहता है, ताकि इसे सिर्फ़ आपके डिवाइस खोल सकें। सभी खो जाने की स्थिति के लिए रिकवरी कोड सहेज लें।</string>
+    <string name="setup_vault_moved_body">आपका सेटअप नई जगह एन्क्रिप्ट करके सहेजा जाता है, ताकि इसे सिर्फ़ आपका Nuvio खाता खोल सके।</string>
     <string name="setup_vault_devices">आपके डिवाइस</string>
     <string name="setup_vault_devices_note">देखें कौन से डिवाइस सिंक होते हैं और खोया हुआ डिवाइस हटाएं</string>
     <string name="setup_vault_devices_body">यह डिवाइस %1$s है। हटाने के लिए कोई दूसरा चुनें।</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, %2$s को जोड़ा गया</string>
     <string name="setup_vault_remove">डिवाइस हटाएं</string>
     <string name="setup_vault_remove_title">%1$s हटाएं?</string>
-    <string name="setup_vault_remove_body">यह अब आपका सहेजा गया सेटअप नहीं खोल सकेगा। जो पहले से उस पर है वह वहीं रहेगा, इसलिए जिन लॉगिन की चिंता हो उन्हें बदल लें। आपका रिकवरी कोड काम करना बंद कर देगा, इसलिए इसके बाद नया कोड सहेजें।</string>
+    <string name="setup_vault_remove_body">यह अब आपका सहेजा गया सेटअप नहीं खोल सकेगा। जो पहले से उस पर है वह वहीं रहेगा, इसलिए जिन लॉगिन की चिंता हो उन्हें बदल लें। आपका रिकवरी कोड काम करना बंद कर देगा, इसलिए इसके बाद नया कोड सहेजें। अगर यह खो गया है, तो अपना Nuvio पासवर्ड भी बदलें।</string>
     <string name="setup_vault_remove_done">%1$s अब आपका सहेजा गया सेटअप नहीं खोल सकता। नया रिकवरी कोड सहेजें, क्योंकि पुराना अब काम नहीं करता।</string>
-    <string name="setup_vault_no_code">आपके पास रिकवरी कोड नहीं है। अगर आपके सभी डिवाइस खो जाएं, तो आपका सहेजा गया सेटअप कोई नहीं खोल सकेगा, हम भी नहीं।</string>
     <string name="setup_vault_approve_again">इस डिवाइस को फिर से मंज़ूरी देनी होगी। सिंक चालू करें, फिर पहले से सिंक हो रहे डिवाइस से मंज़ूरी दें।</string>
 </resources>

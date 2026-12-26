@@ -65,7 +65,7 @@ class SetupVaultDialogsTest {
     @Test fun `letting a device in`() = fits { SetupApproveDialog(vault(approval = SetupApproval())) {} }
     @Test fun `letting a device in compares numbers`() = fits { SetupApproveDialog(vault(approval = SetupApproval(digits = "123456"))) {} }
     @Test fun `letting a device in failed`() = fits { SetupApproveDialog(vault(approval = SetupApproval(message = "Nicht erreichbar"))) {} }
-    @Test fun `the note after moving`() = fits { SetupMovedDialog(vault()) {} }
+    @Test fun `the note after moving`() = fits { SetupMovedDialog {} }
     @Test fun `a recovery code, before and after it is made`() {
         fits { SetupCodeDialog(vault()) {} }
         compose.onNode(hasText("Neuen Code anzeigen") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)

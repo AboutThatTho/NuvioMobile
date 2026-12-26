@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Mantiene tu configuración de Nuvio igual en todos tus dispositivos. Se cifra en este dispositivo antes de guardarse y solo tus dispositivos pueden abrirla. Nadie más puede leerla, ni siquiera nosotros.</string>
+    <string name="setup_vault_about">Mantiene tu configuración de Nuvio igual en todos tus dispositivos. Se cifra antes de guardarse y solo tu cuenta de Nuvio puede abrirla.</string>
     <string name="setup_vault_needs_nuvio">Primero inicia sesión en Nuvio. Sincronización de configuración encuentra con ella tu configuración guardada.</string>
     <string name="setup_vault_join_title">Aprobar este dispositivo</string>
-    <string name="setup_vault_join_body">En un dispositivo que ya se sincronice, abre Configuración, luego «%1$s», y elige %2$s.</string>
+    <string name="setup_vault_join_body">Abre la última versión de la app en un dispositivo que ya se sincronice y este se unirá solo.</string>
     <string name="setup_vault_compare">Comprueba que los dos dispositivos muestren este número y confírmalo en ambos.</string>
     <string name="setup_vault_match">Coinciden</string>
     <string name="setup_vault_no_match">No coinciden</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Activa Sincronización de configuración en el dispositivo nuevo. Aquí aparecerá un número para comparar.</string>
     <string name="setup_vault_added">Tu dispositivo nuevo ya puede abrir tu configuración.</string>
     <string name="setup_vault_code">Código de recuperación</string>
-    <string name="setup_vault_code_note">Abre tu configuración guardada si pierdes todos tus dispositivos</string>
-    <string name="setup_vault_code_new_body">Un código de recuperación abre tu configuración guardada si pierdes todos tus dispositivos. Al crear uno nuevo, el anterior deja de funcionar.</string>
+    <string name="setup_vault_code_note">Abre tu configuración guardada si tu cuenta de Nuvio no puede</string>
+    <string name="setup_vault_code_new_body">Al crear uno nuevo, el anterior deja de funcionar.</string>
     <string name="setup_vault_code_show">Mostrar código nuevo</string>
     <string name="setup_vault_code_body">Anótalo y guárdalo en un lugar seguro. No se volverá a mostrar y no podemos recuperarlo por ti.</string>
     <string name="setup_vault_code_saved">Ya lo anoté</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">La copia guardada se elimina y Sincronización de configuración se desactiva en todos tus dispositivos. Cada dispositivo conserva su configuración.</string>
     <string name="setup_vault_account">La cuenta de Nuvio con la que se guarda tu configuración</string>
     <string name="setup_vault_moved_title">Tu configuración ahora está cifrada</string>
-    <string name="setup_vault_moved_body">Tu configuración se guarda en un lugar nuevo, cifrada para que solo tus dispositivos puedan abrirla. Guarda un código de recuperación por si los pierdes todos.</string>
+    <string name="setup_vault_moved_body">Tu configuración se guarda en un lugar nuevo, cifrada para que solo tu cuenta de Nuvio pueda abrirla.</string>
     <string name="setup_vault_devices">Tus dispositivos</string>
     <string name="setup_vault_devices_note">Mira qué dispositivos se sincronizan y quita uno que hayas perdido</string>
     <string name="setup_vault_devices_body">Este dispositivo es %1$s. Elige otro para quitarlo.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, agregado el %2$s</string>
     <string name="setup_vault_remove">Quitar dispositivo</string>
     <string name="setup_vault_remove_title">¿Quitar %1$s?</string>
-    <string name="setup_vault_remove_body">Ya no podrá abrir tu configuración guardada. Lo que ya tiene se queda ahí, así que cambia los datos de acceso que te preocupen. Tu código de recuperación deja de funcionar, así que guarda uno nuevo después.</string>
+    <string name="setup_vault_remove_body">Ya no podrá abrir tu configuración guardada. Lo que ya tiene se queda ahí, así que cambia los datos de acceso que te preocupen. Tu código de recuperación deja de funcionar, así que guarda uno nuevo después. Si lo perdiste, cambia también tu contraseña de Nuvio.</string>
     <string name="setup_vault_remove_done">%1$s ya no puede abrir tu configuración guardada. Guarda un código de recuperación nuevo, porque el anterior ya no funciona.</string>
-    <string name="setup_vault_no_code">No tienes código de recuperación. Si pierdes todos tus dispositivos, nadie podrá abrir tu configuración guardada, ni siquiera nosotros.</string>
     <string name="setup_vault_approve_again">Hay que aprobar este dispositivo de nuevo. Activa la sincronización y apruébalo desde un dispositivo que ya se sincronice.</string>
 </resources>

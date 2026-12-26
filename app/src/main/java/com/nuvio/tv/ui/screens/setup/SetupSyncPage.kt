@@ -27,7 +27,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sync.CloudSyncQuestion
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
-import com.nuvio.tv.livetv.sync.SetupCodeDialog
 import com.nuvio.tv.mobile.MobileSetupSync
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
@@ -70,24 +69,20 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     CloudSyncQuestion(sync)
     connection.signIn?.let { DriveSignInDialog(it, onCancel = sync::cancelConnect) }
     val vault = sync.vault
-    var showingCode by remember { mutableStateOf(false) }
-    if (showingCode && vault != null) SetupCodeDialog(vault) { showingCode = false }
     val about = stringResource(if (vault != null) R.string.setup_vault_about else R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)
     val connectLabel = stringResource(if (vault != null) R.string.iptv_settings_turn_on else R.string.iptv_settings_connect_google_drive)
-    val noCode = vault?.hasCode?.collectAsStateWithLifecycle()?.value == false
     val joining = vault?.join?.collectAsStateWithLifecycle()?.value != null
     val retry = { gaveUp = false; sync.turnOn() }
     if (rememberIsMobileView() || rememberIsPhoneDevice()) {
         MobileSetupSync(
             working || state.prompt != null, synced, if (connected) state.message else connection.message,
-            onRetry = retry, onDone = finish, onConnect = sync::connect.takeIf { !connected }, about = about, connectLabel = connectLabel,
-            onCode = { showingCode = true }.takeIf { vault != null }, noCode = noCode
+            onRetry = retry, onDone = finish, onConnect = sync::connect.takeIf { !connected }, about = about, connectLabel = connectLabel
         )
         return
     }
 
     val primary = remember { FocusRequester() }
-    LaunchedEffect(working, state.prompt, connected, connection.signIn, joining, showingCode) { if (state.prompt == null && connection.signIn == null && !joining && !showingCode) primary.requestFocusAfterFrames() }
+    LaunchedEffect(working, state.prompt, connected, connection.signIn, joining) { if (state.prompt == null && connection.signIn == null && !joining) primary.requestFocusAfterFrames() }
 
     TwoPaneLayout(
         left = {
@@ -130,10 +125,6 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (synced) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
                 )
-                if (synced && noCode) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(stringResource(R.string.setup_vault_no_code), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.Warning)
-                }
                 Spacer(Modifier.height(28.dp))
                 if (!synced) {
                     Button(onClick = retry, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
@@ -143,10 +134,6 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
                     OutlinedButton(onClick = finish, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_sync_later)) }
                 } else {
                     Button(onClick = finish, modifier = Modifier.fillMaxWidth().focusRequester(primary)) { Text(stringResource(R.string.setup_continue)) }
-                    if (vault != null) {
-                        Spacer(Modifier.height(10.dp))
-                        OutlinedButton(onClick = { showingCode = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_vault_code)) } // theme-check: ok: the setup's own buttons
-                    }
                 }
             }
             if (onBack != null) {

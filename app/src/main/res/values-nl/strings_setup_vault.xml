@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Houdt je Nuvio-instellingen gelijk op al je apparaten. Ze worden op dit apparaat versleuteld voordat ze worden opgeslagen, en alleen je eigen apparaten kunnen ze openen. Niemand anders kan ze lezen, ook wij niet.</string>
+    <string name="setup_vault_about">Houdt je Nuvio-instellingen gelijk op al je apparaten. Ze worden versleuteld voordat ze worden opgeslagen, en alleen je Nuvio-account kan ze openen.</string>
     <string name="setup_vault_needs_nuvio">Log eerst in bij Nuvio. Zo worden je opgeslagen instellingen gevonden.</string>
     <string name="setup_vault_join_title">Dit apparaat goedkeuren</string>
-    <string name="setup_vault_join_body">Open op een apparaat dat al synchroniseert Instellingen, dan ‘%1$s’, en kies %2$s.</string>
+    <string name="setup_vault_join_body">Open de nieuwste versie van de app op een apparaat dat al synchroniseert, dan komt dit er vanzelf bij.</string>
     <string name="setup_vault_compare">Controleer of beide apparaten dit nummer tonen en bevestig op allebei.</string>
     <string name="setup_vault_match">Ze komen overeen</string>
     <string name="setup_vault_no_match">Ze komen niet overeen</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Zet synchronisatie aan op het nieuwe apparaat. Hier verschijnt een nummer om te vergelijken.</string>
     <string name="setup_vault_added">Je nieuwe apparaat kan je instellingen nu openen.</string>
     <string name="setup_vault_code">Herstelcode</string>
-    <string name="setup_vault_code_note">Opent je opgeslagen instellingen als je al je apparaten kwijtraakt</string>
-    <string name="setup_vault_code_new_body">Een herstelcode opent je opgeslagen instellingen als je al je apparaten kwijtraakt. Met een nieuwe code werkt de oude niet meer.</string>
+    <string name="setup_vault_code_note">Opent je opgeslagen instellingen als je Nuvio-account dat niet kan</string>
+    <string name="setup_vault_code_new_body">Met een nieuwe code werkt de oude niet meer.</string>
     <string name="setup_vault_code_show">Nieuwe code tonen</string>
     <string name="setup_vault_code_body">Schrijf hem op en bewaar hem goed. Hij wordt niet nog eens getoond en we kunnen hem niet voor je herstellen.</string>
     <string name="setup_vault_code_saved">Ik heb hem opgeschreven</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">De opgeslagen kopie wordt verwijderd en synchronisatie gaat uit op al je apparaten. Elk apparaat houdt zijn instellingen.</string>
     <string name="setup_vault_account">Het Nuvio-account waarmee je instellingen zijn opgeslagen</string>
     <string name="setup_vault_moved_title">Je instellingen zijn nu versleuteld</string>
-    <string name="setup_vault_moved_body">Je instellingen staan op een nieuwe plek, versleuteld zodat alleen je eigen apparaten ze kunnen openen. Bewaar een herstelcode voor als je ze allemaal kwijtraakt.</string>
+    <string name="setup_vault_moved_body">Je instellingen staan op een nieuwe plek, versleuteld zodat alleen je Nuvio-account ze kan openen.</string>
     <string name="setup_vault_devices">Je apparaten</string>
     <string name="setup_vault_devices_note">Bekijk welke apparaten synchroniseren en verwijder een kwijtgeraakt apparaat</string>
     <string name="setup_vault_devices_body">Dit apparaat is %1$s. Kies een ander om het te verwijderen.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, toegevoegd op %2$s</string>
     <string name="setup_vault_remove">Apparaat verwijderen</string>
     <string name="setup_vault_remove_title">%1$s verwijderen?</string>
-    <string name="setup_vault_remove_body">Het kan je opgeslagen instellingen niet meer openen. Wat er al op staat, blijft daar, dus wijzig inloggegevens waar je je zorgen over maakt. Je herstelcode werkt niet meer, dus bewaar daarna een nieuwe.</string>
+    <string name="setup_vault_remove_body">Het kan je opgeslagen instellingen niet meer openen. Wat er al op staat, blijft daar, dus wijzig inloggegevens waar je je zorgen over maakt. Je herstelcode werkt niet meer, dus bewaar daarna een nieuwe. Ben je het kwijt, wijzig dan ook je Nuvio-wachtwoord.</string>
     <string name="setup_vault_remove_done">%1$s kan je opgeslagen instellingen niet meer openen. Bewaar een nieuwe herstelcode, want de oude werkt niet meer.</string>
-    <string name="setup_vault_no_code">Je hebt geen herstelcode. Als je al je apparaten kwijtraakt, kan niemand je opgeslagen instellingen openen, ook wij niet.</string>
     <string name="setup_vault_approve_again">Dit apparaat moet opnieuw worden goedgekeurd. Zet synchronisatie aan en keur het goed vanaf een apparaat dat al synchroniseert.</string>
 </resources>

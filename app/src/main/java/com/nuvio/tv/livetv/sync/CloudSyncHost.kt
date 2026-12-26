@@ -66,7 +66,7 @@ internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
     LaunchedEffect(prompt) { delay(80); runCatching { first.requestFocus() } }
 
     when (prompt) {
-        CloudPrompt.Moved -> sync.vault?.let { SetupMovedDialog(it, sync::answerMoved) }
+        CloudPrompt.Moved -> SetupMovedDialog(sync::answerMoved)
         CloudPrompt.BackUp -> LiveDialog(onDismiss = { sync.answerBackUp(false) }, width = 520.dp) {
             LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
             LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())

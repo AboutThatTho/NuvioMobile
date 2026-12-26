@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Ohranja vašo nastavitev Nuvia enako v vseh napravah. V tej napravi se šifrira, preden se shrani, in odprejo jo lahko samo vaše naprave. Nihče drug je ne more prebrati, niti mi.</string>
+    <string name="setup_vault_about">Ohranja vašo nastavitev Nuvia enako v vseh napravah. Pred shranjevanjem se šifrira in odpre jo lahko samo vaš račun Nuvio.</string>
     <string name="setup_vault_needs_nuvio">Najprej se prijavite v Nuvio. Tako se najde vaša shranjena nastavitev.</string>
     <string name="setup_vault_join_title">Odobri to napravo</string>
-    <string name="setup_vault_join_body">V napravi, ki se že sinhronizira, odprite Nastavitve, nato »%1$s« in izberite %2$s.</string>
+    <string name="setup_vault_join_body">Odprite najnovejšo različico aplikacije v napravi, ki se že sinhronizira, in ta se bo pridružila sama.</string>
     <string name="setup_vault_compare">Preverite, ali obe napravi kažeta to številko, nato potrdite v obeh.</string>
     <string name="setup_vault_match">Ujemata se</string>
     <string name="setup_vault_no_match">Ne ujemata se</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">V novi napravi vklopite sinhronizacijo. Tukaj se bo prikazala številka za primerjavo.</string>
     <string name="setup_vault_added">Vaša nova naprava lahko zdaj odpre vašo nastavitev.</string>
     <string name="setup_vault_code">Obnovitvena koda</string>
-    <string name="setup_vault_code_note">Odpre shranjeno nastavitev, če izgubite vse naprave</string>
-    <string name="setup_vault_code_new_body">Obnovitvena koda odpre shranjeno nastavitev, če izgubite vse naprave. Ko ustvarite novo, stara preneha delovati.</string>
+    <string name="setup_vault_code_note">Odpre shranjeno nastavitev, če je vaš račun Nuvio ne more</string>
+    <string name="setup_vault_code_new_body">Ko ustvarite novo, stara preneha delovati.</string>
     <string name="setup_vault_code_show">Pokaži novo kodo</string>
     <string name="setup_vault_code_body">Zapišite jo in varno shranite. Ne bo več prikazana in ne moremo je obnoviti namesto vas.</string>
     <string name="setup_vault_code_saved">Zapisano</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Shranjena kopija se izbriše in sinhronizacija se izklopi v vseh vaših napravah. Vsaka naprava ohrani svojo nastavitev.</string>
     <string name="setup_vault_account">Račun Nuvio, s katerim je shranjena vaša nastavitev</string>
     <string name="setup_vault_moved_title">Vaša nastavitev je zdaj šifrirana</string>
-    <string name="setup_vault_moved_body">Nastavitev je shranjena na novem mestu, šifrirana tako, da jo lahko odprejo samo vaše naprave. Shranite obnovitveno kodo, če bi izgubili vse.</string>
+    <string name="setup_vault_moved_body">Nastavitev je shranjena na novem mestu, šifrirana tako, da jo lahko odpre samo vaš račun Nuvio.</string>
     <string name="setup_vault_devices">Vaše naprave</string>
     <string name="setup_vault_devices_note">Oglejte si, katere naprave se sinhronizirajo, in odstranite izgubljeno</string>
     <string name="setup_vault_devices_body">Ta naprava je %1$s. Izberite drugo, da jo odstranite.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, dodano %2$s</string>
     <string name="setup_vault_remove">Odstrani napravo</string>
     <string name="setup_vault_remove_title">Želite odstraniti %1$s?</string>
-    <string name="setup_vault_remove_body">Ne bo več mogla odpreti vaše shranjene nastavitve. Kar je že v njej, tam ostane, zato spremenite prijave, ki vas skrbijo. Obnovitvena koda preneha delovati, zato nato shranite novo.</string>
+    <string name="setup_vault_remove_body">Ne bo več mogla odpreti vaše shranjene nastavitve. Kar je že v njej, tam ostane, zato spremenite prijave, ki vas skrbijo. Obnovitvena koda preneha delovati, zato nato shranite novo. Če ste jo izgubili, spremenite tudi geslo za Nuvio.</string>
     <string name="setup_vault_remove_done">%1$s ne more več odpreti vaše shranjene nastavitve. Shranite novo obnovitveno kodo, ker stara ne deluje več.</string>
-    <string name="setup_vault_no_code">Nimate obnovitvene kode. Če izgubite vse naprave, nihče ne bo mogel odpreti vaše shranjene nastavitve, niti mi.</string>
     <string name="setup_vault_approve_again">To napravo je treba znova odobriti. Vklopite sinhronizacijo in jo odobrite z naprave, ki se že sinhronizira.</string>
 </resources>

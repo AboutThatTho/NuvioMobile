@@ -45,11 +45,20 @@ class SetupVaultServerTest {
         override fun getSharedPreferences(file: String, mode: Int): SharedPreferences = baseContext.getSharedPreferences("$name $file", mode)
     }
 
+    /** The Nuvio accounts, and what is kept in each. [works] false: Nuvio can't be reached. */
+    private class Accounts(var works: Boolean = true) : AccountKey {
+        val keys = java.util.concurrent.ConcurrentHashMap<String, SetupKey>()
+        override suspend fun read(owner: String): SetupKey? { check(works); return keys[owner] }
+        override suspend fun write(owner: String, key: SetupKey?) { check(works); if (key == null) keys.remove(owner) else keys[owner] = key }
+    }
+
     private var asked = 0
-    private fun device(name: String, person: String?, storage: Context = Storage("$name $person"), app: String = "test-app"): SetupVault {
+    private fun device(
+        name: String, person: String?, storage: Context = Storage("$name $person"), app: String = "test-app", nuvio: AccountKey = Accounts(works = false)
+    ): SetupVault {
         val login = MutableStateFlow(if (person == null) AuthState.SignedOut else AuthState.FullAccount(person, "$person@mail.test"))
         val http = OkHttpClient.Builder().addInterceptor { asked++; it.proceed(it.request()) }.build()
-        return SetupVault(storage, address!!.toHttpUrl(), http, login, { person?.let { URL("$address/login/$it").readText() } }, Plain, app, pollMs = 50)
+        return SetupVault(storage, address!!.toHttpUrl(), http, login, { person?.let { URL("$address/login/$it").readText() } }, Plain, nuvio, app, pollMs = 50)
     }
 
     private fun until(what: String, check: () -> Boolean) = runBlocking {
@@ -151,6 +160,68 @@ class SetupVaultServerTest {
         assertFalse(tv.state.value.connected)
     }
 
+    @Test fun `signing in to Nuvio is enough on a new device`() {
+        val ann = person()
+        val nuvio = Accounts()
+        val tv = device("tv", ann, nuvio = nuvio).on()
+        assertFalse("nobody else's", runBlocking { device("stranger", person(), nuvio = nuvio).joinByLogin() })
+        tv.value()
+        tv.save(null, "years of work")
+        assertEquals("years of work", device("phone", ann, nuvio = nuvio).on().value())
+        val quiet = device("tablet", ann, nuvio = nuvio)
+        assertTrue(runBlocking { quiet.joinByLogin() })
+        assertEquals("years of work", quiet.value())
+        val stored = URL("$address/stored").readText()
+        assertFalse("our server never gets the key", stored.contains(nuvio.keys.getValue(ann).key.url64()))
+    }
+
+    @Test fun `a device that waits gets in once one that syncs is updated`() {
+        val ann = person()
+        val nuvio = Accounts()
+        val storage = Storage(ann)
+        device("tv", ann, storage).on().save(null, "from beta 2")
+        val phone = device("phone", ann, nuvio = nuvio)
+        assertFalse(runBlocking { phone.joinByLogin() })
+        phone.beginSignIn()
+        until("waiting") { phone.join.value != null }
+        device("tv", ann, storage, nuvio = nuvio).value()
+        until("in") { phone.account.value != null }
+        assertNull(phone.join.value)
+        assertEquals("from beta 2", phone.value())
+    }
+
+    @Test fun `the key in the Nuvio account follows a removed device, starting over and deleting`() {
+        val ann = person()
+        val nuvio = Accounts()
+        val tv = device("tv", ann, nuvio = nuvio).on()
+        tv.value()
+        tv.save(null, "old")
+        val away = device("away", ann, nuvio = nuvio).on().also { it.value() }
+        repeat(2) { n ->
+            val lost = device("lost$n", ann, nuvio = nuvio).on()
+            val lostId = lost.devicesHere()
+            assertTrue(runBlocking { tv.remove(lostId) })
+            assertTrue(runCatching { lost.value() }.isFailure)
+        }
+        assertEquals("away for two changes, and still in", "old", away.value())
+        assertEquals("old", device("new", ann, nuvio = nuvio).on().value())
+
+        val other = device("other", ann, nuvio = nuvio)
+        other.startOver()
+        until("started over") { other.account.value != null }
+        assertNull(other.value())
+        other.save(null, "new start")
+        tv.value()
+        assertEquals("the newer copy's key stays", "new start", device("after", ann, nuvio = nuvio).on().value())
+        tv.keep()
+        until("kept") { tv.erasedAt.value == null && nuvio.keys[ann]?.epoch == 3L }
+        assertEquals("old", device("back", ann, nuvio = nuvio).on().value())
+
+        runBlocking { tv.deleteCopy() }
+        assertNull(nuvio.keys[ann])
+        assertFalse("nothing is started by itself", runBlocking { device("later", ann, nuvio = nuvio).joinByLogin() })
+    }
+
     @Test fun `someone who synced before starts without a question, once`() = runBlocking {
         val ann = person()
         assertNull(device("tv", ann).startQuietly("someone else"))
@@ -186,11 +257,9 @@ class SetupVaultServerTest {
         val stays = device("stays", ann, storage).also { letIn(tv, it) }
         assertEquals("years of work", stays.value())
         val code = runBlocking { tv.newCode() }!!
-        assertEquals(true, tv.hasCode.value)
         assertEquals(2, tv.others().size)
 
         assertTrue(runBlocking { tv.remove(lostId) })
-        assertEquals(false, tv.hasCode.value)
         assertTrue(runCatching { lost.value() }.isFailure)
         assertNull(lost.account.value)
         assertNotNull(lost.state.value.message)
@@ -235,7 +304,7 @@ class SetupVaultServerTest {
         val ann = person()
         val tv = device("tv", ann).on()
         tv.save(null, "kept")
-        val away = device("away", ann).also { letIn(tv, it) }
+        val away = device("away", ann, nuvio = Accounts()).also { letIn(tv, it) }
         away.value()
         repeat(2) { n ->
             val lost = device("lost$n", ann).also { letIn(tv, it) }

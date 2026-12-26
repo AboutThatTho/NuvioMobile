@@ -10,7 +10,9 @@ Everything since 1.3.0-beta.2.
 - Setup Sync also carries nuTube's SponsorBlock choices, "Are You Still Watching?" time, videos marked Not Interested and upright player, the order and hidden sports of the Sports row, Watch Stats on or off, TorBox for list channels, and a phone's choice of channel list or timeline.
 - Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
 - Setup Sync: changes made in a new profile are noticed right away.
-- Setup Sync: a device that has to be approved shows one dialog about it instead of two.
+- Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.
+- Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
+- Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
 - Setup Sync's texts say your setup is encrypted instead of locked, in every language.
 
 ## 1.3.0-beta.2

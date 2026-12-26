@@ -74,6 +74,7 @@ Records: `shared` (the setup, up to 1.9 million characters; the copy before the 
 The server can't check these, and the promise rests on them.
 
 - **Key:** 32 random bytes made on the first device. From it, with HKDF-SHA-256 and a different label each: the record key and `keyProof` (32 bytes).
+- **The key in the Nuvio account:** each device leaves the current key among the person's own Nuvio profile settings, under the platform name `nuvio_launcher_setup_sync` (`AccountKey.kt`), and a new device opens the setup with it. This server never stores it. Whoever runs the live server could still use a login shown to `/v1/devices` or `/v1/vaults` to fetch it, so keep logins out of logs.
 - **Recovery code:** 128 random bits. From it, the same way: the key that wraps the sync key, and `codeProof`. Never let someone pick their own code.
 - **Records:** compress, pad to a fixed step, then AES-256-GCM with a new random nonce. Bind the record's name, version and epoch into it, and refuse a record whose version is lower than the last one seen.
 - **Adding a device:** `hello` is a hash of the new device's public key and a random number. `reply` is the other TV's public key and its own random number. Only then `reveal` opens the hash. Both show six digits made from all four, and the person confirms on **both** that they match: the new device uses no key before that, since the server could have sent its own. The approving TV checks `reveal` against `hello` first.

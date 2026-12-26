@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Păstrează configurarea Nuvio la fel pe toate dispozitivele tale. Este criptată pe acest dispozitiv înainte de a fi salvată și doar dispozitivele tale o pot deschide. Nimeni altcineva nu o poate citi, nici măcar noi.</string>
+    <string name="setup_vault_about">Păstrează configurarea Nuvio la fel pe toate dispozitivele tale. Este criptată înainte de a fi salvată și doar contul tău Nuvio o poate deschide.</string>
     <string name="setup_vault_needs_nuvio">Conectează-te mai întâi la Nuvio. Așa este găsită configurarea ta salvată.</string>
     <string name="setup_vault_join_title">Aprobă acest dispozitiv</string>
-    <string name="setup_vault_join_body">Pe un dispozitiv care se sincronizează deja, deschide Setări, apoi „%1$s” și alege %2$s.</string>
+    <string name="setup_vault_join_body">Deschide cea mai nouă versiune a aplicației pe un dispozitiv care se sincronizează deja, iar acesta se alătură singur.</string>
     <string name="setup_vault_compare">Verifică dacă ambele dispozitive arată acest număr, apoi confirmă pe amândouă.</string>
     <string name="setup_vault_match">Se potrivesc</string>
     <string name="setup_vault_no_match">Nu se potrivesc</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Activează sincronizarea pe dispozitivul nou. Aici va apărea un număr de comparat.</string>
     <string name="setup_vault_added">Noul dispozitiv poate deschide acum configurarea ta.</string>
     <string name="setup_vault_code">Cod de recuperare</string>
-    <string name="setup_vault_code_note">Deschide configurarea salvată dacă pierzi toate dispozitivele</string>
-    <string name="setup_vault_code_new_body">Un cod de recuperare deschide configurarea salvată dacă pierzi toate dispozitivele. Când creezi unul nou, cel vechi nu mai funcționează.</string>
+    <string name="setup_vault_code_note">Deschide configurarea salvată dacă nu poate contul tău Nuvio</string>
+    <string name="setup_vault_code_new_body">Când creezi unul nou, cel vechi nu mai funcționează.</string>
     <string name="setup_vault_code_show">Arată un cod nou</string>
     <string name="setup_vault_code_body">Notează-l și păstrează-l în siguranță. Nu va mai fi afișat și nu îl putem recupera pentru tine.</string>
     <string name="setup_vault_code_saved">L-am notat</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Copia salvată este ștearsă, iar sincronizarea se dezactivează pe toate dispozitivele tale. Fiecare dispozitiv își păstrează configurarea.</string>
     <string name="setup_vault_account">Contul Nuvio cu care este salvată configurarea ta</string>
     <string name="setup_vault_moved_title">Configurarea ta este acum criptată</string>
-    <string name="setup_vault_moved_body">Configurarea este salvată într-un loc nou, criptată astfel încât doar dispozitivele tale să o poată deschide. Păstrează un cod de recuperare în caz că le pierzi pe toate.</string>
+    <string name="setup_vault_moved_body">Configurarea este salvată într-un loc nou, criptată astfel încât doar contul tău Nuvio să o poată deschide.</string>
     <string name="setup_vault_devices">Dispozitivele tale</string>
     <string name="setup_vault_devices_note">Vezi ce dispozitive se sincronizează și elimină unul pierdut</string>
     <string name="setup_vault_devices_body">Acest dispozitiv este %1$s. Alege altul pentru a-l elimina.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, adăugat pe %2$s</string>
     <string name="setup_vault_remove">Elimină dispozitivul</string>
     <string name="setup_vault_remove_title">Elimini %1$s?</string>
-    <string name="setup_vault_remove_body">Nu va mai putea deschide configurarea ta salvată. Ce se află deja pe el rămâne acolo, așa că schimbă datele de conectare care te îngrijorează. Codul de recuperare nu va mai funcționa, așa că salvează apoi unul nou.</string>
+    <string name="setup_vault_remove_body">Nu va mai putea deschide configurarea ta salvată. Ce se află deja pe el rămâne acolo, așa că schimbă datele de conectare care te îngrijorează. Codul de recuperare nu va mai funcționa, așa că salvează apoi unul nou. Dacă l-ai pierdut, schimbă și parola Nuvio.</string>
     <string name="setup_vault_remove_done">%1$s nu mai poate deschide configurarea ta salvată. Salvează un cod de recuperare nou, deoarece cel vechi nu mai funcționează.</string>
-    <string name="setup_vault_no_code">Nu ai un cod de recuperare. Dacă îți pierzi toate dispozitivele, nimeni nu va putea deschide configurarea ta salvată, nici măcar noi.</string>
     <string name="setup_vault_approve_again">Acest dispozitiv trebuie aprobat din nou. Activează sincronizarea, apoi aprobă-l de pe un dispozitiv care se sincronizează deja.</string>
 </resources>

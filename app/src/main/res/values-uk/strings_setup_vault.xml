@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Підтримує однакові налаштування Nuvio на всіх ваших пристроях. Перед збереженням вони шифруються на цьому пристрої, і відкрити їх можуть лише ваші пристрої. Ніхто інший не може їх прочитати, навіть ми.</string>
+    <string name="setup_vault_about">Підтримує однакові налаштування Nuvio на всіх ваших пристроях. Перед збереженням вони шифруються, і відкрити їх може лише ваш акаунт Nuvio.</string>
     <string name="setup_vault_needs_nuvio">Спершу увійдіть у Nuvio. Так знаходяться ваші збережені налаштування.</string>
     <string name="setup_vault_join_title">Підтвердити цей пристрій</string>
-    <string name="setup_vault_join_body">На пристрої, який уже синхронізується, відкрийте Налаштування, потім «%1$s» і виберіть «%2$s».</string>
+    <string name="setup_vault_join_body">Відкрийте найновішу версію застосунку на пристрої, який уже синхронізується, і цей приєднається сам.</string>
     <string name="setup_vault_compare">Перевірте, що обидва пристрої показують це число, і підтвердьте на обох.</string>
     <string name="setup_vault_match">Збігаються</string>
     <string name="setup_vault_no_match">Не збігаються</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Увімкніть синхронізацію на новому пристрої. Тут з’явиться число для порівняння.</string>
     <string name="setup_vault_added">Новий пристрій тепер може відкрити ваші налаштування.</string>
     <string name="setup_vault_code">Код відновлення</string>
-    <string name="setup_vault_code_note">Відкриває збережені налаштування, якщо ви втратите всі пристрої</string>
-    <string name="setup_vault_code_new_body">Код відновлення відкриває збережені налаштування, якщо ви втратите всі пристрої. Після створення нового старий перестає працювати.</string>
+    <string name="setup_vault_code_note">Відкриває збережені налаштування, якщо акаунт Nuvio не може</string>
+    <string name="setup_vault_code_new_body">Після створення нового старий перестає працювати.</string>
     <string name="setup_vault_code_show">Показати новий код</string>
     <string name="setup_vault_code_body">Запишіть його й зберігайте в надійному місці. Його більше не буде показано, і ми не зможемо його відновити.</string>
     <string name="setup_vault_code_saved">Код записано</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Збережена копія видаляється, а синхронізація вимикається на всіх ваших пристроях. Кожен пристрій зберігає свої налаштування.</string>
     <string name="setup_vault_account">Обліковий запис Nuvio, з яким збережено ваші налаштування</string>
     <string name="setup_vault_moved_title">Ваші налаштування тепер зашифровані</string>
-    <string name="setup_vault_moved_body">Налаштування зберігаються в новому місці й зашифровані так, що відкрити їх можуть лише ваші пристрої. Збережіть код відновлення на випадок втрати всіх пристроїв.</string>
+    <string name="setup_vault_moved_body">Налаштування зберігаються в новому місці й зашифровані так, що відкрити їх може лише ваш акаунт Nuvio.</string>
     <string name="setup_vault_devices">Ваші пристрої</string>
     <string name="setup_vault_devices_note">Перегляньте, які пристрої синхронізуються, і вилучіть загублений</string>
     <string name="setup_vault_devices_body">Цей пристрій: %1$s. Виберіть інший, щоб вилучити його.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, додано %2$s</string>
     <string name="setup_vault_remove">Вилучити пристрій</string>
     <string name="setup_vault_remove_title">Вилучити %1$s?</string>
-    <string name="setup_vault_remove_body">Він більше не зможе відкрити ваші збережені налаштування. Те, що вже є на ньому, там і залишиться, тож змініть дані для входу, за які хвилюєтеся. Код відновлення перестане працювати, тож потім збережіть новий.</string>
+    <string name="setup_vault_remove_body">Він більше не зможе відкрити ваші збережені налаштування. Те, що вже є на ньому, там і залишиться, тож змініть дані для входу, за які хвилюєтеся. Код відновлення перестане працювати, тож потім збережіть новий. Якщо його втрачено, змініть і пароль Nuvio.</string>
     <string name="setup_vault_remove_done">%1$s більше не може відкрити ваші збережені налаштування. Збережіть новий код відновлення, бо старий більше не працює.</string>
-    <string name="setup_vault_no_code">У вас немає коду відновлення. Якщо ви втратите всі пристрої, ніхто не зможе відкрити ваші збережені налаштування, навіть ми.</string>
     <string name="setup_vault_approve_again">Цей пристрій потрібно підтвердити знову. Увімкніть синхронізацію та підтвердьте його з пристрою, який уже синхронізується.</string>
 </resources>

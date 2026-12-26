@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Поддерживает одинаковые настройки Nuvio на всех ваших устройствах. Перед сохранением они шифруются на этом устройстве, и открыть их могут только ваши устройства. Никто другой не может их прочитать, даже мы.</string>
+    <string name="setup_vault_about">Поддерживает одинаковые настройки Nuvio на всех ваших устройствах. Перед сохранением они шифруются, и открыть их может только ваш аккаунт Nuvio.</string>
     <string name="setup_vault_needs_nuvio">Сначала войдите в Nuvio. Так находятся ваши сохранённые настройки.</string>
     <string name="setup_vault_join_title">Подтвердить это устройство</string>
-    <string name="setup_vault_join_body">На устройстве, которое уже синхронизируется, откройте Настройки, затем «%1$s» и выберите «%2$s».</string>
+    <string name="setup_vault_join_body">Откройте последнюю версию приложения на устройстве, которое уже синхронизируется, и это подключится само.</string>
     <string name="setup_vault_compare">Проверьте, что оба устройства показывают это число, и подтвердите на обоих.</string>
     <string name="setup_vault_match">Совпадают</string>
     <string name="setup_vault_no_match">Не совпадают</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Включите синхронизацию на новом устройстве. Здесь появится число для сравнения.</string>
     <string name="setup_vault_added">Новое устройство теперь может открыть ваши настройки.</string>
     <string name="setup_vault_code">Код восстановления</string>
-    <string name="setup_vault_code_note">Открывает сохранённые настройки, если вы потеряете все устройства</string>
-    <string name="setup_vault_code_new_body">Код восстановления открывает сохранённые настройки, если вы потеряете все устройства. После создания нового старый перестаёт работать.</string>
+    <string name="setup_vault_code_note">Открывает сохранённые настройки, если аккаунт Nuvio не может</string>
+    <string name="setup_vault_code_new_body">После создания нового старый перестаёт работать.</string>
     <string name="setup_vault_code_show">Показать новый код</string>
     <string name="setup_vault_code_body">Запишите его и храните в надёжном месте. Он больше не будет показан, и мы не сможем его восстановить.</string>
     <string name="setup_vault_code_saved">Код записан</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Сохранённая копия удаляется, а синхронизация выключается на всех ваших устройствах. Каждое устройство сохраняет свои настройки.</string>
     <string name="setup_vault_account">Аккаунт Nuvio, с которым сохранены ваши настройки</string>
     <string name="setup_vault_moved_title">Ваши настройки теперь зашифрованы</string>
-    <string name="setup_vault_moved_body">Настройки сохраняются в новом месте и зашифрованы так, что открыть их могут только ваши устройства. Сохраните код восстановления на случай потери всех устройств.</string>
+    <string name="setup_vault_moved_body">Настройки сохраняются в новом месте и зашифрованы так, что открыть их может только ваш аккаунт Nuvio.</string>
     <string name="setup_vault_devices">Ваши устройства</string>
     <string name="setup_vault_devices_note">Посмотрите, какие устройства синхронизируются, и удалите потерянное</string>
     <string name="setup_vault_devices_body">Это устройство: %1$s. Выберите другое, чтобы удалить его.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, добавлено %2$s</string>
     <string name="setup_vault_remove">Удалить устройство</string>
     <string name="setup_vault_remove_title">Удалить %1$s?</string>
-    <string name="setup_vault_remove_body">Оно больше не сможет открыть ваши сохранённые настройки. Всё, что уже есть на нём, там останется, поэтому смените данные для входа, за которые беспокоитесь. Код восстановления перестанет работать, поэтому затем сохраните новый.</string>
+    <string name="setup_vault_remove_body">Оно больше не сможет открыть ваши сохранённые настройки. Всё, что уже есть на нём, там останется, поэтому смените данные для входа, за которые беспокоитесь. Код восстановления перестанет работать, поэтому затем сохраните новый. Если оно потеряно, смените и пароль Nuvio.</string>
     <string name="setup_vault_remove_done">%1$s больше не может открыть ваши сохранённые настройки. Сохраните новый код восстановления, так как старый больше не работает.</string>
-    <string name="setup_vault_no_code">У вас нет кода восстановления. Если вы потеряете все устройства, никто не сможет открыть ваши сохранённые настройки, даже мы.</string>
     <string name="setup_vault_approve_again">Это устройство нужно подтвердить снова. Включите синхронизацию и подтвердите его с устройства, которое уже синхронизируется.</string>
 </resources>

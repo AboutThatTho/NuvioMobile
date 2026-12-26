@@ -85,7 +85,7 @@ internal fun SetupJoinDialog(vault: SetupVault) {
             when {
                 join.busy -> stringResource(R.string.iptv_settings_syncing)
                 join.wrongCode -> stringResource(R.string.setup_vault_code_wrong)
-                else -> stringResource(R.string.setup_vault_join_body, stringResource(R.string.sharing_group_sync), stringResource(R.string.setup_vault_add))
+                else -> stringResource(R.string.setup_vault_join_body)
             },
             onDismiss = vault::cancelSignIn, warning = join.wrongCode
         ) {
@@ -207,16 +207,13 @@ internal fun SetupDevicesDialog(vault: SetupVault, onClose: () -> Unit) {
     }
 }
 
-/** Once, for someone who synced before: where the setup is kept now, and the recovery code. */
+/** Once, for someone who synced before: where the setup is kept now. */
 @Composable
-internal fun SetupMovedDialog(vault: SetupVault, onAnswer: (turnOff: Boolean) -> Unit) {
-    var showingCode by remember { mutableStateOf(false) }
-    if (showingCode) return SetupCodeDialog(vault) { onAnswer(false) }
+internal fun SetupMovedDialog(onAnswer: (turnOff: Boolean) -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     SyncDialog(stringResource(R.string.setup_vault_moved_title), stringResource(R.string.setup_vault_moved_body), onDismiss = { onAnswer(false) }) {
-        MenuItem(stringResource(R.string.setup_vault_code_show), Modifier.focusRequester(first)) { showingCode = true }
-        MenuItem(stringResource(R.string.action_close)) { onAnswer(false) }
+        MenuItem(stringResource(R.string.action_close), Modifier.focusRequester(first)) { onAnswer(false) }
         MenuItem(stringResource(R.string.setup_vault_turn_off)) { onAnswer(true) }
     }
 }

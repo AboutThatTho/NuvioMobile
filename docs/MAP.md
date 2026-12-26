@@ -1357,6 +1357,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverSyncTest.kt`: DiscoverSyncTest
 - `DriveSetupFileTest.kt`: DriveSetupFileTest
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
+- `LauncherSettingsSyncTest.kt`: LauncherSettingsSyncTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
 - `SetupLockTest.kt`: SetupLockTest

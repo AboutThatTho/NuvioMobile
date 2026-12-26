@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">يحافظ على إعداد Nuvio نفسه على جميع أجهزتك. يُشفَّر على هذا الجهاز قبل حفظه، ولا تستطيع فتحه إلا أجهزتك. لا يمكن لأي شخص آخر قراءته، ولا حتى نحن.</string>
+    <string name="setup_vault_about">يحافظ على إعداد Nuvio نفسه على جميع أجهزتك. يُشفَّر قبل حفظه، ولا يستطيع فتحه إلا حسابك في Nuvio.</string>
     <string name="setup_vault_needs_nuvio">سجّل الدخول إلى Nuvio أولاً. بهذا يُعثر على إعدادك المحفوظ.</string>
     <string name="setup_vault_join_title">الموافقة على هذا الجهاز</string>
-    <string name="setup_vault_join_body">على جهاز تتم مزامنته بالفعل، افتح الإعدادات، ثم «%1$s»، واختر «%2$s».</string>
+    <string name="setup_vault_join_body">افتح أحدث إصدار من التطبيق على جهاز تتم مزامنته بالفعل، وسينضم هذا الجهاز تلقائياً.</string>
     <string name="setup_vault_compare">تأكد من أن الجهازين يعرضان هذا الرقم، ثم أكّد على كليهما.</string>
     <string name="setup_vault_match">متطابقان</string>
     <string name="setup_vault_no_match">غير متطابقين</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">شغّل المزامنة على الجهاز الجديد. سيظهر هنا رقم للمقارنة.</string>
     <string name="setup_vault_added">يمكن لجهازك الجديد الآن فتح إعدادك.</string>
     <string name="setup_vault_code">رمز الاسترداد</string>
-    <string name="setup_vault_code_note">يفتح إعدادك المحفوظ إذا فقدت جميع أجهزتك</string>
-    <string name="setup_vault_code_new_body">يفتح رمز الاسترداد إعدادك المحفوظ إذا فقدت جميع أجهزتك. عند إنشاء رمز جديد يتوقف القديم عن العمل.</string>
+    <string name="setup_vault_code_note">يفتح إعدادك المحفوظ إذا تعذّر ذلك على حسابك في Nuvio</string>
+    <string name="setup_vault_code_new_body">عند إنشاء رمز جديد يتوقف القديم عن العمل.</string>
     <string name="setup_vault_code_show">عرض رمز جديد</string>
     <string name="setup_vault_code_body">اكتبه واحتفظ به في مكان آمن. لن يُعرض مرة أخرى، ولا يمكننا استرداده لك.</string>
     <string name="setup_vault_code_saved">لقد كتبته</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">تُحذف النسخة المحفوظة وتتوقف المزامنة على جميع أجهزتك. يحتفظ كل جهاز بإعداده.</string>
     <string name="setup_vault_account">حساب Nuvio الذي يُحفظ به إعدادك</string>
     <string name="setup_vault_moved_title">إعدادك مشفّر الآن</string>
-    <string name="setup_vault_moved_body">يُحفظ إعدادك في مكان جديد، مشفّراً بحيث لا تفتحه إلا أجهزتك. احتفظ برمز استرداد تحسباً لفقدانها كلها.</string>
+    <string name="setup_vault_moved_body">يُحفظ إعدادك في مكان جديد، مشفّراً بحيث لا يفتحه إلا حسابك في Nuvio.</string>
     <string name="setup_vault_devices">أجهزتك</string>
     <string name="setup_vault_devices_note">اعرض الأجهزة التي تتزامن وأزل جهازًا فقدته</string>
     <string name="setup_vault_devices_body">هذا الجهاز هو %1$s. اختر جهازًا آخر لإزالته.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s، أُضيف في %2$s</string>
     <string name="setup_vault_remove">إزالة الجهاز</string>
     <string name="setup_vault_remove_title">هل تريد إزالة %1$s؟</string>
-    <string name="setup_vault_remove_body">لن يتمكن من فتح إعدادك المحفوظ بعد الآن. يبقى عليه ما هو موجود فيه، لذا غيّر أي بيانات دخول تقلق بشأنها. يتوقف رمز الاسترداد عن العمل، فاحفظ رمزًا جديدًا بعد ذلك.</string>
+    <string name="setup_vault_remove_body">لن يتمكن من فتح إعدادك المحفوظ بعد الآن. يبقى عليه ما هو موجود فيه، لذا غيّر أي بيانات دخول تقلق بشأنها. يتوقف رمز الاسترداد عن العمل، فاحفظ رمزًا جديدًا بعد ذلك. إذا فقدته، فغيّر كلمة مرور Nuvio أيضاً.</string>
     <string name="setup_vault_remove_done">لم يعد بإمكان %1$s فتح إعدادك المحفوظ. احفظ رمز استرداد جديدًا، لأن الرمز القديم لم يعد يعمل.</string>
-    <string name="setup_vault_no_code">ليس لديك رمز استرداد. إذا فقدت جميع أجهزتك، فلن يتمكن أحد من فتح إعدادك المحفوظ، ولا حتى نحن.</string>
     <string name="setup_vault_approve_again">يجب الموافقة على هذا الجهاز مرة أخرى. شغّل المزامنة ثم وافق عليه من جهاز يتزامن بالفعل.</string>
 </resources>

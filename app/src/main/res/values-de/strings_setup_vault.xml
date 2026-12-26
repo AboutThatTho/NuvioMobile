@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Hält deine Nuvio-Einrichtung auf allen Geräten gleich. Sie wird auf diesem Gerät verschlüsselt, bevor sie gespeichert wird, und nur deine eigenen Geräte können sie öffnen. Niemand sonst kann sie lesen, auch wir nicht.</string>
+    <string name="setup_vault_about">Hält deine Nuvio-Einrichtung auf allen Geräten gleich. Sie wird vor dem Speichern verschlüsselt, und nur dein Nuvio-Konto kann sie öffnen.</string>
     <string name="setup_vault_needs_nuvio">Melde dich zuerst bei Nuvio an. Damit wird deine gespeicherte Einrichtung gefunden.</string>
     <string name="setup_vault_join_title">Dieses Gerät bestätigen</string>
-    <string name="setup_vault_join_body">Öffne auf einem Gerät, das schon synchronisiert, die Optionen, dann „%1$s“, und wähle %2$s.</string>
+    <string name="setup_vault_join_body">Öffne die neueste Version der App auf einem Gerät, das schon synchronisiert, dann kommt dieses von selbst dazu.</string>
     <string name="setup_vault_compare">Prüfe, ob beide Geräte diese Zahl zeigen, und bestätige es auf beiden.</string>
     <string name="setup_vault_match">Sie stimmen überein</string>
     <string name="setup_vault_no_match">Sie stimmen nicht überein</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Schalte die Synchronisierung auf dem neuen Gerät ein. Hier erscheint dann eine Zahl zum Vergleichen.</string>
     <string name="setup_vault_added">Dein neues Gerät kann deine Einrichtung jetzt öffnen.</string>
     <string name="setup_vault_code">Wiederherstellungscode</string>
-    <string name="setup_vault_code_note">Öffnet deine gespeicherte Einrichtung, wenn du alle Geräte verlierst</string>
-    <string name="setup_vault_code_new_body">Ein Wiederherstellungscode öffnet deine gespeicherte Einrichtung, wenn du alle Geräte verlierst. Mit einem neuen Code funktioniert der alte nicht mehr.</string>
+    <string name="setup_vault_code_note">Öffnet deine gespeicherte Einrichtung, wenn dein Nuvio-Konto es nicht kann</string>
+    <string name="setup_vault_code_new_body">Mit einem neuen Code funktioniert der alte nicht mehr.</string>
     <string name="setup_vault_code_show">Neuen Code anzeigen</string>
     <string name="setup_vault_code_body">Schreib ihn auf und bewahre ihn sicher auf. Er wird nicht noch einmal angezeigt, und wir können ihn nicht wiederherstellen.</string>
     <string name="setup_vault_code_saved">Ich habe ihn notiert</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Die gespeicherte Kopie wird gelöscht, und die Synchronisierung wird auf allen deinen Geräten ausgeschaltet. Jedes Gerät behält seine Einrichtung.</string>
     <string name="setup_vault_account">Das Nuvio-Konto, mit dem deine Einrichtung gespeichert ist</string>
     <string name="setup_vault_moved_title">Deine Einrichtung ist jetzt verschlüsselt</string>
-    <string name="setup_vault_moved_body">Deine Einrichtung wird an einem neuen Ort gespeichert, verschlüsselt, sodass nur deine eigenen Geräte sie öffnen können. Sichere einen Wiederherstellungscode, falls du alle verlierst.</string>
+    <string name="setup_vault_moved_body">Deine Einrichtung wird an einem neuen Ort gespeichert, verschlüsselt, sodass nur dein Nuvio-Konto sie öffnen kann.</string>
     <string name="setup_vault_devices">Deine Geräte</string>
     <string name="setup_vault_devices_note">Sieh, welche Geräte synchronisieren, und entferne ein verlorenes</string>
     <string name="setup_vault_devices_body">Dieses Gerät ist %1$s. Wähle ein anderes, um es zu entfernen.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, hinzugefügt am %2$s</string>
     <string name="setup_vault_remove">Gerät entfernen</string>
     <string name="setup_vault_remove_title">%1$s entfernen?</string>
-    <string name="setup_vault_remove_body">Es kann deine gespeicherte Einrichtung nicht mehr öffnen. Was schon darauf ist, bleibt dort. Ändere also Zugangsdaten, um die du dir Sorgen machst. Dein Wiederherstellungscode gilt nicht mehr, sichere danach einen neuen.</string>
+    <string name="setup_vault_remove_body">Es kann deine gespeicherte Einrichtung nicht mehr öffnen. Was schon darauf ist, bleibt dort. Ändere also Zugangsdaten, um die du dir Sorgen machst. Dein Wiederherstellungscode gilt nicht mehr, sichere danach einen neuen. Hast du es verloren, ändere auch dein Nuvio-Passwort.</string>
     <string name="setup_vault_remove_done">%1$s kann deine gespeicherte Einrichtung nicht mehr öffnen. Sichere einen neuen Wiederherstellungscode, denn der alte gilt nicht mehr.</string>
-    <string name="setup_vault_no_code">Du hast keinen Wiederherstellungscode. Wenn du alle deine Geräte verlierst, kann niemand deine gespeicherte Einrichtung öffnen, auch wir nicht.</string>
     <string name="setup_vault_approve_again">Dieses Gerät muss erneut bestätigt werden. Schalte die Synchronisierung ein und bestätige es von einem Gerät, das schon synchronisiert.</string>
 </resources>

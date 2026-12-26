@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Udržuje vaše nastavení Nuvio stejné na všech zařízeních. Před uložením se na tomto zařízení zašifruje a otevřít ho mohou jen vaše zařízení. Nikdo jiný ho nepřečte, ani my.</string>
+    <string name="setup_vault_about">Udržuje vaše nastavení Nuvio stejné na všech zařízeních. Před uložením se zašifruje a otevřít ho může jen váš účet Nuvio.</string>
     <string name="setup_vault_needs_nuvio">Nejprve se přihlaste do Nuvio. Podle toho se najde vaše uložené nastavení.</string>
     <string name="setup_vault_join_title">Schválit toto zařízení</string>
-    <string name="setup_vault_join_body">Na zařízení, které se už synchronizuje, otevřete Nastavení, pak „%1$s“ a zvolte %2$s.</string>
+    <string name="setup_vault_join_body">Otevřete nejnovější verzi aplikace na zařízení, které se už synchronizuje, a toto se připojí samo.</string>
     <string name="setup_vault_compare">Zkontrolujte, že obě zařízení ukazují toto číslo, a potvrďte to na obou.</string>
     <string name="setup_vault_match">Shodují se</string>
     <string name="setup_vault_no_match">Neshodují se</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Zapněte synchronizaci na novém zařízení. Zde se objeví číslo k porovnání.</string>
     <string name="setup_vault_added">Vaše nové zařízení teď může otevřít vaše nastavení.</string>
     <string name="setup_vault_code">Kód pro obnovení</string>
-    <string name="setup_vault_code_note">Otevře uložené nastavení, když přijdete o všechna zařízení</string>
-    <string name="setup_vault_code_new_body">Kód pro obnovení otevře uložené nastavení, když přijdete o všechna zařízení. Vytvořením nového přestane starý fungovat.</string>
+    <string name="setup_vault_code_note">Otevře uložené nastavení, když to váš účet Nuvio nedokáže</string>
+    <string name="setup_vault_code_new_body">Vytvořením nového přestane starý fungovat.</string>
     <string name="setup_vault_code_show">Zobrazit nový kód</string>
     <string name="setup_vault_code_body">Zapište si ho a dobře uschovejte. Znovu se nezobrazí a nemůžeme ho za vás obnovit.</string>
     <string name="setup_vault_code_saved">Mám ho zapsaný</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Uložená kopie se smaže a synchronizace se vypne na všech vašich zařízeních. Každé zařízení si své nastavení ponechá.</string>
     <string name="setup_vault_account">Účet Nuvio, se kterým je vaše nastavení uloženo</string>
     <string name="setup_vault_moved_title">Vaše nastavení je teď zašifrované</string>
-    <string name="setup_vault_moved_body">Nastavení se ukládá na nové místo, zašifrované tak, že ho otevřou jen vaše zařízení. Uložte si kód pro obnovení pro případ, že o všechna přijdete.</string>
+    <string name="setup_vault_moved_body">Nastavení se ukládá na nové místo, zašifrované tak, že ho otevře jen váš účet Nuvio.</string>
     <string name="setup_vault_devices">Vaše zařízení</string>
     <string name="setup_vault_devices_note">Podívejte se, která zařízení se synchronizují, a odeberte ztracené</string>
     <string name="setup_vault_devices_body">Toto zařízení je %1$s. Chcete-li odebrat jiné, vyberte ho.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, přidáno %2$s</string>
     <string name="setup_vault_remove">Odebrat zařízení</string>
     <string name="setup_vault_remove_title">Odebrat %1$s?</string>
-    <string name="setup_vault_remove_body">Už nebude moct otevřít vaše uložené nastavení. Co už v něm je, tam zůstane, proto změňte přihlašovací údaje, o které máte obavy. Kód pro obnovení přestane fungovat, takže si pak uložte nový.</string>
+    <string name="setup_vault_remove_body">Už nebude moct otevřít vaše uložené nastavení. Co už v něm je, tam zůstane, proto změňte přihlašovací údaje, o které máte obavy. Kód pro obnovení přestane fungovat, takže si pak uložte nový. Pokud jste ho ztratili, změňte si i heslo k Nuviu.</string>
     <string name="setup_vault_remove_done">%1$s už nemůže otevřít vaše uložené nastavení. Uložte si nový kód pro obnovení, protože starý už nefunguje.</string>
-    <string name="setup_vault_no_code">Nemáte kód pro obnovení. Když přijdete o všechna zařízení, vaše uložené nastavení nikdo neotevře, ani my.</string>
     <string name="setup_vault_approve_again">Toto zařízení je potřeba znovu schválit. Zapněte synchronizaci a schvalte ho ze zařízení, které se už synchronizuje.</string>
 </resources>

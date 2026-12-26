@@ -21,10 +21,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -45,8 +48,9 @@ data class SetupApproval(val digits: String? = null, val done: Boolean = false, 
 /**
  * This device's side of our own Setup Sync server (backend/sync), where [LiveTvCloudSync] keeps the Nuvio setup.
  *
- * The setup is locked with a key the person's own devices share and the server never sees. The Nuvio login only finds
- * the account. A new device gets the key from one that has it (both show the same six digits), or with the recovery code.
+ * The setup is encrypted with a key our server never sees. The key also waits in the person's Nuvio account ([AccountKey]), so
+ * signing in there is enough on a new device. When it isn't there (nobody updated yet), the new device gets it from one
+ * that has it (both show the same six digits), or with the recovery code.
  */
 @Singleton
 class SetupVault internal constructor(
@@ -57,16 +61,17 @@ class SetupVault internal constructor(
     /** A Nuvio login the server can check; true asks for a new one, after the last was refused. */
     private val token: suspend (Boolean) -> String?,
     private val secret: DeviceSecret,
+    private val accountKey: AccountKey,
     private val appKey: String = "",
     private val pollMs: Long = 3_000L
 ) : SetupStore {
-    @Inject constructor(@ApplicationContext context: Context, auth: AuthManager, server: ServerConfiguration) : this(
+    @Inject constructor(@ApplicationContext context: Context, auth: AuthManager, server: ServerConfiguration, accountKey: NuvioAccountKey) : this(
         // Someone's own Nuvio server has accounts ours can't check: they keep Google Drive.
         context, BuildConfig.SETUP_SYNC_URL.toHttpUrlOrNull()?.takeIf { !server.isCustom },
         ForkHttp.builder()
             .dns(com.nuvio.tv.core.network.IPv4FirstDns(com.nuvio.tv.livetv.data.ForkDns.app))
             .connectTimeout(20, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build(),
-        auth.authState, auth::accessToken, AndroidDeviceSecret, BuildConfig.SETUP_SYNC_APP_KEY
+        auth.authState, auth::accessToken, AndroidDeviceSecret, accountKey, BuildConfig.SETUP_SYNC_APP_KEY
     )
 
     /** What this device holds once it is in. */
@@ -93,6 +98,8 @@ class SetupVault internal constructor(
 
     /** Someone is signed in to Nuvio. Without that Setup Sync does nothing: no key, no question, no word to the server. */
     val signedIn: Boolean get() = login.value is AuthState.FullAccount
+    /** Who is signed in to Nuvio, now and later. */
+    val person: Flow<String?> = login.map { (it as? AuthState.FullAccount)?.userId }.distinctUntilChanged()
 
     private val _join = MutableStateFlow<SetupJoin?>(null)
     /** Set while this device waits to be let in. */
@@ -103,10 +110,6 @@ class SetupVault internal constructor(
     private val _erasedAt = MutableStateFlow<Long?>(null)
     /** Someone started over with this account: when the copy this device uses is deleted, unless it is kept ([keep]). */
     val erasedAt: StateFlow<Long?> = _erasedAt.asStateFlow()
-
-    private val _hasCode = MutableStateFlow<Boolean?>(null)
-    /** Whether a recovery code opens the saved setup; null while that isn't known. */
-    val hasCode: StateFlow<Boolean?> = _hasCode.asStateFlow()
 
     @Volatile private var seat: Seat? = if (base == null) null else load()
     private var joining: Job? = null
@@ -148,7 +151,6 @@ class SetupVault internal constructor(
         write(new)
         seat = new
         _erasedAt.value = null
-        _hasCode.value = null
         _join.value = null
         _state.update { it.copy(busy = false, message = null) }
         onNewSignIn?.invoke(new.account)
@@ -160,7 +162,6 @@ class SetupVault internal constructor(
         seat = null
         stopApproving()
         _erasedAt.value = null
-        _hasCode.value = null
         _state.update { it.copy(busy = false, message = message) }
         show(null)
     }
@@ -188,15 +189,15 @@ class SetupVault internal constructor(
         check(epoch >= here.epoch) { "The server went back to an older key" }
         if (epoch > here.epoch) {
             val key = runCatching { SetupDevices.openKey(here.key, now.getString("key").fromUrl64(), epoch, here.device, here.box) }.getOrNull()
+                ?: accountKey.read(here.owner)?.takeIf { it.epoch == epoch }?.key
             if (key == null) {
-                // Not on the list of devices, or away while the key changed twice.
+                // Not on the list of devices, or away while the key changed twice, and not in the Nuvio account either.
                 forget(text(R.string.setup_vault_approve_again))
                 throw SetupRefused(409, "new-key")
             }
             turn(here, key, epoch)
         }
         _erasedAt.value = if (now.isNull("eraseAt")) null else now.getLong("eraseAt")
-        _hasCode.value = now.optBoolean("hasCode")
         return now
     }
 
@@ -204,6 +205,22 @@ class SetupVault internal constructor(
         val next = here.with(key, epoch)
         write(next)
         seat = next
+    }
+
+    /** The place this run of the app found or put in the Nuvio account. */
+    @Volatile private var inAccount: Seat? = null
+
+    /**
+     * Leaves the key in the person's Nuvio account for their next device, also for someone whose devices synced before
+     * it was kept there. A copy that someone started over from leaves it alone: the newer one's key belongs there.
+     */
+    private suspend fun leaveKey() {
+        val here = seat ?: return
+        if (_erasedAt.value != null) inAccount = null
+        if (inAccount === here || _erasedAt.value != null) return
+        val saved = accountKey.read(here.owner)
+        if (saved == null || saved.epoch != here.epoch || !saved.key.contentEquals(here.key)) accountKey.write(here.owner, SetupKey(here.key, here.epoch))
+        inAccount = here
     }
 
     // ------------------------------------------------------------------ getting in
@@ -298,6 +315,27 @@ class SetupVault internal constructor(
         }
     }
 
+    /**
+     * Gets in with the key from the Nuvio account, for someone whose other devices sync. Asks and shows nothing. False:
+     * there is no such key, or it no longer opens what is saved.
+     */
+    suspend fun joinByLogin(): Boolean = orNull("Joining by itself") {
+        val person = login.value as? AuthState.FullAccount
+        val saved = if (base == null || seat != null || person == null) null else accountKey.read(person.userId)
+        if (person == null || saved == null) return@orNull false
+        val me = Waiting(person)
+        me.device = withLogin("/v1/devices", me, JSONObject()).getString("device")
+        finish(me, saved.key, saved.epoch)
+        true
+    } ?: false
+
+    /** [me] gets in with the key from the Nuvio account, if it is there. */
+    private suspend fun openWithLogin(me: Waiting): Boolean = orNull("The key in the Nuvio account") {
+        val saved = accountKey.read(me.owner.userId) ?: return@orNull false
+        finish(me, saved.key, saved.epoch)
+        true
+    } ?: false
+
     /** True once in. False: nobody answered in time, so it asks again. */
     private suspend fun letIn(me: Waiting): Boolean {
         val hello = SetupLock.hello(me.meet.public, me.random).url64()
@@ -314,14 +352,18 @@ class SetupVault internal constructor(
             }
         }
         me.device = asked.getString("device")
+        if (openWithLogin(me)) return true
         waiting = me
         _join.value = SetupJoin()
         val until = android.os.SystemClock.elapsedRealtime() + ASK_AGAIN_MS
         var meeting: ByteArray? = null
+        var looks = 0
         while (true) {
             delay(pollMs)
             if (seat?.device == me.device) return true // In with the recovery code meanwhile
             if (meeting == null && android.os.SystemClock.elapsedRealtime() > until) return false
+            // A device that syncs may have been updated meanwhile, and left the key there.
+            if (meeting == null && ++looks % LOOKS_PER_ACCOUNT_LOOK == 0 && openWithLogin(me)) return true
             val now = try {
                 asWaiting(me, "GET", "/v1/join")
             } catch (e: SetupRefused) {
@@ -484,7 +526,6 @@ class SetupVault internal constructor(
         val code = checkNotNull(SetupLock.readCode(typed))
         val wrapped = SetupLock.seal(SetupLock.derive(code, "code"), here.key, "recovery ${here.epoch}")
         ask("PUT", "/v1/code", JSONObject().put("epoch", here.epoch).put("codeProof", SetupLock.derive(code, "code proof").url64()).put("wrappedKey", wrapped.url64()))
-        _hasCode.value = true
         typed
     }
 
@@ -609,7 +650,7 @@ class SetupVault internal constructor(
         ask("POST", "/v1/key", JSONObject().put("epoch", here.epoch).put("change", now.getLong("change")).put("keyProof", proof(key)).put("keys", keys).put("records", records))
         turn(here, key, epoch)
         store.edit().putLong(KEY_LISTED, listVersion + 1).apply()
-        _hasCode.value = false
+        orNull("The new key in the Nuvio account") { leaveKey() } // Tried again with the next sync
         return true
     }
 
@@ -618,6 +659,7 @@ class SetupVault internal constructor(
     override suspend fun savedCopy(): DriveCopy? {
         val now = refresh()
         orNull("The list of devices") { enlist(now) } // Tried again next time: syncing doesn't wait for it
+        orNull("The key in the Nuvio account") { leaveKey() }
         repeat(2) {
             val last = store.getLong(KEY_SEEN, 0)
             val saved = try {
@@ -672,7 +714,9 @@ class SetupVault internal constructor(
 
     /** Erases the saved setup for all of the person's devices. */
     override suspend fun deleteCopy() {
+        val owner = checkNotNull(seat).owner
         ask("DELETE", "/v1/vault")
+        orNull("The key in the Nuvio account") { accountKey.write(owner, null) }
         forget(text(R.string.iptv_status_sync_deleted))
     }
 
@@ -681,6 +725,7 @@ class SetupVault internal constructor(
         scope.launch {
             runCatching { ask("POST", "/v1/keep"); _erasedAt.value = null }
                 .onFailure { _state.update { it.copy(message = text(R.string.iptv_status_sync_unreachable)) } }
+            orNull("The key in the Nuvio account") { leaveKey() }
         }
     }
 
@@ -708,5 +753,7 @@ class SetupVault internal constructor(
         const val MAX_BODY = 1_900_000
         /** A little less than the server's ten minutes. */
         const val ASK_AGAIN_MS = 9 * 60_000L
+        /** The Nuvio account is looked at once for this many looks at our server. */
+        const val LOOKS_PER_ACCOUNT_LOOK = 5
     }
 }

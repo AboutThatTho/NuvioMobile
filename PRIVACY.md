@@ -12,7 +12,7 @@ Nuvio One uses a Nuvio account for sign-in. Account authentication is handled by
 
 If you turn on Setup Sync, the app keeps a copy of your setup on our own server, so your devices stay the same: playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look and layout settings, Discover ratings, channels you made there and saved questions, and VPN profiles if you turn that part on. IPTV usernames and passwords are part of it unless you turn that part off.
 
-**It is encrypted on your device before it is sent.** The key stays on your own devices. We can't open your setup, and neither can the company that runs the server for us (Cloudflare). We also can't recover it: if you lose all your devices and have no recovery code, nobody can open it.
+**It is encrypted on your device before it is sent.** Only your Nuvio account can open it: the key is kept there and on your own devices, so signing in to Nuvio is enough on a new device. The key is never stored on our server, so a copy of what is stored there opens nothing, for us, for the company that runs the server for us (Cloudflare) or for anyone who steals it. It does mean that anyone who can sign in to your Nuvio account can open your setup, and that Nuvio, which runs those accounts, could too. A recovery code opens it as well, if you make one.
 
 What the server keeps:
 
@@ -23,7 +23,7 @@ What the server keeps:
 
 It does not keep your email address, your Nuvio login, or the names of your devices or profiles. Only while you turn Setup Sync on, the app shows the server your current Nuvio login, so it can check the account is yours. The login isn't stored. Your internet address is counted for a short time to stop floods of requests, and isn't stored with your setup.
 
-You can choose what is synced, turn Setup Sync off, remove a device, or delete the saved copy at any time in Settings → Account & Profiles → Sync to your other devices. Deleting takes it off the server at once. Cloudflare can bring back an earlier state of the database for up to 30 days, so it is gone for good after that. A device you remove can't open the saved copy any more, but it keeps the setup it already has.
+You can choose what is synced, turn Setup Sync off, remove a device, or delete the saved copy at any time in Settings → Account & Profiles → Sync to your other devices. Deleting takes it off the server at once. Cloudflare can bring back an earlier state of the database for up to 30 days, so it is gone for good after that. A device you remove stops syncing, but it keeps the setup it already has. If you lost it, change your Nuvio password too, because someone signed in to your Nuvio account could turn Setup Sync on again.
 
 If you use your own Nuvio server, Setup Sync uses your Google Drive instead: the setup is stored in a private app folder there, protected by your Google account, and the app adds no encryption of its own.
 

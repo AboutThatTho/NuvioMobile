@@ -53,7 +53,7 @@ enum class CloudPrompt {
     BackUp,
     /** This account already has a saved setup, and this TV has a different one. */
     Choose,
-    /** Synced before our server did, and carried over by itself: says so once, and offers the recovery code. */
+    /** Synced before our server did, and carried over by itself: says so once. */
     Moved
 }
 
@@ -125,6 +125,8 @@ class LiveTvCloudSync @Inject constructor(
         // A connection made just now, or one from before the app opened: both arrive here.
         scope.launch { place.account.collect { onAccount(it) } }
         if (vault != null && place.account.value == null) scope.launch { carryOver(vault) }
+        // The first-run setup asks about Setup Sync itself.
+        if (vault != null && !duringSetup) scope.launch { vault.person.collect { if (it != null) joinByItself(vault) } }
         // Portable setup or native VPN backup changed. Per-TV history/status never gets here.
         scope.launch {
             prefs.changes.drop(1).debounce(8_000).collect {
@@ -187,6 +189,18 @@ class LiveTvCloudSync @Inject constructor(
             store.edit().remove(KEY_TELL_MOVED).apply()
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Setup Sync: couldn't carry on from the earlier version yet")
         }
+    }
+
+    /**
+     * Someone who syncs on their other devices signed in to Nuvio here: this device joins, and then asks what to do with
+     * its own setup if it has one. Only where Setup Sync was never on or answered: one that was removed, or turned off,
+     * stays out.
+     */
+    private suspend fun joinByItself(vault: SetupVault) {
+        if (!needsAsking() || store.all.keys.any { it.startsWith(KEY_DECLINED + "vault_") }) return
+        com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
+        com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+        vault.joinByLogin()
     }
 
     /** From now on the choices made for our server count, not the ones from before. */

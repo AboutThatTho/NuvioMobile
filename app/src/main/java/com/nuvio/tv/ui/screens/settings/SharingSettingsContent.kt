@@ -73,7 +73,6 @@ internal fun SharingSettingsContent(
     val drive by live.cloudSync.connection.collectAsStateWithLifecycle()
     val vault = live.cloudSync.vault
     val vaultErasedAt = vault?.erasedAt?.collectAsStateWithLifecycle()?.value
-    val noCode = vault?.hasCode?.collectAsStateWithLifecycle()?.value == false
     var vaultPage by remember { mutableStateOf<String?>(null) }
     val liveSettings by live.settings.collectAsStateWithLifecycle()
     val primary = active == 1
@@ -281,7 +280,6 @@ internal fun SharingSettingsContent(
                                         item(key = "vault_devices") {
                                             SettingsActionRow(context.getString(R.string.setup_vault_devices), context.getString(R.string.setup_vault_devices_note), onClick = { vaultPage = "devices" }, modifier = indent)
                                         }
-                                        if (noCode) item(key = "vault_no_code") { SettingsNote(context.getString(R.string.setup_vault_no_code), indent, SettingsNoteTone.Warning) }
                                         item(key = "vault_code") {
                                             SettingsActionRow(context.getString(R.string.setup_vault_code), context.getString(R.string.setup_vault_code_note), onClick = { vaultPage = "code" }, modifier = indent)
                                         }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Minden eszközödön ugyanolyannak tartja a Nuvio beállításait. Mentés előtt ezen az eszközön titkosítja őket, és csak a saját eszközeid tudják megnyitni. Senki más nem olvashatja el, még mi sem.</string>
+    <string name="setup_vault_about">Minden eszközödön ugyanolyannak tartja a Nuvio beállításait. Mentés előtt titkosítja őket, és csak a Nuvio-fiókod tudja megnyitni.</string>
     <string name="setup_vault_needs_nuvio">Először jelentkezz be a Nuvióba. Ez alapján találjuk meg a mentett beállításaidat.</string>
     <string name="setup_vault_join_title">Eszköz jóváhagyása</string>
-    <string name="setup_vault_join_body">Egy már szinkronizáló eszközön nyisd meg a következőt: Beállítások, majd „%1$s”, és válaszd ezt: %2$s.</string>
+    <string name="setup_vault_join_body">Nyisd meg az alkalmazás legújabb verzióját egy már szinkronizáló eszközön, és ez magától csatlakozik.</string>
     <string name="setup_vault_compare">Ellenőrizd, hogy mindkét eszköz ezt a számot mutatja-e, majd erősítsd meg mindkettőn.</string>
     <string name="setup_vault_match">Egyeznek</string>
     <string name="setup_vault_no_match">Nem egyeznek</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Kapcsold be a szinkronizálást az új eszközön. Itt megjelenik egy összehasonlítandó szám.</string>
     <string name="setup_vault_added">Az új eszközöd most már meg tudja nyitni a beállításaidat.</string>
     <string name="setup_vault_code">Helyreállítási kód</string>
-    <string name="setup_vault_code_note">Megnyitja a mentett beállításokat, ha minden eszközödet elveszíted</string>
-    <string name="setup_vault_code_new_body">A helyreállítási kód megnyitja a mentett beállításokat, ha minden eszközödet elveszíted. Új kód készítésekor a régi már nem működik.</string>
+    <string name="setup_vault_code_note">Megnyitja a mentett beállításokat, ha a Nuvio-fiókod nem tudja</string>
+    <string name="setup_vault_code_new_body">Új kód készítésekor a régi már nem működik.</string>
     <string name="setup_vault_code_show">Új kód megjelenítése</string>
     <string name="setup_vault_code_body">Írd le, és tartsd biztonságos helyen. Többször nem jelenik meg, és nem tudjuk visszaállítani neked.</string>
     <string name="setup_vault_code_saved">Leírtam</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">A mentett másolat törlődik, és a szinkronizálás minden eszközödön kikapcsol. Minden eszköz megtartja a saját beállításait.</string>
     <string name="setup_vault_account">A Nuvio-fiók, amellyel a beállításaid el vannak mentve</string>
     <string name="setup_vault_moved_title">A beállításaid mostantól titkosítva vannak</string>
-    <string name="setup_vault_moved_body">A beállításaid új helyre kerülnek, titkosítva, hogy csak a saját eszközeid nyithassák meg. Ments el egy helyreállítási kódot arra az esetre, ha mindet elveszítenéd.</string>
+    <string name="setup_vault_moved_body">A beállításaid új helyre kerülnek, titkosítva, hogy csak a Nuvio-fiókod nyithassa meg.</string>
     <string name="setup_vault_devices">Eszközeid</string>
     <string name="setup_vault_devices_note">Nézd meg, mely eszközök szinkronizálnak, és távolítsd el az elveszettet</string>
     <string name="setup_vault_devices_body">Ez az eszköz: %1$s. Válassz egy másikat az eltávolításhoz.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, hozzáadva: %2$s</string>
     <string name="setup_vault_remove">Eszköz eltávolítása</string>
     <string name="setup_vault_remove_title">Eltávolítod ezt: %1$s?</string>
-    <string name="setup_vault_remove_body">Többé nem tudja megnyitni a mentett beállításaidat. Ami már rajta van, ott marad, ezért változtasd meg azokat a belépési adatokat, amelyek miatt aggódsz. A helyreállítási kódod érvényét veszti, ezért utána ments egy újat.</string>
+    <string name="setup_vault_remove_body">Többé nem tudja megnyitni a mentett beállításaidat. Ami már rajta van, ott marad, ezért változtasd meg azokat a belépési adatokat, amelyek miatt aggódsz. A helyreállítási kódod érvényét veszti, ezért utána ments egy újat. Ha elvesztetted, a Nuvio-jelszavadat is változtasd meg.</string>
     <string name="setup_vault_remove_done">%1$s többé nem tudja megnyitni a mentett beállításaidat. Ments új helyreállítási kódot, mert a régi már nem működik.</string>
-    <string name="setup_vault_no_code">Nincs helyreállítási kódod. Ha minden eszközödet elveszíted, senki sem tudja megnyitni a mentett beállításaidat, mi sem.</string>
     <string name="setup_vault_approve_again">Ezt az eszközt újra jóvá kell hagyni. Kapcsold be a szinkronizálást, majd hagyd jóvá egy már szinkronizáló eszközről.</string>
 </resources>

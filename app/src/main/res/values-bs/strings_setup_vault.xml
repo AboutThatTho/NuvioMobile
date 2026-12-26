@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Održava Vaše Nuvio postavke istim na svim uređajima. Šifriraju se na ovom uređaju prije spremanja i mogu ih otvoriti samo Vaši uređaji. Niko drugi ih ne može pročitati, pa ni mi.</string>
+    <string name="setup_vault_about">Održava Vaše Nuvio postavke istim na svim uređajima. Šifriraju se prije spremanja i može ih otvoriti samo Vaš Nuvio račun.</string>
     <string name="setup_vault_needs_nuvio">Prvo se prijavite u Nuvio. Tako se pronalaze Vaše sačuvane postavke.</string>
     <string name="setup_vault_join_title">Odobri ovaj uređaj</string>
-    <string name="setup_vault_join_body">Na uređaju koji se već sinhronizira otvorite Postavke, zatim „%1$s” i odaberite %2$s.</string>
+    <string name="setup_vault_join_body">Otvorite najnoviju verziju aplikacije na uređaju koji se već sinhronizira i ovaj će se sam pridružiti.</string>
     <string name="setup_vault_compare">Provjerite da li oba uređaja prikazuju ovaj broj, pa potvrdite na oba.</string>
     <string name="setup_vault_match">Podudaraju se</string>
     <string name="setup_vault_no_match">Ne podudaraju se</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">Uključite sinhronizaciju na novom uređaju. Ovdje će se pojaviti broj za poređenje.</string>
     <string name="setup_vault_added">Vaš novi uređaj sada može otvoriti Vaše postavke.</string>
     <string name="setup_vault_code">Kod za oporavak</string>
-    <string name="setup_vault_code_note">Otvara sačuvane postavke ako izgubite sve uređaje</string>
-    <string name="setup_vault_code_new_body">Kod za oporavak otvara sačuvane postavke ako izgubite sve uređaje. Kada napravite novi, stari prestaje raditi.</string>
+    <string name="setup_vault_code_note">Otvara sačuvane postavke ako Vaš Nuvio račun ne može</string>
+    <string name="setup_vault_code_new_body">Kada napravite novi, stari prestaje raditi.</string>
     <string name="setup_vault_code_show">Prikaži novi kod</string>
     <string name="setup_vault_code_body">Zapišite ga i čuvajte na sigurnom. Neće se ponovo prikazati i ne možemo ga vratiti umjesto Vas.</string>
     <string name="setup_vault_code_saved">Zapisano je</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">Sačuvana kopija se briše, a sinhronizacija se isključuje na svim Vašim uređajima. Svaki uređaj zadržava svoje postavke.</string>
     <string name="setup_vault_account">Nuvio račun s kojim su sačuvane Vaše postavke</string>
     <string name="setup_vault_moved_title">Vaše postavke su sada šifrirane</string>
-    <string name="setup_vault_moved_body">Postavke se čuvaju na novom mjestu, šifrirane tako da ih mogu otvoriti samo Vaši uređaji. Sačuvajte kod za oporavak za slučaj da ih sve izgubite.</string>
+    <string name="setup_vault_moved_body">Postavke se čuvaju na novom mjestu, šifrirane tako da ih može otvoriti samo Vaš Nuvio račun.</string>
     <string name="setup_vault_devices">Vaši uređaji</string>
     <string name="setup_vault_devices_note">Pogledajte koji se uređaji sinhroniziraju i uklonite onaj koji ste izgubili</string>
     <string name="setup_vault_devices_body">Ovaj uređaj je %1$s. Odaberite drugi da ga uklonite.</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s, dodano %2$s</string>
     <string name="setup_vault_remove">Ukloni uređaj</string>
     <string name="setup_vault_remove_title">Ukloniti %1$s?</string>
-    <string name="setup_vault_remove_body">Više neće moći otvoriti Vaše sačuvane postavke. Ono što je već na njemu ostaje tamo, pa promijenite prijave zbog kojih brinete. Kod za oporavak prestaje raditi, pa zatim sačuvajte novi.</string>
+    <string name="setup_vault_remove_body">Više neće moći otvoriti Vaše sačuvane postavke. Ono što je već na njemu ostaje tamo, pa promijenite prijave zbog kojih brinete. Kod za oporavak prestaje raditi, pa zatim sačuvajte novi. Ako ste ga izgubili, promijenite i Nuvio lozinku.</string>
     <string name="setup_vault_remove_done">%1$s više ne može otvoriti Vaše sačuvane postavke. Sačuvajte novi kod za oporavak, jer stari više ne radi.</string>
-    <string name="setup_vault_no_code">Nemate kod za oporavak. Ako izgubite sve uređaje, niko neće moći otvoriti Vaše sačuvane postavke, pa ni mi.</string>
     <string name="setup_vault_approve_again">Ovaj uređaj se mora ponovo odobriti. Uključite sinhronizaciju, pa ga odobrite s uređaja koji se već sinhronizira.</string>
 </resources>

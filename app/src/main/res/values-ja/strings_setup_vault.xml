@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">すべてのデバイスで Nuvio の設定を同じに保ちます。保存前にこのデバイスで暗号化され、開けるのはあなたのデバイスだけです。私たちを含め、ほかの誰も読めません。</string>
+    <string name="setup_vault_about">すべてのデバイスで Nuvio の設定を同じに保ちます。保存前に暗号化され、開けるのはあなたの Nuvio アカウントだけです。</string>
     <string name="setup_vault_needs_nuvio">先に Nuvio にログインしてください。保存した設定を見つけるために使います。</string>
     <string name="setup_vault_join_title">このデバイスを承認</string>
-    <string name="setup_vault_join_body">すでに同期しているデバイスで「設定」を開き、「%1$s」から「%2$s」を選んでください。</string>
+    <string name="setup_vault_join_body">すでに同期しているデバイスで最新版のアプリを開くと、このデバイスは自動で参加します。</string>
     <string name="setup_vault_compare">両方のデバイスに同じ番号が表示されていることを確認し、両方で承認してください。</string>
     <string name="setup_vault_match">一致しています</string>
     <string name="setup_vault_no_match">一致していません</string>
@@ -19,8 +19,8 @@
     <string name="setup_vault_looking">新しいデバイスで設定の同期をオンにしてください。照合する番号がここに表示されます。</string>
     <string name="setup_vault_added">新しいデバイスで設定を開けるようになりました。</string>
     <string name="setup_vault_code">復元コード</string>
-    <string name="setup_vault_code_note">すべてのデバイスを失くしたときに保存した設定を開きます</string>
-    <string name="setup_vault_code_new_body">復元コードがあれば、すべてのデバイスを失くしても保存した設定を開けます。新しいコードを作ると、古いコードは使えなくなります。</string>
+    <string name="setup_vault_code_note">Nuvio アカウントで開けないときに、保存した設定を開きます</string>
+    <string name="setup_vault_code_new_body">新しいコードを作ると、古いコードは使えなくなります。</string>
     <string name="setup_vault_code_show">新しいコードを表示</string>
     <string name="setup_vault_code_body">書き留めて安全に保管してください。再表示はされず、私たちにも復元できません。</string>
     <string name="setup_vault_code_saved">書き留めました</string>
@@ -32,7 +32,7 @@
     <string name="setup_vault_delete_body">保存したコピーが削除され、すべてのデバイスで同期がオフになります。各デバイスの設定は残ります。</string>
     <string name="setup_vault_account">設定の保存に使っている Nuvio アカウント</string>
     <string name="setup_vault_moved_title">設定が暗号化されました</string>
-    <string name="setup_vault_moved_body">設定は新しい場所に保存され、あなたのデバイスだけが開けるように暗号化されています。すべて失くしたときのために復元コードを保管してください。</string>
+    <string name="setup_vault_moved_body">設定は新しい場所に保存され、あなたの Nuvio アカウントだけが開けるように暗号化されています。</string>
     <string name="setup_vault_devices">あなたのデバイス</string>
     <string name="setup_vault_devices_note">同期しているデバイスを確認し、なくしたデバイスを削除します</string>
     <string name="setup_vault_devices_body">このデバイスは%1$sです。削除するには別のデバイスを選んでください。</string>
@@ -40,8 +40,7 @@
     <string name="setup_vault_devices_added">%1$s（%2$sに追加）</string>
     <string name="setup_vault_remove">デバイスを削除</string>
     <string name="setup_vault_remove_title">%1$sを削除しますか？</string>
-    <string name="setup_vault_remove_body">このデバイスでは保存した設定を開けなくなります。すでに入っている内容は残るため、心配なログイン情報は変更してください。復元コードは使えなくなるので、このあと新しいコードを保存してください。</string>
+    <string name="setup_vault_remove_body">このデバイスでは保存した設定を開けなくなります。すでに入っている内容は残るため、心配なログイン情報は変更してください。復元コードは使えなくなるので、このあと新しいコードを保存してください。なくした場合は、Nuvio のパスワードも変更してください。</string>
     <string name="setup_vault_remove_done">%1$sでは保存した設定を開けなくなりました。古い復元コードは使えないため、新しいコードを保存してください。</string>
-    <string name="setup_vault_no_code">復元コードがありません。すべてのデバイスをなくすと、私たちを含め誰も保存した設定を開けません。</string>
     <string name="setup_vault_approve_again">このデバイスはもう一度承認が必要です。同期をオンにして、すでに同期しているデバイスから承認してください。</string>
 </resources>
