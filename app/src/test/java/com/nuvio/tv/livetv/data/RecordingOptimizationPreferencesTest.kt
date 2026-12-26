@@ -157,6 +157,7 @@ class RecordingOptimizationPreferencesTest {
 
     @Test fun `selective sync cannot put compression in Behavior Look or settings only uploads`() {
         fun parts(behavior: Boolean, look: Boolean): SyncParts = SyncParts(mockk<SharedPreferences> {
+            every { contains(any()) } returns false
             every { getBoolean(any(), any()) } answers {
                 when (firstArg<String>()) {
                     "sync_part_BEHAVIOR" -> behavior

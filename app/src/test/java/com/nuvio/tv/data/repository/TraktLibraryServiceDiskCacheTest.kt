@@ -312,14 +312,17 @@ class TraktLibraryServiceDiskCacheTest {
     @Test
     fun `disconnect clears memory state and the stored snapshot for the profile`() = runBlocking {
         val store = newStore()
+        // Disconnecting signs out of Trakt first, so watching the library afterwards has nothing to fetch.
+        var signedIn = true
         val service = createService(
             store = store,
-            watchlistShows = { Response.success(listOf(showItem("tt0000001", "Show"))) }
+            watchlistShows = { check(signedIn); Response.success(listOf(showItem("tt0000001", "Show"))) }
         )
 
         waitUntil { store.read(1) != null }
         assertNotNull(store.read(1))
 
+        signedIn = false
         service.clearCurrentProfile()
 
         assertNull(store.read(1))
