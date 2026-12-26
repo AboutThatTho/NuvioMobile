@@ -51,7 +51,7 @@ object QuestNative {
     /** Somebody from the party in a seat: [seat] -1 is a spot that isn't one; [pose] -1 lets the seat decide, 1 is on the floor. */
     @JvmStatic external fun guest(slot: Int, on: Boolean, seat: Int, x: Float, y: Float, z: Float, r: Float, g: Float, b: Float, style: Int, pose: Int)
     @JvmStatic external fun guestTag(slot: Int, picture: Bitmap)
-    @JvmStatic external fun guestWave(slot: Int, arm: Boolean)
+    @JvmStatic external fun guestSays(slot: Int, wave: Boolean, seconds: Float)
     @JvmStatic external fun guestBusy(slot: Int, on: Boolean)
     @JvmStatic external fun names(mode: Int)
 

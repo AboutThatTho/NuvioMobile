@@ -550,8 +550,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val p = party.party
         text(c, s(R.string.quest_party_code), 40f, 136f, 25f, GREY)
         text(c, p?.let { formatPartyCode(it.code) } ?: "ABC 234", 40f, 186f, 56f, WHITE, true)
-        text(c, s(R.string.quest_party_code_note), 40f, 238f, 23f, GREY, width = 560f)
-        val shown = party.friends.take(6)
+        text(c, s(R.string.quest_party_code_note), 40f, 232f, 23f, GREY, width = 560f)
+        text(c, s(R.string.quest_party_code_note_2), 40f, 262f, 23f, GREY, width = 560f)
+        val shown = party.friends.take(if (party.lines.isEmpty()) 6 else 4)
         shown.forEachIndexed { i, f ->
             val r = RectF(620f, 112f + i * 72, 1172f, 112f + i * 72 + 64)
             fill(c, r, 32f, CARD)
@@ -561,13 +562,17 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             if (status != null) text(c, status, r.right - 24, r.centerY(), 23f, if (f.me) GREY else AMBER, false, Paint.Align.RIGHT, 220f)
         }
         text(c, s(R.string.quest_party_react), 40f, 306f, 25f, GREY)
-        QuestParty.EMOJI.entries.forEachIndexed { i, (key, emoji) ->
+        party.lines.toList().takeLast(((548 - shown.size * 72 - 112) / 36).coerceIn(1, 6)).forEachIndexed { i, (who, what) ->
+            text(c, "$who:  ${what.replace('\n', ' ')}", 632f, 112f + shown.size * 72 + 26 + i * 36, 24f, WHITE, width = 540f)
+        }
+        QuestParty.EMOJI.forEachIndexed { i, emoji ->
             val r = RectF(28f + i * 114, 330f, 28f + i * 114 + 104, 434f)
-            val over = t.spot(r) { party.react(key) }
+            val over = t.spot(r) { party.say(emoji) }
             fill(c, r, 24f, if (over) LIFTED else KEY)
             text(c, emoji, r.centerX(), r.centerY(), 54f, WHITE, false, Paint.Align.CENTER)
         }
-        text(c, s(R.string.quest_party_react_note), 40f, 470f, 22f, GREY, width = 560f)
+        t.button(c, RectF(28f, 450f, 588f, 526f), s(R.string.quest_party_say), size = 28f) { startSaying() }
+        text(c, party.note ?: s(R.string.quest_party_react_note), 40f, 554f, 22f, if (party.note != null) RED else GREY, width = 560f)
         val y = 584f
         t.button(c, RectF(28f, y, 398f, y + 150), pick(R.string.quest_party_names_on, R.string.quest_party_names_look, R.string.quest_off, at = room.names), note = s(R.string.quest_party_names), size = 28f) { room.names = (room.names + 1) % 3 }
         val go = p != null && !p.isWatchingHere
@@ -621,7 +626,19 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private var symbols = false
     private var closedFor: android.view.View? = null
 
+    /** Writing a message for the party, on the keyboard's own top line. */
+    private var saying: String? = null
+
+    private fun startSaying() {
+        saying = ""
+        typing = true
+        shift = true
+        symbols = false
+        keys.stale = true
+    }
+
     fun checkTyping() {
+        if (saying != null) return
         val box = runCatching { activity.editor() }.getOrNull()
         if (box == null) closedFor = null
         if (box != null && box === closedFor) return
@@ -638,6 +655,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     private fun closeKeys() {
         closedFor = lineFor
+        saying = null
         typing = false
         line = null
         lineFor = null
@@ -647,17 +665,20 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private fun connection(): InputConnection? = line ?: lineFor?.let { v -> runCatching { v.onCreateInputConnection(EditorInfo()) }.getOrNull()?.also { line = it } }
 
     private fun type(t: String) {
+        saying?.let { if (it.length < 200) saying = it + t; shift = false; return }
         if (connection()?.commitText(t, 1) != true) { line = null; connection()?.commitText(t, 1) }
         if (shift) shift = false
     }
 
     private fun erase() {
+        saying?.let { saying = it.dropLast(1); return }
         val c = connection() ?: return
         val chosen = runCatching { c.getSelectedText(0) }.getOrNull()
         if (!chosen.isNullOrEmpty()) c.commitText("", 1) else if (!c.deleteSurroundingText(1, 0)) line = null
     }
 
     private fun enter() {
+        saying?.let { party.say(it); closeKeys(); return }
         val info = EditorInfo()
         val c = lineFor?.let { v -> runCatching { v.onCreateInputConnection(info) }.getOrNull() } ?: return
         line = c
@@ -671,7 +692,16 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val gap = 10f
         val kw = (1400f - 56 - 10 * gap) / 11
         val kh = 94f
+        val message = saying
+        if (message != null && !symbols) { // The message takes the place of the numbers
+            fill(c, RectF(28f, 24f, 1372f, 24f + kh), 20f, CARD)
+            paint.typeface = medium; paint.textSize = 36f
+            var end = message
+            while (paint.measureText(end) > 1270f) end = end.drop(1)
+            text(c, message.ifEmpty { s(R.string.quest_party_say_hint) }.let { if (message.isEmpty()) it else "$end|" }, 60f, 24f + kh / 2, 36f, if (message.isEmpty()) GREY else WHITE, true)
+        }
         rows.forEachIndexed { row, chars ->
+            if (row == 0 && message != null && !symbols) return@forEachIndexed
             val from = 28f + (11 - chars.length) * (kw + gap) / 2 * (if (row == 0) 0f else 1f)
             chars.forEachIndexed { i, ch ->
                 val t = if (shift) ch.uppercase() else ch.toString()
@@ -686,7 +716,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         key(430f, s(R.string.quest_key_space)) { type(" ") }
         key(180f, s(R.string.quest_key_delete)) { erase() }
         key(160f, s(R.string.quest_key_close)) { closeKeys() }
-        key(1400f - 28 - x, s(R.string.quest_key_done), true) { enter() }
+        key(1400f - 28 - x, s(if (saying != null) R.string.quest_party_send else R.string.quest_key_done), true) { enter() }
     }
 
     private companion object {

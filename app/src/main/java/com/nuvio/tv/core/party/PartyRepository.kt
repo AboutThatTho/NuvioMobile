@@ -73,12 +73,18 @@ class PartyRepository @Inject constructor(
     private val _events = MutableSharedFlow<PartyEvent>(extraBufferCapacity = 16)
     val events: SharedFlow<PartyEvent> = _events.asSharedFlow()
 
-    /** Where the friends in VR sit, and their reactions (`quest/QuestParty.kt`). */
+    /** For the VR theater (`quest/QuestParty.kt`): where the friends in VR sit, and the chat's messages from any app. */
     private val _vr = MutableSharedFlow<JsonObject>(extraBufferCapacity = 16)
     val vr: SharedFlow<JsonObject> = _vr.asSharedFlow()
 
     fun sendVr(payload: JsonObject) {
         scope.launch { runCatching { channel?.send("vr", payload) } }
+    }
+
+    /** False if it couldn't be sent. */
+    suspend fun sendChat(text: String): Boolean {
+        val party = _state.value.party ?: return false
+        return withContext(dispatcher) { runRemote { api.sendMessage(party.id, deviceId(), text.trim().take(500), java.util.UUID.randomUUID().toString().replace("-", "")) } != null }
     }
 
     private val _notices = MutableSharedFlow<PartyNotice>(extraBufferCapacity = 8)
@@ -387,7 +393,7 @@ class PartyRepository @Inject constructor(
                 val playback = payload["playback"]?.takeIf { it !is JsonNull }?.let { decode(it, PartyPlayback.serializer()) }
                 applyMedia(media, playback)
             }
-            "vr" -> _vr.tryEmit(payload)
+            "vr", "chat" -> _vr.tryEmit(payload)
             "stream" -> {
                 if (party.isHost || payload.string("member_id") != party.hostMemberId) return
                 _sharedStream.value = payload["stream"]

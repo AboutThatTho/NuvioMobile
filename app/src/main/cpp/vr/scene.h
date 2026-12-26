@@ -26,7 +26,7 @@ struct Room{
 // A flat tablet floating by the viewer; its picture comes from the app.
 struct Tablet{M4 m;float w=1,h=1;GLuint tex=0;int tw=0,th=0;bool show=false;float a=0;};
 // Somebody from the watch party, and the plate with their name.
-struct Guest{bool on=false;int seat=-1,pose=0,style=0;V3 at,col{.5f,.5f,.5f};GLuint vao=0,vbo=0,ibo=0,tag=0;int n=0,tw=0,th=0;V3 neck,shoulder;float a=0,yaw=0,pitch=0,tagA=0,wave=-9,shownAt=-9,glance=-9;bool browsing=false;};
+struct Guest{bool on=false;int seat=-1,pose=0,style=0;V3 at,col{.5f,.5f,.5f};GLuint vao=0,vbo=0,ibo=0,tag=0;int n=0,tw=0,th=0;V3 neck,shoulder;float a=0,yaw=0,pitch=0,tagA=0,wave=-9,shownTo=-9,glance=-9;bool browsing=false;};
 struct Ray{V3 o,d;float t=1.5f;bool hit=false,onScreen=false;V3 nx{1,0,0},ny{0,1,0};};
 
 struct Scene{
@@ -53,7 +53,7 @@ struct Scene{
   void setTablet(int i,int w,int h,const void*rgba,bool full);
   void setGuest(int i,bool on,int seat,V3 at,V3 col,int style,int pose=-1);
   void setTag(int i,int w,int h,const void*rgba);
-  void wave(int i,bool arm=true){if(i>=0&&i<GUESTS){if(arm)guest[i].wave=T;guest[i].shownAt=T;}}
+  void wave(int i,bool arm=true,float sec=4.2f){if(i>=0&&i<GUESTS){if(arm)guest[i].wave=T;guest[i].shownTo=T+sec;}} // a wave, or something said: the plate shows
   void picturePrepared();                                         // picT changed: measure its light
   void step(float dt);
   void view(const M4&PV0,V3 eye,int ei,float px);

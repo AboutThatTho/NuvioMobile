@@ -8,6 +8,7 @@ tap 0 0.62 0.06; shot 12-party-page 3
 look 1.25 -0.05; shot 13-left 4
 look -1.25 -0.05; shot 14-right 4
 tap 0 0.07 0.42; shot 15-wave 1
+tap 0 0.25 0.54; shot 15b-say 2; tap 2 0.45 0.50; tap 2 0.27 0.31; do_ tap 2 0.95 0.88; shot 15c-said 2
 look 0.06 -0.24
 tap 0 0.35 0.06; shot 16-picture 3
 tap 0 0.95 0.66; shot 17-bright 6

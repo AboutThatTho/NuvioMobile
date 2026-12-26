@@ -39,7 +39,9 @@ import kotlin.math.pow
 /**
  * The watch party in the theater. The party itself is the launcher's own ([PartyRepository]), so friends join from any
  * Nuvio app. Here each of them gets a figure in a seat near the viewer, with their name over it. Friends who are in VR
- * too say which seat they took and send reactions, over the party's own channel (`vr`; other apps pass it by).
+ * too say which seat they took, over the party's own channel (`vr`; other apps pass it by). Everything else is what every
+ * Nuvio app with watch parties already does: what they type in the party's chat is said over their seat, and the
+ * viewer's own reactions and messages go to that chat.
  */
 class QuestParty(private val context: Context, private val scope: CoroutineScope, private val room: QuestRoom, private val repository: PartyRepository) {
     class Friend(val id: String, val name: String, val picture: String?, val color: String?, val status: PartyMemberStatus?, val behindMs: Long?, val host: Boolean, val me: Boolean) {
@@ -60,7 +62,9 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
 
     private val placed = LinkedHashMap<String, Place>()
     private val seatsInVr = HashMap<String, Where>()
-    private val reactions = HashMap<String, String>()
+    private val saying = HashMap<String, String>()
+    /** The latest of the chat, oldest first: who and what. */
+    val lines = ArrayDeque<Pair<String, String>>()
     private val pictures = HashMap<String, Bitmap>()
     private val asked = HashSet<String>()
     private var told: Job? = null
@@ -86,9 +90,9 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
                     val at = p!!.presence[m.id]
                     Friend(m.id, m.displayName, m.avatarUrl, m.avatarColor, at?.status, at?.behindMs, m.id == p.hostMemberId, m.id == p.memberId)
                 }
-                if (p == null) { seatsInVr.clear(); reactions.clear() }
+                if (p == null) { seatsInVr.clear(); saying.clear(); lines.clear() }
                 seat()
-                if (p != null && friends.map { it.id to it.here } != before) tell(null, 1200)
+                if (p != null && friends.map { it.id to it.here } != before) tell(1200)
                 onChange?.invoke()
             }
         }
@@ -100,25 +104,26 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
     private fun JsonObject.text(key: String) = (get(key) as? JsonPrimitive)?.contentOrNull
 
     private fun heard(o: JsonObject) {
-        val id = o.text("member_id") ?: return
-        if (friends.none { it.id == id && !it.me }) return
+        val body = o.text("body")
+        // Someone on a TV may chat from their phone, under a name of its own in the party.
+        val who = friends.firstOrNull { it.id == o.text("member_id") } ?: friends.firstOrNull { body != null && it.name == o.text("name") } ?: return
+        if (who.me) return
+        val id = who.id
+        if (body != null) { said(who, body); return }
         val place = o.text("place")
         val seat = (o["seat"] as? JsonPrimitive)?.intOrNull
         if (place != null && seat != null && room.places.any { it.key == place && seat in it.seats.indices }) seatsInVr[id] = Where(place, seat)
-        o.text("react")?.takeIf { it in REACTIONS }?.let { show(id, it) }
         seat()
     }
 
     /** Tells the others in VR where the viewer sits, after a moment, so that a walk along a row is told once. */
-    private fun tell(react: String?, after: Long) {
+    private fun tell(after: Long) {
         val p = party ?: return
         val o = buildJsonObject {
             put("member_id", p.memberId)
             put("place", room.place.key)
             put("seat", room.seat)
-            react?.let { put("react", it) }
         }
-        if (react != null) { repository.sendVr(o); return }
         told?.cancel()
         told = scope.launch { delay(after); repository.sendVr(o) }
     }
@@ -127,21 +132,32 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
     fun moved(newPlace: Boolean) {
         if (newPlace) placed.values.forEach { it.seat = -2 }
         seat()
-        tell(null, 1200)
+        tell(1200)
     }
 
-    fun react(what: String) {
-        if (pretend) friends.firstOrNull()?.let { show(it.id, what) }
-        tell(what, 0)
+    /** Into the party's chat; a single emoji is a reaction. */
+    fun say(text: String) {
+        val body = text.trim().ifEmpty { return }
+        if (pretend) { friends.firstOrNull()?.let { said(it, body) }; return }
+        remember(friends.firstOrNull { it.me }?.name.orEmpty(), body)
+        scope.launch { if (!repository.sendChat(body)) { note = context.getString(R.string.quest_party_not_sent); onChange?.invoke() } }
     }
 
-    private fun show(id: String, what: String) {
-        reactions[id] = what
-        placed[id]?.let { if (what == WAVE) QuestNative.guestWave(it.slot, true) else QuestNative.guestWave(it.slot, false) }
+    private fun remember(who: String, body: String) {
+        note = null
+        lines.addLast(who to body)
+        while (lines.size > 6) lines.removeFirst()
+        onChange?.invoke()
+    }
+
+    private fun said(who: Friend, body: String) {
+        remember(who.name, body)
+        saying[who.id] = body
+        placed[who.id]?.let { QuestNative.guestSays(it.slot, body == WAVE, if (body in EMOJI) 4.2f else 9f) }
         seat()
         scope.launch {
-            delay(4200)
-            if (reactions[id] == what) { reactions.remove(id); seat() }
+            delay(if (body in EMOJI) 4200 else 9000)
+            if (saying[who.id] === body) { saying.remove(who.id); seat() }
         }
     }
 
@@ -247,8 +263,8 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
 
     private fun tag(p: Place, f: Friend) {
         val status = statusOf(f)
-        val react = reactions[f.id]
-        val key = "${f.name}|$status|$react|${f.host}|${f.picture}"
+        val says = saying[f.id]
+        val key = "${f.name}|$status|$says|${f.host}|${f.picture}"
         if (key == p.tag) return
         p.tag = key
         val b = Bitmap.createBitmap(TAG_W, TAG_H, Bitmap.Config.ARGB_8888)
@@ -276,11 +292,23 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
             c.drawText(status, r.left + 96, r.top + 68 - (paint.ascent() + paint.descent()) / 2, paint)
         }
         if (f.host) { paint.color = 0xFFF0B45A.toInt(); c.drawCircle(r.right - 32, r.centerY(), 9f, paint) }
-        if (react != null) {
+        if (says in EMOJI) {
             paint.color = Color.WHITE
             paint.textAlign = Paint.Align.CENTER
             paint.textSize = 112f
-            c.drawText(EMOJI.getValue(react), TAG_W / 2f, 72f - (paint.ascent() + paint.descent()) / 2, paint)
+            c.drawText(says!!, TAG_W / 2f, 72f - (paint.ascent() + paint.descent()) / 2, paint)
+        } else if (says != null) {
+            val ink = android.text.TextPaint(paint).apply { color = 0xFF17141D.toInt(); textSize = 34f; textAlign = Paint.Align.LEFT; typeface = medium }
+            val text = android.text.StaticLayout.Builder.obtain(says, 0, says.length, ink, TAG_W - 80).setMaxLines(3).setEllipsize(android.text.TextUtils.TruncateAt.END).setIncludePad(false).build()
+            var widest = 0f
+            for (i in 0 until text.lineCount) widest = maxOf(widest, text.getLineWidth(i))
+            val top = TAG_H - 96f - 12 - text.height - 24
+            paint.color = 0xF5F3EDE2.toInt()
+            c.drawRoundRect(RectF(TAG_W / 2f - widest / 2 - 28, top, TAG_W / 2f + widest / 2 + 28, top + text.height + 24), 26f, 26f, paint)
+            c.save()
+            c.translate(TAG_W / 2f - widest / 2, top + 12)
+            text.draw(c)
+            c.restore()
         }
         QuestNative.guestTag(p.slot, b)
         b.recycle()
@@ -308,11 +336,10 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
 
     companion object {
         const val SLOTS = 9
-        const val WAVE = "wave"
+        const val WAVE = "\uD83D\uDC4B"
         private const val TAG_W = 640
         private const val TAG_H = 240
-        val EMOJI = linkedMapOf(WAVE to "\uD83D\uDC4B", "laugh" to "\uD83D\uDE02", "love" to "\u2764\uFE0F", "wow" to "\uD83D\uDE2E", "clap" to "\uD83D\uDC4F")
-        val REACTIONS = EMOJI.keys
+        val EMOJI = listOf(WAVE, "\uD83D\uDE02", "\u2764\uFE0F", "\uD83D\uDE2E", "\uD83D\uDC4F")
         private val COLORS = intArrayOf(0xFFE0564A.toInt(), 0xFF4A8FE0.toInt(), 0xFFE0A83A.toInt(), 0xFF4FB477.toInt(), 0xFFA766D6.toInt(), 0xFF35B3B8.toInt(), 0xFFE07AA8.toInt())
     }
 }

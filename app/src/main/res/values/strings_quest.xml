@@ -85,10 +85,11 @@
     <string name="quest_party_start" translatable="false">Start a party with this film</string>
     <string name="quest_party_start_note" translatable="false">To start a party of your own, play a film first.</string>
     <string name="quest_party_code" translatable="false">Party code</string>
-    <string name="quest_party_code_note" translatable="false">Friends enter it in Watch Party on any Nuvio app.</string>
+    <string name="quest_party_code_note" translatable="false">Friends enter it under Watch Party in their own</string>
+    <string name="quest_party_code_note_2" translatable="false">Nuvio app: TV, phone, tablet or computer.</string>
     <string name="quest_party_you" translatable="false">You</string>
     <string name="quest_party_react" translatable="false">React</string>
-    <string name="quest_party_react_note" translatable="false">Friends in VR see these over your seat.</string>
+    <string name="quest_party_react_note" translatable="false">Everyone gets these in the party chat.</string>
     <string name="quest_party_names" translatable="false">Names over seats</string>
     <string name="quest_party_names_on" translatable="false">Always</string>
     <string name="quest_party_names_look" translatable="false">When I look</string>
@@ -99,4 +100,8 @@
     <string name="quest_party_browsing" translatable="false">Not in the film yet</string>
     <string name="quest_party_loading" translatable="false">Loading</string>
     <string name="quest_party_behind" translatable="false">%1$s behind</string>
+    <string name="quest_party_say" translatable="false">Say something</string>
+    <string name="quest_party_say_hint" translatable="false">Your message to the party</string>
+    <string name="quest_party_send" translatable="false">Send</string>
+    <string name="quest_party_not_sent" translatable="false">Your message couldn\'t be sent.</string>
 </resources>

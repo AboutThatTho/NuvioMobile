@@ -84,6 +84,16 @@ class PartyApi @Inject constructor(
             put("p_member_id", memberId)
         })
 
+    /** A line in the party's chat, the one Nuvio's phone apps show; the server passes it on to everybody. */
+    internal suspend fun sendMessage(partyId: String, deviceId: String, body: String, clientId: String) {
+        postgrest.rpc("watch_party_send_message", buildJsonObject {
+            put("p_party_id", partyId)
+            put("p_device_id", deviceId)
+            put("p_body", body)
+            put("p_client_id", clientId)
+        })
+    }
+
     internal suspend fun clock(): Long =
         postgrest.rpc("watch_party_clock").data.trim().toLong()
 

@@ -292,6 +292,6 @@ JN(void,guest)(JNIEnv*,jclass,jint i,jboolean on,jint seat,jfloat x,jfloat y,jfl
 JN(void,guestTag)(JNIEnv*e,jclass,jint i,jobject bmp){
   if(!V)return;AndroidBitmapInfo in;void*p=nullptr;if(AndroidBitmap_getInfo(e,bmp,&in)<0||AndroidBitmap_lockPixels(e,bmp,&p)<0)return;auto b=std::make_shared<std::vector<uint8_t>>(in.width*in.height*4);
   for(uint32_t y=0;y<in.height;y++)memcpy(&(*b)[y*in.width*4],(uint8_t*)p+y*in.stride,in.width*4);AndroidBitmap_unlockPixels(e,bmp);int W=in.width,H=in.height;V->post([=]{V->s.setTag(i,W,H,b->data());});}
-JN(void,guestWave)(JNIEnv*,jclass,jint i,jboolean arm){if(V)V->post([=]{V->s.wave(i,arm);});}
+JN(void,guestSays)(JNIEnv*,jclass,jint i,jboolean arm,jfloat sec){if(V)V->post([=]{V->s.wave(i,arm,sec);});}
 JN(void,guestBusy)(JNIEnv*,jclass,jint i,jboolean on){if(V)V->post([=]{if(i>=0&&i<Scene::GUESTS)V->s.guest[i].browsing=on;});}
 JN(void,names)(JNIEnv*,jclass,jint m){if(V)V->post([=]{V->s.names=m;});}
