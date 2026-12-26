@@ -32,7 +32,8 @@ object QuestNative {
 
     fun frameArrived() { fresh = true }
 
-    @JvmStatic external fun start(activity: Activity)
+    /** [preview]: a folder to draw into when there is no headset (see `preview` in xr.cpp); null: a headset is needed. */
+    @JvmStatic external fun start(activity: Activity, preview: String?)
     @JvmStatic external fun stop()
     @JvmStatic external fun texture(which: Int, layers: Int, size: Int, rgba: ByteArray)
     @JvmStatic external fun seats(data: ByteArray)

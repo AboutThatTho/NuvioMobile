@@ -56,7 +56,7 @@ struct Vr{
   void drain(){std::vector<std::function<void()>> v;{std::lock_guard<std::mutex> l(mx);v.swap(q);}for(auto&f:v)f();}
   void say(int code,const char*t){jstring j=env->NewStringUTF(t);env->CallStaticVoidMethod(cls,mState,code,j);env->DeleteLocalRef(j);if(env->ExceptionCheck())env->ExceptionClear();}
   bool ck(XrResult r,const char*what){if(XR_SUCCEEDED(r))return true;LOGE("%s failed: %d",what,(int)r);return false;}
-  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();void initActions();void events();void frame();void input(XrTime t);void rumble(double now);void center(const M4&h,bool lieDown);void placeTablets();void picture();void loop();void shutdown();void applyFoveation();
+  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();void initActions();void events();void frame();void input(XrTime t);void rumble(double now);void center(const M4&h,bool lieDown);void placeTablets();void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
 };
 static Vr*V=nullptr;
 static double nowS(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
@@ -237,6 +237,16 @@ void Vr::shutdown(){
   if(ses){x.DestroySession(ses);ses=XR_NULL_HANDLE;}if(inst){x.DestroyInstance(inst);inst=XR_NULL_HANDLE;}
   if(dpy!=EGL_NO_DISPLAY){eglMakeCurrent(dpy,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT);if(pb)eglDestroySurface(dpy,pb);if(ctx)eglDestroyContext(dpy,ctx);}
 }
+// No headset: draws what one eye would see into a file now and then. For checking the app on an ordinary Android device.
+void Vr::preview(){
+  const int W=1280,H=800;GLuint f,rb[2];glGenFramebuffers(1,&f);glGenRenderbuffers(2,rb);glBindRenderbuffer(GL_RENDERBUFFER,rb[0]);glRenderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,W,H);glBindRenderbuffer(GL_RENDERBUFFER,rb[1]);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W,H);
+  glBindFramebuffer(GL_FRAMEBUFFER,f);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,rb[0]);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,rb[1]);glBindFramebuffer(GL_FRAMEBUFFER,0);
+  s.Q=1;placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
+  while(run){drain();s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();s.step((float)std::min(.1,t-last));last=t;
+    if(t-shot>1.0&&s.room){shot=t;glBindFramebuffer(GL_FRAMEBUFFER,f);glViewport(0,0,W,H);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);s.view(mul(persp(fy,W/(float)H,.05f,250),rigidInv(cam)),{cam.m[12],cam.m[13],cam.m[14]},0,H/2/tanf(fy/2));
+      glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";if(FILE*o=fopen(p.c_str(),"wb")){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
+    std::this_thread::sleep_for(std::chrono::milliseconds(30));}
+}
 void Vr::loop(){
   vm->AttachCurrentThread(
 #ifdef __ANDROID__
@@ -246,6 +256,7 @@ void Vr::loop(){
 #endif
   jmat=(jfloatArray)env->NewGlobalRef(env->NewFloatArray(16));
   bool ok=openLoader("libopenxr_loader_meta.so")||openLoader("libopenxr_loader.so");const char*why="VR didn't start: the headset's VR system wasn't found.";
+  if(!ok&&!shots.empty()){if(initGl())preview();else say(-1,"preview: no graphics");run=false;shutdown();vm->DetachCurrentThread();return;}
   if(ok){ok=initGl();why="VR didn't start: the graphics couldn't be set up.";}if(ok){ok=initSession();why="VR didn't start: the headset refused the session.";}
   if(!ok){run=false;say(-1,why);}
   else{initActions();say(4,"");s.Q=device.find("Quest 2")!=std::string::npos||device.find("Quest 3")!=std::string::npos||device.find("Pro")!=std::string::npos?2:1;applyFoveation();}
@@ -256,8 +267,8 @@ void Vr::loop(){
 // ---- what the app calls ----
 #define JN(r,n) extern "C" JNIEXPORT r JNICALL Java_com_nuvio_tv_quest_QuestNative_##n
 static std::vector<uint8_t> bytes(JNIEnv*e,jbyteArray a){jsize n=e->GetArrayLength(a);std::vector<uint8_t> v(n);e->GetByteArrayRegion(a,0,n,(jbyte*)v.data());return v;}
-JN(void,start)(JNIEnv*e,jclass c,jobject act){
-  if(V)return;V=new Vr;e->GetJavaVM(&V->vm);V->activity=e->NewGlobalRef(act);V->cls=(jclass)e->NewGlobalRef(c);
+JN(void,start)(JNIEnv*e,jclass c,jobject act,jstring dir){
+  if(V)return;V=new Vr;if(dir){const char*p=e->GetStringUTFChars(dir,nullptr);V->shots=p;e->ReleaseStringUTFChars(dir,p);}e->GetJavaVM(&V->vm);V->activity=e->NewGlobalRef(act);V->cls=(jclass)e->NewGlobalRef(c);
   V->mSurface=e->GetStaticMethodID(c,"onTexture","(III)V");V->mFrame=e->GetStaticMethodID(c,"nextFrame","([F)Z");V->mPointer=e->GetStaticMethodID(c,"onPointer","(IIFF)V");V->mButton=e->GetStaticMethodID(c,"onButton","(IIZ)V");V->mStick=e->GetStaticMethodID(c,"onStick","(IFF)V");V->mState=e->GetStaticMethodID(c,"onState","(ILjava/lang/String;)V");
   V->run=true;V->th=std::thread([]{V->loop();});
 }

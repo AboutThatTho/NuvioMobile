@@ -36,6 +36,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
     private var tablets: QuestTablets? = null
     private var room: QuestRoom? = null
     private var started = false
+    private var preview = false
 
     override fun attachBaseContext(newBase: Context) {
         // A TV's screen: 960 by 540, as the launcher expects of a 1080p TV.
@@ -69,11 +70,22 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         }
         giveFocus()
         QuestNative.listener = this
-        QuestNative.start(this)
+        // adb shell am start -n com.nuvio.vr/com.nuvio.tv.quest.QuestVrActivity --ez preview true (docs: src/main/cpp/vr/README.md)
+        preview = intent?.getBooleanExtra("preview", false) == true
+        QuestNative.start(this, if (preview) getExternalFilesDir(null)?.path else null)
         started = true
         val rooms = QuestRoom(this).also { room = it }
         tablets = QuestTablets(this, rooms)
         rooms.load()
+    }
+
+    /** A preview is driven from outside: `--es point "target,type,x,y"`, `--es press "hand,button"`, `--ei remote code`. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (!preview) return
+        intent.getStringExtra("point")?.split(',')?.let { pointer(it[0].toInt(), it[1].toInt(), it[2].toFloat(), it[3].toFloat()) }
+        intent.getStringExtra("press")?.split(',')?.let { button(it[0].toInt(), it[1].toInt(), true); button(it[0].toInt(), it[1].toInt(), false) }
+        intent.getIntExtra("remote", 0).takeIf { it != 0 }?.let(::key)
     }
 
     private fun openScreen() {
