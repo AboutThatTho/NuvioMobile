@@ -10,6 +10,9 @@ do_() { adb shell "echo '$*' > $R/do.new; chown \$(stat -c %u:%g $R) $R/do.new; 
 tap() { do_ tap "$1" "$2" "$3"; }
 adb wait-for-device; sleep 5; adb root; sleep 5; adb wait-for-device
 adb install -g NuvioVR.apk || { sleep 20; adb install -g NuvioVR.apk; }
+# The launcher's trailer finder runs a script engine that this emulator's translation of ARM code can't run: keep it off YouTube.
+printf '127.0.0.1 localhost\n' > hosts; for h in www.youtube.com youtube.com m.youtube.com youtubei.googleapis.com www.youtube-nocookie.com s.ytimg.com; do echo "127.0.0.1 $h" >> hosts; done
+adb push hosts /data/local/tmp/hosts; adb shell "chmod 644 /data/local/tmp/hosts; chcon u:object_r:system_file:s0 /data/local/tmp/hosts; mount -o bind /data/local/tmp/hosts /system/etc/hosts"
 adb logcat -c
 go --ez preview true
 shot 01-start 45
