@@ -141,7 +141,7 @@ class MobileNuTubeTest {
             NuvioTheme {
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                     Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).mobileSemanticTap()) {
-                        YouTubeScreen(onPlay = { played = it.videoId }, onPlayId = { _, _, _ -> }, viewModel = viewModel)
+                        YouTubeScreen(onPlay = { played = it.videoId }, onPlayId = { _, _, _ -> }, onDownloads = {}, viewModel = viewModel)
                     }
                 }
             }
@@ -248,7 +248,7 @@ class MobileNuTubeTest {
         look("channel", 1)
     }
 
-    @Test fun history() { show(YtUiState(tab = YtTab.HISTORY, grid = videos("Watched", 12))); look("history", 1) }
+    @Test fun history() { show(YtUiState(subTitle = "History", yours = com.nuvio.tv.youtube.YtYours.HISTORY, grid = videos("Watched", 12))); look("history", 1) }
 
     @Test fun `the Shorts page has two across`() { show(YtUiState(tab = YtTab.SHORTS, grid = shorts())); look("shorts", 0) }
 
@@ -256,7 +256,7 @@ class MobileNuTubeTest {
     fun `Back from a page returns to the same place`() {
         show(home())
         swipeUp(1500f)
-        val name = "Video 3"
+        val name = "Video 2"
         val before = compose.onNodeWithText(name, substring = true).getUnclippedBoundsInRoot().top
         val page = viewModel._state.value
         viewModel.backStack.addLast(YouTubeViewModel.Page(page, null, true))

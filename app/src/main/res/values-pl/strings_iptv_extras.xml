@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"Ten telewizor nie mógł odtworzyć tego wideo. Spróbuj innego źródła albo przełącz na MPV."</string>
+    <string name="player_error_decoder_message">"To urządzenie nie mogło odtworzyć tego wideo. Spróbuj innego źródła albo przełącz na MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Pokaż w profilach"</string>
     <string name="iptv_settings_show_on_profiles_value">"Pokaż w profilach: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Wszystkie"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Profile wyłączone tutaj nie dostają kanałów, On Demand ani Sports z %1$s. Sama playlista zostaje dla wszystkich"</string>
     <string name="iptv_backup_file">"Plik kopii zapasowej"</string>
     <string name="iptv_backup_file_summary">"Zapisz konfigurację do pliku albo przywróć ją"</string>
-    <string name="iptv_backup_file_description">"Kopia konfiguracji Live TV w jednym pliku .nptv: playlisty z danymi logowania, przewodniki, ulubione, grupy, Sports i ustawienia. Przydatne bez Setup Sync albo jako własna kopia."</string>
+    <string name="iptv_backup_file_description">Plik .nptv zawiera playlisty i ich dane logowania, przewodniki, ulubione, grupy i profile VPN, a także ustawienia launchera, Live TV, Sports, Odkrywaj, Music, nuTube i odtwarzania. Logowania do Music i nuTube, historia i pobrane pliki zostają na tym urządzeniu.</string>
     <string name="iptv_backup_with_phone">"Kopia lub przywracanie przez telefon"</string>
     <string name="iptv_backup_with_phone_description">"Zeskanuj kod, aby zapisać plik w telefonie albo odesłać plik"</string>
-    <string name="iptv_backup_save_on_tv">"Zapisz kopię na tym telewizorze"</string>
+    <string name="iptv_backup_save_on_tv">"Zapisz kopię na tym urządzeniu"</string>
     <string name="iptv_backup_save_on_tv_description">"Zapisywana w Pobrane › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"Przywróć z tego telewizora"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Kopie zapisane na tym telewizorze, od najnowszej"</string>
-    <string name="iptv_backup_none_on_tv">"Na tym telewizorze nie ma jeszcze kopii. Najpierw ją zapisz albo użyj telefonu."</string>
+    <string name="iptv_backup_restore_on_tv">"Przywróć z tego urządzenia"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Kopie zapisane na tym urządzeniu, od najnowszej"</string>
+    <string name="iptv_backup_none_on_tv">"Na tym urządzeniu nie ma jeszcze kopii. Najpierw ją zapisz albo użyj telefonu."</string>
     <string name="iptv_backup_saving">"Zapisywanie…"</string>
     <string name="iptv_backup_saved_to">"Zapisano w %1$s"</string>
-    <string name="iptv_backup_save_failed">"Nie udało się zapisać kopii na tym telewizorze. Spróbuj przez telefon."</string>
+    <string name="iptv_backup_save_failed">"Nie udało się zapisać kopii na tym urządzeniu. Spróbuj przez telefon."</string>
     <string name="iptv_backup_restoring">"Przywracanie…"</string>
     <string name="iptv_backup_restored">"Kopia przywrócona. Zmienione playlisty i przewodniki się wczytują."</string>
     <string name="iptv_backup_restore_failed">"Nie udało się przywrócić tej kopii (nie ma w niej playlist ani przewodników)."</string>
     <string name="iptv_backup_restore_confirm_title">"Przywrócić tę kopię?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Zapisana %1$s na %2$s. Zastąpi konfigurację Nuvio tego telewizora. Przy włączonym Setup Sync zmienią się też inne telewizory."</string>
+    <string name="iptv_backup_restore_confirm_message">"Zapisana %1$s na %2$s. Zastąpi konfigurację Nuvio tego urządzenia. Przy włączonym Setup Sync zmienią się też inne urządzenia."</string>
     <string name="iptv_backup_restore_confirm_button">"Przywróć"</string>
     <string name="iptv_backup_not_a_backup">"To nie jest plik kopii Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"Plik kopii zawiera dane logowania do playlist. Nie udostępniaj go."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Kolejność wierszy Twoich drużyn i lig w Mój Sport</string>
     <string name="iptv_sports_your_region">Twój region</string>
     <string name="iptv_sports_your_region_hint">Wszystkie wydarzenia pokazują ligi z Twojego regionu oraz wszystko, co obserwujesz</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (ten telewizor)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (to urządzenie)</string>
     <string name="iptv_sports_hide_scores_hint">Na wypadek, gdy oglądasz z catch-up albo później. Mecze pokazują, kto gra i kiedy, ale nie wynik</string>
     <string name="iptv_sports_score_delay">Opóźnienie wyników</string>
     <string name="iptv_sports_score_delay_hint">IPTV jest opóźnione względem meczu na żywo. Wyniki, zegary meczowe, rezultaty i powiadomienia o punktach czekają tyle, żeby nie pokazać się, zanim to zobaczysz</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Strona zakończonego meczu pokazuje skrócone mecze: cały mecz skrócony do samej akcji</string>
     <string name="iptv_sports_data_credit">Wyniki, terminarze, loga drużyn i kolory pochodzą z darmowego publicznego źródła ESPN. Niektóre daty wydarzeń pochodzą ze sporting-events.org, a terminarz i loga wrestlingu z TheSportsDB. Darts, snooker, rugby i inne dyscypliny, których one nie obejmują, znajdują się w Twoim własnym przewodniku TV.</string>
     <string name="iptv_sports_your_region_dialog">Twój region</string>
-    <string name="iptv_sports_region_same_tv">Taki jak ten telewizor (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Taki jak to urządzenie (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Zapomnieć naprawy kanałów?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sport wróci do samodzielnego szukania kanałów. Twoje drużyny i ustawienia zostają.</string>
     <string name="iptv_sports_forget_them">Zapomnij je</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">nie udało się dokończyć kopiowania do %1$s</string>
     <string name="iptv_rec_problem_no_space">Za mało miejsca, aby nagrać</string>
     <string name="iptv_rec_problem_stopped_before_anything">Zatrzymano, zanim cokolwiek nagrano</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, gdy ten dekoder odtwarzał inny kanał od tego samego dostawcy (wiele kont pozwala tylko na jedno połączenie naraz)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, gdy to urządzenie odtwarzało inny kanał od tego samego dostawcy (wiele kont pozwala tylko na jedno połączenie naraz)</string>
     <string name="iptv_rec_problem_portal_format_changed">Portal zmienił format strumienia podczas nagrywania. Rozpocznij nowe nagranie.</string>
     <string name="iptv_rec_problem_http">Dostawca odpowiedział HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Skończyło się miejsce, więc zatrzymało się wcześniej</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Nagrywanie nowych odcinków „%1$s” na %2$s</string>
     <string name="iptv_rec_recording_every_on">Nagrywanie wszystkich „%1$s” na %2$s</string>
     <string name="iptv_rec_manual_recording">Nagrywanie „%1$s” %2$s o %3$s</string>
-    <string name="iptv_rec_missed_off">\"„%1$s” przegapione (dekoder był wyłączony lub uśpiony)</string>
+    <string name="iptv_rec_missed_off">\"„%1$s” przegapione (urządzenie było wyłączone lub uśpione)</string>
     <string name="iptv_rec_missed">\"„%1$s” przegapione</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"Nie udało się zapisać „%1$s”: zmieniła się jego tożsamość portalu</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"Nie udało się zapisać „%1$s”: identyfikator archiwum portalu jest niedostępny</string>
@@ -1147,7 +1147,7 @@
     <string name="iptv_multiview_stream_not_available">Ten strumień jest niedostępny. Spróbuj inny kanał.</string>
     <string name="iptv_multiview_provider_trouble">Dostawca ma problemy. Spróbuj ponownie później.</string>
     <string name="iptv_multiview_provider_cant_open">Dostawca nie mógł otworzyć tego strumienia. Spróbuj ponownie.</string>
-    <string name="iptv_multiview_cant_decode">Ten telewizor nie może dekodować tego strumienia razem z pozostałymi. Usuń panel albo wybierz inny kanał.</string>
+    <string name="iptv_multiview_cant_decode">To urządzenie nie może dekodować tego strumienia razem z pozostałymi. Usuń panel albo wybierz inny kanał.</string>
     <string name="iptv_multiview_protected_locked">Nie udało się odblokować tego chronionego kanału. Spróbuj inny kanał.</string>
     <string name="iptv_multiview_cant_reach">Nie można połączyć się z tym strumieniem. Sprawdź połączenie albo spróbuj ponownie.</string>
     <string name="iptv_multiview_couldnt_play">Nie udało się odtworzyć tego strumienia. Spróbuj ponownie albo wybierz inny kanał.</string>
@@ -1430,7 +1430,7 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d godz.</string>
     <string name="iptv_sports_age_days">%1$d dni</string>
-    <string name="iptv_multiview_couldnt_start">Ten telewizor nie mógł uruchomić tego strumienia. Spróbuj inny kanał.</string>
+    <string name="iptv_multiview_couldnt_start">To urządzenie nie mogło uruchomić tego strumienia. Spróbuj inny kanał.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanał</string>
     <string name="iptv_sports_region_us">Stany Zjednoczone</string>

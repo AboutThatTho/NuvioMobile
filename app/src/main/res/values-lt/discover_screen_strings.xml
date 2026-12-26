@@ -189,11 +189,11 @@
     <string name="discover_country_why_made_series">Serialas iš šios šalies (%1$s), dabar tarp populiariausių.</string>
     <string name="discover_country_why_made_film">Filmas iš šios šalies (%1$s), dabar tarp populiariausių.</string>
     <string name="discover_country_setting">Rodyti mano šalį „Atrasti“</string>
-    <string name="discover_country_setting_sub">Top 10 transliacijoms, kas rodoma kino teatruose ir kas kuriama šalyje, nustatytoje jūsų Android TV</string>
+    <string name="discover_country_setting_sub">Top 10 transliacijoms, kas rodoma kino teatruose ir kas kuriama šalyje, nustatytoje jūsų įrenginyje</string>
     <string name="licenses_attributions_justwatch_body">Transliacijų prieinamumo duomenys iš JustWatch.</string>
     <string name="discover_country_change">Keisti šalį</string>
     <string name="discover_country_choose">Pasirinkite šalį</string>
-    <string name="discover_country_this_tv">Šis televizorius</string>
+    <string name="discover_country_this_tv">Šis įrenginys</string>
     <string name="discover_country_empty">Šiuo metu nėra ką rodyti: %1$s</string>
     <string name="discover_country_empty_sub">Bandykite vėliau arba pakeiskite šalį.</string>
     <string name="discover_regional">"Regioniniai"</string>

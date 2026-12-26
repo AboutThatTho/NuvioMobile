@@ -40,7 +40,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * While an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
- * colours (the default), the app's own artwork blurred and dimmed, or the user's wallpaper. It fades away again
+ * colours (the default), the app's own artwork blurred and dimmed, the user's wallpaper, or the plain page. It fades away again
  * when the highlight leaves the row.
  * Fork file. The two Apps-row tiles call [reportAppsRowFocus]; HomeScreen makes one call to [AppsRowBackdrop],
  * placed behind the rows.
@@ -177,7 +177,8 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         // instead of leaving the last show's picture behind the apps. Faded per draw so the fade needs no
         // full-screen buffer. Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
         val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
-        ReportCovering(alpha) // The glow's base colour is opaque
+        val plain = mode == com.nuvio.tv.core.apps.AppsBackdropMode.NONE
+        ReportCovering(alpha) // Both are opaque: the last show's picture doesn't stay behind the apps
         Box(
             Modifier
                 .fillMaxSize()
@@ -186,7 +187,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                     this.alpha = alpha.value
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
-                .dimGlow(colors.Secondary, colors.SecondaryVariant)
+                .then(if (plain) Modifier.background(colors.Page) else Modifier.dimGlow(colors.Secondary, colors.SecondaryVariant))
         )
         return
     }

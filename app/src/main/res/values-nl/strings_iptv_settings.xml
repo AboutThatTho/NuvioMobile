@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"De gids, de rij op Home en al het andere van live tv staat uit. Je zet het aan en uit in Instellingen → Zijbalk."</string>
     <string name="iptv_settings_turn_on">"Aanzetten"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Eerdere kopie terugzetten?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"De instellingen van deze tv worden vervangen door de kopie die vóór de laatste opslag is bewaard."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"De instellingen van dit apparaat worden vervangen door de kopie die vóór de laatste opslag is bewaard."</string>
     <string name="iptv_settings_restore">"Terugzetten"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Opgeslagen instellingen verwijderen?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"De opgeslagen kopie wordt verwijderd en deze tv stopt met synchroniseren. Deze tv houdt zijn eigen instellingen."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"De opgeslagen kopie wordt verwijderd en dit apparaat stopt met synchroniseren. Dit apparaat houdt zijn eigen instellingen."</string>
     <string name="iptv_settings_disconnect_google_drive">"Google Drive ontkoppelen?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Deze tv stopt met synchroniseren. Je back-up blijft in je Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Dit apparaat stopt met synchroniseren. Je back-up blijft in je Google Drive."</string>
     <string name="iptv_settings_disconnect">"Ontkoppelen"</string>
     <string name="iptv_settings_playlists_guides">"Playlists en gidsen"</string>
     <string name="iptv_settings_playlists">"Playlists"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"Account"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Het Google-account waarin je live-tv-instellingen zijn opgeslagen"</string>
     <string name="iptv_settings_connected">"Gekoppeld"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stoppen met synchroniseren op deze tv (je back-up blijft in Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stoppen met synchroniseren op dit apparaat (je back-up blijft in Drive)"</string>
     <string name="iptv_settings_setup_sync">"Instellingen synchroniseren"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Je playlists (inclusief logins), gidsen, favorieten, keuzes voor Sport en Kalender en live-tv-instellingen worden opgeslagen en gelijk gehouden op elk apparaat waarop je inlogt. Zodra het aanstaat, kies je wat er mee gaat."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"De instellingen van deze tv opslaan en alle apparaten gelijk houden"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"De instellingen van dit apparaat opslaan en alle apparaten gelijk houden"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Houdt je playlists en instellingen gelijk op elk apparaat waarop je inlogt."</string>
     <string name="iptv_settings_what_to_sync">"Wat te synchroniseren"</string>
     <string name="iptv_settings_sync_now">"Nu synchroniseren"</string>
@@ -752,6 +752,7 @@
     <string name="iptv_side_menu_menu_features">"Zijbalk"</string>
     <string name="phone_same_menu">"Zijbalk synchroniseren met tv"</string>
     <string name="phone_same_menu_on">"Dit apparaat en je tv delen dezelfde pagina's, volgorde en openingspagina."</string>
+    <string name="phone_last_profile_sub">Slaat de profielkeuze over en opent het profiel dat het laatst op dit apparaat is gebruikt. Je tv houdt zijn eigen keuze.</string>
     <string name="phone_same_menu_off">"Dit apparaat heeft eigen pagina's, een eigen volgorde en openingspagina."</string>
     <string name="phone_own_menu_bar">"De eerste vier pagina's vormen de balk onderaan."</string>
     <string name="phone_menu_about">"De pagina\'s in de app, hun volgorde en de pagina waarop de app opent. Een pagina die uit staat, staat overal uit."</string>
@@ -985,7 +986,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Bewaar mijn instellingen"</string>
     <string name="iptv_settings_setup_sync_not_now">"Niet nu"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Je hebt opgeslagen Live TV-instellingen"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Deze tv heeft ook zijn eigen instellingen. Combineren behoudt de afspeellijsten en gidsen van beide. De opgeslagen instellingen gebruiken vervangt wat er op deze tv staat."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Dit apparaat heeft ook zijn eigen instellingen. Combineren behoudt de afspeellijsten en gidsen van beide. De opgeslagen instellingen gebruiken vervangt wat er op dit apparaat staat."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Beide combineren"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Opgeslagen instellingen gebruiken"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1017,4 +1018,6 @@
     <string name="iptv_settings_sports_only">Alleen in Sporthub</string>
     <string name="iptv_settings_sports_only_value">Alleen in Sporthub: %1$s</string>
     <string name="iptv_settings_sports_only_help">Verberg deze zenders in Live TV. De Sporthub kan ze nog steeds vinden en afspelen.</string>
+    <string name="iptv_settings_use_https">HTTPS gebruiken</string>
+    <string name="iptv_settings_use_https_sub">Zet aan als het adres van je provider met https:// begint</string>
 </resources>

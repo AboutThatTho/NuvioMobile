@@ -945,7 +945,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Import from Phone</string>
-    <string name="sub_font_import_desc">Add a .ttf or .otf font up to 10 MB. Imported fonts stay on this TV.</string>
+    <string name="sub_font_import_desc">Add a .ttf or .otf font up to 10 MB. Imported fonts stay on this device.</string>
     <string name="sub_font_import_qr">Scan with your phone to add a .ttf or .otf font</string>
     <string name="sub_font_missing">Font unavailable on this device. Using the default font.</string>
     <string name="sub_font_remove">Remove %1$s</string>
@@ -2181,7 +2181,7 @@
     <string name="auth_qr_manual_instruction">Or go to %1$s and enter</string>
     <string name="auth_qr_refresh">Refresh QR</string>
     <string name="auth_qr_continue_without_account">Continue without account</string>
-    <string name="auth_qr_connected">Your account is connected on this TV.</string>
+    <string name="auth_qr_connected">Your account is connected on this device.</string>
     <string name="auth_qr_synced_data">Your synced data</string>
     <string name="auth_qr_generating">Generating QR\u2026</string>
     <string name="auth_qr_unavailable">QR unavailable. Refresh to retry.</string>
@@ -3270,14 +3270,14 @@
     <!-- Dead links (Best quality auto-play skips links marked here) -->
     <string name="player_mark_link_not_working">Mark as Dead Link</string>
     <string name="player_mark_dead_title">Mark as a Dead Link?</string>
-    <string name="player_mark_dead_message">This link will be marked as dead on this TV. It leaves the source list, and Best quality auto-play skips it from now on. This can\'t be undone on this TV.</string>
+    <string name="player_mark_dead_message">This link will be marked as dead on this device. It leaves the source list, and Best quality auto-play skips it from now on. This can\'t be undone on this device.</string>
     <string name="player_mark_dead_confirm">Mark as Dead</string>
     <string name="dead_link_title">This Link Isn\'t Working</string>
     <string name="dead_link_body">This video is much shorter than the title should be, so it looks like a placeholder. It won\'t be picked again.</string>
     <string name="dead_link_play_next_best">Play Next Best Match</string>
     <string name="dead_link_keep_watching">Keep Watching</string>
     <string name="stream_play_best">Play Best  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Picked for this TV: plays %1$s</string>
+    <string name="stream_picked_for_tv">Picked for this device: plays %1$s</string>
     <string name="stream_picked_speed">%1$s · internet about %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">up to 1080p</string>
     <string name="stream_picked_and">%1$s and %2$s</string>

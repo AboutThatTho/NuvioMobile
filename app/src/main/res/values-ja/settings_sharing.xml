@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">コピーを適用</string>
     <string name="sharing_managed_separately">個別に管理</string>
     <string name="sharing_use_for">この設定を使う範囲</string>
-    <string name="sharing_use_for_device_wide">このテレビの全プロフィールで既に同じ設定です。</string>
+    <string name="sharing_use_for_device_wide">このデバイスの全プロフィールで既に同じ設定です。</string>
     <string name="sharing_use_for_note">全プロフィールで1つの値を共有します。「このプロフィールのみ」にしたプロフィールは独自の値を保持します。</string>
     <string name="sharing_all_profiles">全プロフィール</string>
     <string name="sharing_this_profile">このプロフィールのみ</string>
-    <string name="sharing_kept_on_device">このテレビに保持</string>
+    <string name="sharing_kept_on_device">このデバイスに保持</string>
     <string name="sharing_sync_devices">他のデバイスへ同期</string>
     <string name="sharing_sync_performance_note">オフが初期値です。速度、メモリ、ストレージ、再生できる内容に影響することがあります。</string>
     <string name="sharing_sync_note">この設定を他のテレビとスマホの同じプロフィールへ送信します。</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">名前で設定を探します。</string>
     <string name="sharing_search_hint">設定名</string>
     <string name="sharing_search_confirm">検索</string>
-    <string name="sharing_device_only">このテレビのみ</string>
+    <string name="sharing_device_only">このデバイスのみ</string>
     <string name="sharing_syncs">同期する</string>
     <string name="sharing_no_sync">同期しない</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">設定</string>
     <string name="sharing_group_sync">他のデバイスへ同期</string>
     <string name="sharing_group_sync_off">セットアップ同期はオフです。デバイス間で同期するには Live TV 設定でオンにしてください。</string>
-    <string name="sharing_group_profiles">このテレビのプロフィール</string>
+    <string name="sharing_group_profiles">このデバイスのプロフィール</string>
     <string name="sharing_group_settings">すべての設定</string>
     <string name="sharing_part_open">個別の設定を選ぶ</string>
     <string name="sharing_part_whole">これらをすべて同期</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">コピー中にアカウントまたはプロフィールが変わりました。</string>
     <string name="sharing_err_busy">設定の復元またはコピー中です。もう一度お試しください。</string>
     <string name="sharing_err_try_again">選択内容が変わりました。もう一度お試しください。</string>
-    <string name="sharing_err_not_saved_device">選択内容をこのテレビに保存できませんでした。</string>
+    <string name="sharing_err_not_saved_device">選択内容をこのデバイスに保存できませんでした。</string>
     <string name="sharing_selected_count">%1$d 件選択中</string>
     <string name="sharing_parts_on">%2$d 件中 %1$d 件オン</string>
     <string name="sharing_cat_profiles">プロフィールとペアレンタルコントロール</string>
@@ -676,7 +676,7 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d 件の設定</item>
     </plurals>
-    <string name="sharing_page_subtitle">このテレビのプロフィール、他のデバイスとの同期、バックアップをひとつの場所で。</string>
+    <string name="sharing_page_subtitle">このデバイスのプロフィール、他のデバイスとの同期、バックアップをひとつの場所で。</string>
     <string name="sharing_section_profiles">プロフィール</string>
     <string name="sharing_section_profiles_summary">プロフィールを管理し、設定をコピーします</string>
     <string name="sharing_manage_profiles_summary">プロフィールの追加、編集、削除、ロック。</string>
@@ -697,7 +697,7 @@
     <string name="sharing_err_dest_profile_removed">送信先プロフィールが削除されました。</string>
     <string name="sharing_err_playback_backup_restore">再生設定のバックアップを復元できませんでした。設定を確認してください。</string>
     <string name="sharing_group_all">このグループのすべての設定</string>
-    <string name="sharing_group_all_note">このグループの設定をまとめて変更します。このテレビにだけ保存される設定は変わりません。</string>
+    <string name="sharing_group_all_note">このグループの設定をまとめて変更します。このデバイスにだけ保存される設定は変わりません。</string>
     <string name="sharing_value_mixed">混在</string>
     <string name="sharing_sec_playlists">プレイリスト</string>
     <string name="sharing_sec_backup_channels">予備チャンネル</string>

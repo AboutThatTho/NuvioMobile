@@ -1787,7 +1787,7 @@
     <string name="auth_qr_manual_instruction">Oppure vai su %1$s e inserisci</string>
     <string name="auth_qr_refresh">Aggiorna QR</string>
     <string name="auth_qr_continue_without_account">Continua senza account</string>
-    <string name="auth_qr_connected">Il tuo account è ora connesso a questa TV.</string>
+    <string name="auth_qr_connected">Il tuo account è ora connesso a questo dispositivo.</string>
     <string name="auth_qr_synced_data">I tuoi dati sincronizzati</string>
     <string name="auth_qr_generating">Generando QR Code\u2026</string>
     <string name="auth_qr_unavailable">QR Code non disponibile. Aggiorna per riprovare.</string>
@@ -3024,7 +3024,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospaziato</string>
     <string name="sub_font_import">Importa dal telefono</string>
-    <string name="sub_font_import_desc">Aggiungi un font .ttf o .otf fino a 10 MB. I font importati restano su questa TV.</string>
+    <string name="sub_font_import_desc">Aggiungi un font .ttf o .otf fino a 10 MB. I font importati restano su questo dispositivo.</string>
     <string name="sub_font_import_qr">Scansiona con il telefono per aggiungere un font .ttf o .otf</string>
     <string name="sub_font_missing">Font non disponibile su questo dispositivo. Viene usato il font predefinito.</string>
     <string name="sub_font_remove">Rimuovi %1$s</string>
@@ -3229,14 +3229,14 @@
     <string name="debrid_stream_min_quality_title">"Qualità minima"</string>
     <string name="player_mark_link_not_working">"Segna come link morto"</string>
     <string name="player_mark_dead_title">"Segnare come link morto?"</string>
-    <string name="player_mark_dead_message">"Questo link verrà segnato come morto su questa TV. Sparisce dall’elenco delle fonti e la riproduzione automatica alla migliore qualità lo salterà d’ora in poi. L’operazione non si può annullare su questa TV."</string>
+    <string name="player_mark_dead_message">"Questo link verrà segnato come morto su questo dispositivo. Sparisce dall’elenco delle fonti e la riproduzione automatica alla migliore qualità lo salterà d’ora in poi. L’operazione non si può annullare su questo dispositivo."</string>
     <string name="player_mark_dead_confirm">"Segna come morto"</string>
     <string name="dead_link_title">"Questo link non funziona"</string>
     <string name="dead_link_body">"Questo video è molto più corto di quanto dovrebbe essere il titolo, quindi sembra un riempitivo. Non verrà più scelto."</string>
     <string name="dead_link_play_next_best">"Riproduci il successivo"</string>
     <string name="dead_link_keep_watching">"Continua a guardare"</string>
     <string name="stream_play_best">Fonte migliore  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Scelta per questa TV: riproduce %1$s</string>
+    <string name="stream_picked_for_tv">Scelta per questo dispositivo: riproduce %1$s</string>
     <string name="stream_picked_speed">%1$s · internet circa %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">fino a 1080p</string>
     <string name="stream_picked_and">%1$s e %2$s</string>

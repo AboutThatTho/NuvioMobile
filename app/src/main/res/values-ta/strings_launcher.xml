@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் தீம் நிறங்களில் மங்கலான ஒளிர்வு."</string>
     <string name="launcher_settings_background_artwork_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: அந்த ஆப்பின் சொந்தப் படம், மங்கலாக."</string>
     <string name="launcher_settings_background_custom_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் சொந்தப் படம்."</string>
+    <string name="launcher_settings_background_none_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: எளிய பின்னணி மட்டும்."</string>
     <string name="launcher_settings_wallpaper_desc">"டிவியின் சேமிப்பகம் அல்லது USB டிரைவில் உள்ள படம்."</string>
     <string name="launcher_settings_icon_pack_desc">"ஐகான் பேக் ஆப்பின் ஐகான்கள், எல்லா ஆப்ஸுக்கும். ஒரு ஆப்பின் ஐகானை மட்டும் மாற்ற அதில் OK அழுத்திப் பிடிக்கவும்."</string>
     <string name="launcher_settings_now_playing_card_desc">"இயங்குவது, இயக்கு/நிறுத்து மற்றும் அடுத்து பொத்தான்களுடன், முகப்பின் மேல் பட்டியில் அறிவிப்புகளின் அருகில்."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">ஃபோன் இணைத்தல்</string>
     <string name="preflight_pairing_body">%1$s → டெவலப்பர் விருப்பங்கள் → வயர்லெஸ் பிழைத்திருத்தம் சென்று \'இணைத்தல் குறியீட்டுடன் சாதனத்தை இணை\' என்பதைத் தேர்ந்தெடுக்கவும். குறியீட்டைத் திரையில் வைத்து ஃபோனில் தட்டச்சு செய்யவும்.</string>
     <string name="setup_sync_title">அமைவு ஒத்திசைவு</string>
-    <string name="setup_sync_working">உங்கள் அமைவு இந்த டிவிக்குக் கொண்டுவரப்படுகிறது…</string>
+    <string name="setup_sync_working">உங்கள் அமைவு இந்த சாதனத்திற்குக் கொண்டுவரப்படுகிறது…</string>
     <string name="setup_sync_background">ஒத்திசையும்போது தொடர்</string>
     <string name="setup_sync_done">உங்கள் அமைவு வந்துவிட்டது</string>
     <string name="setup_sync_not_done">அமைவு இன்னும் ஒத்திசையவில்லை</string>
-    <string name="setup_sync_not_done_body">அமைவு இந்த டிவியை அடைந்ததா என உறுதிப்படுத்த முடியவில்லை. டிவியின் இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="setup_sync_not_done_body">அமைவு இந்த சாதனத்தை அடைந்ததா என உறுதிப்படுத்த முடியவில்லை. சாதனத்தின் இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="setup_sync_retry">மீண்டும் முயல்</string>
     <string name="setup_sync_later">பிறகு செய்</string>
     <string name="preflight_ready_body_paired">உங்கள் ஃபோன் அமைவை முடிக்கிறது.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">சேர்</string>
     <string name="camera_added">சேர்க்கப்பட்டது</string>
     <string name="cameras_searching">உங்கள் நெட்வொர்க்கில் தேடப்படுகிறது…</string>
-    <string name="cameras_none_found">எந்தக் கேமராவும் பதிலளிக்கவில்லை. அவை டிவியின் நெட்வொர்க்கில் உள்ளனவா, கேமரா செயலியில் ONVIF இயக்கத்தில் உள்ளதா எனச் சரிபார்த்து மீண்டும் தேடவும்.</string>
+    <string name="cameras_none_found">எந்தக் கேமராவும் பதிலளிக்கவில்லை. அவை சாதனத்தின் நெட்வொர்க்கில் உள்ளனவா, கேமரா செயலியில் ONVIF இயக்கத்தில் உள்ளதா எனச் சரிபார்த்து மீண்டும் தேடவும்.</string>
     <string name="cameras_search_again">மீண்டும் தேடு</string>
     <string name="camera_login_sub">கேமரா செயலியில் அமைத்த பெயரும் கடவுச்சொல்லும்.</string>
     <string name="camera_user">பயனர் பெயர்</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">கேமரா பதிலளித்தது, ஆனால் வீடியோ தரவில்லை. அதன் செயலியில் ONVIF, RTSP இயக்கத்தில் உள்ளதா எனச் சரிபார்க்கவும்.</string>
     <string name="camera_checking">சரிபார்க்கப்படுகிறது…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Home Assistant-இல் நீண்டகால அணுகல் டோக்கனை உருவாக்கவும்: உங்கள் சுயவிவரம், பாதுகாப்பு, டோக்கன் உருவாக்கு. அது இந்த டிவியிலேயே இருக்கும்.</string>
+    <string name="home_assistant_sub">Home Assistant-இல் நீண்டகால அணுகல் டோக்கனை உருவாக்கவும்: உங்கள் சுயவிவரம், பாதுகாப்பு, டோக்கன் உருவாக்கு. அது இந்த சாதனத்திலேயே இருக்கும்.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">அணுகல் டோக்கன்</string>
     <string name="home_assistant_connect">இணை</string>
     <string name="home_assistant_change">முகவரி அல்லது டோக்கனை மாற்று</string>
     <string name="home_assistant_wrong_token">Home Assistant அந்த டோக்கனை ஏற்கவில்லை.</string>
-    <string name="home_assistant_no_answer">Home Assistant பதிலளிக்கவில்லை. முகவரியையும், டிவி அதே நெட்வொர்க்கில் உள்ளதா என்பதையும் சரிபார்க்கவும்.</string>
+    <string name="home_assistant_no_answer">Home Assistant பதிலளிக்கவில்லை. முகவரியையும், சாதனம் அதே நெட்வொர்க்கில் உள்ளதா என்பதையும் சரிபார்க்கவும்.</string>
     <string name="home_assistant_no_cameras">Home Assistant-இல் இன்னும் கேமராக்கள் இல்லை.</string>
     <string name="cameras_done">முடிந்தது</string>
     <string name="camera_phone_title">ஃபோனிலிருந்து கேமராக்களைச் சேர்</string>

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Priečinok na sťahovanie</string>
     <string name="iptv_od_dl_folder_hint">Vyberte, kam ukladať nové filmy a diely.</string>
     <string name="iptv_od_choose_folder">Vybrať priečinok</string>
-    <string name="iptv_od_use_browse">Na tomto televízore použite Prehliadať disky.</string>
-    <string name="iptv_od_no_picker">Tento televízor neponúka výber priečinka.</string>
+    <string name="iptv_od_use_browse">Na tomto zariadení použite Prehliadať disky.</string>
+    <string name="iptv_od_no_picker">Toto zariadenie neponúka výber priečinka.</string>
     <string name="iptv_od_browse_drives">Prehliadať disky</string>
     <string name="iptv_od_browse_drives_hint">Interné úložisko, SD karta alebo USB disk</string>
-    <string name="iptv_od_no_file_settings">Tento televízor neotvoril nastavenia prístupu k súborom.</string>
+    <string name="iptv_od_no_file_settings">Toto zariadenie neotvorilo nastavenia prístupu k súborom.</string>
     <string name="iptv_od_err_choose_episode">Vyberte diel na stiahnutie.</string>
     <string name="iptv_od_err_episode_playlist">Vyberte diel z tohto playlistu.</string>
     <string name="iptv_od_err_choose_folder">Najprv vyberte priečinok na sťahovanie.</string>

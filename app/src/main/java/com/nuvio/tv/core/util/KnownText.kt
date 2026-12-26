@@ -85,6 +85,7 @@ internal object KnownText {
         "%s; it carried on from where it got to" to R.string.iptv_problem_carried_on,
         "%s; it reconnected where it could" to R.string.iptv_problem_reconnected,
         "%s while this box was playing another channel from the same provider (many accounts allow only one connection at a time)" to R.string.iptv_problem_other_channel,
+        "%s while this device was playing another channel from the same provider (many accounts allow only one connection at a time)" to R.string.iptv_problem_other_channel,
         "The portal archive download ended before the whole programme was saved." to R.string.iptv_problem_archive_short,
         "This channel's stream couldn't be read" to R.string.iptv_problem_unreadable,
         "This channel is encrypted and can't be recorded" to R.string.iptv_problem_encrypted,

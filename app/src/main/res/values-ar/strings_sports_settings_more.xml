@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">تتصدر قنوات هذه المجموعات قائمة كل مباراة (قنواتك الرياضية البريطانية مثلًا). وبدونها، تأتي قنوات منطقتك أولًا</string>
     <string name="sportsui_sx_none">بدون</string>
     <string name="sportsui_sx_about">تأتي النتائج والجداول وشعارات الفرق وألوانها من البث العام المجاني لـESPN. وتأتي بعض تواريخ الأحداث من sporting-events.org، وجدول المصارعة وشعاراتها من TheSportsDB. أما السهام والسنوكر والرغبي وغيرها من الرياضات التي لا تغطيها، فتوجد في دليل تلفازك.</string>
-    <string name="sportsui_sx_same_as_tv">كما في هذا التلفاز (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">كما في هذا الجهاز (%1$s)</string>
     <string name="sportsui_sx_forget_them">نسيانها</string>
     <string name="sportsui_sx_cancel">إلغاء</string>
     <string name="sportsui_sx_from_guide">من دليلك</string>

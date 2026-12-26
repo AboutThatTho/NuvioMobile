@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"Za Domov, kým je aplikácia zvýraznená: jemná žiara vo farbách témy."</string>
     <string name="launcher_settings_background_artwork_desc">"Za Domov, kým je aplikácia zvýraznená: jej vlastná grafika, rozmazaná."</string>
     <string name="launcher_settings_background_custom_desc">"Za Domov, kým je aplikácia zvýraznená: váš vlastný obrázok."</string>
+    <string name="launcher_settings_background_none_desc">"Za Domov, kým je aplikácia zvýraznená: len obyčajné pozadie."</string>
     <string name="launcher_settings_wallpaper_desc">"Obrázok z úložiska televízora alebo USB disku."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikony z balíka ikon pre všetky aplikácie. Podržaním OK na aplikácii zmeníte len jej ikonu."</string>
     <string name="launcher_settings_now_playing_card_desc">"Čo práve hrá, s prehrať/pozastaviť a ďalej, v hornej lište Domov vedľa Upozornení."</string>
@@ -418,11 +419,11 @@
     <string name="preflight_item_pairing">Párovanie telefónu</string>
     <string name="preflight_pairing_body">Prejdite do %1$s → Možnosti pre vývojárov → Bezdrôtové ladenie a zvoľte Spárovať zariadenie pomocou párovacieho kódu. Nechajte kód na obrazovke a zadajte ho do telefónu.</string>
     <string name="setup_sync_title">Synchronizácia nastavenia</string>
-    <string name="setup_sync_working">Prenášame vaše nastavenie na tento televízor…</string>
+    <string name="setup_sync_working">Prenášame vaše nastavenie na toto zariadenie…</string>
     <string name="setup_sync_background">Pokračovať počas synchronizácie</string>
     <string name="setup_sync_done">Vaše nastavenie je tu</string>
     <string name="setup_sync_not_done">Nastavenie ešte nie je synchronizované</string>
-    <string name="setup_sync_not_done_body">Nepodarilo sa overiť, že nastavenie dorazilo na tento televízor. Skontrolujte pripojenie televízora k internetu a skúste to znova.</string>
+    <string name="setup_sync_not_done_body">Nepodarilo sa overiť, že nastavenie dorazilo na toto zariadenie. Skontrolujte pripojenie zariadenia k internetu a skúste to znova.</string>
     <string name="setup_sync_retry">Skúsiť znova</string>
     <string name="setup_sync_later">Neskôr</string>
     <string name="preflight_ready_body_paired">Telefón dokončuje nastavenie.</string>
@@ -484,7 +485,7 @@
     <string name="camera_add">Pridať</string>
     <string name="camera_added">Pridané</string>
     <string name="cameras_searching">Prehľadáva sa sieť…</string>
-    <string name="cameras_none_found">Žiadna kamera neodpovedala. Skontrolujte, že sú v rovnakej sieti ako televízor a že je v aplikácii kamery zapnuté ONVIF, a hľadajte znova.</string>
+    <string name="cameras_none_found">Žiadna kamera neodpovedala. Skontrolujte, že sú v rovnakej sieti ako zariadenie a že je v aplikácii kamery zapnuté ONVIF, a hľadajte znova.</string>
     <string name="cameras_search_again">Hľadať znova</string>
     <string name="camera_login_sub">Meno a heslo nastavené v aplikácii kamery.</string>
     <string name="camera_user">Používateľské meno</string>
@@ -493,13 +494,13 @@
     <string name="camera_no_stream">Kamera odpovedala, ale neposlala video. Skontrolujte, že sú v jej aplikácii zapnuté ONVIF a RTSP.</string>
     <string name="camera_checking">Kontroluje sa…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Vytvorte v Home Assistant dlhodobý prístupový token: váš profil, Zabezpečenie, Vytvoriť token. Zostane na tomto televízore.</string>
+    <string name="home_assistant_sub">Vytvorte v Home Assistant dlhodobý prístupový token: váš profil, Zabezpečenie, Vytvoriť token. Zostane na tomto zariadení.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Prístupový token</string>
     <string name="home_assistant_connect">Pripojiť</string>
     <string name="home_assistant_change">Zmeniť adresu alebo token</string>
     <string name="home_assistant_wrong_token">Home Assistant tento token neprijal.</string>
-    <string name="home_assistant_no_answer">Home Assistant neodpovedal. Skontrolujte adresu a že je televízor v rovnakej sieti.</string>
+    <string name="home_assistant_no_answer">Home Assistant neodpovedal. Skontrolujte adresu a že je zariadenie v rovnakej sieti.</string>
     <string name="home_assistant_no_cameras">Home Assistant zatiaľ nemá žiadne kamery.</string>
     <string name="cameras_done">Hotovo</string>
     <string name="camera_phone_title">Pridať kamery z telefónu</string>

@@ -59,7 +59,7 @@
     <string name="library_servers_empty_message">Escolha as bibliotecas que deseja exibir em Configurações, na seção Conteúdo &amp; Addons, em Servidores de mídia.</string>
     <string name="library_server_load_failed">Não foi possível carregar %1$s</string>
     <string name="plex_add_description">Entre com um código em plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Vincule esta TV à sua conta Plex. Sua senha do Plex nunca é digitada aqui.</string>
+    <string name="plex_sign_in_subtitle">Vincule este dispositivo à sua conta Plex. Sua senha do Plex nunca é digitada aqui.</string>
     <string name="servers_code_starting">Obtendo um código…</string>
     <string name="plex_code_instructions">No celular ou no computador, abra %1$s, entre no Plex e digite este código.</string>
     <string name="plex_code_waiting">Aguardando o código ser digitado…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Offline</string>
     <string name="plex_reach_relay_detail">O Plex Relay limita a qualidade do vídeo</string>
-    <string name="plex_reach_offline_detail">Inacessível a partir desta TV</string>
+    <string name="plex_reach_offline_detail">Inacessível a partir deste dispositivo</string>
     <string name="plex_users_title">Escolha um usuário do Plex Home</string>
     <string name="plex_users_subtitle">Quem está assistindo em %1$s?</string>
     <string name="plex_user_admin">Administrador</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Digite o endereço em que você abre o Silo no navegador.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Procurando o Silo…</string>
-    <string name="silo_code_subtitle">Aprove esta TV em %1$s pelo celular ou computador.</string>
+    <string name="silo_code_subtitle">Aprove este dispositivo em %1$s pelo celular ou computador.</string>
     <string name="silo_code_instructions">Escaneie o código ou abra este endereço em um dispositivo conectado e digite o código.</string>
     <string name="silo_code_waiting">Aguardando aprovação…</string>
     <string name="silo_code_denied">Este login foi recusado.</string>

@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Wiedergabe-Webhooks</string>
     <string name="webhook_summary">Wiedergabeereignisse an Home Assistant oder einen anderen Automatisierungsdienst senden.</string>
-    <string name="webhook_local">Nur auf diesem TV. Gilt für alle Profile. Nutze einen vertrauenswürdigen Endpunkt.</string>
+    <string name="webhook_local">Nur auf diesem Gerät. Gilt für alle Profile. Nutze einen vertrauenswürdigen Endpunkt.</string>
     <string name="webhook_enable">Wiedergabeereignisse senden</string>
     <string name="webhook_privacy">Teilt Titel, Wiedergabezeiten und Details zu ausgewählten Kapiteln. Zum Trennen die URL löschen.</string>
     <string name="webhook_url">Webhook-URL</string>
     <string name="webhook_prompt">Private Webhook-URL eingeben</string>
-    <string name="webhook_configured">Auf diesem TV gespeichert. Auswählen, um zu ersetzen oder zu löschen.</string>
+    <string name="webhook_configured">Auf diesem Gerät gespeichert. Auswählen, um zu ersetzen oder zu löschen.</string>
     <string name="webhook_invalid">Nutze HTTPS oder eine lokale HTTP-Adresse wie http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filme</string>
     <string name="webhook_episodes">Serienfolgen</string>

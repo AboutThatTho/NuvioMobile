@@ -550,7 +550,7 @@
     <string name="sub_font_serif">Antikva</string>
     <string name="sub_font_mono">Fast bredd</string>
     <string name="sub_font_import">Importera från telefon</string>
-    <string name="sub_font_import_desc">Lägg till ett typsnitt i .ttf- eller .otf-format på högst 10 MB. Importerade typsnitt sparas på den här TV:n.</string>
+    <string name="sub_font_import_desc">Lägg till ett typsnitt i .ttf- eller .otf-format på högst 10 MB. Importerade typsnitt sparas på den här enheten.</string>
     <string name="sub_font_import_qr">Skanna med telefonen för att lägga till ett typsnitt i .ttf- eller .otf-format</string>
     <string name="sub_font_missing">Typsnittet är inte tillgängligt på den här enheten. Standardtypsnittet används.</string>
     <string name="sub_font_remove">Ta bort %1$s</string>
@@ -1578,7 +1578,7 @@
     <string name="auth_qr_manual_instruction">Eller gå till %1$s och ange</string>
     <string name="auth_qr_refresh">Uppdatera QR-koden</string>
     <string name="auth_qr_continue_without_account">Fortsätt utan konto</string>
-    <string name="auth_qr_connected">Ditt konto är anslutet på denna TV.</string>
+    <string name="auth_qr_connected">Ditt konto är anslutet på den här enheten.</string>
     <string name="auth_qr_synced_data">Dina synkroniserade data</string>
     <string name="auth_qr_generating">Skapar QR-kod…</string>
     <string name="auth_qr_unavailable">QR-koden är inte tillgänglig. Uppdatera för att försöka igen.</string>
@@ -3472,7 +3472,7 @@
     <string name="library_servers_empty_message">Välj vilka bibliotek som ska visas under Inställningar → Innehåll &amp; Tillägg → Medieservrar.</string>
     <string name="library_server_load_failed">Det gick inte att läsa in %1$s</string>
     <string name="plex_add_description">Logga in med en kod på plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Länka den här tv:n till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
+    <string name="plex_sign_in_subtitle">Länka den här enheten till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
     <string name="servers_code_starting">Hämtar en kod…</string>
     <string name="plex_code_instructions">Öppna %1$s på telefonen eller datorn, logga in på Plex och ange den här koden.</string>
     <string name="plex_code_waiting">Väntar på att koden ska anges…</string>
@@ -3490,7 +3490,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Frånkopplad</string>
     <string name="plex_reach_relay_detail">Plex Relay begränsar videokvaliteten</string>
-    <string name="plex_reach_offline_detail">Kan inte nås från den här tv:n</string>
+    <string name="plex_reach_offline_detail">Kan inte nås från den här enheten</string>
     <string name="plex_users_title">Välj en Plex Home-användare</string>
     <string name="plex_users_subtitle">Vem tittar på %1$s?</string>
     <string name="plex_user_admin">Administratör</string>
@@ -3504,7 +3504,7 @@
     <string name="silo_address_subtitle">Ange adressen du använder för att öppna Silo i en webbläsare.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Söker efter Silo…</string>
-    <string name="silo_code_subtitle">Godkänn den här tv:n på %1$s från telefonen eller datorn.</string>
+    <string name="silo_code_subtitle">Godkänn den här enheten på %1$s från telefonen eller datorn.</string>
     <string name="silo_code_instructions">Skanna koden eller öppna adressen på en enhet där du är inloggad och ange koden.</string>
     <string name="silo_code_waiting">Väntar på godkännande…</string>
     <string name="silo_code_denied">Inloggningen nekades.</string>
@@ -4070,14 +4070,14 @@
     <string name="youtube_continue_watching_video">"YouTube-video"</string>
     <string name="player_mark_link_not_working">"Markera som död länk"</string>
     <string name="player_mark_dead_title">"Markera som död länk?"</string>
-    <string name="player_mark_dead_message">"Länken markeras som död på den här TV:n. Den försvinner från källistan och automatisk uppspelning med Bästa kvalitet hoppar över den framöver. Det går inte att ångra på den här TV:n."</string>
+    <string name="player_mark_dead_message">"Länken markeras som död på den här enheten. Den försvinner från källistan och automatisk uppspelning med Bästa kvalitet hoppar över den framöver. Det går inte att ångra på den här enheten."</string>
     <string name="player_mark_dead_confirm">"Markera som död"</string>
     <string name="dead_link_title">"Länken fungerar inte"</string>
     <string name="dead_link_body">"Videon är mycket kortare än titeln borde vara, så den verkar vara en platshållare. Den väljs inte igen."</string>
     <string name="dead_link_play_next_best">"Spela nästa bästa träff"</string>
     <string name="dead_link_keep_watching">"Fortsätt titta"</string>
     <string name="stream_play_best">Bästa källan  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Valt för den här tv:n: spelar %1$s</string>
+    <string name="stream_picked_for_tv">Valt för den här enheten: spelar %1$s</string>
     <string name="stream_picked_speed">%1$s · internet cirka %2$s Mbit/s</string>
     <string name="stream_picked_up_to_1080p">upp till 1080p</string>
     <string name="stream_picked_and">%1$s och %2$s</string>

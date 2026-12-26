@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">تطبيق النسخ</string>
     <string name="sharing_managed_separately">تُدار منفصلة</string>
     <string name="sharing_use_for">استخدم هذا الإعداد لـ</string>
-    <string name="sharing_use_for_device_wide">هو نفسه أصلًا لكل ملف شخصي على هذا التلفاز.</string>
+    <string name="sharing_use_for_device_wide">هو نفسه أصلًا لكل ملف شخصي على هذا الجهاز.</string>
     <string name="sharing_use_for_note">كل الملفات الشخصية تشترك في قيمة واحدة. والملف المضبوط على «هذا الملف» يحتفظ بقيمته الخاصة.</string>
     <string name="sharing_all_profiles">كل الملفات الشخصية</string>
     <string name="sharing_this_profile">هذا الملف الشخصي</string>
-    <string name="sharing_kept_on_device">يبقى على هذا التلفاز</string>
+    <string name="sharing_kept_on_device">يبقى على هذا الجهاز</string>
     <string name="sharing_sync_devices">المزامنة مع أجهزة أخرى</string>
     <string name="sharing_sync_performance_note">متوقف ما لم تشغّله: فقد يؤثر في السرعة أو الذاكرة أو التخزين أو ما يستطيع هذا التلفاز تشغيله.</string>
     <string name="sharing_sync_note">أرسل هذا الإعداد إلى الملف الشخصي نفسه على أجهزة التلفاز والهواتف الأخرى.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">ابحث عن إعداد باسمه.</string>
     <string name="sharing_search_hint">اسم الإعداد</string>
     <string name="sharing_search_confirm">بحث</string>
-    <string name="sharing_device_only">هذا التلفاز فقط</string>
+    <string name="sharing_device_only">هذا الجهاز فقط</string>
     <string name="sharing_syncs">يُزامَن</string>
     <string name="sharing_no_sync">لا يُزامَن</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">الإعداد</string>
     <string name="sharing_group_sync">المزامنة مع أجهزتك الأخرى</string>
     <string name="sharing_group_sync_off">مزامنة الإعداد متوقفة. شغّلها في إعدادات Live TV للمزامنة بين الأجهزة.</string>
-    <string name="sharing_group_profiles">الملفات الشخصية على هذا التلفاز</string>
+    <string name="sharing_group_profiles">الملفات الشخصية على هذا الجهاز</string>
     <string name="sharing_group_settings">كل الإعدادات</string>
     <string name="sharing_part_open">اختيار إعدادات مفردة</string>
     <string name="sharing_part_whole">مزامنة كل هذه</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">تغيّر الحساب أو الملف الشخصي أثناء النسخ.</string>
     <string name="sharing_err_busy">جارٍ استعادة الإعدادات أو نسخها. حاول مجددًا.</string>
     <string name="sharing_err_try_again">تغيّرت اختياراتك في هذه الأثناء. حاول مجددًا.</string>
-    <string name="sharing_err_not_saved_device">تعذّر حفظ اختياراتك على هذا التلفاز.</string>
+    <string name="sharing_err_not_saved_device">تعذّر حفظ اختياراتك على هذا الجهاز.</string>
     <string name="sharing_selected_count">اختير %1$d</string>
     <string name="sharing_parts_on">%1$d من %2$d مفعّلة</string>
     <string name="sharing_cat_profiles">الملفات الشخصية والرقابة الأبوية</string>
@@ -681,7 +681,7 @@
         <item quantity="many">%d إعدادًا</item>
         <item quantity="other">%d إعداد</item>
     </plurals>
-    <string name="sharing_page_subtitle">الملفات الشخصية على هذا التلفاز والمزامنة مع أجهزتك الأخرى والنسخ الاحتياطية، كلها في مكان واحد.</string>
+    <string name="sharing_page_subtitle">الملفات الشخصية على هذا الجهاز والمزامنة مع أجهزتك الأخرى والنسخ الاحتياطية، كلها في مكان واحد.</string>
     <string name="sharing_section_profiles">الملفات الشخصية</string>
     <string name="sharing_section_profiles_summary">أدر الملفات الشخصية وانسخ الإعدادات بينها</string>
     <string name="sharing_manage_profiles_summary">أضف الملفات الشخصية وعدّلها واحذفها واقفلها.</string>
@@ -702,7 +702,7 @@
     <string name="sharing_err_dest_profile_removed">أُزيل ملف وجهة.</string>
     <string name="sharing_err_playback_backup_restore">تعذّرت استعادة نسخة إعدادات التشغيل الاحتياطية. تحقّق من إعداداتها.</string>
     <string name="sharing_group_all">كل الإعدادات في هذه المجموعة</string>
-    <string name="sharing_group_all_note">يغيّر كل إعدادات هذه المجموعة دفعة واحدة. الإعدادات المحفوظة على هذا التلفاز لا تتغير.</string>
+    <string name="sharing_group_all_note">يغيّر كل إعدادات هذه المجموعة دفعة واحدة. الإعدادات المحفوظة على هذا الجهاز لا تتغير.</string>
     <string name="sharing_value_mixed">مختلط</string>
     <string name="sharing_sec_playlists">قوائم التشغيل</string>
     <string name="sharing_sec_backup_channels">القنوات الاحتياطية</string>

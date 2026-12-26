@@ -1,6 +1,7 @@
 package com.nuvio.tv.mobile
 
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -11,9 +12,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -22,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import com.nuvio.tv.R
@@ -39,19 +43,28 @@ internal val LocalPhoneNav = staticCompositionLocalOf<NavHostController?> { null
 internal class MobileInnerPages {
     var open by mutableIntStateOf(0)
     var filling by mutableIntStateOf(0)
+    /** Its top line leaves the start free: the Back button stands in it instead of above it. */
+    var beside by mutableStateOf(false)
 }
 
 internal val LocalMobileInnerPages = compositionLocalOf<MobileInnerPages?> { null }
 
 /** Put where a page shows a page of its own that Back leaves: a phone gets the Back button above it while [open]. */
 @Composable
-internal fun MobileInnerPage(open: Boolean = true) {
+internal fun MobileInnerPage(open: Boolean = true, beside: Boolean = false) {
     val pages = LocalMobileInnerPages.current ?: return
+    SideEffect { pages.beside = beside }
     if (open) DisposableEffect(pages) {
         pages.open++
         onDispose { pages.open-- }
     }
 }
+
+/** The Back button stands in the page's own top line now, which starts after it ([BACK_IN_LINE]). */
+internal val LocalBackInTopLine = compositionLocalOf { false }
+
+/** Where a page's top line starts while the Back button is in it. */
+internal val BACK_IN_LINE = 56.dp
 
 /** Put in a player drawn inside a page, which has its own Back button: no Back button above it. */
 @Composable
@@ -110,10 +123,12 @@ internal fun rememberOpenedFromPage(route: String, entry: NavBackStackEntry): Bo
 
 /** The Back button itself: the same as the phone's back gesture. */
 @Composable
-internal fun MobileBackButton(modifier: Modifier = Modifier) {
+internal fun MobileBackButton(modifier: Modifier = Modifier, onPicture: Boolean = false) {
     val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher ?: return
     Box(
         modifier.padding(start = NuvioTheme.spacing.sm).size(MOBILE_BACK_ROW).clip(CircleShape)
+            // Readable on any picture, as on a video (MobilePlayerButtons).
+            .then(if (onPicture) Modifier.background(NuvioTheme.colors.Background.copy(alpha = 0.45f)) else Modifier)
             .clickable(role = Role.Button) { back.onBackPressed() },
         contentAlignment = Alignment.Center,
     ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back), tint = NuvioTheme.colors.TextPrimary) }

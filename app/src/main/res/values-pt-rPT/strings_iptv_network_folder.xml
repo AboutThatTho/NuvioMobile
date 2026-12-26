@@ -13,7 +13,7 @@
     <string name="iptv_network_username">Nome de utilizador</string>
     <string name="iptv_network_username_hint">Deixe vazio para acesso de convidado</string>
     <string name="iptv_network_password">Palavra-passe</string>
-    <string name="iptv_network_tips">Use o endereço IP do computador (os nomes muitas vezes não são encontrados). No Windows, partilhe a pasta com Leitura/Escrita para esse utilizador e defina a rede como Privada. Se a VPN desta box estiver ligada, poderá ser necessário permitir a sua rede doméstica.</string>
+    <string name="iptv_network_tips">Use o endereço IP do computador (os nomes muitas vezes não são encontrados). No Windows, partilhe a pasta com Leitura/Escrita para esse utilizador e defina a rede como Privada. Se a VPN deste dispositivo estiver ligada, poderá ser necessário permitir a sua rede doméstica.</string>
     <string name="iptv_network_test_save">Testar e guardar</string>
     <string name="iptv_network_save_anyway">Guardar na mesma</string>
     <string name="iptv_network_remove">Remover</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">A procurar na sua rede doméstica…</string>
     <string name="iptv_network_find_pick">Escolha o computador ou NAS onde guardar as gravações.</string>
     <string name="iptv_network_find_none">Nada encontrado. Verifique se o computador ou NAS está ligado, na mesma rede e com a partilha de ficheiros ativada, depois procure novamente. Ou escreva o endereço.</string>
-    <string name="iptv_network_find_no_network">Esta TV não está numa rede doméstica (Wi-Fi ou Ethernet), por isso não há nada para procurar.</string>
-    <string name="iptv_network_find_vpn">A VPN desta box está ligada, por isso alguns computadores podem não aparecer. Se o seu não estiver na lista, escreva o endereço em vez disso.</string>
+    <string name="iptv_network_find_no_network">Este dispositivo não está numa rede doméstica (Wi-Fi ou Ethernet), por isso não há nada para procurar.</string>
+    <string name="iptv_network_find_vpn">A VPN deste dispositivo está ligada, por isso alguns computadores podem não aparecer. Se o seu não estiver na lista, escreva o endereço em vez disso.</string>
     <string name="iptv_network_find_again">Procurar novamente</string>
     <string name="iptv_network_find_back">Voltar</string>
     <string name="iptv_network_find_login_subtitle">Inicie sessão em %1$s.</string>

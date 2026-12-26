@@ -22,5 +22,5 @@
     <string name="iptv_backup_order_row_subtitle">"Como Backups, Canais rápidos e as páginas de jogos ordenam os sinais de um canal, e qual o Esportes escolhe"</string>
     <string name="iptv_backup_order_group_by_hint">"OK altera. Dentro de cada título, os canais seguem a outra ordem abaixo"</string>
     <string name="iptv_backup_order_sources_hint">"as setas movem um; os novos vão para o fim"</string>
-    <string name="iptv_backup_order_qualities_hint">"coloque FHD acima de 4K se o 4K engasgar nesta TV"</string>
+    <string name="iptv_backup_order_qualities_hint">"coloque FHD acima de 4K se o 4K engasgar neste dispositivo"</string>
 </resources>

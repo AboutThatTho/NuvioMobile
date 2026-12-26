@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: halvány ragyogás a témád színeiben."</string>
     <string name="launcher_settings_background_artwork_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: az alkalmazás saját képe, elmosva."</string>
     <string name="launcher_settings_background_custom_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: egy saját kép."</string>
+    <string name="launcher_settings_background_none_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: csak a sima háttér."</string>
     <string name="launcher_settings_wallpaper_desc">"Kép a TV tárhelyéről vagy USB-meghajtóról."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikonok egy ikoncsomagból, minden alkalmazáshoz. Tartsd lenyomva az OK-t egy alkalmazáson, ha csak azét cserélnéd."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ami éppen szól, lejátszás/szünet és következő gombbal, a Kezdőlap felső sávjában az Értesítések mellett."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Telefon párosítása</string>
     <string name="preflight_pairing_body">Menj ide: %1$s → Fejlesztői beállítások → Vezeték nélküli hibakeresés, és válaszd az Eszköz párosítása párosítási kóddal lehetőséget. Hagyd a kódot a képernyőn, és írd be a telefonodon.</string>
     <string name="setup_sync_title">Beállítások szinkronizálása</string>
-    <string name="setup_sync_working">Beállításaid áthozása erre a tévére…</string>
+    <string name="setup_sync_working">Beállításaid áthozása erre az eszközre…</string>
     <string name="setup_sync_background">Folytatás szinkronizálás közben</string>
     <string name="setup_sync_done">Itt vannak a beállításaid</string>
     <string name="setup_sync_not_done">A beállítások még nincsenek szinkronizálva</string>
-    <string name="setup_sync_not_done_body">Nem sikerült megerősíteni, hogy a beállítások megérkeztek erre a tévére. Ellenőrizd a tévé internetkapcsolatát, és próbáld újra.</string>
+    <string name="setup_sync_not_done_body">Nem sikerült megerősíteni, hogy a beállítások megérkeztek erre az eszközre. Ellenőrizd az eszköz internetkapcsolatát, és próbáld újra.</string>
     <string name="setup_sync_retry">Újra</string>
     <string name="setup_sync_later">Később</string>
     <string name="preflight_ready_body_paired">A telefonod fejezi be a beállítást.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Hozzáadás</string>
     <string name="camera_added">Hozzáadva</string>
     <string name="cameras_searching">Keresés a hálózaton…</string>
-    <string name="cameras_none_found">Egy kamera sem válaszolt. Ellenőrizd, hogy a tévével azonos hálózaton vannak-e, és a kamera alkalmazásában be van-e kapcsolva az ONVIF, majd keress újra.</string>
+    <string name="cameras_none_found">Egy kamera sem válaszolt. Ellenőrizd, hogy ezzel az eszközzel azonos hálózaton vannak-e, és a kamera alkalmazásában be van-e kapcsolva az ONVIF, majd keress újra.</string>
     <string name="cameras_search_again">Keresés újra</string>
     <string name="camera_login_sub">A kamera alkalmazásában megadott név és jelszó.</string>
     <string name="camera_user">Felhasználónév</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">A kamera válaszolt, de nem adott videót. Ellenőrizd, hogy az alkalmazásában be van-e kapcsolva az ONVIF és az RTSP.</string>
     <string name="camera_checking">Ellenőrzés…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Hozz létre hosszú élettartamú hozzáférési tokent a Home Assistantban: profilod, Biztonság, Token létrehozása. Ezen a tévén marad.</string>
+    <string name="home_assistant_sub">Hozz létre hosszú élettartamú hozzáférési tokent a Home Assistantban: profilod, Biztonság, Token létrehozása. Ezen az eszközön marad.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Hozzáférési token</string>
     <string name="home_assistant_connect">Csatlakozás</string>
     <string name="home_assistant_change">Cím vagy token módosítása</string>
     <string name="home_assistant_wrong_token">A Home Assistant nem fogadta el ezt a tokent.</string>
-    <string name="home_assistant_no_answer">A Home Assistant nem válaszolt. Ellenőrizd a címet, és hogy a tévé ugyanazon a hálózaton van-e.</string>
+    <string name="home_assistant_no_answer">A Home Assistant nem válaszolt. Ellenőrizd a címet, és hogy az eszköz ugyanazon a hálózaton van-e.</string>
     <string name="home_assistant_no_cameras">A Home Assistantban még nincsenek kamerák.</string>
     <string name="cameras_done">Kész</string>
     <string name="camera_phone_title">Kamerák hozzáadása telefonról</string>

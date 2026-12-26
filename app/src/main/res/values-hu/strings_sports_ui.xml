@@ -596,7 +596,7 @@
     <string name="sportsui_not_found_guides">"Most nincs benne a csatornáid műsorújságjában. A műsorújság napközben frissül, nézz vissza a kezdéshez közelebb."</string>
     <string name="sportsui_not_found_live">"Még nincs meg a csatornáid között. Amíg az oldal nyitva van, percenként újra ellenőrzi."</string>
     <string name="sportsui_now_prefix">"Most: "</string>
-    <string name="sportsui_playing_on_tv">"Ezen a TV-n szól"</string>
+    <string name="sportsui_playing_on_tv">"Ezen az eszközön szól"</string>
     <string name="sportsui_plus_one_stream">"+1 stream"</string>
     <string name="sportsui_postponed_caps">"ELHALASZTVA"</string>
     <string name="sportsui_premium_event">"PRÉMIUM ÉLŐ ESEMÉNY"</string>

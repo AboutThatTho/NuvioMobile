@@ -589,7 +589,7 @@
     <string name="sportsui_not_found_guides">"Absent des guides de vos chaînes pour l’instant. Les guides se mettent à jour dans la journée : revenez à l’approche du début."</string>
     <string name="sportsui_not_found_live">"Pas encore trouvé dans vos chaînes. Nouvelle vérification chaque minute tant que cette page est ouverte."</string>
     <string name="sportsui_now_prefix">"Maintenant : "</string>
-    <string name="sportsui_playing_on_tv">"En lecture sur ce téléviseur"</string>
+    <string name="sportsui_playing_on_tv">"En lecture sur cet appareil"</string>
     <string name="sportsui_points_n">"%1$s points"</string>
     <string name="sportsui_postponed_caps">"REPORTÉ"</string>
     <string name="sportsui_premium_event">"ÉVÉNEMENT PREMIUM EN DIRECT"</string>

@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"Този поток не е достъпен. Опитайте друг канал."</string>
     <string name="iptv_multiview_error_provider_trouble">"Доставчикът има проблеми. Опитайте по-късно."</string>
     <string name="iptv_multiview_error_provider_failed">"Доставчикът не можа да отвори този поток. Опитайте отново."</string>
-    <string name="iptv_multiview_error_decode">"Този телевизор не може да декодира потока заедно с останалите. Премахнете панел или изберете друг канал."</string>
+    <string name="iptv_multiview_error_decode">"Това устройство не може да декодира потока заедно с останалите. Премахнете панел или изберете друг канал."</string>
     <string name="iptv_multiview_error_drm">"Този защитен канал не можа да се отключи. Опитайте друг канал."</string>
     <string name="iptv_multiview_error_unreachable">"Няма връзка с този поток. Проверете връзката или опитайте отново."</string>
     <string name="iptv_multiview_error_failed">"Този поток не можа да се пусне. Опитайте отново или изберете друг канал."</string>
     <string name="iptv_multiview_error_lost">"Връзката с този поток прекъсна. Опитайте отново или изберете друг канал."</string>
-    <string name="iptv_multiview_error_start">"Телевизорът не можа да стартира този поток. Опитайте друг канал."</string>
+    <string name="iptv_multiview_error_start">"Устройството не можа да стартира този поток. Опитайте друг канал."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

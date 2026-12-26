@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Tên người dùng"</string>
     <string name="iptv_network_username_hint">"Để trống để truy cập khách"</string>
     <string name="iptv_network_password">"Mật khẩu"</string>
-    <string name="iptv_network_tips">"Dùng địa chỉ IP của máy tính (tên thường không tìm thấy). Trên Windows, chia sẻ thư mục với quyền Đọc/Ghi cho người dùng đó và đặt mạng là Riêng tư. Nếu VPN của hộp này đang bật, có thể cần cho mạng gia đình đi qua."</string>
+    <string name="iptv_network_tips">"Dùng địa chỉ IP của máy tính (tên thường không tìm thấy). Trên Windows, chia sẻ thư mục với quyền Đọc/Ghi cho người dùng đó và đặt mạng là Riêng tư. Nếu VPN của thiết bị này đang bật, có thể cần cho mạng gia đình đi qua."</string>
     <string name="iptv_network_test_save">"Kiểm tra và lưu"</string>
     <string name="iptv_network_save_anyway">"Vẫn lưu"</string>
     <string name="iptv_network_remove">"Xóa"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Đang tìm trong mạng gia đình…"</string>
     <string name="iptv_network_find_pick">"Chọn máy tính hoặc NAS để lưu bản ghi."</string>
     <string name="iptv_network_find_none">"Không tìm thấy gì. Hãy kiểm tra máy tính hoặc NAS đang bật, cùng mạng và đã bật chia sẻ tệp, rồi tìm lại. Hoặc nhập địa chỉ."</string>
-    <string name="iptv_network_find_no_network">"TV này không ở trong mạng gia đình (Wi-Fi hoặc Ethernet), nên không có gì để tìm."</string>
-    <string name="iptv_network_find_vpn">"VPN của hộp này đang bật, nên một số máy tính có thể không hiện. Nếu không thấy máy của bạn, hãy nhập địa chỉ."</string>
+    <string name="iptv_network_find_no_network">"Thiết bị này không ở trong mạng gia đình (Wi-Fi hoặc Ethernet), nên không có gì để tìm."</string>
+    <string name="iptv_network_find_vpn">"VPN của thiết bị này đang bật, nên một số máy tính có thể không hiện. Nếu không thấy máy của bạn, hãy nhập địa chỉ."</string>
     <string name="iptv_network_find_again">"Tìm lại"</string>
     <string name="iptv_network_find_back">"Quay lại"</string>
     <string name="iptv_network_find_login_subtitle">"Đăng nhập vào %1$s."</string>

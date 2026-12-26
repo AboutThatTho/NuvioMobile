@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Ghidul, rândul lui de pe Acasă și tot restul Live TV sunt dezactivate. Se pornește și se oprește în Setări → Bară laterală."</string>
     <string name="iptv_settings_turn_on">"Activează"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Restaurezi copia anterioară?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Configurația acestui TV e înlocuită cu copia salvată înainte de ultima salvare."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Configurația acestui dispozitiv e înlocuită cu copia salvată înainte de ultima salvare."</string>
     <string name="iptv_settings_restore">"Restaurează"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Ștergi configurația salvată?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Copia salvată e ștearsă și acest TV nu se mai sincronizează. Acest TV își păstrează propria configurație."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Copia salvată e ștearsă și acest dispozitiv nu se mai sincronizează. Acest dispozitiv își păstrează propria configurație."</string>
     <string name="iptv_settings_disconnect_google_drive">"Deconectezi Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Acest TV nu se mai sincronizează. Copia ta de rezervă rămâne în Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Acest dispozitiv nu se mai sincronizează. Copia ta de rezervă rămâne în Google Drive."</string>
     <string name="iptv_settings_disconnect">"Deconectează"</string>
     <string name="iptv_settings_playlists_guides">"Playlisturi și ghiduri"</string>
     <string name="iptv_settings_playlists">"Playlisturi"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"Cont"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Contul Google în care este salvată configurarea ta Live TV"</string>
     <string name="iptv_settings_connected">"Conectat"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Oprește sincronizarea pe acest televizor (backupul rămâne în Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Oprește sincronizarea pe acest dispozitiv (backupul rămâne în Drive)"</string>
     <string name="iptv_settings_setup_sync">"Sincronizarea configurării"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Playlisturile tale (inclusiv autentificările lor), ghidurile, favoritele, alegerile Sports și Calendar și setările Live TV sunt salvate și menținute la fel pe fiecare dispozitiv pe care te conectezi. După ce îl activezi, alegi ce este inclus."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Salvează configurarea acestui televizor și menține fiecare dispozitiv la fel"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Salvează configurarea acestui dispozitiv și menține fiecare dispozitiv la fel"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Menține playlisturile și setările tale la fel pe fiecare dispozitiv pe care te conectezi."</string>
     <string name="iptv_settings_what_to_sync">"Ce se sincronizează"</string>
     <string name="iptv_settings_sync_now">"Sincronizează acum"</string>
@@ -750,6 +750,7 @@
     <string name="iptv_side_menu_menu_features">"Bară laterală"</string>
     <string name="phone_same_menu">"Sincronizează bara laterală cu televizorul"</string>
     <string name="phone_same_menu_on">"Acest dispozitiv și televizorul au aceleași pagini, aceeași ordine și aceeași pagină de pornire."</string>
+    <string name="phone_last_profile_sub">Sare peste alegerea profilului și deschide ultimul profil folosit pe acest dispozitiv. Televizorul își păstrează propria opțiune.</string>
     <string name="phone_same_menu_off">"Acest dispozitiv are propriile pagini, ordine și pagină de pornire."</string>
     <string name="phone_own_menu_bar">"Primele patru pagini formează bara de jos."</string>
     <string name="phone_menu_about">"Paginile din aplicație, ordinea lor și pagina la care se deschide. O pagină dezactivată este dezactivată peste tot."</string>
@@ -983,7 +984,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">Salvează configurarea mea</string>
     <string name="iptv_settings_setup_sync_not_now">Nu acum</string>
     <string name="iptv_settings_setup_sync_saved_title">Ai o configurare Live TV salvată</string>
-    <string name="iptv_settings_setup_sync_saved_body">Acest televizor are și propria configurare. Combinarea păstrează listele de redare și ghidurile din ambele. Folosirea configurării salvate înlocuiește ce este pe acest televizor.</string>
+    <string name="iptv_settings_setup_sync_saved_body">Acest dispozitiv are și propria configurare. Combinarea păstrează listele de redare și ghidurile din ambele. Folosirea configurării salvate înlocuiește ce este pe acest dispozitiv.</string>
     <string name="iptv_settings_setup_sync_combine_both">Combină ambele</string>
     <string name="iptv_settings_setup_sync_use_saved">Folosește configurarea salvată</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1015,4 +1016,6 @@
     <string name="iptv_settings_sports_only">Doar în centrul sportiv</string>
     <string name="iptv_settings_sports_only_value">Doar în centrul sportiv: %1$s</string>
     <string name="iptv_settings_sports_only_help">Ascunde aceste canale din TV în direct. Centrul sportiv le poate găsi și reda în continuare.</string>
+    <string name="iptv_settings_use_https">Folosește HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Activează dacă adresa furnizorului tău începe cu https://</string>
 </resources>

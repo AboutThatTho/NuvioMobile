@@ -158,6 +158,22 @@
             </intent-filter>
         </receiver>
 
+        <!-- Phones and tablets: notifications (alerts/). The alarm for the next one, and a look for news every few hours. -->
+        <receiver
+            android:name=".alerts.AlertReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.nuvio.tv.alerts.DUE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".alerts.AlertCheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Keeps recordings going while the app is in the background. -->
         <service
             android:name=".livetv.ondemand.VodDownloadService"

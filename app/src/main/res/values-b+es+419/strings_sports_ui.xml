@@ -362,7 +362,7 @@
     <string name="sportsui_player_of_game">"JUGADOR DEL PARTIDO"</string>
     <string name="sportsui_players">"Jugadores"</string>
     <string name="sportsui_playing">"REPRODUCIENDO"</string>
-    <string name="sportsui_playing_on_tv">"Reproduciéndose en este televisor"</string>
+    <string name="sportsui_playing_on_tv">"Reproduciéndose en este dispositivo"</string>
     <string name="sportsui_playoff_line">"Línea de playoffs"</string>
     <string name="sportsui_playoffs">"Playoffs"</string>
     <string name="sportsui_plus_n_streams">"+%1$d emisiones"</string>

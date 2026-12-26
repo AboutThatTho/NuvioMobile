@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"هذا البث غير متاح. جرّب قناة أخرى."</string>
     <string name="iptv_multiview_error_provider_trouble">"يواجه المزوّد مشكلة. أعد المحاولة لاحقًا."</string>
     <string name="iptv_multiview_error_provider_failed">"تعذّر على المزوّد فتح هذا البث. أعد المحاولة."</string>
-    <string name="iptv_multiview_error_decode">"لا يستطيع هذا التلفزيون فك ترميز هذا البث مع البقية. أزل نافذة أو اختر قناة أخرى."</string>
+    <string name="iptv_multiview_error_decode">"لا يستطيع هذا الجهاز فك ترميز هذا البث مع البقية. أزل نافذة أو اختر قناة أخرى."</string>
     <string name="iptv_multiview_error_drm">"تعذّر فتح هذه القناة المحمية. جرّب قناة أخرى."</string>
     <string name="iptv_multiview_error_unreachable">"تعذّر الوصول إلى هذا البث. تحقق من الاتصال أو أعد المحاولة."</string>
     <string name="iptv_multiview_error_failed">"تعذّر تشغيل هذا البث. أعد المحاولة أو اختر قناة أخرى."</string>
     <string name="iptv_multiview_error_lost">"انقطع الاتصال بهذا البث. أعد المحاولة أو اختر قناة أخرى."</string>
-    <string name="iptv_multiview_error_start">"تعذّر على هذا التلفزيون بدء هذا البث. جرّب قناة أخرى."</string>
+    <string name="iptv_multiview_error_start">"تعذّر على هذا الجهاز بدء هذا البث. جرّب قناة أخرى."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

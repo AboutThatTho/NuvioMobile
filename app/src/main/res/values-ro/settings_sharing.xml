@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Aplică copierea</string>
     <string name="sharing_managed_separately">Gestionat separat</string>
     <string name="sharing_use_for">Folosește setarea pentru</string>
-    <string name="sharing_use_for_device_wide">Deja la fel pentru toate profilurile de pe acest TV.</string>
+    <string name="sharing_use_for_device_wide">Deja la fel pentru toate profilurile de pe acest dispozitiv.</string>
     <string name="sharing_use_for_note">Toate profilurile au o singură valoare. Un profil setat pe Acest profil își păstrează valoarea proprie.</string>
     <string name="sharing_all_profiles">Toate profilurile</string>
     <string name="sharing_this_profile">Acest profil</string>
-    <string name="sharing_kept_on_device">Păstrat pe acest TV</string>
+    <string name="sharing_kept_on_device">Păstrat pe acest dispozitiv</string>
     <string name="sharing_sync_devices">Sincronizează cu alte dispozitive</string>
     <string name="sharing_sync_performance_note">Oprit dacă nu îl pornești: poate afecta viteza, memoria, spațiul de stocare sau ce poate reda acest TV.</string>
     <string name="sharing_sync_note">Trimite setarea către același profil de pe celelalte TV-uri și telefoane ale tale.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Găsește o setare după nume.</string>
     <string name="sharing_search_hint">Numele setării</string>
     <string name="sharing_search_confirm">Căutare</string>
-    <string name="sharing_device_only">Doar pe acest TV</string>
+    <string name="sharing_device_only">Doar pe acest dispozitiv</string>
     <string name="sharing_syncs">Se sincronizează</string>
     <string name="sharing_no_sync">Nu se sincronizează</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Setare</string>
     <string name="sharing_group_sync">Sincronizează cu celelalte dispozitive ale tale</string>
     <string name="sharing_group_sync_off">Sincronizarea configurării este oprită. Pornește-o din setările Live TV ca să sincronizezi între dispozitive.</string>
-    <string name="sharing_group_profiles">Profiluri pe acest TV</string>
+    <string name="sharing_group_profiles">Profiluri pe acest dispozitiv</string>
     <string name="sharing_group_settings">Toate setările</string>
     <string name="sharing_part_open">Alege setări individuale</string>
     <string name="sharing_part_whole">Sincronizează-le pe toate</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Contul sau profilul s-a schimbat în timpul copierii.</string>
     <string name="sharing_err_busy">Setările se restaurează sau se copiază. Încearcă din nou.</string>
     <string name="sharing_err_try_again">Alegerile tale s-au schimbat între timp. Încearcă din nou.</string>
-    <string name="sharing_err_not_saved_device">Alegerile tale nu au putut fi salvate pe acest TV.</string>
+    <string name="sharing_err_not_saved_device">Alegerile tale nu au putut fi salvate pe acest dispozitiv.</string>
     <string name="sharing_selected_count">%1$d alese</string>
     <string name="sharing_parts_on">%1$d din %2$d pornite</string>
     <string name="sharing_cat_profiles">Profiluri și control parental</string>
@@ -678,7 +678,7 @@
         <item quantity="few">%d setări</item>
         <item quantity="other">%d de setări</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profilurile de pe acest televizor, sincronizarea cu celelalte dispozitive și copiile de rezervă, toate într-un loc.</string>
+    <string name="sharing_page_subtitle">Profilurile de pe acest dispozitiv, sincronizarea cu celelalte dispozitive și copiile de rezervă, toate într-un loc.</string>
     <string name="sharing_section_profiles">Profiluri</string>
     <string name="sharing_section_profiles_summary">Gestionează profilurile și copiază setări între ele</string>
     <string name="sharing_manage_profiles_summary">Adaugă, editează, șterge și blochează profiluri.</string>
@@ -699,7 +699,7 @@
     <string name="sharing_err_dest_profile_removed">Un profil de destinație a fost eliminat.</string>
     <string name="sharing_err_playback_backup_restore">Copie de rezervă a setărilor de redare nu a putut fi restaurată. Verifică setările.</string>
     <string name="sharing_group_all">Toate setările din acest grup</string>
-    <string name="sharing_group_all_note">Schimbă dintr-odată toate setările din acest grup. Setările păstrate pe acest televizor nu se schimbă.</string>
+    <string name="sharing_group_all_note">Schimbă dintr-odată toate setările din acest grup. Setările păstrate pe acest dispozitiv nu se schimbă.</string>
     <string name="sharing_value_mixed">Mixt</string>
     <string name="sharing_sec_playlists">Playlisturi</string>
     <string name="sharing_sec_backup_channels">Canale de rezervă</string>

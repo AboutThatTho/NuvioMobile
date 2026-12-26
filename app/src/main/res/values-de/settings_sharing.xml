@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Kopie übernehmen</string>
     <string name="sharing_managed_separately">Separat verwaltet</string>
     <string name="sharing_use_for">Diese Einstellung verwenden für</string>
-    <string name="sharing_use_for_device_wide">Bereits für jedes Profil auf diesem Fernseher gleich.</string>
+    <string name="sharing_use_for_device_wide">Bereits für jedes Profil auf diesem Gerät gleich.</string>
     <string name="sharing_use_for_note">Alle Profile teilen einen Wert. Ein Profil, das auf „Dieses Profil“ eingestellt ist, behält seinen eigenen.</string>
     <string name="sharing_all_profiles">Alle Profile</string>
     <string name="sharing_this_profile">Dieses Profil</string>
-    <string name="sharing_kept_on_device">Auf diesem Fernseher behalten</string>
+    <string name="sharing_kept_on_device">Auf diesem Gerät behalten</string>
     <string name="sharing_sync_devices">Mit anderen Geräten synchronisieren</string>
     <string name="sharing_sync_performance_note">Aus, wenn du es nicht einschaltest: Es kann Geschwindigkeit, Speicher, Speicherplatz oder beeinflussen, was dieser Fernseher abspielen kann.</string>
     <string name="sharing_sync_note">Sende diese Einstellung an dasselbe Profil auf deinen anderen Fernsehern und Handys.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Finde eine Einstellung nach Name.</string>
     <string name="sharing_search_hint">Name der Einstellung</string>
     <string name="sharing_search_confirm">Suchen</string>
-    <string name="sharing_device_only">Nur dieser Fernseher</string>
+    <string name="sharing_device_only">Nur dieses Gerät</string>
     <string name="sharing_syncs">Synchronisiert</string>
     <string name="sharing_no_sync">Synchronisiert nicht</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Einstellung</string>
     <string name="sharing_group_sync">Mit deinen anderen Geräten synchronisieren</string>
     <string name="sharing_group_sync_off">Setup Sync ist aus. Schalte es in den Live-TV-Einstellungen ein, um zwischen Geräten zu synchronisieren.</string>
-    <string name="sharing_group_profiles">Profile auf diesem Fernseher</string>
+    <string name="sharing_group_profiles">Profile auf diesem Gerät</string>
     <string name="sharing_group_settings">Alle Einstellungen</string>
     <string name="sharing_part_open">Einzelne Einstellungen wählen</string>
     <string name="sharing_part_whole">Alle diese synchronisieren</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Das Konto oder Profil hat sich während des Kopierens geändert.</string>
     <string name="sharing_err_busy">Einstellungen werden gerade wiederhergestellt oder kopiert. Versuch es erneut.</string>
     <string name="sharing_err_try_again">Deine Auswahl hat sich inzwischen geändert. Versuch es erneut.</string>
-    <string name="sharing_err_not_saved_device">Deine Auswahl konnte auf diesem Fernseher nicht gespeichert werden.</string>
+    <string name="sharing_err_not_saved_device">Deine Auswahl konnte auf diesem Gerät nicht gespeichert werden.</string>
     <string name="sharing_selected_count">%1$d ausgewählt</string>
     <string name="sharing_parts_on">%1$d von %2$d an</string>
     <string name="sharing_cat_profiles">Profile &amp; Jugendschutz</string>
@@ -677,7 +677,7 @@
         <item quantity="one">%d Einstellung</item>
         <item quantity="other">%d Einstellungen</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profile auf diesem Fernseher, Sync mit deinen anderen Geräten und Sicherungen – alles an einem Ort.</string>
+    <string name="sharing_page_subtitle">Profile auf diesem Gerät, Sync mit deinen anderen Geräten und Sicherungen – alles an einem Ort.</string>
     <string name="sharing_section_profiles">Profile</string>
     <string name="sharing_section_profiles_summary">Profile verwalten und Einstellungen zwischen ihnen kopieren</string>
     <string name="sharing_manage_profiles_summary">Profile hinzufügen, bearbeiten, löschen und sperren.</string>
@@ -698,7 +698,7 @@
     <string name="sharing_err_dest_profile_removed">Ein Zielprofil wurde entfernt.</string>
     <string name="sharing_err_playback_backup_restore">Das Backup der Wiedergabe-Einstellungen konnte nicht wiederhergestellt werden. Prüfe die Einstellungen.</string>
     <string name="sharing_group_all">Alle Einstellungen dieser Gruppe</string>
-    <string name="sharing_group_all_note">Ändert alle Einstellungen dieser Gruppe auf einmal. Einstellungen, die auf diesem Fernseher bleiben, werden nicht geändert.</string>
+    <string name="sharing_group_all_note">Ändert alle Einstellungen dieser Gruppe auf einmal. Einstellungen, die auf diesem Gerät bleiben, werden nicht geändert.</string>
     <string name="sharing_value_mixed">Gemischt</string>
     <string name="sharing_sec_playlists">Playlists</string>
     <string name="sharing_sec_backup_channels">Ersatzsender</string>

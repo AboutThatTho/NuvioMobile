@@ -2,7 +2,7 @@
 <resources>
     <string name="discover_country_change">দেশ বদলান</string>
     <string name="discover_country_choose">দেশ বেছে নিন</string>
-    <string name="discover_country_this_tv">এই টিভি</string>
+    <string name="discover_country_this_tv">এই ডিভাইস</string>
     <string name="discover_country_empty">এই মুহূর্তে %1$s-এর জন্য দেখানোর কিছু নেই</string>
     <string name="discover_country_empty_sub">পরে আবার চেষ্টা করুন বা দেশ বদলান।</string>
     <string name="discover_mood_question">কী দেখার মেজাজে আছেন?</string>
@@ -188,6 +188,6 @@
     <string name="discover_country_why_made_series">%1$s-এ নির্মিত সিরিজ, এই মুহূর্তে সবচেয়ে জনপ্রিয়গুলোর একটি।</string>
     <string name="discover_country_why_made_film">%1$s-এ নির্মিত সিনেমা, এই মুহূর্তে সবচেয়ে জনপ্রিয়গুলোর একটি।</string>
     <string name="discover_country_setting">Discover-এ আমার দেশ দেখান</string>
-    <string name="discover_country_setting_sub">স্ট্রিম করার শীর্ষ ১০, প্রেক্ষাগৃহে যা চলছে ও আপনার দেশে যা নির্মিত। আপনার Android TV-তে সেট করা দেশ দিয়ে শুরু হয়; পাতার \'দেশ বদলান\' দিয়ে অন্যটি বাছুন।</string>
+    <string name="discover_country_setting_sub">স্ট্রিম করার শীর্ষ ১০, প্রেক্ষাগৃহে যা চলছে ও আপনার দেশে যা নির্মিত। আপনার ডিভাইসে সেট করা দেশ দিয়ে শুরু হয়; পাতার \'দেশ বদলান\' দিয়ে অন্যটি বাছুন।</string>
     <string name="discover_regional">"আঞ্চলিক"</string>
 </resources>

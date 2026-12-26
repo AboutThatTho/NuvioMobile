@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Benutzername"</string>
     <string name="iptv_network_username_hint">"Leer lassen für Gastzugriff"</string>
     <string name="iptv_network_password">"Passwort"</string>
-    <string name="iptv_network_tips">"Nutze die IP-Adresse des Computers (Namen werden oft nicht gefunden). Gib den Ordner unter Windows mit Lesen/Schreiben für diesen Benutzer frei und stelle das Netzwerk auf Privat. Ist das VPN dieser Box an, muss dein Heimnetz eventuell durchgelassen werden."</string>
+    <string name="iptv_network_tips">"Nutze die IP-Adresse des Computers (Namen werden oft nicht gefunden). Gib den Ordner unter Windows mit Lesen/Schreiben für diesen Benutzer frei und stelle das Netzwerk auf Privat. Ist das VPN dieses Geräts an, muss dein Heimnetz eventuell durchgelassen werden."</string>
     <string name="iptv_network_test_save">"Testen und speichern"</string>
     <string name="iptv_network_save_anyway">"Trotzdem speichern"</string>
     <string name="iptv_network_remove">"Entfernen"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Heimnetz wird durchsucht…"</string>
     <string name="iptv_network_find_pick">"Wähle den Computer oder das NAS für die Aufnahmen."</string>
     <string name="iptv_network_find_none">"Nichts gefunden. Prüfe, ob Computer oder NAS eingeschaltet, im selben Netz und die Dateifreigabe an ist, und suche erneut. Oder gib die Adresse ein."</string>
-    <string name="iptv_network_find_no_network">"Dieser Fernseher ist in keinem Heimnetz (WLAN oder Ethernet), daher gibt es nichts zu durchsuchen."</string>
-    <string name="iptv_network_find_vpn">"Das VPN dieser Box ist an, daher erscheinen manche Computer eventuell nicht. Fehlt deiner, gib seine Adresse ein."</string>
+    <string name="iptv_network_find_no_network">"Dieses Gerät ist in keinem Heimnetz (WLAN oder Ethernet), daher gibt es nichts zu durchsuchen."</string>
+    <string name="iptv_network_find_vpn">"Das VPN dieses Geräts ist an, daher erscheinen manche Computer eventuell nicht. Fehlt deiner, gib seine Adresse ein."</string>
     <string name="iptv_network_find_again">"Erneut suchen"</string>
     <string name="iptv_network_find_back">"Zurück"</string>
     <string name="iptv_network_find_login_subtitle">"Bei %1$s anmelden."</string>

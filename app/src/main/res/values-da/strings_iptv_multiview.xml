@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Denne stream er ikke tilgængelig. Prøv en anden kanal."</string>
     <string name="iptv_multiview_error_provider_trouble">"Udbyderen har problemer. Prøv igen senere."</string>
     <string name="iptv_multiview_error_provider_failed">"Udbyderen kunne ikke åbne denne stream. Prøv igen."</string>
-    <string name="iptv_multiview_error_decode">"Dette tv kan ikke afkode denne stream sammen med de andre. Fjern en rude, eller vælg en anden kanal."</string>
+    <string name="iptv_multiview_error_decode">"Denne enhed kan ikke afkode denne stream sammen med de andre. Fjern en rude, eller vælg en anden kanal."</string>
     <string name="iptv_multiview_error_drm">"Denne beskyttede kanal kunne ikke låses op. Prøv en anden kanal."</string>
     <string name="iptv_multiview_error_unreachable">"Kan ikke nå denne stream. Tjek forbindelsen, eller prøv igen."</string>
     <string name="iptv_multiview_error_failed">"Denne stream kunne ikke afspilles. Prøv igen, eller vælg en anden kanal."</string>
     <string name="iptv_multiview_error_lost">"Mistede forbindelsen til denne stream. Prøv igen, eller vælg en anden kanal."</string>
-    <string name="iptv_multiview_error_start">"Dette tv kunne ikke starte denne stream. Prøv en anden kanal."</string>
+    <string name="iptv_multiview_error_start">"Denne enhed kunne ikke starte denne stream. Prøv en anden kanal."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout">"Layout"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>

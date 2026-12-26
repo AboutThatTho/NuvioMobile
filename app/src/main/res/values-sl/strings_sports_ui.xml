@@ -601,7 +601,7 @@
     <string name="sportsui_not_found_live">"V vaših kanalih še ni najdeno. Preverja se vsako minuto, dokler je ta stran odprta."</string>
     <string name="sportsui_now_prefix">"Zdaj: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Predvaja se na tem TV"</string>
+    <string name="sportsui_playing_on_tv">"Predvaja se na tej napravi"</string>
     <string name="sportsui_postponed_caps">"PRESTAVLJENO"</string>
     <string name="sportsui_premium_event">"PREMIUM DOGODEK V ŽIVO"</string>
     <string name="sportsui_rec">"REC"</string>

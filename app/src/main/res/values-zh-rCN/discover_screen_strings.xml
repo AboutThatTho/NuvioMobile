@@ -180,11 +180,11 @@
     <string name="discover_country_why_made_series">%1$s出品的剧集，当前最受欢迎之一。</string>
     <string name="discover_country_why_made_film">%1$s出品的电影，当前最受欢迎之一。</string>
     <string name="discover_country_setting">在 “发现” 中显示我的国家</string>
-    <string name="discover_country_setting_sub">流媒体 Top 10、院线热映，以及你的 Android TV 所设国家出品的作品</string>
+    <string name="discover_country_setting_sub">流媒体 Top 10、院线热映，以及你的设备所设国家出品的作品</string>
     <string name="licenses_attributions_justwatch_body">流媒体播放渠道数据来自 JustWatch。</string>
     <string name="discover_country_change">更改国家/地区</string>
     <string name="discover_country_choose">选择国家/地区</string>
-    <string name="discover_country_this_tv">此电视</string>
+    <string name="discover_country_this_tv">此设备</string>
     <string name="discover_country_empty">%1$s 目前没有可显示的内容</string>
     <string name="discover_country_empty_sub">请稍后重试或更改国家/地区。</string>
     <string name="discover_regional">"地区"</string>

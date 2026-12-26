@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">डाउनलोड फ़ोल्डर</string>
     <string name="iptv_od_dl_folder_hint">चुनें कि नई फ़िल्में और एपिसोड कहाँ सहेजे जाएँ।</string>
     <string name="iptv_od_choose_folder">फ़ोल्डर चुनें</string>
-    <string name="iptv_od_use_browse">इस टीवी पर ड्राइव ब्राउज़ करें का उपयोग करें।</string>
-    <string name="iptv_od_no_picker">यह टीवी फ़ोल्डर चुनने की सुविधा नहीं देता।</string>
+    <string name="iptv_od_use_browse">इस डिवाइस पर ड्राइव ब्राउज़ करें का उपयोग करें।</string>
+    <string name="iptv_od_no_picker">यह डिवाइस फ़ोल्डर चुनने की सुविधा नहीं देता।</string>
     <string name="iptv_od_browse_drives">ड्राइव ब्राउज़ करें</string>
     <string name="iptv_od_browse_drives_hint">इंटरनल स्टोरेज, SD कार्ड या USB ड्राइव</string>
-    <string name="iptv_od_no_file_settings">इस टीवी ने फ़ाइल एक्सेस सेटिंग नहीं खोली।</string>
+    <string name="iptv_od_no_file_settings">इस डिवाइस ने फ़ाइल एक्सेस सेटिंग नहीं खोली।</string>
     <string name="iptv_od_err_choose_episode">डाउनलोड करने के लिए कोई एपिसोड चुनें।</string>
     <string name="iptv_od_err_episode_playlist">इस प्लेलिस्ट से कोई एपिसोड चुनें।</string>
     <string name="iptv_od_err_choose_folder">पहले डाउनलोड फ़ोल्डर चुनें।</string>

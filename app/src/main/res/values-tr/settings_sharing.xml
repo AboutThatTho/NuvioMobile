@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Kopyayı uygula</string>
     <string name="sharing_managed_separately">Ayrı yönetilir</string>
     <string name="sharing_use_for">Bu ayarı şunun için kullan</string>
-    <string name="sharing_use_for_device_wide">Bu TV\'deki her profil için zaten aynı.</string>
+    <string name="sharing_use_for_device_wide">Bu cihazdaki her profil için zaten aynı.</string>
     <string name="sharing_use_for_note">Tüm profiller tek bir değeri paylaşır. Bu profil olarak ayarlanan profil kendi değerini korur.</string>
     <string name="sharing_all_profiles">Tüm profiller</string>
     <string name="sharing_this_profile">Bu profil</string>
-    <string name="sharing_kept_on_device">Bu TV\'de tutulur</string>
+    <string name="sharing_kept_on_device">Bu cihazda tutulur</string>
     <string name="sharing_sync_devices">Diğer cihazlarla senkronize et</string>
     <string name="sharing_sync_performance_note">Sen açmadıkça kapalı: hızı, belleği, depolamayı veya bu TV\'nin oynatabileceklerini etkileyebilir.</string>
     <string name="sharing_sync_note">Bu ayarı diğer TV ve telefonlarındaki aynı profile gönder.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Bir ayarı adıyla bul.</string>
     <string name="sharing_search_hint">Ayar adı</string>
     <string name="sharing_search_confirm">Arama</string>
-    <string name="sharing_device_only">Yalnızca bu TV</string>
+    <string name="sharing_device_only">Yalnızca bu cihaz</string>
     <string name="sharing_syncs">Senkronize olur</string>
     <string name="sharing_no_sync">Senkronize olmaz</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Ayar</string>
     <string name="sharing_group_sync">Diğer cihazlarınla senkronize et</string>
     <string name="sharing_group_sync_off">Kurulum Senkronizasyonu kapalı. Cihazlar arasında senkronize etmek için Live TV ayarlarından aç.</string>
-    <string name="sharing_group_profiles">Bu TV\'deki profiller</string>
+    <string name="sharing_group_profiles">Bu cihazdaki profiller</string>
     <string name="sharing_group_settings">Tüm ayarlar</string>
     <string name="sharing_part_open">Tek tek ayarları seç</string>
     <string name="sharing_part_whole">Bunların hepsini senkronize et</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Kopyalama sırasında hesap veya profil değişti.</string>
     <string name="sharing_err_busy">Ayarlar geri yükleniyor veya kopyalanıyor. Tekrar dene.</string>
     <string name="sharing_err_try_again">Bu arada seçimlerin değişti. Tekrar dene.</string>
-    <string name="sharing_err_not_saved_device">Seçimlerin bu TV\'ye kaydedilemedi.</string>
+    <string name="sharing_err_not_saved_device">Seçimlerin bu cihaza kaydedilemedi.</string>
     <string name="sharing_selected_count">%1$d seçildi</string>
     <string name="sharing_parts_on">%2$d içinde %1$d açık</string>
     <string name="sharing_cat_profiles">Profiller ve ebeveyn kontrolleri</string>
@@ -677,7 +677,7 @@
         <item quantity="one">%d ayar</item>
         <item quantity="other">%d ayar</item>
     </plurals>
-    <string name="sharing_page_subtitle">Bu TV\'deki profiller, diğer cihazlarınızla senkronizasyon ve yedekler tek bir yerde.</string>
+    <string name="sharing_page_subtitle">Bu cihazdaki profiller, diğer cihazlarınızla senkronizasyon ve yedekler tek bir yerde.</string>
     <string name="sharing_section_profiles">Profiller</string>
     <string name="sharing_section_profiles_summary">Profilleri yönetin ve aralarında ayar kopyalayın</string>
     <string name="sharing_manage_profiles_summary">Profil ekleyin, düzenleyin, silin ve kilitleyin.</string>
@@ -698,7 +698,7 @@
     <string name="sharing_err_dest_profile_removed">Bir hedef profil kaldırıldı.</string>
     <string name="sharing_err_playback_backup_restore">Oynatma ayarları yedeği geri yüklenemedi. Ayarlarını kontrol et.</string>
     <string name="sharing_group_all">Bu gruptaki tüm ayarlar</string>
-    <string name="sharing_group_all_note">Bu gruptaki tüm ayarları tek seferde değiştirir. Bu TV\'de kalan ayarlar değişmez.</string>
+    <string name="sharing_group_all_note">Bu gruptaki tüm ayarları tek seferde değiştirir. Bu cihazda kalan ayarlar değişmez.</string>
     <string name="sharing_value_mixed">Karışık</string>
     <string name="sharing_sec_playlists">Oynatma listeleri</string>
     <string name="sharing_sec_backup_channels">Yedek kanallar</string>

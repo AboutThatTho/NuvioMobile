@@ -1485,7 +1485,7 @@
     <string name="auth_qr_scan_instruction">Scan QR, godkend i browseren, og vend tilbage hertil.</string>
     <string name="auth_qr_refresh">Opdater QR</string>
     <string name="auth_qr_continue_without_account">Fortsæt uden konto</string>
-    <string name="auth_qr_connected">Din konto er forbundet på dette TV.</string>
+    <string name="auth_qr_connected">Din konto er forbundet på denne enhed.</string>
     <string name="auth_qr_synced_data">Dine synkroniserede data</string>
     <string name="auth_qr_generating">Genererer QR\u2026</string>
     <string name="auth_qr_unavailable">QR utilgængelig. Opdater for at prøve igen.</string>
@@ -2706,7 +2706,7 @@
     <string name="sub_font_serif">"Serif"</string>
     <string name="sub_font_mono">"Fast bredde"</string>
     <string name="sub_font_import">"Importer fra telefon"</string>
-    <string name="sub_font_import_desc">"Tilføj en .ttf- eller .otf-skrifttype på op til 10 MB. Importerede skrifttyper bliver på dette tv."</string>
+    <string name="sub_font_import_desc">"Tilføj en .ttf- eller .otf-skrifttype på op til 10 MB. Importerede skrifttyper bliver på denne enhed."</string>
     <string name="sub_font_import_qr">"Scan med din telefon for at tilføje en .ttf- eller .otf-skrifttype"</string>
     <string name="sub_font_missing">"Skrifttypen findes ikke på denne enhed. Standardskrifttypen bruges."</string>
     <string name="sub_font_remove">"Fjern %1$s"</string>
@@ -3349,14 +3349,14 @@
     <string name="debrid_stream_min_quality_title">"Minimumskvalitet"</string>
     <string name="player_mark_link_not_working">"Markér som dødt link"</string>
     <string name="player_mark_dead_title">"Markér som dødt link?"</string>
-    <string name="player_mark_dead_message">"Linket markeres som dødt på dette tv. Det forsvinder fra kildelisten, og automatisk afspilning i bedste kvalitet springer det over fremover. Det kan ikke fortrydes på dette tv."</string>
+    <string name="player_mark_dead_message">"Linket markeres som dødt på denne enhed. Det forsvinder fra kildelisten, og automatisk afspilning i bedste kvalitet springer det over fremover. Det kan ikke fortrydes på denne enhed."</string>
     <string name="player_mark_dead_confirm">"Markér som dødt"</string>
     <string name="dead_link_title">"Linket virker ikke"</string>
     <string name="dead_link_body">"Videoen er meget kortere, end titlen burde være, så den ligner en pladsholder. Den vælges ikke igen."</string>
     <string name="dead_link_play_next_best">"Afspil næstbedste match"</string>
     <string name="dead_link_keep_watching">"Se videre"</string>
     <string name="stream_play_best">Bedste kilde  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Valgt til dette tv: afspiller %1$s</string>
+    <string name="stream_picked_for_tv">Valgt til denne enhed: afspiller %1$s</string>
     <string name="stream_picked_speed">%1$s · internet cirka %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">op til 1080p</string>
     <string name="stream_picked_and">%1$s og %2$s</string>

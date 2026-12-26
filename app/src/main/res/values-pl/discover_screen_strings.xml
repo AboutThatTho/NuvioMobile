@@ -189,11 +189,11 @@
     <string name="discover_country_why_made_series">Serial z tego kraju (%1$s), jeden z najpopularniejszych teraz.</string>
     <string name="discover_country_why_made_film">Film z tego kraju (%1$s), jeden z najpopularniejszych teraz.</string>
     <string name="discover_country_setting">Pokaż mój kraj w „Odkrywaj”</string>
-    <string name="discover_country_setting_sub">Top 10 w streamingu, filmy w kinach i produkcje z kraju ustawionego na Twoim Android TV</string>
+    <string name="discover_country_setting_sub">Top 10 w streamingu, filmy w kinach i produkcje z kraju ustawionego na Twoim urządzeniu</string>
     <string name="licenses_attributions_justwatch_body">Dane o dostępności w streamingu od JustWatch.</string>
     <string name="discover_country_change">Zmień kraj</string>
     <string name="discover_country_choose">Wybierz kraj</string>
-    <string name="discover_country_this_tv">Ten telewizor</string>
+    <string name="discover_country_this_tv">To urządzenie</string>
     <string name="discover_country_empty">Teraz nie ma nic do pokazania: %1$s</string>
     <string name="discover_country_empty_sub">Spróbuj później lub zmień kraj.</string>
     <string name="discover_regional">"Regionalne"</string>

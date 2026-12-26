@@ -267,6 +267,7 @@
     <string name="launcher_settings_background_glow_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: temanın renklerinde hafif bir parıltı."</string>
     <string name="launcher_settings_background_artwork_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: o uygulamanın bulanık görseli."</string>
     <string name="launcher_settings_background_custom_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: kendi resmin."</string>
+    <string name="launcher_settings_background_none_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: yalnızca düz arka plan."</string>
     <string name="launcher_settings_wallpaper_desc">"TV depolamasından veya USB sürücüden bir resim."</string>
     <string name="launcher_settings_icon_pack_desc">"Her uygulama için bir simge paketi uygulamasından simgeler. Yalnızca birinin simgesini değiştirmek için o uygulamada OK\'i basılı tut."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ana sayfanın üst çubuğunda, Bildirimler\'in yanında çalan şey; oynat/duraklat ve sonraki ile."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Telefon eşleştirme</string>
     <string name="preflight_pairing_body">%1$s → Geliştirici seçenekleri → Kablosuz hata ayıklama yolunu izleyip Cihazı eşleme koduyla eşle\'yi seçin. Kod ekranda kalsın, telefonunuza yazın.</string>
     <string name="setup_sync_title">Kurulum eşitleme</string>
-    <string name="setup_sync_working">Kurulumunuz bu TV\'ye getiriliyor…</string>
+    <string name="setup_sync_working">Kurulumunuz bu cihaza getiriliyor…</string>
     <string name="setup_sync_background">Eşitlenirken devam et</string>
     <string name="setup_sync_done">Kurulumunuz burada</string>
     <string name="setup_sync_not_done">Kurulum henüz eşitlenmedi</string>
-    <string name="setup_sync_not_done_body">Kurulumunuzun bu TV\'ye ulaştığı doğrulanamadı. TV\'nin internet bağlantısını kontrol edip tekrar deneyin.</string>
+    <string name="setup_sync_not_done_body">Kurulumunuzun bu cihaza ulaştığı doğrulanamadı. cihazın internet bağlantısını kontrol edip tekrar deneyin.</string>
     <string name="setup_sync_retry">Tekrar dene</string>
     <string name="setup_sync_later">Sonra yap</string>
     <string name="preflight_ready_body_paired">Telefonunuz kurulumu bitiriyor.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Ekle</string>
     <string name="camera_added">Eklendi</string>
     <string name="cameras_searching">Ağınız aranıyor…</string>
-    <string name="cameras_none_found">Hiçbir kamera yanıt vermedi. TV ile aynı ağda olduklarını ve kameranın uygulamasında ONVIF\'in açık olduğunu kontrol edip tekrar arayın.</string>
+    <string name="cameras_none_found">Hiçbir kamera yanıt vermedi. cihaz ile aynı ağda olduklarını ve kameranın uygulamasında ONVIF\'in açık olduğunu kontrol edip tekrar arayın.</string>
     <string name="cameras_search_again">Tekrar ara</string>
     <string name="camera_login_sub">Kameranın uygulamasında belirlenen ad ve parola.</string>
     <string name="camera_user">Kullanıcı adı</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">Kamera yanıt verdi ama görüntü göndermedi. Uygulamasında ONVIF ve RTSP\'nin açık olduğunu kontrol edin.</string>
     <string name="camera_checking">Kontrol ediliyor…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Home Assistant\'ta uzun ömürlü bir erişim belirteci oluşturun: profiliniz, Güvenlik, Belirteç oluştur. Belirteç bu TV\'de kalır.</string>
+    <string name="home_assistant_sub">Home Assistant\'ta uzun ömürlü bir erişim belirteci oluşturun: profiliniz, Güvenlik, Belirteç oluştur. Belirteç bu cihazda kalır.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Erişim belirteci</string>
     <string name="home_assistant_connect">Bağlan</string>
     <string name="home_assistant_change">Adresi veya belirteci değiştir</string>
     <string name="home_assistant_wrong_token">Home Assistant bu belirteci kabul etmedi.</string>
-    <string name="home_assistant_no_answer">Home Assistant yanıt vermedi. Adresi ve TV\'nin aynı ağda olduğunu kontrol edin.</string>
+    <string name="home_assistant_no_answer">Home Assistant yanıt vermedi. Adresi ve cihazın aynı ağda olduğunu kontrol edin.</string>
     <string name="home_assistant_no_cameras">Home Assistant\'ta henüz kamera yok.</string>
     <string name="cameras_done">Bitti</string>
     <string name="camera_phone_title">Telefonunuzdan kamera ekleyin</string>

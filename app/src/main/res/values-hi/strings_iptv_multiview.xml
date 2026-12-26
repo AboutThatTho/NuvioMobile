@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"यह स्ट्रीम उपलब्ध नहीं है। दूसरा चैनल आज़माएँ।"</string>
     <string name="iptv_multiview_error_provider_trouble">"प्रोवाइडर में समस्या है। बाद में फिर कोशिश करें।"</string>
     <string name="iptv_multiview_error_provider_failed">"प्रोवाइडर यह स्ट्रीम नहीं खोल सका। फिर कोशिश करें।"</string>
-    <string name="iptv_multiview_error_decode">"यह टीवी इस स्ट्रीम को बाकी के साथ डीकोड नहीं कर सकता। एक पेन हटाएँ या दूसरा चैनल चुनें।"</string>
+    <string name="iptv_multiview_error_decode">"यह डिवाइस इस स्ट्रीम को बाकी के साथ डीकोड नहीं कर सकता। एक पेन हटाएँ या दूसरा चैनल चुनें।"</string>
     <string name="iptv_multiview_error_drm">"यह सुरक्षित चैनल अनलॉक नहीं हो सका। दूसरा चैनल आज़माएँ।"</string>
     <string name="iptv_multiview_error_unreachable">"इस स्ट्रीम तक नहीं पहुँच सके। कनेक्शन जाँचें या फिर कोशिश करें।"</string>
     <string name="iptv_multiview_error_failed">"यह स्ट्रीम नहीं चल सकी। फिर कोशिश करें या दूसरा चैनल चुनें।"</string>
     <string name="iptv_multiview_error_lost">"इस स्ट्रीम से कनेक्शन टूट गया। फिर कोशिश करें या दूसरा चैनल चुनें।"</string>
-    <string name="iptv_multiview_error_start">"यह टीवी इस स्ट्रीम को शुरू नहीं कर सका। दूसरा चैनल आज़माएँ।"</string>
+    <string name="iptv_multiview_error_start">"यह डिवाइस इस स्ट्रीम को शुरू नहीं कर सका। दूसरा चैनल आज़माएँ।"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

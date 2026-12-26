@@ -1050,7 +1050,9 @@ class StreamScreenViewModel @Inject constructor(
             //   addons finish or the hard timeout (60s) forces a fallback.
             val timeoutMs = playerSettings.streamAutoPlayTimeoutSeconds * 1_000L
             if (!downloadMode && PlayerSettings.isBoundedTimeout(playerSettings.streamAutoPlayTimeoutSeconds)) {
-                delay(timeoutMs)
+                // Fork: not the whole time when a good source is there already (EarlyAutoPlay.kt).
+                if (directFlowActive) com.nuvio.tv.core.player.EarlyAutoPlay.awaitGoodSource(timeoutMs, playerSettings, { installedAddonOrder }) { lastSuccessData }
+                else delay(timeoutMs)
             }
             timeoutElapsed = true
             val directDebridLoadedByTimeout = !directDebridAvailable ||

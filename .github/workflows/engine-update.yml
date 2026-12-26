@@ -1,0 +1,141 @@
+# Every Thursday morning: is there a newer version of SmartTube's engine (nuTube and Music run on it)? If so, try it and
+# open a pull request against dev that says what's new and whether it builds. It never merges anything.
+# By hand: Actions > "SmartTube engine check" > Run workflow. How the engine is kept: docs/NUTUBE_ENGINE.md.
+name: SmartTube engine check
+
+on:
+  schedule:
+    - cron: "23 12 * * 4" # Thursday 7:23 in the morning, US Eastern (8:23 in summer). Runs from dev, the main branch.
+  workflow_dispatch:
+
+concurrency:
+  group: engine-update
+
+permissions:
+  contents: read
+
+env:
+  ENGINE: third_party/MediaServiceCore
+  BRANCH: engine-update
+
+jobs:
+  # Builds other people's new code, so it can only read.
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      new: ${{ steps.look.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Look for a newer engine
+        id: look
+        run: |
+          old=$(git ls-tree HEAD "$ENGINE" | awk '{print $3}')
+          git -C "$ENGINE" fetch --quiet origin master
+          new=$(git -C "$ENGINE" rev-parse FETCH_HEAD)
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          if [ "$old" = "$new" ]; then
+            echo "Up to date ($old)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mkdir -p out
+          git -C "$ENGINE" fetch --quiet --unshallow origin || true
+          git -C "$ENGINE" log --no-merges --format='%h %cs %s' "$old..$new" > out/commits.txt
+          git -C "$ENGINE" diff --name-status "$old" "$new" | awk -F'\t' '/\/src\/main\/assets\// {print $1, $NF}' > out/assets.txt
+          git -C "$ENGINE" checkout --quiet "$new"
+          git -C "$ENGINE" submodule update --init --recursive
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+
+      - name: Set up the Android build
+        if: steps.look.outputs.new
+        uses: ./.github/actions/android-setup
+
+      - name: Build and test it
+        if: steps.look.outputs.new
+        id: build
+        continue-on-error: true
+        timeout-minutes: 70
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          : > local.properties
+          gradle() {
+            ./gradlew --console=plain --no-daemon --build-cache --max-workers=2 \
+              -Dorg.gradle.jvmargs="-Xmx9g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+              -Pkotlin.compiler.execution.strategy=in-process "$@" 2>&1 | tee -a out/build.log
+          }
+          gradle prepareEngineSources
+          gradle :app:testFullDebugUnitTest --tests 'com.nuvio.tv.youtube.*' --tests 'com.nuvio.tv.music.*'
+
+      - name: Write the report
+        if: steps.look.outputs.new
+        env:
+          OLD: ${{ steps.look.outputs.old }}
+          NEW: ${{ steps.look.outputs.new }}
+          OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 scripts/engine_report.py "$OLD" "$NEW" out/commits.txt out/build.log "$OUTCOME" out/assets.txt > out/report.md
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.look.outputs.new
+        with:
+          name: engine-report
+          path: out/
+          retention-days: 14
+
+  # Moves the pin on a branch of its own and opens the pull request. Runs nothing of the engine's.
+  propose:
+    needs: try
+    if: needs.try.outputs.new
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-report
+          path: ${{ runner.temp }}/report
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW: ${{ needs.try.outputs.new }}
+          REPORT: ${{ runner.temp }}/report/report.md
+        run: |
+          [[ "$NEW" =~ ^[0-9a-f]{40}$ ]] || { echo "not a commit: $NEW" >&2; exit 1; }
+          title="SmartTube engine update (${NEW:0:8})"
+          pr=$(gh pr list --head "$BRANCH" --base dev --state open --json number --jq '.[0].number // empty')
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --quiet origin "$BRANCH" 2>/dev/null; then
+            # Somebody is merging on that branch: leave their work alone, only say there is something newer.
+            if [ -n "$pr" ] && git log --format=%ae "origin/dev..FETCH_HEAD" | grep -qvxF "$bot"; then
+              if [ "$(git ls-tree FETCH_HEAD "$ENGINE" | awk '{print $3}')" != "$NEW" ]; then
+                gh pr comment "$pr" --body "SmartTube's engine has moved on to $NEW since this was opened."
+              fi
+              exit 0
+            fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "$bot"
+          git checkout -B "$BRANCH" origin/dev
+          git update-index --add --cacheinfo "160000,$NEW,$ENGINE"
+          git commit -m "nuTube engine: SmartTube ${NEW:0:8}"
+          git push --force origin "$BRANCH"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "$title" --body-file "$REPORT"
+          else
+            gh pr create --base dev --head "$BRANCH" --title "$title" --body-file "$REPORT"
+          fi

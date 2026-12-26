@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"Tato televize nemůže přehrát toto video. Zkuste jiný zdroj nebo přepněte na MPV."</string>
+    <string name="player_error_decoder_message">"Toto zařízení nemůže přehrát toto video. Zkuste jiný zdroj nebo přepněte na MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Zobrazit v profilech"</string>
     <string name="iptv_settings_show_on_profiles_value">"Zobrazit v profilech: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Vše"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Profily, kde je vypnuto, nedostanou z %1$s žádné kanály, On Demand ani Sport. Playlist sám zůstává pro všechny"</string>
     <string name="iptv_backup_file">"Záložní soubor"</string>
     <string name="iptv_backup_file_summary">"Uložte nastavení do souboru nebo jej obnovte"</string>
-    <string name="iptv_backup_file_description">"Kopie nastavení Live TV v jednom souboru .nptv: playlisty a jejich přihlášení, průvodci, oblíbené, skupiny, Sport a nastavení. Hodí se bez Synchronizace nastavení nebo jako vlastní kopie."</string>
+    <string name="iptv_backup_file_description">Soubor .nptv obsahuje vaše playlisty a jejich přihlašovací údaje, průvodce, oblíbené, skupiny a profily VPN a také nastavení launcheru, Live TV, Sports, Objevovat, Music, nuTube a přehrávání. Přihlášení k Music a nuTube, historie a stažené soubory zůstávají v tomto zařízení.</string>
     <string name="iptv_backup_with_phone">"Zálohovat nebo obnovit telefonem"</string>
     <string name="iptv_backup_with_phone_description">"Naskenujte kód a uložte soubor do telefonu, nebo jej pošlete zpět"</string>
-    <string name="iptv_backup_save_on_tv">"Uložit zálohu v této TV"</string>
+    <string name="iptv_backup_save_on_tv">"Uložit zálohu v tomto zařízení"</string>
     <string name="iptv_backup_save_on_tv_description">"Uloženo v Stažené soubory › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"Obnovit z této TV"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Zálohy uložené v této TV, nejnovější první"</string>
-    <string name="iptv_backup_none_on_tv">"V této TV zatím nejsou žádné zálohy. Nejprve nějakou uložte, nebo použijte telefon."</string>
+    <string name="iptv_backup_restore_on_tv">"Obnovit z tohoto zařízení"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Zálohy uložené v tomto zařízení, nejnovější první"</string>
+    <string name="iptv_backup_none_on_tv">"V tomto zařízení zatím nejsou žádné zálohy. Nejprve nějakou uložte, nebo použijte telefon."</string>
     <string name="iptv_backup_saving">"Ukládání…"</string>
     <string name="iptv_backup_saved_to">"Uloženo do %1$s"</string>
-    <string name="iptv_backup_save_failed">"Zálohu se v této TV nepodařilo uložit. Zkuste místo toho telefon."</string>
+    <string name="iptv_backup_save_failed">"Zálohu se v tomto zařízení nepodařilo uložit. Zkuste místo toho telefon."</string>
     <string name="iptv_backup_restoring">"Obnovování…"</string>
     <string name="iptv_backup_restored">"Záloha obnovena. Změněné playlisty a průvodci se načítají."</string>
     <string name="iptv_backup_restore_failed">"Zálohu nelze obnovit (neobsahuje žádné playlisty ani průvodce)."</string>
     <string name="iptv_backup_restore_confirm_title">"Obnovit tuto zálohu?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Uloženo %1$s na %2$s. Nahradí nastavení Nuvio této televize. Se zapnutou Synchronizací nastavení se změní i vaše další TV."</string>
+    <string name="iptv_backup_restore_confirm_message">"Uloženo %1$s na %2$s. Nahradí nastavení Nuvio tohoto zařízení. Se zapnutou Synchronizací nastavení se změní i vaše další zařízení."</string>
     <string name="iptv_backup_restore_confirm_button">"Obnovit"</string>
     <string name="iptv_backup_not_a_backup">"Toto není záložní soubor Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"Záložní soubor obsahuje přihlášení k playlistům. Uchovejte jej v soukromí."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Pořadí řádků vašich týmů a lig v Mém sportu</string>
     <string name="iptv_sports_your_region">Váš region</string>
     <string name="iptv_sports_your_region_hint">Všechny události zobrazují ligy vašeho regionu a vše, co sledujete</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (tato TV)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (toto zařízení)</string>
     <string name="iptv_sports_hide_scores_hint">Když sledujete ze zpětného sledování nebo později. Zápasy ukazují, kdo hraje a kdy, ale ne skóre</string>
     <string name="iptv_sports_score_delay">Zpoždění skóre</string>
     <string name="iptv_sports_score_delay_hint">IPTV běží pozadu za živým zápasem. Skóre, herní hodiny, výsledky a upozornění na góly čekají takto dlouho, aby se nezobrazily dřív, než je uvidíte</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Stránka skončeného zápasu uvádí sestřihy: celý zápas zkrácený na klíčové momenty</string>
     <string name="iptv_sports_data_credit">Skóre, rozpisy, loga týmů a barvy pocházejí z bezplatného veřejného zdroje ESPN. Některá data událostí pocházejí z sporting-events.org a rozpis a loga wrestlingu z TheSportsDB. Šipky, snooker, ragby a další sporty, které nepokrývají, najdete ve svém vlastním TV průvodci.</string>
     <string name="iptv_sports_your_region_dialog">Váš region</string>
-    <string name="iptv_sports_region_same_tv">Stejný jako tato TV (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Stejný jako toto zařízení (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Zapomenout opravy kanálů?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sport se vrátí k samostatnému hledání kanálů. Vaše týmy a nastavení zůstanou.</string>
     <string name="iptv_sports_forget_them">Zapomenout je</string>
@@ -1147,7 +1147,7 @@
     <string name="iptv_multiview_stream_not_available">Tento stream není k dispozici. Zkuste jiný kanál.</string>
     <string name="iptv_multiview_provider_trouble">Poskytovatel má potíže. Zkuste to později.</string>
     <string name="iptv_multiview_provider_cant_open">Poskytovatel nemohl tento stream otevřít. Zkuste to znovu.</string>
-    <string name="iptv_multiview_cant_decode">Tato TV nedokáže tento stream dekódovat vedle ostatních. Odeberte okno nebo vyberte jiný kanál.</string>
+    <string name="iptv_multiview_cant_decode">Toto zařízení nedokáže tento stream dekódovat vedle ostatních. Odeberte okno nebo vyberte jiný kanál.</string>
     <string name="iptv_multiview_protected_locked">Tento chráněný kanál se nepodařilo odemknout. Zkuste jiný kanál.</string>
     <string name="iptv_multiview_cant_reach">K tomuto streamu se nelze dostat. Zkontrolujte připojení nebo to zkuste znovu.</string>
     <string name="iptv_multiview_couldnt_play">Tento stream se nepodařilo přehrát. Zkuste to znovu nebo vyberte jiný kanál.</string>
@@ -1430,7 +1430,7 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d h</string>
     <string name="iptv_sports_age_days">%1$d dní</string>
-    <string name="iptv_multiview_couldnt_start">Tato TV nemohla tento stream spustit. Zkuste jiný kanál.</string>
+    <string name="iptv_multiview_couldnt_start">Toto zařízení nemohlo tento stream spustit. Zkuste jiný kanál.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanál</string>
     <string name="iptv_sports_region_us">Spojené státy</string>

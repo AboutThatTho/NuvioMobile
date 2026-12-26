@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">Ta televizor tega videa ni mogel predvajati. Poskusite z drugim virom ali preklopite na MPV.</string>
+    <string name="player_error_decoder_message">Ta naprava tega videa ni mogla predvajati. Poskusite z drugim virom ali preklopite na MPV.</string>
     <string name="iptv_settings_show_on_profiles">Prikažite na profilih</string>
     <string name="iptv_settings_show_on_profiles_value">Prikažite na profilih: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">Vse</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Profili, ki so tu izklopljeni, iz %1$s ne dobijo kanalov, On Demand ali športa. Seznam predvajanja sam ostane na voljo vsem</string>
     <string name="iptv_backup_file">Datoteka varnostne kopije</string>
     <string name="iptv_backup_file_summary">Shranite svojo nastavitev kot datoteko ali obnovite obstoječo</string>
-    <string name="iptv_backup_file_description">Kopija vaše nastavitve Live TV v eni datoteki .nptv: seznami predvajanja in njihove prijave, sporedi, priljubljene, skupine, šport in nastavitve. Priročno brez sinhronizacije nastavitev ali za lastno kopijo.</string>
+    <string name="iptv_backup_file_description">Datoteka .nptv vsebuje sezname predvajanja in njihove prijave, vodnike, priljubljene, skupine in profile VPN ter nastavitve zaganjalnika, Live TV, Sports, Odkrij, Music, nuTube in predvajanja. Prijave v Music in nuTube, zgodovina in prenosi ostanejo na tej napravi.</string>
     <string name="iptv_backup_with_phone">Varnostna kopija ali obnova s telefonom</string>
     <string name="iptv_backup_with_phone_description">Skenirajte kodo, da datoteko shranite na telefon, ali pošljite eno nazaj</string>
-    <string name="iptv_backup_save_on_tv">Shranite varnostno kopijo na tem televizorju</string>
+    <string name="iptv_backup_save_on_tv">Shranite varnostno kopijo na tej napravi</string>
     <string name="iptv_backup_save_on_tv_description">Shranjeno v Downloads › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Obnovite s tega televizorja</string>
-    <string name="iptv_backup_restore_on_tv_description">Varnostne kopije na tem televizorju, najnovejše najprej</string>
-    <string name="iptv_backup_none_on_tv">Na tem televizorju še ni varnostnih kopij. Najprej shranite eno ali uporabite telefon.</string>
+    <string name="iptv_backup_restore_on_tv">Obnovite s te naprave</string>
+    <string name="iptv_backup_restore_on_tv_description">Varnostne kopije na tej napravi, najnovejše najprej</string>
+    <string name="iptv_backup_none_on_tv">Na tej napravi še ni varnostnih kopij. Najprej shranite eno ali uporabite telefon.</string>
     <string name="iptv_backup_saving">Shranjevanje…</string>
     <string name="iptv_backup_saved_to">Shranjeno v %1$s</string>
-    <string name="iptv_backup_save_failed">Varnostne kopije na tem televizorju ni bilo mogoče shraniti. Poskusite s telefonom.</string>
+    <string name="iptv_backup_save_failed">Varnostne kopije na tej napravi ni bilo mogoče shraniti. Poskusite s telefonom.</string>
     <string name="iptv_backup_restoring">Obnavljanje…</string>
     <string name="iptv_backup_restored">Varnostna kopija obnovljena. Spremenjeni seznami predvajanja in sporedi se nalagajo.</string>
     <string name="iptv_backup_restore_failed">Te varnostne kopije ni bilo mogoče obnoviti (nima seznamov predvajanja ali sporedov).</string>
     <string name="iptv_backup_restore_confirm_title">Obnoviti to varnostno kopijo?</string>
-    <string name="iptv_backup_restore_confirm_message">Shranjeno %1$s na %2$s. Zamenja nastavitev Nuvio tega televizorja. Ob vklopljeni sinhronizaciji nastavitev se spremenijo tudi vaši drugi televizorji.</string>
+    <string name="iptv_backup_restore_confirm_message">Shranjeno %1$s na %2$s. Zamenja nastavitev Nuvio te naprave. Ob vklopljeni sinhronizaciji nastavitev se spremenijo tudi vaši druge naprave.</string>
     <string name="iptv_backup_restore_confirm_button">Obnovite</string>
     <string name="iptv_backup_not_a_backup">To ni datoteka varnostne kopije Nuvio Launcher (.nptv).</string>
     <string name="iptv_backup_private_note">Datoteka varnostne kopije vsebuje prijave vaših seznamov predvajanja. Hranite jo na varnem.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Vrstni red vrstic vaših ekip in lig na Mojem športu</string>
     <string name="iptv_sports_your_region">Vaša regija</string>
     <string name="iptv_sports_your_region_hint">Vsi dogodki prikazujejo lige vaše regije in vse, kar spremljate</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (ta televizor)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (ta naprava)</string>
     <string name="iptv_sports_hide_scores_hint">Za gledanje z zamikom ali pozneje. Tekme prikazujejo, kdo igra in kdaj, ne pa rezultata</string>
     <string name="iptv_sports_score_delay">Zamik rezultatov</string>
     <string name="iptv_sports_score_delay_hint">IPTV zaostaja za tekmo v živo. Rezultati, ure tekem, izidi in opozorila o zadetkih počakajo toliko, da se ne pokažejo, preden jih vidite</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Stran končane tekme navaja skrajšane tekme: cela tekma, skrajšana na dogajanje</string>
     <string name="iptv_sports_data_credit">Rezultati, razporedi, logotipi ekip in barve prihajajo iz ESPN-ovega brezplačnega javnega vira. Nekateri datumi dogodkov prihajajo s sporting-events.org, razpored rokoborbe in logotipi pa iz TheSportsDB. Pikado, snooker, ragbi in druge športe, ki jih ne pokrivajo, najdete v svojem TV-vodniku.</string>
     <string name="iptv_sports_your_region_dialog">Vaša regija</string>
-    <string name="iptv_sports_region_same_tv">Enako kot ta televizor (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Enako kot ta naprava (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Pozabiti popravke kanalov?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Šport spet sam najde kanale. Vaše ekipe in nastavitve ostanejo.</string>
     <string name="iptv_sports_forget_them">Pozabi jih</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Ta tok ni na voljo. Poskusite drug kanal.</string>
     <string name="iptv_multiview_provider_trouble">Ponudnik ima težave. Poskusite pozneje.</string>
     <string name="iptv_multiview_provider_cant_open">Ponudnik ni mogel odpreti tega toka. Poskusite znova.</string>
-    <string name="iptv_multiview_cant_decode">Ta televizor ne more dekodirati tega toka ob drugih. Odstranite okno ali izberite drug kanal.</string>
+    <string name="iptv_multiview_cant_decode">Ta naprava ne more dekodirati tega toka ob drugih. Odstranite okno ali izberite drug kanal.</string>
     <string name="iptv_multiview_protected_locked">Tega zaščitenega kanala ni bilo mogoče odkleniti. Poskusite drug kanal.</string>
     <string name="iptv_multiview_cant_reach">Tega toka ni mogoče doseči. Preverite povezavo ali poskusite znova.</string>
     <string name="iptv_multiview_couldnt_play">Tega toka ni bilo mogoče predvajati. Poskusite znova ali izberite drug kanal.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d h</string>
     <string name="iptv_sports_age_days">%1$d dni</string>
-    <string name="iptv_multiview_couldnt_start">Ta televizor ni mogel zagnati tega toka. Poskusite drug kanal.</string>
+    <string name="iptv_multiview_couldnt_start">Ta naprava ni mogla zagnati tega toka. Poskusite drug kanal.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>
     <string name="iptv_sports_region_us">Združene države</string>

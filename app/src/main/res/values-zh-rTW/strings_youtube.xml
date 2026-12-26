@@ -71,13 +71,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"連結 YouTube 帳號以取得你的訂閱、播放清單和觀看記錄。「音樂」使用同一帳號。"</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"在手機或電腦上核准登入即可完成"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"僅在此電視上取消連結此帳號"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"僅在此裝置上取消連結此帳號"</string>
     <string name="nutube_settings_thumbnail_previews">"醒目顯示時預覽"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"停留在卡片上時播放一小段影片"</string>
     <string name="nutube_settings_automatically_select_subtitles">"預設開啟字幕"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"只要影片有你的字幕語言就會開啟"</string>
     <string name="nutube_settings_content_region">"影片的國家/地區"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"設定「新聞」和「直播」標籤所用的國家/地區。「自動」使用此電視的地區。"</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"設定「新聞」和「直播」標籤所用的國家/地區。「自動」使用此裝置的地區。"</string>
     <string name="nutube_settings_autoplay_next_video">"連續播放"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"影片結束時繼續播放下一部（或建議的影片）"</string>
     <string name="nutube_settings_device_compatibility">"播放相容性"</string>
@@ -201,6 +201,15 @@
     <string name="nutube_add_to_playlist">"儲存到播放清單"</string>
     <string name="nutube_block_channel">"不再顯示此頻道"</string>
     <string name="nutube_not_interested">"沒有興趣"</string>
+    <string name="nutube_remove_from_history">從觀看記錄中移除</string>
+    <string name="nutube_history_not_removed">YouTube 未能移除。請稍後再試。</string>
+    <string name="nutube_when_it_ends">播放結束後</string>
+    <string name="nutube_you">我</string>
+    <string name="nutube_watch_later">稍後觀看</string>
+    <string name="nutube_liked_videos">喜歡的影片</string>
+    <string name="nutube_new_videos">新影片</string>
+    <string name="nutube_phone_previews">捲動時預覽</string>
+    <string name="nutube_phone_previews_sub">畫面上的影片會靜音播放。使用行動數據時不會播放。</string>
     <string name="nutube_playlist_tag">"播放清單"</string>
     <string name="nutube_code_hint">"你會取得一組代碼，請在 %1$s 輸入。"</string>
     <string name="nutube_scan_code_hint">"用手機掃描，或前往 %1$s 並輸入此代碼："</string>
@@ -292,4 +301,15 @@
     <string name="nutube_label_like">"喜歡"</string>
     <string name="nutube_label_subscribe">"訂閱"</string>
     <string name="nutube_label_background_audio">背景播放音訊</string>
+    <string name="nutube_more_replies">更多回覆</string>
+    <string name="nutube_hide_replies">隱藏回覆</string>
+    <string name="nutube_comment_reply">回覆</string>
+    <string name="nutube_comment_replying">正在回覆 %1$s</string>
+    <string name="nutube_comment_write">評論…</string>
+    <string name="nutube_comment_send">發布</string>
+    <string name="nutube_comment_copy">複製文字</string>
+    <string name="nutube_comment_posted">評論已發布。</string>
+    <string name="nutube_comment_post_failed">YouTube 未確認你的評論。請再試一次。</string>
+    <string name="nutube_tab_posts">貼文</string>
+    <string name="nutube_channel_verified">已驗證</string>
 </resources>

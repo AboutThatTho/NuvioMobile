@@ -404,6 +404,7 @@ With **Keep Lists Open When Changing Channel** on, **OK** on a channel or game p
 | **OK** on a button | Play / Pause, back 10 s / forward 30 s, next video, live chat on/off, chat appearance, captions, audio, download, quality, speed, loop, details & comments |
 | **OK** on **Download** | A side menu with the qualities and their sizes (OK on one adds it to Downloads) and **Save to** (with your other downloads, or a folder of their own). Shows **Downloaded** once the video is saved |
 | **Up** from the buttons | Selects the seek line (videos only) |
+| **Down** from the buttons | The row of other videos under them, while this one plays on. **Left / Right** go through it, **OK** plays one, hold **OK** for its menu, **Up** goes back to the buttons |
 | **Left / Right** on the seek line | Moves the marker 10 s a press; held, 30 s and then 1 min at a time. A picture of that spot shows above it |
 | **OK** on the seek line | Jumps to the marker |
 | **Down** on the seek line | Back to the buttons without jumping |

@@ -155,7 +155,7 @@ internal fun MusicSettingsBody(
     val equalizerPreset by settings.equalizerPreset.collectAsState()
     val equalizerAvailable = runtime?.musicEqualizer?.available?.collectAsState()?.value == true
 
-    Column(verticalArrangement = if (quick) Arrangement.spacedBy(NuvioTheme.spacing.md) else Arrangement.Top) {
+    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         group(stringResource(R.string.music_mx_h_playback)) {
             choice(
                 stringResource(R.string.music_settings_audio_quality), stringResource(audioQuality.detailRes),

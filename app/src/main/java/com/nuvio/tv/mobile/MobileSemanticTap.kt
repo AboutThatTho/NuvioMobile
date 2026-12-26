@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -26,7 +27,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
  *
  * Put this on a window's root. A finger tap that nothing else handled (no `clickable`, no `mobileTap`; those
  * consume the tap) runs the on-click action of the component under the finger, and a press and hold runs its
- * long-click action (Hold OK on a TV). Nothing is highlighted by touch ([noTouchHighlight]). Drags are left alone. On a phone, whichever way it is held; never on a TV.
+ * long-click action (Hold OK on a TV). A finger that slides a little or is slow to lift is still a tap. Nothing is highlighted by touch ([noTouchHighlight]). Drags are left alone. On a phone, whichever way it is held; never on a TV.
  */
 @Composable
 fun Modifier.mobileSemanticTap(): Modifier {
@@ -42,24 +43,42 @@ fun Modifier.mobileSemanticTap(): Modifier {
                 val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
                 val point = down.position + originHolder[0]
                 MobileTouch.pressed(view, point)
-                var tapped = false
-                val ended = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                var moved = false
+                var gone = false
+                var up: Offset? = null
+                suspend fun AwaitPointerEventScope.awaitRelease() {
                     while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Final)
-                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                        if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) break
+                        val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id }
+                        if (change == null || change.isConsumed) break // Something else has it: a scroll, or a `clickable`
+                        val far = (change.position - down.position).getDistance()
+                        if (far > viewConfiguration.touchSlop) moved = true
+                        if (far > viewConfiguration.touchSlop * TAP_DRIFT) break
                         if (change.changedToUp()) {
-                            tapped = !change.isConsumed
-                            break
+                            up = change.position + originHolder[0]
+                            return
                         }
                     }
+                    gone = true
                 }
-                if (tapped) runClickAt(view, point)
-                // Held still, and nothing else took the press (`clickable` and `mobileTap` have their own long press).
-                else if (ended == null && !down.isConsumed) runLongClickAt(view, point)
+                withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) { awaitRelease() }
+                val quick = up
+                if (quick != null) {
+                    if (!moved) runClickAt(view, point) else if (!down.isConsumed) runClickAt(view, point, quick)
+                } else if (!gone && !down.isConsumed) { // Nothing else took the press (`clickable` and `mobileTap` have their own long press).
+                    if (!moved && runLongClickAt(view, point)) return@awaitEachGesture
+                    // Nothing to hold here: a slow press is still a tap, as on any Android button.
+                    withTimeoutOrNull(SLOW_TAP_MS) { awaitRelease() }
+                    up?.let { runClickAt(view, point, it) }
+                }
             }
         }
 }
+
+/** How far a finger may slide and still be tapping, in touch slops (8dp each); further is a drag. */
+private const val TAP_DRIFT = 3
+
+/** How much longer than a press and hold a slow tap may take; longer is a thumb at rest. */
+private const val SLOW_TAP_MS = 1_000L
 
 /** Where the finger last went down, for a `mobileTap` that was given no long press of its own. */
 internal object MobileTouch {
@@ -78,10 +97,12 @@ internal object MobileTouch {
     fun longPress(): Boolean = view?.get()?.let { runLongClickAt(it, point) } ?: false
 }
 
-private fun runClickAt(view: View, point: Offset): Boolean {
+/** [upAt]: where a finger that slid came up, which has to be on the same component. */
+private fun runClickAt(view: View, point: Offset, upAt: Offset = point): Boolean {
     val root = findRoot(view) ?: return false
     val top = root.semanticsOwner.rootSemanticsNode
     val hit = clickableAt(top, point) ?: nearestSmallAt(top, point) ?: return false
+    if (upAt != point && !hit.touchBoundsInRoot.contains(upAt)) return false
     hit.config[SemanticsActions.OnClick].action?.invoke()
     return true
 }

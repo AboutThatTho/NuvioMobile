@@ -1223,7 +1223,7 @@
     <string name="auth_qr_scan_instruction">Skenirajte QR kodo, potrdite v brskalniku in se nato vrnite sem.</string>
     <string name="auth_qr_refresh">Osveži QR kodo</string>
     <string name="auth_qr_continue_without_account">Nadaljuj brez računa</string>
-    <string name="auth_qr_connected">Vaš račun je povezan s tem televizorjem.</string>
+    <string name="auth_qr_connected">Vaš račun je povezan s to napravo.</string>
     <string name="auth_qr_synced_data">Vaši sinhronizirani podatki</string>
     <string name="auth_qr_generating">Ustvarjanje QR kode\u2026</string>
     <string name="auth_qr_unavailable">QR koda ni na voljo. Osvežite za ponovni poskus.</string>
@@ -2300,7 +2300,7 @@
     <string name="sub_font_serif">"Serifna"</string>
     <string name="sub_font_mono">"Enakomerna"</string>
     <string name="sub_font_import">"Uvozi iz telefona"</string>
-    <string name="sub_font_import_desc">"Dodajte pisavo .ttf ali .otf do 10 MB. Uvožene pisave ostanejo na tem televizorju."</string>
+    <string name="sub_font_import_desc">"Dodajte pisavo .ttf ali .otf do 10 MB. Uvožene pisave ostanejo na tej napravi."</string>
     <string name="sub_font_import_qr">"Skenirajte s telefonom, da dodate pisavo .ttf ali .otf"</string>
     <string name="sub_font_missing">"Pisava na tej napravi ni na voljo. Uporablja se privzeta."</string>
     <string name="sub_font_remove">"Odstrani %1$s"</string>
@@ -3296,14 +3296,14 @@
     <string name="debrid_stream_min_quality_title">"Najmanjša kakovost"</string>
     <string name="player_mark_link_not_working">"Označi kot mrtvo povezavo"</string>
     <string name="player_mark_dead_title">"Označim kot mrtvo povezavo?"</string>
-    <string name="player_mark_dead_message">"Povezava bo na tem televizorju označena kot mrtva. Izgine s seznama virov in samodejno predvajanje najboljše kakovosti jo odslej preskoči. Na tem televizorju tega ni mogoče razveljaviti."</string>
+    <string name="player_mark_dead_message">"Povezava bo na tej napravi označena kot mrtva. Izgine s seznama virov in samodejno predvajanje najboljše kakovosti jo odslej preskoči. Na tej napravi tega ni mogoče razveljaviti."</string>
     <string name="player_mark_dead_confirm">"Označi kot mrtvo"</string>
     <string name="dead_link_title">"Ta povezava ne deluje"</string>
     <string name="dead_link_body">"Ta video je veliko krajši, kot bi moral biti naslov, zato je videti kot nadomestek. Ne bo več izbran."</string>
     <string name="dead_link_play_next_best">"Predvajaj naslednje najboljše"</string>
     <string name="dead_link_keep_watching">"Glej naprej"</string>
     <string name="stream_play_best">Najboljši vir  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Izbrano za ta televizor: predvaja %1$s</string>
+    <string name="stream_picked_for_tv">Izbrano za to napravo: predvaja %1$s</string>
     <string name="stream_picked_speed">%1$s · internet približno %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">do 1080p</string>
     <string name="stream_picked_and">%1$s in %2$s</string>

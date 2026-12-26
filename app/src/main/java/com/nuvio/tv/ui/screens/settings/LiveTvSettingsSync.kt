@@ -253,7 +253,7 @@ internal fun BackupsOnTvDialog(
         val list = saved
         if (list != null && list.isEmpty()) {
             Text(
-                text = context.getString(R.string.iptv_backup_none_on_tv),
+                text = com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_none_on_tv)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.fillMaxWidth()

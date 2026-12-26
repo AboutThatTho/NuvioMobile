@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"המדריך, השורה שלו בבית וכל שאר חלקי Live TV כבויים. מפעילים ומכבים אותו בהגדרות ← סרגל צד."</string>
     <string name="iptv_settings_turn_on">"הפעלה"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"לשחזר את העותק הקודם?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"ההגדרה של הטלוויזיה הזו תוחלף בעותק שנשמר לפני השמירה האחרונה."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"ההגדרה של המכשיר הזה תוחלף בעותק שנשמר לפני השמירה האחרונה."</string>
     <string name="iptv_settings_restore">"שחזור"</string>
     <string name="iptv_settings_delete_the_saved_setup">"למחוק את ההגדרה השמורה?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"העותק השמור יימחק והטלוויזיה הזו תפסיק לסנכרן. הטלוויזיה שומרת על ההגדרה שלה."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"העותק השמור יימחק והמכשיר הזה יפסיק לסנכרן. המכשיר שומר על ההגדרה שלו."</string>
     <string name="iptv_settings_disconnect_google_drive">"לנתק את Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"הטלוויזיה הזו מפסיקה לסנכרן. הגיבוי נשאר ב-Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"המכשיר הזה מפסיק לסנכרן. הגיבוי נשאר ב-Google Drive."</string>
     <string name="iptv_settings_disconnect">"ניתוק"</string>
     <string name="iptv_settings_playlists_guides">"רשימות השמעה ומדריכים"</string>
     <string name="iptv_settings_playlists">"רשימות השמעה"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"חשבון"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"חשבון Google שאליו נשמרת הגדרת Nuvio"</string>
     <string name="iptv_settings_connected">"מחובר"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"הפסקת סנכרון בטלוויזיה הזו (הגיבוי נשאר ב-Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"הפסקת סנכרון במכשיר הזה (הגיבוי נשאר ב-Drive)"</string>
     <string name="iptv_settings_setup_sync">"סנכרון ההגדרה"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"רשימות ההשמעה (כולל פרטי ההתחברות), המדריכים, המועדפים, בחירות הספורט ולוח השנה והגדרות Live TV נשמרים ונשארים זהים בכל מכשיר שתיכנסו בו. אחרי ההפעלה בוחרים מה נכלל."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"שמירת ההגדרה של הטלוויזיה הזו ושמירה על כל המכשירים זהים"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"שמירת ההגדרה של המכשיר הזה ושמירה על כל המכשירים זהים"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"שומר את רשימות ההשמעה וההגדרות זהות בכל מכשיר שתיכנסו בו."</string>
     <string name="iptv_settings_what_to_sync">"מה לסנכרן"</string>
     <string name="iptv_settings_sync_now">"לסנכרן עכשיו"</string>
@@ -753,6 +753,7 @@
     <string name="iptv_side_menu_menu_features">"סרגל צד"</string>
     <string name="phone_same_menu">"סנכרון סרגל הצד עם הטלוויזיה"</string>
     <string name="phone_same_menu_on">"למכשיר הזה ולטלוויזיה יש אותם עמודים, אותו סדר ואותו דף פתיחה."</string>
+    <string name="phone_last_profile_sub">דילוג על בחירת הפרופיל ופתיחת הפרופיל האחרון שהיה בשימוש במכשיר הזה. לטלוויזיה נשארת הבחירה שלה.</string>
     <string name="phone_same_menu_off">"למכשיר הזה יש עמודים, סדר ודף פתיחה משלו."</string>
     <string name="phone_own_menu_bar">"ארבעת העמודים הראשונים הם הסרגל התחתון."</string>
     <string name="phone_menu_about">"הדפים באפליקציה, הסדר שלהם והדף שבו היא נפתחת. דף שכבוי, כבוי בכל מקום."</string>
@@ -986,7 +987,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"שמירת ההגדרות שלי"</string>
     <string name="iptv_settings_setup_sync_not_now">"לא עכשיו"</string>
     <string name="iptv_settings_setup_sync_saved_title">"יש לכם הגדרת Live TV שמורה"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"לטלוויזיה הזו יש גם הגדרה משלה. שילוב שומר את רשימות ההשמעה והמדריכים משניהם. שימוש בהגדרה השמורה מחליף את מה שיש בטלוויזיה הזו."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"למכשיר הזה יש גם הגדרה משלו. שילוב שומר את רשימות ההשמעה והמדריכים משניהם. שימוש בהגדרה השמורה מחליף את מה שיש במכשיר הזה."</string>
     <string name="iptv_settings_setup_sync_combine_both">"שילוב של שתיהן"</string>
     <string name="iptv_settings_setup_sync_use_saved">"שימוש בהגדרה השמורה"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1018,4 +1019,6 @@
     <string name="iptv_settings_sports_only">רק במרכז הספורט</string>
     <string name="iptv_settings_sports_only_value">רק במרכז הספורט: %1$s</string>
     <string name="iptv_settings_sports_only_help">הסתרת הערוצים האלה מהטלוויזיה החיה. מרכז הספורט עדיין יכול למצוא ולנגן אותם.</string>
+    <string name="iptv_settings_use_https">שימוש ב-HTTPS</string>
+    <string name="iptv_settings_use_https_sub">הפעילו אם הכתובת של הספק שלכם מתחילה ב-https://</string>
 </resources>

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Dosja e shkarkimeve</string>
     <string name="iptv_od_dl_folder_hint">Zgjidh ku të ruhen filmat dhe episodet e reja.</string>
     <string name="iptv_od_choose_folder">Zgjidh dosjen</string>
-    <string name="iptv_od_use_browse">Përdor Shfleto disqet në këtë televizor.</string>
-    <string name="iptv_od_no_picker">Ky televizor nuk ka përzgjedhës dosjesh.</string>
+    <string name="iptv_od_use_browse">Përdor Shfleto disqet në këtë pajisje.</string>
+    <string name="iptv_od_no_picker">Kjo pajisje nuk ka përzgjedhës dosjesh.</string>
     <string name="iptv_od_browse_drives">Shfleto disqet</string>
     <string name="iptv_od_browse_drives_hint">Memorie e brendshme, kartë SD ose disk USB</string>
-    <string name="iptv_od_no_file_settings">Ky televizor nuk hapi cilësimet e qasjes te skedarët.</string>
+    <string name="iptv_od_no_file_settings">Kjo pajisje nuk hapi cilësimet e qasjes te skedarët.</string>
     <string name="iptv_od_err_choose_episode">Zgjidh një episod për ta shkarkuar.</string>
     <string name="iptv_od_err_episode_playlist">Zgjidh një episod nga kjo listë.</string>
     <string name="iptv_od_err_choose_folder">Zgjidh fillimisht një dosje shkarkimesh.</string>

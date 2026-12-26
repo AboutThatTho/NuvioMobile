@@ -11,6 +11,7 @@ import com.nuvio.tv.core.util.withAppLocale
 import androidx.compose.ui.res.stringResource
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.mobile.goneWhile
 import com.nuvio.tv.mobile.mobileSwipeVertical
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedVisibility
@@ -920,11 +921,11 @@ fun LiveTvPlayerScreen(
         }
         }
     }
+    val inPip = com.nuvio.tv.mobile.rememberLivePictureInPicture((playback.isPlaying || playback.isBuffering) && !playback.userPaused) { closeFull(); bannerVisible = false; channelOverlay = ChannelOverlay.NONE }
     CompositionLocalProvider {
     Box(
         modifier = Modifier
-            .fillMaxSize()
-            .background(if (embedded) Color.Transparent else LiveLook.Shade)
+            .fillMaxSize().goneWhile(inPip && embedded).background(if (embedded) Color.Transparent else LiveLook.Shade)
             .focusRequester(rootFocus)
             .mobileTap(onClick = { if (bannerVisible || panelFull) { closeFull(); bannerVisible = false } else if (current != null) { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() } else showBanner() }) // Tap the picture to bring the bar up or put it away
             .mobileSwipeVertical(onUp = { if (!playingRecording) zap(1) }, onDown = { if (!playingRecording) zap(-1) }) // Swipe up or down changes channel on a phone
@@ -1075,7 +1076,7 @@ fun LiveTvPlayerScreen(
                         else PanelMode.LIVE
                     val paused = playback.userPaused
                     val list = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, recording = playingRecording, video = isVideoPlaying, quality = videoQualities.isNotEmpty(), sources = listPlaying, pip = !archive && !playingRecording)
-                    if (e.type == KeyEventType.KeyUp) return@onPreviewKeyEvent isOk || e.key == Key.Back
+                    if (e.type == KeyEventType.KeyUp) { if (isOk && guideOnOkUp) { guideOnOkUp = false; closeFull(); onOpenGuide() }; return@onPreviewKeyEvent isOk || e.key == Key.Back }
                     showBanner()
                     val buttons = list.filter { it != PanelControl.TIMELINE }
                     val onTimeline = cf == PanelControl.TIMELINE && PanelControl.TIMELINE in list
@@ -1152,7 +1153,8 @@ fun LiveTvPlayerScreen(
                         }
                         isOk -> {
                             if (e.nativeKeyEvent.repeatCount > 0) return@onPreviewKeyEvent true
-                            buttons.getOrNull(i)?.let { if (it == PanelControl.PIP) com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); activateControl(it) }
+                            if (buttons.getOrNull(i) == PanelControl.PIP) com.nuvio.tv.launcher.PipWindow.swallowHeldOk()
+                            buttons.getOrNull(i)?.let { if (it == PanelControl.GUIDE) guideOnOkUp = true else activateControl(it) } // TV Guide: as its tile below
                             return@onPreviewKeyEvent true
                         }
                         else -> Unit

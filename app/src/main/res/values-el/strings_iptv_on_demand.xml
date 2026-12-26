@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Φάκελος λήψεων</string>
     <string name="iptv_od_dl_folder_hint">Επιλέξτε πού θα αποθηκεύονται οι νέες ταινίες και τα επεισόδια.</string>
     <string name="iptv_od_choose_folder">Επιλογή φακέλου</string>
-    <string name="iptv_od_use_browse">Χρησιμοποιήστε την Περιήγηση δίσκων σε αυτή την τηλεόραση.</string>
-    <string name="iptv_od_no_picker">Αυτή η τηλεόραση δεν έχει επιλογή φακέλου.</string>
+    <string name="iptv_od_use_browse">Χρησιμοποιήστε την Περιήγηση δίσκων σε αυτή τη συσκευή.</string>
+    <string name="iptv_od_no_picker">Αυτή η συσκευή δεν έχει επιλογή φακέλου.</string>
     <string name="iptv_od_browse_drives">Περιήγηση δίσκων</string>
     <string name="iptv_od_browse_drives_hint">Εσωτερικός χώρος, κάρτα SD ή δίσκος USB</string>
-    <string name="iptv_od_no_file_settings">Αυτή η τηλεόραση δεν άνοιξε τις ρυθμίσεις πρόσβασης στα αρχεία.</string>
+    <string name="iptv_od_no_file_settings">Αυτή η συσκευή δεν άνοιξε τις ρυθμίσεις πρόσβασης στα αρχεία.</string>
     <string name="iptv_od_err_choose_episode">Επιλέξτε επεισόδιο για λήψη.</string>
     <string name="iptv_od_err_episode_playlist">Επιλέξτε επεισόδιο από αυτή τη λίστα.</string>
     <string name="iptv_od_err_choose_folder">Επιλέξτε πρώτα φάκελο λήψεων.</string>

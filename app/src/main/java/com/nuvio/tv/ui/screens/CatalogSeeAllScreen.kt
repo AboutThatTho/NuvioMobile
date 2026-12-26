@@ -265,7 +265,7 @@ fun CatalogSeeAllScreen(
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Adaptive(
-                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.height else posterCardStyle.width, 100.dp) // Three across on a phone
+                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.height else posterCardStyle.width, com.nuvio.tv.mobile.phonePosterCell(landscapeCards)) // Three across on a phone, two when they are wide
                     ),
                     modifier = Modifier.dpadRepeatThrottle(),
                     contentPadding = PaddingValues(

@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">Nagyon gyors, kezdetben ingyenes, pontatlanabb ajánlások</string>
     <string name="discover_ai_chatgpt_line">GPT. Használat szerint fizetős, nagyon olcsó, a legjobb ajánlások</string>
     <string name="discover_ai_claude_line">Anthropic. Használat szerint fizetős</string>
-    <string name="discover_ai_stored_lead">A „Felfedezés” a saját kulcsodat használja. Titkosítva marad ezen a dobozon, és nem szinkronizálódik a fiókoddal.</string>
+    <string name="discover_ai_stored_lead">A „Felfedezés” a saját kulcsodat használja. Titkosítva marad ezen az eszközön, és nem szinkronizálódik a fiókoddal.</string>
     <string name="discover_ai_add_title">%1$s-kulcs hozzáadása vagy módosítása</string>
     <string name="discover_ai_step_1">Olvasd be a telefonoddal</string>
     <string name="discover_ai_step_2">Kövesd a linket a kulcs megszerzéséhez</string>

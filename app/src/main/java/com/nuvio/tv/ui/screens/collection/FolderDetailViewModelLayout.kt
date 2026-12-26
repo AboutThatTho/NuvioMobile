@@ -184,7 +184,7 @@ internal fun FolderDetailViewModel.rebuildFollowLayoutState() {
                     catalogRows = allRows,
                     continueWatchingItems = emptyList(),
                     upcomingItems = emptyList(),
-                    useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Vertical posters on a phone
+                    useLandscapePosters = state.modernLandscapePostersEnabled,
                     showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                     showFullReleaseDate = state.showFullReleaseDate,
                     showImdbRatings = state.homeImdbRatingsVisibility.showRatings,

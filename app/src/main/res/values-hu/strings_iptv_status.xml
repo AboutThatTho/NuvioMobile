@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"A kód lejárt. Próbáld újra."</string>
     <string name="iptv_status_google_no_sign_in">"A Google nem adott vissza bejelentkezést. Próbáld újra."</string>
     <string name="iptv_status_drive_disconnected">"Leválasztva. A mentésed megmarad a Google Drive-odon."</string>
-    <string name="iptv_status_updated_other_tv">"Frissítve a másik TV-dről."</string>
+    <string name="iptv_status_updated_other_tv">"Frissítve a másik eszközödről."</string>
     <string name="iptv_status_timed_out">"időtúllépés"</string>
     <string name="iptv_status_google_lookup_failed">"nem sikerült megkeresni a Google címét"</string>
     <string name="iptv_status_secure_connection_refused">"a biztonságos kapcsolatot elutasították"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Túl sok próbálkozás. Várj egy percet, és próbáld újra."</string>
     <string name="iptv_status_google_sign_in_failed">"A Google-bejelentkezés sikertelen (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Naprakész."</string>
-    <string name="iptv_status_sync_deleted">"Törölte a mentett Live TV-beállításaidat a felhőből. Ez a TV megtartja a saját beállításait."</string>
+    <string name="iptv_status_sync_deleted">"Törölte a mentett Live TV-beállításaidat a felhőből. Ez az eszköz megtartja a saját beállításait."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Még nincs korábbi másolat."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"A korábbi másolat visszaállítva."</string>
     <string name="iptv_status_sync_saved_unreachable">"Nem sikerült elérni a mentett beállításaidat. Próbáld újra."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"A Live TV-beállításaid visszaállítva."</string>
     <string name="iptv_status_sync_saved">"A Live TV-beállításaid mentve vannak."</string>
     <string name="iptv_status_sync_incomplete">"Nem sikerült befejezni a szinkronizálást. Újra próbálja."</string>
-    <string name="iptv_status_sync_conflict">"A mentett beállításaid megváltoztak egy másik TV-n. Próbáld újra."</string>
+    <string name="iptv_status_sync_conflict">"A mentett beállításaid megváltoztak egy másik eszközön. Próbáld újra."</string>
     <string name="iptv_status_sync_too_big">"A Live TV-beállításaid túl nagyok a felhőbe mentéshez."</string>
     <string name="iptv_status_sync_unreachable">"Nem sikerült elérni a szinkronizálást. Újra próbálja."</string>
     <string name="iptv_setup_sync_heading">"Beállítások szinkronizálása"</string>

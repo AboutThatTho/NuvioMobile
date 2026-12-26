@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">ダウンロードフォルダ</string>
     <string name="iptv_od_dl_folder_hint">新しい映画やエピソードの保存先を選んでください。</string>
     <string name="iptv_od_choose_folder">フォルダを選択</string>
-    <string name="iptv_od_use_browse">このテレビでは「ドライブを参照」を使ってください。</string>
-    <string name="iptv_od_no_picker">このテレビにはフォルダ選択機能がありません。</string>
+    <string name="iptv_od_use_browse">このデバイスでは「ドライブを参照」を使ってください。</string>
+    <string name="iptv_od_no_picker">このデバイスにはフォルダ選択機能がありません。</string>
     <string name="iptv_od_browse_drives">ドライブを参照</string>
     <string name="iptv_od_browse_drives_hint">内部ストレージ、SD カード、USB ドライブ</string>
-    <string name="iptv_od_no_file_settings">このテレビではファイルアクセス設定を開けませんでした。</string>
+    <string name="iptv_od_no_file_settings">このデバイスではファイルアクセス設定を開けませんでした。</string>
     <string name="iptv_od_err_choose_episode">ダウンロードするエピソードを選んでください。</string>
     <string name="iptv_od_err_episode_playlist">このプレイリストのエピソードを選んでください。</string>
     <string name="iptv_od_err_choose_folder">先にダウンロードフォルダを選んでください。</string>

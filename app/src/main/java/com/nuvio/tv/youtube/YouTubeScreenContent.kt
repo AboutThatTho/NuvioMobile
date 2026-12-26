@@ -143,6 +143,9 @@ internal fun Content(
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
         account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCheckSignIn, onCancelSignIn)
 
+        // A phone's channel page keeps its header while one of its tabs loads.
+        upright && state.channel?.homeRows != null -> MobileNuTubePages(phonePages, page, queueRow, viewModel, onPlay, phoneTopTick, header)
+
         state.loading || com.nuvio.tv.launcher.NuTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
 
@@ -317,8 +320,10 @@ internal fun Content(
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
+                            // A row of Shorts has upright cards, as on Subscriptions.
+                            val tall = row.items.all { it.isShorts }
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (isQueue) playQueueFocus else if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(if (tall) usualCardWidth * SHORT_CARD_SHARE else usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (isQueue) playQueueFocus else if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, tall = tall, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on

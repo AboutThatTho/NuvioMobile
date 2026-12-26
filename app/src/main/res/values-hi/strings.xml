@@ -672,7 +672,7 @@
     <string name="auth_qr_scan_instruction">QR स्कैन करें, ब्राउज़र में अनुमति दें, फिर यहाँ लौटें।</string>
     <string name="auth_qr_refresh">QR रीफ्रेश करें</string>
     <string name="auth_qr_continue_without_account">अकाउंट के बिना जारी रखें</string>
-    <string name="auth_qr_connected">आपका अकाउंट इस टीवी से जुड़ा है।</string>
+    <string name="auth_qr_connected">आपका अकाउंट इस डिवाइस से जुड़ा है।</string>
     <string name="auth_qr_synced_data">आपका सिंक किया हुआ डेटा</string>
     <string name="auth_qr_generating">QR बनाया जा रहा है\u2026</string>
     <string name="auth_qr_unavailable">QR उपलब्ध नहीं। फिर से कोशिश करने के लिए रीफ्रेश करें।</string>
@@ -1489,7 +1489,7 @@
     <string name="sub_font_serif">"सेरिफ़"</string>
     <string name="sub_font_mono">"मोनोस्पेस"</string>
     <string name="sub_font_import">"फ़ोन से इंपोर्ट करें"</string>
-    <string name="sub_font_import_desc">"10 MB तक का .ttf या .otf फ़ॉन्ट जोड़ें। इंपोर्ट किए फ़ॉन्ट इसी टीवी पर रहते हैं।"</string>
+    <string name="sub_font_import_desc">"10 MB तक का .ttf या .otf फ़ॉन्ट जोड़ें। इंपोर्ट किए फ़ॉन्ट इसी डिवाइस पर रहते हैं।"</string>
     <string name="sub_font_import_qr">".ttf या .otf फ़ॉन्ट जोड़ने के लिए फ़ोन से स्कैन करें"</string>
     <string name="sub_font_missing">"इस डिवाइस पर फ़ॉन्ट उपलब्ध नहीं। डिफ़ॉल्ट फ़ॉन्ट इस्तेमाल हो रहा है।"</string>
     <string name="sub_font_remove">"%1$s हटाएँ"</string>
@@ -3183,14 +3183,14 @@
     <string name="debrid_stream_min_quality_title">"न्यूनतम क्वालिटी"</string>
     <string name="player_mark_link_not_working">"डेड लिंक मार्क करें"</string>
     <string name="player_mark_dead_title">"डेड लिंक मार्क करें?"</string>
-    <string name="player_mark_dead_message">"यह लिंक इस टीवी पर डेड मार्क होगा। यह सोर्स सूची से हट जाएगा और आगे सबसे अच्छी क्वालिटी वाला ऑटो-प्ले इसे छोड़ देगा। इस टीवी पर इसे वापस नहीं किया जा सकता।"</string>
+    <string name="player_mark_dead_message">"यह लिंक इस डिवाइस पर डेड मार्क होगा। यह सोर्स सूची से हट जाएगा और आगे सबसे अच्छी क्वालिटी वाला ऑटो-प्ले इसे छोड़ देगा। इस डिवाइस पर इसे वापस नहीं किया जा सकता।"</string>
     <string name="player_mark_dead_confirm">"डेड मार्क करें"</string>
     <string name="dead_link_title">"यह लिंक काम नहीं कर रहा"</string>
     <string name="dead_link_body">"यह वीडियो टाइटल के हिसाब से बहुत छोटा है, इसलिए यह प्लेसहोल्डर लगता है। इसे दोबारा नहीं चुना जाएगा।"</string>
     <string name="dead_link_play_next_best">"अगला सबसे अच्छा चलाएँ"</string>
     <string name="dead_link_keep_watching">"देखते रहें"</string>
     <string name="stream_play_best">सबसे अच्छा सोर्स  ·  %1$s</string>
-    <string name="stream_picked_for_tv">इस टीवी के लिए चुना गया: %1$s चलाता है</string>
+    <string name="stream_picked_for_tv">इस डिवाइस के लिए चुना गया: %1$s चलाता है</string>
     <string name="stream_picked_speed">%1$s · इंटरनेट लगभग %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">1080p तक</string>
     <string name="stream_picked_and">%1$s और %2$s</string>

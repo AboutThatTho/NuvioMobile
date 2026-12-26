@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">Ez a TV nem tudta lejátszani ezt a videót. Próbálj másik forrást, vagy válts MPV-re.</string>
+    <string name="player_error_decoder_message">Ez az eszköz nem tudta lejátszani ezt a videót. Próbálj másik forrást, vagy válts MPV-re.</string>
     <string name="iptv_settings_show_on_profiles">Mutatás a profilokon</string>
     <string name="iptv_settings_show_on_profiles_value">Mutatás a profilokon: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">Összes</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Az itt kikapcsolt profilok nem kapnak csatornákat, On Demand vagy Sport tartalmat innen: %1$s. Maga a lejátszási lista mindenki számára megmarad</string>
     <string name="iptv_backup_file">Biztonsági mentési fájl</string>
     <string name="iptv_backup_file_summary">Mentsd el a beállításaidat fájlként, vagy állíts vissza egyet</string>
-    <string name="iptv_backup_file_description">A Live TV beállításaid másolata egyetlen .nptv fájlban: lejátszási listák és bejelentkezéseik, műsorújságok, kedvencek, csoportok, Sport és beállítások. Hasznos a Setup Sync nélkül, vagy hogy saját másolatot őrizz meg.</string>
+    <string name="iptv_backup_file_description">Az .nptv fájl tartalmazza a lejátszási listáidat és belépési adataikat, a műsorújságokat, kedvenceket, csoportokat és VPN-profilokat, valamint az indító, a Live TV, a Sports, a Felfedezés, a Music, a nuTube és a lejátszás beállításait. A Music és a nuTube bejelentkezései, az előzmények és a letöltések ezen az eszközön maradnak.</string>
     <string name="iptv_backup_with_phone">Biztonsági mentés vagy visszaállítás a telefonoddal</string>
     <string name="iptv_backup_with_phone_description">Olvass be egy kódot, hogy a fájlt a telefonodon mentsd, vagy küldj vissza egyet</string>
-    <string name="iptv_backup_save_on_tv">Biztonsági mentés mentése ezen a TV-n</string>
+    <string name="iptv_backup_save_on_tv">Biztonsági mentés mentése ezen az eszközön</string>
     <string name="iptv_backup_save_on_tv_description">Mentve ide: Letöltések › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Visszaállítás erről a TV-ről</string>
-    <string name="iptv_backup_restore_on_tv_description">Ezen a TV-n mentett biztonsági mentések, legújabb elöl</string>
-    <string name="iptv_backup_none_on_tv">Még nincsenek biztonsági mentések ezen a TV-n. Ments el egyet előbb, vagy használd a telefonodat.</string>
+    <string name="iptv_backup_restore_on_tv">Visszaállítás erről az eszközről</string>
+    <string name="iptv_backup_restore_on_tv_description">Ezen az eszközön mentett biztonsági mentések, legújabb elöl</string>
+    <string name="iptv_backup_none_on_tv">Még nincsenek biztonsági mentések ezen az eszközön. Ments el egyet előbb, vagy használd a telefonodat.</string>
     <string name="iptv_backup_saving">Mentés...</string>
     <string name="iptv_backup_saved_to">Mentve ide: %1$s</string>
-    <string name="iptv_backup_save_failed">A biztonsági mentést nem lehetett elmenteni ezen a TV-n. Próbáld a telefonodat helyette.</string>
+    <string name="iptv_backup_save_failed">A biztonsági mentést nem lehetett elmenteni ezen az eszközön. Próbáld a telefonodat helyette.</string>
     <string name="iptv_backup_restoring">Visszaállítás…</string>
     <string name="iptv_backup_restored">Biztonsági mentés visszaállítva. A megváltozott lejátszási listák és műsorújságok betöltődnek.</string>
     <string name="iptv_backup_restore_failed">Azt a biztonsági mentést nem lehetett visszaállítani (nincsenek benne lejátszási listák vagy műsorújságok).</string>
     <string name="iptv_backup_restore_confirm_title">Visszaállítod ezt a biztonsági mentést?</string>
-    <string name="iptv_backup_restore_confirm_message">Mentve: %1$s, %2$s. Ez lecseréli ennek a TV-nek a Nuvio beállításait. Bekapcsolt Setup Sync mellett a többi TV-d is megváltozik.</string>
+    <string name="iptv_backup_restore_confirm_message">Mentve: %1$s, %2$s. Ez lecseréli ennek az eszköznek a Nuvio beállításait. Bekapcsolt Setup Sync mellett a többi eszközöd is megváltozik.</string>
     <string name="iptv_backup_restore_confirm_button">Visszaállítás</string>
     <string name="iptv_backup_not_a_backup">Ez nem Nuvio Launcher biztonsági mentési fájl (.nptv).</string>
     <string name="iptv_backup_private_note">A biztonsági mentési fájl tartalmazza a lejátszási listáid bejelentkezéseit. Tartsd privátban.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">A csapataid és ligáid sorainak sorrendje a Saját Sportom oldalon</string>
     <string name="iptv_sports_your_region">A régiód</string>
     <string name="iptv_sports_your_region_hint">Az Összes esemény a régiód ligáit mutatja, plusz mindent, amit követsz</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (ez a tévé)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (ez az eszköz)</string>
     <string name="iptv_sports_hide_scores_hint">Amikor visszajátszásból vagy később nézed. A meccsek megmutatják, ki játszik és mikor, de az eredményt nem</string>
     <string name="iptv_sports_score_delay">Eredménykésleltetés</string>
     <string name="iptv_sports_score_delay_hint">Az IPTV lemarad az élő meccs mögött. Az eredmények, a meccsórák és az eredményértesítések ennyit várnak, hogy ne jelenjenek meg, mielőtt látnád</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Egy befejezett meccs oldala rövidített meccseket sorol: a teljes meccs a lényegre vágva</string>
     <string name="iptv_sports_data_credit">Az eredmények, menetrendek, csapatlogók és színek az ESPN ingyenes nyilvános hírfolyamából jönnek. Egyes eseménydátumok a sporting-events.org oldalról, a birkózás menetrendje és logói pedig a TheSportsDB-ből származnak. A darts, a snooker, a rögbi és más sportok, amelyeket nem fednek le, a saját tévéműsorújságodban találhatók.</string>
     <string name="iptv_sports_your_region_dialog">A régiód</string>
-    <string name="iptv_sports_region_same_tv">Ugyanaz, mint ezen a tévén (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Ugyanaz, mint ezen az eszközön (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Elfelejted a csatornajavításaidat?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">A Sport visszavált a csatornák önálló keresésére. A csapataid és a beállításaid megmaradnak.</string>
     <string name="iptv_sports_forget_them">Felejtsd el őket</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">nem sikerült befejezni a másolást ide: %1$s</string>
     <string name="iptv_rec_problem_no_space">Nincs elég tárhely a felvételhez</string>
     <string name="iptv_rec_problem_stopped_before_anything">Leállt, mielőtt bármi felvételre került volna</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, miközben ez a doboz egy másik csatornát játszott ugyanattól a szolgáltatótól (sok fiók egyszerre csak egy kapcsolatot engedélyez)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, miközben ez az eszköz egy másik csatornát játszott ugyanattól a szolgáltatótól (sok fiók egyszerre csak egy kapcsolatot engedélyez)</string>
     <string name="iptv_rec_problem_portal_format_changed">A portál a felvétel közben megváltoztatta a stream formátumát. Indíts új felvételt.</string>
     <string name="iptv_rec_problem_http">A szolgáltató HTTP %1$d választ adott</string>
     <string name="iptv_rec_problem_storage_ran_out">Elfogyott a tárhely, ezért idő előtt leállt</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">„%1$s” új részeinek felvétele itt: %2$s</string>
     <string name="iptv_rec_recording_every_on">Minden „%1$s” felvétele itt: %2$s</string>
     <string name="iptv_rec_manual_recording">„%1$s” felvétele %2$s, %3$s-kor</string>
-    <string name="iptv_rec_missed_off">„%1$s” kimaradt (a doboz ki volt kapcsolva vagy aludt)</string>
+    <string name="iptv_rec_missed_off">„%1$s” kimaradt (az eszköz ki volt kapcsolva vagy aludt)</string>
     <string name="iptv_rec_missed">„%1$s” kimaradt</string>
     <string name="iptv_rec_couldnt_save_portal_changed">„%1$s” nem menthető: a portálazonosítója megváltozott</string>
     <string name="iptv_rec_couldnt_save_archive_id">„%1$s” nem menthető: a portál archív azonosítója nem elérhető</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Ez a stream nem elérhető. Próbálj másik csatornát.</string>
     <string name="iptv_multiview_provider_trouble">A szolgáltatónál gond van. Próbáld újra később.</string>
     <string name="iptv_multiview_provider_cant_open">A szolgáltató nem tudta megnyitni ezt a streamet. Próbáld újra.</string>
-    <string name="iptv_multiview_cant_decode">Ez a tévé nem tudja ezt a streamet a többi mellett dekódolni. Távolíts el egy ablakot, vagy válassz másik csatornát.</string>
+    <string name="iptv_multiview_cant_decode">Ez az eszköz nem tudja ezt a streamet a többi mellett dekódolni. Távolíts el egy ablakot, vagy válassz másik csatornát.</string>
     <string name="iptv_multiview_protected_locked">Ezt a védett csatornát nem sikerült feloldani. Próbálj másik csatornát.</string>
     <string name="iptv_multiview_cant_reach">Nem érhető el ez a stream. Ellenőrizd a kapcsolatot, vagy próbáld újra.</string>
     <string name="iptv_multiview_couldnt_play">Ez a stream nem játszható le. Próbáld újra, vagy válassz másik csatornát.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d p</string>
     <string name="iptv_sports_age_hours">%1$d ó</string>
     <string name="iptv_sports_age_days">%1$d nap</string>
-    <string name="iptv_multiview_couldnt_start">Ez a tévé nem tudta elindítani ezt a streamet. Próbálj másik csatornát.</string>
+    <string name="iptv_multiview_couldnt_start">Ez az eszköz nem tudta elindítani ezt a streamet. Próbálj másik csatornát.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Csatorna</string>
     <string name="iptv_sports_region_us">Egyesült Államok</string>

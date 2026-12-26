@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"番組表、ホームの行など Live TV の機能はすべてオフです。設定 → サイドバー でオン／オフを切り替えられます。"</string>
     <string name="iptv_settings_turn_on">"オンにする"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"以前のコピーを復元しますか？"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"このテレビの設定が、前回の保存より前に保存されたコピーに置き換わります。"</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"このデバイスの設定が、前回の保存より前に保存されたコピーに置き換わります。"</string>
     <string name="iptv_settings_restore">"復元"</string>
     <string name="iptv_settings_delete_the_saved_setup">"保存した設定を削除しますか？"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"保存したコピーが削除され、このテレビは同期を停止します。このテレビの設定はそのまま残ります。"</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"保存したコピーが削除され、このデバイスは同期を停止します。このデバイスの設定はそのまま残ります。"</string>
     <string name="iptv_settings_disconnect_google_drive">"Google ドライブとの接続を解除しますか？"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"このテレビは同期を停止します。バックアップは Google ドライブに残ります。"</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"このデバイスは同期を停止します。バックアップは Google ドライブに残ります。"</string>
     <string name="iptv_settings_disconnect">"接続解除"</string>
     <string name="iptv_settings_playlists_guides">"プレイリストと番組表"</string>
     <string name="iptv_settings_playlists">"プレイリスト"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"アカウント"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Nuvio の設定を保存する Google アカウント"</string>
     <string name="iptv_settings_connected">"接続済み"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"このテレビで同期を停止します（バックアップはドライブに残ります）"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"このデバイスで同期を停止します（バックアップはドライブに残ります）"</string>
     <string name="iptv_settings_setup_sync">"設定の同期"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"プレイリスト（ログイン情報を含む）、番組表、お気に入り、スポーツとカレンダーの選択、Live TV の設定が保存され、ログインしたすべての端末で同じに保たれます。オンにした後、含める内容を選べます。"</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"このテレビの設定を保存し、すべての端末を同じに保ちます"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"このデバイスの設定を保存し、すべての端末を同じに保ちます"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"ログインしたすべての端末でプレイリストと設定を同じに保ちます。"</string>
     <string name="iptv_settings_what_to_sync">"同期する内容"</string>
     <string name="iptv_settings_sync_now">"今すぐ同期"</string>
@@ -751,6 +751,7 @@
     <string name="iptv_side_menu_menu_features">"サイドバー"</string>
     <string name="phone_same_menu">"サイドバーをテレビと同期"</string>
     <string name="phone_same_menu_on">"このデバイスとテレビは、ページ、並び順、最初に開くページが同じです。"</string>
+    <string name="phone_last_profile_sub">プロフィール選択を省略し、このデバイスで最後に使ったプロフィールを開きます。テレビの設定は変わりません。</string>
     <string name="phone_same_menu_off">"このデバイス専用のページ、並び順、最初に開くページを使っています。"</string>
     <string name="phone_own_menu_bar">"最初の4ページが画面下のバーに表示されます。"</string>
     <string name="phone_menu_about">"アプリのページ、その並び順、起動時に開くページです。オフにしたページはどこにも表示されません。"</string>
@@ -984,7 +985,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"セットアップを保存"</string>
     <string name="iptv_settings_setup_sync_not_now">"今はしない"</string>
     <string name="iptv_settings_setup_sync_saved_title">"保存済みのLive TVセットアップがあります"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"このテレビにも独自のセットアップがあります。「両方を統合」では両方のプレイリストと番組表が残ります。「保存済みのセットアップを使う」ではこのテレビの内容が置き換えられます。"</string>
+    <string name="iptv_settings_setup_sync_saved_body">"このデバイスにも独自のセットアップがあります。「両方を統合」では両方のプレイリストと番組表が残ります。「保存済みのセットアップを使う」ではこのデバイスの内容が置き換えられます。"</string>
     <string name="iptv_settings_setup_sync_combine_both">"両方を統合"</string>
     <string name="iptv_settings_setup_sync_use_saved">"保存済みのセットアップを使う"</string>
     <string name="iptv_sharing_copy_summary">%1$s。%2$s</string>
@@ -1016,4 +1017,6 @@
     <string name="iptv_settings_sports_only">スポーツハブのみ</string>
     <string name="iptv_settings_sports_only_value">スポーツハブのみ: %1$s</string>
     <string name="iptv_settings_sports_only_help">これらのチャンネルをライブTVから隠します。スポーツハブでは引き続き検索・再生できます。</string>
+    <string name="iptv_settings_use_https">HTTPS を使用</string>
+    <string name="iptv_settings_use_https_sub">プロバイダーのアドレスが https:// で始まる場合はオンにしてください</string>
 </resources>

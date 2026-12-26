@@ -189,11 +189,11 @@
     <string name="discover_country_why_made_series">Сериал из этой страны (%1$s), сейчас среди самых популярных.</string>
     <string name="discover_country_why_made_film">Фильм из этой страны (%1$s), сейчас среди самых популярных.</string>
     <string name="discover_country_setting">Показывать мою страну в «Навигатор»</string>
-    <string name="discover_country_setting_sub">Топ-10 для стриминга, что идёт в кино и что снимают в стране, выбранной на вашем Android TV</string>
+    <string name="discover_country_setting_sub">Топ-10 для стриминга, что идёт в кино и что снимают в стране, выбранной на вашем устройстве</string>
     <string name="licenses_attributions_justwatch_body">Данные о доступности в стриминге: JustWatch.</string>
     <string name="discover_country_change">Сменить страну</string>
     <string name="discover_country_choose">Выберите страну</string>
-    <string name="discover_country_this_tv">Этот телевизор</string>
+    <string name="discover_country_this_tv">Это устройство</string>
     <string name="discover_country_empty">Сейчас нечего показать: %1$s</string>
     <string name="discover_country_empty_sub">Повторите позже или смените страну.</string>
     <string name="discover_regional">"Региональное"</string>

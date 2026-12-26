@@ -13,7 +13,7 @@
     <string name="iptv_network_username">Username</string>
     <string name="iptv_network_username_hint">Leave empty for guest access</string>
     <string name="iptv_network_password">Password</string>
-    <string name="iptv_network_tips">Use the computer\'s IP address (names often aren\'t found). On Windows, share the folder with Read/Write for that user and set the network to Private. If this box\'s VPN is on, it may need your home network let through.</string>
+    <string name="iptv_network_tips">Use the computer\'s IP address (names often aren\'t found). On Windows, share the folder with Read/Write for that user and set the network to Private. If this device\'s VPN is on, it may need your home network let through.</string>
     <string name="iptv_network_test_save">Test and Save</string>
     <string name="iptv_network_save_anyway">Save Anyway</string>
     <string name="iptv_network_remove">Remove</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">Searching your home network…</string>
     <string name="iptv_network_find_pick">Pick the computer or NAS to save recordings on.</string>
     <string name="iptv_network_find_none">Nothing found. Check the computer or NAS is turned on, on the same network, and has file sharing turned on, then search again. Or type its address.</string>
-    <string name="iptv_network_find_no_network">This TV isn\'t on a home network (Wi-Fi or Ethernet), so there\'s nothing to search.</string>
-    <string name="iptv_network_find_vpn">This box\'s VPN is on, so some computers may not show up. If yours isn\'t listed, type its address instead.</string>
+    <string name="iptv_network_find_no_network">This device isn\'t on a home network (Wi-Fi or Ethernet), so there\'s nothing to search.</string>
+    <string name="iptv_network_find_vpn">This device\'s VPN is on, so some computers may not show up. If yours isn\'t listed, type its address instead.</string>
     <string name="iptv_network_find_again">Search Again</string>
     <string name="iptv_network_find_back">Back</string>
     <string name="iptv_network_find_login_subtitle">Sign in to %1$s.</string>

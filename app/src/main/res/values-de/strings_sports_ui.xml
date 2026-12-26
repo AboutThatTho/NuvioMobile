@@ -581,7 +581,7 @@
     <string name="sportsui_not_found_live">"Noch nicht in deinen Sendern gefunden. Solange die Seite offen ist, wird jede Minute neu geprüft."</string>
     <string name="sportsui_now_prefix">"Jetzt: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Läuft auf diesem Fernseher"</string>
+    <string name="sportsui_playing_on_tv">"Läuft auf diesem Gerät"</string>
     <string name="sportsui_playoffs">"Playoffs"</string>
     <string name="sportsui_postponed_caps">"VERSCHOBEN"</string>
     <string name="sportsui_premium_event">"PREMIUM-LIVE-EVENT"</string>

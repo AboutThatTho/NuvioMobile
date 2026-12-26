@@ -920,7 +920,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monoespaciada</string>
     <string name="sub_font_import">Importar desde el teléfono</string>
-    <string name="sub_font_import_desc">Agrega una fuente .ttf o .otf de hasta 10 MB. Las fuentes importadas se guardan en este televisor.</string>
+    <string name="sub_font_import_desc">Agrega una fuente .ttf o .otf de hasta 10 MB. Las fuentes importadas se guardan en este dispositivo.</string>
     <string name="sub_font_import_qr">Escanea el código con tu teléfono para agregar una fuente .ttf o .otf.</string>
     <string name="sub_font_missing">La fuente no está disponible en este dispositivo. Se usará la fuente predeterminada.</string>
     <string name="sub_font_remove">Quitar %1$s</string>
@@ -2110,7 +2110,7 @@
     <string name="auth_qr_manual_instruction">O ve a %1$s e ingresa</string>
     <string name="auth_qr_refresh">Refrescar QR</string>
     <string name="auth_qr_continue_without_account">Continuar sin cuenta</string>
-    <string name="auth_qr_connected">Tu cuenta está conectada en este TV.</string>
+    <string name="auth_qr_connected">Tu cuenta está conectada en este dispositivo.</string>
     <string name="auth_qr_synced_data">Tus datos sincronizados</string>
     <string name="auth_qr_generating">Generando QR…</string>
     <string name="auth_qr_unavailable">QR no disponible. Refresca para reintentar.</string>
@@ -3264,7 +3264,7 @@
     <string name="debrid_stream_min_quality_title">"Calidad mínima"</string>
     <string name="player_mark_link_not_working">"Marcar como enlace caído"</string>
     <string name="player_mark_dead_title">"¿Marcar como enlace caído?"</string>
-    <string name="player_mark_dead_message">"Este enlace se marcará como caído en este televisor. Saldrá de la lista de fuentes y la reproducción automática en la mejor calidad lo omitirá a partir de ahora. No se puede deshacer en este televisor."</string>
+    <string name="player_mark_dead_message">"Este enlace se marcará como caído en este dispositivo. Saldrá de la lista de fuentes y la reproducción automática en la mejor calidad lo omitirá a partir de ahora. No se puede deshacer en este dispositivo."</string>
     <string name="player_mark_dead_confirm">"Marcar como caído"</string>
     <string name="dead_link_title">"Este enlace no funciona"</string>
     <string name="dead_link_body">"Este video es mucho más corto de lo que debería ser el título, así que parece un relleno. No se volverá a elegir."</string>
@@ -3276,7 +3276,7 @@
     <string name="livetv_guide_filter_empty_help">"Cambia o borra los Filtros de canales en el menú ⚙ de la guía para mostrar más canales."</string>
     <string name="iptv_recording_optimization_note">"Comprime a HEVC las grabaciones nuevas terminadas en este dispositivo o USB. Esta opción se queda en este dispositivo. Puede perderse algo de detalle. Se ejecuta con la app abierta y la reproducción detenida. La pantalla permanece encendida durante la conversión. Requiere un codificador por hardware compatible y espacio libre temporal. Se conserva el original si la conversión no es compatible o no ahorra espacio. Las grabaciones en carpetas compartidas conservan su formato original."</string>
     <string name="stream_play_best">Mejor fuente  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Elegida para este televisor: reproduce %1$s</string>
+    <string name="stream_picked_for_tv">Elegida para este dispositivo: reproduce %1$s</string>
     <string name="stream_picked_speed">%1$s · internet a unos %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">hasta 1080p</string>
     <string name="stream_picked_and">%1$s y %2$s</string>

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Atsisiuntimų aplankas</string>
     <string name="iptv_od_dl_folder_hint">Pasirinkite, kur saugoti naujus filmus ir serijas.</string>
     <string name="iptv_od_choose_folder">Pasirinkti aplanką</string>
-    <string name="iptv_od_use_browse">Šiame televizoriuje naudokite Naršyti diskus.</string>
-    <string name="iptv_od_no_picker">Šis televizorius neturi aplanko pasirinkimo.</string>
+    <string name="iptv_od_use_browse">Šiame įrenginyje naudokite Naršyti diskus.</string>
+    <string name="iptv_od_no_picker">Šis įrenginys neturi aplanko pasirinkimo.</string>
     <string name="iptv_od_browse_drives">Naršyti diskus</string>
     <string name="iptv_od_browse_drives_hint">Vidinė atmintis, SD kortelė arba USB diskas</string>
-    <string name="iptv_od_no_file_settings">Šis televizorius neatidarė failų prieigos nustatymų.</string>
+    <string name="iptv_od_no_file_settings">Šis įrenginys neatidarė failų prieigos nustatymų.</string>
     <string name="iptv_od_err_choose_episode">Pasirinkite seriją atsisiuntimui.</string>
     <string name="iptv_od_err_episode_playlist">Pasirinkite seriją iš šio grojaraščio.</string>
     <string name="iptv_od_err_choose_folder">Pirmiausia pasirinkite atsisiuntimų aplanką.</string>

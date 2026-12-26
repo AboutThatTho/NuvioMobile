@@ -52,7 +52,9 @@ data class YtVideoInfo(
     val chapterThumbnails: Map<Long, String> = emptyMap(),
     /** A live broadcast. */
     val isLive: Boolean = false,
-    val description: String? = null
+    val description: String? = null,
+    /** How many comments it has, as YouTube writes it ("2.4K"). */
+    val commentCount: String? = null
 )
 
 data class YtPlaylistRow(val id: String, val title: String, val contains: Boolean)
@@ -84,14 +86,18 @@ data class YtComment(
     /** You've liked this comment. */
     val liked: Boolean = false,
     /** The writer's picture. */
-    val photo: String? = null
+    val photo: String? = null,
+    /** What a reply to it goes by. */
+    val id: String? = null,
+    /** You disliked it, on this page: YouTube doesn't say so about older ones. */
+    val disliked: Boolean = false
 ) {
     /** This comment after its like is flipped, with the count moved by one when it's a plain number. */
     fun withLikeFlipped(): YtComment {
         val now = !liked
         val count = likes?.trim()?.toIntOrNull()?.let { (it + if (now) 1 else -1).coerceAtLeast(0).toString() }
             ?: if (now && likes.isNullOrBlank()) "1" else likes
-        return copy(liked = now, likes = count)
+        return copy(liked = now, likes = count, disliked = disliked && !now)
     }
 }
 
@@ -114,9 +120,15 @@ data class YtPlayerState(
     val replies: List<YtComment> = emptyList(),
     val repliesLoading: Boolean = false,
     val canLoadMoreReplies: Boolean = false,
+    /** Phone: the replies opened under their comments, by the comment's [YtComment.replyKey] (YouTubeCommentThreads.kt). */
+    val threads: Map<String, YtThread> = emptyMap(),
+    /** A comment of yours is on its way to YouTube. */
+    val posting: Boolean = false,
     /** YouTube's suggestions for the video on now, for the panel's Related list. */
     val related: List<YtItem> = emptyList(),
-    val relatedLoading: Boolean = false
+    val relatedLoading: Boolean = false,
+    /** The same videos in the rows YouTube sent them in, for the TV's page of them (NuTubeRelatedPage.kt). */
+    val relatedRows: List<YtRow> = emptyList()
 )
 
 /**
@@ -127,29 +139,29 @@ data class YtPlayerState(
 class YouTubePlayerViewModel @Inject constructor(
     @ApplicationContext private val context: Context
 ) : ViewModel() {
-    private companion object {
+    internal companion object {
         const val TAG = "YouTubePlayerVM"
         const val CHAT_LINES = 40
     }
 
-    private fun text(@StringRes id: Int, vararg args: Any): String =
+    internal fun text(@StringRes id: Int, vararg args: Any): String =
         context.withAppLocale().getString(id, *args)
 
-    private val _state = MutableStateFlow(YtPlayerState())
+    internal val _state = MutableStateFlow(YtPlayerState())
     val state: StateFlow<YtPlayerState> = _state.asStateFlow()
 
     private val _chat = MutableStateFlow<List<YtChatLine>>(emptyList())
     val chat: StateFlow<List<YtChatLine>> = _chat.asStateFlow()
     private var chatSubscription: Disposable? = null
 
-    private val service: com.liskovsoft.mediaserviceinterfaces.ServiceManager
+    internal val service: com.liskovsoft.mediaserviceinterfaces.ServiceManager
         get() = YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
     private val media get() = service.mediaItemService
 
     private var videoId: String? = null
     private var nextCommentsKey: String? = null
     private var nextRepliesKey: String? = null
-    private var commentsGen = 0
+    internal var commentsGen = 0
     private var repliesGen = 0
 
     fun load(id: String) {
@@ -211,7 +223,8 @@ class YouTubePlayerViewModel @Inject constructor(
             chapters = m.chapters.orEmpty().mapNotNull { c -> c.title?.takeIf { it.isNotBlank() }?.let { it to c.startTimeMs } },
             chapterThumbnails = m.chapters.orEmpty().mapNotNull { c -> c.cardImageUrl?.takeIf { it.isNotBlank() }?.let { c.startTimeMs to it } }.toMap(),
             isLive = m.isLive,
-            description = m.description?.trim()?.takeIf { it.isNotEmpty() }
+            description = m.description?.trim()?.takeIf { it.isNotEmpty() },
+            commentCount = m.commentsCount?.trim()?.takeIf { it.isNotEmpty() }
         )
     }
 
@@ -345,7 +358,7 @@ class YouTubePlayerViewModel @Inject constructor(
 
     // ---- comments ----
 
-    private fun toComment(c: CommentItem) = YtComment(
+    internal fun toComment(c: CommentItem) = YtComment(
         author = c.authorName.orEmpty(),
         text = c.message.orEmpty(),
         likes = c.likeCount,
@@ -353,7 +366,8 @@ class YouTubePlayerViewModel @Inject constructor(
         replyKey = c.nestedCommentsKey?.takeIf { it.isNotBlank() },
         replyCount = c.replyCount?.takeIf { it.isNotBlank() },
         liked = c.isLiked,
-        photo = c.authorPhoto
+        photo = c.authorPhoto,
+        id = c.id?.takeIf { it.isNotBlank() }
     )
 
     /** Loads the comments in the chosen order. Does nothing if that order is already showing. */
@@ -370,7 +384,7 @@ class YouTubePlayerViewModel @Inject constructor(
         }
         nextCommentsKey = null
         val gen = ++commentsGen
-        _state.update { it.copy(comments = emptyList(), commentsSort = sort, canLoadMoreComments = false, message = null) }
+        _state.update { it.copy(comments = emptyList(), commentsSort = sort, canLoadMoreComments = false, message = null, threads = emptyMap()) }
         fetchComments(key, gen)
     }
 
@@ -395,9 +409,7 @@ class YouTubePlayerViewModel @Inject constructor(
             result.fold(
                 onSuccess = {
                     _state.update { s ->
-                        s.copy(
-                            comments = s.comments.map { if (it.replyKey == key) it.withLikeFlipped() else it },
-                            replies = s.replies.map { if (it.replyKey == key) it.withLikeFlipped() else it },
+                        s.changeComment(key) { it.withLikeFlipped() }.copy(
                             message = if (comment.liked) text(R.string.nutube_like_removed) else text(R.string.nutube_liked)
                         )
                     }
@@ -448,17 +460,18 @@ class YouTubePlayerViewModel @Inject constructor(
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    media.getMetadata(id)?.suggestions.orEmpty()
-                        .flatMap { it.mediaItems.orEmpty() }
-                        .mapNotNull { it.toRelated() }
-                        .filter { it.videoId != id }
+                    media.getMetadata(id)?.suggestions.orEmpty().map { group ->
+                        val items = group.mediaItems.orEmpty().mapNotNull { it.toRelated() }.filter { it.videoId != id }
+                        YtRow(group.title.orEmpty(), items, group, group.nextPageKey != null)
+                    }
                 }
             }
             if (gen != relatedGen) return@launch
             _state.update { s ->
                 s.copy(
                     relatedLoading = false,
-                    related = result.getOrNull().orEmpty().distinctBy { item ->
+                    relatedRows = relatedPageRows(result.getOrNull().orEmpty()),
+                    related = result.getOrNull().orEmpty().flatMap { it.items }.distinctBy { item ->
                         when (item.kind) {
                             YtKind.CHANNEL -> "c:" + (item.channelId ?: item.title)
                             else -> "v:" + (item.videoId ?: item.title)
@@ -472,8 +485,22 @@ class YouTubePlayerViewModel @Inject constructor(
 
     fun clearRelated() {
         relatedGen++
-        _state.update { it.copy(related = emptyList(), relatedLoading = false) }
+        _state.update { it.copy(related = emptyList(), relatedRows = emptyList(), relatedLoading = false) }
     }
+
+    /** The next page of the related page's [row], when the remote gets near its end. */
+    fun loadMoreRelated(row: YtRow) {
+        val group = row.group ?: return
+        if (!row.canLoadMore || !relatedAsked.add(group)) return
+        val gen = relatedGen
+        viewModelScope.launch {
+            val next = withContext(Dispatchers.IO) { runCatching { service.contentService.continueGroupObserve(group).blockingFirst() }.getOrNull() }
+            if (gen != relatedGen) return@launch
+            val more = next?.mediaItems.orEmpty().mapNotNull { it.toRelated() }.filter { it.videoId != videoId }
+            _state.update { s -> s.copy(relatedRows = s.relatedRows.withMore(group, more, next)) }
+        }
+    }
+    private val relatedAsked = java.util.Collections.synchronizedSet(HashSet<com.liskovsoft.mediaserviceinterfaces.data.MediaGroup>())
 
     private fun MediaItem.toRelated(): YtItem? {
         if (type == MediaItem.TYPE_CHANNEL) {

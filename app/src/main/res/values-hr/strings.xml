@@ -938,7 +938,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Uvezi s mobitela</string>
-    <string name="sub_font_import_desc">Dodaj .ttf ili .otf font do 10 MB. Uvezeni fontovi ostaju na ovom TV-u.</string>
+    <string name="sub_font_import_desc">Dodaj .ttf ili .otf font do 10 MB. Uvezeni fontovi ostaju na ovom uređaju.</string>
     <string name="sub_font_import_qr">Skeniraj mobitelom za dodavanje .ttf ili .otf fonta</string>
     <string name="sub_font_missing">Font nije dostupan na ovom uređaju. Koristi se zadani font.</string>
     <string name="sub_font_remove">Ukloni %1$s</string>
@@ -2196,7 +2196,7 @@
     <string name="auth_qr_manual_instruction">Ili idi na %1$s i unesi</string>
     <string name="auth_qr_refresh">Osvježi QR</string>
     <string name="auth_qr_continue_without_account">Nastavi bez računa</string>
-    <string name="auth_qr_connected">Tvoj račun je povezan na ovom TV-u.</string>
+    <string name="auth_qr_connected">Tvoj račun je povezan na ovom uređaju.</string>
     <string name="auth_qr_synced_data">Tvoji sinkronizirani podaci</string>
     <string name="auth_qr_generating">Generiranje QR-a\u2026</string>
     <string name="auth_qr_unavailable">QR nije dostupan. Osvježi za ponovni pokušaj.</string>
@@ -3299,7 +3299,7 @@
     <string name="debrid_stream_min_quality_title">"Minimalna kvaliteta"</string>
     <string name="player_mark_link_not_working">"Označi kao mrtvu poveznicu"</string>
     <string name="player_mark_dead_title">"Označiti kao mrtvu poveznicu?"</string>
-    <string name="player_mark_dead_message">"Ova će poveznica biti označena kao mrtva na ovom televizoru. Uklanja se s popisa izvora, a automatska reprodukcija najbolje kvalitete ubuduće će je preskakati. To se na ovom televizoru ne može poništiti."</string>
+    <string name="player_mark_dead_message">"Ova će poveznica biti označena kao mrtva na ovom uređaju. Uklanja se s popisa izvora, a automatska reprodukcija najbolje kvalitete ubuduće će je preskakati. To se na ovom uređaju ne može poništiti."</string>
     <string name="player_mark_dead_confirm">"Označi kao mrtvu"</string>
     <string name="dead_link_title">"Ova poveznica ne radi"</string>
     <string name="dead_link_body">"Ovaj je videozapis puno kraći nego što bi naslov trebao biti, pa se čini da je zamjenska snimka. Neće se ponovno odabrati."</string>
@@ -3344,7 +3344,7 @@
     <string name="player_subtitles_turned_on">"Titlovi uključeni"</string>
     <string name="player_subtitles_turned_off">"Titlovi isključeni"</string>
     <string name="stream_play_best">Najbolji izvor  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Odabrano za ovaj televizor: reproducira %1$s</string>
+    <string name="stream_picked_for_tv">Odabrano za ovaj uređaj: reproducira %1$s</string>
     <string name="stream_picked_speed">%1$s · internet oko %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">do 1080p</string>
     <string name="stream_picked_and">%1$s i %2$s</string>

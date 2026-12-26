@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Primeni kopiju</string>
     <string name="sharing_managed_separately">Upravlja se odvojeno</string>
     <string name="sharing_use_for">Koristite ovo podešavanje za</string>
-    <string name="sharing_use_for_device_wide">Već je isto za svaki profil na ovom TV-u.</string>
+    <string name="sharing_use_for_device_wide">Već je isto za svaki profil na ovom uređaju.</string>
     <string name="sharing_use_for_note">Svi profili dele jednu vrednost. Profil podešen na Ovaj profil zadržava svoju.</string>
     <string name="sharing_all_profiles">Svi profili</string>
     <string name="sharing_this_profile">Ovaj profil</string>
-    <string name="sharing_kept_on_device">Čuva se na ovom TV-u</string>
+    <string name="sharing_kept_on_device">Čuva se na ovom uređaju</string>
     <string name="sharing_sync_devices">Sinhronizujte na druge uređaje</string>
     <string name="sharing_sync_performance_note">Isključeno dok ga ne uključite: može uticati na brzinu, memoriju, prostor za skladištenje ili na to šta ovaj TV može da reprodukuje.</string>
     <string name="sharing_sync_note">Pošaljite ovo podešavanje istom profilu na vašim drugim TV uređajima i telefonima.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Pronađite podešavanje po nazivu.</string>
     <string name="sharing_search_hint">Naziv podešavanja</string>
     <string name="sharing_search_confirm">Pretraga</string>
-    <string name="sharing_device_only">Samo ovaj TV</string>
+    <string name="sharing_device_only">Samo ovaj uređaj</string>
     <string name="sharing_syncs">Sinhronizuje se</string>
     <string name="sharing_no_sync">Ne sinhronizuje se</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Podešavanje</string>
     <string name="sharing_group_sync">Sinhronizujte na svoje druge uređaje</string>
     <string name="sharing_group_sync_off">Sinhronizacija podešavanja je isključena. Uključite je u podešavanjima za Live TV da biste sinhronizovali između uređaja.</string>
-    <string name="sharing_group_profiles">Profili na ovom TV-u</string>
+    <string name="sharing_group_profiles">Profili na ovom uređaju</string>
     <string name="sharing_group_settings">Sva podešavanja</string>
     <string name="sharing_part_open">Izaberite pojedinačna podešavanja</string>
     <string name="sharing_part_whole">Sinhronizujte sve ovo</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Nalog ili profil se promenio tokom kopiranja.</string>
     <string name="sharing_err_busy">Podešavanja se vraćaju ili kopiraju. Pokušajte ponovo.</string>
     <string name="sharing_err_try_again">Vaši izbori su se u međuvremenu promenili. Pokušajte ponovo.</string>
-    <string name="sharing_err_not_saved_device">Vaši izbori nisu mogli da se sačuvaju na ovom TV-u.</string>
+    <string name="sharing_err_not_saved_device">Vaši izbori nisu mogli da se sačuvaju na ovom uređaju.</string>
     <string name="sharing_selected_count">%1$d izabrano</string>
     <string name="sharing_parts_on">%1$d od %2$d uključeno</string>
     <string name="sharing_cat_profiles">Profili i roditeljska kontrola</string>
@@ -678,7 +678,7 @@
         <item quantity="few">%d podešavanja</item>
         <item quantity="other">%d podešavanja</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profili na ovom televizoru, sinhronizacija sa drugim uređajima i rezervne kopije na jednom mestu.</string>
+    <string name="sharing_page_subtitle">Profili na ovom uređaju, sinhronizacija sa drugim uređajima i rezervne kopije na jednom mestu.</string>
     <string name="sharing_section_profiles">Profili</string>
     <string name="sharing_section_profiles_summary">Upravljajte profilima i kopirajte podešavanja među njima</string>
     <string name="sharing_manage_profiles_summary">Dodajte, izmenite, izbrišite i zaključajte profile.</string>
@@ -699,7 +699,7 @@
     <string name="sharing_err_dest_profile_removed">Odredišni profil je uklonjen.</string>
     <string name="sharing_err_playback_backup_restore">Rezervna kopija podešavanja reprodukcije nije mogla da se vrati. Proverite njena podešavanja.</string>
     <string name="sharing_group_all">Sva podešavanja u ovoj grupi</string>
-    <string name="sharing_group_all_note">Menja sva podešavanja u ovoj grupi odjednom. Podešavanja koja ostaju na ovom televizoru se ne menjaju.</string>
+    <string name="sharing_group_all_note">Menja sva podešavanja u ovoj grupi odjednom. Podešavanja koja ostaju na ovom uređaju se ne menjaju.</string>
     <string name="sharing_value_mixed">Mešovito</string>
     <string name="sharing_sec_playlists">Plejliste</string>
     <string name="sharing_sec_backup_channels">Rezervni kanali</string>

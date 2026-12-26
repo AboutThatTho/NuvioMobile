@@ -256,6 +256,7 @@
     <string name="launcher_settings_background_glow_desc">"Atrás do Início enquanto um app está destacado: um brilho suave nas cores do seu tema."</string>
     <string name="launcher_settings_background_artwork_desc">"Atrás do Início enquanto um app está destacado: a arte do próprio app, desfocada."</string>
     <string name="launcher_settings_background_custom_desc">"Atrás do Início enquanto um app está destacado: uma imagem sua."</string>
+    <string name="launcher_settings_background_none_desc">"Atrás do Início enquanto um app está destacado: só o fundo liso."</string>
     <string name="launcher_settings_wallpaper_desc">"Uma imagem do armazenamento da TV ou de uma unidade USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ícones de um app de pacote de ícones, para todos os apps. Segure OK em um app para trocar só o ícone dele."</string>
     <string name="launcher_settings_now_playing_card_desc">"O que está tocando, com reproduzir/pausar e próxima, na barra superior do Início, ao lado de Notificações."</string>
@@ -415,11 +416,11 @@
     <string name="preflight_item_pairing">Pareamento do celular</string>
     <string name="preflight_pairing_body">Vá em %1$s → Opções do desenvolvedor → Depuração por Wi-Fi e escolha Parear dispositivo com código de pareamento. Deixe o código na tela e digite-o no celular.</string>
     <string name="setup_sync_title">Sincronização da configuração</string>
-    <string name="setup_sync_working">Trazendo sua configuração para esta TV…</string>
+    <string name="setup_sync_working">Trazendo sua configuração para este dispositivo…</string>
     <string name="setup_sync_background">Continuar enquanto sincroniza</string>
     <string name="setup_sync_done">Sua configuração chegou</string>
     <string name="setup_sync_not_done">Configuração ainda não sincronizada</string>
-    <string name="setup_sync_not_done_body">Não foi possível confirmar que a configuração chegou a esta TV. Verifique a internet da TV e tente de novo.</string>
+    <string name="setup_sync_not_done_body">Não foi possível confirmar que a configuração chegou a este dispositivo. Verifique a internet do dispositivo e tente de novo.</string>
     <string name="setup_sync_retry">Tentar novamente</string>
     <string name="setup_sync_later">Fazer depois</string>
     <string name="preflight_ready_body_paired">Seu celular está concluindo a configuração.</string>
@@ -481,7 +482,7 @@
     <string name="camera_add">Adicionar</string>
     <string name="camera_added">Adicionada</string>
     <string name="cameras_searching">Procurando na sua rede…</string>
-    <string name="cameras_none_found">Nenhuma câmera respondeu. Verifique se estão na mesma rede da TV e se o ONVIF está ativado no app da câmera, e procure de novo.</string>
+    <string name="cameras_none_found">Nenhuma câmera respondeu. Verifique se estão na mesma rede do dispositivo e se o ONVIF está ativado no app da câmera, e procure de novo.</string>
     <string name="cameras_search_again">Procurar novamente</string>
     <string name="camera_login_sub">O nome e a senha definidos no app da câmera.</string>
     <string name="camera_user">Nome de usuário</string>
@@ -490,13 +491,13 @@
     <string name="camera_no_stream">A câmera respondeu, mas não enviou vídeo. Verifique se ONVIF e RTSP estão ativados no app dela.</string>
     <string name="camera_checking">Verificando…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Crie um token de acesso de longa duração no Home Assistant: seu perfil, Segurança, Criar token. Ele fica nesta TV.</string>
+    <string name="home_assistant_sub">Crie um token de acesso de longa duração no Home Assistant: seu perfil, Segurança, Criar token. Ele fica neste dispositivo.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Token de acesso</string>
     <string name="home_assistant_connect">Conectar</string>
     <string name="home_assistant_change">Mudar endereço ou token</string>
     <string name="home_assistant_wrong_token">O Home Assistant não aceitou esse token.</string>
-    <string name="home_assistant_no_answer">O Home Assistant não respondeu. Verifique o endereço e se a TV está na mesma rede.</string>
+    <string name="home_assistant_no_answer">O Home Assistant não respondeu. Verifique o endereço e se o dispositivo está na mesma rede.</string>
     <string name="home_assistant_no_cameras">O Home Assistant ainda não tem câmeras.</string>
     <string name="cameras_done">Concluído</string>
     <string name="camera_phone_title">Adicionar câmeras pelo celular</string>

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">İndirme klasörü</string>
     <string name="iptv_od_dl_folder_hint">Yeni filmlerin ve bölümlerin nereye kaydedileceğini seçin.</string>
     <string name="iptv_od_choose_folder">Klasör seç</string>
-    <string name="iptv_od_use_browse">Bu TV\'de Sürücülere göz at seçeneğini kullanın.</string>
-    <string name="iptv_od_no_picker">Bu TV klasör seçici sunmuyor.</string>
+    <string name="iptv_od_use_browse">Bu cihazda Sürücülere göz at seçeneğini kullanın.</string>
+    <string name="iptv_od_no_picker">Bu cihaz klasör seçici sunmuyor.</string>
     <string name="iptv_od_browse_drives">Sürücülere göz at</string>
     <string name="iptv_od_browse_drives_hint">Dahili depolama, SD kart veya USB sürücü</string>
-    <string name="iptv_od_no_file_settings">Bu TV dosya erişim ayarlarını açmadı.</string>
+    <string name="iptv_od_no_file_settings">Bu cihaz dosya erişim ayarlarını açmadı.</string>
     <string name="iptv_od_err_choose_episode">İndirilecek bir bölüm seçin.</string>
     <string name="iptv_od_err_episode_playlist">Bu oynatma listesinden bir bölüm seçin.</string>
     <string name="iptv_od_err_choose_folder">Önce bir indirme klasörü seçin.</string>

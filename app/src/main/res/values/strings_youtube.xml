@@ -65,6 +65,15 @@
     <string name="nutube_add_to_playlist">Save to a playlist</string>
     <string name="nutube_block_channel">Never show this channel</string>
     <string name="nutube_not_interested">Not interested</string>
+    <string name="nutube_remove_from_history">Remove from watch history</string>
+    <string name="nutube_history_not_removed">YouTube didn\'t remove it. Try again in a moment.</string>
+    <string name="nutube_when_it_ends">When It Ends</string>
+    <string name="nutube_you">You</string>
+    <string name="nutube_watch_later">Watch Later</string>
+    <string name="nutube_liked_videos">Liked Videos</string>
+    <string name="nutube_new_videos">New Videos</string>
+    <string name="nutube_phone_previews">Preview While Scrolling</string>
+    <string name="nutube_phone_previews_sub">The video in view plays without sound. Never on mobile data.</string>
     <string name="nutube_see_all">See all</string>
     <string name="nutube_resume">Resume</string>
     <string name="nutube_channel_tag">CHANNEL</string>
@@ -180,7 +189,7 @@
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">Approve the sign-in on your phone or computer to finish</string>
     <string name="nutube_settings_signed_in">Account</string>
     <string name="nutube_settings_sign_out">"Sign Out"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">Unlinks this account on this TV only</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">Unlinks this account on this device only</string>
     <string name="nutube_settings_sign_in">"Sign In"</string>
     <string name="nutube_settings_thumbnail_previews">Preview on Highlight</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">A short clip plays on the card you stop on</string>
@@ -189,7 +198,7 @@
     <string name="nutube_settings_automatically_select_subtitles">Subtitles On by Default</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">Turns on your subtitle language whenever a video has it</string>
     <string name="nutube_settings_content_region">Country for Videos</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">Sets the country behind the News and Live tabs. Automatic uses this TV\'s region.</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">Sets the country behind the News and Live tabs. Automatic uses this device\'s region.</string>
     <string name="nutube_settings_autoplay_next_video">Keep Playing</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">At the end of a video, go on to the next one (or a suggested one)</string>
     <string name="nutube_settings_device_compatibility">Playback Compatibility</string>
@@ -296,4 +305,15 @@
     <string name="nutube_compat_back_auto">"Compatibility mode back on Automatic"</string>
     <string name="nutube_skip_notice_sub">"A short message such as \"Skipped: Sponsor\""</string>
     <string name="nutube_needs_account">"Needs a signed-in account"</string>
+    <string name="nutube_more_replies">More replies</string>
+    <string name="nutube_hide_replies">Hide replies</string>
+    <string name="nutube_comment_reply">Reply</string>
+    <string name="nutube_comment_replying">Replying to %1$s</string>
+    <string name="nutube_comment_write">Comment…</string>
+    <string name="nutube_comment_send">Post</string>
+    <string name="nutube_comment_copy">Copy text</string>
+    <string name="nutube_comment_posted">Comment posted.</string>
+    <string name="nutube_comment_post_failed">YouTube didn\'t confirm your comment. Try again.</string>
+    <string name="nutube_tab_posts">Posts</string>
+    <string name="nutube_channel_verified">Verified</string>
 </resources>

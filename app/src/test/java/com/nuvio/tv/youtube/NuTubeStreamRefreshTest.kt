@@ -49,6 +49,14 @@ class NuTubeStreamRefreshTest {
         assertEquals(listOf("v"), newer.refreshed)
     }
 
+    @Test fun `music's refused client is skipped by nuTube too`() {
+        assertFalse(NuTubeStreamRefresh.isRefused("IOS_MUSIC"))
+        NuTubeStreamRefresh.refuse("IOS_MUSIC")
+        assertTrue(NuTubeStreamRefresh.isRefused("IOS_MUSIC"))
+        NuTubeStreamRefresh.refuse(null)
+        assertFalse(NuTubeStreamRefresh.isRefused(null))
+    }
+
     @Test fun `no view model means no refresh`() = runBlocking {
         val source = FakeSource(playable("v"))
         NuTubeStreamRefresh.register(source)

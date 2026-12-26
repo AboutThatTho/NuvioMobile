@@ -822,7 +822,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">استيراد من الهاتف</string>
-    <string name="sub_font_import_desc">أضف خطًا بصيغة .ttf أو .otf حتى 10 م.ب. الخطوط المستوردة تبقى على هذا التلفاز.</string>
+    <string name="sub_font_import_desc">أضف خطًا بصيغة .ttf أو .otf حتى 10 م.ب. الخطوط المستوردة تبقى على هذا الجهاز.</string>
     <string name="sub_font_import_qr">امسح بهاتفك لإضافة خط بصيغة .ttf أو .otf</string>
     <string name="sub_font_missing">الخط غير متاح على هذا الجهاز. يُستخدم الخط الافتراضي.</string>
     <string name="sub_font_remove">إزالة %1$s</string>
@@ -1947,7 +1947,7 @@
     <string name="auth_qr_manual_instruction">أو انتقل إلى %1$s وأدخل</string>
     <string name="auth_qr_refresh">تحديث الرمز</string>
     <string name="auth_qr_continue_without_account">المتابعة بدون حساب</string>
-    <string name="auth_qr_connected">حسابك متصل على هذا التلفاز.</string>
+    <string name="auth_qr_connected">حسابك متصل على هذا الجهاز.</string>
     <string name="auth_qr_synced_data">بياناتك المتزامنة</string>
     <string name="auth_qr_generating">جارٍ إنشاء رمز QR…</string>
     <string name="auth_qr_unavailable">رمز QR غير متاح. حدِّث لإعادة المحاولة.</string>
@@ -3393,14 +3393,14 @@
     <string name="debrid_stream_min_quality_title">"الحد الأدنى للجودة"</string>
     <string name="player_mark_link_not_working">"وضع علامة رابط معطل"</string>
     <string name="player_mark_dead_title">"وضع علامة على أنه رابط معطل؟"</string>
-    <string name="player_mark_dead_message">"سيُعلَّم هذا الرابط على أنه معطل على هذا التلفزيون. سيختفي من قائمة المصادر، وسيتخطاه التشغيل التلقائي لأفضل جودة من الآن فصاعدًا. لا يمكن التراجع عن ذلك على هذا التلفزيون."</string>
+    <string name="player_mark_dead_message">"سيُعلَّم هذا الرابط على أنه معطل على هذا الجهاز. سيختفي من قائمة المصادر، وسيتخطاه التشغيل التلقائي لأفضل جودة من الآن فصاعدًا. لا يمكن التراجع عن ذلك على هذا الجهاز."</string>
     <string name="player_mark_dead_confirm">"تعليم كمعطل"</string>
     <string name="dead_link_title">"هذا الرابط لا يعمل"</string>
     <string name="dead_link_body">"هذا الفيديو أقصر بكثير مما ينبغي أن يكون عليه العنوان، لذا يبدو أنه فيديو بديل. لن يتم اختياره مرة أخرى."</string>
     <string name="dead_link_play_next_best">"تشغيل أفضل تطابق تالٍ"</string>
     <string name="dead_link_keep_watching">"متابعة المشاهدة"</string>
     <string name="stream_play_best">أفضل مصدر  ·  %1$s</string>
-    <string name="stream_picked_for_tv">اختير لهذا التلفاز: يشغّل %1$s</string>
+    <string name="stream_picked_for_tv">اختير لهذا الجهاز: يشغّل %1$s</string>
     <string name="stream_picked_speed">%1$s · الإنترنت نحو %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">حتى 1080p</string>
     <string name="stream_picked_and">%1$s و%2$s</string>

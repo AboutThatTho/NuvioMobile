@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Mã đã hết hạn. Hãy thử lại."</string>
     <string name="iptv_status_google_no_sign_in">"Google không trả về đăng nhập. Hãy thử lại."</string>
     <string name="iptv_status_drive_disconnected">"Đã ngắt kết nối. Bản sao lưu vẫn ở trong Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Đã cập nhật từ TV khác của bạn."</string>
+    <string name="iptv_status_updated_other_tv">"Đã cập nhật từ thiết bị khác của bạn."</string>
     <string name="iptv_status_timed_out">"hết thời gian chờ"</string>
     <string name="iptv_status_google_lookup_failed">"không tra được địa chỉ của Google"</string>
     <string name="iptv_status_secure_connection_refused">"kết nối bảo mật bị từ chối"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Thử quá nhiều lần. Hãy chờ một phút rồi thử lại."</string>
     <string name="iptv_status_google_sign_in_failed">"Đăng nhập Google thất bại (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Đã cập nhật."</string>
-    <string name="iptv_status_sync_deleted">"Đã xóa thiết lập Nuvio đã lưu khỏi đám mây. TV này vẫn giữ thiết lập của mình."</string>
+    <string name="iptv_status_sync_deleted">"Đã xóa thiết lập Nuvio đã lưu khỏi đám mây. Thiết bị này vẫn giữ thiết lập của mình."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Chưa có bản trước nào."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Đã khôi phục bản trước."</string>
     <string name="iptv_status_sync_saved_unreachable">"Không truy cập được thiết lập đã lưu. Hãy thử lại."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Đã khôi phục thiết lập Nuvio."</string>
     <string name="iptv_status_sync_saved">"Đã lưu thiết lập Nuvio."</string>
     <string name="iptv_status_sync_incomplete">"Không hoàn tất được đồng bộ. Sẽ thử lại."</string>
-    <string name="iptv_status_sync_conflict">"Thiết lập đã lưu đã thay đổi trên TV khác. Hãy thử lại."</string>
+    <string name="iptv_status_sync_conflict">"Thiết lập đã lưu đã thay đổi trên thiết bị khác. Hãy thử lại."</string>
     <string name="iptv_status_sync_too_big">"Thiết lập Nuvio quá lớn để lưu lên đám mây."</string>
     <string name="iptv_status_sync_unreachable">"Không kết nối được dịch vụ đồng bộ. Sẽ thử lại."</string>
     <string name="iptv_setup_sync_heading">"Đồng bộ thiết lập"</string>

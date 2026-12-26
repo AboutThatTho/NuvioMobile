@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Appliquer la copie</string>
     <string name="sharing_managed_separately">Géré séparément</string>
     <string name="sharing_use_for">Utiliser ce paramètre pour</string>
-    <string name="sharing_use_for_device_wide">Déjà identique pour chaque profil sur ce téléviseur.</string>
+    <string name="sharing_use_for_device_wide">Déjà identique pour chaque profil sur cet appareil.</string>
     <string name="sharing_use_for_note">Tous les profils partagent une même valeur. Un profil réglé sur Ce profil garde la sienne.</string>
     <string name="sharing_all_profiles">Tous les profils</string>
     <string name="sharing_this_profile">Ce profil</string>
-    <string name="sharing_kept_on_device">Conservé sur ce téléviseur</string>
+    <string name="sharing_kept_on_device">Conservé sur cet appareil</string>
     <string name="sharing_sync_devices">Synchroniser vers d’autres appareils</string>
     <string name="sharing_sync_performance_note">Désactivé sauf si vous l’activez : cela peut affecter la vitesse, la mémoire, le stockage ou ce que ce téléviseur peut lire.</string>
     <string name="sharing_sync_note">Envoyez ce paramètre au même profil sur vos autres TV et téléphones.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Trouvez un paramètre par son nom.</string>
     <string name="sharing_search_hint">Nom du paramètre</string>
     <string name="sharing_search_confirm">Recherche</string>
-    <string name="sharing_device_only">Ce téléviseur uniquement</string>
+    <string name="sharing_device_only">Cet appareil uniquement</string>
     <string name="sharing_syncs">Synchronisé</string>
     <string name="sharing_no_sync">Non synchronisé</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Paramètre</string>
     <string name="sharing_group_sync">Synchroniser vers vos autres appareils</string>
     <string name="sharing_group_sync_off">La synchronisation de la configuration est désactivée. Activez-la dans les paramètres Live TV pour synchroniser entre appareils.</string>
-    <string name="sharing_group_profiles">Profils sur ce téléviseur</string>
+    <string name="sharing_group_profiles">Profils sur cet appareil</string>
     <string name="sharing_group_settings">Tous les paramètres</string>
     <string name="sharing_part_open">Choisir des paramètres individuels</string>
     <string name="sharing_part_whole">Tout synchroniser</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Le compte ou le profil a changé pendant la copie.</string>
     <string name="sharing_err_busy">Des paramètres sont en cours de restauration ou de copie. Réessayez.</string>
     <string name="sharing_err_try_again">Vos choix ont changé entre-temps. Réessayez.</string>
-    <string name="sharing_err_not_saved_device">Vos choix n’ont pas pu être enregistrés sur ce téléviseur.</string>
+    <string name="sharing_err_not_saved_device">Vos choix n’ont pas pu être enregistrés sur cet appareil.</string>
     <string name="sharing_selected_count">%1$d choisis</string>
     <string name="sharing_parts_on">%1$d sur %2$d activés</string>
     <string name="sharing_cat_profiles">Profils et contrôle parental</string>
@@ -678,7 +678,7 @@
         <item quantity="many">%d paramètres</item>
         <item quantity="other">%d paramètres</item>
     </plurals>
-    <string name="sharing_page_subtitle">Les profils de ce téléviseur, la synchronisation avec vos autres appareils et les sauvegardes, au même endroit.</string>
+    <string name="sharing_page_subtitle">Les profils de cet appareil, la synchronisation avec vos autres appareils et les sauvegardes, au même endroit.</string>
     <string name="sharing_section_profiles">Profils</string>
     <string name="sharing_section_profiles_summary">Gérez les profils et copiez des réglages entre eux</string>
     <string name="sharing_manage_profiles_summary">Ajoutez, modifiez, supprimez et verrouillez des profils.</string>
@@ -699,7 +699,7 @@
     <string name="sharing_err_dest_profile_removed">Un profil de destination a été supprimé.</string>
     <string name="sharing_err_playback_backup_restore">La sauvegarde des réglages de lecture n\'a pas pu être restaurée. Vérifiez ses réglages.</string>
     <string name="sharing_group_all">Tous les réglages de ce groupe</string>
-    <string name="sharing_group_all_note">Modifie tous les réglages de ce groupe en une fois. Les réglages gardés sur ce téléviseur ne changent pas.</string>
+    <string name="sharing_group_all_note">Modifie tous les réglages de ce groupe en une fois. Les réglages gardés sur cet appareil ne changent pas.</string>
     <string name="sharing_value_mixed">Mixte</string>
     <string name="sharing_sec_playlists">Playlists</string>
     <string name="sharing_sec_backup_channels">Chaînes de secours</string>

@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">إشعارات Webhook للتشغيل</string>
     <string name="webhook_summary">أرسل أحداث التشغيل إلى Home Assistant أو خدمة أتمتة أخرى.</string>
-    <string name="webhook_local">على هذا التلفزيون فقط. ينطبق على كل الملفات الشخصية. استخدم عنوانًا موثوقًا.</string>
+    <string name="webhook_local">على هذا الجهاز فقط. ينطبق على كل الملفات الشخصية. استخدم عنوانًا موثوقًا.</string>
     <string name="webhook_enable">إرسال أحداث التشغيل</string>
     <string name="webhook_privacy">يشارك العناوين وأوقات التشغيل وتفاصيل فصول محددة. امسح الرابط لقطع الاتصال.</string>
     <string name="webhook_url">رابط Webhook</string>
     <string name="webhook_prompt">أدخل رابط Webhook الخاص بك</string>
-    <string name="webhook_configured">محفوظ على هذا التلفزيون. اختر لاستبداله أو مسحه.</string>
+    <string name="webhook_configured">محفوظ على هذا الجهاز. اختر لاستبداله أو مسحه.</string>
     <string name="webhook_invalid">استخدم HTTPS أو عنوان HTTP محليًا مثل http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">الأفلام</string>
     <string name="webhook_episodes">حلقات المسلسلات</string>

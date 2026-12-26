@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">החלת ההעתקה</string>
     <string name="sharing_managed_separately">מנוהל בנפרד</string>
     <string name="sharing_use_for">שימוש בהגדרה זו עבור</string>
-    <string name="sharing_use_for_device_wide">כבר זהה לכל הפרופילים בטלוויזיה זו.</string>
+    <string name="sharing_use_for_device_wide">כבר זהה לכל הפרופילים במכשיר הזה.</string>
     <string name="sharing_use_for_note">כל הפרופילים חולקים ערך אחד. פרופיל שמוגדר כ\"הפרופיל הזה\" שומר על הערך שלו.</string>
     <string name="sharing_all_profiles">כל הפרופילים</string>
     <string name="sharing_this_profile">הפרופיל הזה</string>
-    <string name="sharing_kept_on_device">נשמר בטלוויזיה זו</string>
+    <string name="sharing_kept_on_device">נשמר במכשיר הזה</string>
     <string name="sharing_sync_devices">סנכרון למכשירים אחרים</string>
     <string name="sharing_sync_performance_note">כבוי אלא אם מפעילים: עלול להשפיע על המהירות, הזיכרון, האחסון או על מה שהטלוויזיה יכולה לנגן.</string>
     <string name="sharing_sync_note">שליחת הגדרה זו לאותו פרופיל בטלוויזיות ובטלפונים האחרים.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">מציאת הגדרה לפי שם.</string>
     <string name="sharing_search_hint">שם ההגדרה</string>
     <string name="sharing_search_confirm">חיפוש</string>
-    <string name="sharing_device_only">בטלוויזיה זו בלבד</string>
+    <string name="sharing_device_only">במכשיר הזה בלבד</string>
     <string name="sharing_syncs">מסונכרן</string>
     <string name="sharing_no_sync">לא מסונכרן</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">הגדרה</string>
     <string name="sharing_group_sync">סנכרון למכשירים האחרים שלך</string>
     <string name="sharing_group_sync_off">סנכרון ההגדרות כבוי. יש להפעיל אותו בהגדרות Live TV כדי לסנכרן בין מכשירים.</string>
-    <string name="sharing_group_profiles">פרופילים בטלוויזיה זו</string>
+    <string name="sharing_group_profiles">פרופילים במכשיר הזה</string>
     <string name="sharing_group_settings">כל ההגדרות</string>
     <string name="sharing_part_open">בחירת הגדרות בודדות</string>
     <string name="sharing_part_whole">סנכרון כל אלה</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">החשבון או הפרופיל השתנה במהלך ההעתקה.</string>
     <string name="sharing_err_busy">ההגדרות משוחזרות או מועתקות כעת. יש לנסות שוב.</string>
     <string name="sharing_err_try_again">הבחירות השתנו בינתיים. יש לנסות שוב.</string>
-    <string name="sharing_err_not_saved_device">לא ניתן לשמור את הבחירות בטלוויזיה זו.</string>
+    <string name="sharing_err_not_saved_device">לא ניתן לשמור את הבחירות במכשיר הזה.</string>
     <string name="sharing_selected_count">%1$d נבחרו</string>
     <string name="sharing_parts_on">%1$d מתוך %2$d פעילים</string>
     <string name="sharing_cat_profiles">פרופילים ובקרת הורים</string>
@@ -678,7 +678,7 @@
         <item quantity="two">%d הגדרות</item>
         <item quantity="other">%d הגדרות</item>
     </plurals>
-    <string name="sharing_page_subtitle">הפרופילים בטלוויזיה הזו, סנכרון למכשירים האחרים שלך וגיבויים, הכול במקום אחד.</string>
+    <string name="sharing_page_subtitle">הפרופילים במכשיר הזה, סנכרון למכשירים האחרים שלך וגיבויים, הכול במקום אחד.</string>
     <string name="sharing_section_profiles">פרופילים</string>
     <string name="sharing_section_profiles_summary">ניהול פרופילים והעתקת הגדרות ביניהם</string>
     <string name="sharing_manage_profiles_summary">הוספה, עריכה, מחיקה ונעילה של פרופילים.</string>
@@ -699,7 +699,7 @@
     <string name="sharing_err_dest_profile_removed">פרופיל יעד הוסר.</string>
     <string name="sharing_err_playback_backup_restore">לא ניתן היה לשחזר את גיבוי הגדרות ההפעלה. בדקו את ההגדרות.</string>
     <string name="sharing_group_all">כל ההגדרות בקבוצה הזו</string>
-    <string name="sharing_group_all_note">משנה את כל ההגדרות בקבוצה בבת אחת. הגדרות שנשארות בטלוויזיה הזו לא משתנות.</string>
+    <string name="sharing_group_all_note">משנה את כל ההגדרות בקבוצה בבת אחת. הגדרות שנשארות במכשיר הזה לא משתנות.</string>
     <string name="sharing_value_mixed">מעורב</string>
     <string name="sharing_sec_playlists">פלייליסטים</string>
     <string name="sharing_sec_backup_channels">ערוצי גיבוי</string>

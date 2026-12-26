@@ -266,6 +266,7 @@
     <string name="launcher_settings_background_glow_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: זוהר עמום בצבעי ערכת הנושא."</string>
     <string name="launcher_settings_background_artwork_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: הגרפיקה שלה, מטושטשת."</string>
     <string name="launcher_settings_background_custom_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: תמונה משלכם."</string>
+    <string name="launcher_settings_background_none_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: רק הרקע הרגיל."</string>
     <string name="launcher_settings_wallpaper_desc">"תמונה מאחסון הטלוויזיה או מכונן USB."</string>
     <string name="launcher_settings_icon_pack_desc">"סמלים מערכת סמלים, לכל האפליקציות. החזיקו OK על אפליקציה כדי לשנות רק את הסמל שלה."</string>
     <string name="launcher_settings_now_playing_card_desc">"מה שמתנגן, עם הפעלה/השהיה והבא, בסרגל העליון של מסך הבית ליד ההתראות."</string>
@@ -418,11 +419,11 @@
     <string name="preflight_item_pairing">צימוד טלפון</string>
     <string name="preflight_pairing_body">עברו אל %1$s → אפשרויות למפתחים → ניפוי באגים אלחוטי ובחרו ״התאמת מכשיר באמצעות קוד התאמה״. השאירו את הקוד על המסך והקלידו אותו בטלפון.</string>
     <string name="setup_sync_title">סנכרון ההגדרות</string>
-    <string name="setup_sync_working">מביא את ההגדרות לטלוויזיה הזו…</string>
+    <string name="setup_sync_working">מביא את ההגדרות למכשיר הזה…</string>
     <string name="setup_sync_background">המשך בזמן הסנכרון</string>
     <string name="setup_sync_done">ההגדרות שלכם כאן</string>
     <string name="setup_sync_not_done">ההגדרות עדיין לא סונכרנו</string>
-    <string name="setup_sync_not_done_body">לא ניתן לאשר שההגדרות הגיעו לטלוויזיה הזו. בדקו את החיבור לאינטרנט ונסו שוב.</string>
+    <string name="setup_sync_not_done_body">לא ניתן לאשר שההגדרות הגיעו למכשיר הזה. בדקו את החיבור לאינטרנט ונסו שוב.</string>
     <string name="setup_sync_retry">ניסיון נוסף</string>
     <string name="setup_sync_later">אחר כך</string>
     <string name="preflight_ready_body_paired">הטלפון משלים את ההגדרה.</string>
@@ -484,7 +485,7 @@
     <string name="camera_add">הוספה</string>
     <string name="camera_added">נוספה</string>
     <string name="cameras_searching">מחפש ברשת…</string>
-    <string name="cameras_none_found">אף מצלמה לא ענתה. ודאו שהן באותה רשת של הטלוויזיה וש-ONVIF מופעל באפליקציית המצלמה, ואז חפשו שוב.</string>
+    <string name="cameras_none_found">אף מצלמה לא ענתה. ודאו שהן באותה רשת של המכשיר וש-ONVIF מופעל באפליקציית המצלמה, ואז חפשו שוב.</string>
     <string name="cameras_search_again">חיפוש חוזר</string>
     <string name="camera_login_sub">השם והסיסמה שהוגדרו באפליקציית המצלמה.</string>
     <string name="camera_user">שם משתמש</string>
@@ -493,13 +494,13 @@
     <string name="camera_no_stream">המצלמה ענתה אבל לא שלחה וידאו. ודאו ש-ONVIF ו-RTSP מופעלים באפליקציה שלה.</string>
     <string name="camera_checking">בודק…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">ב-Home Assistant צרו אסימון גישה ארוך טווח: הפרופיל שלכם, אבטחה, יצירת אסימון. הוא נשמר בטלוויזיה הזו.</string>
+    <string name="home_assistant_sub">ב-Home Assistant צרו אסימון גישה ארוך טווח: הפרופיל שלכם, אבטחה, יצירת אסימון. הוא נשמר במכשיר הזה.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">אסימון גישה</string>
     <string name="home_assistant_connect">התחברות</string>
     <string name="home_assistant_change">שינוי הכתובת או האסימון</string>
     <string name="home_assistant_wrong_token">Home Assistant לא קיבל את האסימון.</string>
-    <string name="home_assistant_no_answer">Home Assistant לא ענה. בדקו את הכתובת ושהטלוויזיה באותה רשת.</string>
+    <string name="home_assistant_no_answer">Home Assistant לא ענה. בדקו את הכתובת ושהמכשיר באותה רשת.</string>
     <string name="home_assistant_no_cameras">ב-Home Assistant עדיין אין מצלמות.</string>
     <string name="cameras_done">סיום</string>
     <string name="camera_phone_title">הוספת מצלמות מהטלפון</string>

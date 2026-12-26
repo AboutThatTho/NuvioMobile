@@ -131,7 +131,7 @@ fun ModernHomeContent(
     val heroPeek = LocalHeroPeek.current
     val touchHome = com.nuvio.tv.mobile.rememberTouchHome() // Hero and rows scroll as one page, by finger
     val touchHero = touchHome && heroPeek?.touchScroll == null // This hero, not the full one, is the page's top
-    val useLandscapePosters = uiState.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.rememberIsMobileView() // Vertical posters on a phone
+    val useLandscapePosters = uiState.modernLandscapePostersEnabled
     val alwaysShowLandscapeClearlogo = uiState.alwaysShowLandscapeClearlogo
     val presentation = modernPresentation
     val carouselRows = presentation.rows
@@ -173,7 +173,7 @@ fun ModernHomeContent(
         !showingLive && uiState.focusedPosterBackdropTrailerEnabled &&
             (useLandscapePosters || uiState.focusedPosterBackdropExpandEnabled)
     val landscapeExpandedCardMode =
-        useLandscapePosters &&
+        useLandscapePosters && !com.nuvio.tv.mobile.rememberIsMobileView() &&
             effectiveAutoplayEnabled &&
             trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD
     val effectiveExpandEnabled =

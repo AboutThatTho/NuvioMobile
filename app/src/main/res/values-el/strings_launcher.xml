@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: απαλή λάμψη στα χρώματα του θέματος."</string>
     <string name="launcher_settings_background_artwork_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: τα δικά της γραφικά, θολωμένα."</string>
     <string name="launcher_settings_background_custom_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: μια δική σας εικόνα."</string>
+    <string name="launcher_settings_background_none_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: μόνο το απλό φόντο."</string>
     <string name="launcher_settings_wallpaper_desc">"Μια εικόνα από τον χώρο αποθήκευσης της τηλεόρασης ή δίσκο USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Εικονίδια από εφαρμογή πακέτου εικονιδίων, για όλες τις εφαρμογές. Κρατήστε πατημένο το OK σε μία για να αλλάξετε μόνο το δικό της."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ό,τι παίζει, με αναπαραγωγή/παύση και επόμενο, στην επάνω γραμμή της Αρχικής δίπλα στις Ειδοποιήσεις."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Σύζευξη τηλεφώνου</string>
     <string name="preflight_pairing_body">Μεταβείτε στο %1$s → Επιλογές προγραμματιστή → Ασύρματος εντοπισμός σφαλμάτων και επιλέξτε «Σύζευξη συσκευής με κωδικό σύζευξης». Αφήστε τον κωδικό στην οθόνη και πληκτρολογήστε τον στο τηλέφωνο.</string>
     <string name="setup_sync_title">Συγχρονισμός ρυθμίσεων</string>
-    <string name="setup_sync_working">Μεταφορά των ρυθμίσεών σας σε αυτή την τηλεόραση…</string>
+    <string name="setup_sync_working">Μεταφορά των ρυθμίσεών σας σε αυτή τη συσκευή…</string>
     <string name="setup_sync_background">Συνέχεια κατά τον συγχρονισμό</string>
     <string name="setup_sync_done">Οι ρυθμίσεις σας είναι εδώ</string>
     <string name="setup_sync_not_done">Οι ρυθμίσεις δεν συγχρονίστηκαν ακόμη</string>
-    <string name="setup_sync_not_done_body">Δεν επιβεβαιώθηκε ότι οι ρυθμίσεις έφτασαν σε αυτή την τηλεόραση. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="setup_sync_not_done_body">Δεν επιβεβαιώθηκε ότι οι ρυθμίσεις έφτασαν σε αυτή τη συσκευή. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="setup_sync_retry">Δοκιμή ξανά</string>
     <string name="setup_sync_later">Αργότερα</string>
     <string name="preflight_ready_body_paired">Το τηλέφωνό σας ολοκληρώνει τη ρύθμιση.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Προσθήκη</string>
     <string name="camera_added">Προστέθηκε</string>
     <string name="cameras_searching">Αναζήτηση στο δίκτυο…</string>
-    <string name="cameras_none_found">Καμία κάμερα δεν απάντησε. Ελέγξτε ότι είναι στο ίδιο δίκτυο με την τηλεόραση και ότι το ONVIF είναι ενεργό στην εφαρμογή της κάμερας και αναζητήστε ξανά.</string>
+    <string name="cameras_none_found">Καμία κάμερα δεν απάντησε. Ελέγξτε ότι είναι στο ίδιο δίκτυο με τη συσκευή και ότι το ONVIF είναι ενεργό στην εφαρμογή της κάμερας και αναζητήστε ξανά.</string>
     <string name="cameras_search_again">Νέα αναζήτηση</string>
     <string name="camera_login_sub">Το όνομα και ο κωδικός που ορίστηκαν στην εφαρμογή της κάμερας.</string>
     <string name="camera_user">Όνομα χρήστη</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">Η κάμερα απάντησε αλλά δεν έδωσε βίντεο. Ελέγξτε ότι τα ONVIF και RTSP είναι ενεργά στην εφαρμογή της.</string>
     <string name="camera_checking">Έλεγχος…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Δημιουργήστε στο Home Assistant ένα διακριτικό πρόσβασης μακράς διάρκειας: το προφίλ σας, Ασφάλεια, Δημιουργία διακριτικού. Μένει σε αυτή την τηλεόραση.</string>
+    <string name="home_assistant_sub">Δημιουργήστε στο Home Assistant ένα διακριτικό πρόσβασης μακράς διάρκειας: το προφίλ σας, Ασφάλεια, Δημιουργία διακριτικού. Μένει σε αυτή τη συσκευή.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Διακριτικό πρόσβασης</string>
     <string name="home_assistant_connect">Σύνδεση</string>
     <string name="home_assistant_change">Αλλαγή διεύθυνσης ή διακριτικού</string>
     <string name="home_assistant_wrong_token">Το Home Assistant δεν δέχτηκε το διακριτικό.</string>
-    <string name="home_assistant_no_answer">Το Home Assistant δεν απάντησε. Ελέγξτε τη διεύθυνση και ότι η τηλεόραση είναι στο ίδιο δίκτυο.</string>
+    <string name="home_assistant_no_answer">Το Home Assistant δεν απάντησε. Ελέγξτε τη διεύθυνση και ότι η συσκευή είναι στο ίδιο δίκτυο.</string>
     <string name="home_assistant_no_cameras">Το Home Assistant δεν έχει κάμερες ακόμη.</string>
     <string name="cameras_done">Τέλος</string>
     <string name="camera_phone_title">Προσθήκη καμερών από το τηλέφωνο</string>

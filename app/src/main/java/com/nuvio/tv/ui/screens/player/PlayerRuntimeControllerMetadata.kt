@@ -381,8 +381,8 @@ private fun PlayerRuntimeController.sampleThroughput() {
 internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionMs: Long, durationMs: Long) {
     if (_playbackTimeline.value.isLive) return
     // A link far shorter than its title is a placeholder: it's marked so Best quality skips it next time,
-    // and the card offers the next best source.
-    if (com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
+    // and the card offers the next best source. A nuTube video is as long as it is.
+    if (nuTubeVideoId() == null && com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
     sampleThroughput()
     if (!hasRenderedFirstFrame) return
     // Short debrid/error clips must never arm next-episode auto-play (see #2819).

@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Nom d’utilisateur"</string>
     <string name="iptv_network_username_hint">"Laisser vide pour un accès invité"</string>
     <string name="iptv_network_password">"Mot de passe"</string>
-    <string name="iptv_network_tips">"Utilisez l’adresse IP de l’ordinateur (les noms ne sont souvent pas trouvés). Sous Windows, partagez le dossier en lecture/écriture pour cet utilisateur et réglez le réseau sur Privé. Si le VPN de ce boîtier est activé, il faudra peut-être laisser passer votre réseau domestique."</string>
+    <string name="iptv_network_tips">"Utilisez l’adresse IP de l’ordinateur (les noms ne sont souvent pas trouvés). Sous Windows, partagez le dossier en lecture/écriture pour cet utilisateur et réglez le réseau sur Privé. Si le VPN de cet appareil est activé, il faudra peut-être laisser passer votre réseau domestique."</string>
     <string name="iptv_network_test_save">"Tester et enregistrer"</string>
     <string name="iptv_network_save_anyway">"Enregistrer quand même"</string>
     <string name="iptv_network_remove">"Supprimer"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Recherche sur votre réseau domestique…"</string>
     <string name="iptv_network_find_pick">"Choisissez l’ordinateur ou le NAS où enregistrer."</string>
     <string name="iptv_network_find_none">"Rien trouvé. Vérifiez que l’ordinateur ou le NAS est allumé, sur le même réseau et que le partage de fichiers est activé, puis relancez la recherche. Ou saisissez son adresse."</string>
-    <string name="iptv_network_find_no_network">"Ce téléviseur n’est sur aucun réseau domestique (Wi-Fi ou Ethernet), il n’y a donc rien à rechercher."</string>
-    <string name="iptv_network_find_vpn">"Le VPN de ce boîtier est activé, certains ordinateurs peuvent donc ne pas apparaître. Si le vôtre n’est pas listé, saisissez son adresse."</string>
+    <string name="iptv_network_find_no_network">"Cet appareil n’est sur aucun réseau domestique (Wi-Fi ou Ethernet), il n’y a donc rien à rechercher."</string>
+    <string name="iptv_network_find_vpn">"Le VPN de cet appareil est activé, certains ordinateurs peuvent donc ne pas apparaître. Si le vôtre n’est pas listé, saisissez son adresse."</string>
     <string name="iptv_network_find_again">"Rechercher à nouveau"</string>
     <string name="iptv_network_find_back">"Retour"</string>
     <string name="iptv_network_find_login_subtitle">"Connectez-vous à %1$s."</string>

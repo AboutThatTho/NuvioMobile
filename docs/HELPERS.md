@@ -75,6 +75,9 @@ to change a line, change the KDoc.
   - `ErrorState()`
   - `formatErrorStateMessage()`
   - `buildErrorStateAnnotatedMessage()`
+- `FocusFromStart.kt`
+  - `FocusFromStart`: For a button that can get the highlight in the moment it appears, as when it takes the place of the button just pressed.
+  - `rememberFocusFromStart()`
 - `FocusMarqueeText.kt`
   - `MarqueeIterations`
   - `FocusMarqueeText()`: The same for a text with pictures in it, [inlineContent].

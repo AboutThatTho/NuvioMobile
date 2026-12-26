@@ -29,7 +29,7 @@
     <string name="iptv_recorder_already_set">"\"%1$s\" की रिकॉर्डिंग पहले से सेट है"</string>
     <string name="iptv_recorder_series_new">"%2$s पर \"%1$s\" के नए एपिसोड रिकॉर्ड होंगे"</string>
     <string name="iptv_recorder_series_every">"%2$s पर हर \"%1$s\" रिकॉर्ड होगा"</string>
-    <string name="iptv_recorder_missed_off">"\"%1$s\" छूट गया (बॉक्स बंद था या स्लीप में था)"</string>
+    <string name="iptv_recorder_missed_off">"\"%1$s\" छूट गया (डिवाइस बंद था या स्लीप में था)"</string>
     <string name="iptv_recorder_missed">"\"%1$s\" छूट गया"</string>
     <string name="iptv_recorder_lost_portal">"\"%1$s\" सहेजा नहीं जा सका: इसके पोर्टल की पहचान बदल गई"</string>
     <string name="iptv_recorder_lost_archive">"\"%1$s\" सहेजा नहीं जा सका: इसका पोर्टल आर्काइव आइडेंटिफ़ायर उपलब्ध नहीं है"</string>

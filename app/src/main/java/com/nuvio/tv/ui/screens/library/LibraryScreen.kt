@@ -288,7 +288,7 @@ fun LibraryScreen(
     val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) gridCardStyle.height else gridCardStyle.width // 2-3 posters across in the mobile view
+            minSize = if (rememberIsMobileView()) com.nuvio.tv.mobile.phonePosterCell(globalLandscape) else if (globalLandscape) gridCardStyle.height else gridCardStyle.width // 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier

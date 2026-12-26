@@ -84,6 +84,7 @@ import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
+import com.nuvio.tv.youtube.NuTubePageCopy
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
@@ -145,6 +146,7 @@ fun NuvioNavHost(
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
                 }
                 DiscoverAskOverlay(navController)
+                NuTubePageCopy() // A phone's page while a video goes to that window
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
             }
         }
@@ -923,7 +925,8 @@ private fun PlaybackNavHost(
             WithPageCards(Screen.YouTube.route) {
                 com.nuvio.tv.youtube.YouTubeScreen(
                     onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
-                    onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
+                    onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) },
+                    onDownloads = { navController.navigate(Screen.PlaylistDownloads.route) }
                 )
             }
         }

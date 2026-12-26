@@ -66,13 +66,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"சந்தாக்கள், பிளேலிஸ்ட்கள், வரலாற்றுக்கு YouTube கணக்கை இணைக்கவும். இசையும் அதே கணக்கைப் பயன்படுத்தும்."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"முடிக்க, மொபைல் அல்லது கணினியில் உள்நுழைவை அனுமதிக்கவும்"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"இந்த டிவியில் மட்டும் இந்தக் கணக்கின் இணைப்பை நீக்கும்"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"இந்த சாதனத்தில் மட்டும் இந்தக் கணக்கின் இணைப்பை நீக்கும்"</string>
     <string name="nutube_settings_thumbnail_previews">"தேர்வில் முன்னோட்டம்"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"நீங்கள் நிற்கும் அட்டையில் சிறிய கிளிப் இயங்கும்"</string>
     <string name="nutube_settings_automatically_select_subtitles">"வசனங்கள் இயல்பாக இயக்கம்"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"வீடியோவில் உங்கள் மொழி வசனம் இருந்தால் அதை இயக்கும்"</string>
     <string name="nutube_settings_content_region">"வீடியோக்களுக்கான நாடு"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"\"செய்திகள்\", \"நேரலை\" தாவல்களின் நாட்டை அமைக்கும். \"தானியங்கி\" இந்த டிவியின் பகுதியைப் பயன்படுத்தும்."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"\"செய்திகள்\", \"நேரலை\" தாவல்களின் நாட்டை அமைக்கும். \"தானியங்கி\" இந்த சாதனத்தின் பகுதியைப் பயன்படுத்தும்."</string>
     <string name="nutube_settings_autoplay_next_video">"தொடர்ந்து இயக்கு"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"வீடியோ முடிந்ததும் அடுத்ததற்கு (அல்லது பரிந்துரைத்ததற்கு) செல்லும்"</string>
     <string name="nutube_settings_device_compatibility">"இயக்க இணக்கத்தன்மை"</string>
@@ -209,6 +209,15 @@
     <string name="nutube_save_to_playlist">"பிளேலிஸ்ட்டில் சேமி"</string>
     <string name="nutube_block_channel">"இந்தச் சேனலை ஒருபோதும் காட்டாதே"</string>
     <string name="nutube_not_interested">"ஆர்வமில்லை"</string>
+    <string name="nutube_remove_from_history">பார்த்த வரலாற்றிலிருந்து அகற்று</string>
+    <string name="nutube_history_not_removed">YouTube இதை அகற்றவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="nutube_when_it_ends">முடிந்ததும்</string>
+    <string name="nutube_you">நீங்கள்</string>
+    <string name="nutube_watch_later">பின்னர் பார்க்க</string>
+    <string name="nutube_liked_videos">விரும்பிய வீடியோக்கள்</string>
+    <string name="nutube_new_videos">புதிய வீடியோக்கள்</string>
+    <string name="nutube_phone_previews">உருட்டும்போது முன்னோட்டம்</string>
+    <string name="nutube_phone_previews_sub">திரையில் தெரியும் வீடியோ ஒலியின்றி இயங்கும். மொபைல் டேட்டாவில் ஒருபோதும் இயங்காது.</string>
     <string name="nutube_playlist_tag">"பிளேலிஸ்ட்"</string>
     <string name="nutube_code_hint">"%1$s இல் உள்ளிட வேண்டிய குறியீடு கிடைக்கும்."</string>
     <string name="nutube_scan_code_hint">"ஃபோனால் ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று இந்தக் குறியீட்டைத் தட்டச்சு செய்யவும்:"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_press_ok">"OK அழுத்தவும்"</string>
     <string name="nutube_quality_auto">"தானியங்கி"</string>
     <string name="nutube_label_background_audio">பின்னணியில் ஆடியோவை இயக்கு</string>
+    <string name="nutube_more_replies">மேலும் பதில்கள்</string>
+    <string name="nutube_hide_replies">பதில்களை மறை</string>
+    <string name="nutube_comment_reply">பதிலளி</string>
+    <string name="nutube_comment_replying">%1$s க்கு பதில்</string>
+    <string name="nutube_comment_write">கருத்து…</string>
+    <string name="nutube_comment_send">இடுகையிடு</string>
+    <string name="nutube_comment_copy">உரையை நகலெடு</string>
+    <string name="nutube_comment_posted">கருத்து இடப்பட்டது.</string>
+    <string name="nutube_comment_post_failed">YouTube உங்கள் கருத்தை உறுதிப்படுத்தவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="nutube_tab_posts">இடுகைகள்</string>
+    <string name="nutube_channel_verified">சரிபார்க்கப்பட்டது</string>
 </resources>

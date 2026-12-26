@@ -2,7 +2,6 @@ package com.nuvio.tv.youtube
 
 import android.util.Log
 import androidx.lifecycle.viewModelScope
-import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -12,12 +11,12 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 
 /*
  * Fork: pages that change when you watch something are brought up to date when you come back from the player,
- * without the spinner: History gains the video, Subscriptions and Playlists show what YouTube now says. The cards'
+ * without the spinner: Library gains the video, Subscriptions shows what YouTube now says. The cards'
  * progress bars follow on their own (YouTubeProgress.changes).
  */
 
 /** The tabs whose page depends on what you've watched. */
-private val WATCH_DEPENDENT_TABS = setOf(YtTab.SUBSCRIPTIONS, YtTab.HISTORY, YtTab.PLAYLISTS)
+private val WATCH_DEPENDENT_TABS = setOf(YtTab.SUBSCRIPTIONS, YtTab.LIBRARY)
 
 /** How long these tabs' saved pages are shown before they're loaded again (other tabs keep theirs for an hour). */
 private const val WATCH_DEPENDENT_MAX_AGE_MS = 5 * 60 * 1000L
@@ -40,17 +39,13 @@ fun YouTubeViewModel.refreshAfterWatching() {
     watchedSinceLoad = false
     val tab = shown.tab
     if (tab !in WATCH_DEPENDENT_TABS || !shown.signedIn) return
-    val fetch: () -> MediaGroup? = when (tab) {
-        YtTab.SUBSCRIPTIONS -> { { content.subscriptionsObserve.blockingFirst() } }
-        YtTab.HISTORY -> { { content.historyObserve.blockingFirst() } }
-        else -> { { content.playlistsObserve.blockingFirst() } }
-    }
+    if (tab == YtTab.LIBRARY) return refreshLibrary()
     viewModelScope.launch {
         val group = withContext(Dispatchers.IO) {
             runCatching {
                 // The engine keeps its answers for a while; without this the same page comes back.
-                runCatching { service.refreshCacheIfNeeded() }
-                fetch()
+                runCatching { service.warmUpCacheIfNeeded() }
+                content.subscriptionsObserve.blockingFirst()
             }.onFailure { Log.w(TAG, "couldn't refresh ${tab.title} after watching", it) }.getOrNull()
         } ?: return@launch
         val now = _state.value

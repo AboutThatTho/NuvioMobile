@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"TV này không phát được video này. Hãy thử nguồn khác hoặc chuyển sang MPV."</string>
+    <string name="player_error_decoder_message">"Thiết bị này không phát được video này. Hãy thử nguồn khác hoặc chuyển sang MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Hiện trên hồ sơ"</string>
     <string name="iptv_settings_show_on_profiles_value">"Hiện trên hồ sơ: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Tất cả"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Hồ sơ bị tắt ở đây sẽ không có kênh, On Demand hay Sports từ %1$s. Bản thân danh sách vẫn giữ cho mọi người"</string>
     <string name="iptv_backup_file">"Tệp sao lưu"</string>
     <string name="iptv_backup_file_summary">"Lưu thiết lập thành tệp, hoặc khôi phục từ tệp"</string>
-    <string name="iptv_backup_file_description">"Bản sao thiết lập Live TV trong một tệp .nptv: danh sách phát kèm thông tin đăng nhập, lịch phát sóng, mục yêu thích, nhóm, Sports và cài đặt. Hữu ích khi không dùng Setup Sync hoặc để giữ bản sao riêng."</string>
+    <string name="iptv_backup_file_description">Tệp .nptv chứa danh sách phát cùng thông tin đăng nhập, lịch phát sóng, mục yêu thích, nhóm và hồ sơ VPN, cùng các cài đặt cho trình khởi chạy, Live TV, Sports, Khám phá, Music, nuTube và phát lại. Đăng nhập Music và nuTube, lịch sử và nội dung tải xuống vẫn ở trên thiết bị này.</string>
     <string name="iptv_backup_with_phone">"Sao lưu hoặc khôi phục bằng điện thoại"</string>
     <string name="iptv_backup_with_phone_description">"Quét mã để lưu tệp vào điện thoại hoặc gửi tệp trở lại"</string>
-    <string name="iptv_backup_save_on_tv">"Lưu bản sao lưu trên TV này"</string>
+    <string name="iptv_backup_save_on_tv">"Lưu bản sao lưu trên thiết bị này"</string>
     <string name="iptv_backup_save_on_tv_description">"Lưu trong Tải xuống › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"Khôi phục từ TV này"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Các bản sao lưu trên TV này, mới nhất trước"</string>
-    <string name="iptv_backup_none_on_tv">"Chưa có bản sao lưu nào trên TV này. Hãy lưu một bản trước hoặc dùng điện thoại."</string>
+    <string name="iptv_backup_restore_on_tv">"Khôi phục từ thiết bị này"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Các bản sao lưu trên thiết bị này, mới nhất trước"</string>
+    <string name="iptv_backup_none_on_tv">"Chưa có bản sao lưu nào trên thiết bị này. Hãy lưu một bản trước hoặc dùng điện thoại."</string>
     <string name="iptv_backup_saving">"Đang lưu…"</string>
     <string name="iptv_backup_saved_to">"Đã lưu vào %1$s"</string>
-    <string name="iptv_backup_save_failed">"Không thể lưu bản sao lưu trên TV này. Hãy thử bằng điện thoại."</string>
+    <string name="iptv_backup_save_failed">"Không thể lưu bản sao lưu trên thiết bị này. Hãy thử bằng điện thoại."</string>
     <string name="iptv_backup_restoring">"Đang khôi phục…"</string>
     <string name="iptv_backup_restored">"Đã khôi phục. Danh sách phát và lịch phát sóng thay đổi đang được tải."</string>
     <string name="iptv_backup_restore_failed">"Không thể khôi phục bản sao lưu đó (không có danh sách phát hay lịch phát sóng)."</string>
     <string name="iptv_backup_restore_confirm_title">"Khôi phục bản sao lưu này?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Lưu lúc %1$s trên %2$s. Bản này sẽ thay thế thiết lập Nuvio của TV này. Khi bật Setup Sync, các TV khác cũng thay đổi."</string>
+    <string name="iptv_backup_restore_confirm_message">"Lưu lúc %1$s trên %2$s. Bản này sẽ thay thế thiết lập Nuvio của thiết bị này. Khi bật Setup Sync, các thiết bị khác cũng thay đổi."</string>
     <string name="iptv_backup_restore_confirm_button">"Khôi phục"</string>
     <string name="iptv_backup_not_a_backup">"Đây không phải tệp sao lưu Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"Tệp sao lưu chứa thông tin đăng nhập danh sách phát. Hãy giữ kín."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Thứ tự các hàng đội và giải đấu của bạn trên Thể thao của tôi</string>
     <string name="iptv_sports_your_region">Khu vực của bạn</string>
     <string name="iptv_sports_your_region_hint">Tất cả sự kiện hiển thị các giải ở khu vực của bạn, cùng mọi thứ bạn theo dõi</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (TV này)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (thiết bị này)</string>
     <string name="iptv_sports_hide_scores_hint">Dành cho khi bạn xem lại hoặc xem sau. Các trận hiển thị đội thi đấu và giờ, nhưng không hiển thị tỉ số</string>
     <string name="iptv_sports_score_delay">Độ trễ tỉ số</string>
     <string name="iptv_sports_score_delay_hint">IPTV phát chậm hơn trận đấu trực tiếp. Tỉ số, đồng hồ trận đấu, kết quả và thông báo ghi bàn sẽ chờ chừng này để không hiển thị trước khi bạn xem tới</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Trang của một trận đã kết thúc liệt kê các trận rút gọn: toàn bộ trận được cắt chỉ còn các pha hành động</string>
     <string name="iptv_sports_data_credit">Tỉ số, lịch thi đấu, logo và màu sắc của đội đến từ nguồn công khai miễn phí của ESPN. Một số ngày diễn ra sự kiện đến từ sporting-events.org, còn lịch đấu vật và logo từ TheSportsDB. Phi tiêu, snooker, bóng bầu dục và các môn thể thao khác mà các nguồn này không có được tìm trong hướng dẫn TV của chính bạn.</string>
     <string name="iptv_sports_your_region_dialog">Khu vực của bạn</string>
-    <string name="iptv_sports_region_same_tv">Giống TV này (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Giống thiết bị này (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Quên các sửa kênh của bạn?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Thể thao sẽ tự tìm kênh trở lại. Đội và cài đặt của bạn vẫn giữ nguyên.</string>
     <string name="iptv_sports_forget_them">Quên chúng</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">không thể sao chép xong tới %1$s</string>
     <string name="iptv_rec_problem_no_space">Không đủ dung lượng để ghi</string>
     <string name="iptv_rec_problem_stopped_before_anything">Đã dừng trước khi ghi được gì</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s trong lúc hộp này đang phát một kênh khác từ cùng nhà cung cấp (nhiều tài khoản chỉ cho phép một kết nối cùng lúc)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s trong lúc thiết bị này đang phát một kênh khác từ cùng nhà cung cấp (nhiều tài khoản chỉ cho phép một kết nối cùng lúc)</string>
     <string name="iptv_rec_problem_portal_format_changed">Cổng đã đổi định dạng luồng trong lúc ghi. Hãy bắt đầu bản ghi mới.</string>
     <string name="iptv_rec_problem_http">Nhà cung cấp trả về HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Hết dung lượng nên dừng sớm</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Đang ghi các tập mới của \"%1$s\" trên %2$s</string>
     <string name="iptv_rec_recording_every_on">Đang ghi mọi tập \"%1$s\" trên %2$s</string>
     <string name="iptv_rec_manual_recording">Đang ghi \"%1$s\" %2$s lúc %3$s</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" đã bị bỏ lỡ (hộp đã tắt hoặc đang ngủ)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" đã bị bỏ lỡ (thiết bị đã tắt hoặc đang ngủ)</string>
     <string name="iptv_rec_missed">\"%1$s\" đã bị bỏ lỡ</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\" không thể lưu được: danh tính cổng của chương trình đã thay đổi</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\" không thể lưu được: mã kho lưu trữ của cổng không khả dụng</string>
@@ -1144,7 +1144,7 @@
     <string name="iptv_multiview_stream_not_available">Luồng này không khả dụng. Hãy thử kênh khác.</string>
     <string name="iptv_multiview_provider_trouble">Nhà cung cấp đang gặp sự cố. Hãy thử lại sau.</string>
     <string name="iptv_multiview_provider_cant_open">Nhà cung cấp không mở được luồng này. Hãy thử lại.</string>
-    <string name="iptv_multiview_cant_decode">TV này không thể giải mã luồng này cùng các luồng khác. Hãy xóa một ô hoặc chọn kênh khác.</string>
+    <string name="iptv_multiview_cant_decode">Thiết bị này không thể giải mã luồng này cùng các luồng khác. Hãy xóa một ô hoặc chọn kênh khác.</string>
     <string name="iptv_multiview_protected_locked">Không mở khóa được kênh bảo vệ này. Hãy thử kênh khác.</string>
     <string name="iptv_multiview_cant_reach">Không kết nối được tới luồng này. Hãy kiểm tra kết nối hoặc thử lại.</string>
     <string name="iptv_multiview_couldnt_play">Luồng này không phát được. Hãy thử lại hoặc chọn kênh khác.</string>
@@ -1427,7 +1427,7 @@
     <string name="iptv_sports_age_min">%1$d phút</string>
     <string name="iptv_sports_age_hours">%1$d giờ</string>
     <string name="iptv_sports_age_days">%1$d ngày</string>
-    <string name="iptv_multiview_couldnt_start">TV này không thể bắt đầu luồng này. Hãy thử kênh khác.</string>
+    <string name="iptv_multiview_couldnt_start">Thiết bị này không thể bắt đầu luồng này. Hãy thử kênh khác.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kênh</string>
     <string name="iptv_sports_region_us">Hoa Kỳ</string>

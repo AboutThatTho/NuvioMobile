@@ -602,7 +602,7 @@
     <string name="sportsui_not_found_guides">"এখন আপনার চ্যানেলের গাইডে নেই। গাইড দিনভর আপডেট হয়, তাই শুরুর কাছাকাছি সময়ে আবার দেখুন।"</string>
     <string name="sportsui_not_found_live">"আপনার চ্যানেলে এখনও পাওয়া যায়নি। এই পেজ খোলা থাকলে প্রতি মিনিটে আবার দেখা হয়।"</string>
     <string name="sportsui_now_prefix">"এখন: "</string>
-    <string name="sportsui_playing_on_tv">"এই টিভিতে চলছে"</string>
+    <string name="sportsui_playing_on_tv">"এই ডিভাইসে চলছে"</string>
     <string name="sportsui_postponed_caps">"স্থগিত"</string>
     <string name="sportsui_premium_event">"প্রিমিয়াম লাইভ ইভেন্ট"</string>
     <string name="sportsui_rec">"REC"</string>

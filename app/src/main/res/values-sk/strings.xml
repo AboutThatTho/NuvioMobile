@@ -1431,7 +1431,7 @@
     <string name="auth_qr_scan_instruction">Naskenujte QR, schváľte v prehliadači a vráťte sa sem.</string>
     <string name="auth_qr_refresh">Obnoviť QR</string>
     <string name="auth_qr_continue_without_account">Pokračovať bez účtu</string>
-    <string name="auth_qr_connected">Váš účet je pripojený na tomto TV.</string>
+    <string name="auth_qr_connected">Váš účet je pripojený na tomto zariadení.</string>
     <string name="auth_qr_synced_data">Vaše synchronizované údaje</string>
     <string name="auth_qr_generating">Generuje sa QR…</string>
     <string name="auth_qr_unavailable">QR nie je dostupný. Obnovte pre opätovný pokus.</string>
@@ -3151,7 +3151,7 @@
     <string name="sub_font_serif">S pätkou (Serif)</string>
     <string name="sub_font_mono">S pevnou šírkou (Monospace)</string>
     <string name="sub_font_import">Importovať z telefónu</string>
-    <string name="sub_font_import_desc">Pridať súbor písma .ttf alebo .otf s veľkosťou do 10 MB. Importované písma zostávajú v tomto televízore.</string>
+    <string name="sub_font_import_desc">Pridať súbor písma .ttf alebo .otf s veľkosťou do 10 MB. Importované písma zostávajú v tomto zariadení.</string>
     <string name="sub_font_import_qr">Naskenujte telefónom a pridajte súbor písma .ttf alebo .otf</string>
     <string name="sub_font_missing">Písmo nie je v tomto zariadení k dispozícii. Používa sa predvolené písmo.</string>
     <string name="sub_font_remove">Odstrániť %1$s</string>
@@ -3404,14 +3404,14 @@
     <string name="debrid_stream_min_quality_title">"Minimálna kvalita"</string>
     <string name="player_mark_link_not_working">"Označiť ako nefunkčný"</string>
     <string name="player_mark_dead_title">"Označiť ako nefunkčný odkaz?"</string>
-    <string name="player_mark_dead_message">"Tento odkaz bude na tomto televízore označený ako nefunkčný. Zmizne zo zoznamu zdrojov a automatické prehrávanie najlepšej kvality ho bude preskakovať. Na tomto televízore sa to nedá vrátiť."</string>
+    <string name="player_mark_dead_message">"Tento odkaz bude na tomto zariadení označený ako nefunkčný. Zmizne zo zoznamu zdrojov a automatické prehrávanie najlepšej kvality ho bude preskakovať. Na tomto zariadení sa to nedá vrátiť."</string>
     <string name="player_mark_dead_confirm">"Označiť"</string>
     <string name="dead_link_title">"Tento odkaz nefunguje"</string>
     <string name="dead_link_body">"Toto video je oveľa kratšie, než by titul mal byť, takže vyzerá ako náhradné. Znova sa nevyberie."</string>
     <string name="dead_link_play_next_best">"Prehrať ďalšiu najlepšiu zhodu"</string>
     <string name="dead_link_keep_watching">"Pozerať ďalej"</string>
     <string name="stream_play_best">Najlepší zdroj  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Vybrané pre tento televízor: prehrá %1$s</string>
+    <string name="stream_picked_for_tv">Vybrané pre toto zariadenie: prehrá %1$s</string>
     <string name="stream_picked_speed">%1$s · internet približne %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">až 1080p</string>
     <string name="stream_picked_and">%1$s a %2$s</string>

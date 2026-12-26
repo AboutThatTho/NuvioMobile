@@ -16,12 +16,12 @@
     <string name="nutube_dl_not_chosen">Not chosen yet</string>
     <string name="nutube_dl_save_downloads_to">Save downloads to</string>
     <string name="nutube_dl_videos">Videos</string>
-    <string name="nutube_dl_none_saved">No videos downloaded yet. Use Download in the NuTube player.</string>
+    <string name="nutube_dl_none_saved">No videos downloaded yet. Use Download in the nuTube player.</string>
     <string name="nutube_dl_watched">Watched %1$d%%</string>
     <string name="nutube_dl_resume">Resume</string>
     <string name="nutube_dl_play_from_start">Play from start</string>
     <string name="nutube_dl_open_channel">Open channel</string>
-    <string name="nutube_dl_err_expired">This video\'s download link has expired. Open it in NuTube and choose Download again.</string>
+    <string name="nutube_dl_err_expired">This video\'s download link has expired. Open it in nuTube and choose Download again.</string>
     <string name="nutube_dl_err_sound">This video has no sound file to save.</string>
     <string name="nutube_dl_err_live">Live streams can\'t be downloaded.</string>
     <string name="nutube_dl_err_none">This video can\'t be downloaded.</string>

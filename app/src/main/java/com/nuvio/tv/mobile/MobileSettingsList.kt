@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -49,11 +51,12 @@ class MobileSettingsEntry(
     val onClick: () -> Unit,
 )
 
-/** The phone's Settings page: a big title and the sections as rows grouped in cards. */
+/** The phone's Settings page: a big title and the sections as rows grouped in cards. [state]: where it is scrolled to, kept while a section is open. */
 @Composable
-fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
+fun MobileSettingsList(entries: List<MobileSettingsEntry>, state: LazyListState = rememberLazyListState()) {
     LazyColumn(
-        Modifier
+        state = state,
+        modifier = Modifier
             .fillMaxSize()
             .pageBackground()
             .statusBarsPadding(),

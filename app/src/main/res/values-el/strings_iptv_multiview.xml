@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"Αυτή η ροή δεν είναι διαθέσιμη. Δοκιμάστε άλλο κανάλι."</string>
     <string name="iptv_multiview_error_provider_trouble">"Ο πάροχος έχει πρόβλημα. Δοκιμάστε ξανά αργότερα."</string>
     <string name="iptv_multiview_error_provider_failed">"Ο πάροχος δεν μπόρεσε να ανοίξει τη ροή. Δοκιμάστε ξανά."</string>
-    <string name="iptv_multiview_error_decode">"Αυτή η τηλεόραση δεν μπορεί να αποκωδικοποιήσει τη ροή μαζί με τις άλλες. Αφαιρέστε ένα παράθυρο ή επιλέξτε άλλο κανάλι."</string>
+    <string name="iptv_multiview_error_decode">"Αυτή η συσκευή δεν μπορεί να αποκωδικοποιήσει τη ροή μαζί με τις άλλες. Αφαιρέστε ένα παράθυρο ή επιλέξτε άλλο κανάλι."</string>
     <string name="iptv_multiview_error_drm">"Δεν ήταν δυνατό το ξεκλείδωμα του προστατευμένου καναλιού. Δοκιμάστε άλλο."</string>
     <string name="iptv_multiview_error_unreachable">"Δεν υπάρχει πρόσβαση στη ροή. Ελέγξτε τη σύνδεση ή δοκιμάστε ξανά."</string>
     <string name="iptv_multiview_error_failed">"Η ροή δεν μπόρεσε να παίξει. Δοκιμάστε ξανά ή επιλέξτε άλλο κανάλι."</string>
     <string name="iptv_multiview_error_lost">"Χάθηκε η σύνδεση με τη ροή. Δοκιμάστε ξανά ή επιλέξτε άλλο κανάλι."</string>
-    <string name="iptv_multiview_error_start">"Η τηλεόραση δεν μπόρεσε να ξεκινήσει τη ροή. Δοκιμάστε άλλο κανάλι."</string>
+    <string name="iptv_multiview_error_start">"Η συσκευή δεν μπόρεσε να ξεκινήσει τη ροή. Δοκιμάστε άλλο κανάλι."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

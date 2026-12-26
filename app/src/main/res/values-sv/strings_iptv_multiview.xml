@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Strömmen är inte tillgänglig. Prova en annan kanal."</string>
     <string name="iptv_multiview_error_provider_trouble">"Leverantören har problem. Försök igen senare."</string>
     <string name="iptv_multiview_error_provider_failed">"Leverantören kunde inte öppna strömmen. Försök igen."</string>
-    <string name="iptv_multiview_error_decode">"TV:n kan inte avkoda strömmen samtidigt som de andra. Ta bort en ruta eller välj en annan kanal."</string>
+    <string name="iptv_multiview_error_decode">"enheten kan inte avkoda strömmen samtidigt som de andra. Ta bort en ruta eller välj en annan kanal."</string>
     <string name="iptv_multiview_error_drm">"Den skyddade kanalen kunde inte låsas upp. Prova en annan kanal."</string>
     <string name="iptv_multiview_error_unreachable">"Når inte strömmen. Kontrollera anslutningen eller försök igen."</string>
     <string name="iptv_multiview_error_failed">"Strömmen kunde inte spelas. Försök igen eller välj en annan kanal."</string>
     <string name="iptv_multiview_error_lost">"Tappade anslutningen till strömmen. Försök igen eller välj en annan kanal."</string>
-    <string name="iptv_multiview_error_start">"TV:n kunde inte starta strömmen. Prova en annan kanal."</string>
+    <string name="iptv_multiview_error_start">"enheten kunde inte starta strömmen. Prova en annan kanal."</string>
     <string name="iptv_multiview_multiview">"MULTIVY"</string>
     <string name="iptv_multiview_layout">"Layout"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>

@@ -1318,7 +1318,7 @@
     <string name="auth_qr_scan_instruction">QR-Code scannen, im Browser bestätigen und dann hierher zurückkehren.</string>
     <string name="auth_qr_refresh">QR-Code aktualisieren</string>
     <string name="auth_qr_continue_without_account">Ohne Konto fortfahren</string>
-    <string name="auth_qr_connected">Ihr Konto ist auf diesem Fernseher verbunden.</string>
+    <string name="auth_qr_connected">Ihr Konto ist auf diesem Gerät verbunden.</string>
     <string name="auth_qr_synced_data">Ihre synchronisierten Daten</string>
     <string name="auth_qr_generating">QR-Code wird generiert\u2026</string>
     <string name="auth_qr_unavailable">QR nicht verfügbar. Aktualisieren Sie, um es erneut zu versuchen.</string>
@@ -2391,7 +2391,7 @@
     <string name="sub_font_serif">"Serif"</string>
     <string name="sub_font_mono">"Monospace"</string>
     <string name="sub_font_import">"Vom Handy importieren"</string>
-    <string name="sub_font_import_desc">"Füge eine .ttf- oder .otf-Schrift bis 10 MB hinzu. Importierte Schriften bleiben auf diesem Fernseher."</string>
+    <string name="sub_font_import_desc">"Füge eine .ttf- oder .otf-Schrift bis 10 MB hinzu. Importierte Schriften bleiben auf diesem Gerät."</string>
     <string name="sub_font_import_qr">"Mit dem Handy scannen, um eine .ttf- oder .otf-Schrift hinzuzufügen"</string>
     <string name="sub_font_missing">"Schrift auf diesem Gerät nicht verfügbar. Standardschrift wird verwendet."</string>
     <string name="sub_font_remove">"%1$s entfernen"</string>
@@ -3357,14 +3357,14 @@
     <string name="debrid_stream_min_quality_title">"Mindestqualität"</string>
     <string name="player_mark_link_not_working">"Als tot markieren"</string>
     <string name="player_mark_dead_title">"Als toten Link markieren?"</string>
-    <string name="player_mark_dead_message">"Der Link wird auf diesem Fernseher als tot markiert. Er verschwindet aus der Quellenliste und „Beste Qualität“-Autoplay überspringt ihn künftig. Das lässt sich auf diesem Fernseher nicht rückgängig machen."</string>
+    <string name="player_mark_dead_message">"Der Link wird auf diesem Gerät als tot markiert. Er verschwindet aus der Quellenliste und „Beste Qualität“-Autoplay überspringt ihn künftig. Das lässt sich auf diesem Gerät nicht rückgängig machen."</string>
     <string name="player_mark_dead_confirm">"Als tot markieren"</string>
     <string name="dead_link_title">"Dieser Link geht nicht"</string>
     <string name="dead_link_body">"Dieses Video ist viel kürzer, als der Titel sein sollte, vermutlich ein Platzhalter. Es wird nicht erneut gewählt."</string>
     <string name="dead_link_play_next_best">"Nächstbesten abspielen"</string>
     <string name="dead_link_keep_watching">"Weiterschauen"</string>
     <string name="stream_play_best">Beste Quelle  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Für diesen Fernseher gewählt: spielt %1$s</string>
+    <string name="stream_picked_for_tv">Für dieses Gerät gewählt: spielt %1$s</string>
     <string name="stream_picked_speed">%1$s · Internet etwa %2$s Mbit/s</string>
     <string name="stream_picked_up_to_1080p">bis 1080p</string>
     <string name="stream_picked_and">%1$s und %2$s</string>

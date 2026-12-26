@@ -265,6 +265,7 @@
     <string name="launcher_settings_background_glow_desc">"Derrière l\'accueil quand une appli est sélectionnée : une lueur discrète aux couleurs de votre thème."</string>
     <string name="launcher_settings_background_artwork_desc">"Derrière l\'accueil quand une appli est sélectionnée : l\'illustration de cette appli, floutée."</string>
     <string name="launcher_settings_background_custom_desc">"Derrière l\'accueil quand une appli est sélectionnée : une image à vous."</string>
+    <string name="launcher_settings_background_none_desc">"Derrière l\'accueil quand une appli est sélectionnée : seulement le fond uni."</string>
     <string name="launcher_settings_wallpaper_desc">"Une image du stockage de votre TV ou d\'une clé USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Icônes d\'une appli de packs d\'icônes, pour toutes les applis. Maintenez OK sur une appli pour ne changer que la sienne."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ce qui joue, avec lecture/pause et suivant, dans la barre supérieure de l\'accueil à côté des Notifications."</string>
@@ -415,11 +416,11 @@
     <string name="preflight_item_pairing">Appairage du téléphone</string>
     <string name="preflight_pairing_body">Allez dans %1$s → Options pour les développeurs → Débogage sans fil et choisissez « Associer l\'appareil avec un code d\'association ». Laissez le code à l\'écran et saisissez-le sur votre téléphone.</string>
     <string name="setup_sync_title">Synchronisation de la configuration</string>
-    <string name="setup_sync_working">Transfert de votre configuration sur cette TV…</string>
+    <string name="setup_sync_working">Transfert de votre configuration sur cet appareil…</string>
     <string name="setup_sync_background">Continuer pendant la synchronisation</string>
     <string name="setup_sync_done">Votre configuration est là</string>
     <string name="setup_sync_not_done">Configuration pas encore synchronisée</string>
-    <string name="setup_sync_not_done_body">Impossible de confirmer que votre configuration est arrivée sur cette TV. Vérifiez la connexion Internet de la TV et réessayez.</string>
+    <string name="setup_sync_not_done_body">Impossible de confirmer que votre configuration est arrivée sur cet appareil. Vérifiez la connexion Internet de l’appareil et réessayez.</string>
     <string name="setup_sync_retry">Réessayer</string>
     <string name="setup_sync_later">Plus tard</string>
     <string name="preflight_ready_body_paired">Votre téléphone termine la configuration.</string>
@@ -481,7 +482,7 @@
     <string name="camera_add">Ajouter</string>
     <string name="camera_added">Ajoutée</string>
     <string name="cameras_searching">Recherche sur votre réseau…</string>
-    <string name="cameras_none_found">Aucune caméra n\'a répondu. Vérifiez qu\'elles sont sur le même réseau que la TV et qu\'ONVIF est activé dans l\'application de la caméra, puis relancez la recherche.</string>
+    <string name="cameras_none_found">Aucune caméra n\'a répondu. Vérifiez qu\'elles sont sur le même réseau que l’appareil et qu\'ONVIF est activé dans l\'application de la caméra, puis relancez la recherche.</string>
     <string name="cameras_search_again">Relancer la recherche</string>
     <string name="camera_login_sub">Le nom et le mot de passe définis dans l\'application de la caméra.</string>
     <string name="camera_user">Nom d\'utilisateur</string>
@@ -490,13 +491,13 @@
     <string name="camera_no_stream">La caméra a répondu mais n\'a envoyé aucune vidéo. Vérifiez qu\'ONVIF et RTSP sont activés dans son application.</string>
     <string name="camera_checking">Vérification…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Dans Home Assistant, créez un jeton d\'accès longue durée : votre profil, Sécurité, Créer un jeton. Il reste sur cette TV.</string>
+    <string name="home_assistant_sub">Dans Home Assistant, créez un jeton d\'accès longue durée : votre profil, Sécurité, Créer un jeton. Il reste sur cet appareil.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Jeton d\'accès</string>
     <string name="home_assistant_connect">Se connecter</string>
     <string name="home_assistant_change">Changer l\'adresse ou le jeton</string>
     <string name="home_assistant_wrong_token">Home Assistant n\'a pas accepté ce jeton.</string>
-    <string name="home_assistant_no_answer">Home Assistant n\'a pas répondu. Vérifiez l\'adresse et que la TV est sur le même réseau.</string>
+    <string name="home_assistant_no_answer">Home Assistant n\'a pas répondu. Vérifiez l\'adresse et que l’appareil est sur le même réseau.</string>
     <string name="home_assistant_no_cameras">Home Assistant n\'a pas encore de caméras.</string>
     <string name="cameras_done">Terminé</string>
     <string name="camera_phone_title">Ajouter des caméras depuis le téléphone</string>

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">பதிவிறக்கக் கோப்புறை</string>
     <string name="iptv_od_dl_folder_hint">புதிய திரைப்படங்களும் எபிசோடுகளும் எங்கே சேமிக்கப்பட வேண்டும் எனத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_od_choose_folder">கோப்புறையைத் தேர்ந்தெடு</string>
-    <string name="iptv_od_use_browse">இந்த டிவியில் டிரைவ்களை உலாவு என்பதைப் பயன்படுத்தவும்.</string>
-    <string name="iptv_od_no_picker">இந்த டிவியில் கோப்புறைத் தேர்வி இல்லை.</string>
+    <string name="iptv_od_use_browse">இந்த சாதனத்தில் டிரைவ்களை உலாவு என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="iptv_od_no_picker">இந்த சாதனத்தில் கோப்புறைத் தேர்வி இல்லை.</string>
     <string name="iptv_od_browse_drives">டிரைவ்களை உலாவு</string>
     <string name="iptv_od_browse_drives_hint">உள் சேமிப்பகம், SD கார்டு அல்லது USB டிரைவ்</string>
-    <string name="iptv_od_no_file_settings">இந்த டிவி கோப்பு அணுகல் அமைப்புகளைத் திறக்கவில்லை.</string>
+    <string name="iptv_od_no_file_settings">இந்த சாதனம் கோப்பு அணுகல் அமைப்புகளைத் திறக்கவில்லை.</string>
     <string name="iptv_od_err_choose_episode">பதிவிறக்க ஒரு எபிசோடைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_od_err_episode_playlist">இந்த பிளேலிஸ்ட்டிலிருந்து ஒரு எபிசோடைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_od_err_choose_folder">முதலில் ஒரு பதிவிறக்கக் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</string>

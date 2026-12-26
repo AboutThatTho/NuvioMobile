@@ -67,7 +67,7 @@
     <string name="library_servers_empty_message">"அமைப்புகளில் உள்ளடக்கம் &amp; கண்டறிதல், பின் மீடியா சேவையகங்கள் சென்று காட்ட வேண்டிய நூலகங்களைத் தேர்ந்தெடுக்கவும்."</string>
     <string name="library_server_load_failed">"%1$s ஐ ஏற்ற முடியவில்லை"</string>
     <string name="plex_add_description">"plex.tv/link இல் குறியீட்டால் உள்நுழையவும்."</string>
-    <string name="plex_sign_in_subtitle">"இந்த TV ஐ உங்கள் Plex கணக்குடன் இணைக்கவும். Plex கடவுச்சொல் இங்கே ஒருபோதும் உள்ளிடப்படாது."</string>
+    <string name="plex_sign_in_subtitle">"இந்த சாதனம் ஐ உங்கள் Plex கணக்குடன் இணைக்கவும். Plex கடவுச்சொல் இங்கே ஒருபோதும் உள்ளிடப்படாது."</string>
     <string name="servers_code_starting">"குறியீட்டைப் பெறுகிறது…"</string>
     <string name="plex_code_instructions">"உங்கள் ஃபோன் அல்லது கணினியில் %1$s ஐத் திறந்து, Plex இல் உள்நுழைந்து, இந்தக் குறியீட்டை உள்ளிடவும்."</string>
     <string name="plex_code_waiting">"குறியீடு உள்ளிடப்படக் காத்திருக்கிறது…"</string>
@@ -84,7 +84,7 @@
     <string name="plex_reach_remote">"இணையம்"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay வீடியோ தரத்தை வரம்பிடுகிறது"</string>
-    <string name="plex_reach_offline_detail">"இந்த TV இல் இருந்து அடைய முடியாது"</string>
+    <string name="plex_reach_offline_detail">"இந்த சாதனத்தில் இருந்து அடைய முடியாது"</string>
     <string name="plex_users_title">"Plex Home பயனரைத் தேர்ந்தெடு"</string>
     <string name="plex_users_subtitle">"%1$s இல் யார் பார்க்கிறார்?"</string>
     <string name="plex_user_admin">"நிர்வாகி"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"உலாவியில் Silo ஐத் திறக்கும் முகவரியை உள்ளிடவும்."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Silo ஐத் தேடுகிறது…"</string>
-    <string name="silo_code_subtitle">"ஃபோன் அல்லது கணினியில் இருந்து %1$s இல் இந்த TV ஐ ஒப்புதல் செய்யவும்."</string>
+    <string name="silo_code_subtitle">"ஃபோன் அல்லது கணினியில் இருந்து %1$s இல் இந்த சாதனம் ஐ ஒப்புதல் செய்யவும்."</string>
     <string name="silo_code_instructions">"குறியீட்டை ஸ்கேன் செய்யவும், அல்லது உள்நுழைந்த சாதனத்தில் இந்த முகவரியைத் திறந்து குறியீட்டை உள்ளிடவும்."</string>
     <string name="silo_code_denied">"உள்நுழைவு நிராகரிக்கப்பட்டது."</string>
     <string name="silo_code_unavailable">"இந்தச் சேவையகம் குறியீட்டு உள்நுழைவைத் தரவில்லை."</string>

@@ -260,6 +260,7 @@
     <string name="launcher_settings_background_glow_desc">"Bakom Hem när en app är markerad: ett svagt sken i temats färger."</string>
     <string name="launcher_settings_background_artwork_desc">"Bakom Hem när en app är markerad: appens egen bild, suddig."</string>
     <string name="launcher_settings_background_custom_desc">"Bakom Hem när en app är markerad: en egen bild."</string>
+    <string name="launcher_settings_background_none_desc">"Bakom Hem när en app är markerad: bara den vanliga bakgrunden."</string>
     <string name="launcher_settings_wallpaper_desc">"En bild från TV:ns lagring eller en USB-enhet."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikoner från ett ikonpaket, för alla appar. Håll in OK på en app för att bara byta dess ikon."</string>
     <string name="launcher_settings_now_playing_card_desc">"Det som spelas, med spela/pausa och nästa, i Hems övre fält bredvid Aviseringar."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Parkoppling med telefon</string>
     <string name="preflight_pairing_body">Gå till %1$s → Utvecklaralternativ → Trådlös felsökning och välj Parkoppla enhet med parkopplingskod. Låt koden vara kvar på skärmen och skriv in den i telefonen.</string>
     <string name="setup_sync_title">Synkronisering av inställningar</string>
-    <string name="setup_sync_working">Hämtar dina inställningar till den här tv:n…</string>
+    <string name="setup_sync_working">Hämtar dina inställningar till den här enheten…</string>
     <string name="setup_sync_background">Fortsätt under synkroniseringen</string>
     <string name="setup_sync_done">Dina inställningar är här</string>
     <string name="setup_sync_not_done">Inställningarna har inte synkats än</string>
-    <string name="setup_sync_not_done_body">Kunde inte bekräfta att inställningarna kom fram till den här tv:n. Kontrollera tv:ns internetanslutning och försök igen.</string>
+    <string name="setup_sync_not_done_body">Kunde inte bekräfta att inställningarna kom fram till den här enheten. Kontrollera enhetens internetanslutning och försök igen.</string>
     <string name="setup_sync_retry">Försök igen</string>
     <string name="setup_sync_later">Gör det senare</string>
     <string name="preflight_ready_body_paired">Telefonen slutför inställningen.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Lägg till</string>
     <string name="camera_added">Tillagd</string>
     <string name="cameras_searching">Söker i nätverket…</string>
-    <string name="cameras_none_found">Ingen kamera svarade. Kontrollera att de är i samma nätverk som tv:n och att ONVIF är på i kamerans app, och sök igen.</string>
+    <string name="cameras_none_found">Ingen kamera svarade. Kontrollera att de är i samma nätverk som enheten och att ONVIF är på i kamerans app, och sök igen.</string>
     <string name="cameras_search_again">Sök igen</string>
     <string name="camera_login_sub">Namnet och lösenordet som ställts in i kamerans app.</string>
     <string name="camera_user">Användarnamn</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">Kameran svarade men gav ingen video. Kontrollera att ONVIF och RTSP är på i dess app.</string>
     <string name="camera_checking">Kontrollerar…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Skapa en långlivad åtkomsttoken i Home Assistant: din profil, Säkerhet, Skapa token. Den stannar på den här tv:n.</string>
+    <string name="home_assistant_sub">Skapa en långlivad åtkomsttoken i Home Assistant: din profil, Säkerhet, Skapa token. Den stannar på den här enheten.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Åtkomsttoken</string>
     <string name="home_assistant_connect">Anslut</string>
     <string name="home_assistant_change">Byt adress eller token</string>
     <string name="home_assistant_wrong_token">Home Assistant godtog inte den token.</string>
-    <string name="home_assistant_no_answer">Home Assistant svarade inte. Kontrollera adressen och att tv:n är i samma nätverk.</string>
+    <string name="home_assistant_no_answer">Home Assistant svarade inte. Kontrollera adressen och att enheten är i samma nätverk.</string>
     <string name="home_assistant_no_cameras">Home Assistant har inga kameror än.</string>
     <string name="cameras_done">Klar</string>
     <string name="camera_phone_title">Lägg till kameror från telefonen</string>

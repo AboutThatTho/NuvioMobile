@@ -2,15 +2,76 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
-## Next beta
+## 1.3.0-beta.3
 
 Everything since 1.3.0-beta.2.
 
+- nuTube: downloading a video or a song works again. It stopped at once when YouTube sent the download on to another of its servers. If YouTube refuses a video's links partway, it gets new ones and goes on.
+- nuTube and Music: a video or song no longer stops after some seconds, with a long pause or an error, because YouTube refuses its links.
+- nuTube: a short video no longer shows "This Link Isn't Working".
+- Live TV on an upright phone: drag the channel up for full screen or down to the small window, as nuTube, movies and shows do.
+- Phones and tablets: notifications (Settings › Notifications) for new episodes of shows whose bell you rang, new nuTube videos, reminders, games about to start, score alerts, and finished recordings and downloads. All off until you turn them on, each with its own switch, and with Quiet Hours.
+- Music and nuTube in the background: they no longer stop after about 30 seconds where YouTube refuses a stream's links. New links are fetched another way and it plays on.
+- Live TV: TV Guide on the player's bar opens the guide on a TV, instead of going back to the channel.
+- Glass theme: the channel details beside Live TV's channel list are readable, and the guide's frame shows its bottom edge.
+- nuTube on a phone: a video's menu opens only when you hold it on purpose, not when you stop the list with your thumb.
+- Live TV on a phone: leave Nuvio while a channel plays full screen and it plays on in a small window over your other apps, as movies do.
+- Movies, shows, On Demand and recordings on a phone: a small window inside Nuvio, as nuTube has. Use the Picture-in-Picture button or drag the video down, and it plays on while you look around.
+- Movies and shows on a phone: turn the phone upright and the video sits at the top with its title, description and buttons under it. Turn it sideways for full screen.
+- Live TV on a phone: the channel you pick plays at the top of the channel list. Turn the phone sideways, or tap the full screen button, to fill the screen; turn it back and you're on the list again with the channel still playing.
+- Phones and tablets: Remember Last Profile (Settings › Advanced) is now the phone's own choice. Setting it there doesn't change your TV, and the TV doesn't change it.
+- nuTube: a new Library tab with your history, playlists, Watch Later, liked videos and downloads. It replaces the History and Playlists tabs.
+- nuTube on a TV: while a video plays, Down from the row of other videos opens a full page of related videos. The video plays on behind it.
+- Live TV: adding or editing a playlist or Xtream login has a Use HTTPS switch, for a provider whose address starts with https://.
+- Home's apps: App Background (Settings › Launcher › App Tiles) can be None, for Home's plain background behind them.
+- Setup Sync: turning on VPN profiles from a device with no VPNs no longer empties the list on your other devices.
+- Phones and tablets: a tap counts when your finger slides a little or is slow to lift. This was most noticeable when picking a source.
+- Phones and tablets: picture settings made for a TV (tunneled playback, frame rate and resolution matching, True Black Bars, menu blur) are no longer used there when they arrive with your TV's setup.
+- Phones and tablets: Live TV and VPN settings no longer offer to add things "from your phone" by QR code; paste the link right there instead.
+- nuTube: hold a video on the History tab to remove it from your watch history.
+- nuTube on a phone: a cleaner player. Play is in the middle, the seek bar runs along the bottom, and everything used less is behind the gear. A thin line shows how far the video is while the buttons are away.
+- Small window on a phone: a large Play button, full screen and close, with a line for how far the video is.
+- nuTube on a phone: Back shrinks the video to the small window and it keeps playing, instead of stopping it.
+- nuTube on a phone: your picture opens a You page with your history, playlists, Watch Later, liked videos and downloads. nuTube's settings are behind the gear there.
+- nuTube on a phone: a bell lists the newest videos from your subscriptions, with a dot when there are new ones.
+- nuTube on a phone: the video in view plays without sound as you scroll. Never on mobile data. Turn it off with Preview While Scrolling (Settings › nuTube).
+- nuTube on a phone: Like, Comments and Save are under each video, without opening it.
+- nuTube on a phone: a switch on the player turns playing the next video on or off.
+- nuTube on a phone: Shorts in a list are two big cards across instead of a small row.
+- nuTube on a phone: pull any page down to refresh it.
+- nuTube on a phone: every page goes on loading as you scroll, with no Show More button.
+- nuTube: a live video keeps playing in the small window instead of closing.
+- Films and shows: Best quality no longer picks a link your debrid service still has to download, which played a "downloading" clip, while there is one that is ready. Opening a title's page no longer starts such a download either.
+- Films and shows: the first seconds of the video load while its title page is open, so it starts sooner when you press Play. Never on mobile data. Turn it off with Load Before Play (Settings › Playback › Stream Selection).
+- Films and shows: auto-play starts as soon as a good source is ready, instead of waiting for every source or the full auto-play wait.
+- Films and shows: with Custom Buffer or Nuvio Performance Mode on, a video starts after 1.5 seconds of loading instead of 5 or 3. A buffer time you chose yourself stays.
+- nuTube: while a video plays, Down from the player's buttons goes to a row of other videos, and the video plays on.
+- nuTube: a channel's page shows the channel's own banner, its handle, how many videos it has and what it says about itself.
+- nuTube: Shorts are bigger, with larger titles beside them, and a row of Shorts has upright cards.
+- Phones, and tablets held upright: Landscape Poster Mode (Settings › Layout) now works there too, on Home, in folders, See All and Library. It follows the launcher's setting.
+- nuTube on phones: swipe left or right to go to the next tab.
+- nuTube on phones: comments slide up from the bottom, with replies under each comment. Like, dislike, copy or reply, and write your own.
+- nuTube on phones: the top comments show under the video.
+- nuTube on phones: with comments open, a tap on the video shows play and pause.
+- nuTube on phones: swipe up or down anywhere on a Short for the next or the one before, and a tall Short fills the screen up to the top.
+- nuTube on phones: the Back arrow is in the same place on every page, in Shorts and on a video, on the same line as search and your picture.
+- nuTube on phones: a channel's page has its banner across the whole top and its description, and tabs for its videos, Shorts, live videos, playlists and posts.
+- nuTube: a channel opened from Subscriptions is always the right one, and has its picture, Subscribe and Pin at the top.
+- Phones: pulling a nuTube video down shows the page behind it, and the video goes to the small window and back to the top without disappearing in between.
+- Phones and tablets: drag the small window off the bottom of the screen to close it, from wherever it is.
+- Phones: Settings, backups and messages say "this device" instead of "this TV".
+- Backups: the note under Backup File says everything a backup holds, including Discover, nuTube, VPN profiles and the launcher's settings.
+- Music: the picture at the top of Home keeps its shape, so words in it are no longer cut off.
+- Phones, and tablets held upright: Settings opens where you left it when you come back from a page.
+- Phones, and tablets held upright: a setting's long value is under its text instead of squeezing it, and Layout and Playback show their name once.
+- Phones and tablets: settings that only work with a remote (Focused Poster, Fast Horizontal Navigation, Nuvio Focus Scrolling, nuTube's Preview on Highlight) and backing up by scanning a code with your phone are no longer shown.
+- Phones, and tablets held upright: the message about a guide that couldn't update is at the bottom, so it no longer covers Live TV's buttons.
 - Home: with Full Hero Carousel on, a highlighted title's trailer plays in the picture above the rows again. It had gone black there.
 - Home: moving between the Full Hero Carousel and the rows, the edges of the picture above the rows no longer show for a moment.
 - Music: skipping ahead in a song keeps playing. When YouTube refuses the rest of a song, the app now gets it another way instead of asking the same way again and stopping with "Could not connect to server".
 - Setup Sync: on devices updated from an older version, launcher, nuTube and Music settings had been left out of sync without telling you. They now sync everywhere, hidden Quick Settings included; the first time, the saved setup's choices win.
 - Setup Sync also carries nuTube's SponsorBlock choices, "Are You Still Watching?" time, videos marked Not Interested and upright player, the order and hidden sports of the Sports row, Watch Stats on or off, TorBox for list channels, and a phone's choice of channel list or timeline.
+- Setup Sync also carries nuTube's Preview While Scrolling choice between phones and tablets. Notifications stay each phone's own.
 - Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
 - Setup Sync: changes made in a new profile are noticed right away.
 - Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.

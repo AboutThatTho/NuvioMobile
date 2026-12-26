@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">நகலைப் பயன்படுத்தவும்</string>
     <string name="sharing_managed_separately">தனியாக நிர்வகிக்கப்படுகிறது</string>
     <string name="sharing_use_for">இந்த அமைப்பை இதற்குப் பயன்படுத்தவும்</string>
-    <string name="sharing_use_for_device_wide">இந்த TV இல் உள்ள ஒவ்வொரு சுயவிவரத்திற்கும் ஏற்கனவே ஒன்றே.</string>
+    <string name="sharing_use_for_device_wide">இந்த சாதனத்தில் உள்ள ஒவ்வொரு சுயவிவரத்திற்கும் ஏற்கனவே ஒன்றே.</string>
     <string name="sharing_use_for_note">எல்லாச் சுயவிவரங்களும் ஒரு மதிப்பைப் பகிர்கின்றன. இந்தச் சுயவிவரம் என அமைக்கப்பட்ட சுயவிவரம் தனது சொந்த மதிப்பை வைத்திருக்கும்.</string>
     <string name="sharing_all_profiles">எல்லாச் சுயவிவரங்களும்</string>
     <string name="sharing_this_profile">இந்தச் சுயவிவரம்</string>
-    <string name="sharing_kept_on_device">இந்த TV இல் வைக்கப்பட்டுள்ளது</string>
+    <string name="sharing_kept_on_device">இந்த சாதனத்தில் வைக்கப்பட்டுள்ளது</string>
     <string name="sharing_sync_devices">மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
     <string name="sharing_sync_performance_note">நீங்கள் இயக்கும் வரை முடக்கப்பட்டிருக்கும்: இது வேகம், நினைவகம், சேமிப்பு அல்லது இந்த TV இயக்கக்கூடியவற்றைப் பாதிக்கலாம்.</string>
     <string name="sharing_sync_note">உங்கள் மற்ற TVகள் மற்றும் தொலைபேசிகளில் உள்ள அதே சுயவிவரத்திற்கு இந்த அமைப்பை அனுப்பவும்.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">பெயரால் அமைப்பைக் கண்டறியவும்.</string>
     <string name="sharing_search_hint">அமைப்பின் பெயர்</string>
     <string name="sharing_search_confirm">தேடல்</string>
-    <string name="sharing_device_only">இந்த TV மட்டும்</string>
+    <string name="sharing_device_only">இந்த சாதனம் மட்டும்</string>
     <string name="sharing_syncs">ஒத்திசைக்கிறது</string>
     <string name="sharing_no_sync">ஒத்திசைக்காது</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">அமைப்பு</string>
     <string name="sharing_group_sync">உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
     <string name="sharing_group_sync_off">அமைப்பு ஒத்திசைவு முடக்கப்பட்டுள்ளது. சாதனங்களுக்கு இடையில் ஒத்திசைக்க Live TV அமைப்புகளில் இதை இயக்கவும்.</string>
-    <string name="sharing_group_profiles">இந்த TV இல் உள்ள சுயவிவரங்கள்</string>
+    <string name="sharing_group_profiles">இந்த சாதனத்தில் உள்ள சுயவிவரங்கள்</string>
     <string name="sharing_group_settings">எல்லா அமைப்புகளும்</string>
     <string name="sharing_part_open">தனி அமைப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="sharing_part_whole">இவை அனைத்தையும் ஒத்திசைக்கவும்</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">நகலின் போது கணக்கு அல்லது சுயவிவரம் மாறிவிட்டது.</string>
     <string name="sharing_err_busy">அமைப்புகள் மீட்டமைக்கப்படுகின்றன அல்லது நகலெடுக்கப்படுகின்றன. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="sharing_err_try_again">உங்கள் தேர்வுகள் இடையில் மாறிவிட்டன. மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="sharing_err_not_saved_device">உங்கள் தேர்வுகளை இந்த TV இல் சேமிக்க முடியவில்லை.</string>
+    <string name="sharing_err_not_saved_device">உங்கள் தேர்வுகளை இந்த சாதனத்தில் சேமிக்க முடியவில்லை.</string>
     <string name="sharing_selected_count">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="sharing_parts_on">%2$d இல் %1$d இயக்கத்தில்</string>
     <string name="sharing_cat_profiles">சுயவிவரங்கள் &amp; பெற்றோர் கட்டுப்பாடுகள்</string>
@@ -677,7 +677,7 @@
         <item quantity="one">%d அமைப்பு</item>
         <item quantity="other">%d அமைப்புகள்</item>
     </plurals>
-    <string name="sharing_page_subtitle">இந்த டிவியின் சுயவிவரங்கள், உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைவு, காப்புப்பிரதிகள் அனைத்தும் ஒரே இடத்தில்.</string>
+    <string name="sharing_page_subtitle">இந்த சாதனத்தின் சுயவிவரங்கள், உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைவு, காப்புப்பிரதிகள் அனைத்தும் ஒரே இடத்தில்.</string>
     <string name="sharing_section_profiles">சுயவிவரங்கள்</string>
     <string name="sharing_section_profiles_summary">சுயவிவரங்களை நிர்வகித்து அவற்றுக்கிடையே அமைப்புகளை நகலெடுக்கவும்</string>
     <string name="sharing_manage_profiles_summary">சுயவிவரங்களைச் சேர்க்கவும், திருத்தவும், நீக்கவும், பூட்டவும்.</string>
@@ -698,7 +698,7 @@
     <string name="sharing_err_dest_profile_removed">ஒரு இலக்கு சுயவிவரம் அகற்றப்பட்டது.</string>
     <string name="sharing_err_playback_backup_restore">இயக்க அமைப்புகளின் காப்புப்பிரதியை மீட்டமைக்க முடியவில்லை. அதன் அமைப்புகளைச் சரிபார்க்கவும்.</string>
     <string name="sharing_group_all">இந்தக் குழுவின் எல்லா அமைப்புகளும்</string>
-    <string name="sharing_group_all_note">இந்தக் குழுவின் எல்லா அமைப்புகளையும் ஒரே நேரத்தில் மாற்றும். இந்த டிவியில் இருக்கும் அமைப்புகள் மாறாது.</string>
+    <string name="sharing_group_all_note">இந்தக் குழுவின் எல்லா அமைப்புகளையும் ஒரே நேரத்தில் மாற்றும். இந்த சாதனத்தில் இருக்கும் அமைப்புகள் மாறாது.</string>
     <string name="sharing_value_mixed">கலவை</string>
     <string name="sharing_sec_playlists">பிளேலிஸ்ட்கள்</string>
     <string name="sharing_sec_backup_channels">மாற்று சேனல்கள்</string>

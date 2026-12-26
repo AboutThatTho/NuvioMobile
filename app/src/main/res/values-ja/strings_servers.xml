@@ -59,7 +59,7 @@
     <string name="library_servers_empty_message">表示するライブラリは、設定の「コンテンツ &amp; アドオン」→「メディアサーバー」で選択してください。</string>
     <string name="library_server_load_failed">%1$s を読み込めませんでした</string>
     <string name="plex_add_description">plex.tv/link でコードを使ってサインインします。</string>
-    <string name="plex_sign_in_subtitle">この TV を Plex アカウントにリンクします。Plex のパスワードをここで入力することはありません。</string>
+    <string name="plex_sign_in_subtitle">このデバイス を Plex アカウントにリンクします。Plex のパスワードをここで入力することはありません。</string>
     <string name="servers_code_starting">コードを取得しています…</string>
     <string name="plex_code_instructions">スマートフォンまたはパソコンで %1$s を開き、Plex にサインインしてこのコードを入力してください。</string>
     <string name="plex_code_waiting">コードの入力を待っています…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">オフライン</string>
     <string name="plex_reach_relay_detail">Plex Relay では画質が制限されます</string>
-    <string name="plex_reach_offline_detail">この TV から接続できません</string>
+    <string name="plex_reach_offline_detail">このデバイス から接続できません</string>
     <string name="plex_users_title">Plex Home ユーザーを選択</string>
     <string name="plex_users_subtitle">%1$s で視聴するのは誰ですか？</string>
     <string name="plex_user_admin">管理者</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">ブラウザで Silo を開くときのアドレスを入力してください。</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Silo を探しています…</string>
-    <string name="silo_code_subtitle">スマートフォンまたはパソコンから %1$s でこの TV を承認してください。</string>
+    <string name="silo_code_subtitle">スマートフォンまたはパソコンから %1$s でこのデバイス を承認してください。</string>
     <string name="silo_code_instructions">コードをスキャンするか、サインイン済みのデバイスでこのアドレスを開いてコードを入力してください。</string>
     <string name="silo_code_waiting">承認を待っています…</string>
     <string name="silo_code_denied">このサインインは拒否されました。</string>

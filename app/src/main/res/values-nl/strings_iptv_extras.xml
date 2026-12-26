@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"Deze tv kon deze video niet afspelen. Probeer een andere bron of schakel over naar MPV."</string>
+    <string name="player_error_decoder_message">"Dit apparaat kon deze video niet afspelen. Probeer een andere bron of schakel over naar MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Tonen op profielen"</string>
     <string name="iptv_settings_show_on_profiles_value">"Tonen op profielen: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Alle"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Profielen die je hier uitzet krijgen geen zenders, On Demand of Sports van %1$s. De playlist zelf blijft voor iedereen"</string>
     <string name="iptv_backup_file">"Back-upbestand"</string>
     <string name="iptv_backup_file_summary">"Bewaar je instellingen als bestand of zet er een terug"</string>
-    <string name="iptv_backup_file_description">"Een kopie van je Live TV-instellingen in één .nptv-bestand: playlists met hun logins, gidsen, favorieten, groepen, Sports en instellingen. Handig zonder Setup Sync, of om zelf een kopie te bewaren."</string>
+    <string name="iptv_backup_file_description">Je .nptv-bestand bevat je afspeellijsten met hun logins, gidsen, favorieten, groepen en VPN-profielen, plus je instellingen voor de launcher, Live TV, Sports, Ontdekken, Music, nuTube en afspelen. Aanmeldingen bij Music en nuTube, geschiedenis en downloads blijven op dit apparaat.</string>
     <string name="iptv_backup_with_phone">"Back-up maken of terugzetten met je telefoon"</string>
     <string name="iptv_backup_with_phone_description">"Scan een code om het bestand op je telefoon op te slaan of er een terug te sturen"</string>
-    <string name="iptv_backup_save_on_tv">"Back-up op deze tv opslaan"</string>
+    <string name="iptv_backup_save_on_tv">"Back-up op dit apparaat opslaan"</string>
     <string name="iptv_backup_save_on_tv_description">"Opgeslagen in Downloads › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"Terugzetten vanaf deze tv"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Back-ups op deze tv, nieuwste eerst"</string>
-    <string name="iptv_backup_none_on_tv">"Nog geen back-ups op deze tv. Sla er eerst een op of gebruik je telefoon."</string>
+    <string name="iptv_backup_restore_on_tv">"Terugzetten vanaf dit apparaat"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Back-ups op dit apparaat, nieuwste eerst"</string>
+    <string name="iptv_backup_none_on_tv">"Nog geen back-ups op dit apparaat. Sla er eerst een op of gebruik je telefoon."</string>
     <string name="iptv_backup_saving">"Opslaan…"</string>
     <string name="iptv_backup_saved_to">"Opgeslagen in %1$s"</string>
-    <string name="iptv_backup_save_failed">"De back-up kon niet op deze tv worden opgeslagen. Probeer het met je telefoon."</string>
+    <string name="iptv_backup_save_failed">"De back-up kon niet op dit apparaat worden opgeslagen. Probeer het met je telefoon."</string>
     <string name="iptv_backup_restoring">"Terugzetten…"</string>
     <string name="iptv_backup_restored">"Back-up teruggezet. Gewijzigde playlists en gidsen worden geladen."</string>
     <string name="iptv_backup_restore_failed">"Die back-up kon niet worden teruggezet (er staan geen playlists of gidsen in)."</string>
     <string name="iptv_backup_restore_confirm_title">"Deze back-up terugzetten?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Opgeslagen op %1$s op %2$s. Hij vervangt de Nuvio-instellingen van deze tv. Met Setup Sync aan veranderen je andere tv's ook."</string>
+    <string name="iptv_backup_restore_confirm_message">"Opgeslagen op %1$s op %2$s. Hij vervangt de Nuvio-instellingen van dit apparaat. Met Setup Sync aan veranderen je andere apparaten ook."</string>
     <string name="iptv_backup_restore_confirm_button">"Terugzetten"</string>
     <string name="iptv_backup_not_a_backup">"Dat is geen Nuvio Launcher-back-upbestand (.nptv)."</string>
     <string name="iptv_backup_private_note">"Het back-upbestand bevat je playlistlogins. Houd het privé."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">De volgorde van je team- en competitierijen op Mijn Sport</string>
     <string name="iptv_sports_your_region">Je regio</string>
     <string name="iptv_sports_your_region_hint">Alle evenementen toont de competities van je regio, plus alles wat je volgt</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (deze tv)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (dit apparaat)</string>
     <string name="iptv_sports_hide_scores_hint">Voor als je kijkt via terugkijken of later. Wedstrijden tonen wie er speelt en wanneer, maar niet de score</string>
     <string name="iptv_sports_score_delay">Scorevertraging</string>
     <string name="iptv_sports_score_delay_hint">IPTV loopt achter op de livewedstrijd. Scores, wedstrijdklokken, uitslagen en scoremeldingen wachten zo lang, zodat ze niet verschijnen voordat je het ziet</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">De pagina van een afgelopen wedstrijd toont ingekorte wedstrijden: de hele wedstrijd teruggebracht tot de actie</string>
     <string name="iptv_sports_data_credit">Scores, programma\'s, teamlogo\'s en kleuren komen uit de gratis openbare feed van ESPN. Sommige evenementdatums komen van sporting-events.org, en het worstelprogramma en de logo\'s van TheSportsDB. Darts, snooker, rugby en andere sporten die zij niet behandelen, vind je in je eigen tv-gids.</string>
     <string name="iptv_sports_your_region_dialog">Je regio</string>
-    <string name="iptv_sports_region_same_tv">Zelfde als deze tv (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Zelfde als dit apparaat (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Je zendercorrecties vergeten?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sport gaat zelf weer zenders zoeken. Je teams en instellingen blijven.</string>
     <string name="iptv_sports_forget_them">Vergeet ze</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Deze stream is niet beschikbaar. Probeer een andere zender.</string>
     <string name="iptv_multiview_provider_trouble">De provider heeft problemen. Probeer het later opnieuw.</string>
     <string name="iptv_multiview_provider_cant_open">De provider kon deze stream niet openen. Probeer het opnieuw.</string>
-    <string name="iptv_multiview_cant_decode">Deze tv kan deze stream niet decoderen naast de andere. Verwijder een paneel of kies een andere zender.</string>
+    <string name="iptv_multiview_cant_decode">Dit apparaat kan deze stream niet decoderen naast de andere. Verwijder een paneel of kies een andere zender.</string>
     <string name="iptv_multiview_protected_locked">Dit beveiligde kanaal kon niet worden ontgrendeld. Probeer een andere zender.</string>
     <string name="iptv_multiview_cant_reach">Deze stream is niet bereikbaar. Controleer de verbinding of probeer het opnieuw.</string>
     <string name="iptv_multiview_couldnt_play">Deze stream kon niet worden afgespeeld. Probeer het opnieuw of kies een andere zender.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d u</string>
     <string name="iptv_sports_age_days">%1$d dagen</string>
-    <string name="iptv_multiview_couldnt_start">Deze tv kon deze stream niet starten. Probeer een andere zender.</string>
+    <string name="iptv_multiview_couldnt_start">Dit apparaat kon deze stream niet starten. Probeer een andere zender.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Zender</string>
     <string name="iptv_sports_region_us">Verenigde Staten</string>

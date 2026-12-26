@@ -10,6 +10,7 @@ import android.util.Log
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemStoryboard
 import com.liskovsoft.youtubeapi.formatbuilders.storyboard.YouTubeStoryParser
 import com.liskovsoft.youtubeapi.service.data.YouTubeMediaItemStoryboard
+import com.liskovsoft.youtubeapi.common.helpers.AppClient
 import com.liskovsoft.youtubeapi.videoinfo.V2.VideoInfoService
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
@@ -87,7 +88,9 @@ object YouTubeStoryboards {
     }
 
     private fun fetchLegacy(videoId: String): MediaItemStoryboard? = runCatching {
-        val videoInfo = VideoInfoService.instance().getVideoInfo(videoId, null) ?: return@runCatching null
+        val videoInfo = listOf(AppClient.VISIONOS, AppClient.TV).firstNotNullOfOrNull { client ->
+            VideoInfoService.instance().getVideoInfo(client, videoId, null)?.takeIf { it.storyboardSpec != null }
+        } ?: return@runCatching null
         val spec = videoInfo.storyboardSpec ?: return@runCatching null
         val parser = YouTubeStoryParser.from(spec)
         parser.setSegmentDurationUs(videoInfo.segmentDurationUs)

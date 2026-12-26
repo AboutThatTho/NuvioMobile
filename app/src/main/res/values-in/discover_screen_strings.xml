@@ -180,11 +180,11 @@
     <string name="discover_country_why_made_series">Serial buatan %1$s, salah satu yang terpopuler saat ini.</string>
     <string name="discover_country_why_made_film">Film buatan %1$s, salah satu yang terpopuler saat ini.</string>
     <string name="discover_country_setting">Tampilkan negara saya di “Penemuan”</string>
-    <string name="discover_country_setting_sub">Top 10 untuk streaming, yang tayang di bioskop, dan yang dibuat di negara yang disetel di Android TV Anda</string>
+    <string name="discover_country_setting_sub">Top 10 untuk streaming, yang tayang di bioskop, dan yang dibuat di negara yang disetel di perangkat Anda</string>
     <string name="licenses_attributions_justwatch_body">Data ketersediaan streaming dari JustWatch.</string>
     <string name="discover_country_change">Ubah Negara</string>
     <string name="discover_country_choose">Pilih Negara</string>
-    <string name="discover_country_this_tv">TV Ini</string>
+    <string name="discover_country_this_tv">Perangkat Ini</string>
     <string name="discover_country_empty">Tidak ada yang bisa ditampilkan untuk %1$s saat ini</string>
     <string name="discover_country_empty_sub">Coba lagi nanti, atau ubah negara.</string>
     <string name="discover_regional">"Regional"</string>

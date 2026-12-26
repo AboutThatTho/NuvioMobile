@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"গাইড, হোমে এর সারি এবং Live TV-র বাকি সবকিছু বন্ধ আছে। এটি সেটিংস → সাইডবার থেকে চালু ও বন্ধ করা হয়।"</string>
     <string name="iptv_settings_turn_on">"চালু করুন"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"আগের কপিটি রিস্টোর করবেন?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"এই টিভির সেটআপ শেষ সেভের আগে সেভ করা কপি দিয়ে বদলে দেওয়া হয়।"</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"এই ডিভাইসের সেটআপ শেষ সেভের আগে সেভ করা কপি দিয়ে বদলে দেওয়া হয়।"</string>
     <string name="iptv_settings_restore">"রিস্টোর করুন"</string>
     <string name="iptv_settings_delete_the_saved_setup">"সেভ করা সেটআপ মুছে ফেলবেন?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"সেভ করা কপিটি মুছে ফেলা হয় এবং এই টিভি সিঙ্ক করা বন্ধ করে দেয়। এই টিভি নিজের সেটআপ রেখে দেয়।"</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"সেভ করা কপিটি মুছে ফেলা হয় এবং এই ডিভাইস সিঙ্ক করা বন্ধ করে দেয়। এই ডিভাইস নিজের সেটআপ রেখে দেয়।"</string>
     <string name="iptv_settings_disconnect_google_drive">"Google Drive বিচ্ছিন্ন করবেন?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"এই টিভি সিঙ্ক করা বন্ধ করে দেয়। আপনার ব্যাকআপ আপনার Google Drive-এই থেকে যায়।"</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"এই ডিভাইস সিঙ্ক করা বন্ধ করে দেয়। আপনার ব্যাকআপ আপনার Google Drive-এই থেকে যায়।"</string>
     <string name="iptv_settings_disconnect">"বিচ্ছিন্ন করুন"</string>
     <string name="iptv_settings_playlists_guides">"প্লেলিস্ট ও গাইড"</string>
     <string name="iptv_settings_playlists">"প্লেলিস্ট"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"অ্যাকাউন্ট"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"যে Google অ্যাকাউন্টে আপনার Live TV সেটআপ সেভ হয়"</string>
     <string name="iptv_settings_connected">"সংযুক্ত"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"এই টিভিতে সিঙ্ক বন্ধ করুন (আপনার ব্যাকআপ Drive-এ থাকে)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"এই ডিভাইসে সিঙ্ক বন্ধ করুন (আপনার ব্যাকআপ Drive-এ থাকে)"</string>
     <string name="iptv_settings_setup_sync">"সেটআপ সিঙ্ক"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"আপনার প্লেলিস্ট (সেগুলোর লগিনসহ), গাইড, প্রিয়, স্পোর্টস ও ক্যালেন্ডারের পছন্দ এবং Live TV সেটিংস সেভ হয় এবং আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে একই রাখা হয়। একবার চালু হলে, কী অন্তর্ভুক্ত হবে তা আপনি বেছে নেন।"</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"এই টিভির সেটআপ সেভ করুন এবং প্রতিটি ডিভাইস একই রাখুন"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"এই ডিভাইসের সেটআপ সেভ করুন এবং প্রতিটি ডিভাইস একই রাখুন"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে আপনার প্লেলিস্ট ও সেটিংস একই রাখে।"</string>
     <string name="iptv_settings_what_to_sync">"কী সিঙ্ক হবে"</string>
     <string name="iptv_settings_sync_now">"এখনই সিঙ্ক করুন"</string>
@@ -749,6 +749,7 @@
     <string name="iptv_side_menu_menu_features">"সাইডবার"</string>
     <string name="phone_same_menu">"টিভির সঙ্গে সাইডবার সিঙ্ক করুন"</string>
     <string name="phone_same_menu_on">"এই ডিভাইস ও আপনার টিভিতে একই পাতা, ক্রম ও শুরুর পাতা থাকে।"</string>
+    <string name="phone_last_profile_sub">প্রোফাইল বাছাই এড়িয়ে এই ডিভাইসে শেষ ব্যবহৃত প্রোফাইল খোলে। আপনার টিভির নিজস্ব পছন্দ একই থাকে।</string>
     <string name="phone_same_menu_off">"এই ডিভাইসের নিজস্ব পাতা, ক্রম ও শুরুর পাতা আছে।"</string>
     <string name="phone_own_menu_bar">"প্রথম চারটি পৃষ্ঠা নিচের বারে থাকে।"</string>
     <string name="phone_menu_about">"অ্যাপের পেজগুলো, তাদের ক্রম এবং অ্যাপ যে পেজে খোলে। বন্ধ করা পেজ সব জায়গায় বন্ধ থাকে।"</string>
@@ -982,7 +983,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"আমার সেটআপ সেভ করুন"</string>
     <string name="iptv_settings_setup_sync_not_now">"এখন নয়"</string>
     <string name="iptv_settings_setup_sync_saved_title">"আপনার একটি সেভ করা Live TV সেটআপ আছে"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"এই টিভির নিজের সেটআপও আছে। একত্র করলে দুটিরই প্লেলিস্ট ও গাইড থাকে। সেভ করা সেটআপ ব্যবহার করলে এই টিভিতে যা আছে তা বদলে যাবে।"</string>
+    <string name="iptv_settings_setup_sync_saved_body">"এই ডিভাইসের নিজের সেটআপও আছে। একত্র করলে দুটিরই প্লেলিস্ট ও গাইড থাকে। সেভ করা সেটআপ ব্যবহার করলে এই ডিভাইসে যা আছে তা বদলে যাবে।"</string>
     <string name="iptv_settings_setup_sync_combine_both">"দুটোই একত্র করুন"</string>
     <string name="iptv_settings_setup_sync_use_saved">"সেভ করা সেটআপ ব্যবহার করুন"</string>
     <string name="iptv_sharing_copy_summary">%1$s। %2$s</string>
@@ -1014,4 +1015,6 @@
     <string name="iptv_settings_sports_only">শুধু স্পোর্টস হাবে</string>
     <string name="iptv_settings_sports_only_value">শুধু স্পোর্টস হাবে: %1$s</string>
     <string name="iptv_settings_sports_only_help">এই চ্যানেলগুলো লাইভ টিভি থেকে লুকান। স্পোর্টস হাব তবুও এগুলো খুঁজে চালাতে পারবে।</string>
+    <string name="iptv_settings_use_https">HTTPS ব্যবহার করুন</string>
+    <string name="iptv_settings_use_https_sub">আপনার প্রোভাইডারের ঠিকানা https:// দিয়ে শুরু হলে চালু করুন</string>
 </resources>

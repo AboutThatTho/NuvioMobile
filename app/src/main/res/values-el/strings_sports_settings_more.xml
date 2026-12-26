@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Τα κανάλια σε αυτές τις ομάδες πηγαίνουν στην κορυφή της λίστας κάθε αγώνα (π.χ. τα αθλητικά σας κανάλια του Ηνωμένου Βασιλείου). Χωρίς καμία, πρώτα έρχονται τα κανάλια της περιοχής σας</string>
     <string name="sportsui_sx_none">Κανένα</string>
     <string name="sportsui_sx_about">Τα σκορ, τα προγράμματα, τα λογότυπα και τα χρώματα των ομάδων προέρχονται από τη δωρεάν δημόσια ροή του ESPN. Ορισμένες ημερομηνίες γεγονότων προέρχονται από το sporting-events.org, και το πρόγραμμα πάλης και τα λογότυπα από το TheSportsDB. Τα νταρτς, το σνούκερ, το ράγκμπι και άλλα αθλήματα που δεν καλύπτουν βρίσκονται στον δικό σας τηλεοπτικό οδηγό.</string>
-    <string name="sportsui_sx_same_as_tv">Ίδια με αυτή την τηλεόραση (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Ίδια με αυτή τη συσκευή (%1$s)</string>
     <string name="sportsui_sx_forget_them">Ξεχάστε τα</string>
     <string name="sportsui_sx_cancel">Ακύρωση</string>
     <string name="sportsui_sx_from_guide">Από τον οδηγό σας</string>

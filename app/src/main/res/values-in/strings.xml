@@ -1419,7 +1419,7 @@
     <string name="auth_qr_scan_instruction">Pindai QR, setujui di browser, lalu kembali ke sini.</string>
     <string name="auth_qr_refresh">Muat Ulang QR</string>
     <string name="auth_qr_continue_without_account">Lanjutkan tanpa akun</string>
-    <string name="auth_qr_connected">Akun Anda terhubung di TV ini.</string>
+    <string name="auth_qr_connected">Akun Anda terhubung di perangkat ini.</string>
     <string name="auth_qr_synced_data">Data tersinkronisasi Anda</string>
     <string name="auth_qr_generating">Membuat QR\u2026</string>
     <string name="auth_qr_unavailable">QR tidak tersedia. Muat ulang untuk mencoba lagi.</string>
@@ -2417,7 +2417,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Impor dari Ponsel</string>
-    <string name="sub_font_import_desc">Tambahkan font .ttf atau .otf hingga 10 MB. Font yang diimpor tetap tersimpan di TV ini.</string>
+    <string name="sub_font_import_desc">Tambahkan font .ttf atau .otf hingga 10 MB. Font yang diimpor tetap tersimpan di perangkat ini.</string>
     <string name="sub_font_import_qr">Pindai dengan ponsel Anda untuk menambahkan font .ttf atau .otf</string>
     <string name="sub_font_missing">Font tidak tersedia di perangkat ini. Menggunakan font default.</string>
     <string name="sub_font_remove">Hapus %1$s</string>
@@ -3372,14 +3372,14 @@
     <string name="debrid_stream_min_quality_title">"Kualitas Minimum"</string>
     <string name="player_mark_link_not_working">"Tandai Tautan Mati"</string>
     <string name="player_mark_dead_title">"Tandai sebagai Tautan Mati?"</string>
-    <string name="player_mark_dead_message">"Tautan ini akan ditandai mati di TV ini. Tautan hilang dari daftar sumber, dan putar otomatis kualitas terbaik akan melewatinya. Ini tidak dapat diurungkan di TV ini."</string>
+    <string name="player_mark_dead_message">"Tautan ini akan ditandai mati di perangkat ini. Tautan hilang dari daftar sumber, dan putar otomatis kualitas terbaik akan melewatinya. Ini tidak dapat diurungkan di perangkat ini."</string>
     <string name="player_mark_dead_confirm">"Tandai Mati"</string>
     <string name="dead_link_title">"Tautan Ini Tidak Berfungsi"</string>
     <string name="dead_link_body">"Video ini jauh lebih pendek dari seharusnya, jadi tampaknya hanya pengganti. Tidak akan dipilih lagi."</string>
     <string name="dead_link_play_next_best">"Putar Terbaik Berikutnya"</string>
     <string name="dead_link_keep_watching">"Terus Menonton"</string>
     <string name="stream_play_best">Sumber Terbaik  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Dipilih untuk TV ini: memutar %1$s</string>
+    <string name="stream_picked_for_tv">Dipilih untuk perangkat ini: memutar %1$s</string>
     <string name="stream_picked_speed">%1$s · internet sekitar %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">hingga 1080p</string>
     <string name="stream_picked_and">%1$s dan %2$s</string>

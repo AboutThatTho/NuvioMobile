@@ -250,7 +250,7 @@ internal fun MetaDetailsContent(
         )
     }
     val isPlayEnabled = playbackAvailability.canStream(meta.apiType, heroVideo?.id ?: meta.id, meta.id, heroVideo)
-    val sourceLine = if (isPlayEnabled) SearchBeforePlay(meta.apiType, heroVideo?.id ?: meta.id, heroVideo?.season, heroVideo?.episode).value else null
+    val sourceLine = if (isPlayEnabled) SearchBeforePlay(meta.apiType, meta.id, heroVideo?.id ?: meta.id, heroVideo?.season, heroVideo?.episode).value else null
     val canPlayEpisode = remember(playbackAvailability, meta.apiType, meta.id) {
         { video: Video -> playbackAvailability.canStream(meta.apiType, video.id, meta.id, video) }
     }

@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"コードの有効期限が切れました。もう一度お試しください。"</string>
     <string name="iptv_status_google_no_sign_in">"Google からログイン情報が返されませんでした。もう一度お試しください。"</string>
     <string name="iptv_status_drive_disconnected">"接続を解除しました。バックアップは Google ドライブに残ります。"</string>
-    <string name="iptv_status_updated_other_tv">"もう一台のテレビから更新しました。"</string>
+    <string name="iptv_status_updated_other_tv">"別のデバイスから更新しました。"</string>
     <string name="iptv_status_timed_out">"タイムアウト"</string>
     <string name="iptv_status_google_lookup_failed">"Google のアドレスを調べられませんでした"</string>
     <string name="iptv_status_secure_connection_refused">"安全な接続が拒否されました"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"試行回数が多すぎます。1 分待ってからもう一度お試しください。"</string>
     <string name="iptv_status_google_sign_in_failed">"Google へのログインに失敗しました（%1$s）。%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"最新です。"</string>
-    <string name="iptv_status_sync_deleted">"保存した Nuvio の設定をクラウドから削除しました。このテレビの設定はそのまま残ります。"</string>
+    <string name="iptv_status_sync_deleted">"保存した Nuvio の設定をクラウドから削除しました。このデバイスの設定はそのまま残ります。"</string>
     <string name="iptv_status_sync_no_earlier_copy">"以前のコピーはまだありません。"</string>
     <string name="iptv_status_sync_restored_earlier_copy">"以前のコピーを復元しました。"</string>
     <string name="iptv_status_sync_saved_unreachable">"保存した設定に接続できませんでした。もう一度お試しください。"</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Nuvio の設定を復元しました。"</string>
     <string name="iptv_status_sync_saved">"Nuvio の設定を保存しました。"</string>
     <string name="iptv_status_sync_incomplete">"同期を完了できませんでした。後で再試行します。"</string>
-    <string name="iptv_status_sync_conflict">"保存した設定が別のテレビで変更されました。もう一度お試しください。"</string>
+    <string name="iptv_status_sync_conflict">"保存した設定が別のデバイスで変更されました。もう一度お試しください。"</string>
     <string name="iptv_status_sync_too_big">"Nuvio の設定が大きすぎてクラウドに保存できません。"</string>
     <string name="iptv_status_sync_unreachable">"同期に接続できませんでした。後で再試行します。"</string>
     <string name="iptv_setup_sync_heading">"設定の同期"</string>

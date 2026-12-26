@@ -44,6 +44,7 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
             onTogglePinned = { viewModel.menuTogglePinned() },
             onDeletePlaylist = { viewModel.menuDeletePlaylist() },
             onNotInterested = { viewModel.menuNotInterested() },
+            onRemoveFromHistory = { viewModel.menuRemoveFromHistory() },
             onBlockChannel = { viewModel.menuBlockChannel() },
             onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() },
             onDownload = {
@@ -57,6 +58,8 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
         )
     }
     downloading?.let { target -> NuTubeDownloadSheet(target, viewModel) { downloading = null } }
+
+    NuTubeFeedComments(viewModel, onPlay)
 
     val short by viewModel.short.collectAsState()
     short?.let { playing ->

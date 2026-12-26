@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"În spatele paginii Acasă când o aplicație este selectată: o strălucire discretă în culorile temei."</string>
     <string name="launcher_settings_background_artwork_desc">"În spatele paginii Acasă când o aplicație este selectată: grafica aplicației, estompată."</string>
     <string name="launcher_settings_background_custom_desc">"În spatele paginii Acasă când o aplicație este selectată: o imagine de-a ta."</string>
+    <string name="launcher_settings_background_none_desc">"În spatele paginii Acasă când o aplicație este selectată: doar fundalul simplu."</string>
     <string name="launcher_settings_wallpaper_desc">"O imagine din memoria TV-ului sau de pe o unitate USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Pictograme dintr-un pachet, pentru toate aplicațiile. Ține apăsat OK pe o aplicație ca să-i schimbi doar ei pictograma."</string>
     <string name="launcher_settings_now_playing_card_desc">"Ce se redă, cu redare/pauză și următorul, în bara de sus a paginii Acasă, lângă Notificări."</string>
@@ -415,11 +416,11 @@
     <string name="preflight_item_pairing">Asocierea telefonului</string>
     <string name="preflight_pairing_body">Mergi la %1$s → Opțiuni dezvoltator → Depanare wireless și alege Asociază dispozitivul cu codul de asociere. Lasă codul pe ecran și introdu-l pe telefon.</string>
     <string name="setup_sync_title">Sincronizarea configurării</string>
-    <string name="setup_sync_working">Se aduce configurarea pe acest TV…</string>
+    <string name="setup_sync_working">Se aduce configurarea pe acest dispozitiv…</string>
     <string name="setup_sync_background">Continuă în timpul sincronizării</string>
     <string name="setup_sync_done">Configurarea ta e aici</string>
     <string name="setup_sync_not_done">Configurarea nu e sincronizată încă</string>
-    <string name="setup_sync_not_done_body">Nu s-a putut confirma că setările au ajuns pe acest TV. Verifică internetul TV-ului și încearcă din nou.</string>
+    <string name="setup_sync_not_done_body">Nu s-a putut confirma că setările au ajuns pe acest dispozitiv. Verifică internetul dispozitivului și încearcă din nou.</string>
     <string name="setup_sync_retry">Reîncearcă</string>
     <string name="setup_sync_later">Mai târziu</string>
     <string name="preflight_ready_body_paired">Telefonul tău finalizează configurarea.</string>
@@ -481,7 +482,7 @@
     <string name="camera_add">Adaugă</string>
     <string name="camera_added">Adăugată</string>
     <string name="cameras_searching">Se caută în rețea…</string>
-    <string name="cameras_none_found">Nicio cameră nu a răspuns. Verifică dacă sunt în aceeași rețea cu TV-ul și dacă ONVIF e activat în aplicația camerei, apoi caută din nou.</string>
+    <string name="cameras_none_found">Nicio cameră nu a răspuns. Verifică dacă sunt în aceeași rețea cu dispozitivul și dacă ONVIF e activat în aplicația camerei, apoi caută din nou.</string>
     <string name="cameras_search_again">Caută din nou</string>
     <string name="camera_login_sub">Numele și parola setate în aplicația camerei.</string>
     <string name="camera_user">Nume de utilizator</string>
@@ -490,13 +491,13 @@
     <string name="camera_no_stream">Camera a răspuns, dar nu a trimis video. Verifică dacă ONVIF și RTSP sunt activate în aplicația ei.</string>
     <string name="camera_checking">Se verifică…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Creează în Home Assistant un token de acces pe termen lung: profilul tău, Securitate, Creează token. Rămâne pe acest TV.</string>
+    <string name="home_assistant_sub">Creează în Home Assistant un token de acces pe termen lung: profilul tău, Securitate, Creează token. Rămâne pe acest dispozitiv.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Token de acces</string>
     <string name="home_assistant_connect">Conectează</string>
     <string name="home_assistant_change">Schimbă adresa sau tokenul</string>
     <string name="home_assistant_wrong_token">Home Assistant nu a acceptat tokenul.</string>
-    <string name="home_assistant_no_answer">Home Assistant nu a răspuns. Verifică adresa și că TV-ul e în aceeași rețea.</string>
+    <string name="home_assistant_no_answer">Home Assistant nu a răspuns. Verifică adresa și că dispozitivul e în aceeași rețea.</string>
     <string name="home_assistant_no_cameras">Home Assistant nu are încă nicio cameră.</string>
     <string name="cameras_done">Gata</string>
     <string name="camera_phone_title">Adaugă camere de pe telefon</string>

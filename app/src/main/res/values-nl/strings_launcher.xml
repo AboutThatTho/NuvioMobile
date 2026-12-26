@@ -267,6 +267,7 @@
     <string name="launcher_settings_background_glow_desc">"Achter Home als een app is gemarkeerd: een zachte gloed in de kleuren van je thema."</string>
     <string name="launcher_settings_background_artwork_desc">"Achter Home als een app is gemarkeerd: de illustratie van die app, vervaagd."</string>
     <string name="launcher_settings_background_custom_desc">"Achter Home als een app is gemarkeerd: een eigen afbeelding."</string>
+    <string name="launcher_settings_background_none_desc">"Achter Home als een app is gemarkeerd: alleen de effen achtergrond."</string>
     <string name="launcher_settings_wallpaper_desc">"Een afbeelding uit de opslag van je tv of van een USB-schijf."</string>
     <string name="launcher_settings_icon_pack_desc">"Pictogrammen uit een pictogrampakket-app, voor elke app. Houd OK ingedrukt op een app om alleen dat pictogram te wijzigen."</string>
     <string name="launcher_settings_now_playing_card_desc">"Wat er speelt, met afspelen/pauzeren en volgende, in de bovenbalk van Home naast Meldingen."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Telefoon koppelen</string>
     <string name="preflight_pairing_body">Ga naar %1$s → Ontwikkelaarsopties → Draadloos debuggen en kies Apparaat koppelen met koppelingscode. Laat de code op het scherm staan en typ hem op je telefoon.</string>
     <string name="setup_sync_title">Configuratie synchroniseren</string>
-    <string name="setup_sync_working">Je configuratie naar deze tv halen…</string>
+    <string name="setup_sync_working">Je configuratie naar dit apparaat halen…</string>
     <string name="setup_sync_background">Doorgaan tijdens het synchroniseren</string>
     <string name="setup_sync_done">Je configuratie is er</string>
     <string name="setup_sync_not_done">Configuratie nog niet gesynchroniseerd</string>
-    <string name="setup_sync_not_done_body">Kan niet bevestigen dat je configuratie op deze tv is aangekomen. Controleer de internetverbinding van de tv en probeer het opnieuw.</string>
+    <string name="setup_sync_not_done_body">Kan niet bevestigen dat je configuratie op dit apparaat is aangekomen. Controleer de internetverbinding van het apparaat en probeer het opnieuw.</string>
     <string name="setup_sync_retry">Opnieuw proberen</string>
     <string name="setup_sync_later">Later doen</string>
     <string name="preflight_ready_body_paired">Je telefoon rondt de installatie af.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Toevoegen</string>
     <string name="camera_added">Toegevoegd</string>
     <string name="cameras_searching">Je netwerk doorzoeken…</string>
-    <string name="cameras_none_found">Geen camera\'s gevonden. Controleer of ze op hetzelfde netwerk zitten als de tv en of ONVIF in de app van de camera aan staat, en zoek opnieuw.</string>
+    <string name="cameras_none_found">Geen camera\'s gevonden. Controleer of ze op hetzelfde netwerk zitten als het apparaat en of ONVIF in de app van de camera aan staat, en zoek opnieuw.</string>
     <string name="cameras_search_again">Opnieuw zoeken</string>
     <string name="camera_login_sub">De naam en het wachtwoord uit de app van de camera.</string>
     <string name="camera_user">Gebruikersnaam</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">De camera antwoordde maar gaf geen video. Controleer of ONVIF en RTSP in zijn app aan staan.</string>
     <string name="camera_checking">Controleren…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Maak in Home Assistant een langlevend toegangstoken: je profiel, Beveiliging, Token maken. Het blijft op deze tv.</string>
+    <string name="home_assistant_sub">Maak in Home Assistant een langlevend toegangstoken: je profiel, Beveiliging, Token maken. Het blijft op dit apparaat.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Toegangstoken</string>
     <string name="home_assistant_connect">Verbinden</string>
     <string name="home_assistant_change">Adres of token wijzigen</string>
     <string name="home_assistant_wrong_token">Home Assistant accepteerde dat token niet.</string>
-    <string name="home_assistant_no_answer">Home Assistant antwoordde niet. Controleer het adres en of de tv op hetzelfde netwerk zit.</string>
+    <string name="home_assistant_no_answer">Home Assistant antwoordde niet. Controleer het adres en of het apparaat op hetzelfde netwerk zit.</string>
     <string name="home_assistant_no_cameras">Home Assistant heeft nog geen camera\'s.</string>
     <string name="cameras_done">Klaar</string>
     <string name="camera_phone_title">Camera\'s toevoegen vanaf je telefoon</string>

@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Apply copy</string>
     <string name="sharing_managed_separately">Managed separately</string>
     <string name="sharing_use_for">Use this setting for</string>
-    <string name="sharing_use_for_device_wide">Already the same for every profile on this TV.</string>
+    <string name="sharing_use_for_device_wide">Already the same for every profile on this device.</string>
     <string name="sharing_use_for_note">All profiles share one value. A profile set to This profile keeps its own.</string>
     <string name="sharing_all_profiles">All profiles</string>
     <string name="sharing_this_profile">This profile</string>
-    <string name="sharing_kept_on_device">Kept on this TV</string>
+    <string name="sharing_kept_on_device">Kept on this device</string>
     <string name="sharing_sync_devices">Sync to other devices</string>
     <string name="sharing_sync_performance_note">Turning this on shares the current value with your other devices. It may affect playback or performance.</string>
     <string name="sharing_sync_note">This switch syncs across devices. Turn it on to share the current value from this device.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Find a setting by name.</string>
     <string name="sharing_search_hint">Setting name</string>
     <string name="sharing_search_confirm">Search</string>
-    <string name="sharing_device_only">This TV only</string>
+    <string name="sharing_device_only">This device only</string>
     <string name="sharing_syncs">Syncs</string>
     <string name="sharing_no_sync">Doesn\'t sync</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Setting</string>
     <string name="sharing_group_sync">Sync to your other devices</string>
     <string name="sharing_group_sync_off">Setup Sync is off. Turn it on in Live TV settings to sync between devices.</string>
-    <string name="sharing_group_profiles">Profiles on this TV</string>
+    <string name="sharing_group_profiles">Profiles on this device</string>
     <string name="sharing_group_settings">All settings</string>
     <string name="sharing_part_open">Choose single settings</string>
     <string name="sharing_part_whole">Sync all of these</string>
@@ -59,11 +59,11 @@
     <string name="sharing_err_changed_during_copy">The account or profile changed during the copy.</string>
     <string name="sharing_err_busy">Settings are being restored or copied. Try again.</string>
     <string name="sharing_err_try_again">Your choices changed meanwhile. Try again.</string>
-    <string name="sharing_err_not_saved_device">Your choices could not be saved on this TV.</string>
+    <string name="sharing_err_not_saved_device">Your choices could not be saved on this device.</string>
     <string name="sharing_selected_count">%1$d chosen</string>
     <string name="sharing_parts_on">%1$d of %2$d on</string>
     <!-- One Profiles & Sync page -->
-    <string name="sharing_page_subtitle">Profiles on this TV, sync to your other devices and backups, all in one place.</string>
+    <string name="sharing_page_subtitle">Profiles on this device, sync to your other devices and backups, all in one place.</string>
     <string name="sharing_section_profiles">Profiles</string>
     <string name="sharing_section_profiles_summary">Manage profiles, copy settings between them, and when the profile picker comes back</string>
     <string name="sharing_manage_profiles_summary">Add, edit, delete and lock profiles.</string>
@@ -706,7 +706,7 @@
 <string name="sharing_err_dest_profile_removed">A destination profile was removed.</string>
 <string name="sharing_err_playback_backup_restore">Playback settings backup could not be restored. Check its settings.</string>
     <string name="sharing_group_all">All settings in this group</string>
-    <string name="sharing_group_all_note">Changes every setting in this group at once. Settings kept on this TV aren\'t changed.</string>
+    <string name="sharing_group_all_note">Changes every setting in this group at once. Settings kept on this device aren\'t changed.</string>
     <string name="sharing_value_mixed">Mixed</string>
     <string name="sharing_sec_playlists">Playlists</string>
     <string name="sharing_sec_backup_channels">Backup channels</string>

@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Програмният водач, неговият ред на Начало и всичко останало на Live TV е изключено. Включва се и се изключва в Настройки → Странична лента."</string>
     <string name="iptv_settings_turn_on">"Включване"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Възстановяване на по-ранното копие?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Настройката на този телевизор се заменя с копието, запазено преди последното запазване."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Настройката на това устройство се заменя с копието, запазено преди последното запазване."</string>
     <string name="iptv_settings_restore">"Възстановяване"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Изтриване на запазената настройка?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Запазеното копие се изтрива и този телевизор спира да се синхронизира. Този телевизор запазва собствената си настройка."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Запазеното копие се изтрива и това устройство спира да се синхронизира. Това устройство запазва собствената си настройка."</string>
     <string name="iptv_settings_disconnect_google_drive">"Прекъсване на връзката с Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Този телевизор спира да се синхронизира. Вашето резервно копие остава във вашия Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Това устройство спира да се синхронизира. Вашето резервно копие остава във вашия Google Drive."</string>
     <string name="iptv_settings_disconnect">"Прекъсване на връзката"</string>
     <string name="iptv_settings_playlists_guides">"Плейлисти и програмни водачи"</string>
     <string name="iptv_settings_playlists">"Плейлисти"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"Акаунт"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Google акаунтът, в който се запазва настройката на Live TV"</string>
     <string name="iptv_settings_connected">"Свързано"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Спира синхронизацията на този телевизор (резервното ви копие остава в Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Спира синхронизацията на това устройство (резервното ви копие остава в Drive)"</string>
     <string name="iptv_settings_setup_sync">"Синхронизация на настройката"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Вашите плейлисти (включително входовете им), водачи, любими, изборите за Спорт и Календар и настройките на Live TV се запазват и се поддържат еднакви на всяко устройство, в което влезете. След включване вие избирате какво да се включи."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Запазва настройката на този телевизор и поддържа всички устройства еднакви"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Запазва настройката на това устройство и поддържа всички устройства еднакви"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Поддържа плейлистите и настройките ви еднакви на всяко устройство, в което влезете."</string>
     <string name="iptv_settings_what_to_sync">"Какво да се синхронизира"</string>
     <string name="iptv_settings_sync_now">"Синхронизирай сега"</string>
@@ -749,6 +749,7 @@
     <string name="iptv_side_menu_menu_features">"Странична лента"</string>
     <string name="phone_same_menu">"Синхронизиране на лентата с телевизора"</string>
     <string name="phone_same_menu_on">"Това устройство и телевизорът споделят едни и същи страници, подредба и начална страница."</string>
+    <string name="phone_last_profile_sub">Пропуска избора на профил и отваря последния профил, използван на това устройство. Телевизорът запазва своя избор.</string>
     <string name="phone_same_menu_off">"Това устройство има собствени страници, подредба и начална страница."</string>
     <string name="phone_own_menu_bar">"Първите четири страници са лентата най-долу."</string>
     <string name="phone_menu_about">"Страниците в приложението, редът им и страницата, на която се отваря. Изключена страница е изключена навсякъде."</string>
@@ -982,7 +983,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">Запази настройката ми</string>
     <string name="iptv_settings_setup_sync_not_now">Не сега</string>
     <string name="iptv_settings_setup_sync_saved_title">Имате запазена настройка за Live TV</string>
-    <string name="iptv_settings_setup_sync_saved_body">Този телевизор също има своя настройка. Комбинирането пази плейлистите и програмите и от двете. Използването на запазената настройка заменя това, което е на този телевизор.</string>
+    <string name="iptv_settings_setup_sync_saved_body">Това устройство също има своя настройка. Комбинирането пази плейлистите и програмите и от двете. Използването на запазената настройка заменя това, което е на това устройство.</string>
     <string name="iptv_settings_setup_sync_combine_both">Комбинирай двете</string>
     <string name="iptv_settings_setup_sync_use_saved">Използвай запазената настройка</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1014,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Само в спортния център</string>
     <string name="iptv_settings_sports_only_value">Само в спортния център: %1$s</string>
     <string name="iptv_settings_sports_only_help">Скриване на тези канали от ТВ на живо. Спортният център пак може да ги намира и пуска.</string>
+    <string name="iptv_settings_use_https">Използване на HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Включете, ако адресът на доставчика ви започва с https://</string>
 </resources>

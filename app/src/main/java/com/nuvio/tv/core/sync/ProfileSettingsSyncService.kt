@@ -137,6 +137,7 @@ private val localOnlyPlayerProfileSettingsKeys = setOf(
     "migration_load_control_defaults_retuned_done",
     "migration_load_control_min_buffer_retuned_done",
     "migration_vod_cache_split_done",
+    "migration_quicker_start_done",
     "migration_back_buffer_duration_bumped_done",
     "migration_max_buffer_bumped_done",
     "migration_target_buffer_size_bumped_done",

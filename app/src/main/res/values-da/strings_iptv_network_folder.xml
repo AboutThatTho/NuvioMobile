@@ -13,7 +13,7 @@
     <string name="iptv_network_username">Brugernavn</string>
     <string name="iptv_network_username_hint">Lad stå tomt for gæsteadgang</string>
     <string name="iptv_network_password">Adgangskode</string>
-    <string name="iptv_network_tips">Brug computerens IP-adresse (navne findes ofte ikke). På Windows skal du dele mappen med Læs/skriv for den bruger og sætte netværket til Privat. Er VPN på denne boks slået til, skal dit hjemmenetværk muligvis lukkes igennem.</string>
+    <string name="iptv_network_tips">Brug computerens IP-adresse (navne findes ofte ikke). På Windows skal du dele mappen med Læs/skriv for den bruger og sætte netværket til Privat. Er VPN på denne enhed slået til, skal dit hjemmenetværk muligvis lukkes igennem.</string>
     <string name="iptv_network_test_save">Test og gem</string>
     <string name="iptv_network_save_anyway">Gem alligevel</string>
     <string name="iptv_network_remove">Fjern</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">Søger på dit hjemmenetværk…</string>
     <string name="iptv_network_find_pick">Vælg computeren eller NAS\'en, som optagelser skal gemmes på.</string>
     <string name="iptv_network_find_none">Intet fundet. Tjek, at computeren eller NAS\'en er tændt, på samme netværk og har fildeling slået til, og søg derefter igen. Eller skriv dens adresse.</string>
-    <string name="iptv_network_find_no_network">Dette TV er ikke på et hjemmenetværk (Wi-Fi eller Ethernet), så der er intet at søge på.</string>
-    <string name="iptv_network_find_vpn">VPN på denne boks er slået til, så nogle computere vises muligvis ikke. Er din ikke på listen, så skriv dens adresse i stedet.</string>
+    <string name="iptv_network_find_no_network">Denne enhed er ikke på et hjemmenetværk (Wi-Fi eller Ethernet), så der er intet at søge på.</string>
+    <string name="iptv_network_find_vpn">VPN på denne enhed er slået til, så nogle computere vises muligvis ikke. Er din ikke på listen, så skriv dens adresse i stedet.</string>
     <string name="iptv_network_find_again">Søg igen</string>
     <string name="iptv_network_find_back">Tilbage</string>
     <string name="iptv_network_find_login_subtitle">Log på %1$s.</string>

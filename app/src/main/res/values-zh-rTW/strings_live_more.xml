@@ -21,5 +21,5 @@
     <string name="live_showing_it">正在轉播</string>
     <string name="live_maybe_showing">可能</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_no_picker">這台電視沒有系統檔案選擇器。請試試「在這台電視上」。</string>
+    <string name="music_source_no_picker">此裝置沒有系統檔案選擇器。請試試「在此裝置上」。</string>
 </resources>

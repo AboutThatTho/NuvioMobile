@@ -603,7 +603,7 @@
     <string name="sportsui_not_found_live">"Jūsų kanaluose dar nerasta. Kol šis puslapis atidarytas, tikrinama kas minutę."</string>
     <string name="sportsui_now_prefix">"Dabar: "</string>
     <string name="sportsui_play_in">"Atkrintamosios įžanga"</string>
-    <string name="sportsui_playing_on_tv">"Rodoma šiame televizoriuje"</string>
+    <string name="sportsui_playing_on_tv">"Rodoma šiame įrenginyje"</string>
     <string name="sportsui_postponed_caps">"ATIDĖTA"</string>
     <string name="sportsui_premium_event">"PREMIUM TIESIOGINIS RENGINYS"</string>
     <string name="sportsui_rec">"REC"</string>

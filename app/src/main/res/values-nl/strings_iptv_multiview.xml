@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Deze stream is niet beschikbaar. Probeer een andere zender."</string>
     <string name="iptv_multiview_error_provider_trouble">"De provider heeft problemen. Probeer het later opnieuw."</string>
     <string name="iptv_multiview_error_provider_failed">"De provider kon deze stream niet openen. Probeer het opnieuw."</string>
-    <string name="iptv_multiview_error_decode">"Deze tv kan deze stream niet samen met de andere decoderen. Verwijder een vak of kies een andere zender."</string>
+    <string name="iptv_multiview_error_decode">"Dit apparaat kan deze stream niet samen met de andere decoderen. Verwijder een vak of kies een andere zender."</string>
     <string name="iptv_multiview_error_drm">"Deze beveiligde zender kon niet worden ontgrendeld. Probeer een andere zender."</string>
     <string name="iptv_multiview_error_unreachable">"Kan deze stream niet bereiken. Controleer de verbinding of probeer het opnieuw."</string>
     <string name="iptv_multiview_error_failed">"Deze stream kon niet worden afgespeeld. Probeer het opnieuw of kies een andere zender."</string>
     <string name="iptv_multiview_error_lost">"De verbinding met deze stream is verbroken. Probeer het opnieuw of kies een andere zender."</string>
-    <string name="iptv_multiview_error_start">"Deze tv kon de stream niet starten. Probeer een andere zender."</string>
+    <string name="iptv_multiview_error_start">"Dit apparaat kon de stream niet starten. Probeer een andere zender."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>

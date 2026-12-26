@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"アプリを選択中のホームの背後：テーマカラーの柔らかなグロー。"</string>
     <string name="launcher_settings_background_artwork_desc">"アプリを選択中のホームの背後：そのアプリのアートワークをぼかしたもの。"</string>
     <string name="launcher_settings_background_custom_desc">"アプリを選択中のホームの背後：自分の画像。"</string>
+    <string name="launcher_settings_background_none_desc">"アプリを選択中のホームの背後：無地の背景のみ。"</string>
     <string name="launcher_settings_wallpaper_desc">"テレビのストレージかUSBドライブの画像。"</string>
     <string name="launcher_settings_icon_pack_desc">"アイコンパックのアイコンを全アプリに使います。1つだけ変えるには、そのアプリでOKを長押しします。"</string>
     <string name="launcher_settings_now_playing_card_desc">"ホーム上部のバーの「通知」の横に、再生中のものを再生/一時停止、次へのボタンとともに表示します。"</string>
@@ -409,11 +410,11 @@
     <string name="preflight_item_pairing">スマホのペア設定</string>
     <string name="preflight_pairing_body">%1$s → 開発者向けオプション → ワイヤレスデバッグに進み、「ペア設定コードによるデバイスのペア設定」を選んでください。コードを画面に表示したまま、スマホに入力します。</string>
     <string name="setup_sync_title">設定の同期</string>
-    <string name="setup_sync_working">設定をこのテレビに引き継いでいます…</string>
+    <string name="setup_sync_working">設定をこのデバイスに引き継いでいます…</string>
     <string name="setup_sync_background">同期しながら続ける</string>
     <string name="setup_sync_done">設定が届きました</string>
     <string name="setup_sync_not_done">設定はまだ同期されていません</string>
-    <string name="setup_sync_not_done_body">設定がこのテレビに届いたことを確認できませんでした。テレビのインターネット接続を確認して、もう一度お試しください。</string>
+    <string name="setup_sync_not_done_body">設定がこのデバイスに届いたことを確認できませんでした。デバイスのインターネット接続を確認して、もう一度お試しください。</string>
     <string name="setup_sync_retry">再試行</string>
     <string name="setup_sync_later">後で</string>
     <string name="preflight_ready_body_paired">スマホで設定を完了しています。</string>
@@ -475,7 +476,7 @@
     <string name="camera_add">追加</string>
     <string name="camera_added">追加しました</string>
     <string name="cameras_searching">ネットワークを検索中…</string>
-    <string name="cameras_none_found">応答するカメラがありません。テレビと同じネットワークにあり、カメラのアプリでONVIFがオンか確認して、もう一度検索してください。</string>
+    <string name="cameras_none_found">応答するカメラがありません。デバイスと同じネットワークにあり、カメラのアプリでONVIFがオンか確認して、もう一度検索してください。</string>
     <string name="cameras_search_again">もう一度検索</string>
     <string name="camera_login_sub">カメラのアプリで設定した名前とパスワード。</string>
     <string name="camera_user">ユーザー名</string>
@@ -484,13 +485,13 @@
     <string name="camera_no_stream">カメラは応答しましたが映像がありません。アプリでONVIFとRTSPがオンか確認してください。</string>
     <string name="camera_checking">確認中…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Home Assistantで長期アクセストークンを作成します: プロフィール → セキュリティ → トークンを作成。トークンはこのテレビ内にのみ保存されます。</string>
+    <string name="home_assistant_sub">Home Assistantで長期アクセストークンを作成します: プロフィール → セキュリティ → トークンを作成。トークンはこのデバイス内にのみ保存されます。</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">アクセストークン</string>
     <string name="home_assistant_connect">接続</string>
     <string name="home_assistant_change">アドレスやトークンを変更</string>
     <string name="home_assistant_wrong_token">Home Assistantがそのトークンを受け付けませんでした。</string>
-    <string name="home_assistant_no_answer">Home Assistantから応答がありません。アドレスと、テレビが同じネットワークにあるか確認してください。</string>
+    <string name="home_assistant_no_answer">Home Assistantから応答がありません。アドレスと、デバイスが同じネットワークにあるか確認してください。</string>
     <string name="home_assistant_no_cameras">Home Assistantにはまだカメラがありません。</string>
     <string name="cameras_done">完了</string>
     <string name="camera_phone_title">スマホからカメラを追加</string>

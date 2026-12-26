@@ -603,7 +603,7 @@
     <string name="sportsui_not_found_guides">"目前你频道的节目指南中没有。节目指南白天会更新，请临近开赛时再查看。"</string>
     <string name="sportsui_not_found_live">"在你的频道中还没找到。此页面打开时每分钟会重新检查一次。"</string>
     <string name="sportsui_now_prefix">"现在："</string>
-    <string name="sportsui_playing_on_tv">"正在此电视上播放"</string>
+    <string name="sportsui_playing_on_tv">"正在此设备上播放"</string>
     <string name="sportsui_postponed_caps">"已延期"</string>
     <string name="sportsui_premium_event">"付费直播赛事"</string>
     <string name="sportsui_rec">"录制"</string>

@@ -309,3 +309,6 @@ fun Modifier.mobilePlayerTap(onTap: () -> Unit, onSkip: (forward: Boolean) -> Un
         )
     }
 }
+
+/** The narrowest poster in a phone's grids: three across, or two when posters are wide (Landscape Poster Mode). */
+internal fun phonePosterCell(landscape: Boolean) = if (landscape) 150.dp else 100.dp

@@ -162,6 +162,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
+        com.nuvio.tv.alerts.PhoneAlerts.start(this) // Notifications, on a phone or tablet
         CustomInjection.inject(this)
         com.nuvio.tv.settings.sharing.SharingPolicy.bindAccount(
             { sharingAuth.get().currentUserId.orEmpty() },

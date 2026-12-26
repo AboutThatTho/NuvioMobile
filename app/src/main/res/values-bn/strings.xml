@@ -1880,7 +1880,7 @@
     <string name="auth_qr_manual_instruction">অথবা %1$s-এ যান এবং লিখুন</string>
     <string name="auth_qr_refresh">QR রিফ্রেশ করুন</string>
     <string name="auth_qr_continue_without_account">অ্যাকাউন্ট ছাড়াই চালিয়ে যান</string>
-    <string name="auth_qr_connected">আপনার অ্যাকাউন্ট এই টিভিতে কানেক্ট করা হয়েছে।</string>
+    <string name="auth_qr_connected">আপনার অ্যাকাউন্ট এই ডিভাইসে কানেক্ট করা হয়েছে।</string>
     <string name="auth_qr_synced_data">আপনার সিঙ্ক করা ডেটা</string>
     <string name="auth_qr_generating">QR তৈরি হচ্ছে\u2026</string>
     <string name="auth_qr_unavailable">QR উপলব্ধ নয়। পুনরায় চেষ্টা করতে রিফ্রেশ করুন।</string>
@@ -2938,7 +2938,7 @@
     <string name="sub_font_serif">"সেরিফ"</string>
     <string name="sub_font_mono">"মনোস্পেস"</string>
     <string name="sub_font_import">"ফোন থেকে আনুন"</string>
-    <string name="sub_font_import_desc">"10 MB পর্যন্ত .ttf বা .otf ফন্ট যোগ করুন। আনা ফন্ট এই টিভিতেই থাকে।"</string>
+    <string name="sub_font_import_desc">"10 MB পর্যন্ত .ttf বা .otf ফন্ট যোগ করুন। আনা ফন্ট এই ডিভাইসেই থাকে।"</string>
     <string name="sub_font_import_qr">".ttf বা .otf ফন্ট যোগ করতে ফোন দিয়ে স্ক্যান করুন"</string>
     <string name="sub_font_missing">"এই ডিভাইসে ফন্টটি নেই। ডিফল্ট ফন্ট ব্যবহার হচ্ছে।"</string>
     <string name="sub_font_remove">"%1$s সরান"</string>
@@ -3143,14 +3143,14 @@
     <string name="debrid_stream_min_quality_title">"ন্যূনতম কোয়ালিটি"</string>
     <string name="player_mark_link_not_working">"অচল লিংক হিসেবে চিহ্নিত করুন"</string>
     <string name="player_mark_dead_title">"অচল লিংক হিসেবে চিহ্নিত করবেন?"</string>
-    <string name="player_mark_dead_message">"এই লিংকটি এই টিভিতে অচল হিসেবে চিহ্নিত হবে। এটি সোর্স তালিকা থেকে বাদ যাবে এবং সেরা কোয়ালিটি অটো-প্লে এখন থেকে এটি এড়িয়ে যাবে। এই টিভিতে এটি ফিরিয়ে নেওয়া যাবে না।"</string>
+    <string name="player_mark_dead_message">"এই লিংকটি এই ডিভাইসে অচল হিসেবে চিহ্নিত হবে। এটি সোর্স তালিকা থেকে বাদ যাবে এবং সেরা কোয়ালিটি অটো-প্লে এখন থেকে এটি এড়িয়ে যাবে। এই ডিভাইসে এটি ফিরিয়ে নেওয়া যাবে না।"</string>
     <string name="player_mark_dead_confirm">"অচল চিহ্নিত করুন"</string>
     <string name="dead_link_title">"এই লিংকটি কাজ করছে না"</string>
     <string name="dead_link_body">"টাইটেলটির যা হওয়া উচিত তার চেয়ে ভিডিওটি অনেক ছোট, তাই এটি প্লেসহোল্ডার মনে হচ্ছে। এটি আর বাছা হবে না।"</string>
     <string name="dead_link_play_next_best">"পরের সেরাটি চালান"</string>
     <string name="dead_link_keep_watching">"দেখতে থাকুন"</string>
     <string name="stream_play_best">সেরা সোর্স  ·  %1$s</string>
-    <string name="stream_picked_for_tv">এই টিভির জন্য বাছা হয়েছে: %1$s চালায়</string>
+    <string name="stream_picked_for_tv">এই ডিভাইসের জন্য বাছা হয়েছে: %1$s চালায়</string>
     <string name="stream_picked_speed">%1$s · ইন্টারনেট প্রায় %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">1080p পর্যন্ত</string>
     <string name="stream_picked_and">%1$s ও %2$s</string>

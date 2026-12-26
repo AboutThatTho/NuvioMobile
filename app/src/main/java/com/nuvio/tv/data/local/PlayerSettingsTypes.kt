@@ -223,7 +223,8 @@ data class BufferSettings(
     companion object {
         const val DEFAULT_MIN_BUFFER_MS = 15_000
         const val DEFAULT_MAX_BUFFER_MS = 45_000
-        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 5_000
+        /** Fork: 5 seconds until 1.3.0 beta 2; a stall still waits for more ([DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS]). */
+        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 1_500
         const val DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS = 3_000
         const val DEFAULT_TARGET_BUFFER_SIZE_MB: Int = 50
         const val DEFAULT_BACK_BUFFER_DURATION_MS = 0
@@ -382,6 +383,7 @@ data class PlayerSettings(
     val streamAutoPlayTimeoutSeconds: Int = 10,
     val preloadNextEpisodeSources: Boolean = false,
     val bestMatch: Boolean = true,
+    val loadBeforePlay: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,

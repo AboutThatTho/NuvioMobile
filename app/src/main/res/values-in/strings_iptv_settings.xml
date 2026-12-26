@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Panduan, barisnya di Beranda, dan semua fitur Live TV lainnya mati. Diaktifkan dan dinonaktifkan di Pengaturan → Bilah Samping."</string>
     <string name="iptv_settings_turn_on">"Aktifkan"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Pulihkan salinan sebelumnya?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Penyiapan TV ini diganti dengan salinan yang disimpan sebelum penyimpanan terakhir."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Penyiapan perangkat ini diganti dengan salinan yang disimpan sebelum penyimpanan terakhir."</string>
     <string name="iptv_settings_restore">"Pulihkan"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Hapus penyiapan tersimpan?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Salinan tersimpan dihapus dan TV ini berhenti menyinkronkan. TV ini tetap menyimpan penyiapannya sendiri."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Salinan tersimpan dihapus dan perangkat ini berhenti menyinkronkan. Perangkat ini tetap menyimpan penyiapannya sendiri."</string>
     <string name="iptv_settings_disconnect_google_drive">"Putuskan Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"TV ini berhenti menyinkronkan. Cadangan Anda tetap ada di Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Perangkat ini berhenti menyinkronkan. Cadangan Anda tetap ada di Google Drive."</string>
     <string name="iptv_settings_disconnect">"Putuskan"</string>
     <string name="iptv_settings_playlists_guides">"Playlist &amp; Panduan"</string>
     <string name="iptv_settings_playlists">"Playlist"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"Akun"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Akun Google tempat penyiapan Nuvio disimpan"</string>
     <string name="iptv_settings_connected">"Terhubung"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Hentikan sinkronisasi di TV ini (cadangan tetap ada di Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Hentikan sinkronisasi di perangkat ini (cadangan tetap ada di Drive)"</string>
     <string name="iptv_settings_setup_sync">"Sinkronisasi Penyiapan"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Playlist (termasuk loginnya), panduan, favorit, pilihan Olahraga dan Kalender, serta pengaturan Live TV disimpan dan dijaga sama di setiap perangkat tempat Anda masuk. Setelah aktif, Anda memilih apa saja yang disertakan."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Simpan penyiapan TV ini dan jaga semua perangkat tetap sama"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Simpan penyiapan perangkat ini dan jaga semua perangkat tetap sama"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Menjaga playlist dan pengaturan sama di setiap perangkat tempat Anda masuk."</string>
     <string name="iptv_settings_what_to_sync">"Yang disinkronkan"</string>
     <string name="iptv_settings_sync_now">"Sinkronkan Sekarang"</string>
@@ -751,6 +751,7 @@
     <string name="iptv_side_menu_menu_features">"Bilah Samping"</string>
     <string name="phone_same_menu">"Sinkronkan Bilah Samping dengan TV"</string>
     <string name="phone_same_menu_on">"Perangkat ini dan TV Anda memakai halaman, urutan, dan halaman pembuka yang sama."</string>
+    <string name="phone_last_profile_sub">Lewati pemilihan profil dan buka profil yang terakhir digunakan di perangkat ini. TV Anda tetap memakai pilihannya sendiri.</string>
     <string name="phone_same_menu_off">"Perangkat ini punya halaman, urutan, dan halaman pembuka sendiri."</string>
     <string name="phone_own_menu_bar">"Empat halaman pertama menjadi bilah di bagian bawah."</string>
     <string name="phone_menu_about">"Halaman di aplikasi, urutannya, dan halaman yang pertama dibuka. Halaman yang nonaktif akan nonaktif di mana saja."</string>
@@ -984,7 +985,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Simpan Pengaturanku"</string>
     <string name="iptv_settings_setup_sync_not_now">"Tidak Sekarang"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Kamu punya pengaturan Live TV yang tersimpan"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"TV ini juga punya pengaturannya sendiri. Gabungkan mempertahankan playlist dan panduan dari keduanya. Pakai pengaturan yang tersimpan menggantikan yang ada di TV ini."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Perangkat ini juga punya pengaturannya sendiri. Gabungkan mempertahankan playlist dan panduan dari keduanya. Pakai pengaturan yang tersimpan menggantikan yang ada di perangkat ini."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Gabungkan Keduanya"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Pakai Pengaturan yang Tersimpan"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1016,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Hanya di Pusat Olahraga</string>
     <string name="iptv_settings_sports_only_value">Hanya di Pusat Olahraga: %1$s</string>
     <string name="iptv_settings_sports_only_help">Sembunyikan channel ini dari TV Langsung. Pusat Olahraga tetap bisa menemukan dan memutarnya.</string>
+    <string name="iptv_settings_use_https">Gunakan HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Aktifkan jika alamat penyedia Anda diawali dengan https://</string>
 </resources>

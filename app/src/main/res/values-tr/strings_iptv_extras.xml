@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"Bu TV bu videoyu oynatamadı. Başka bir kaynak deneyin veya MPV'ye geçin."</string>
+    <string name="player_error_decoder_message">"Bu cihaz bu videoyu oynatamadı. Başka bir kaynak deneyin veya MPV'ye geçin."</string>
     <string name="iptv_settings_show_on_profiles">"Profillerde göster"</string>
     <string name="iptv_settings_show_on_profiles_value">"Profillerde göster: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Tümü"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Burada kapatılan profiller %1$s kaynağından kanal, On Demand veya Sports almaz. Listenin kendisi herkes için kalır"</string>
     <string name="iptv_backup_file">"Yedek dosyası"</string>
     <string name="iptv_backup_file_summary">"Kurulumunuzu dosyaya kaydedin veya geri yükleyin"</string>
-    <string name="iptv_backup_file_description">"Live TV kurulumunuzun tek bir .nptv dosyasındaki kopyası: girişleriyle listeler, rehberler, favoriler, gruplar, Sports ve ayarlar. Setup Sync olmadan veya kendi kopyanızı saklamak için kullanışlı."</string>
+    <string name="iptv_backup_file_description">.nptv dosyan oynatma listelerini ve girişlerini, rehberleri, favorileri, grupları ve VPN profillerini; ayrıca başlatıcı, Live TV, Sports, Keşfet, Music, nuTube ve oynatma ayarlarını içerir. Music ve nuTube oturumları, geçmiş ve indirilenler bu cihazda kalır.</string>
     <string name="iptv_backup_with_phone">"Telefonla yedekle veya geri yükle"</string>
     <string name="iptv_backup_with_phone_description">"Dosyayı telefonunuza kaydetmek veya geri göndermek için bir kod tarayın"</string>
-    <string name="iptv_backup_save_on_tv">"Bu TV'ye yedek kaydet"</string>
+    <string name="iptv_backup_save_on_tv">"Bu cihaza yedek kaydet"</string>
     <string name="iptv_backup_save_on_tv_description">"İndirilenler › Nuvio Launcher klasörüne kaydedilir"</string>
-    <string name="iptv_backup_restore_on_tv">"Bu TV'den geri yükle"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Bu TV'de kayıtlı yedekler, en yenisi önce"</string>
-    <string name="iptv_backup_none_on_tv">"Bu TV'de henüz yedek yok. Önce bir tane kaydedin veya telefonunuzu kullanın."</string>
+    <string name="iptv_backup_restore_on_tv">"Bu cihazdan geri yükle"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Bu cihazda kayıtlı yedekler, en yenisi önce"</string>
+    <string name="iptv_backup_none_on_tv">"Bu cihazda henüz yedek yok. Önce bir tane kaydedin veya telefonunuzu kullanın."</string>
     <string name="iptv_backup_saving">"Kaydediliyor…"</string>
     <string name="iptv_backup_saved_to">"%1$s konumuna kaydedildi"</string>
-    <string name="iptv_backup_save_failed">"Yedek bu TV'ye kaydedilemedi. Bunun yerine telefonunuzu deneyin."</string>
+    <string name="iptv_backup_save_failed">"Yedek bu cihaza kaydedilemedi. Bunun yerine telefonunuzu deneyin."</string>
     <string name="iptv_backup_restoring">"Geri yükleniyor…"</string>
     <string name="iptv_backup_restored">"Yedek geri yüklendi. Değişen listeler ve rehberler yükleniyor."</string>
     <string name="iptv_backup_restore_failed">"Bu yedek geri yüklenemedi (içinde liste veya rehber yok)."</string>
     <string name="iptv_backup_restore_confirm_title">"Bu yedek geri yüklensin mi?"</string>
-    <string name="iptv_backup_restore_confirm_message">"%1$s tarihinde %2$s üzerinde kaydedildi. Bu TV'nin Nuvio kurulumunun yerine geçer. Setup Sync açıksa diğer TV'leriniz de değişir."</string>
+    <string name="iptv_backup_restore_confirm_message">"%1$s tarihinde %2$s üzerinde kaydedildi. Bu cihazın Nuvio kurulumunun yerine geçer. Setup Sync açıksa diğer cihazlarınız da değişir."</string>
     <string name="iptv_backup_restore_confirm_button">"Geri yükle"</string>
     <string name="iptv_backup_not_a_backup">"Bu bir Nuvio Launcher yedek dosyası (.nptv) değil."</string>
     <string name="iptv_backup_private_note">"Yedek dosyası liste girişlerinizi içerir. Gizli tutun."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Takımlarının ve liglerinin Sporlarım\'daki satır sırası</string>
     <string name="iptv_sports_your_region">Bölgen</string>
     <string name="iptv_sports_your_region_hint">Tüm Etkinlikler bölgenin liglerini ve takip ettiğin her şeyi gösterir</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (bu TV)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (bu cihaz)</string>
     <string name="iptv_sports_hide_scores_hint">Geriye dönük yayınla veya daha sonra izlerken kullanılır. Maçlar kimin oynadığını ve ne zaman olduğunu gösterir ama skoru göstermez</string>
     <string name="iptv_sports_score_delay">Skor Gecikmesi</string>
     <string name="iptv_sports_score_delay_hint">IPTV canlı maçın gerisinde kalır. Skorlar, maç saatleri, sonuçlar ve skor uyarıları, sen görmeden görünmemeleri için bu kadar bekler</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Bitmiş bir maçın sayfası kısaltılmış maçları listeler: tüm maç, yalnızca aksiyon kalacak şekilde kısaltılmış</string>
     <string name="iptv_sports_data_credit">Skorlar, fikstürler, takım logoları ve renkler ESPN\'in ücretsiz açık akışından gelir. Bazı etkinlik tarihleri sporting-events.org\'dan, güreş fikstürü ve logoları TheSportsDB\'den gelir. Dart, snooker, ragbi ve kapsamadıkları diğer sporlar kendi TV rehberinde bulunur.</string>
     <string name="iptv_sports_your_region_dialog">Bölgen</string>
-    <string name="iptv_sports_region_same_tv">Bu TV ile aynı (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Bu cihaz ile aynı (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Kanal düzeltmelerin unutulsun mu?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Spor, kanalları yeniden kendi başına bulmaya döner. Takımların ve ayarların kalır.</string>
     <string name="iptv_sports_forget_them">Unut</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Bu yayın yok. Başka bir kanal dene.</string>
     <string name="iptv_multiview_provider_trouble">Sağlayıcıda sorun var. Daha sonra tekrar dene.</string>
     <string name="iptv_multiview_provider_cant_open">Sağlayıcı bu yayını açamadı. Tekrar dene.</string>
-    <string name="iptv_multiview_cant_decode">Bu TV bu yayını diğerleriyle birlikte çözemiyor. Bir bölmeyi kaldır veya başka bir kanal seç.</string>
+    <string name="iptv_multiview_cant_decode">Bu cihaz bu yayını diğerleriyle birlikte çözemiyor. Bir bölmeyi kaldır veya başka bir kanal seç.</string>
     <string name="iptv_multiview_protected_locked">Bu korumalı kanalın kilidi açılamadı. Başka bir kanal dene.</string>
     <string name="iptv_multiview_cant_reach">Bu yayına ulaşılamıyor. Bağlantıyı kontrol et veya tekrar dene.</string>
     <string name="iptv_multiview_couldnt_play">Bu yayın oynatılamadı. Yeniden dene veya başka bir kanal seç.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d dk</string>
     <string name="iptv_sports_age_hours">%1$d sa</string>
     <string name="iptv_sports_age_days">%1$d gün</string>
-    <string name="iptv_multiview_couldnt_start">Bu TV bu yayını başlatamadı. Başka bir kanal dene.</string>
+    <string name="iptv_multiview_couldnt_start">Bu cihaz bu yayını başlatamadı. Başka bir kanal dene.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>
     <string name="iptv_sports_region_us">Amerika Birleşik Devletleri</string>

@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"El código ha caducado. Inténtalo de nuevo."</string>
     <string name="iptv_status_google_no_sign_in">"Google no ha devuelto un inicio de sesión. Inténtalo de nuevo."</string>
     <string name="iptv_status_drive_disconnected">"Desconectado. La copia de seguridad permanece en Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Actualizado desde tu otro televisor."</string>
+    <string name="iptv_status_updated_other_tv">"Actualizado desde tu otro dispositivo."</string>
     <string name="iptv_status_timed_out">"tiempo de espera agotado"</string>
     <string name="iptv_status_google_lookup_failed">"no se ha podido resolver la dirección de Google"</string>
     <string name="iptv_status_secure_connection_refused">"conexión segura rechazada"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Demasiados intentos. Espera un minuto e inténtalo de nuevo."</string>
     <string name="iptv_status_google_sign_in_failed">"El inicio de sesión de Google ha fallado (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Actualizado."</string>
-    <string name="iptv_status_sync_deleted">"Se ha eliminado de la nube la configuración guardada de TV en directo. Este televisor conserva su propia configuración."</string>
+    <string name="iptv_status_sync_deleted">"Se ha eliminado de la nube la configuración guardada de TV en directo. Este dispositivo conserva su propia configuración."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Todavía no hay ninguna copia anterior."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Se ha restaurado la copia anterior."</string>
     <string name="iptv_status_sync_saved_unreachable">"No se ha podido acceder a tu configuración guardada. Inténtalo de nuevo."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Se ha restaurado tu configuración de TV en directo."</string>
     <string name="iptv_status_sync_saved">"Tu configuración de TV en directo está guardada."</string>
     <string name="iptv_status_sync_incomplete">"No se ha podido completar la sincronización. Se volverá a intentar."</string>
-    <string name="iptv_status_sync_conflict">"Tu configuración guardada ha cambiado en otro televisor. Inténtalo de nuevo."</string>
+    <string name="iptv_status_sync_conflict">"Tu configuración guardada ha cambiado en otro dispositivo. Inténtalo de nuevo."</string>
     <string name="iptv_status_sync_too_big">"Tu configuración de TV en directo es demasiado grande para guardarla en la nube."</string>
     <string name="iptv_status_sync_unreachable">"No se ha podido conectar con el servicio de sincronización. Se volverá a intentar."</string>
     <string name="iptv_setup_sync_heading">"Sincronización de la configuración"</string>

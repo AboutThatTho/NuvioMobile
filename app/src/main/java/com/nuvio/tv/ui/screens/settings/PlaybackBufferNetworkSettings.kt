@@ -158,7 +158,7 @@ private fun CustomBufferControls(
         title = stringResource(R.string.playback_buffer_initial),
         subtitle = stringResource(R.string.playback_buffer_initial_sub),
         value = buffer.bufferForPlaybackMs / 1000,
-        valueText = "${buffer.bufferForPlaybackMs / 1000}s",
+        valueText = if (buffer.bufferForPlaybackMs % 1000 == 0) "${buffer.bufferForPlaybackMs / 1000}s" else "%.1fs".format(buffer.bufferForPlaybackMs / 1000f),
         minValue = 1,
         maxValue = 60,
         step = 1,

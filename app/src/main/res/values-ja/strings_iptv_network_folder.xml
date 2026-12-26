@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"家庭内ネットワークを検索中…"</string>
     <string name="iptv_network_find_pick">"録画を保存するパソコンか NAS を選んでください。"</string>
     <string name="iptv_network_find_none">"見つかりませんでした。パソコンや NAS の電源が入っていて、同じネットワークにあり、ファイル共有がオンか確認してからもう一度検索してください。またはアドレスを入力してください。"</string>
-    <string name="iptv_network_find_no_network">"このテレビは家庭内ネットワーク（Wi-Fi または有線）に接続されていないため、検索できません。"</string>
+    <string name="iptv_network_find_no_network">"このデバイスは家庭内ネットワーク（Wi-Fi または有線）に接続されていないため、検索できません。"</string>
     <string name="iptv_network_find_vpn">"この端末の VPN がオンのため、表示されないパソコンがあるかもしれません。見つからない場合はアドレスを入力してください。"</string>
     <string name="iptv_network_find_again">"もう一度検索"</string>
     <string name="iptv_network_find_back">"戻る"</string>

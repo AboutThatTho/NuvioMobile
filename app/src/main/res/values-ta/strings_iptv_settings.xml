@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"வழிகாட்டி, முகப்பில் அதன் வரிசை மற்றும் Live TV இன் மற்ற அனைத்தும் முடக்கப்பட்டுள்ளது. இது அமைப்புகள் → பக்கப்பட்டியில் இயக்கப்பட்டு முடக்கப்படுகிறது."</string>
     <string name="iptv_settings_turn_on">"இயக்கவும்"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"முந்தைய நகலை மீட்டமைக்கவா?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"இந்த TV இன் அமைப்பு கடைசி சேமிப்புக்கு முன் சேமிக்கப்பட்ட நகலால் மாற்றப்படுகிறது."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"இந்த சாதனத்தின் அமைப்பு கடைசி சேமிப்புக்கு முன் சேமிக்கப்பட்ட நகலால் மாற்றப்படுகிறது."</string>
     <string name="iptv_settings_restore">"மீட்டமை"</string>
     <string name="iptv_settings_delete_the_saved_setup">"சேமிக்கப்பட்ட அமைப்பை நீக்கவா?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"சேமிக்கப்பட்ட நகல் நீக்கப்படுகிறது மற்றும் இந்த TV ஒத்திசைப்பதை நிறுத்துகிறது. இந்த TV அதன் சொந்த அமைப்பை வைத்திருக்கிறது."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"சேமிக்கப்பட்ட நகல் நீக்கப்படுகிறது மற்றும் இந்த சாதனம் ஒத்திசைப்பதை நிறுத்துகிறது. இந்த சாதனம் அதன் சொந்த அமைப்பை வைத்திருக்கிறது."</string>
     <string name="iptv_settings_disconnect_google_drive">"Google Drive ஐ துண்டிக்கவா?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"இந்த TV ஒத்திசைப்பதை நிறுத்துகிறது. உங்கள் காப்பு உங்கள் Google Drive இல் இருக்கும்."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"இந்த சாதனம் ஒத்திசைப்பதை நிறுத்துகிறது. உங்கள் காப்பு உங்கள் Google Drive இல் இருக்கும்."</string>
     <string name="iptv_settings_disconnect">"துண்டி"</string>
     <string name="iptv_settings_playlists_guides">"பிளேலிஸ்ட்கள் &amp; வழிகாட்டிகள்"</string>
     <string name="iptv_settings_playlists">"பிளேலிஸ்ட்கள்"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"கணக்கு"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"உங்கள் Live TV அமைப்பு சேமிக்கப்படும் Google கணக்கு"</string>
     <string name="iptv_settings_connected">"இணைக்கப்பட்டது"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"இந்த TV-இல் ஒத்திசைவதை நிறுத்தவும் (உங்கள் காப்புப்பிரதி Drive-இல் இருக்கும்)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"இந்த சாதனத்தில் ஒத்திசைவதை நிறுத்தவும் (உங்கள் காப்புப்பிரதி Drive-இல் இருக்கும்)"</string>
     <string name="iptv_settings_setup_sync">"அமைப்பு ஒத்திசைவு"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"உங்கள் பிளேலிஸ்ட்கள் (அவற்றின் உள்நுழைவுகள் உட்பட), வழிகாட்டிகள், பிடித்தவை, விளையாட்டு மற்றும் காலண்டர் தேர்வுகள் மற்றும் Live TV அமைப்புகள் சேமிக்கப்பட்டு, நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் ஒரே மாதிரியாக வைக்கப்படும். அது இயக்கப்பட்டவுடன், என்ன சேர்க்கப்படும் என்பதை நீங்கள் தேர்ந்தெடுக்கிறீர்கள்."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"இந்த TV-இன் அமைப்பைச் சேமித்து ஒவ்வொரு சாதனத்தையும் ஒரே மாதிரியாக வைக்கவும்"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"இந்த சாதனத்தின் அமைப்பைச் சேமித்து ஒவ்வொரு சாதனத்தையும் ஒரே மாதிரியாக வைக்கவும்"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் உங்கள் பிளேலிஸ்ட்களையும் அமைப்புகளையும் ஒரே மாதிரியாக வைத்திருக்கிறது."</string>
     <string name="iptv_settings_what_to_sync">"எதை ஒத்திசைக்க வேண்டும்"</string>
     <string name="iptv_settings_sync_now">"இப்போது ஒத்திசைக்கவும்"</string>
@@ -749,6 +749,7 @@
     <string name="iptv_side_menu_menu_features">"பக்கப்பட்டி"</string>
     <string name="phone_same_menu">"பக்கப்பட்டியை டிவியுடன் ஒத்திசை"</string>
     <string name="phone_same_menu_on">"இந்தச் சாதனமும் உங்கள் டிவியும் ஒரே பக்கங்கள், வரிசை, தொடக்கப் பக்கத்தைப் பகிர்கின்றன."</string>
+    <string name="phone_last_profile_sub">சுயவிவரத் தேர்வைத் தவிர்த்து, இந்தச் சாதனத்தில் கடைசியாகப் பயன்படுத்திய சுயவிவரத்தைத் திறக்கும். உங்கள் டிவியின் சொந்தத் தேர்வு மாறாது.</string>
     <string name="phone_same_menu_off">"இந்தச் சாதனத்திற்குச் சொந்தப் பக்கங்கள், வரிசை, தொடக்கப் பக்கம் உள்ளன."</string>
     <string name="phone_own_menu_bar">"முதல் நான்கு பக்கங்கள் அடிப்பட்டியில் இருக்கும்."</string>
     <string name="phone_menu_about">"ஆப்பில் உள்ள பக்கங்கள், அவற்றின் வரிசை, ஆப் திறக்கும் பக்கம். முடக்கப்பட்ட பக்கம் எல்லா இடங்களிலும் முடக்கப்பட்டிருக்கும்."</string>
@@ -982,7 +983,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">என் அமைப்பைச் சேமிக்கவும்</string>
     <string name="iptv_settings_setup_sync_not_now">இப்போது இல்லை</string>
     <string name="iptv_settings_setup_sync_saved_title">உங்களிடம் சேமிக்கப்பட்ட Live TV அமைப்பு உள்ளது</string>
-    <string name="iptv_settings_setup_sync_saved_body">இந்த டிவிக்கும் அதன் சொந்த அமைப்பு உள்ளது. இணைப்பது இரண்டிலிருந்தும் பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகளை வைத்திருக்கும். சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்துவது இந்த டிவியில் உள்ளதை மாற்றும்.</string>
+    <string name="iptv_settings_setup_sync_saved_body">இந்த சாதனத்திற்கும் அதன் சொந்த அமைப்பு உள்ளது. இணைப்பது இரண்டிலிருந்தும் பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகளை வைத்திருக்கும். சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்துவது இந்த சாதனத்தில் உள்ளதை மாற்றும்.</string>
     <string name="iptv_settings_setup_sync_combine_both">இரண்டையும் இணைக்கவும்</string>
     <string name="iptv_settings_setup_sync_use_saved">சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்தவும்</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1014,4 +1015,6 @@
     <string name="iptv_settings_sports_only">விளையாட்டு மையத்தில் மட்டும்</string>
     <string name="iptv_settings_sports_only_value">விளையாட்டு மையத்தில் மட்டும்: %1$s</string>
     <string name="iptv_settings_sports_only_help">இந்தச் சேனல்களை நேரலை டிவியில் மறை. விளையாட்டு மையம் இன்னும் கண்டு இயக்கும்.</string>
+    <string name="iptv_settings_use_https">HTTPS பயன்படுத்து</string>
+    <string name="iptv_settings_use_https_sub">உங்கள் வழங்குநரின் முகவரி https:// என்று தொடங்கினால் இயக்கவும்</string>
 </resources>

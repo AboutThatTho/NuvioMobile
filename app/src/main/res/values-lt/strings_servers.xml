@@ -63,7 +63,7 @@
     <string name="silo_profile_kids">"Vaikams"</string>
     <string name="servers_failure_remote_playback">"Plex leidžia atkurti iš šio serverio ne namų tinkle tik su Plex Pass arba Remote Watch Pass."</string>
     <string name="plex_add_description">"Prisijunkite su kodu adresu plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Susiekite šį televizorių su Plex paskyra. Plex slaptažodis čia niekada neįvedamas."</string>
+    <string name="plex_sign_in_subtitle">"Susiekite šį įrenginį su Plex paskyra. Plex slaptažodis čia niekada neįvedamas."</string>
     <string name="servers_code_starting">"Gaunamas kodas…"</string>
     <string name="plex_code_instructions">"Telefone ar kompiuteryje atidarykite %1$s, prisijunkite prie Plex ir įveskite šį kodą."</string>
     <string name="plex_code_waiting">"Laukiama, kol bus įvestas kodas…"</string>
@@ -81,7 +81,7 @@
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_offline">"Nepasiekiamas"</string>
     <string name="plex_reach_relay_detail">"Plex Relay riboja vaizdo kokybę"</string>
-    <string name="plex_reach_offline_detail">"Nepasiekiamas iš šio televizoriaus"</string>
+    <string name="plex_reach_offline_detail">"Nepasiekiamas iš šio įrenginio"</string>
     <string name="plex_users_title">"Pasirinkite Plex Home naudotoją"</string>
     <string name="plex_users_subtitle">"Kas žiūri serveryje %1$s?"</string>
     <string name="plex_user_admin">"Administratorius"</string>
@@ -94,7 +94,7 @@
     <string name="silo_address_subtitle">"Įveskite adresą, kuriuo Silo atidarote naršyklėje."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Ieškoma Silo…"</string>
-    <string name="silo_code_subtitle">"Patvirtinkite šį televizorių serveryje %1$s iš telefono ar kompiuterio."</string>
+    <string name="silo_code_subtitle">"Patvirtinkite šį įrenginį serveryje %1$s iš telefono ar kompiuterio."</string>
     <string name="silo_code_instructions">"Nuskaitykite kodą arba atidarykite šį adresą prisijungusiame įrenginyje ir įveskite kodą."</string>
     <string name="silo_code_denied">"Šis prisijungimas atmestas."</string>
     <string name="silo_code_unavailable">"Šis serveris nesiūlo prisijungimo su kodu."</string>

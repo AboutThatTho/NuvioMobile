@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"This stream is unavailable. Try another channel."</string>
     <string name="iptv_multiview_error_provider_trouble">"The provider is having trouble. Try again later."</string>
     <string name="iptv_multiview_error_provider_failed">"The provider couldn\'t open this stream. Try again."</string>
-    <string name="iptv_multiview_error_decode">"This TV can\'t decode this stream alongside the others. Remove a pane or choose another channel."</string>
+    <string name="iptv_multiview_error_decode">"This device can\'t decode this stream alongside the others. Remove a pane or choose another channel."</string>
     <string name="iptv_multiview_error_drm">"This protected channel couldn\'t be unlocked. Try another channel."</string>
     <string name="iptv_multiview_error_unreachable">"Can\'t reach this stream. Check the connection or try again."</string>
     <string name="iptv_multiview_error_failed">"This stream couldn\'t play. Retry or choose another channel."</string>
     <string name="iptv_multiview_error_lost">"Lost the connection to this stream. Retry or choose another channel."</string>
-    <string name="iptv_multiview_error_start">"This TV couldn\'t start this stream. Try another channel."</string>
+    <string name="iptv_multiview_error_start">"This device couldn\'t start this stream. Try another channel."</string>
     <string name="iptv_multiview_queue_full">"Multiview already has %1$d channels. Open Multiview to change them."</string>
     <string name="iptv_multiview_queue_already">"Already in Multiview (%1$d of %2$d)."</string>
     <string name="iptv_multiview_queue_added">"Added to Multiview (%1$d of %2$d). Open Multiview from the guide\'s top row."</string>

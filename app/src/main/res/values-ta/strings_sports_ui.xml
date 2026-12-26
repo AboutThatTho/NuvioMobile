@@ -603,7 +603,7 @@
     <string name="sportsui_not_found_guides">"தற்போது உங்கள் சேனல்களின் வழிகாட்டிகளில் இல்லை. வழிகாட்டிகள் நாள் முழுதும் புதுப்பிக்கப்படும்; தொடக்கம் நெருங்கும்போது மீண்டும் பாருங்கள்."</string>
     <string name="sportsui_not_found_live">"உங்கள் சேனல்களில் இன்னும் கிடைக்கவில்லை. இப்பக்கம் திறந்திருக்கும்போது ஒவ்வொரு நிமிடமும் மீண்டும் சோதிக்கப்படும்."</string>
     <string name="sportsui_now_prefix">"இப்போது: "</string>
-    <string name="sportsui_playing_on_tv">"இந்த TV இல் ஓடுகிறது"</string>
+    <string name="sportsui_playing_on_tv">"இந்த சாதனத்தில் ஓடுகிறது"</string>
     <string name="sportsui_postponed_caps">"ஒத்திவைப்பு"</string>
     <string name="sportsui_premium_event">"PREMIUM நேரலை நிகழ்வு"</string>
     <string name="sportsui_rec">"REC"</string>

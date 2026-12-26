@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Průvodce, jeho řada na Domů a vše ostatní z Live TV je vypnuté. Zapíná a vypíná se v Nastavení → Boční panel."</string>
     <string name="iptv_settings_turn_on">"Zapnout"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Obnovit dřívější kopii?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Nastavení této TV se nahradí kopií uloženou před posledním uložením."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Nastavení tohoto zařízení se nahradí kopií uloženou před posledním uložením."</string>
     <string name="iptv_settings_restore">"Obnovit"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Smazat uložené nastavení?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Uložená kopie se smaže a tato TV přestane synchronizovat. Tato TV si ponechá své nastavení."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Uložená kopie se smaže a toto zařízení přestane synchronizovat. Toto zařízení si ponechá své nastavení."</string>
     <string name="iptv_settings_disconnect_google_drive">"Odpojit Disk Google?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Tato TV přestane synchronizovat. Záloha zůstane na vašem Disku Google."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Toto zařízení přestane synchronizovat. Záloha zůstane na vašem Disku Google."</string>
     <string name="iptv_settings_disconnect">"Odpojit"</string>
     <string name="iptv_settings_playlists_guides">"Playlisty a průvodci"</string>
     <string name="iptv_settings_playlists">"Playlisty"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"Účet"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Účet Google, kam se ukládá nastavení Nuvio"</string>
     <string name="iptv_settings_connected">"Připojeno"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Přestat synchronizovat na této TV (záloha zůstane na Disku)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Přestat synchronizovat na tomto zařízení (záloha zůstane na Disku)"</string>
     <string name="iptv_settings_setup_sync">"Synchronizace nastavení"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vaše playlisty (včetně přihlášení), průvodci, oblíbené, volby Sportu a Kalendáře a nastavení Live TV se ukládají a udržují stejné na každém zařízení, kde se přihlásíte. Po zapnutí si vyberete, co se zahrne."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Uložit nastavení této TV a udržovat všechna zařízení stejná"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Uložit nastavení tohoto zařízení a udržovat všechna zařízení stejná"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Udržuje vaše playlisty a nastavení stejné na každém zařízení, kde se přihlásíte."</string>
     <string name="iptv_settings_what_to_sync">"Co synchronizovat"</string>
     <string name="iptv_settings_sync_now">"Synchronizovat teď"</string>
@@ -754,6 +754,7 @@
     <string name="iptv_side_menu_menu_features">"Boční panel"</string>
     <string name="phone_same_menu">"Synchronizovat boční panel s televizí"</string>
     <string name="phone_same_menu_on">"Toto zařízení a televize sdílejí stejné stránky, pořadí i úvodní stránku."</string>
+    <string name="phone_last_profile_sub">Přeskočí výběr profilu a otevře poslední profil použitý na tomto zařízení. Televize si ponechá vlastní volbu.</string>
     <string name="phone_same_menu_off">"Toto zařízení má vlastní stránky, pořadí a úvodní stránku."</string>
     <string name="phone_own_menu_bar">"První čtyři stránky tvoří lištu dole."</string>
     <string name="phone_menu_about">"Stránky v aplikaci, jejich pořadí a stránka, na které se otevře. Vypnutá stránka je vypnutá všude."</string>
@@ -987,7 +988,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Uložit mé nastavení"</string>
     <string name="iptv_settings_setup_sync_not_now">"Teď ne"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Máte uložené nastavení Live TV"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Tato TV má také vlastní nastavení. Sloučení zachová playlisty a průvodce z obou. Použití uloženého nastavení nahradí to, co je na této TV."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Toto zařízení má také vlastní nastavení. Sloučení zachová playlisty a průvodce z obou. Použití uloženého nastavení nahradí to, co je na tomto zařízení."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Sloučit obojí"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Použít uložené nastavení"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1019,4 +1020,6 @@
     <string name="iptv_settings_sports_only">Jen ve sportovním centru</string>
     <string name="iptv_settings_sports_only_value">Jen ve sportovním centru: %1$s</string>
     <string name="iptv_settings_sports_only_help">Skrýt tyto kanály z živé TV. Sportovní centrum je stále najde a přehraje.</string>
+    <string name="iptv_settings_use_https">Použít HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Zapněte, pokud adresa vašeho poskytovatele začíná na https://</string>
 </resources>

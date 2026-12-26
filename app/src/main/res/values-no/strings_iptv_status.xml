@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Koden utløp. Prøv igjen."</string>
     <string name="iptv_status_google_no_sign_in">"Google returnerte ingen innlogging. Prøv igjen."</string>
     <string name="iptv_status_drive_disconnected">"Frakoblet. Sikkerhetskopien din blir i Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Oppdatert fra den andre TV-en din."</string>
+    <string name="iptv_status_updated_other_tv">"Oppdatert fra den andre enheten din."</string>
     <string name="iptv_status_timed_out">"tidsavbrudd"</string>
     <string name="iptv_status_google_lookup_failed">"kunne ikke slå opp Googles adresse"</string>
     <string name="iptv_status_secure_connection_refused">"sikker tilkobling avvist"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"For mange forsøk. Vent et minutt og prøv igjen."</string>
     <string name="iptv_status_google_sign_in_failed">"Google-innlogging mislyktes (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Oppdatert."</string>
-    <string name="iptv_status_sync_deleted">"Slettet ditt lagrede Live TV-oppsett fra skyen. Denne TV-en beholder sitt eget oppsett."</string>
+    <string name="iptv_status_sync_deleted">"Slettet ditt lagrede Live TV-oppsett fra skyen. Denne enheten beholder sitt eget oppsett."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Det finnes ingen tidligere kopi ennå."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Gjenopprettet den tidligere kopien."</string>
     <string name="iptv_status_sync_saved_unreachable">"Kunne ikke nå det lagrede oppsettet ditt. Prøv igjen."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Gjenopprettet Live TV-oppsettet ditt."</string>
     <string name="iptv_status_sync_saved">"Live TV-oppsettet ditt er lagret."</string>
     <string name="iptv_status_sync_incomplete">"Kunne ikke fullføre synkroniseringen. Prøver igjen."</string>
-    <string name="iptv_status_sync_conflict">"Det lagrede oppsettet ditt endret seg på en annen TV. Prøv igjen."</string>
+    <string name="iptv_status_sync_conflict">"Det lagrede oppsettet ditt endret seg på en annen enhet. Prøv igjen."</string>
     <string name="iptv_status_sync_too_big">"Live TV-oppsettet ditt er for stort til å lagres i skyen."</string>
     <string name="iptv_status_sync_unreachable">"Kunne ikke nå synkroniseringen. Prøver igjen."</string>
     <string name="iptv_setup_sync_heading">"Synkronisering av oppsett"</string>

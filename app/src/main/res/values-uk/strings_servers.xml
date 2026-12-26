@@ -67,7 +67,7 @@
     <string name="library_servers_empty_message">"Виберіть бібліотеки в Налаштуваннях: «Вміст і пошук» → «Медіасервери»."</string>
     <string name="library_server_load_failed">"Не вдалося завантажити %1$s"</string>
     <string name="plex_add_description">"Увійдіть за кодом на plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Прив’яжіть телевізор до облікового запису Plex. Пароль Plex тут не вводиться."</string>
+    <string name="plex_sign_in_subtitle">"Прив’яжіть пристрій до облікового запису Plex. Пароль Plex тут не вводиться."</string>
     <string name="servers_code_starting">"Отримання коду…"</string>
     <string name="plex_code_instructions">"На телефоні чи комп’ютері відкрийте %1$s, увійдіть у Plex і введіть цей код."</string>
     <string name="plex_code_waiting">"Очікуємо введення коду…"</string>
@@ -84,7 +84,7 @@
     <string name="plex_reach_remote">"Інтернет"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay обмежує якість відео"</string>
-    <string name="plex_reach_offline_detail">"Недоступний із цього TV"</string>
+    <string name="plex_reach_offline_detail">"Недоступний із цього пристрою"</string>
     <string name="plex_users_title">"Виберіть користувача Plex Home"</string>
     <string name="plex_users_subtitle">"Хто дивиться на %1$s?"</string>
     <string name="plex_user_admin">"Адмін"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"Введіть адресу, за якою відкриваєте Silo в браузері."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Пошук Silo…"</string>
-    <string name="silo_code_subtitle">"Схваліть цей TV на %1$s з телефона чи комп’ютера."</string>
+    <string name="silo_code_subtitle">"Схваліть цей пристрій на %1$s з телефона чи комп’ютера."</string>
     <string name="silo_code_instructions">"Скануйте код або відкрийте адресу на пристрої, де ви ввійшли, і введіть код."</string>
     <string name="silo_code_denied">"Вхід відхилено."</string>
     <string name="silo_code_unavailable">"Сервер не пропонує вхід за кодом."</string>

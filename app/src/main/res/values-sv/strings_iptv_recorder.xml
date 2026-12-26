@@ -29,7 +29,7 @@
     <string name="iptv_recorder_already_set">"\"%1$s\" är redan inställt för inspelning"</string>
     <string name="iptv_recorder_series_new">"Spelar in nya avsnitt av \"%1$s\" på %2$s"</string>
     <string name="iptv_recorder_series_every">"Spelar in varje \"%1$s\" på %2$s"</string>
-    <string name="iptv_recorder_missed_off">"\"%1$s\" missades (boxen var av eller i viloläge)"</string>
+    <string name="iptv_recorder_missed_off">"\"%1$s\" missades (enheten var av eller i viloläge)"</string>
     <string name="iptv_recorder_missed">"\"%1$s\" missades"</string>
     <string name="iptv_recorder_lost_portal">"\"%1$s\" kunde inte sparas: portalens identitet har ändrats"</string>
     <string name="iptv_recorder_lost_archive">"\"%1$s\" kunde inte sparas: portalens arkiv-id är inte tillgängligt"</string>

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">下載資料夾</string>
     <string name="iptv_od_dl_folder_hint">選擇新電影和影集的儲存位置。</string>
     <string name="iptv_od_choose_folder">選擇資料夾</string>
-    <string name="iptv_od_use_browse">請在此電視上使用「瀏覽磁碟」。</string>
-    <string name="iptv_od_no_picker">此電視沒有資料夾選擇器。</string>
+    <string name="iptv_od_use_browse">請在此裝置上使用「瀏覽磁碟」。</string>
+    <string name="iptv_od_no_picker">此裝置沒有資料夾選擇器。</string>
     <string name="iptv_od_browse_drives">瀏覽磁碟</string>
     <string name="iptv_od_browse_drives_hint">內部儲存空間、SD 卡或 USB 磁碟</string>
-    <string name="iptv_od_no_file_settings">此電視未開啟檔案存取設定。</string>
+    <string name="iptv_od_no_file_settings">此裝置未開啟檔案存取設定。</string>
     <string name="iptv_od_err_choose_episode">請選擇要下載的一集。</string>
     <string name="iptv_od_err_episode_playlist">請從此播放清單中選擇一集。</string>
     <string name="iptv_od_err_choose_folder">請先選擇下載資料夾。</string>

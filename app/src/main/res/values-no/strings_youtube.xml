@@ -62,13 +62,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Koble til en YouTube-konto for abonnementer, spillelister og logg. Musikk bruker samme konto."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Godkjenn påloggingen på telefonen eller datamaskinen for å fullføre"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Kobler fra kontoen bare på denne TV-en"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Kobler fra kontoen bare på denne enheten"</string>
     <string name="nutube_settings_thumbnail_previews">"Forhåndsvisning ved utheving"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Et kort klipp spilles på kortet du stopper på"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Undertekster på som standard"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Slår på undertekstspråket ditt når en video har det"</string>
     <string name="nutube_settings_content_region">"Land for videoer"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Bestemmer landet for fanene Nyheter og Direkte. Automatisk bruker TV-ens region."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Bestemmer landet for fanene Nyheter og Direkte. Automatisk bruker enhetens region."</string>
     <string name="nutube_settings_autoplay_next_video">"Fortsett avspilling"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Når en video er slutt, går det videre til neste (eller en foreslått)"</string>
     <string name="nutube_settings_device_compatibility">"Avspillingskompatibilitet"</string>
@@ -210,6 +210,15 @@
     <string name="nutube_save_to_playlist">"Lagre i en spilleliste"</string>
     <string name="nutube_block_channel">"Aldri vis denne kanalen"</string>
     <string name="nutube_not_interested">"Ikke interessert"</string>
+    <string name="nutube_remove_from_history">Fjern fra seerhistorikken</string>
+    <string name="nutube_history_not_removed">YouTube fjernet den ikke. Prøv igjen om litt.</string>
+    <string name="nutube_when_it_ends">Når den er ferdig</string>
+    <string name="nutube_you">Du</string>
+    <string name="nutube_watch_later">Se senere</string>
+    <string name="nutube_liked_videos">Videoer du liker</string>
+    <string name="nutube_new_videos">Nye videoer</string>
+    <string name="nutube_phone_previews">Forhåndsvisning ved rulling</string>
+    <string name="nutube_phone_previews_sub">Videoen på skjermen spilles av uten lyd. Aldri med mobildata.</string>
     <string name="nutube_playlist_tag">"SPILLELISTE"</string>
     <string name="nutube_code_hint">"Du får en kode du skriver inn på %1$s."</string>
     <string name="nutube_scan_code_hint">"Skann med telefonen, eller gå til %1$s og skriv inn koden:"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_skip_prompt">"Hoppe over %1$s?"</string>
     <string name="nutube_press_ok">"Trykk OK"</string>
     <string name="nutube_label_background_audio">Spill av lyd i bakgrunnen</string>
+    <string name="nutube_more_replies">Flere svar</string>
+    <string name="nutube_hide_replies">Skjul svar</string>
+    <string name="nutube_comment_reply">Svar</string>
+    <string name="nutube_comment_replying">Svarer %1$s</string>
+    <string name="nutube_comment_write">Kommentar…</string>
+    <string name="nutube_comment_send">Publiser</string>
+    <string name="nutube_comment_copy">Kopier tekst</string>
+    <string name="nutube_comment_posted">Kommentaren er publisert.</string>
+    <string name="nutube_comment_post_failed">YouTube bekreftet ikke kommentaren. Prøv igjen.</string>
+    <string name="nutube_tab_posts">Innlegg</string>
+    <string name="nutube_channel_verified">Bekreftet</string>
 </resources>

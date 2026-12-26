@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"הטלוויזיה הזו לא הצליחה לנגן את הסרטון. נסו מקור אחר או עברו ל-MPV."</string>
+    <string name="player_error_decoder_message">"המכשיר הזה לא הצליח לנגן את הסרטון. נסו מקור אחר או עברו ל-MPV."</string>
     <string name="iptv_settings_show_on_profiles">"הצגה בפרופילים"</string>
     <string name="iptv_settings_show_on_profiles_value">"הצגה בפרופילים: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"הכול"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"פרופילים שכובו כאן לא יקבלו ערוצים, On Demand או Sports מ-%1$s. הפלייליסט עצמו נשאר לכולם"</string>
     <string name="iptv_backup_file">"קובץ גיבוי"</string>
     <string name="iptv_backup_file_summary">"שמרו את ההגדרות בקובץ או שחזרו קובץ"</string>
-    <string name="iptv_backup_file_description">"עותק של הגדרות Live TV בקובץ ‎.nptv אחד: פלייליסטים עם פרטי הכניסה, מדריכים, מועדפים, קבוצות, Sports והגדרות. שימושי בלי Setup Sync או כעותק משלכם."</string>
+    <string name="iptv_backup_file_description">קובץ ה-nptv. מכיל את הפלייליסטים ופרטי הכניסה שלהם, מדריכים, מועדפים, קבוצות ופרופילי VPN, וגם את ההגדרות של מסך הבית, Live TV, ‏Sports, גילוי, Music, ‏nuTube והניגון. הכניסות ל-Music ול-nuTube, ההיסטוריה וההורדות נשארות במכשיר הזה.</string>
     <string name="iptv_backup_with_phone">"גיבוי או שחזור עם הטלפון"</string>
     <string name="iptv_backup_with_phone_description">"סרקו קוד כדי לשמור את הקובץ בטלפון או לשלוח קובץ בחזרה"</string>
-    <string name="iptv_backup_save_on_tv">"שמירת גיבוי בטלוויזיה הזו"</string>
+    <string name="iptv_backup_save_on_tv">"שמירת גיבוי במכשיר הזה"</string>
     <string name="iptv_backup_save_on_tv_description">"נשמר בהורדות › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"שחזור מהטלוויזיה הזו"</string>
-    <string name="iptv_backup_restore_on_tv_description">"גיבויים שנשמרו בטלוויזיה הזו, החדש ביותר קודם"</string>
-    <string name="iptv_backup_none_on_tv">"אין עדיין גיבויים בטלוויזיה הזו. שמרו גיבוי קודם או השתמשו בטלפון."</string>
+    <string name="iptv_backup_restore_on_tv">"שחזור מהמכשיר הזה"</string>
+    <string name="iptv_backup_restore_on_tv_description">"גיבויים שנשמרו במכשיר הזה, החדש ביותר קודם"</string>
+    <string name="iptv_backup_none_on_tv">"אין עדיין גיבויים במכשיר הזה. שמרו גיבוי קודם או השתמשו בטלפון."</string>
     <string name="iptv_backup_saving">"שומר…"</string>
     <string name="iptv_backup_saved_to">"נשמר ב-%1$s"</string>
-    <string name="iptv_backup_save_failed">"לא ניתן היה לשמור את הגיבוי בטלוויזיה הזו. נסו עם הטלפון."</string>
+    <string name="iptv_backup_save_failed">"לא ניתן היה לשמור את הגיבוי במכשיר הזה. נסו עם הטלפון."</string>
     <string name="iptv_backup_restoring">"משחזר…"</string>
     <string name="iptv_backup_restored">"הגיבוי שוחזר. פלייליסטים ומדריכים שהשתנו נטענים."</string>
     <string name="iptv_backup_restore_failed">"לא ניתן היה לשחזר את הגיבוי (אין בו פלייליסטים או מדריכים)."</string>
     <string name="iptv_backup_restore_confirm_title">"לשחזר את הגיבוי הזה?"</string>
-    <string name="iptv_backup_restore_confirm_message">"נשמר ב-%1$s במכשיר %2$s. הוא יחליף את הגדרות Nuvio בטלוויזיה הזו. כש-Setup Sync פועל, גם הטלוויזיות האחרות ישתנו."</string>
+    <string name="iptv_backup_restore_confirm_message">"נשמר ב-%1$s במכשיר %2$s. הוא יחליף את הגדרות Nuvio במכשיר הזה. כש-Setup Sync פועל, גם המכשירים האחרים ישתנו."</string>
     <string name="iptv_backup_restore_confirm_button">"שחזור"</string>
     <string name="iptv_backup_not_a_backup">"זה לא קובץ גיבוי של Nuvio Launcher ‏(‎.nptv)."</string>
     <string name="iptv_backup_private_note">"קובץ הגיבוי מכיל את פרטי הכניסה לפלייליסטים. שמרו אותו בפרטיות."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">הסדר של שורות הקבוצות והליגות שלכם בספורט שלי</string>
     <string name="iptv_sports_your_region">האזור שלכם</string>
     <string name="iptv_sports_your_region_hint">כל האירועים מציג את הליגות של האזור שלכם, פלוס כל מה שאתם עוקבים אחריו</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (הטלוויזיה הזו)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (המכשיר הזה)</string>
     <string name="iptv_sports_hide_scores_hint">למקרה שאתם צופים בצפייה חוזרת או מאוחר יותר. משחקים מציגים מי משחק ומתי, אבל לא את התוצאה</string>
     <string name="iptv_sports_score_delay">השהיית תוצאות</string>
     <string name="iptv_sports_score_delay_hint">IPTV מפגר אחרי המשחק בשידור חי. תוצאות, שעוני משחק, סיכומים והתראות ניקוד ממתינים זמן זה כדי לא להופיע לפני שתראו אותם</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">דף של משחק שהסתיים מציג משחקים מקוצרים: המשחק המלא מקוצר לאקשן בלבד</string>
     <string name="iptv_sports_data_credit">תוצאות, לוחות זמנים, לוגואים וצבעים של קבוצות מגיעים מהפיד הציבורי החינמי של ESPN. חלק מתאריכי האירועים מגיעים מ-sporting-events.org, ולוח הזמנים והלוגואים של ההיאבקות מ-TheSportsDB. דארטס, סנוקר, רוגבי וענפי ספורט אחרים שהם לא מכסים נמצאים במדריך הטלוויזיה שלכם.</string>
     <string name="iptv_sports_your_region_dialog">האזור שלכם</string>
-    <string name="iptv_sports_region_same_tv">כמו בטלוויזיה הזו (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">כמו במכשיר הזה (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">לשכוח את תיקוני הערוצים?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">הספורט חוזר למצוא ערוצים בעצמו. הקבוצות וההגדרות שלכם נשארות.</string>
     <string name="iptv_sports_forget_them">שכחו אותם</string>
@@ -1146,7 +1146,7 @@
     <string name="iptv_multiview_stream_not_available">הזרם הזה לא זמין. נסו ערוץ אחר.</string>
     <string name="iptv_multiview_provider_trouble">לספק יש בעיה. נסו שוב מאוחר יותר.</string>
     <string name="iptv_multiview_provider_cant_open">הספק לא הצליח לפתוח את הזרם הזה. נסו שוב.</string>
-    <string name="iptv_multiview_cant_decode">הטלוויזיה הזו לא יכולה לפענח את הזרם הזה לצד האחרים. הסירו חלונית או בחרו ערוץ אחר.</string>
+    <string name="iptv_multiview_cant_decode">המכשיר הזה לא יכול לפענח את הזרם הזה לצד האחרים. הסירו חלונית או בחרו ערוץ אחר.</string>
     <string name="iptv_multiview_protected_locked">לא ניתן היה לפתוח את הערוץ המוגן הזה. נסו ערוץ אחר.</string>
     <string name="iptv_multiview_cant_reach">לא ניתן להגיע לזרם הזה. בדקו את החיבור או נסו שוב.</string>
     <string name="iptv_multiview_couldnt_play">לא ניתן היה להפעיל את הזרם הזה. נסו שוב או בחרו ערוץ אחר.</string>
@@ -1429,7 +1429,7 @@
     <string name="iptv_sports_age_min">%1$d דק\'</string>
     <string name="iptv_sports_age_hours">%1$d שעות</string>
     <string name="iptv_sports_age_days">%1$d ימים</string>
-    <string name="iptv_multiview_couldnt_start">הטלוויזיה הזו לא הצליחה להתחיל את הזרם הזה. נסו ערוץ אחר.</string>
+    <string name="iptv_multiview_couldnt_start">המכשיר הזה לא הצליח להתחיל את הזרם הזה. נסו ערוץ אחר.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">ערוץ</string>
     <string name="iptv_sports_region_us">ארצות הברית</string>

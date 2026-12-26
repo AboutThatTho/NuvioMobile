@@ -575,7 +575,7 @@
     <string name="sportsui_now_prefix">"Agora: "</string>
     <string name="sportsui_nuvio_sports_tip">" Dica: %1$s (%2$s) tem replays da maioria dos jogos: adicione em Addons."</string>
     <string name="sportsui_pick_network_team">"Escolha uma emissora ou um time, e os jogos deles passam a usar %1$s também (o canal do próprio time, por exemplo)."</string>
-    <string name="sportsui_playing_on_tv">"Tocando nesta TV"</string>
+    <string name="sportsui_playing_on_tv">"Tocando neste dispositivo"</string>
     <string name="sportsui_playoffs">"Playoffs"</string>
     <string name="sportsui_postponed_caps">"ADIADO"</string>
     <string name="sportsui_premium_event">"EVENTO PREMIUM AO VIVO"</string>

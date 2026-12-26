@@ -48,7 +48,7 @@
     <string name="discover_ai_groq_line">Very fast, free to start, rougher picks</string>
     <string name="discover_ai_chatgpt_line">GPT. Paid by use, very cheap, best picks</string>
     <string name="discover_ai_claude_line">Anthropic. Paid by use</string>
-    <string name="discover_ai_stored_lead">Discover uses your own key. It stays encrypted on this box and is not synced to your account.</string>
+    <string name="discover_ai_stored_lead">Discover uses your own key. It stays encrypted on this device and is not synced to your account.</string>
     <string name="discover_ai_add_title">Add or change your %1$s key</string>
     <string name="discover_ai_step_1">Scan this with your phone</string>
     <string name="discover_ai_step_2">Follow the link to get a key</string>

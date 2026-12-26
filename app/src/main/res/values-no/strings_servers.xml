@@ -65,7 +65,7 @@
     <string name="library_servers_empty_message">"Velg hvilke biblioteker som vises, i Innstillinger under Innhold og oppdagelse og deretter Medieservere."</string>
     <string name="library_server_load_failed">"Kunne ikke laste inn %1$s"</string>
     <string name="plex_add_description">"Logg inn med en kode på plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Koble TV-en til Plex-kontoen din. Plex-passordet skrives aldri inn her."</string>
+    <string name="plex_sign_in_subtitle">"Koble enheten til Plex-kontoen din. Plex-passordet skrives aldri inn her."</string>
     <string name="servers_code_starting">"Henter en kode…"</string>
     <string name="plex_code_instructions">"Åpne %1$s på telefonen eller datamaskinen, logg inn på Plex og skriv inn koden."</string>
     <string name="plex_code_waiting">"Venter på at koden skrives inn…"</string>
@@ -82,7 +82,7 @@
     <string name="plex_reach_remote">"Internett"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay begrenser videokvaliteten"</string>
-    <string name="plex_reach_offline_detail">"Kan ikke nås fra denne TV-en"</string>
+    <string name="plex_reach_offline_detail">"Kan ikke nås fra denne enheten"</string>
     <string name="plex_users_title">"Velg en Plex Home-bruker"</string>
     <string name="plex_users_subtitle">"Hvem ser på %1$s?"</string>
     <string name="plex_user_admin">"Admin"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"Skriv inn adressen du åpner Silo med i en nettleser."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Ser etter Silo…"</string>
-    <string name="silo_code_subtitle">"Godkjenn TV-en på %1$s fra telefonen eller datamaskinen."</string>
+    <string name="silo_code_subtitle">"Godkjenn enheten på %1$s fra telefonen eller datamaskinen."</string>
     <string name="silo_code_instructions">"Skann koden, eller åpne adressen på en innlogget enhet og skriv inn koden."</string>
     <string name="silo_code_denied">"Innloggingen ble avslått."</string>
     <string name="silo_code_unavailable">"Serveren tilbyr ikke innlogging med kode."</string>

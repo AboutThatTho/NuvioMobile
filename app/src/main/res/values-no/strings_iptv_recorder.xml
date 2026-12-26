@@ -30,7 +30,7 @@
     <string name="iptv_recorder_already_set">"«%1$s» er allerede satt til opptak"</string>
     <string name="iptv_recorder_series_new">"Tar opp nye episoder av «%1$s» på %2$s"</string>
     <string name="iptv_recorder_series_every">"Tar opp alle «%1$s» på %2$s"</string>
-    <string name="iptv_recorder_missed_off">"«%1$s» ble ikke tatt opp (boksen var av eller i dvale)"</string>
+    <string name="iptv_recorder_missed_off">"«%1$s» ble ikke tatt opp (enheten var av eller i dvale)"</string>
     <string name="iptv_recorder_missed">"«%1$s» ble ikke tatt opp"</string>
     <string name="iptv_recorder_lost_portal">"«%1$s» kunne ikke lagres: portalens identitet er endret"</string>
     <string name="iptv_recorder_lost_archive">"«%1$s» kunne ikke lagres: portalens arkiv-ID er ikke tilgjengelig"</string>

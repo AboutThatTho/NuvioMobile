@@ -585,7 +585,7 @@
     <string name="sportsui_not_found_guides">"Ikke i dine kanalers tv-guide lige nu. Guiderne opdateres i løbet af dagen, så kig igen tættere på start."</string>
     <string name="sportsui_not_found_live">"Ikke fundet i dine kanaler endnu. Der tjekkes igen hvert minut, mens siden er åben."</string>
     <string name="sportsui_now_prefix">"Nu: "</string>
-    <string name="sportsui_playing_on_tv">"Afspilles på dette tv"</string>
+    <string name="sportsui_playing_on_tv">"Afspilles på denne enhed"</string>
     <string name="sportsui_plus_n_streams">"+%1$d streams"</string>
     <string name="sportsui_plus_one_stream">"+1 stream"</string>
     <string name="sportsui_postponed_caps">"UDSAT"</string>

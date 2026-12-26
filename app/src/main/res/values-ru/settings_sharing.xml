@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Применить копию</string>
     <string name="sharing_managed_separately">Настраивается отдельно</string>
     <string name="sharing_use_for">Использовать эту настройку для</string>
-    <string name="sharing_use_for_device_wide">Уже одинаковая для всех профилей на этом телевизоре.</string>
+    <string name="sharing_use_for_device_wide">Уже одинаковая для всех профилей на этом устройстве.</string>
     <string name="sharing_use_for_note">Все профили используют одно значение. Профиль с вариантом «Этот профиль» сохраняет своё.</string>
     <string name="sharing_all_profiles">Все профили</string>
     <string name="sharing_this_profile">Этот профиль</string>
-    <string name="sharing_kept_on_device">Остаётся на этом телевизоре</string>
+    <string name="sharing_kept_on_device">Остаётся на этом устройстве</string>
     <string name="sharing_sync_devices">Синхронизировать с другими устройствами</string>
     <string name="sharing_sync_performance_note">Выключено, пока вы не включите: может влиять на скорость, память, хранилище и на то, что этот телевизор может воспроизводить.</string>
     <string name="sharing_sync_note">Отправлять эту настройку в тот же профиль на ваших других телевизорах и телефонах.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Найти настройку по названию.</string>
     <string name="sharing_search_hint">Название настройки</string>
     <string name="sharing_search_confirm">Поиск</string>
-    <string name="sharing_device_only">Только этот телевизор</string>
+    <string name="sharing_device_only">Только это устройство</string>
     <string name="sharing_syncs">Синхронизируется</string>
     <string name="sharing_no_sync">Не синхронизируется</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Настройка</string>
     <string name="sharing_group_sync">Синхронизировать с вашими другими устройствами</string>
     <string name="sharing_group_sync_off">Синхронизация настроек выключена. Включите её в настройках Live TV, чтобы синхронизировать между устройствами.</string>
-    <string name="sharing_group_profiles">Профили на этом телевизоре</string>
+    <string name="sharing_group_profiles">Профили на этом устройстве</string>
     <string name="sharing_group_settings">Все настройки</string>
     <string name="sharing_part_open">Выбрать отдельные настройки</string>
     <string name="sharing_part_whole">Синхронизировать всё это</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Аккаунт или профиль изменился во время копирования.</string>
     <string name="sharing_err_busy">Настройки восстанавливаются или копируются. Попробуйте ещё раз.</string>
     <string name="sharing_err_try_again">Ваш выбор тем временем изменился. Попробуйте ещё раз.</string>
-    <string name="sharing_err_not_saved_device">Не удалось сохранить ваш выбор на этом телевизоре.</string>
+    <string name="sharing_err_not_saved_device">Не удалось сохранить ваш выбор на этом устройстве.</string>
     <string name="sharing_selected_count">Выбрано: %1$d</string>
     <string name="sharing_parts_on">Включено: %1$d из %2$d</string>
     <string name="sharing_cat_profiles">Профили и родительский контроль</string>
@@ -679,7 +679,7 @@
         <item quantity="many">%d настроек</item>
         <item quantity="other">%d настройки</item>
     </plurals>
-    <string name="sharing_page_subtitle">Профили на этом телевизоре, синхронизация с другими устройствами и резервные копии — всё в одном месте.</string>
+    <string name="sharing_page_subtitle">Профили на этом устройстве, синхронизация с другими устройствами и резервные копии — всё в одном месте.</string>
     <string name="sharing_section_profiles">Профили</string>
     <string name="sharing_section_profiles_summary">Управляйте профилями и копируйте настройки между ними</string>
     <string name="sharing_manage_profiles_summary">Добавляйте, изменяйте, удаляйте и блокируйте профили.</string>
@@ -700,7 +700,7 @@
     <string name="sharing_err_dest_profile_removed">Профиль назначения был удалён.</string>
     <string name="sharing_err_playback_backup_restore">Не удалось восстановить резервную копию настроек воспроизведения. Проверьте её настройки.</string>
     <string name="sharing_group_all">Все настройки этой группы</string>
-    <string name="sharing_group_all_note">Меняет сразу все настройки этой группы. Настройки, которые остаются на этом телевизоре, не меняются.</string>
+    <string name="sharing_group_all_note">Меняет сразу все настройки этой группы. Настройки, которые остаются на этом устройстве, не меняются.</string>
     <string name="sharing_value_mixed">По-разному</string>
     <string name="sharing_sec_playlists">Плейлисты</string>
     <string name="sharing_sec_backup_channels">Резервные каналы</string>

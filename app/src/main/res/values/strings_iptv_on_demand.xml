@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Download Folder</string>
     <string name="iptv_od_dl_folder_hint">Choose where to save new movies and episodes.</string>
     <string name="iptv_od_choose_folder">Choose Folder</string>
-    <string name="iptv_od_use_browse">Use Browse Drives on this TV.</string>
-    <string name="iptv_od_no_picker">This TV does not provide a folder picker.</string>
+    <string name="iptv_od_use_browse">Use Browse Drives on this device.</string>
+    <string name="iptv_od_no_picker">This device does not provide a folder picker.</string>
     <string name="iptv_od_browse_drives">Browse Drives</string>
     <string name="iptv_od_browse_drives_hint">Internal storage, SD card or USB drive</string>
-    <string name="iptv_od_no_file_settings">This TV didn\'t open file access settings.</string>
+    <string name="iptv_od_no_file_settings">This device didn\'t open file access settings.</string>
     <string name="iptv_od_err_choose_episode">Choose an episode to download.</string>
     <string name="iptv_od_err_episode_playlist">Choose an episode from this playlist.</string>
     <string name="iptv_od_err_choose_folder">Choose a download folder first.</string>

@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">बहुत तेज़, शुरू में मुफ़्त, कम सटीक सुझाव</string>
     <string name="discover_ai_chatgpt_line">GPT। उपयोग के हिसाब से भुगतान, बहुत सस्ता, सबसे अच्छे सुझाव</string>
     <string name="discover_ai_claude_line">Anthropic। उपयोग के हिसाब से भुगतान</string>
-    <string name="discover_ai_stored_lead">“डिस्कवर” आपकी अपनी कुंजी इस्तेमाल करता है। वह इस बॉक्स पर एन्क्रिप्ट करके रखी जाती है और आपके खाते से सिंक नहीं होती।</string>
+    <string name="discover_ai_stored_lead">“डिस्कवर” आपकी अपनी कुंजी इस्तेमाल करता है। वह इस डिवाइस पर एन्क्रिप्ट करके रखी जाती है और आपके खाते से सिंक नहीं होती।</string>
     <string name="discover_ai_add_title">अपनी %1$s कुंजी जोड़ें या बदलें</string>
     <string name="discover_ai_step_1">इसे अपने फ़ोन से स्कैन करें</string>
     <string name="discover_ai_step_2">कुंजी पाने के लिए लिंक खोलें</string>

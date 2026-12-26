@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"TV ini tidak bisa memutar video ini. Coba sumber lain atau beralih ke MPV."</string>
+    <string name="player_error_decoder_message">"Perangkat ini tidak bisa memutar video ini. Coba sumber lain atau beralih ke MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Tampilkan di Profil"</string>
     <string name="iptv_settings_show_on_profiles_value">"Tampilkan di Profil: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Semua"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Profil yang dimatikan di sini tidak mendapat saluran, On Demand, atau Sports dari %1$s. Playlist-nya tetap untuk semua orang"</string>
     <string name="iptv_backup_file">"File Cadangan"</string>
     <string name="iptv_backup_file_summary">"Simpan pengaturan sebagai file, atau pulihkan satu"</string>
-    <string name="iptv_backup_file_description">"Salinan pengaturan Live TV dalam satu file .nptv: playlist beserta loginnya, panduan, favorit, grup, Sports, dan pengaturan. Berguna tanpa Setup Sync, atau untuk menyimpan salinan sendiri."</string>
+    <string name="iptv_backup_file_description">File .nptv berisi playlist beserta loginnya, panduan, favorit, grup, dan profil VPN, juga pengaturan launcher, Live TV, Sports, Penemuan, Music, nuTube, dan pemutaran. Login Music dan nuTube, riwayat, serta unduhan tetap di perangkat ini.</string>
     <string name="iptv_backup_with_phone">"Cadangkan atau Pulihkan dengan Ponsel"</string>
     <string name="iptv_backup_with_phone_description">"Pindai kode untuk menyimpan file di ponsel, atau mengirimkan file kembali"</string>
-    <string name="iptv_backup_save_on_tv">"Simpan Cadangan di TV Ini"</string>
+    <string name="iptv_backup_save_on_tv">"Simpan Cadangan di perangkat Ini"</string>
     <string name="iptv_backup_save_on_tv_description">"Disimpan di Download › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"Pulihkan dari TV Ini"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Cadangan yang tersimpan di TV ini, terbaru dulu"</string>
-    <string name="iptv_backup_none_on_tv">"Belum ada cadangan di TV ini. Simpan satu dulu, atau gunakan ponsel."</string>
+    <string name="iptv_backup_restore_on_tv">"Pulihkan dari perangkat Ini"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Cadangan yang tersimpan di perangkat ini, terbaru dulu"</string>
+    <string name="iptv_backup_none_on_tv">"Belum ada cadangan di perangkat ini. Simpan satu dulu, atau gunakan ponsel."</string>
     <string name="iptv_backup_saving">"Menyimpan…"</string>
     <string name="iptv_backup_saved_to">"Disimpan ke %1$s"</string>
-    <string name="iptv_backup_save_failed">"Cadangan tidak bisa disimpan di TV ini. Coba gunakan ponsel."</string>
+    <string name="iptv_backup_save_failed">"Cadangan tidak bisa disimpan di perangkat ini. Coba gunakan ponsel."</string>
     <string name="iptv_backup_restoring">"Memulihkan…"</string>
     <string name="iptv_backup_restored">"Cadangan dipulihkan. Playlist dan panduan yang berubah sedang dimuat."</string>
     <string name="iptv_backup_restore_failed">"Cadangan itu tidak bisa dipulihkan (tidak ada playlist atau panduan)."</string>
     <string name="iptv_backup_restore_confirm_title">"Pulihkan Cadangan Ini?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Disimpan %1$s di %2$s. Ini menggantikan pengaturan Nuvio di TV ini. Dengan Setup Sync aktif, TV Anda yang lain juga berubah."</string>
+    <string name="iptv_backup_restore_confirm_message">"Disimpan %1$s di %2$s. Ini menggantikan pengaturan Nuvio di perangkat ini. Dengan Setup Sync aktif, perangkat Anda yang lain juga berubah."</string>
     <string name="iptv_backup_restore_confirm_button">"Pulihkan"</string>
     <string name="iptv_backup_not_a_backup">"Itu bukan file cadangan Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"File cadangan berisi login playlist Anda. Jaga kerahasiaannya."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Urutan baris tim dan ligamu di Olahragaku</string>
     <string name="iptv_sports_your_region">Wilayahmu</string>
     <string name="iptv_sports_your_region_hint">Semua Acara menampilkan liga wilayahmu, plus yang kamu ikuti</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (TV ini)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (perangkat ini)</string>
     <string name="iptv_sports_hide_scores_hint">Untuk saat kamu menonton lewat catch-up atau nanti. Pertandingan menampilkan siapa yang bermain dan kapan, tapi bukan skornya</string>
     <string name="iptv_sports_score_delay">Penundaan Skor</string>
     <string name="iptv_sports_score_delay_hint">IPTV tertinggal dari pertandingan live. Skor, jam pertandingan, hasil, dan peringatan skor menunggu selama ini agar tidak muncul sebelum kamu melihatnya</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Halaman pertandingan yang sudah selesai menampilkan pertandingan ringkas: seluruh pertandingan yang dipotong ke bagian aksinya saja</string>
     <string name="iptv_sports_data_credit">Skor, jadwal, logo, dan warna tim berasal dari feed publik gratis ESPN. Beberapa tanggal acara berasal dari sporting-events.org, dan jadwal serta logo gulat dari TheSportsDB. Dart, snooker, rugby, dan olahraga lain yang tidak mereka liput ditemukan di panduan TV-mu sendiri.</string>
     <string name="iptv_sports_your_region_dialog">Wilayahmu</string>
-    <string name="iptv_sports_region_same_tv">Sama seperti TV ini (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Sama seperti perangkat ini (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Lupakan perbaikan channel-mu?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Olahraga kembali mencari channel sendiri. Tim dan pengaturanmu tetap ada.</string>
     <string name="iptv_sports_forget_them">Lupakan</string>
@@ -1144,7 +1144,7 @@
     <string name="iptv_multiview_stream_not_available">Stream ini tidak tersedia. Coba channel lain.</string>
     <string name="iptv_multiview_provider_trouble">Penyedia sedang bermasalah. Coba lagi nanti.</string>
     <string name="iptv_multiview_provider_cant_open">Penyedia tidak bisa membuka stream ini. Coba lagi.</string>
-    <string name="iptv_multiview_cant_decode">TV ini tidak bisa mendekode stream ini bersama yang lain. Hapus satu panel atau pilih channel lain.</string>
+    <string name="iptv_multiview_cant_decode">Perangkat ini tidak bisa mendekode stream ini bersama yang lain. Hapus satu panel atau pilih channel lain.</string>
     <string name="iptv_multiview_protected_locked">Channel terlindungi ini tidak bisa dibuka. Coba channel lain.</string>
     <string name="iptv_multiview_cant_reach">Stream ini tidak bisa dihubungi. Periksa koneksi atau coba lagi.</string>
     <string name="iptv_multiview_couldnt_play">Stream ini tidak bisa diputar. Coba lagi atau pilih channel lain.</string>
@@ -1427,7 +1427,7 @@
     <string name="iptv_sports_age_min">%1$d mnt</string>
     <string name="iptv_sports_age_hours">%1$d jam</string>
     <string name="iptv_sports_age_days">%1$d hari</string>
-    <string name="iptv_multiview_couldnt_start">TV ini tidak bisa memulai stream ini. Coba channel lain.</string>
+    <string name="iptv_multiview_couldnt_start">Perangkat ini tidak bisa memulai stream ini. Coba channel lain.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Channel</string>
     <string name="iptv_sports_region_us">Amerika Serikat</string>

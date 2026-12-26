@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">Acest televizor nu a putut reda acest videoclip. Încearcă altă sursă sau treci la MPV.</string>
+    <string name="player_error_decoder_message">Acest dispozitiv nu a putut reda acest videoclip. Încearcă altă sursă sau treci la MPV.</string>
     <string name="iptv_settings_show_on_profiles">Arată pe profiluri</string>
     <string name="iptv_settings_show_on_profiles_value">Arată pe profiluri: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">Toate</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Profilurile dezactivate aici nu primesc canale, On Demand sau Sport de la %1$s. Playlistul în sine rămâne pentru toată lumea</string>
     <string name="iptv_backup_file">Fișier de backup</string>
     <string name="iptv_backup_file_summary">Salvează-ți configurarea ca fișier sau restaurează una</string>
-    <string name="iptv_backup_file_description">O copie a configurării tale Live TV într-un singur fișier .nptv: playlisturi și datele lor de conectare, ghiduri, favorite, grupuri, Sport și setări. Util fără Setup Sync sau ca să păstrezi o copie proprie.</string>
+    <string name="iptv_backup_file_description">Fișierul .nptv conține playlisturile și datele lor de conectare, ghidurile, favoritele, grupurile și profilurile VPN, plus setările pentru launcher, Live TV, Sports, Descoperă, Music, nuTube și redare. Conectările la Music și nuTube, istoricul și descărcările rămân pe acest dispozitiv.</string>
     <string name="iptv_backup_with_phone">Fă backup sau restaurează cu telefonul</string>
     <string name="iptv_backup_with_phone_description">Scanează un cod ca să salvezi fișierul pe telefon sau trimite unul înapoi</string>
-    <string name="iptv_backup_save_on_tv">Salvează un backup pe acest televizor</string>
+    <string name="iptv_backup_save_on_tv">Salvează un backup pe acest dispozitiv</string>
     <string name="iptv_backup_save_on_tv_description">Salvat în Downloads › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Restaurează de pe acest televizor</string>
-    <string name="iptv_backup_restore_on_tv_description">Backupuri salvate pe acest televizor, cele mai noi primele</string>
-    <string name="iptv_backup_none_on_tv">Niciun backup salvat încă pe acest televizor. Salvează mai întâi unul sau folosește telefonul.</string>
+    <string name="iptv_backup_restore_on_tv">Restaurează de pe acest dispozitiv</string>
+    <string name="iptv_backup_restore_on_tv_description">Backupuri salvate pe acest dispozitiv, cele mai noi primele</string>
+    <string name="iptv_backup_none_on_tv">Niciun backup salvat încă pe acest dispozitiv. Salvează mai întâi unul sau folosește telefonul.</string>
     <string name="iptv_backup_saving">Se salvează…</string>
     <string name="iptv_backup_saved_to">Salvat în %1$s</string>
-    <string name="iptv_backup_save_failed">Backupul nu a putut fi salvat pe acest televizor. Încearcă cu telefonul.</string>
+    <string name="iptv_backup_save_failed">Backupul nu a putut fi salvat pe acest dispozitiv. Încearcă cu telefonul.</string>
     <string name="iptv_backup_restoring">Se restaurează…</string>
     <string name="iptv_backup_restored">Backup restaurat. Playlisturile și ghidurile modificate se încarcă.</string>
     <string name="iptv_backup_restore_failed">Acel backup nu a putut fi restaurat (nu are playlisturi sau ghiduri).</string>
     <string name="iptv_backup_restore_confirm_title">Restaurezi acest backup?</string>
-    <string name="iptv_backup_restore_confirm_message">Salvat %1$s pe %2$s. Înlocuiește configurarea Nuvio a acestui televizor. Cu Setup Sync pornit, se schimbă și celelalte televizoare ale tale.</string>
+    <string name="iptv_backup_restore_confirm_message">Salvat %1$s pe %2$s. Înlocuiește configurarea Nuvio a acestui dispozitiv. Cu Setup Sync pornit, se schimbă și celelalte dispozitive ale tale.</string>
     <string name="iptv_backup_restore_confirm_button">Restaurează</string>
     <string name="iptv_backup_not_a_backup">Acesta nu e un fișier de backup Nuvio Launcher (.nptv).</string>
     <string name="iptv_backup_private_note">Fișierul de backup conține datele de conectare ale playlisturilor tale. Păstrează-l privat.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Ordinea rândurilor echipelor și ligilor tale în Sportul meu</string>
     <string name="iptv_sports_your_region">Regiunea ta</string>
     <string name="iptv_sports_your_region_hint">Toate evenimentele arată ligile din regiunea ta, plus tot ce urmărești</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (acest televizor)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (acest dispozitiv)</string>
     <string name="iptv_sports_hide_scores_hint">Pentru când urmărești din reluare sau mai târziu. Meciurile arată cine joacă și când, dar nu și scorul</string>
     <string name="iptv_sports_score_delay">Întârziere scor</string>
     <string name="iptv_sports_score_delay_hint">IPTV rămâne în urma meciului live. Scorurile, ceasurile de meci, rezultatele și alertele de scor așteaptă atât, ca să nu apară înainte să le vezi</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Pagina unui meci terminat listează meciuri condensate: întregul meci redus la fazele importante</string>
     <string name="iptv_sports_data_credit">Scorurile, programele, siglele echipelor și culorile vin din fluxul public gratuit ESPN. Unele date ale evenimentelor vin de pe sporting-events.org, iar programul de wrestling și siglele de la TheSportsDB. Dartsul, snookerul, rugbyul și alte sporturi pe care nu le acoperă se găsesc în propriul tău ghid TV.</string>
     <string name="iptv_sports_your_region_dialog">Regiunea ta</string>
-    <string name="iptv_sports_region_same_tv">La fel ca acest televizor (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">La fel ca acest dispozitiv (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Îți uiți reparările de canale?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sportul revine la găsirea canalelor de unul singur. Echipele și setările tale rămân.</string>
     <string name="iptv_sports_forget_them">Uită-le</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Acest flux nu este disponibil. Încearcă alt canal.</string>
     <string name="iptv_multiview_provider_trouble">Furnizorul are probleme. Încearcă din nou mai târziu.</string>
     <string name="iptv_multiview_provider_cant_open">Furnizorul nu a putut deschide acest flux. Încearcă din nou.</string>
-    <string name="iptv_multiview_cant_decode">Acest televizor nu poate decoda acest flux alături de celelalte. Elimină un panou sau alege alt canal.</string>
+    <string name="iptv_multiview_cant_decode">Acest dispozitiv nu poate decoda acest flux alături de celelalte. Elimină un panou sau alege alt canal.</string>
     <string name="iptv_multiview_protected_locked">Acest canal protejat nu a putut fi deblocat. Încearcă alt canal.</string>
     <string name="iptv_multiview_cant_reach">Nu se poate ajunge la acest flux. Verifică conexiunea sau încearcă din nou.</string>
     <string name="iptv_multiview_couldnt_play">Acest flux nu a putut fi redat. Reîncearcă sau alege alt canal.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d h</string>
     <string name="iptv_sports_age_days">%1$d zile</string>
-    <string name="iptv_multiview_couldnt_start">Acest televizor nu a putut porni acest flux. Încearcă alt canal.</string>
+    <string name="iptv_multiview_couldnt_start">Acest dispozitiv nu a putut porni acest flux. Încearcă alt canal.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Canal</string>
     <string name="iptv_sports_region_us">Statele Unite</string>

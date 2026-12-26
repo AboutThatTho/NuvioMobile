@@ -603,7 +603,7 @@
     <string name="sportsui_not_found_guides">"अभी आपके चैनलों की गाइड में नहीं। गाइड दिन में अपडेट होती हैं, इसलिए शुरू होने के करीब फिर देखें।"</string>
     <string name="sportsui_not_found_live">"आपके चैनलों में अभी नहीं मिला। यह पेज खुला रहने तक हर मिनट दोबारा जाँचा जाता है।"</string>
     <string name="sportsui_now_prefix">"अभी: "</string>
-    <string name="sportsui_playing_on_tv">"इस टीवी पर चल रहा"</string>
+    <string name="sportsui_playing_on_tv">"इस डिवाइस पर चल रहा"</string>
     <string name="sportsui_postponed_caps">"स्थगित"</string>
     <string name="sportsui_premium_event">"PREMIUM LIVE EVENT"</string>
     <string name="sportsui_rec">"REC"</string>

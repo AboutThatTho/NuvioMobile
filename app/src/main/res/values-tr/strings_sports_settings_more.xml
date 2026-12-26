@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Bu gruplardaki kanallar her maçın listesinin en üstüne çıkar (örneğin İngiltere spor kanalların). Hiçbiri yoksa bölgenin kanalları önce gelir</string>
     <string name="sportsui_sx_none">Hiçbiri</string>
     <string name="sportsui_sx_about">Skorlar, fikstürler, takım logoları ve renkler ESPN\'in ücretsiz açık akışından gelir. Bazı etkinlik tarihleri sporting-events.org\'dan, güreş fikstürü ve logoları TheSportsDB\'den gelir. Dart, snooker, ragbi ve kapsamadıkları diğer sporlar kendi TV rehberinde bulunur.</string>
-    <string name="sportsui_sx_same_as_tv">Bu TV ile aynı (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Bu cihaz ile aynı (%1$s)</string>
     <string name="sportsui_sx_forget_them">Unut</string>
     <string name="sportsui_sx_cancel">İptal</string>
     <string name="sportsui_sx_from_guide">Rehberinden</string>

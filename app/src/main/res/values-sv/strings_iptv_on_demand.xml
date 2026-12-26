@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Nedladdningsmapp</string>
     <string name="iptv_od_dl_folder_hint">Välj var nya filmer och avsnitt ska sparas.</string>
     <string name="iptv_od_choose_folder">Välj mapp</string>
-    <string name="iptv_od_use_browse">Använd Bläddra bland enheter på den här TV:n.</string>
-    <string name="iptv_od_no_picker">Den här TV:n har ingen mappväljare.</string>
+    <string name="iptv_od_use_browse">Använd Bläddra bland enheter på den här enheten.</string>
+    <string name="iptv_od_no_picker">Den här enheten har ingen mappväljare.</string>
     <string name="iptv_od_browse_drives">Bläddra bland enheter</string>
     <string name="iptv_od_browse_drives_hint">Intern lagring, SD-kort eller USB-enhet</string>
-    <string name="iptv_od_no_file_settings">Den här TV:n öppnade inte inställningarna för filåtkomst.</string>
+    <string name="iptv_od_no_file_settings">Den här enheten öppnade inte inställningarna för filåtkomst.</string>
     <string name="iptv_od_err_choose_episode">Välj ett avsnitt att ladda ned.</string>
     <string name="iptv_od_err_episode_playlist">Välj ett avsnitt från den här spellistan.</string>
     <string name="iptv_od_err_choose_folder">Välj en nedladdningsmapp först.</string>

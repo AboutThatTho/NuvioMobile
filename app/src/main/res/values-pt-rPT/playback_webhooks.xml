@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooks de reprodução</string>
     <string name="webhook_summary">Envie eventos de reprodução para o Home Assistant ou outro serviço de automatização.</string>
-    <string name="webhook_local">Apenas nesta TV. Aplica-se a todos os perfis. Use um endereço fidedigno.</string>
+    <string name="webhook_local">Apenas neste dispositivo. Aplica-se a todos os perfis. Use um endereço fidedigno.</string>
     <string name="webhook_enable">Enviar eventos de reprodução</string>
     <string name="webhook_privacy">Partilha títulos, tempos de reprodução e detalhes de capítulos selecionados. Apague o URL para desligar.</string>
     <string name="webhook_url">URL do webhook</string>
     <string name="webhook_prompt">Introduza o URL privado do seu webhook</string>
-    <string name="webhook_configured">Guardado nesta TV. Selecione para substituir ou apagar.</string>
+    <string name="webhook_configured">Guardado neste dispositivo. Selecione para substituir ou apagar.</string>
     <string name="webhook_invalid">Use HTTPS ou um endereço HTTP local como http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filmes</string>
     <string name="webhook_episodes">Episódios de séries</string>

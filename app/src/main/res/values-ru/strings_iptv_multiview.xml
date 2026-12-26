@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"Этот поток недоступен. Попробуйте другой канал."</string>
     <string name="iptv_multiview_error_provider_trouble">"У провайдера неполадки. Попробуйте позже."</string>
     <string name="iptv_multiview_error_provider_failed">"Провайдер не смог открыть этот поток. Попробуйте ещё раз."</string>
-    <string name="iptv_multiview_error_decode">"Этот телевизор не может декодировать поток вместе с остальными. Уберите окно или выберите другой канал."</string>
+    <string name="iptv_multiview_error_decode">"Это устройство не может декодировать поток вместе с остальными. Уберите окно или выберите другой канал."</string>
     <string name="iptv_multiview_error_drm">"Не удалось разблокировать этот защищённый канал. Попробуйте другой."</string>
     <string name="iptv_multiview_error_unreachable">"Поток недоступен. Проверьте подключение или попробуйте ещё раз."</string>
     <string name="iptv_multiview_error_failed">"Не удалось включить поток. Повторите или выберите другой канал."</string>
     <string name="iptv_multiview_error_lost">"Связь с потоком потеряна. Повторите или выберите другой канал."</string>
-    <string name="iptv_multiview_error_start">"Телевизор не смог запустить этот поток. Попробуйте другой канал."</string>
+    <string name="iptv_multiview_error_start">"Устройство не смогло запустить этот поток. Попробуйте другой канал."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

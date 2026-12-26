@@ -27,6 +27,7 @@ import androidx.navigation.NavDeepLink
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * Pages without the bottom bar: those that fill the screen, lead straight into a video, or come before the app.
@@ -83,7 +84,8 @@ internal fun NavGraphBuilder.mobilePage(
     val pillPage = rememberPillShows(route, entry)
     val beside = pillAlways && pillPage
     val backEnd = remember { mutableIntStateOf(0) }
-    val top = status + if (back && !beside) MOBILE_BACK_ROW else 0.dp
+    val inLine = back && !beside && inner.beside && bar != null
+    val top = status + if (back && !beside && !inLine) MOBILE_BACK_ROW else 0.dp
     // Back from a page opened over another returns to that one; some menu pages opened the side menu instead.
     val menu = LocalOpenSidebar.current
     val leave: () -> Unit = if (opened && nav != null) { { nav.popBackStack() } } else menu
@@ -101,10 +103,10 @@ internal fun NavGraphBuilder.mobilePage(
         Box(Modifier.padding(top = top - status), propagateMinConstraints = room == null) {
             CompositionLocalProvider(
                 LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalOpenSidebar provides leave,
-                LocalBackBesidePill provides backEnd,
+                LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine,
                 LocalPageHasPill provides (pillPage && (pillAlways || route != "search")) // A TV has none on Search
             ) { page.content(entry) }
         }
-        if (back) Box { MobileBackButton(if (beside) Modifier.backBesidePill(backEnd) else Modifier) } // Its own size, whatever the page's
+        if (back) Box { MobileBackButton(if (beside) Modifier.backBesidePill(backEnd) else if (inLine) Modifier.padding(top = NuvioTheme.spacing.sm) else Modifier, onPicture = inLine) } // Its own size, whatever the page's
     }
 }

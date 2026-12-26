@@ -28,12 +28,12 @@
     <string name="sharing_use_for">"Usar esta configuração para"</string>
     <string name="sharing_all_profiles">"Todos os perfis"</string>
     <string name="sharing_this_profile">"Este perfil"</string>
-    <string name="sharing_kept_on_device">"Mantido nesta TV"</string>
+    <string name="sharing_kept_on_device">"Mantido neste dispositivo"</string>
     <string name="sharing_sync_devices">"Sincronizar com outros dispositivos"</string>
     <string name="sharing_search">"Pesquisar configurações"</string>
     <string name="sharing_search_summary">"Encontre uma configuração pelo nome."</string>
     <string name="sharing_search_hint">"Nome da configuração"</string>
-    <string name="sharing_device_only">"Somente nesta TV"</string>
+    <string name="sharing_device_only">"Somente neste dispositivo"</string>
     <string name="sharing_syncs">"Sincroniza"</string>
     <string name="sharing_no_sync">"Não sincroniza"</string>
     <string name="sharing_value_pair">"%1$s · %2$s"</string>
@@ -43,7 +43,7 @@
     <string name="sharing_main_profile">"Perfil principal"</string>
     <string name="sharing_unknown_setting">"Configuração"</string>
     <string name="sharing_group_sync">"Sincronizar com seus outros dispositivos"</string>
-    <string name="sharing_group_profiles">"Perfis nesta TV"</string>
+    <string name="sharing_group_profiles">"Perfis neste dispositivo"</string>
     <string name="sharing_group_settings">"Todas as configurações"</string>
     <string name="sharing_part_open">"Escolher configurações individuais"</string>
     <string name="sharing_part_whole">"Sincronizar todas estas"</string>
@@ -54,7 +54,7 @@
     <string name="sharing_err_profile_changed">"O perfil mudou. Tente de novo."</string>
     <string name="sharing_err_main_profile_copy">"Abra o perfil principal para copiar configurações."</string>
     <string name="sharing_err_try_again">"Suas escolhas mudaram nesse meio-tempo. Tente de novo."</string>
-    <string name="sharing_err_not_saved_device">"Não foi possível salvar suas escolhas nesta TV."</string>
+    <string name="sharing_err_not_saved_device">"Não foi possível salvar suas escolhas neste dispositivo."</string>
     <string name="sharing_selected_count">"%1$d escolhidas"</string>
     <string name="sharing_manage_profiles_summary">"Adicione, edite, exclua e bloqueie perfis."</string>
     <string name="sharing_section_choices">"Opções de cada configuração"</string>
@@ -574,7 +574,7 @@
     <string name="sharing_subtitle">"Escolha quais perfis usam cada configuração e quais configurações vão para seus outros dispositivos."</string>
     <string name="sharing_copy_subtitle">"Copie as configurações escolhidas para outros perfis uma única vez. Você confere antes de qualquer mudança."</string>
     <string name="sharing_copy_review_note">"As configurações que você não escolheu, o histórico e os lembretes ficam como estão."</string>
-    <string name="sharing_use_for_device_wide">"Já é igual para todos os perfis nesta TV."</string>
+    <string name="sharing_use_for_device_wide">"Já é igual para todos os perfis neste dispositivo."</string>
     <string name="sharing_use_for_note">"Todos os perfis compartilham um valor. Um perfil definido como Este perfil mantém o próprio."</string>
     <string name="sharing_sync_performance_note">"Desativado, a menos que você ative: pode afetar velocidade, memória, armazenamento ou o que esta TV consegue reproduzir."</string>
     <string name="sharing_sync_note">"Envia esta configuração para o mesmo perfil nas suas outras TVs e celulares."</string>
@@ -589,7 +589,7 @@
     <string name="sharing_err_review_again">"Algo mudou desde que você conferiu. Revise a cópia novamente."</string>
     <string name="sharing_err_changed_during_copy">"A conta ou o perfil mudou durante a cópia."</string>
     <string name="sharing_err_busy">"As configurações estão sendo restauradas ou copiadas. Tente de novo."</string>
-    <string name="sharing_page_subtitle">"Perfis nesta TV, sincronização com outros dispositivos e backups, tudo em um só lugar."</string>
+    <string name="sharing_page_subtitle">"Perfis neste dispositivo, sincronização com outros dispositivos e backups, tudo em um só lugar."</string>
     <string name="sharing_section_profiles_summary">"Gerencie perfis e copie configurações entre eles"</string>
     <string name="sharing_section_choices_summary">"Quais configurações os perfis compartilham e quais sincronizam"</string>
     <string name="sharing_dev_authorize_this_connection_in_its_account_setting">"Autorize esta conexão nas configurações da conta."</string>
@@ -607,7 +607,7 @@
     <string name="sharing_err_dest_profile_removed">Um perfil de destino foi removido.</string>
     <string name="sharing_err_playback_backup_restore">Não foi possível restaurar o backup das configurações de reprodução. Verifique as configurações.</string>
     <string name="sharing_group_all">Todas as configurações deste grupo</string>
-    <string name="sharing_group_all_note">Muda todas as configurações deste grupo de uma vez. Configurações mantidas nesta TV não mudam.</string>
+    <string name="sharing_group_all_note">Muda todas as configurações deste grupo de uma vez. Configurações mantidas neste dispositivo não mudam.</string>
     <string name="sharing_value_mixed">Misto</string>
     <string name="sharing_sec_playlists">Listas</string>
     <string name="sharing_sec_backup_channels">Canais reserva</string>

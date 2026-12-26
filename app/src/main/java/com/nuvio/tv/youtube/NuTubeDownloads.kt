@@ -53,7 +53,7 @@ class YtDownloadChoice internal constructor(val height: Int, val bytes: Long, in
  * the best picture file of that height and the video's own sound track. Links that need YouTube's newer streaming
  * protocol (no plain link) are left out.
  */
-internal fun youTubeDownloadChoices(formats: List<MediaFormat>, userAgent: String, videoId: String): List<YtDownloadChoice> {
+internal fun youTubeDownloadChoices(formats: List<MediaFormat>, userAgent: String, videoId: String, client: String = ""): List<YtDownloadChoice> {
     fun MediaFormat.link(): String? = url?.takeIf { it.startsWith("https://") && formatType == MediaFormat.FORMAT_TYPE_DASH }
     fun MediaFormat.size(): Long = clen?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
     fun MediaFormat.rate(): Long = bitrate?.toLongOrNull() ?: 0L
@@ -77,7 +77,7 @@ internal fun youTubeDownloadChoices(formats: List<MediaFormat>, userAgent: Strin
             YtDownloadChoice(lines, bytes, CatalogDownloadSource.YouTube(
                 videoId = videoId, height = lines,
                 video = VideoStreamPart(checkNotNull(picture.link()), picture.size()),
-                audio = soundPart, userAgent = userAgent,
+                audio = soundPart, userAgent = userAgent, client = client,
             ))
         }
         .sortedByDescending { it.height }

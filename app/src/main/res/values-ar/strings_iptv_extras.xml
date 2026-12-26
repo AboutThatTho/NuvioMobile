@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"تعذّر على هذا التلفاز تشغيل هذا الفيديو. جرّب مصدرًا آخر أو انتقل إلى MPV."</string>
+    <string name="player_error_decoder_message">"تعذّر على هذا الجهاز تشغيل هذا الفيديو. جرّب مصدرًا آخر أو انتقل إلى MPV."</string>
     <string name="iptv_settings_show_on_profiles">"العرض في الملفات الشخصية"</string>
     <string name="iptv_settings_show_on_profiles_value">"العرض في الملفات الشخصية: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"الكل"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"الملفات الشخصية المُطفأة هنا لا تحصل على قنوات أو On Demand أو Sports من %1$s. تبقى قائمة التشغيل نفسها للجميع"</string>
     <string name="iptv_backup_file">"ملف النسخة الاحتياطية"</string>
     <string name="iptv_backup_file_summary">"احفظ إعدادك في ملف أو استعِد ملفًا"</string>
-    <string name="iptv_backup_file_description">"نسخة من إعداد Live TV في ملف .nptv واحد: قوائم التشغيل مع بيانات الدخول والأدلة والمفضلة والمجموعات وSports والإعدادات. مفيد دون Setup Sync أو للاحتفاظ بنسختك الخاصة."</string>
+    <string name="iptv_backup_file_description">يحتوي ملف ‎.nptv على قوائم التشغيل وبيانات دخولها والأدلة والمفضلة والمجموعات وملفات VPN، إضافة إلى إعدادات المشغّل وLive TV وSports و“استكشاف” وMusic وnuTube والتشغيل. تبقى تسجيلات دخول Music وnuTube والسجل والتنزيلات على هذا الجهاز.</string>
     <string name="iptv_backup_with_phone">"النسخ الاحتياطي أو الاستعادة بالهاتف"</string>
     <string name="iptv_backup_with_phone_description">"امسح رمزًا لحفظ الملف على هاتفك أو إرسال ملف إلى التلفاز"</string>
-    <string name="iptv_backup_save_on_tv">"حفظ نسخة احتياطية على هذا التلفاز"</string>
+    <string name="iptv_backup_save_on_tv">"حفظ نسخة احتياطية على هذا الجهاز"</string>
     <string name="iptv_backup_save_on_tv_description">"تُحفظ في التنزيلات › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"الاستعادة من هذا التلفاز"</string>
-    <string name="iptv_backup_restore_on_tv_description">"النسخ المحفوظة على هذا التلفاز، الأحدث أولًا"</string>
-    <string name="iptv_backup_none_on_tv">"لا توجد نسخ احتياطية على هذا التلفاز بعد. احفظ واحدة أولًا أو استخدم هاتفك."</string>
+    <string name="iptv_backup_restore_on_tv">"الاستعادة من هذا الجهاز"</string>
+    <string name="iptv_backup_restore_on_tv_description">"النسخ المحفوظة على هذا الجهاز، الأحدث أولًا"</string>
+    <string name="iptv_backup_none_on_tv">"لا توجد نسخ احتياطية على هذا الجهاز بعد. احفظ واحدة أولًا أو استخدم هاتفك."</string>
     <string name="iptv_backup_saving">"جارٍ الحفظ…"</string>
     <string name="iptv_backup_saved_to">"حُفظت في %1$s"</string>
-    <string name="iptv_backup_save_failed">"تعذّر حفظ النسخة على هذا التلفاز. جرّب هاتفك بدلًا من ذلك."</string>
+    <string name="iptv_backup_save_failed">"تعذّر حفظ النسخة على هذا الجهاز. جرّب هاتفك بدلًا من ذلك."</string>
     <string name="iptv_backup_restoring">"جارٍ الاستعادة…"</string>
     <string name="iptv_backup_restored">"تمت استعادة النسخة. يجري تحميل القوائم والأدلة التي تغيّرت."</string>
     <string name="iptv_backup_restore_failed">"تعذّرت استعادة هذه النسخة (لا تحتوي على قوائم تشغيل أو أدلة)."</string>
     <string name="iptv_backup_restore_confirm_title">"استعادة هذه النسخة؟"</string>
-    <string name="iptv_backup_restore_confirm_message">"حُفظت في %1$s على %2$s. ستحل محل إعداد Nuvio على هذا التلفاز. مع تشغيل Setup Sync تتغيّر أجهزتك الأخرى أيضًا."</string>
+    <string name="iptv_backup_restore_confirm_message">"حُفظت في %1$s على %2$s. ستحل محل إعداد Nuvio على هذا الجهاز. مع تشغيل Setup Sync تتغيّر أجهزتك الأخرى أيضًا."</string>
     <string name="iptv_backup_restore_confirm_button">"استعادة"</string>
     <string name="iptv_backup_not_a_backup">"هذا ليس ملف نسخة احتياطية لـ Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"يحتوي ملف النسخة على بيانات دخول قوائم التشغيل. احتفظ به خاصًا."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">ترتيب صفوف فرقك ودورياتك في «رياضتي»</string>
     <string name="iptv_sports_your_region">منطقتك</string>
     <string name="iptv_sports_your_region_hint">«كل الأحداث» يعرض دوريات منطقتك، إضافة إلى كل ما تتابعه</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (هذا التلفاز)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (هذا الجهاز)</string>
     <string name="iptv_sports_hide_scores_hint">للمشاهدة عبر إعادة المشاهدة أو لاحقًا. تعرض المباريات من يلعب ومتى، ولكن دون النتيجة</string>
     <string name="iptv_sports_score_delay">تأخير النتيجة</string>
     <string name="iptv_sports_score_delay_hint">يتأخر IPTV عن المباراة المباشرة. تنتظر النتائج وساعات المباريات والنتائج النهائية وتنبيهات الأهداف هذه المدة حتى لا تظهر قبل أن تراها</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">تعرض صفحة المباراة المنتهية مباريات مختصرة: المباراة الكاملة مقتطعة إلى اللحظات المهمة</string>
     <string name="iptv_sports_data_credit">تأتي النتائج والجداول وشعارات الفرق وألوانها من البث العام المجاني لـESPN. وتأتي بعض تواريخ الأحداث من sporting-events.org، وجدول المصارعة وشعاراتها من TheSportsDB. أما السهام والسنوكر والرغبي وغيرها من الرياضات التي لا تغطيها، فتوجد في دليل تلفازك.</string>
     <string name="iptv_sports_your_region_dialog">منطقتك</string>
-    <string name="iptv_sports_region_same_tv">كما في هذا التلفاز (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">كما في هذا الجهاز (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">نسيان إصلاحات قنواتك؟</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">تعود الرياضة إلى البحث عن القنوات بنفسها. تبقى فرقك وإعداداتك.</string>
     <string name="iptv_sports_forget_them">نسيانها</string>
@@ -1149,7 +1149,7 @@
     <string name="iptv_multiview_stream_not_available">هذا البث غير متاح. جرّب قناة أخرى.</string>
     <string name="iptv_multiview_provider_trouble">يواجه المزوّد مشكلة. حاول لاحقًا.</string>
     <string name="iptv_multiview_provider_cant_open">تعذّر على المزوّد فتح هذا البث. حاول مجددًا.</string>
-    <string name="iptv_multiview_cant_decode">لا يمكن لهذا التلفاز فك تشفير هذا البث مع البثوث الأخرى. أزِل جزءًا أو اختر قناة أخرى.</string>
+    <string name="iptv_multiview_cant_decode">لا يمكن لهذا الجهاز فك تشفير هذا البث مع البثوث الأخرى. أزِل جزءًا أو اختر قناة أخرى.</string>
     <string name="iptv_multiview_protected_locked">تعذّر فتح هذه القناة المحمية. جرّب قناة أخرى.</string>
     <string name="iptv_multiview_cant_reach">تعذّر الوصول إلى هذا البث. تحقّق من الاتصال أو حاول مجددًا.</string>
     <string name="iptv_multiview_couldnt_play">تعذّر تشغيل هذا البث. أعد المحاولة أو اختر قناة أخرى.</string>
@@ -1432,7 +1432,7 @@
     <string name="iptv_sports_age_min">%1$d د</string>
     <string name="iptv_sports_age_hours">%1$d ساعة</string>
     <string name="iptv_sports_age_days">%1$d أيام</string>
-    <string name="iptv_multiview_couldnt_start">تعذّر على هذا التلفاز بدء هذا البث. جرّب قناة أخرى.</string>
+    <string name="iptv_multiview_couldnt_start">تعذّر على هذا الجهاز بدء هذا البث. جرّب قناة أخرى.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">القناة</string>
     <string name="iptv_sports_region_us">الولايات المتحدة</string>

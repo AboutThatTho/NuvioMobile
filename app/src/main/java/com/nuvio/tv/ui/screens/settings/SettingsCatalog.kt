@@ -18,6 +18,7 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     WATCH_PARTY(SettingsRailGroup.PERSONAL),
     APPEARANCE(SettingsRailGroup.PERSONAL),
     LAYOUT(SettingsRailGroup.PERSONAL),
+    NOTIFICATIONS(SettingsRailGroup.PERSONAL), // Phones and tablets only
     SIDE_MENU(SettingsRailGroup.PERSONAL), // Live TV fork
     DEFAULT_LAUNCHER(SettingsRailGroup.PERSONAL), // Launcher
     CONTENT_DISCOVERY(SettingsRailGroup.SOURCES),
@@ -41,11 +42,13 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
 internal fun visibleSettingsCategories(
     isEssentialMode: Boolean,
     isDebugBuild: Boolean,
-    isWatchPartyAvailable: Boolean = false
+    isWatchPartyAvailable: Boolean = false,
+    isPhone: Boolean = false
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
         SettingsCategory.DISCOVER -> com.nuvio.tv.domain.model.DiscoverFeature.available
         SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
+        SettingsCategory.NOTIFICATIONS -> isPhone
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
         else -> true

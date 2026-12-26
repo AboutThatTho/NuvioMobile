@@ -592,7 +592,7 @@
     <string name="sportsui_not_found_guides">"Ikke i kanalenes programguider akkurat nå. Guidene oppdateres i løpet av dagen, så sjekk igjen nærmere start."</string>
     <string name="sportsui_not_found_live">"Ikke funnet i kanalene dine ennå. Det sjekkes på nytt hvert minutt mens siden er åpen."</string>
     <string name="sportsui_now_prefix">"Nå: "</string>
-    <string name="sportsui_playing_on_tv">"Spilles på denne TV-en"</string>
+    <string name="sportsui_playing_on_tv">"Spilles på denne enheten"</string>
     <string name="sportsui_postponed_caps">"UTSATT"</string>
     <string name="sportsui_premium_event">"PREMIUM LIVE EVENT"</string>
     <string name="sportsui_rec">"REC"</string>

@@ -8,7 +8,7 @@
     <string name="iptv_player_err_unreachable">В момента няма връзка с доставчика</string>
     <string name="iptv_player_err_no_stream">Доставчикът в момента няма поток за този канал</string>
     <string name="iptv_player_err_protected">Този канал е защитен и не можа да се отключи</string>
-    <string name="iptv_player_err_cant_play">Този телевизор не можа да пусне картината или звука на този канал</string>
+    <string name="iptv_player_err_cant_play">Това устройство не можа да пусне картината или звука на този канал</string>
     <string name="iptv_player_err_not_playing">Този канал не работи в момента</string>
     <string name="iptv_player_err_ended">Потокът приключи</string>
     <string name="iptv_player_err_catchup_nothing">Архивът не започна: доставчикът не изпрати нищо за това предаване</string>
@@ -16,8 +16,8 @@
     <string name="iptv_player_err_recording_stopped">Този запис спря да се възпроизвежда</string>
     <string name="iptv_player_err_addon_damaged">Данните от добавката за този канал са повредени. Обновете плейлиста.</string>
     <string name="iptv_player_err_addon_no_link">%1$s няма връзка в момента. Опитайте по-късно или изберете друг канал.</string>
-    <string name="iptv_player_err_addon_unreachable">Няма връзка с добавката за %1$s. Ако е приложение на този телевизор (като CNCVerse Bridge), отворете го и опитайте отново.</string>
-    <string name="iptv_player_err_addon_no_answer">Добавката за %1$s не отговори. Ако е приложение на този телевизор (като CNCVerse Bridge), уверете се, че работи, и опитайте отново.</string>
+    <string name="iptv_player_err_addon_unreachable">Няма връзка с добавката за %1$s. Ако е приложение на това устройство (като CNCVerse Bridge), отворете го и опитайте отново.</string>
+    <string name="iptv_player_err_addon_no_answer">Добавката за %1$s не отговори. Ако е приложение на това устройство (като CNCVerse Bridge), уверете се, че работи, и опитайте отново.</string>
     <string name="iptv_player_err_list_gone">Каналът вече не съществува</string>
     <string name="iptv_player_err_list_empty">Не можаха да се заредят заглавия от списъците му</string>
     <string name="iptv_player_err_list_no_stream">Не е намерен поток за пускане за %1$s</string>

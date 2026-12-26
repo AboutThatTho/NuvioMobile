@@ -183,11 +183,11 @@
     <string name="discover_country_why_made_series">En serie fra dette land (%1$s), blandt de mest populære lige nu.</string>
     <string name="discover_country_why_made_film">En film fra dette land (%1$s), blandt de mest populære lige nu.</string>
     <string name="discover_country_setting">Vis mit land i ”Opdag”</string>
-    <string name="discover_country_setting_sub">En top 10 at streame, hvad der går i biografen, og hvad der laves i det land, dit Android TV er indstillet til</string>
+    <string name="discover_country_setting_sub">En top 10 at streame, hvad der går i biografen, og hvad der laves i det land, din enhed er indstillet til</string>
     <string name="licenses_attributions_justwatch_body">Data om streamingtilgængelighed fra JustWatch.</string>
     <string name="discover_country_change">Skift land</string>
     <string name="discover_country_choose">Vælg et land</string>
-    <string name="discover_country_this_tv">Dette tv</string>
+    <string name="discover_country_this_tv">Denne enhed</string>
     <string name="discover_country_empty">Intet at vise for %1$s lige nu</string>
     <string name="discover_country_empty_sub">Prøv igen senere, eller skift land.</string>
     <string name="discover_regional">"Regionalt"</string>

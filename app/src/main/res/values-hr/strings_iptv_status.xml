@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Kod je istekao. Pokušaj ponovno."</string>
     <string name="iptv_status_google_no_sign_in">"Google nije vratio prijavu. Pokušaj ponovno."</string>
     <string name="iptv_status_drive_disconnected">"Odspojeno. Tvoja sigurnosna kopija ostaje u Google Driveu."</string>
-    <string name="iptv_status_updated_other_tv">"Ažurirano s tvog drugog TV-a."</string>
+    <string name="iptv_status_updated_other_tv">"Ažurirano s tvog drugog uređaja."</string>
     <string name="iptv_status_timed_out">"isteklo vrijeme"</string>
     <string name="iptv_status_google_lookup_failed">"nije moguće pronaći Googleovu adresu"</string>
     <string name="iptv_status_secure_connection_refused">"sigurna veza odbijena"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Previše pokušaja. Pričekaj minutu i pokušaj ponovno."</string>
     <string name="iptv_status_google_sign_in_failed">"Prijava na Google nije uspjela (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Ažurno."</string>
-    <string name="iptv_status_sync_deleted">"Tvoje spremljene postavke za Live TV izbrisane su iz oblaka. Ovaj TV zadržava vlastite postavke."</string>
+    <string name="iptv_status_sync_deleted">"Tvoje spremljene postavke za Live TV izbrisane su iz oblaka. Ovaj uređaj zadržava vlastite postavke."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Još nema ranije kopije."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Ranija kopija je vraćena."</string>
     <string name="iptv_status_sync_saved_unreachable">"Nije moguće dosegnuti tvoje spremljene postavke. Pokušaj ponovno."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Tvoje postavke za Live TV su vraćene."</string>
     <string name="iptv_status_sync_saved">"Tvoje postavke za Live TV su spremljene."</string>
     <string name="iptv_status_sync_incomplete">"Sinkronizacija nije dovršena. Pokušat će ponovno."</string>
-    <string name="iptv_status_sync_conflict">"Tvoje spremljene postavke promijenjene su na drugom TV-u. Pokušaj ponovno."</string>
+    <string name="iptv_status_sync_conflict">"Tvoje spremljene postavke promijenjene su na drugom uređaju. Pokušaj ponovno."</string>
     <string name="iptv_status_sync_too_big">"Tvoje postavke za Live TV prevelike su za spremanje u oblak."</string>
     <string name="iptv_status_sync_unreachable">"Nije moguće dosegnuti sinkronizaciju. Pokušat će ponovno."</string>
     <string name="iptv_setup_sync_heading">"Sinkronizacija postavki"</string>

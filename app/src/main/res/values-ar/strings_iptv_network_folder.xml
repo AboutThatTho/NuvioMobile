@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"جارٍ البحث في شبكتك المنزلية…"</string>
     <string name="iptv_network_find_pick">"اختر الكمبيوتر أو NAS لحفظ التسجيلات عليه."</string>
     <string name="iptv_network_find_none">"لم يُعثر على شيء. تأكد من أن الكمبيوتر أو NAS قيد التشغيل وعلى الشبكة نفسها ومشاركة الملفات مفعّلة، ثم ابحث مجددًا. أو اكتب عنوانه."</string>
-    <string name="iptv_network_find_no_network">"هذا التلفزيون غير متصل بشبكة منزلية (Wi-Fi أو Ethernet)، لذا لا يوجد ما يُبحث فيه."</string>
+    <string name="iptv_network_find_no_network">"هذا الجهاز غير متصل بشبكة منزلية (Wi-Fi أو Ethernet)، لذا لا يوجد ما يُبحث فيه."</string>
     <string name="iptv_network_find_vpn">"VPN هذا الجهاز مشغّلة، لذا قد لا تظهر بعض أجهزة الكمبيوتر. إذا لم يكن جهازك في القائمة، فاكتب عنوانه."</string>
     <string name="iptv_network_find_again">"البحث مجددًا"</string>
     <string name="iptv_network_find_back">"رجوع"</string>

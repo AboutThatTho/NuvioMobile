@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import android.content.Context
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -27,17 +29,26 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.R
+import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.player.EarlyAutoPlay
+import com.nuvio.tv.core.player.EarlyVideo
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
+import com.nuvio.tv.data.local.InternalPlayerEngine
+import com.nuvio.tv.data.local.PlayerPreference
+import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
+import com.nuvio.tv.data.local.StreamLinkCacheDataStore
 import com.nuvio.tv.domain.model.DebridStreamPreferences
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.repository.StreamRepository
+import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -55,14 +66,16 @@ import okhttp3.Request
  * the sources (and Best quality's pick) are ready when Play is pressed. The search is the shared one the stream
  * screen joins, so nothing is searched twice. Off in settings for addons that grab content when searched.
  * Returns Arc's source line for the page: the source auto-play will pick, shown under the title.
- * While the page stays open it also gets the pick's link ready (see [SearchBeforePlayViewModel.warm]).
+ * While the page stays open it also gets the pick's link ready (see [SearchBeforePlayViewModel.warm]), and with
+ * Load Before Play the first seconds of the video (see [EarlyVideo]).
  */
 @Composable
-internal fun SearchBeforePlay(type: String, videoId: String, season: Int?, episode: Int?): State<SourceLine?> {
+internal fun SearchBeforePlay(type: String, contentId: String, videoId: String, season: Int?, episode: Int?): State<SourceLine?> {
     val viewModel: SearchBeforePlayViewModel = hiltViewModel()
     LaunchedEffect(type, videoId, season, episode) {
-        viewModel.search(type, videoId, season, episode)
+        viewModel.search(type, contentId, videoId, season, episode)
     }
+    DisposableEffect(Unit) { onDispose(EarlyVideo::leave) }
     return viewModel.line.collectAsState()
 }
 
@@ -95,13 +108,16 @@ class SearchBeforePlayViewModel @Inject constructor(
     private val streamRepository: StreamRepository,
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     private val directDebridResolver: DirectDebridResolver,
-    private val okHttpClient: OkHttpClient
+    private val okHttpClient: OkHttpClient,
+    private val watchProgressRepository: WatchProgressRepository,
+    private val streamLinkCache: StreamLinkCacheDataStore,
+    @param:ApplicationContext private val context: Context
 ) : ViewModel() {
     private var job: Job? = null
     private val _line = MutableStateFlow<SourceLine?>(null)
     internal val line: StateFlow<SourceLine?> = _line
 
-    fun search(type: String, videoId: String, season: Int?, episode: Int?) {
+    fun search(type: String, contentId: String, videoId: String, season: Int?, episode: Int?) {
         job?.cancel()
         _line.value = null
         job = viewModelScope.launch {
@@ -110,6 +126,14 @@ class SearchBeforePlayViewModel @Inject constructor(
             // The line shows the pick auto-play makes; with manual selection it is the Best quality pick (Play Best).
             val pickMode = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) StreamAutoPlayMode.QUALITY_RANK else settings.streamAutoPlayMode
             _line.value = SourceLine(searching = true)
+            // Play opens the last link again while it is still good (Reuse Last Link), whatever the search finds.
+            val early = settings.loadBeforePlay && playsInNuvio(settings)
+            val lastLink = if (settings.streamReuseLastLinkEnabled) streamLinkCache.getValid(
+                contentKey = "${type.lowercase()}|$videoId", maxAgeMs = settings.streamReuseLastLinkCacheHours * 3_600_000L
+            ) else null
+            if (early && lastLink != null && lastLink.nzbUrl == null && lastLink.url.isNotBlank()) {
+                EarlyVideo.load(context, lastLink.url, lastLink.headers, lastLink.filename, startOf(contentId, season, episode))
+            }
             var pick: Stream? = null
             // Collecting starts the shared search; it keeps running after this page closes, so Play joins it.
             runCatching {
@@ -131,9 +155,26 @@ class SearchBeforePlayViewModel @Inject constructor(
                     }
             }
             _line.value = pick?.let { SourceLine(searching = false, text = describeSource(it, settings.streamQualityRules)) }
-            pick?.let { warm(it, season, episode) }
+            pick?.let { found ->
+                val ready = warm(found, season, episode, early && lastLink == null) ?: return@let
+                val url = ready.getStreamUrl() ?: return@let
+                EarlyVideo.load(context, url, ready.behaviorHints?.proxyHeaders?.request, ready.behaviorHints?.filename, startOf(contentId, season, episode))
+            }
         }
     }
+
+    override fun onCleared() = EarlyVideo.drop()
+
+    /** Only ExoPlayer can take the early seconds: not another app, nor the mpv player. */
+    private fun playsInNuvio(settings: PlayerSettings) = settings.playerPreference != PlayerPreference.EXTERNAL &&
+        settings.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER
+
+    /** Where Play goes on from, as the player works it out. */
+    private suspend fun startOf(contentId: String, season: Int?, episode: Int?): Long = runCatching {
+        val saved = if (season != null && episode != null) watchProgressRepository.getEpisodeProgress(contentId, season, episode).first()
+        else watchProgressRepository.getProgress(contentId).first()
+        saved?.takeIf { it.isInProgress() && it.position > 0 }?.resolveResumePosition(saved.duration) ?: 0L
+    }.getOrDefault(0L)
 
     /**
      * Gets the pick's link ready while the title page is open, so Play skips that step: Nuvio's own debrid
@@ -142,21 +183,24 @@ class SearchBeforePlayViewModel @Inject constructor(
      * own request is answered straight away, at the moment the source line shows the pick: opening a title is
      * taken as meaning to watch it. Only on this page, never on Home. A link the source says isn't cached is
      * left alone, so nothing starts downloading to the debrid account.
+     * With [early], returns what [EarlyVideo] can read from: only a link that says it is ready, opened there instead.
      */
-    private suspend fun warm(stream: Stream, season: Int?, episode: Int?) {
-        if (stream.clientResolve?.isCached == false) return
+    private suspend fun warm(stream: Stream, season: Int?, episode: Int?, early: Boolean): Stream? {
+        if (EarlyAutoPlay.saysNotReady(stream)) return null
         runCatching {
             if (directDebridResolver.shouldResolveToPlayableStream(stream)) {
-                directDebridResolver.resolveToPlayableStream(stream, season, episode)
-                return
+                val resolved = directDebridResolver.resolveToPlayableStream(stream, season, episode)
+                return (resolved as? DirectDebridPlayableResult.Success)?.stream?.takeIf { early }
             }
-            val url = stream.getStreamUrl()?.takeIf { it.startsWith("http") }?.toHttpUrlOrNull() ?: return
-            if (url.host == "localhost" || url.host == "127.0.0.1") return // The built-in Usenet server
+            val url = stream.getStreamUrl()?.takeIf { it.startsWith("http") }?.toHttpUrlOrNull() ?: return null
+            if (url.host == "localhost" || url.host == "127.0.0.1") return null // The built-in Usenet server
+            if (early && EarlyAutoPlay.isReady(stream)) return stream
             val request = Request.Builder().url(url).header("Range", "bytes=0-0").apply {
                 stream.behaviorHints?.proxyHeaders?.request?.forEach { (name, value) -> header(name, value) }
             }.build()
             withContext(Dispatchers.IO) { okHttpClient.newCall(request).execute().close() }
         }
+        return null
     }
 
 }

@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Anvend kopi</string>
     <string name="sharing_managed_separately">Administreres separat</string>
     <string name="sharing_use_for">Brug denne indstilling til</string>
-    <string name="sharing_use_for_device_wide">Allerede den samme for alle profiler på dette tv.</string>
+    <string name="sharing_use_for_device_wide">Allerede den samme for alle profiler på denne enhed.</string>
     <string name="sharing_use_for_note">Alle profiler deler én værdi. En profil sat til Denne profil beholder sin egen.</string>
     <string name="sharing_all_profiles">Alle profiler</string>
     <string name="sharing_this_profile">Denne profil</string>
-    <string name="sharing_kept_on_device">Beholdes på dette tv</string>
+    <string name="sharing_kept_on_device">Beholdes på denne enhed</string>
     <string name="sharing_sync_devices">Synkroniser til andre enheder</string>
     <string name="sharing_sync_performance_note">Slået fra, medmindre du slår den til: den kan påvirke hastighed, hukommelse, lager eller hvad dette tv kan afspille.</string>
     <string name="sharing_sync_note">Send denne indstilling til den samme profil på dine andre tv\'er og telefoner.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Find en indstilling efter navn.</string>
     <string name="sharing_search_hint">Indstillingsnavn</string>
     <string name="sharing_search_confirm">Søg</string>
-    <string name="sharing_device_only">Kun dette tv</string>
+    <string name="sharing_device_only">Kun denne enhed</string>
     <string name="sharing_syncs">Synkroniserer</string>
     <string name="sharing_no_sync">Synkroniserer ikke</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Indstilling</string>
     <string name="sharing_group_sync">Synkroniser til dine andre enheder</string>
     <string name="sharing_group_sync_off">Setup Sync er slået fra. Slå den til i Live TV-indstillingerne for at synkronisere mellem enheder.</string>
-    <string name="sharing_group_profiles">Profiler på dette tv</string>
+    <string name="sharing_group_profiles">Profiler på denne enhed</string>
     <string name="sharing_group_settings">Alle indstillinger</string>
     <string name="sharing_part_open">Vælg enkelte indstillinger</string>
     <string name="sharing_part_whole">Synkroniser alle disse</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Kontoen eller profilen blev ændret under kopieringen.</string>
     <string name="sharing_err_busy">Indstillinger gendannes eller kopieres. Prøv igen.</string>
     <string name="sharing_err_try_again">Dine valg blev ændret i mellemtiden. Prøv igen.</string>
-    <string name="sharing_err_not_saved_device">Dine valg kunne ikke gemmes på dette tv.</string>
+    <string name="sharing_err_not_saved_device">Dine valg kunne ikke gemmes på denne enhed.</string>
     <string name="sharing_selected_count">%1$d valgt</string>
     <string name="sharing_parts_on">%1$d af %2$d slået til</string>
     <string name="sharing_cat_profiles">Profiler og forældrekontrol</string>
@@ -677,7 +677,7 @@
         <item quantity="one">%d indstilling</item>
         <item quantity="other">%d indstillinger</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profiler på dette tv, synkronisering til dine andre enheder og sikkerhedskopier – alt ét sted.</string>
+    <string name="sharing_page_subtitle">Profiler på denne enhed, synkronisering til dine andre enheder og sikkerhedskopier – alt ét sted.</string>
     <string name="sharing_section_profiles">Profiler</string>
     <string name="sharing_section_profiles_summary">Administrer profiler, og kopiér indstillinger mellem dem</string>
     <string name="sharing_manage_profiles_summary">Tilføj, rediger, slet og lås profiler.</string>
@@ -698,7 +698,7 @@
     <string name="sharing_err_dest_profile_removed">En destinationsprofil blev fjernet.</string>
     <string name="sharing_err_playback_backup_restore">Sikkerhedskopien af afspilningsindstillingerne kunne ikke gendannes. Tjek indstillingerne.</string>
     <string name="sharing_group_all">Alle indstillinger i denne gruppe</string>
-    <string name="sharing_group_all_note">Ændrer alle indstillinger i gruppen på én gang. Indstillinger, der bliver på dette tv, ændres ikke.</string>
+    <string name="sharing_group_all_note">Ændrer alle indstillinger i gruppen på én gang. Indstillinger, der bliver på denne enhed, ændres ikke.</string>
     <string name="sharing_value_mixed">Blandet</string>
     <string name="sharing_sec_playlists">Afspilningslister</string>
     <string name="sharing_sec_backup_channels">Reservekanaler</string>

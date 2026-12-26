@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Los canales de estos grupos van al principio de la lista de cada partido (tus canales de deportes del Reino Unido, por ejemplo). Sin ninguno, van primero los canales de tu región</string>
     <string name="sportsui_sx_none">Ninguno</string>
     <string name="sportsui_sx_about">Los marcadores, horarios, escudos y colores de los equipos vienen del feed público gratuito de ESPN. Algunas fechas de eventos vienen de sporting-events.org, y el calendario y los escudos de lucha libre de TheSportsDB. Los dardos, el snooker, el rugby y otros deportes que no cubren se encuentran en tu propia guía de TV.</string>
-    <string name="sportsui_sx_same_as_tv">Igual que este televisor (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Igual que este dispositivo (%1$s)</string>
     <string name="sportsui_sx_forget_them">Olvidarlas</string>
     <string name="sportsui_sx_cancel">Cancelar</string>
     <string name="sportsui_sx_from_guide">De tu guía</string>

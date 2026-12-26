@@ -933,7 +933,7 @@
     <string name="sub_font_serif">Talpas (serif)</string>
     <string name="sub_font_mono">Fix szélességű (monospace)</string>
     <string name="sub_font_import">Importálás telefonról</string>
-    <string name="sub_font_import_desc">Adj hozzá legfeljebb 10 MB-os .ttf vagy .otf betűtípust. Az importált betűtípusok ezen a tévén maradnak.</string>
+    <string name="sub_font_import_desc">Adj hozzá legfeljebb 10 MB-os .ttf vagy .otf betűtípust. Az importált betűtípusok ezen az eszközön maradnak.</string>
     <string name="sub_font_import_qr">Olvasd be a telefonoddal .ttf vagy .otf betűtípus hozzáadásához</string>
     <string name="sub_font_missing">A betűtípus nem érhető el ezen az eszközön. Helyette az alapértelmezett betűtípus látható.</string>
     <string name="sub_font_remove">%1$s eltávolítása</string>
@@ -2158,7 +2158,7 @@
     <string name="auth_qr_manual_instruction">Vagy nyisd meg ezt a címet: %1$s, és írd be a kódot</string>
     <string name="auth_qr_refresh">QR-kód frissítése</string>
     <string name="auth_qr_continue_without_account">Folytatás fiók nélkül</string>
-    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen a TV-n.</string>
+    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen az eszközön.</string>
     <string name="auth_qr_synced_data">Szinkronizált adataid</string>
     <string name="auth_qr_generating">QR-kód generálása...</string>
     <string name="auth_qr_unavailable">A QR-kód nem elérhető. Próbáld újra a frissítéssel.</string>
@@ -3219,14 +3219,14 @@
     <string name="debrid_stream_min_quality_title">"Minimális minőség"</string>
     <string name="player_mark_link_not_working">"Megjelölés halott linkként"</string>
     <string name="player_mark_dead_title">"Megjelölöd halott linkként?"</string>
-    <string name="player_mark_dead_message">"Ez a link halottként lesz megjelölve ezen a TV-n. Kikerül a forráslistából, és a Legjobb minőség automatikus lejátszás ezentúl kihagyja. Ezen a TV-n nem vonható vissza."</string>
+    <string name="player_mark_dead_message">"Ez a link halottként lesz megjelölve ezen az eszközön. Kikerül a forráslistából, és a Legjobb minőség automatikus lejátszás ezentúl kihagyja. Ezen az eszközön nem vonható vissza."</string>
     <string name="player_mark_dead_confirm">"Megjelölés"</string>
     <string name="dead_link_title">"Ez a link nem működik"</string>
     <string name="dead_link_body">"Ez a videó jóval rövidebb a vártnál, ezért helykitöltőnek tűnik. Többé nem lesz kiválasztva."</string>
     <string name="dead_link_play_next_best">"Következő legjobb lejátszása"</string>
     <string name="dead_link_keep_watching">"Tovább nézem"</string>
     <string name="stream_play_best">Legjobb forrás  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Ehhez a tévéhez választva: %1$s lejátszása</string>
+    <string name="stream_picked_for_tv">Ehhez az eszközhöz választva: %1$s lejátszása</string>
     <string name="stream_picked_speed">%1$s · internet kb. %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">legfeljebb 1080p</string>
     <string name="stream_picked_and">%1$s és %2$s</string>

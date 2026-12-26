@@ -139,6 +139,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `data/mediaserver/` | Plex, Jellyfin, Emby, Silo |
 | `domain/` | Models and repository interfaces |
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
+| `alerts/` | Phone and tablet notifications (Settings › Notifications): `PhoneAlerts` (start here), `AlertSources` what to tell, `AlertPlan` when, `AlertScores`, `AlertWakeups` the alarm and the regular check |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
 | `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's pages drawn as Nuvio's, plus our Emby, Spotify and Gemini (`docs/MUSIC.md`); `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
 | `youtube/` | nuTube: screen, player, captions, chat; colours `NuTubeColors` |

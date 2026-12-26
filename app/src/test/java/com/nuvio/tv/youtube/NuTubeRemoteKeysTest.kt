@@ -132,7 +132,7 @@ class NuTubeRemoteKeysTest {
                         } else false
                     }
                     Box(Modifier.fillMaxSize().then(sideMenu).background(NuvioTheme.colors.Background)) {
-                        val page = @androidx.compose.runtime.Composable { YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, viewModel = viewModel) }
+                        val page = @androidx.compose.runtime.Composable { YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, onDownloads = {}, viewModel = viewModel) }
                         if (onTablet) tablet.Page(page) else page()
                     }
                 }

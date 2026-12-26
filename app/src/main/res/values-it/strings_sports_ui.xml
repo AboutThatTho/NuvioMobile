@@ -591,7 +591,7 @@
     <string name="sportsui_not_found_live">"Non ancora trovata nei tuoi canali. Viene ricontrollata ogni minuto finché questa pagina è aperta."</string>
     <string name="sportsui_now_prefix">"Ora: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"In riproduzione su questa TV"</string>
+    <string name="sportsui_playing_on_tv">"In riproduzione su questo dispositivo"</string>
     <string name="sportsui_plus_one_stream">"+1 flusso"</string>
     <string name="sportsui_postponed_caps">"RINVIATA"</string>
     <string name="sportsui_premium_event">"EVENTO LIVE PREMIUM"</string>

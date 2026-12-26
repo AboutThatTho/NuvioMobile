@@ -183,11 +183,11 @@
     <string name="discover_country_why_made_series">Sorozat ebből az országból (%1$s), most az egyik legnépszerűbb.</string>
     <string name="discover_country_why_made_film">Film ebből az országból (%1$s), most az egyik legnépszerűbb.</string>
     <string name="discover_country_setting">Saját országom mutatása a „Felfedezés”-ben</string>
-    <string name="discover_country_setting_sub">Top 10 streamelésre, mi megy a moziban, és mi készül az Android TV-n beállított országban</string>
+    <string name="discover_country_setting_sub">Top 10 streamelésre, mi megy a moziban, és mi készül az eszközön beállított országban</string>
     <string name="licenses_attributions_justwatch_body">Streaming elérhetőségi adatok: JustWatch.</string>
     <string name="discover_country_change">Ország módosítása</string>
     <string name="discover_country_choose">Válassz országot</string>
-    <string name="discover_country_this_tv">Ez a tévé</string>
+    <string name="discover_country_this_tv">Ez az eszköz</string>
     <string name="discover_country_empty">Jelenleg nincs mit mutatni itt: %1$s</string>
     <string name="discover_country_empty_sub">Próbáld újra később, vagy válts országot.</string>
     <string name="discover_regional">"Regionális"</string>

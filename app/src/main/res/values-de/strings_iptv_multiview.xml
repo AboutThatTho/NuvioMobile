@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Dieser Stream ist nicht verfügbar. Versuche einen anderen Sender."</string>
     <string name="iptv_multiview_error_provider_trouble">"Der Anbieter hat gerade Probleme. Versuche es später erneut."</string>
     <string name="iptv_multiview_error_provider_failed">"Der Anbieter konnte diesen Stream nicht öffnen. Versuche es erneut."</string>
-    <string name="iptv_multiview_error_decode">"Dieser Fernseher kann den Stream nicht zusammen mit den anderen dekodieren. Entferne ein Feld oder wähle einen anderen Sender."</string>
+    <string name="iptv_multiview_error_decode">"Dieses Gerät kann den Stream nicht zusammen mit den anderen dekodieren. Entferne ein Feld oder wähle einen anderen Sender."</string>
     <string name="iptv_multiview_error_drm">"Dieser geschützte Sender konnte nicht entsperrt werden. Versuche einen anderen Sender."</string>
     <string name="iptv_multiview_error_unreachable">"Dieser Stream ist nicht erreichbar. Prüfe die Verbindung oder versuche es erneut."</string>
     <string name="iptv_multiview_error_failed">"Dieser Stream konnte nicht abgespielt werden. Versuche es erneut oder wähle einen anderen Sender."</string>
     <string name="iptv_multiview_error_lost">"Die Verbindung zu diesem Stream ist abgebrochen. Versuche es erneut oder wähle einen anderen Sender."</string>
-    <string name="iptv_multiview_error_start">"Dieser Fernseher konnte den Stream nicht starten. Versuche einen anderen Sender."</string>
+    <string name="iptv_multiview_error_start">"Dieses Gerät konnte den Stream nicht starten. Versuche einen anderen Sender."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout">"Layout"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>

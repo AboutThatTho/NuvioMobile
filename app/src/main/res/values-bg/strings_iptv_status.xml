@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Кодът изтече. Опитайте отново."</string>
     <string name="iptv_status_google_no_sign_in">"Google не върна вход. Опитайте отново."</string>
     <string name="iptv_status_drive_disconnected">"Изключено. Резервното ви копие остава във вашия Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Актуализирано от другия ви телевизор."</string>
+    <string name="iptv_status_updated_other_tv">"Актуализирано от другото ви устройство."</string>
     <string name="iptv_status_timed_out">"изтече времето"</string>
     <string name="iptv_status_google_lookup_failed">"не можа да се намери адресът на Google"</string>
     <string name="iptv_status_secure_connection_refused">"защитената връзка беше отказана"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Твърде много опити. Изчакайте минута и опитайте отново."</string>
     <string name="iptv_status_google_sign_in_failed">"Входът с Google се провали (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Актуално."</string>
-    <string name="iptv_status_sync_deleted">"Запазените ви настройки за Live TV бяха изтрити от облака. Този телевизор запазва собствените си настройки."</string>
+    <string name="iptv_status_sync_deleted">"Запазените ви настройки за Live TV бяха изтрити от облака. Това устройство запазва собствените си настройки."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Все още няма по-ранно копие."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"По-ранното копие беше възстановено."</string>
     <string name="iptv_status_sync_saved_unreachable">"Не можа да се достигнат запазените ви настройки. Опитайте отново."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Настройките ви за Live TV бяха възстановени."</string>
     <string name="iptv_status_sync_saved">"Настройките ви за Live TV са запазени."</string>
     <string name="iptv_status_sync_incomplete">"Синхронизирането не можа да завърши. Ще опита отново."</string>
-    <string name="iptv_status_sync_conflict">"Запазените ви настройки са се променили на друг телевизор. Опитайте отново."</string>
+    <string name="iptv_status_sync_conflict">"Запазените ви настройки са се променили на друго устройство. Опитайте отново."</string>
     <string name="iptv_status_sync_too_big">"Настройките ви за Live TV са твърде големи, за да се запазят в облака."</string>
     <string name="iptv_status_sync_unreachable">"Не можа да се достигне синхронизирането. Ще опита отново."</string>
     <string name="iptv_setup_sync_heading">"Синхронизация на настройката"</string>

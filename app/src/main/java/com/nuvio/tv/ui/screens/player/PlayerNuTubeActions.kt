@@ -176,8 +176,8 @@ internal fun PlayerNuTubeActions(
                 )
             }
             // Background audio and picture-in-picture, chosen for this video as in SmartTube.
-            if (!live) onYouTubeCarryOn?.let { carryOn ->
-                ControlButton(
+            onYouTubeCarryOn?.let { carryOn ->
+                if (!live) ControlButton( // A live one has only the window (NuTubeLiveWindow)
                     icon = Icons.Default.Headphones,
                     contentDescription = stringResource(R.string.nutube_label_background_audio),
                     onClick = { carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) },

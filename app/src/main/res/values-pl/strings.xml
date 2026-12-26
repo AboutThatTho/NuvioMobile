@@ -289,7 +289,7 @@
     <string name="sub_font_serif">Szeryfowa</string>
     <string name="sub_font_mono">O stałej szerokości</string>
     <string name="sub_font_import">Importuj z telefonu</string>
-    <string name="sub_font_import_desc">Dodaj czcionkę .ttf lub .otf do 10 MB. Zaimportowane czcionki zostają na tym TV.</string>
+    <string name="sub_font_import_desc">Dodaj czcionkę .ttf lub .otf do 10 MB. Zaimportowane czcionki zostają na tym urządzeniu.</string>
     <string name="sub_font_import_qr">Zeskanuj telefonem, aby dodać czcionkę .ttf lub .otf</string>
     <string name="sub_font_missing">Czcionka jest niedostępna na tym urządzeniu. Używana jest czcionka domyślna.</string>
     <string name="sub_font_remove">Usuń %1$s</string>
@@ -918,7 +918,7 @@
     <string name="auth_qr_manual_instruction">Lub wejdź na %1$s i wpisz</string>
     <string name="auth_qr_refresh">Odśwież QR</string>
     <string name="auth_qr_continue_without_account">Kontynuuj bez konta</string>
-    <string name="auth_qr_connected">Twoje konto jest połączone z tym TV.</string>
+    <string name="auth_qr_connected">Twoje konto jest połączone z tym urządzeniem.</string>
     <string name="auth_qr_synced_data">Zsynchronizowane dane</string>
     <string name="auth_qr_generating">Generowanie QR\u2026</string>
     <string name="auth_qr_unavailable">QR niedostępny. Odśwież, aby spróbować ponownie.</string>
@@ -3267,14 +3267,14 @@
     <string name="debrid_stream_min_quality_title">"Minimalna jakość"</string>
     <string name="player_mark_link_not_working">"Oznacz link jako martwy"</string>
     <string name="player_mark_dead_title">"Oznaczyć jako martwy link?"</string>
-    <string name="player_mark_dead_message">"Ten link zostanie oznaczony jako martwy na tym telewizorze. Zniknie z listy źródeł, a automatyczne odtwarzanie w najlepszej jakości będzie go odtąd pomijać. Na tym telewizorze nie można tego cofnąć."</string>
+    <string name="player_mark_dead_message">"Ten link zostanie oznaczony jako martwy na tym urządzeniu. Zniknie z listy źródeł, a automatyczne odtwarzanie w najlepszej jakości będzie go odtąd pomijać. Na tym urządzeniu nie można tego cofnąć."</string>
     <string name="player_mark_dead_confirm">"Oznacz jako martwy"</string>
     <string name="dead_link_title">"Ten link nie działa"</string>
     <string name="dead_link_body">"Ten film jest znacznie krótszy, niż powinien być ten tytuł, więc wygląda na zaślepkę. Nie zostanie ponownie wybrany."</string>
     <string name="dead_link_play_next_best">"Odtwórz następny najlepszy"</string>
     <string name="dead_link_keep_watching">"Oglądaj dalej"</string>
     <string name="stream_play_best">Najlepsze źródło  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Wybrane dla tego telewizora: odtwarza %1$s</string>
+    <string name="stream_picked_for_tv">Wybrane dla tego urządzenia: odtwarza %1$s</string>
     <string name="stream_picked_speed">%1$s · internet ok. %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">do 1080p</string>
     <string name="stream_picked_and">%1$s i %2$s</string>

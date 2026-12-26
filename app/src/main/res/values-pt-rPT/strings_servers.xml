@@ -64,7 +64,7 @@
     <string name="silo_profile_kids">"Crianças"</string>
     <string name="servers_failure_remote_playback">"O Plex só permite reproduzir deste servidor fora da rede de casa com Plex Pass ou Remote Watch Pass."</string>
     <string name="plex_add_description">"Inicie sessão com um código em plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Associe esta TV à sua conta Plex. A palavra-passe do Plex nunca é introduzida aqui."</string>
+    <string name="plex_sign_in_subtitle">"Associe este dispositivo à sua conta Plex. A palavra-passe do Plex nunca é introduzida aqui."</string>
     <string name="servers_code_starting">"A obter um código…"</string>
     <string name="plex_code_instructions">"No telemóvel ou computador, abra %1$s, inicie sessão no Plex e introduza este código."</string>
     <string name="plex_code_waiting">"A aguardar a introdução do código…"</string>
@@ -81,7 +81,7 @@
     <string name="plex_reach_remote">"Internet"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"O Plex Relay limita a qualidade de vídeo"</string>
-    <string name="plex_reach_offline_detail">"Inacessível a partir desta TV"</string>
+    <string name="plex_reach_offline_detail">"Inacessível a partir deste dispositivo"</string>
     <string name="plex_users_title">"Escolher um utilizador Plex Home"</string>
     <string name="plex_users_subtitle">"Quem está a ver em %1$s?"</string>
     <string name="plex_user_admin">"Administrador"</string>
@@ -94,7 +94,7 @@
     <string name="silo_address_subtitle">"Introduza o endereço onde abre o Silo num navegador."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"A procurar o Silo…"</string>
-    <string name="silo_code_subtitle">"Aprove esta TV em %1$s no telemóvel ou computador."</string>
+    <string name="silo_code_subtitle">"Aprove este dispositivo em %1$s no telemóvel ou computador."</string>
     <string name="silo_code_instructions">"Leia o código ou abra este endereço num dispositivo com sessão iniciada e introduza o código."</string>
     <string name="silo_code_denied">"Este início de sessão foi recusado."</string>
     <string name="silo_code_unavailable">"Este servidor não permite iniciar sessão com um código."</string>

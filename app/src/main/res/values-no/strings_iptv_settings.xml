@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Guiden, raden på Hjem og alt annet fra Live TV er av. Det slås av og på i Innstillinger → Sidefelt."</string>
     <string name="iptv_settings_turn_on">"Slå på"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Gjenopprett den tidligere kopien?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Oppsettet på denne TV-en erstattes med kopien som ble lagret før siste lagring."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Oppsettet på denne enheten erstattes med kopien som ble lagret før siste lagring."</string>
     <string name="iptv_settings_restore">"Gjenopprett"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Slett det lagrede oppsettet?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Den lagrede kopien slettes, og denne TV-en slutter å synkronisere. Denne TV-en beholder sitt eget oppsett."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Den lagrede kopien slettes, og denne enheten slutter å synkronisere. Denne enheten beholder sitt eget oppsett."</string>
     <string name="iptv_settings_disconnect_google_drive">"Koble fra Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Denne TV-en slutter å synkronisere. Sikkerhetskopien blir liggende i Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Denne enheten slutter å synkronisere. Sikkerhetskopien blir liggende i Google Drive."</string>
     <string name="iptv_settings_disconnect">"Koble fra"</string>
     <string name="iptv_settings_playlists_guides">"Spillelister og guider"</string>
     <string name="iptv_settings_playlists">"Spillelister"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"Konto"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Google-kontoen Live TV-oppsettet ditt lagres på"</string>
     <string name="iptv_settings_connected">"Tilkoblet"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stopp synkronisering på denne TV-en (sikkerhetskopien blir i Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stopp synkronisering på denne enheten (sikkerhetskopien blir i Drive)"</string>
     <string name="iptv_settings_setup_sync">"Synkronisering av oppsett"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Spillelistene dine (inkludert innloggingene), guider, favoritter, Sports- og Kalender-valg og Live TV-innstillinger lagres og holdes like på hver enhet du logger inn på. Når det er på, velger du hva som skal inkluderes."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Lagre oppsettet på denne TV-en og hold hver enhet lik"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Lagre oppsettet på denne enheten og hold hver enhet lik"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Holder spillelistene og innstillingene dine like på hver enhet du logger inn på."</string>
     <string name="iptv_settings_what_to_sync">"Hva som skal synkroniseres"</string>
     <string name="iptv_settings_sync_now">"Synkroniser nå"</string>
@@ -749,6 +749,7 @@
     <string name="iptv_side_menu_menu_features">"Sidefelt"</string>
     <string name="phone_same_menu">"Synkroniser sidefeltet med TV-en"</string>
     <string name="phone_same_menu_on">"Denne enheten og TV-en deler de samme sidene, rekkefølgen og startsiden."</string>
+    <string name="phone_last_profile_sub">Hopper over profilvalget og åpner profilen som sist ble brukt på denne enheten. TV-en beholder sitt eget valg.</string>
     <string name="phone_same_menu_off">"Denne enheten har egne sider, rekkefølge og startside."</string>
     <string name="phone_own_menu_bar">"De fire første sidene er linjen nederst."</string>
     <string name="phone_menu_about">"Sidene i appen, rekkefølgen og siden den åpnes på. En side som er av, er av overalt."</string>
@@ -982,7 +983,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Lagre oppsettet mitt"</string>
     <string name="iptv_settings_setup_sync_not_now">"Ikke nå"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Du har et lagret Live TV-oppsett"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Denne TV-en har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne TV-en."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Denne enheten har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne enheten."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Kombiner begge"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Bruk det lagrede oppsettet"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1014,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Kun i sportshuben</string>
     <string name="iptv_settings_sports_only_value">Kun i sportshuben: %1$s</string>
     <string name="iptv_settings_sports_only_help">Skjul disse kanalene i direkte-TV. Sportshuben kan fortsatt finne og spille dem.</string>
+    <string name="iptv_settings_use_https">Bruk HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Slå på hvis adressen til leverandøren din starter med https://</string>
 </resources>

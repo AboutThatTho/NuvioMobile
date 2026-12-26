@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Downloadmap</string>
     <string name="iptv_od_dl_folder_hint">Kies waar nieuwe films en afleveringen worden opgeslagen.</string>
     <string name="iptv_od_choose_folder">Map kiezen</string>
-    <string name="iptv_od_use_browse">Gebruik \'Schijven doorzoeken\' op deze tv.</string>
-    <string name="iptv_od_no_picker">Deze tv biedt geen mappenkiezer.</string>
+    <string name="iptv_od_use_browse">Gebruik \'Schijven doorzoeken\' op dit apparaat.</string>
+    <string name="iptv_od_no_picker">Dit apparaat biedt geen mappenkiezer.</string>
     <string name="iptv_od_browse_drives">Schijven doorzoeken</string>
     <string name="iptv_od_browse_drives_hint">Interne opslag, SD-kaart of USB-schijf</string>
-    <string name="iptv_od_no_file_settings">Deze tv opende de instellingen voor bestandstoegang niet.</string>
+    <string name="iptv_od_no_file_settings">Dit apparaat opende de instellingen voor bestandstoegang niet.</string>
     <string name="iptv_od_err_choose_episode">Kies een aflevering om te downloaden.</string>
     <string name="iptv_od_err_episode_playlist">Kies een aflevering uit deze playlist.</string>
     <string name="iptv_od_err_choose_folder">Kies eerst een downloadmap.</string>

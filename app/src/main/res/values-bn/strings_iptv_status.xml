@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"কোডের মেয়াদ শেষ। আবার চেষ্টা করুন।"</string>
     <string name="iptv_status_google_no_sign_in">"Google সাইন-ইন ফেরত দেয়নি। আবার চেষ্টা করুন।"</string>
     <string name="iptv_status_drive_disconnected">"বিচ্ছিন্ন। আপনার ব্যাকআপ আপনার Google Drive-এই থাকবে।"</string>
-    <string name="iptv_status_updated_other_tv">"আপনার অন্য টিভি থেকে আপডেট হয়েছে।"</string>
+    <string name="iptv_status_updated_other_tv">"আপনার অন্য ডিভাইস থেকে আপডেট হয়েছে।"</string>
     <string name="iptv_status_timed_out">"টাইম আউট"</string>
     <string name="iptv_status_google_lookup_failed">"Google-এর ঠিকানা খুঁজে পাওয়া যায়নি"</string>
     <string name="iptv_status_secure_connection_refused">"সুরক্ষিত সংযোগ প্রত্যাখ্যান করা হয়েছে"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"অনেক বেশি চেষ্টা। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"</string>
     <string name="iptv_status_google_sign_in_failed">"Google সাইন-ইন ব্যর্থ (%1$s)।%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"আপ টু ডেট।"</string>
-    <string name="iptv_status_sync_deleted">"ক্লাউড থেকে আপনার সেভ করা Live TV সেটআপ মুছে ফেলা হয়েছে। এই টিভি এর নিজের সেটআপ রেখে দেবে।"</string>
+    <string name="iptv_status_sync_deleted">"ক্লাউড থেকে আপনার সেভ করা Live TV সেটআপ মুছে ফেলা হয়েছে। এই ডিভাইস এর নিজের সেটআপ রেখে দেবে।"</string>
     <string name="iptv_status_sync_no_earlier_copy">"এখনো আগের কোনো কপি নেই।"</string>
     <string name="iptv_status_sync_restored_earlier_copy">"আগের কপি রিস্টোর হয়েছে।"</string>
     <string name="iptv_status_sync_saved_unreachable">"আপনার সেভ করা সেটআপে পৌঁছানো যায়নি। আবার চেষ্টা করুন।"</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"আপনার Live TV সেটআপ রিস্টোর হয়েছে।"</string>
     <string name="iptv_status_sync_saved">"আপনার Live TV সেটআপ সেভ হয়েছে।"</string>
     <string name="iptv_status_sync_incomplete">"সিঙ্ক শেষ করা যায়নি। আবার চেষ্টা করবে।"</string>
-    <string name="iptv_status_sync_conflict">"অন্য টিভিতে আপনার সেভ করা সেটআপ বদলেছে। আবার চেষ্টা করুন।"</string>
+    <string name="iptv_status_sync_conflict">"অন্য ডিভাইসে আপনার সেভ করা সেটআপ বদলেছে। আবার চেষ্টা করুন।"</string>
     <string name="iptv_status_sync_too_big">"আপনার Live TV সেটআপ ক্লাউডে সেভ করার জন্য অনেক বড়।"</string>
     <string name="iptv_status_sync_unreachable">"সিঙ্কে পৌঁছানো যায়নি। আবার চেষ্টা করবে।"</string>
     <string name="iptv_setup_sync_heading">"সেটআপ সিঙ্ক"</string>

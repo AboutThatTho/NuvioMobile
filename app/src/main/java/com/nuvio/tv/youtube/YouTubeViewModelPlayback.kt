@@ -188,7 +188,8 @@ internal fun YouTubeViewModel.rememberPlayed(item: YtItem) {
  * from the history, so repeated presses keep walking back instead of bouncing between two.
  */
 fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) -> Unit, onNone: () -> Unit): Job {
-    val target = if (playsFromPlaylist(currentVideoId)) inPlaylist(currentVideoId, -1) else lastPlayedBefore(currentVideoId)
+    val target = if (playsFromPlaylist(currentVideoId)) inPlaylist(currentVideoId, -1)
+        else if (currentVideoId in shortIds) shortBefore(currentVideoId) else lastPlayedBefore(currentVideoId)
     if (target == null) {
         onNone()
         return Job().apply { complete() }
@@ -202,6 +203,12 @@ fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) 
             onFailure = { onNone() }
         )
     }
+}
+/** Before a Short: the Short played before it, else the one before it in its list; never an ordinary video from earlier. */
+private fun YouTubeViewModel.shortBefore(currentVideoId: String): YtItem? {
+    history.removeAll { it.videoId == currentVideoId }
+    return history.lastOrNull { it.isShorts }?.also { history.remove(it) }
+        ?: queue.takeWhile { it.videoId != currentVideoId }.lastOrNull { it.kind == YtKind.VIDEO && it.isShorts && !it.isLive }
 }
 private fun YouTubeViewModel.lastPlayedBefore(currentVideoId: String): YtItem? {
     history.removeAll { it.videoId == currentVideoId }
@@ -325,7 +332,7 @@ fun YouTubeViewModel.closeShorts() { _short.value = null }
 /** New links for the Short on screen, after YouTube refused the old ones. Slow: off the main thread. */
 internal fun YouTubeViewModel.refreshShort(video: YtPlayable): YtPlayable {
     resolved.remove(video.videoId)
-    runCatching { service.invalidatePlaybackCache() }
+    runCatching { service.invalidateFormatCache() }
     return resolveBlocking(video.videoId, video.title, video.poster).copy(isShorts = true).also { resolved[video.videoId] = it }
 }
 private fun YouTubeViewModel.nextShortInQueue(currentVideoId: String): YtItem? =

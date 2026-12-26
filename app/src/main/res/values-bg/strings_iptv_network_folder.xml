@@ -13,7 +13,7 @@
     <string name="iptv_network_username">Потребителско име</string>
     <string name="iptv_network_username_hint">Оставете празно за гост достъп</string>
     <string name="iptv_network_password">Парола</string>
-    <string name="iptv_network_tips">Използвайте IP адреса на компютъра (имената често не се намират). В Windows споделете папката с достъп за четене/запис за този потребител и настройте мрежата като частна. Ако VPN на тази кутия е включен, може да се наложи да пропуснете домашната си мрежа през него.</string>
+    <string name="iptv_network_tips">Използвайте IP адреса на компютъра (имената често не се намират). В Windows споделете папката с достъп за четене/запис за този потребител и настройте мрежата като частна. Ако VPN на това устройство е включен, може да се наложи да пропуснете домашната си мрежа през него.</string>
     <string name="iptv_network_test_save">Тестване и запазване</string>
     <string name="iptv_network_save_anyway">Запазване въпреки това</string>
     <string name="iptv_network_remove">Премахване</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">Търсене във вашата домашна мрежа…</string>
     <string name="iptv_network_find_pick">Изберете компютъра или NAS устройството, на което да се запазват записите.</string>
     <string name="iptv_network_find_none">Нищо не е намерено. Проверете дали компютърът или NAS устройството е включено, в същата мрежа и със включено споделяне на файлове, след което потърсете отново. Или въведете адреса му.</string>
-    <string name="iptv_network_find_no_network">Този телевизор не е в домашна мрежа (Wi-Fi или Ethernet), така че няма какво да се търси.</string>
-    <string name="iptv_network_find_vpn">VPN на тази кутия е включен, така че някои компютри може да не се покажат. Ако вашият не е в списъка, въведете адреса му вместо това.</string>
+    <string name="iptv_network_find_no_network">Това устройство не е в домашна мрежа (Wi-Fi или Ethernet), така че няма какво да се търси.</string>
+    <string name="iptv_network_find_vpn">VPN на това устройство е включен, така че някои компютри може да не се покажат. Ако вашият не е в списъка, въведете адреса му вместо това.</string>
     <string name="iptv_network_find_again">Търсене отново</string>
     <string name="iptv_network_find_back">Назад</string>
     <string name="iptv_network_find_login_subtitle">Вход в %1$s.</string>

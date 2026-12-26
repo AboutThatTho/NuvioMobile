@@ -30,7 +30,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.EpgSource
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.model.completePlaylistAddress
+import com.nuvio.tv.livetv.model.playlistAddressHttps
 import com.nuvio.tv.livetv.model.playlistAddressPrefix
+import com.nuvio.tv.livetv.model.withoutPlaylistAddressScheme
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -256,6 +258,7 @@ internal fun SourceFormDialog(
 ) {
     val context = LocalContext.current
     val values = remember { fields.map { mutableStateOf(it.initial) } }
+    val https = remember { fields.map { mutableStateOf(playlistAddressHttps(it.initial, false)) } }
     var showAdvanced by remember { mutableStateOf(false) }
     var formError by remember { mutableStateOf<String?>(null) }
     var toggleValue by remember { mutableStateOf(toggle?.second ?: true) }
@@ -289,12 +292,24 @@ internal fun SourceFormDialog(
                 )
                 NuvioTextField(
                     value = values[i].value,
-                    onValueChange = { values[i].value = it },
+                    onValueChange = {
+                        values[i].value = it
+                        https[i].value = playlistAddressHttps(it, https[i].value)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = field.hint,
-                    prefixText = if (field.defaultHttp) playlistAddressPrefix(values[i].value) else null,
+                    prefixText = if (field.defaultHttp) playlistAddressPrefix(values[i].value, https[i].value) else null,
                     focusRequester = if (i == 0) firstField else null,
                     secret = field.secret
+                )
+                if (field.defaultHttp) SettingsToggleRow(
+                    title = context.getString(R.string.iptv_settings_use_https),
+                    subtitle = context.getString(R.string.iptv_settings_use_https_sub),
+                    checked = https[i].value,
+                    onToggle = {
+                        https[i].value = !https[i].value
+                        values[i].value = withoutPlaylistAddressScheme(values[i].value)
+                    }
                 )
             }
         }
@@ -340,7 +355,7 @@ internal fun SourceFormDialog(
                 onClick = {
                     val v = values.mapIndexed { i, value ->
                         when {
-                            fields[i].defaultHttp -> completePlaylistAddress(value.value)
+                            fields[i].defaultHttp -> completePlaylistAddress(value.value, https[i].value)
                             i in preserveWhitespaceAt -> value.value
                             else -> value.value.trim()
                         }

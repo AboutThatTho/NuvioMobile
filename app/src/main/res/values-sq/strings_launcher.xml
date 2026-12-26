@@ -261,6 +261,7 @@
     <string name="launcher_settings_background_glow_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një shkëlqim i zbehtë me ngjyrat e temës."</string>
     <string name="launcher_settings_background_artwork_desc">"Pas Faqes kryesore kur një aplikacion theksohet: grafika e tij, e turbulluar."</string>
     <string name="launcher_settings_background_custom_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një foto jotja."</string>
+    <string name="launcher_settings_background_none_desc">"Pas Faqes kryesore kur një aplikacion theksohet: vetëm sfondi i thjeshtë."</string>
     <string name="launcher_settings_wallpaper_desc">"Një imazh nga memoria e televizorit ose një disk USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikona nga një aplikacion me paketë ikonash, për çdo aplikacion. Mbaj OK mbi një aplikacion për të ndryshuar vetëm ikonën e tij."</string>
     <string name="launcher_settings_now_playing_card_desc">"Çfarë po luhet, me luaj/ndalo dhe tjetra, në shiritin e sipërm të Faqes kryesore pranë Njoftimeve."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Çiftimi i telefonit</string>
     <string name="preflight_pairing_body">Shko te %1$s → Opsionet e zhvilluesit → Korrigjimi me valë dhe zgjidh “Çifto pajisjen me kod çiftimi”. Lëre kodin në ekran dhe shkruaje në telefon.</string>
     <string name="setup_sync_title">Sinkronizimi i konfigurimit</string>
-    <string name="setup_sync_working">Po sillet konfigurimi në këtë TV…</string>
+    <string name="setup_sync_working">Po sillet konfigurimi në këtë pajisje…</string>
     <string name="setup_sync_background">Vazhdo ndërsa sinkronizohet</string>
     <string name="setup_sync_done">Konfigurimi yt është këtu</string>
     <string name="setup_sync_not_done">Konfigurimi ende nuk është sinkronizuar</string>
-    <string name="setup_sync_not_done_body">Nuk u konfirmua dot që konfigurimi arriti në këtë TV. Kontrollo internetin e TV-së dhe provo sërish.</string>
+    <string name="setup_sync_not_done_body">Nuk u konfirmua dot që konfigurimi arriti në këtë pajisje. Kontrollo internetin e pajisjes dhe provo sërish.</string>
     <string name="setup_sync_retry">Provo sërish</string>
     <string name="setup_sync_later">Më vonë</string>
     <string name="preflight_ready_body_paired">Telefoni yt po përfundon konfigurimin.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Shto</string>
     <string name="camera_added">U shtua</string>
     <string name="cameras_searching">Po kërkohet në rrjet…</string>
-    <string name="cameras_none_found">Asnjë kamerë nuk u përgjigj. Kontrollo që të jenë në të njëjtin rrjet me TV-në dhe ONVIF të jetë aktiv në aplikacionin e kamerës, pastaj kërko sërish.</string>
+    <string name="cameras_none_found">Asnjë kamerë nuk u përgjigj. Kontrollo që të jenë në të njëjtin rrjet me pajisjen dhe ONVIF të jetë aktiv në aplikacionin e kamerës, pastaj kërko sërish.</string>
     <string name="cameras_search_again">Kërko sërish</string>
     <string name="camera_login_sub">Emri dhe fjalëkalimi të vendosur në aplikacionin e kamerës.</string>
     <string name="camera_user">Emri i përdoruesit</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">Kamera u përgjigj por nuk dha video. Kontrollo që ONVIF dhe RTSP të jenë aktive në aplikacionin e saj.</string>
     <string name="camera_checking">Po kontrollohet…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Në Home Assistant krijo një token qasjeje afatgjatë: profili yt, Siguria, Krijo token. Qëndron në këtë TV.</string>
+    <string name="home_assistant_sub">Në Home Assistant krijo një token qasjeje afatgjatë: profili yt, Siguria, Krijo token. Qëndron në këtë pajisje.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Token qasjeje</string>
     <string name="home_assistant_connect">Lidhu</string>
     <string name="home_assistant_change">Ndrysho adresën ose tokenin</string>
     <string name="home_assistant_wrong_token">Home Assistant nuk e pranoi tokenin.</string>
-    <string name="home_assistant_no_answer">Home Assistant nuk u përgjigj. Kontrollo adresën dhe që TV të jetë në të njëjtin rrjet.</string>
+    <string name="home_assistant_no_answer">Home Assistant nuk u përgjigj. Kontrollo adresën dhe që pajisja të jetë në të njëjtin rrjet.</string>
     <string name="home_assistant_no_cameras">Home Assistant nuk ka ende kamera.</string>
     <string name="cameras_done">U krye</string>
     <string name="camera_phone_title">Shto kamera nga telefoni</string>

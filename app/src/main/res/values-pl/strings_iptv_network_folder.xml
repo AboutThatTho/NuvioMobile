@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">"Przeszukiwanie sieci domowej…"</string>
     <string name="iptv_network_find_pick">"Wybierz komputer lub NAS na nagrania."</string>
     <string name="iptv_network_find_none">"Nic nie znaleziono. Sprawdź, czy komputer lub NAS jest włączony, w tej samej sieci i ma włączone udostępnianie plików, i wyszukaj ponownie. Albo wpisz jego adres."</string>
-    <string name="iptv_network_find_no_network">"Ten telewizor nie jest w sieci domowej (Wi-Fi lub Ethernet), więc nie ma czego szukać."</string>
+    <string name="iptv_network_find_no_network">"To urządzenie nie jest w sieci domowej (Wi-Fi lub Ethernet), więc nie ma czego szukać."</string>
     <string name="iptv_network_find_vpn">"VPN tego urządzenia jest włączony, więc niektóre komputery mogą się nie pojawić. Jeśli twojego nie ma, wpisz jego adres."</string>
     <string name="iptv_network_find_again">"Szukaj ponownie"</string>
     <string name="iptv_network_find_back">"Wstecz"</string>

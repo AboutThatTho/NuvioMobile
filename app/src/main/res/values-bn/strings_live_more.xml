@@ -21,5 +21,5 @@
     <string name="live_showing_it">দেখাচ্ছে</string>
     <string name="live_maybe_showing">হয়তো</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_no_picker">এই টিভিতে সিস্টেম ফাইল পিকার নেই। \'এই টিভিতে\' চেষ্টা করুন।</string>
+    <string name="music_source_no_picker">এই ডিভাইসে সিস্টেম ফাইল পিকার নেই। \'এই ডিভাইসে\' চেষ্টা করুন।</string>
 </resources>

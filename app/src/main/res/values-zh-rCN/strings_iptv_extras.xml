@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"这台电视无法播放此视频。请换个来源，或切换到 MPV。"</string>
+    <string name="player_error_decoder_message">"此设备无法播放此视频。请换个来源，或切换到 MPV。"</string>
     <string name="iptv_settings_show_on_profiles">"在哪些用户中显示"</string>
     <string name="iptv_settings_show_on_profiles_value">"在哪些用户中显示：%1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"全部"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"在这里关闭的用户不会看到来自 %1$s 的频道、On Demand 和 Sports。播放列表本身对所有人保留"</string>
     <string name="iptv_backup_file">"备份文件"</string>
     <string name="iptv_backup_file_summary">"将设置保存为文件，或从文件恢复"</string>
-    <string name="iptv_backup_file_description">"把 Live TV 设置复制到一个 .nptv 文件：播放列表及其登录信息、节目指南、收藏、分组、Sports 和设置。不用 Setup Sync 时或想自己保留一份时很方便。"</string>
+    <string name="iptv_backup_file_description">.nptv 文件包含你的播放列表及其登录信息、节目单、收藏、分组和 VPN 配置，以及启动器、Live TV、Sports、发现、Music、nuTube 和播放的设置。Music 和 nuTube 的登录、历史记录和下载内容仍保留在此设备上。</string>
     <string name="iptv_backup_with_phone">"用手机备份或恢复"</string>
     <string name="iptv_backup_with_phone_description">"扫描二维码，把文件保存到手机，或把文件发送回来"</string>
-    <string name="iptv_backup_save_on_tv">"在这台电视上保存备份"</string>
+    <string name="iptv_backup_save_on_tv">"在此设备上保存备份"</string>
     <string name="iptv_backup_save_on_tv_description">"保存在 下载 › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"从这台电视恢复"</string>
-    <string name="iptv_backup_restore_on_tv_description">"这台电视上保存的备份，最新的在前"</string>
-    <string name="iptv_backup_none_on_tv">"这台电视上还没有备份。请先保存一个，或使用手机。"</string>
+    <string name="iptv_backup_restore_on_tv">"从此设备恢复"</string>
+    <string name="iptv_backup_restore_on_tv_description">"此设备上保存的备份，最新的在前"</string>
+    <string name="iptv_backup_none_on_tv">"此设备上还没有备份。请先保存一个，或使用手机。"</string>
     <string name="iptv_backup_saving">"正在保存…"</string>
     <string name="iptv_backup_saved_to">"已保存到 %1$s"</string>
-    <string name="iptv_backup_save_failed">"无法在这台电视上保存备份。请改用手机。"</string>
+    <string name="iptv_backup_save_failed">"无法在此设备上保存备份。请改用手机。"</string>
     <string name="iptv_backup_restoring">"正在恢复…"</string>
     <string name="iptv_backup_restored">"备份已恢复。发生变化的播放列表和节目指南正在加载。"</string>
     <string name="iptv_backup_restore_failed">"无法恢复该备份（其中没有播放列表或节目指南）。"</string>
     <string name="iptv_backup_restore_confirm_title">"恢复此备份？"</string>
-    <string name="iptv_backup_restore_confirm_message">"于 %1$s 在 %2$s 上保存。它将替换这台电视的 Nuvio 设置。开启 Setup Sync 时，你的其他电视也会随之更改。"</string>
+    <string name="iptv_backup_restore_confirm_message">"于 %1$s 在 %2$s 上保存。它将替换此设备的 Nuvio 设置。开启 Setup Sync 时，你的其他设备也会随之更改。"</string>
     <string name="iptv_backup_restore_confirm_button">"恢复"</string>
     <string name="iptv_backup_not_a_backup">"这不是 Nuvio Launcher 备份文件（.nptv）。"</string>
     <string name="iptv_backup_private_note">"备份文件包含你的播放列表登录信息。请妥善保管。"</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">你的球队和联赛行在“我的体育”中的顺序</string>
     <string name="iptv_sports_your_region">你的地区</string>
     <string name="iptv_sports_your_region_hint">“全部赛事”显示你所在地区的联赛，以及你关注的所有内容</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s（本电视）</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s（此设备）</string>
     <string name="iptv_sports_hide_scores_hint">适用于回看或稍后观看时。比赛会显示对阵双方和时间，但不显示比分</string>
     <string name="iptv_sports_score_delay">比分延迟</string>
     <string name="iptv_sports_score_delay_hint">IPTV 比现场比赛稍慢。比分、比赛时钟、结果和得分提醒会延迟这么久，以免在你看到之前就显示</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">已结束比赛的页面会列出精简版比赛：整场比赛剪辑成精彩部分</string>
     <string name="iptv_sports_data_credit">比分、赛程、球队标志和颜色来自 ESPN 的免费公开内容。部分赛事日期来自 sporting-events.org，摔跤赛程和标志来自 TheSportsDB。飞镖、斯诺克、橄榄球以及他们未覆盖的其他运动，可在你自己的电视节目单中找到。</string>
     <string name="iptv_sports_your_region_dialog">你的地区</string>
-    <string name="iptv_sports_region_same_tv">与本电视相同（%1$s）</string>
+    <string name="iptv_sports_region_same_tv">与此设备相同（%1$s）</string>
     <string name="iptv_sports_forget_fixes_confirm">要忘记你的频道修复吗？</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">体育会重新自行查找频道。你的球队和设置保持不变。</string>
     <string name="iptv_sports_forget_them">忘记它们</string>
@@ -1144,7 +1144,7 @@
     <string name="iptv_multiview_stream_not_available">此信号源不可用。请尝试其他频道。</string>
     <string name="iptv_multiview_provider_trouble">提供方出现问题。请稍后再试。</string>
     <string name="iptv_multiview_provider_cant_open">提供方无法打开此信号源。请重试。</string>
-    <string name="iptv_multiview_cant_decode">本电视无法同时解码此信号源和其他信号源。请移除一个窗口或选择其他频道。</string>
+    <string name="iptv_multiview_cant_decode">此设备无法同时解码此信号源和其他信号源。请移除一个窗口或选择其他频道。</string>
     <string name="iptv_multiview_protected_locked">无法解锁此受保护频道。请尝试其他频道。</string>
     <string name="iptv_multiview_cant_reach">无法连接此信号源。请检查连接或重试。</string>
     <string name="iptv_multiview_couldnt_play">此信号源无法播放。请重试或选择其他频道。</string>
@@ -1427,7 +1427,7 @@
     <string name="iptv_sports_age_min">%1$d 分钟</string>
     <string name="iptv_sports_age_hours">%1$d 小时</string>
     <string name="iptv_sports_age_days">%1$d 天</string>
-    <string name="iptv_multiview_couldnt_start">本电视无法开始播放此信号源。请尝试其他频道。</string>
+    <string name="iptv_multiview_couldnt_start">此设备无法开始播放此信号源。请尝试其他频道。</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">频道</string>
     <string name="iptv_sports_region_us">美国</string>

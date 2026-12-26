@@ -604,7 +604,7 @@
     <string name="sportsui_not_found_live">"Δεν βρέθηκε ακόμη στα κανάλια σας. Ελέγχεται ξανά κάθε λεπτό όσο αυτή η σελίδα είναι ανοιχτή."</string>
     <string name="sportsui_now_prefix">"Τώρα: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Παίζει σε αυτή την TV"</string>
+    <string name="sportsui_playing_on_tv">"Παίζει σε αυτή τη συσκευή"</string>
     <string name="sportsui_postponed_caps">"ΑΝΑΒΛΗΘΗΚΕ"</string>
     <string name="sportsui_premium_event">"PREMIUM LIVE EVENT"</string>
     <string name="sportsui_rec">"REC"</string>

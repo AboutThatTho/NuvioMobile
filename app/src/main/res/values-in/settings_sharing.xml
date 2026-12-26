@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Terapkan salinan</string>
     <string name="sharing_managed_separately">Dikelola terpisah</string>
     <string name="sharing_use_for">Gunakan pengaturan ini untuk</string>
-    <string name="sharing_use_for_device_wide">Sudah sama untuk semua profil di TV ini.</string>
+    <string name="sharing_use_for_device_wide">Sudah sama untuk semua profil di perangkat ini.</string>
     <string name="sharing_use_for_note">Semua profil berbagi satu nilai. Profil yang diatur ke Profil ini menyimpan nilainya sendiri.</string>
     <string name="sharing_all_profiles">Semua profil</string>
     <string name="sharing_this_profile">Profil ini</string>
-    <string name="sharing_kept_on_device">Disimpan di TV ini</string>
+    <string name="sharing_kept_on_device">Disimpan di perangkat ini</string>
     <string name="sharing_sync_devices">Sinkronkan ke perangkat lain</string>
     <string name="sharing_sync_performance_note">Nonaktif kecuali Anda mengaktifkannya: dapat memengaruhi kecepatan, memori, penyimpanan, atau apa yang dapat diputar TV ini.</string>
     <string name="sharing_sync_note">Kirim pengaturan ini ke profil yang sama di TV dan ponsel lain Anda.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Temukan pengaturan berdasarkan nama.</string>
     <string name="sharing_search_hint">Nama pengaturan</string>
     <string name="sharing_search_confirm">Pencarian</string>
-    <string name="sharing_device_only">Hanya TV ini</string>
+    <string name="sharing_device_only">Hanya perangkat ini</string>
     <string name="sharing_syncs">Tersinkron</string>
     <string name="sharing_no_sync">Tidak tersinkron</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Pengaturan</string>
     <string name="sharing_group_sync">Sinkronkan ke perangkat lain Anda</string>
     <string name="sharing_group_sync_off">Sinkronisasi Pengaturan nonaktif. Aktifkan di pengaturan Live TV untuk menyinkronkan antarperangkat.</string>
-    <string name="sharing_group_profiles">Profil di TV ini</string>
+    <string name="sharing_group_profiles">Profil di perangkat ini</string>
     <string name="sharing_group_settings">Semua pengaturan</string>
     <string name="sharing_part_open">Pilih pengaturan satu per satu</string>
     <string name="sharing_part_whole">Sinkronkan semua ini</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Akun atau profil berubah selama penyalinan.</string>
     <string name="sharing_err_busy">Pengaturan sedang dipulihkan atau disalin. Coba lagi.</string>
     <string name="sharing_err_try_again">Pilihan Anda berubah sementara itu. Coba lagi.</string>
-    <string name="sharing_err_not_saved_device">Pilihan Anda tidak dapat disimpan di TV ini.</string>
+    <string name="sharing_err_not_saved_device">Pilihan Anda tidak dapat disimpan di perangkat ini.</string>
     <string name="sharing_selected_count">%1$d dipilih</string>
     <string name="sharing_parts_on">%1$d dari %2$d aktif</string>
     <string name="sharing_cat_profiles">Profil &amp; kontrol orang tua</string>
@@ -676,7 +676,7 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d pengaturan</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profil di TV ini, sinkronisasi ke perangkat lain, dan cadangan, semua di satu tempat.</string>
+    <string name="sharing_page_subtitle">Profil di perangkat ini, sinkronisasi ke perangkat lain, dan cadangan, semua di satu tempat.</string>
     <string name="sharing_section_profiles">Profil</string>
     <string name="sharing_section_profiles_summary">Kelola profil dan salin setelan di antaranya</string>
     <string name="sharing_manage_profiles_summary">Tambah, edit, hapus, dan kunci profil.</string>
@@ -697,7 +697,7 @@
     <string name="sharing_err_dest_profile_removed">Profil tujuan telah dihapus.</string>
     <string name="sharing_err_playback_backup_restore">Cadangan pengaturan pemutaran gagal dipulihkan. Periksa pengaturannya.</string>
     <string name="sharing_group_all">Semua setelan di grup ini</string>
-    <string name="sharing_group_all_note">Mengubah semua setelan di grup ini sekaligus. Setelan yang tetap di TV ini tidak berubah.</string>
+    <string name="sharing_group_all_note">Mengubah semua setelan di grup ini sekaligus. Setelan yang tetap di perangkat ini tidak berubah.</string>
     <string name="sharing_value_mixed">Campuran</string>
     <string name="sharing_sec_playlists">Playlist</string>
     <string name="sharing_sec_backup_channels">Saluran cadangan</string>

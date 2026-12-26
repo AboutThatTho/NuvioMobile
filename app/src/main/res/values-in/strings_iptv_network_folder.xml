@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Nama pengguna"</string>
     <string name="iptv_network_username_hint">"Kosongkan untuk akses tamu"</string>
     <string name="iptv_network_password">"Kata sandi"</string>
-    <string name="iptv_network_tips">"Pakai alamat IP komputer (nama sering tidak ditemukan). Di Windows, bagikan folder dengan Baca/Tulis untuk pengguna itu dan atur jaringan ke Pribadi. Jika VPN box ini aktif, jaringan rumahmu mungkin perlu dibiarkan lewat."</string>
+    <string name="iptv_network_tips">"Pakai alamat IP komputer (nama sering tidak ditemukan). Di Windows, bagikan folder dengan Baca/Tulis untuk pengguna itu dan atur jaringan ke Pribadi. Jika VPN perangkat ini aktif, jaringan rumahmu mungkin perlu dibiarkan lewat."</string>
     <string name="iptv_network_test_save">"Uji dan Simpan"</string>
     <string name="iptv_network_save_anyway">"Tetap Simpan"</string>
     <string name="iptv_network_remove">"Hapus"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Mencari di jaringan rumahmu…"</string>
     <string name="iptv_network_find_pick">"Pilih komputer atau NAS untuk menyimpan rekaman."</string>
     <string name="iptv_network_find_none">"Tidak ditemukan. Pastikan komputer atau NAS menyala, di jaringan yang sama, dan berbagi file aktif, lalu cari lagi. Atau ketik alamatnya."</string>
-    <string name="iptv_network_find_no_network">"TV ini tidak terhubung ke jaringan rumah (Wi-Fi atau Ethernet), jadi tidak ada yang bisa dicari."</string>
-    <string name="iptv_network_find_vpn">"VPN box ini aktif, jadi beberapa komputer mungkin tidak muncul. Jika milikmu tidak ada, ketik alamatnya."</string>
+    <string name="iptv_network_find_no_network">"Perangkat ini tidak terhubung ke jaringan rumah (Wi-Fi atau Ethernet), jadi tidak ada yang bisa dicari."</string>
+    <string name="iptv_network_find_vpn">"VPN perangkat ini aktif, jadi beberapa komputer mungkin tidak muncul. Jika milikmu tidak ada, ketik alamatnya."</string>
     <string name="iptv_network_find_again">"Cari Lagi"</string>
     <string name="iptv_network_find_back">"Kembali"</string>
     <string name="iptv_network_find_login_subtitle">"Masuk ke %1$s."</string>

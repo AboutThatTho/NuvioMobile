@@ -136,6 +136,7 @@ fun NuvioMenuRow(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
+        interactionSource = rememberFocusFromStart(),
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
             .onSizeChanged { width = with(density) { it.width.toDp() } }

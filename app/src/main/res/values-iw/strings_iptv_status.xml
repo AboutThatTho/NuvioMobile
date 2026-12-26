@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"תוקף הקוד פג. נסו שוב."</string>
     <string name="iptv_status_google_no_sign_in">"Google לא החזיר התחברות. נסו שוב."</string>
     <string name="iptv_status_drive_disconnected">"נותק. הגיבוי נשאר ב-Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"עודכן מהטלוויזיה האחרת שלך."</string>
+    <string name="iptv_status_updated_other_tv">"עודכן מהמכשיר האחר שלך."</string>
     <string name="iptv_status_timed_out">"תם הזמן"</string>
     <string name="iptv_status_google_lookup_failed">"לא ניתן למצוא את הכתובת של Google"</string>
     <string name="iptv_status_secure_connection_refused">"החיבור המאובטח נדחה"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"יותר מדי ניסיונות. חכו דקה ונסו שוב."</string>
     <string name="iptv_status_google_sign_in_failed">"ההתחברות ל-Google נכשלה (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"מעודכן."</string>
-    <string name="iptv_status_sync_deleted">"הגדרת Nuvio השמורה נמחקה מהענן. הטלוויזיה הזו שומרת על ההגדרה שלה."</string>
+    <string name="iptv_status_sync_deleted">"הגדרת Nuvio השמורה נמחקה מהענן. המכשיר הזה שומר על ההגדרה שלו."</string>
     <string name="iptv_status_sync_no_earlier_copy">"עוד אין עותק קודם."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"העותק הקודם שוחזר."</string>
     <string name="iptv_status_sync_saved_unreachable">"אין גישה להגדרה השמורה. נסו שוב."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"הגדרת Nuvio שוחזרה."</string>
     <string name="iptv_status_sync_saved">"הגדרת Nuvio נשמרה."</string>
     <string name="iptv_status_sync_incomplete">"לא ניתן לסיים את הסנכרון. ינסה שוב."</string>
-    <string name="iptv_status_sync_conflict">"ההגדרה השמורה השתנתה בטלוויזיה אחרת. נסו שוב."</string>
+    <string name="iptv_status_sync_conflict">"ההגדרה השמורה השתנתה במכשיר אחר. נסו שוב."</string>
     <string name="iptv_status_sync_too_big">"הגדרת Nuvio גדולה מדי לשמירה בענן."</string>
     <string name="iptv_status_sync_unreachable">"אין חיבור לסנכרון. ינסה שוב."</string>
     <string name="iptv_setup_sync_heading">"סנכרון ההגדרה"</string>

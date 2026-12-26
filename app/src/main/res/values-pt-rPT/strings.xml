@@ -889,7 +889,7 @@
     <string name="sub_font_serif">Com serifa</string>
     <string name="sub_font_mono">Monoespaçado</string>
     <string name="sub_font_import">Importar do telemóvel</string>
-    <string name="sub_font_import_desc">Adicione um tipo de letra .ttf ou .otf até 10 MB. Os tipos de letra importados ficam guardados nesta TV.</string>
+    <string name="sub_font_import_desc">Adicione um tipo de letra .ttf ou .otf até 10 MB. Os tipos de letra importados ficam guardados neste dispositivo.</string>
     <string name="sub_font_import_qr">Leia com o telemóvel para adicionar um tipo de letra .ttf ou .otf</string>
     <string name="sub_font_missing">Tipo de letra indisponível neste dispositivo. A usar o tipo de letra predefinido.</string>
     <string name="sub_font_remove">Remover %1$s</string>
@@ -2075,7 +2075,7 @@
     <string name="auth_qr_manual_instruction">Ou vai a %1$s e introduz</string>
     <string name="auth_qr_refresh">Atualizar QR</string>
     <string name="auth_qr_continue_without_account">Continuar sem conta</string>
-    <string name="auth_qr_connected">A sua conta está ligada nesta TV.</string>
+    <string name="auth_qr_connected">A sua conta está ligada neste dispositivo.</string>
     <string name="auth_qr_synced_data">Os seus dados sincronizados</string>
     <string name="auth_qr_generating">A gerar QR\u2026</string>
     <string name="auth_qr_unavailable">QR indisponível. Atualize para tentar novamente.</string>
@@ -3234,14 +3234,14 @@
     <string name="debrid_stream_min_quality_title">"Qualidade mínima"</string>
     <string name="player_mark_link_not_working">"Marcar como link morto"</string>
     <string name="player_mark_dead_title">"Marcar como link morto?"</string>
-    <string name="player_mark_dead_message">"Este link será marcado como morto nesta TV. Sai da lista de fontes e a reprodução automática Melhor qualidade passa a ignorá-lo. Não é possível anular isto nesta TV."</string>
+    <string name="player_mark_dead_message">"Este link será marcado como morto neste dispositivo. Sai da lista de fontes e a reprodução automática Melhor qualidade passa a ignorá-lo. Não é possível anular isto neste dispositivo."</string>
     <string name="player_mark_dead_confirm">"Marcar como morto"</string>
     <string name="dead_link_title">"Este link não está a funcionar"</string>
     <string name="dead_link_body">"Este vídeo é muito mais curto do que o título deveria ser, pelo que parece um marcador de posição. Não voltará a ser escolhido."</string>
     <string name="dead_link_play_next_best">"Reproduzir o próximo melhor"</string>
     <string name="dead_link_keep_watching">"Continuar a ver"</string>
     <string name="stream_play_best">Melhor fonte  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Escolhido para este televisor: reproduz %1$s</string>
+    <string name="stream_picked_for_tv">Escolhido para este dispositivo: reproduz %1$s</string>
     <string name="stream_picked_speed">%1$s · internet a cerca de %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">até 1080p</string>
     <string name="stream_picked_and">%1$s e %2$s</string>

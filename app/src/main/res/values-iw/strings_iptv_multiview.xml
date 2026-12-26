@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"הסטרים הזה לא זמין. נסו ערוץ אחר."</string>
     <string name="iptv_multiview_error_provider_trouble">"יש לספק תקלה. נסו שוב מאוחר יותר."</string>
     <string name="iptv_multiview_error_provider_failed">"הספק לא הצליח לפתוח את הסטרים. נסו שוב."</string>
-    <string name="iptv_multiview_error_decode">"הטלוויזיה הזו לא יכולה לפענח את הסטרים לצד האחרים. הסירו חלונית או בחרו ערוץ אחר."</string>
+    <string name="iptv_multiview_error_decode">"המכשיר הזה לא יכול לפענח את הסטרים לצד האחרים. הסירו חלונית או בחרו ערוץ אחר."</string>
     <string name="iptv_multiview_error_drm">"לא ניתן לפתוח את הערוץ המוגן הזה. נסו ערוץ אחר."</string>
     <string name="iptv_multiview_error_unreachable">"אין גישה לסטרים. בדקו את החיבור או נסו שוב."</string>
     <string name="iptv_multiview_error_failed">"לא ניתן לנגן את הסטרים. נסו שוב או בחרו ערוץ אחר."</string>
     <string name="iptv_multiview_error_lost">"החיבור לסטרים אבד. נסו שוב או בחרו ערוץ אחר."</string>
-    <string name="iptv_multiview_error_start">"הטלוויזיה לא הצליחה להפעיל את הסטרים. נסו ערוץ אחר."</string>
+    <string name="iptv_multiview_error_start">"המכשיר לא הצליח להפעיל את הסטרים. נסו ערוץ אחר."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

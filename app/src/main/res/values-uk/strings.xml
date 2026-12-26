@@ -1480,7 +1480,7 @@
     <string name="auth_qr_scan_instruction">Відскануйте QR, підтвердіть у браузері, потім поверніться сюди.</string>
     <string name="auth_qr_refresh">Оновити QR</string>
     <string name="auth_qr_continue_without_account">Продовжити без акаунту</string>
-    <string name="auth_qr_connected">Ваш акаунт підключено на цьому ТВ.</string>
+    <string name="auth_qr_connected">Ваш акаунт підключено на цьому пристрої.</string>
     <string name="auth_qr_synced_data">Ваші синхронізовані дані</string>
     <string name="auth_qr_generating">Генерація QR\u2026</string>
     <string name="auth_qr_unavailable">QR недоступний. Оновіть для повтору.</string>
@@ -2711,7 +2711,7 @@
     <string name="sub_font_serif">"Із засічками"</string>
     <string name="sub_font_mono">"Моноширинний"</string>
     <string name="sub_font_import">"Імпорт із телефона"</string>
-    <string name="sub_font_import_desc">"Додайте шрифт .ttf або .otf до 10 МБ. Імпортовані шрифти лишаються на цьому телевізорі."</string>
+    <string name="sub_font_import_desc">"Додайте шрифт .ttf або .otf до 10 МБ. Імпортовані шрифти лишаються на цьому пристрої."</string>
     <string name="sub_font_import_qr">"Скануйте телефоном, щоб додати шрифт .ttf або .otf"</string>
     <string name="sub_font_missing">"Шрифт недоступний на цьому пристрої. Використовується типовий."</string>
     <string name="sub_font_remove">"Видалити %1$s"</string>
@@ -3359,14 +3359,14 @@
     <string name="debrid_stream_min_quality_title">"Мінімальна якість"</string>
     <string name="player_mark_link_not_working">"Позначити посилання неробочим"</string>
     <string name="player_mark_dead_title">"Позначити як неробоче?"</string>
-    <string name="player_mark_dead_message">"Посилання буде позначено неробочим на цьому телевізорі. Воно зникне зі списку джерел, а автозапуск найкращої якості його пропускатиме. Це не можна скасувати на цьому телевізорі."</string>
+    <string name="player_mark_dead_message">"Посилання буде позначено неробочим на цьому пристрої. Воно зникне зі списку джерел, а автозапуск найкращої якості його пропускатиме. Це не можна скасувати на цьому пристрої."</string>
     <string name="player_mark_dead_confirm">"Позначити"</string>
     <string name="dead_link_title">"Це посилання не працює"</string>
     <string name="dead_link_body">"Відео значно коротше, ніж має бути, тож схоже на заглушку. Воно більше не вибиратиметься."</string>
     <string name="dead_link_play_next_best">"Наступний найкращий"</string>
     <string name="dead_link_keep_watching">"Дивитися далі"</string>
     <string name="stream_play_best">Найкраще джерело  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Вибрано для цього телевізора: відтворює %1$s</string>
+    <string name="stream_picked_for_tv">Вибрано для цього пристрою: відтворює %1$s</string>
     <string name="stream_picked_speed">%1$s · інтернет близько %2$s Мбіт/с</string>
     <string name="stream_picked_up_to_1080p">до 1080p</string>
     <string name="stream_picked_and">%1$s і %2$s</string>

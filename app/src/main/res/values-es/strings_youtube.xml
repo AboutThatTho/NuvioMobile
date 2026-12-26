@@ -58,6 +58,15 @@
     <string name="nutube_add_to_playlist">Agregar a la lista de reproducción</string>
     <string name="nutube_block_channel">Bloquear este canal</string>
     <string name="nutube_not_interested">No interesado</string>
+    <string name="nutube_remove_from_history">Quitar del historial de reproducciones</string>
+    <string name="nutube_history_not_removed">YouTube no lo ha quitado. Inténtalo de nuevo en un momento.</string>
+    <string name="nutube_when_it_ends">Cuando termine</string>
+    <string name="nutube_you">Tú</string>
+    <string name="nutube_watch_later">Ver más tarde</string>
+    <string name="nutube_liked_videos">Vídeos que me gustan</string>
+    <string name="nutube_new_videos">Vídeos nuevos</string>
+    <string name="nutube_phone_previews">Vista previa al desplazarse</string>
+    <string name="nutube_phone_previews_sub">El vídeo que está a la vista se reproduce sin sonido. Nunca con datos móviles.</string>
     <string name="nutube_see_all">Ver todo</string>
     <string name="nutube_resume">Reanudar</string>
     <string name="nutube_channel_tag">CANAL</string>
@@ -197,13 +206,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Vincula una cuenta de YouTube para tus suscripciones, playlists e historial. Música usa la misma cuenta."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Aprueba el inicio de sesión en el teléfono u ordenador para terminar"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Desvincula esta cuenta solo en esta TV"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Desvincula esta cuenta solo en este dispositivo"</string>
     <string name="nutube_settings_thumbnail_previews">"Vista previa al resaltar"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Se reproduce un clip corto en la tarjeta en la que te detienes"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Subtítulos activados por defecto"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Activa los subtítulos en tu idioma siempre que el vídeo los tenga"</string>
     <string name="nutube_settings_content_region">"País de los vídeos"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Define el país de las pestañas Noticias y En directo. Automático usa la región de esta TV."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Define el país de las pestañas Noticias y En directo. Automático usa la región de este dispositivo."</string>
     <string name="nutube_settings_autoplay_next_video">"Seguir reproduciendo"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Al terminar un vídeo, pasa al siguiente (o a uno sugerido)"</string>
     <string name="nutube_settings_device_compatibility">"Compatibilidad de reproducción"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_needs_account">"Necesita una cuenta con sesión iniciada"</string>
     <string name="nutube_settings_in_use">"En uso"</string>
     <string name="nutube_label_background_audio">Reproducir audio en segundo plano</string>
+    <string name="nutube_more_replies">Más respuestas</string>
+    <string name="nutube_hide_replies">Ocultar respuestas</string>
+    <string name="nutube_comment_reply">Responder</string>
+    <string name="nutube_comment_replying">Respondiendo a %1$s</string>
+    <string name="nutube_comment_write">Comentar…</string>
+    <string name="nutube_comment_send">Publicar</string>
+    <string name="nutube_comment_copy">Copiar texto</string>
+    <string name="nutube_comment_posted">Comentario publicado.</string>
+    <string name="nutube_comment_post_failed">YouTube no ha confirmado tu comentario. Inténtalo de nuevo.</string>
+    <string name="nutube_tab_posts">Publicaciones</string>
+    <string name="nutube_channel_verified">Verificado</string>
 </resources>

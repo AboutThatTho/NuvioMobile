@@ -571,9 +571,10 @@ class LiveTvCloudSync @Inject constructor(
             when {
                 remote != null && usable(remote.data) -> {
                     val remoteView = initialUpload(parts.strip(remote.data))
-                    val merged = withEnabledValues(
-                        mergeSetups(readBase(uid), parts.freshen(local, remoteView), remoteView, removedHere),
-                        local, remoteView
+                    val base = readBase(uid)
+                    val merged = VpnListGuard.keep(
+                        withEnabledValues(mergeSetups(base, parts.freshen(local, remoteView), remoteView, removedHere), local, remoteView),
+                        base, local, remoteView, AccountSwitches.turningOn(SharingPolicy.current, SyncPart.VPN.name)
                     )
                     val changedHere = merged.toString() != local.toString()
                     if (changedHere) {

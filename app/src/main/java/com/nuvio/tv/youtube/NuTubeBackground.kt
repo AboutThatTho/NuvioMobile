@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -106,6 +107,12 @@ object NuTubeBackground {
     }
     private var stayPaused = false
 
+    /** A phone's video is being pulled down: its sound is looked up meanwhile, so it carries on sooner. */
+    fun getReady(context: Context, videoId: String?) {
+        videoId ?: return
+        scope.launch { runCatching { InAppMusic.getReady(context, videoId) } }
+    }
+
     /** True while [song] is a nuTube video carried on as audio (Music leaves it alone then). */
     fun owns(song: Song?): Boolean = song != null && song.videoId == _videoId.value
 
@@ -128,8 +135,9 @@ object NuTubeBackground {
 
     private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn, settle: Long) {
         val app = context.applicationContext
-        if (last.live) return
-        if (last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS) return
+        // A live one only in the window, which plays it itself (NuTubeLiveWindow).
+        if (last.live && mode != CarryOn.WINDOW) return
+        if (!last.live && last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS) return
         main.postDelayed({
             // Another video (up next, previous, a related pick) took its place, or the app is closing: nothing to carry on.
             if (currentRoute?.startsWith("player") == true || !appVisible) return@postDelayed
@@ -139,11 +147,21 @@ object NuTubeBackground {
 
     private var current: Snapshot? = null
 
+    /** Where [videoId]'s sound carries on from, for the window's picture while the sound itself is still loading. */
+    internal fun startedAt(videoId: String): Long = current?.takeIf { it.videoId == videoId }?.positionMs ?: 0L
+
     private fun start(context: Context, s: Snapshot, mode: CarryOn) {
         current = s
         Log.i(TAG, "carrying on ${s.videoId} as $mode from ${s.positionMs / 1000}s")
         appContext = context
         inWindow = mode == CarryOn.WINDOW
+        if (s.live) {
+            InAppMusic.pause()
+            NuTubeLiveWindow.open(s.videoId, plays = !stayPaused)
+            stayPaused = false
+            _videoId.value = s.videoId
+            return
+        }
         _videoId.value = s.videoId
         val song = Song(
             videoId = s.videoId,
@@ -156,6 +174,8 @@ object NuTubeBackground {
         val quiet = stayPaused
         stayPaused = false
         startJob = scope.launch {
+            // The links the video just played from. Not worth a wait: without them Music looks the video up itself.
+            kotlinx.coroutines.withTimeoutOrNull(LINKS_MS) { runCatching { InAppMusic.getReady(context, s.videoId) } }
             InAppMusic.playFrom(context, song, s.positionMs)
             if (quiet) InAppMusic.pause()
         }
@@ -236,7 +256,7 @@ object NuTubeBackground {
         // Keep the exact spot, in case this wasn't the same video and it is opened again later.
         val s = current
         val ctx = appContext
-        if (s != null && ctx != null && s.videoId == id) {
+        if (s != null && ctx != null && s.videoId == id && !s.live) {
             save(ctx, s, InAppMusic.currentPositionMs(), InAppMusic.state.value.durationMs.takeIf { it > 0 } ?: s.durationMs)
         }
         InAppMusic.pause()
@@ -269,12 +289,21 @@ object NuTubeBackground {
         idleJob?.cancel()
         idleJob = null
         _videoId.value = null
+        NuTubeLiveWindow.close()
         com.nuvio.tv.core.media.NowPlaying.forgetInApp()
     }
 
     /** True while a carried-on video is sounding, so starting a player shouldn't silence it yet. */
     val isCarrying: Boolean get() = _videoId.value != null
 }
+
+private const val LINKS_MS = 1_500L
+
+/** This close to the sound, the video takes over as it is. */
+private const val NEAR_MS = 2_500L
+
+/** The grown window covers a video that still loads for at most this long: shorter, and a slow one showed black. */
+private const val GROWN_COVERS_MS = 8_000L
 
 /**
  * The nuTube player screen's part in [NuTubeBackground]: keeps what the player shows (read in a coroutine, so the
@@ -297,9 +326,11 @@ fun NuTubeBackgroundPlayerHooks(
         val id = videoId ?: return@LaunchedEffect
         kotlinx.coroutines.flow.combine(player.playbackTimeline, player.uiState) { t, ui -> t to ui.isPlaying }
             .collect { (t, playing) ->
-                if (t.duration <= 0) return@collect
-                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, playing)
                 val i = info()
+                val live = t.isLive || i?.isLive == true || arguments?.getString("youtubeLive") == "true"
+                // A live video often has no length.
+                if (t.duration <= 0 && !live) return@collect
+                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, playing)
                 snapshot[0] = NuTubeBackground.Snapshot(
                     videoId = id,
                     title = i?.title ?: arguments?.getString("title").orEmpty(),
@@ -308,7 +339,7 @@ fun NuTubeBackgroundPlayerHooks(
                     positionMs = t.currentPosition,
                     durationMs = t.duration,
                     playing = playing,
-                    live = t.isLive || i?.isLive == true || arguments?.getString("youtubeLive") == "true"
+                    live = live
                 )
             }
     }
@@ -319,15 +350,24 @@ fun NuTubeBackgroundPlayerHooks(
         player.uiState.collect { ui ->
             if (!ui.isPlaying) return@collect
             val carried = NuTubeBackground.videoId.value ?: return@collect
-            if (carried == videoId) {
+            if (carried == videoId && NuTubeLiveWindow.videoId != carried) {
                 val audioAt = InAppMusic.currentPositionMs()
-                if (audioAt > 0) player.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(audioAt))
+                // From the small window it starts about where the sound is: another jump would only make it load again.
+                val near = NuTubeHandoff.growing != null && kotlin.math.abs(player.playbackTimeline.value.currentPosition - audioAt) < NEAR_MS
+                if (audioAt > 0 && !near) player.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(audioAt))
+                // The grown window stands in for the video until it plays from there.
+                if (NuTubeHandoff.growing != null && !near) kotlinx.coroutines.withTimeoutOrNull(GROWN_COVERS_MS) {
+                    kotlinx.coroutines.delay(100L)
+                    player.uiState.first { it.isPlaying && !it.isBuffering }
+                }
             }
             NuTubeBackground.onVideoPlaying()
+            NuTubeHandoff.grown()
         }
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(15_000L)
         NuTubeBackground.onVideoPlaying()
+        NuTubeHandoff.grown()
     }
 }

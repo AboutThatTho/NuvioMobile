@@ -183,7 +183,7 @@
     <string name="discover_country_why_made_series">Una serie hecha en %1$s, de las más populares ahora.</string>
     <string name="discover_country_why_made_film">Una película hecha en %1$s, de las más populares ahora.</string>
     <string name="discover_country_setting">Mostrar mi país en “Descubrir”</string>
-    <string name="discover_country_setting_sub">Un Top 10 en streaming, lo que está en cines y lo que se hace en el país configurado en tu Android TV</string>
+    <string name="discover_country_setting_sub">Un Top 10 en streaming, lo que está en cines y lo que se hace en el país configurado en tu dispositivo</string>
     <string name="licenses_attributions_justwatch_body">Datos de disponibilidad en streaming de JustWatch.</string>
     <string name="discover_regional">"Regional"</string>
 </resources>

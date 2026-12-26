@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Thư mục tải xuống</string>
     <string name="iptv_od_dl_folder_hint">Chọn nơi lưu phim và tập phim mới.</string>
     <string name="iptv_od_choose_folder">Chọn thư mục</string>
-    <string name="iptv_od_use_browse">Hãy dùng Duyệt ổ đĩa trên TV này.</string>
-    <string name="iptv_od_no_picker">TV này không có trình chọn thư mục.</string>
+    <string name="iptv_od_use_browse">Hãy dùng Duyệt ổ đĩa trên thiết bị này.</string>
+    <string name="iptv_od_no_picker">Thiết bị này không có trình chọn thư mục.</string>
     <string name="iptv_od_browse_drives">Duyệt ổ đĩa</string>
     <string name="iptv_od_browse_drives_hint">Bộ nhớ trong, thẻ SD hoặc ổ USB</string>
-    <string name="iptv_od_no_file_settings">TV này không mở cài đặt quyền truy cập tệp.</string>
+    <string name="iptv_od_no_file_settings">Thiết bị này không mở cài đặt quyền truy cập tệp.</string>
     <string name="iptv_od_err_choose_episode">Hãy chọn một tập để tải xuống.</string>
     <string name="iptv_od_err_episode_playlist">Hãy chọn một tập từ danh sách phát này.</string>
     <string name="iptv_od_err_choose_folder">Hãy chọn thư mục tải xuống trước.</string>

@@ -17,8 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,7 +31,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -46,39 +43,36 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.CardMarks
-import com.nuvio.tv.youtube.NuTubeChannel
 import com.nuvio.tv.youtube.NuTubeChannelPictures
 import com.nuvio.tv.youtube.NuTubeColors
-import com.nuvio.tv.youtube.NuTubePinnedChannels
+import com.nuvio.tv.youtube.YouTubeThumbnailPreview
 import com.nuvio.tv.youtube.YouTubeViewModel
 import com.nuvio.tv.youtube.YtItem
 import com.nuvio.tv.youtube.YtKind
 import com.nuvio.tv.youtube.cardInfoLines
 import com.nuvio.tv.youtube.openChannel
-import com.nuvio.tv.youtube.toggleChannelPin
-import com.nuvio.tv.youtube.toggleChannelSubscribe
 
 /*
  * What stands in nuTube's pages on an upright phone (MobileNuTubeFeed.kt), as the YouTube app has them: a tap plays or
  * opens, press and hold or the three dots open its menu.
  */
 
-/** A video across the page: its picture, then the channel's picture beside the name, the channel, views and time. */
+/** A video across the page: its picture, then the channel's picture (not on the channel's [ownPage]) beside the name, the channel, views and time, and under those Like, Comments and Save. [preview]: it plays without sound. */
 @Composable
-internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) {
+internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, ownPage: Boolean, preview: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) {
     val (channel, facts) = remember(item) { cardInfoLines(item) }
     Column(Modifier.fillMaxWidth().mobileHold(onMenu).clickable(role = Role.Button, onClick = onPlay)) {
-        VideoPicture(item, Modifier.fillMaxWidth(), if (wide) null else RoundedCornerShape(NuvioTheme.radii.lg), large = true)
+        VideoPicture(item, Modifier.fillMaxWidth(), if (wide) null else RoundedCornerShape(NuvioTheme.radii.lg), large = true) {
+            if (preview) YouTubeThumbnailPreview(item, viewModel, silent = true)
+        }
         Row(
-            Modifier.fillMaxWidth().padding(start = if (wide) NUTUBE_EDGE else 0.dp, top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xl),
+            Modifier.fillMaxWidth().padding(start = if (wide) NUTUBE_EDGE else 0.dp, top = NuvioTheme.spacing.md, bottom = if (item.kind == YtKind.VIDEO) NuvioTheme.spacing.sm else NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         ) {
-            if (channel != null && item.kind == YtKind.VIDEO) {
+            if (channel != null && item.kind == YtKind.VIDEO && !ownPage) {
                 LaunchedEffect(channel) { NuTubeChannelPictures.find(viewModel, item, channel) }
                 val known = NuTubeChannelPictures.of(channel)
                 val id = item.channelId ?: known?.id
@@ -94,6 +88,7 @@ internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean
                     if (channel != null) Facts(channel, 1, Modifier.weight(1f, fill = false))
                     if (facts.isNotBlank()) Facts(if (channel != null) DOT + facts else facts, 1)
                 }
+                if (item.kind == YtKind.VIDEO) QuickButtons(item, viewModel)
             }
             MenuDots(onMenu)
         }
@@ -167,39 +162,6 @@ internal fun ChannelCircle(item: YtItem, onOpen: () -> Unit, onMenu: () -> Unit)
     )
 }
 
-/** The top of a channel's page: its picture and name, then Subscribe across the page with Pin beside it. */
-@Composable
-internal fun MobileNuTubeChannel(channel: NuTubeChannel, viewModel: YouTubeViewModel) {
-    val context = LocalContext.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
-            ChannelPicture(channel.avatar, channel.name, 72.dp)
-            Column(Modifier.weight(1f)) {
-                Text(
-                    channel.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading()
-                )
-                channel.subscribers?.let { Facts(stringResource(R.string.nutube_channel_subscriber_count, it), 1) }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
-            val pinned = remember(NuTubePinnedChannels.changes, channel.id) { NuTubePinnedChannels.isPinned(context, channel.id) }
-            val pinIcon = if (pinned) Icons.Default.PushPin else Icons.Outlined.PushPin
-            val pinLabel = stringResource(if (pinned) R.string.nutube_channel_pinned else R.string.nutube_channel_pin)
-            val subscribed = channel.subscribed
-            if (subscribed != null) {
-                PageWideButton(
-                    stringResource(if (subscribed) R.string.nutube_channel_subscribed else R.string.nutube_channel_subscribe),
-                    { viewModel.toggleChannelSubscribe() }, Modifier.weight(1f), primary = !subscribed, enabled = !channel.busy
-                )
-                NuvioRoundButton(pinIcon, pinLabel, { toggleChannelPin(context, channel) }, selected = pinned)
-            } else {
-                PageWideButton(pinLabel, { toggleChannelPin(context, channel) }, Modifier.weight(1f), selected = pinned)
-            }
-        }
-    }
-}
-
 /** A button across the page, its name in the middle. */
 @Composable
 internal fun PageWideButton(text: String, onClick: () -> Unit, modifier: Modifier, primary: Boolean = false, selected: Boolean = false, enabled: Boolean = true) =
@@ -207,15 +169,15 @@ internal fun PageWideButton(text: String, onClick: () -> Unit, modifier: Modifie
 
 /** A channel's round picture, or the first letter of its name until there is one. */
 @Composable
-private fun ChannelPicture(url: String?, name: String, size: Dp, modifier: Modifier = Modifier) =
+internal fun ChannelPicture(url: String?, name: String, size: Dp, modifier: Modifier = Modifier) =
     Box(Modifier.size(size).skinCard(CircleShape, NuvioTheme.colors.BackgroundElevated).then(modifier), Alignment.Center) {
         if (url.isNullOrBlank()) Text(name.trim().take(1).uppercase(), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
         else AsyncImage(url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     }
 
-/** A video's 16:9 picture; [shape] null: edge to edge. */
+/** A video's 16:9 picture; [shape] null: edge to edge. [over] is drawn on it, under its marks. */
 @Composable
-private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large: Boolean = false) =
+private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large: Boolean = false, over: @Composable () -> Unit = {}) =
     Box(modifier.aspectRatio(16f / 9f).let { if (shape != null) it.skinCard(shape, NuvioTheme.colors.BackgroundCard) else it.background(NuvioTheme.colors.BackgroundCard) }) {
         // A card's own picture is a TV card's size; across a phone YouTube's larger one is sharper. Old videos have none.
         val usual = item.thumbnail
@@ -227,6 +189,7 @@ private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large:
             onError = { if (sharper != null) missing = true },
             modifier = Modifier.fillMaxSize()
         )
+        over()
         CardMarks(item)
     }
 
@@ -241,10 +204,10 @@ private fun Name(text: String, lines: Int) =
     Text(text, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = lines, overflow = TextOverflow.Ellipsis)
 
 @Composable
-private fun Facts(text: String, lines: Int, modifier: Modifier = Modifier) =
+internal fun Facts(text: String, lines: Int, modifier: Modifier = Modifier) =
     Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = lines, overflow = TextOverflow.Ellipsis)
 
-private const val DOT = " · "
+internal const val DOT = " · "
 
 /** How much of the page's width a small video's picture takes. */
 private const val SMALL_PICTURE = 0.42f

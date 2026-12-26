@@ -952,7 +952,7 @@
     <string name="sub_font_serif">סריף</string>
     <string name="sub_font_mono">מונוספייס</string>
     <string name="sub_font_import">ייבוא מהטלפון</string>
-    <string name="sub_font_import_desc">הוספת גופן ttf או otf בגודל של עד 10 MB. גופנים שיובאו נשארים בטלוויזיה הזו.</string>
+    <string name="sub_font_import_desc">הוספת גופן ttf או otf בגודל של עד 10 MB. גופנים שיובאו נשארים במכשיר הזה.</string>
     <string name="sub_font_import_qr">יש לסרוק בטלפון כדי להוסיף גופן ttf או otf</string>
     <string name="sub_font_missing">הגופן אינו זמין במכשיר זה. משתמשים בגופן ברירת המחדל.</string>
     <string name="sub_font_remove">הסרת %1$s</string>
@@ -2205,7 +2205,7 @@
     <string name="auth_qr_manual_instruction">אפשר גם לגשת אל %1$s ולהזין</string>
     <string name="auth_qr_refresh">רענון קוד QR</string>
     <string name="auth_qr_continue_without_account">המשך ללא חשבון</string>
-    <string name="auth_qr_connected">החשבון שלך מחובר בטלוויזיה זו.</string>
+    <string name="auth_qr_connected">החשבון שלך מחובר במכשיר הזה.</string>
     <string name="auth_qr_synced_data">הנתונים שלך</string>
     <string name="auth_qr_generating">יוצר קוד QR…</string>
     <string name="auth_qr_unavailable">קוד ה-QR לא זמין. יש לרענן כדי לנסות שוב.</string>
@@ -3363,14 +3363,14 @@
     <string name="debrid_stream_min_quality_title">"איכות מינימלית"</string>
     <string name="player_mark_link_not_working">"סימון כקישור מת"</string>
     <string name="player_mark_dead_title">"לסמן כקישור מת?"</string>
-    <string name="player_mark_dead_message">"הקישור הזה יסומן כמת בטלוויזיה הזו. הוא יוסר מרשימת המקורות, והניגון האוטומטי באיכות הטובה ביותר ידלג עליו מעתה. לא ניתן לבטל זאת בטלוויזיה הזו."</string>
+    <string name="player_mark_dead_message">"הקישור הזה יסומן כמת במכשיר הזה. הוא יוסר מרשימת המקורות, והניגון האוטומטי באיכות הטובה ביותר ידלג עליו מעתה. לא ניתן לבטל זאת במכשיר הזה."</string>
     <string name="player_mark_dead_confirm">"סימון כמת"</string>
     <string name="dead_link_title">"הקישור הזה לא עובד"</string>
     <string name="dead_link_body">"הסרטון הזה קצר בהרבה ממה שהכותר אמור להיות, ולכן נראה שזה מציין מקום. הוא לא ייבחר שוב."</string>
     <string name="dead_link_play_next_best">"ניגון ההתאמה הבאה"</string>
     <string name="dead_link_keep_watching">"להמשיך לצפות"</string>
     <string name="stream_play_best">המקור הטוב ביותר  ·  %1$s</string>
-    <string name="stream_picked_for_tv">נבחר לטלוויזיה הזו: מנגן %1$s</string>
+    <string name="stream_picked_for_tv">נבחר למכשיר הזה: מנגן %1$s</string>
     <string name="stream_picked_speed">%1$s · אינטרנט בערך %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">עד 1080p</string>
     <string name="stream_picked_and">%1$s ו-%2$s</string>

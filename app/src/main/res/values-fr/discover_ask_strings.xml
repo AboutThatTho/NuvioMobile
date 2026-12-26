@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">Très rapide, gratuit au départ, des suggestions moins précises</string>
     <string name="discover_ai_chatgpt_line">GPT. Payant à l\'usage, très bon marché, les meilleures suggestions</string>
     <string name="discover_ai_claude_line">Anthropic. Payant à l\'usage</string>
-    <string name="discover_ai_stored_lead">« Découvrir » utilise votre propre clé. Elle reste chiffrée sur ce boîtier et n\'est pas synchronisée avec votre compte.</string>
+    <string name="discover_ai_stored_lead">« Découvrir » utilise votre propre clé. Elle reste chiffrée sur cet appareil et n\'est pas synchronisée avec votre compte.</string>
     <string name="discover_ai_add_title">Ajouter ou changer votre clé %1$s</string>
     <string name="discover_ai_step_1">Scannez ceci avec votre téléphone</string>
     <string name="discover_ai_step_2">Suivez le lien pour obtenir une clé</string>

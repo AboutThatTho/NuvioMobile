@@ -24,6 +24,7 @@ internal object AreaLinks {
 
     suspend fun open(context: Context, nav: NavHostController, link: AreaLink) {
         if (link is AreaLink.LiveTv) {
+            closeVideo(nav)
             LiveTvLauncherRows.open(context, nav, link.url)
             return
         }
@@ -37,6 +38,11 @@ internal object AreaLinks {
             is AreaLink.MusicPlaylist, is AreaLink.MusicSong, is AreaLink.MusicPlay -> music(context, nav, link)
             is AreaLink.LiveTv -> Unit
         }
+    }
+
+    /** Closes an open film or nuTube video, which would play on unseen under the page a link opens. */
+    fun closeVideo(nav: NavHostController) {
+        while (nav.currentDestination?.route == Screen.Player.route && nav.popBackStack()) Unit
     }
 
     private fun search(nav: NavHostController, link: AreaLink.Search) {

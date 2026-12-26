@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"Iza Početne dok je aplikacija označena: prigušen sjaj u bojama tvoje teme."</string>
     <string name="launcher_settings_background_artwork_desc">"Iza Početne dok je aplikacija označena: njena sopstvena slika, zamućena."</string>
     <string name="launcher_settings_background_custom_desc">"Iza Početne dok je aplikacija označena: tvoja slika."</string>
+    <string name="launcher_settings_background_none_desc">"Iza Početne dok je aplikacija označena: samo obična pozadina."</string>
     <string name="launcher_settings_wallpaper_desc">"Slika iz memorije TV-a ili sa USB diska."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikone iz aplikacije sa paketom ikona, za sve aplikacije. Drži OK na aplikaciji da promeniš samo njenu ikonu."</string>
     <string name="launcher_settings_now_playing_card_desc">"Šta svira, uz pusti/pauza i sledeće, u gornjoj traci Početne pored Obaveštenja."</string>
@@ -415,11 +416,11 @@
     <string name="preflight_item_pairing">Uparivanje telefona</string>
     <string name="preflight_pairing_body">Idi na %1$s → Opcije za razvojne programere → Bežično otklanjanje grešaka i odaberi Upari uređaj kodom za uparivanje. Ostavi kod na ekranu i upiši ga na telefonu.</string>
     <string name="setup_sync_title">Sinkronizacija podešavanja</string>
-    <string name="setup_sync_working">Prenošenje tvojih podešavanja na ovaj TV…</string>
+    <string name="setup_sync_working">Prenošenje tvojih podešavanja na ovaj uređaj…</string>
     <string name="setup_sync_background">Nastavi dok se sinkronizira</string>
     <string name="setup_sync_done">Tvoje su podešavanja ovde</string>
     <string name="setup_sync_not_done">Podešavanja još nisu sinkronizirane</string>
-    <string name="setup_sync_not_done_body">Nije moguće potvrditi da su podešavanja stigle na ovaj TV. Proveri internet vezu TV-a i pokušaj ponovo.</string>
+    <string name="setup_sync_not_done_body">Nije moguće potvrditi da su podešavanja stigle na ovaj uređaj. Proveri internet vezu uređaja i pokušaj ponovo.</string>
     <string name="setup_sync_retry">Pokušaj ponovo</string>
     <string name="setup_sync_later">Kasnije</string>
     <string name="preflight_ready_body_paired">Telefon dovršava postavljanje.</string>
@@ -481,7 +482,7 @@
     <string name="camera_add">Dodaj</string>
     <string name="camera_added">Dodano</string>
     <string name="cameras_searching">Pretraživanje mreže…</string>
-    <string name="cameras_none_found">Nijedna kamera nije odgovorila. Proveri da li su na istoj mreži kao TV i da li je ONVIF uključen u aplikaciji kamere pa ponovo traži.</string>
+    <string name="cameras_none_found">Nijedna kamera nije odgovorila. Proveri da li su na istoj mreži kao uređaj i da li je ONVIF uključen u aplikaciji kamere pa ponovo traži.</string>
     <string name="cameras_search_again">Traži ponovo</string>
     <string name="camera_login_sub">Ime i lozinka postavljeni u aplikaciji kamere.</string>
     <string name="camera_user">Korisničko ime</string>
@@ -490,13 +491,13 @@
     <string name="camera_no_stream">Kamera je odgovorila, ali nije poslala video. Proveri da li su ONVIF i RTSP uključeni u njezinoj aplikaciji.</string>
     <string name="camera_checking">Provera…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">U Home Assistantu izradi dugotrajni pristupni token: tvoj profil, Bezbednost, Izradi token. Ostaje na ovom TV-u.</string>
+    <string name="home_assistant_sub">U Home Assistantu izradi dugotrajni pristupni token: tvoj profil, Bezbednost, Izradi token. Ostaje na ovom uređaju.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Pristupni token</string>
     <string name="home_assistant_connect">Poveži</string>
     <string name="home_assistant_change">Promeni adresu ili token</string>
     <string name="home_assistant_wrong_token">Home Assistant nije prihvatio taj token.</string>
-    <string name="home_assistant_no_answer">Home Assistant nije odgovorio. Proveri adresu i da je TV na istoj mreži.</string>
+    <string name="home_assistant_no_answer">Home Assistant nije odgovorio. Proveri adresu i da je uređaj na istoj mreži.</string>
     <string name="home_assistant_no_cameras">Home Assistant još nema kamera.</string>
     <string name="cameras_done">Gotovo</string>
     <string name="camera_phone_title">Dodaj kamere s telefona</string>

@@ -602,7 +602,7 @@
     <string name="sportsui_not_found_guides">"Trenutno nije u vodičima vaših kanala. Vodiči se ažuriraju tokom dana, pa proverite bliže početku."</string>
     <string name="sportsui_not_found_live">"Još nije pronađeno u vašim kanalima. Proverava se svakog minuta dok je stranica otvorena."</string>
     <string name="sportsui_now_prefix">"Sada: "</string>
-    <string name="sportsui_playing_on_tv">"Pušta se na ovom TV-u"</string>
+    <string name="sportsui_playing_on_tv">"Pušta se na ovom uređaju"</string>
     <string name="sportsui_postponed_caps">"ODLOŽENO"</string>
     <string name="sportsui_premium_event">"PREMIUM LIVE EVENT"</string>
     <string name="sportsui_rec">"REC"</string>

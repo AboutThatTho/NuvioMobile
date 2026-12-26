@@ -292,7 +292,7 @@ internal fun LiveTvSettingsContent(
                 ) {
                     SubHeading(context.getString(R.string.iptv_settings_playlists))
                     PrivatePlaylistsRow(viewModel)
-                    SettingsActionRow(
+                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_add_from_your_phone),
                         subtitle = context.getString(R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist),
                         leadingIcon = Icons.Default.PhoneAndroid,
@@ -1171,13 +1171,13 @@ internal fun LiveTvSettingsContent(
                         s.audioPassthrough,
                         { update { it.copy(audioPassthrough = !it.audioPassthrough) } }
                     )
-                    SettingsActionRow(
+                    if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_match_frame_rate),
                         subtitle = context.getString(R.string.iptv_settings_switches_the_tv_to_the_video_s_frame),
                         value = frameRateModes(context).firstOrNull { it.first == s.frameRateMode }?.second ?: context.getString(R.string.playback_afr_off),
                         onClick = { dialog = LiveDialog.FrameRate }
                     )
-                    if (s.frameRateMode != "OFF") SettingsToggleRow(
+                    if (s.frameRateMode != "OFF" && !com.nuvio.tv.mobile.rememberIsPhoneDevice()) SettingsToggleRow(
                         context.getString(R.string.playback_resolution_matching),
                         context.getString(R.string.playback_resolution_matching_sub),
                         s.matchResolution,

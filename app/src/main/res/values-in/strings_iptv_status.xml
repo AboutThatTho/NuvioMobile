@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Kode kedaluwarsa. Coba lagi."</string>
     <string name="iptv_status_google_no_sign_in">"Google tidak mengembalikan login. Coba lagi."</string>
     <string name="iptv_status_drive_disconnected">"Terputus. Cadangan Anda tetap ada di Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Diperbarui dari TV Anda yang lain."</string>
+    <string name="iptv_status_updated_other_tv">"Diperbarui dari perangkat Anda yang lain."</string>
     <string name="iptv_status_timed_out">"waktu habis"</string>
     <string name="iptv_status_google_lookup_failed">"tidak dapat menemukan alamat Google"</string>
     <string name="iptv_status_secure_connection_refused">"koneksi aman ditolak"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi."</string>
     <string name="iptv_status_google_sign_in_failed">"Login Google gagal (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Sudah terbaru."</string>
-    <string name="iptv_status_sync_deleted">"Penyiapan Nuvio tersimpan dihapus dari cloud. TV ini tetap menyimpan penyiapannya sendiri."</string>
+    <string name="iptv_status_sync_deleted">"Penyiapan Nuvio tersimpan dihapus dari cloud. Perangkat ini tetap menyimpan penyiapannya sendiri."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Belum ada salinan sebelumnya."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Salinan sebelumnya dipulihkan."</string>
     <string name="iptv_status_sync_saved_unreachable">"Tidak dapat menjangkau penyiapan tersimpan. Coba lagi."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Penyiapan Nuvio dipulihkan."</string>
     <string name="iptv_status_sync_saved">"Penyiapan Nuvio Anda tersimpan."</string>
     <string name="iptv_status_sync_incomplete">"Tidak dapat menyelesaikan sinkronisasi. Akan dicoba lagi."</string>
-    <string name="iptv_status_sync_conflict">"Penyiapan tersimpan berubah di TV lain. Coba lagi."</string>
+    <string name="iptv_status_sync_conflict">"Penyiapan tersimpan berubah di perangkat lain. Coba lagi."</string>
     <string name="iptv_status_sync_too_big">"Penyiapan Nuvio Anda terlalu besar untuk disimpan ke cloud."</string>
     <string name="iptv_status_sync_unreachable">"Tidak dapat menjangkau sinkronisasi. Akan dicoba lagi."</string>
     <string name="iptv_setup_sync_heading">"Sinkronisasi Penyiapan"</string>

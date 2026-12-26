@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Папка за изтегляния</string>
     <string name="iptv_od_dl_folder_hint">Изберете къде да се запазват новите филми и епизоди.</string>
     <string name="iptv_od_choose_folder">Избери папка</string>
-    <string name="iptv_od_use_browse">Използвайте „Разглеждане на дискове“ на този телевизор.</string>
-    <string name="iptv_od_no_picker">Този телевизор няма избор на папка.</string>
+    <string name="iptv_od_use_browse">Използвайте „Разглеждане на дискове“ на това устройство.</string>
+    <string name="iptv_od_no_picker">Това устройство няма избор на папка.</string>
     <string name="iptv_od_browse_drives">Разглеждане на дискове</string>
     <string name="iptv_od_browse_drives_hint">Вътрешна памет, SD карта или USB устройство</string>
-    <string name="iptv_od_no_file_settings">Този телевизор не отвори настройките за достъп до файлове.</string>
+    <string name="iptv_od_no_file_settings">Това устройство не отвори настройките за достъп до файлове.</string>
     <string name="iptv_od_err_choose_episode">Изберете епизод за изтегляне.</string>
     <string name="iptv_od_err_episode_playlist">Изберете епизод от този плейлист.</string>
     <string name="iptv_od_err_choose_folder">Първо изберете папка за изтегляния.</string>

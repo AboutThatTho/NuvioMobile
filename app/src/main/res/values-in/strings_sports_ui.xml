@@ -596,7 +596,7 @@
     <string name="sportsui_not_found_live">"Belum ditemukan di saluran Anda. Diperiksa lagi tiap menit selama halaman ini terbuka."</string>
     <string name="sportsui_now_prefix">"Sekarang: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Diputar di TV ini"</string>
+    <string name="sportsui_playing_on_tv">"Diputar di perangkat ini"</string>
     <string name="sportsui_plus_one_stream">"+1 stream"</string>
     <string name="sportsui_postponed_caps">"DITUNDA"</string>
     <string name="sportsui_premium_event">"ACARA LANGSUNG PREMIUM"</string>

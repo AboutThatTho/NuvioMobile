@@ -604,7 +604,7 @@
     <string name="sportsui_not_found_guides">"לא נמצא כרגע במדריכי הערוצים שלך. המדריכים מתעדכנים במהלך היום, כדאי לבדוק שוב קרוב יותר לתחילה."</string>
     <string name="sportsui_not_found_live">"עדיין לא נמצא בערוצים שלך. הבדיקה חוזרת בכל דקה כל עוד העמוד פתוח."</string>
     <string name="sportsui_now_prefix">"עכשיו: "</string>
-    <string name="sportsui_playing_on_tv">"מתנגן בטלוויזיה הזו"</string>
+    <string name="sportsui_playing_on_tv">"מתנגן במכשיר הזה"</string>
     <string name="sportsui_postponed_caps">"נדחה"</string>
     <string name="sportsui_premium_event">"אירוע פרימיום חי"</string>
     <string name="sportsui_rec">"REC"</string>

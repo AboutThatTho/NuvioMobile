@@ -953,7 +953,7 @@
     <string name="sub_font_serif">セリフ</string>
     <string name="sub_font_mono">等幅</string>
     <string name="sub_font_import">スマートフォンからインポート</string>
-    <string name="sub_font_import_desc">10 MB までの .ttf または .otf フォントを追加します。インポートしたフォントはこの TV に保存されます。</string>
+    <string name="sub_font_import_desc">10 MB までの .ttf または .otf フォントを追加します。インポートしたフォントはこのデバイス に保存されます。</string>
     <string name="sub_font_import_qr">スマートフォンでスキャンして .ttf または .otf フォントを追加</string>
     <string name="sub_font_missing">このデバイスではフォントを使用できません。デフォルトのフォントを使用します。</string>
     <string name="sub_font_remove">%1$s を削除</string>
@@ -2220,7 +2220,7 @@
     <string name="auth_qr_manual_instruction">または%1$sにアクセスして入力してください</string>
     <string name="auth_qr_refresh">QRを更新</string>
     <string name="auth_qr_continue_without_account">アカウントなしで続ける</string>
-    <string name="auth_qr_connected">このTVにアカウントが接続されています。</string>
+    <string name="auth_qr_connected">このデバイスにアカウントが接続されています。</string>
     <string name="auth_qr_synced_data">同期されたデータ</string>
     <string name="auth_qr_generating">QRを生成中\u2026</string>
     <string name="auth_qr_unavailable">QRが利用できません。更新して再試行してください。</string>
@@ -3361,14 +3361,14 @@
     <string name="debrid_stream_min_quality_title">"最低画質"</string>
     <string name="player_mark_link_not_working">"無効なリンクにする"</string>
     <string name="player_mark_dead_title">"無効なリンクにしますか？"</string>
-    <string name="player_mark_dead_message">"このリンクはこのTVで無効として記録されます。ソース一覧から消え、今後は最高画質の自動再生でもスキップされます。このTVでは元に戻せません。"</string>
+    <string name="player_mark_dead_message">"このリンクはこのデバイスで無効として記録されます。ソース一覧から消え、今後は最高画質の自動再生でもスキップされます。このデバイスでは元に戻せません。"</string>
     <string name="player_mark_dead_confirm">"無効にする"</string>
     <string name="dead_link_title">"このリンクは機能していません"</string>
     <string name="dead_link_body">"この動画は本来の長さよりかなり短いため、仮の動画と思われます。今後は選ばれません。"</string>
     <string name="dead_link_play_next_best">"次の候補を再生"</string>
     <string name="dead_link_keep_watching">"このまま視聴"</string>
     <string name="stream_play_best">最適なソースを再生  ·  %1$s</string>
-    <string name="stream_picked_for_tv">このテレビ向けに選択: %1$sを再生</string>
+    <string name="stream_picked_for_tv">このデバイス向けに選択: %1$sを再生</string>
     <string name="stream_picked_speed">%1$s · インターネット約%2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">最大1080p</string>
     <string name="stream_picked_and">%1$sと%2$s</string>

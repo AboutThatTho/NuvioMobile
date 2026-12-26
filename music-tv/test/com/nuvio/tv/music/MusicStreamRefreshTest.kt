@@ -75,7 +75,7 @@ class MusicStreamRefreshTest {
         assertEquals("VISIONOS", first.client())
 
         ShadowSystemClock.advanceBy(Duration.ofSeconds(60))
-        val fresh = checkNotNull(resolver.refreshPlayback(first))
+        val fresh = checkNotNull(resolver.refreshPlayback(first, refused = true))
         assertEquals("TV_OTHER", fresh.client())
         assertNotEquals("the song cache would answer with the refused links", first.url, fresh.url)
         assertEquals("TV_OTHER", resolver.resolve("next song").client())
@@ -84,13 +84,13 @@ class MusicStreamRefreshTest {
     @Test fun `with no other client that works, the refused one is asked again`() {
         working = setOf("VISIONOS")
         val resolver = resolver()
-        val fresh = checkNotNull(resolver.refreshPlayback(resolver.resolve("song")))
+        val fresh = checkNotNull(resolver.refreshPlayback(resolver.resolve("song"), refused = true))
         assertEquals("VISIONOS", fresh.client())
     }
 
     @Test fun `links that are only old do not count against their client`() {
         val resolver = resolver()
         val old = resolver.resolve("song").copy(lookedUpAt = -60 * 60 * 1000L)
-        assertEquals("VISIONOS", checkNotNull(resolver.refreshPlayback(old)).client())
+        assertEquals("VISIONOS", checkNotNull(resolver.refreshPlayback(old, refused = true)).client())
     }
 }

@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Ο κωδικός έληξε. Δοκιμάστε ξανά."</string>
     <string name="iptv_status_google_no_sign_in">"Το Google δεν επέστρεψε σύνδεση. Δοκιμάστε ξανά."</string>
     <string name="iptv_status_drive_disconnected">"Αποσυνδέθηκε. Το αντίγραφο ασφαλείας σας παραμένει στο Google Drive σας."</string>
-    <string name="iptv_status_updated_other_tv">"Ενημερώθηκε από την άλλη TV σας."</string>
+    <string name="iptv_status_updated_other_tv">"Ενημερώθηκε από την άλλη συσκευή σας."</string>
     <string name="iptv_status_timed_out">"έληξε ο χρόνος"</string>
     <string name="iptv_status_google_lookup_failed">"δεν ήταν δυνατή η αναζήτηση της διεύθυνσης Google"</string>
     <string name="iptv_status_secure_connection_refused">"η ασφαλής σύνδεση απορρίφθηκε"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Πάρα πολλές προσπάθειες. Περιμένετε ένα λεπτό και δοκιμάστε ξανά."</string>
     <string name="iptv_status_google_sign_in_failed">"Η σύνδεση Google απέτυχε (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Ενημερωμένο."</string>
-    <string name="iptv_status_sync_deleted">"Διαγράφηκε η αποθηκευμένη ρύθμιση Live TV σας από το cloud. Αυτή η TV διατηρεί τη δική της ρύθμιση."</string>
+    <string name="iptv_status_sync_deleted">"Διαγράφηκε η αποθηκευμένη ρύθμιση Live TV σας από το cloud. Αυτή η συσκευή διατηρεί τη δική της ρύθμιση."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Δεν υπάρχει ακόμα προηγούμενο αντίγραφο."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Επαναφέρθηκε το παλαιότερο αντίγραφο."</string>
     <string name="iptv_status_sync_saved_unreachable">"Δεν ήταν δυνατή η πρόσβαση στην αποθηκευμένη ρύθμισή σας. Δοκιμάστε ξανά."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Η ρύθμιση Live TV σας επαναφέρθηκε."</string>
     <string name="iptv_status_sync_saved">"Η ρύθμιση Live TV σας αποθηκεύτηκε."</string>
     <string name="iptv_status_sync_incomplete">"Δεν μπόρεσε να ολοκληρώσει τον συγχρονισμό. Θα δοκιμάσει ξανά."</string>
-    <string name="iptv_status_sync_conflict">"Η αποθηκευμένη ρύθμισή σας άλλαξε σε άλλη TV. Δοκιμάστε ξανά."</string>
+    <string name="iptv_status_sync_conflict">"Η αποθηκευμένη ρύθμισή σας άλλαξε σε άλλη συσκευή. Δοκιμάστε ξανά."</string>
     <string name="iptv_status_sync_too_big">"Η ρύθμιση Live TV σας είναι πολύ μεγάλη για αποθήκευση στο cloud."</string>
     <string name="iptv_status_sync_unreachable">"Δεν ήταν δυνατή η σύνδεση με τον συγχρονισμό. Θα δοκιμάσει ξανά."</string>
     <string name="iptv_setup_sync_heading">"Συγχρονισμός ρύθμισης"</string>

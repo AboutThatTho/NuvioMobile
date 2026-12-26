@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">இந்த TV ஆல் இந்த வீடியோவை இயக்க முடியவில்லை. மற்றொரு மூலத்தை முயற்சிக்கவும், அல்லது MPV க்கு மாறவும்.</string>
+    <string name="player_error_decoder_message">இந்த சாதனம் ஆல் இந்த வீடியோவை இயக்க முடியவில்லை. மற்றொரு மூலத்தை முயற்சிக்கவும், அல்லது MPV க்கு மாறவும்.</string>
     <string name="iptv_settings_show_on_profiles">சுயவிவரங்களில் காட்டவும்</string>
     <string name="iptv_settings_show_on_profiles_value">சுயவிவரங்களில் காட்டவும்: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">அனைத்தும்</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">இங்கே முடக்கப்பட்ட சுயவிவரங்களுக்கு %1$s இலிருந்து சேனல்கள், On Demand அல்லது விளையாட்டுகள் கிடைக்காது. பிளேலிஸ்ட் அனைவருக்கும் இருக்கும்</string>
     <string name="iptv_backup_file">காப்புப் பிரதி கோப்பு</string>
     <string name="iptv_backup_file_summary">உங்கள் அமைப்பைக் கோப்பாகச் சேமிக்கவும், அல்லது ஒன்றை மீட்டமைக்கவும்</string>
-    <string name="iptv_backup_file_description">உங்கள் Live TV அமைப்பின் நகல் ஒரே .nptv கோப்பில்: பிளேலிஸ்ட்கள் மற்றும் அவற்றின் உள்நுழைவுகள், வழிகாட்டிகள், பிடித்தவை, குழுக்கள், விளையாட்டுகள் மற்றும் அமைப்புகள். Setup Sync இல்லாமல் பயனுள்ளது, அல்லது உங்கள் சொந்த நகலை வைத்திருக்க.</string>
+    <string name="iptv_backup_file_description">உங்கள் .nptv கோப்பில் பிளேலிஸ்ட்களும் அவற்றின் உள்நுழைவுகளும், வழிகாட்டிகள், பிடித்தவை, குழுக்கள், VPN சுயவிவரங்களும், லாஞ்சர், Live TV, Sports, கண்டறிதல், Music, nuTube மற்றும் பிளேபேக் அமைப்புகளும் இருக்கும். Music, nuTube உள்நுழைவுகள், வரலாறு, பதிவிறக்கங்கள் இந்த சாதனத்திலேயே இருக்கும்.</string>
     <string name="iptv_backup_with_phone">உங்கள் தொலைபேசியுடன் காப்புப் பிரதி எடுக்கவும் அல்லது மீட்டமைக்கவும்</string>
     <string name="iptv_backup_with_phone_description">கோப்பை உங்கள் தொலைபேசியில் சேமிக்க குறியீட்டை ஸ்கேன் செய்யவும், அல்லது ஒன்றைத் திருப்பி அனுப்பவும்</string>
-    <string name="iptv_backup_save_on_tv">இந்த TV இல் காப்புப் பிரதியைச் சேமிக்கவும்</string>
+    <string name="iptv_backup_save_on_tv">இந்த சாதனத்தில் காப்புப் பிரதியைச் சேமிக்கவும்</string>
     <string name="iptv_backup_save_on_tv_description">Downloads › Nuvio Launcher இல் சேமிக்கப்பட்டது</string>
-    <string name="iptv_backup_restore_on_tv">இந்த TV இலிருந்து மீட்டமைக்கவும்</string>
-    <string name="iptv_backup_restore_on_tv_description">இந்த TV இல் சேமிக்கப்பட்ட காப்புப் பிரதிகள், புதியவை முதலில்</string>
-    <string name="iptv_backup_none_on_tv">இந்த TV இல் இன்னும் காப்புப் பிரதிகள் சேமிக்கப்படவில்லை. முதலில் ஒன்றைச் சேமிக்கவும், அல்லது உங்கள் தொலைபேசியைப் பயன்படுத்தவும்.</string>
+    <string name="iptv_backup_restore_on_tv">இந்த சாதனத்திலிருந்து மீட்டமைக்கவும்</string>
+    <string name="iptv_backup_restore_on_tv_description">இந்த சாதனத்தில் சேமிக்கப்பட்ட காப்புப் பிரதிகள், புதியவை முதலில்</string>
+    <string name="iptv_backup_none_on_tv">இந்த சாதனத்தில் இன்னும் காப்புப் பிரதிகள் சேமிக்கப்படவில்லை. முதலில் ஒன்றைச் சேமிக்கவும், அல்லது உங்கள் தொலைபேசியைப் பயன்படுத்தவும்.</string>
     <string name="iptv_backup_saving">சேமிக்கப்படுகிறது…</string>
     <string name="iptv_backup_saved_to">%1$s இல் சேமிக்கப்பட்டது</string>
-    <string name="iptv_backup_save_failed">காப்புப் பிரதியை இந்த TV இல் சேமிக்க முடியவில்லை. அதற்குப் பதிலாக உங்கள் தொலைபேசியை முயற்சிக்கவும்.</string>
+    <string name="iptv_backup_save_failed">காப்புப் பிரதியை இந்த சாதனத்தில் சேமிக்க முடியவில்லை. அதற்குப் பதிலாக உங்கள் தொலைபேசியை முயற்சிக்கவும்.</string>
     <string name="iptv_backup_restoring">மீட்டமைக்கப்படுகிறது…</string>
     <string name="iptv_backup_restored">காப்புப் பிரதி மீட்டமைக்கப்பட்டது. மாறிய பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகள் ஏற்றப்படுகின்றன.</string>
     <string name="iptv_backup_restore_failed">அந்தக் காப்புப் பிரதியை மீட்டமைக்க முடியவில்லை (அதில் பிளேலிஸ்ட்கள் அல்லது வழிகாட்டிகள் இல்லை).</string>
     <string name="iptv_backup_restore_confirm_title">இந்தக் காப்புப் பிரதியை மீட்டமைக்கவா?</string>
-    <string name="iptv_backup_restore_confirm_message">%2$s இல் %1$s சேமிக்கப்பட்டது. இது இந்த TV இன் Nuvio அமைப்பை மாற்றுகிறது. Setup Sync இயக்கத்தில் இருந்தால், உங்கள் மற்ற TV களும் மாறும்.</string>
+    <string name="iptv_backup_restore_confirm_message">%2$s இல் %1$s சேமிக்கப்பட்டது. இது இந்த சாதனத்தின் Nuvio அமைப்பை மாற்றுகிறது. Setup Sync இயக்கத்தில் இருந்தால், உங்கள் மற்ற சாதனங்களும் மாறும்.</string>
     <string name="iptv_backup_restore_confirm_button">மீட்டமைக்கவும்</string>
     <string name="iptv_backup_not_a_backup">அது Nuvio Launcher காப்புப் பிரதி கோப்பு (.nptv) அல்ல.</string>
     <string name="iptv_backup_private_note">காப்புப் பிரதி கோப்பில் உங்கள் பிளேலிஸ்ட் உள்நுழைவுகள் உள்ளன. அதைத் தனிப்பட்டதாக வைத்திருக்கவும்.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">என் விளையாட்டு பக்கத்தில் உங்கள் அணிகள் மற்றும் லீக்குகளின் வரிசைகளின் வரிசை</string>
     <string name="iptv_sports_your_region">உங்கள் பகுதி</string>
     <string name="iptv_sports_your_region_hint">அனைத்து நிகழ்வுகளும் உங்கள் பகுதியின் லீக்குகளையும், நீங்கள் பின்தொடரும் எதையும் காட்டும்</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (இந்த டிவி)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (இந்த சாதனம்)</string>
     <string name="iptv_sports_hide_scores_hint">கேட்ச்-அப்பில் அல்லது பிறகு பார்க்கும்போது. விளையாட்டுகள் யார் விளையாடுகிறார்கள், எப்போது என்பதைக் காட்டும், ஆனால் மதிப்பெண்ணைக் காட்டாது</string>
     <string name="iptv_sports_score_delay">ஸ்கோர் தாமதம்</string>
     <string name="iptv_sports_score_delay_hint">IPTV நேரலை விளையாட்டிற்குப் பின்னால் ஓடுகிறது. மதிப்பெண்கள், விளையாட்டுக் கடிகாரங்கள், முடிவுகள் மற்றும் மதிப்பெண் எச்சரிக்கைகள் இவ்வளவு நேரம் காத்திருக்கும், அதனால் நீங்கள் பார்ப்பதற்கு முன் அவை தோன்றாது</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">முடிந்த விளையாட்டின் பக்கம் சுருக்கப்பட்ட விளையாட்டுகளைப் பட்டியலிடும்: முழு விளையாட்டும் செயல்பாடு மட்டும் வரை சுருக்கப்பட்டது</string>
     <string name="iptv_sports_data_credit">மதிப்பெண்கள், அட்டவணைகள், அணி லோகோக்கள் மற்றும் வண்ணங்கள் ESPN-இன் இலவச பொது ஃபீடிலிருந்து வருகின்றன. சில நிகழ்வுத் தேதிகள் sporting-events.org-இலிருந்து வருகின்றன, மல்யுத்த அட்டவணை மற்றும் லோகோக்கள் TheSportsDB-இலிருந்து. அவர்கள் உள்ளடக்காத டார்ட்ஸ், ஸ்னூக்கர், ரக்பி மற்றும் பிற விளையாட்டுகள் உங்கள் சொந்த டிவி வழிகாட்டியில் கிடைக்கும்.</string>
     <string name="iptv_sports_your_region_dialog">உங்கள் பகுதி</string>
-    <string name="iptv_sports_region_same_tv">இந்த டிவியைப் போலவே (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">இந்த சாதனத்தைப் போலவே (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">உங்கள் சேனல் சரிசெய்தல்களை மறந்துவிடவா?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">விளையாட்டு சேனல்களைத் தானே கண்டறியத் திரும்பும். உங்கள் அணிகளும் அமைப்புகளும் இருக்கும்.</string>
     <string name="iptv_sports_forget_them">அவற்றை மறந்துவிடவும்</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">%1$s-க்கு நகலெடுப்பதை முடிக்க முடியவில்லை</string>
     <string name="iptv_rec_problem_no_space">பதிவு செய்ய போதுமான சேமிப்பு இடம் இல்லை</string>
     <string name="iptv_rec_problem_stopped_before_anything">எதுவும் பதிவாகும் முன் நிறுத்தப்பட்டது</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">இந்தப் பெட்டி அதே வழங்குநரிடமிருந்து வேறு சேனலை இயக்கிக்கொண்டிருந்தபோது %1$s (பல கணக்குகள் ஒரு நேரத்தில் ஒரே ஒரு இணைப்பை மட்டுமே அனுமதிக்கின்றன)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">இந்தச் சாதனம் அதே வழங்குநரிடமிருந்து வேறு சேனலை இயக்கிக்கொண்டிருந்தபோது %1$s (பல கணக்குகள் ஒரு நேரத்தில் ஒரே ஒரு இணைப்பை மட்டுமே அனுமதிக்கின்றன)</string>
     <string name="iptv_rec_problem_portal_format_changed">பதிவின்போது போர்ட்டல் ஸ்ட்ரீம் வடிவத்தை மாற்றியது. புதிய பதிவைத் தொடங்கவும்.</string>
     <string name="iptv_rec_problem_http">வழங்குநர் HTTP %1$d எனப் பதிலளித்தார்</string>
     <string name="iptv_rec_problem_storage_ran_out">சேமிப்பு தீர்ந்துவிட்டது, எனவே முன்கூட்டியே நின்றது</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">%2$s-இல் \"%1$s\"-இன் புதிய அத்தியாயங்களைப் பதிவு செய்கிறது</string>
     <string name="iptv_rec_recording_every_on">%2$s-இல் ஒவ்வொரு \"%1$s\"-ஐயும் பதிவு செய்கிறது</string>
     <string name="iptv_rec_manual_recording">\"%1$s\"-ஐ %3$s-இல் %2$s பதிவு செய்கிறது</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" தவறவிடப்பட்டது (பெட்டி அணைக்கப்பட்டிருந்தது அல்லது உறக்கத்தில் இருந்தது)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" தவறவிடப்பட்டது (சாதனம் அணைக்கப்பட்டிருந்தது அல்லது உறக்கத்தில் இருந்தது)</string>
     <string name="iptv_rec_missed">\"%1$s\" தவறவிடப்பட்டது</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\"-ஐச் சேமிக்க முடியவில்லை: அதன் போர்ட்டல் அடையாளம் மாறியது</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\"-ஐச் சேமிக்க முடியவில்லை: அதன் போர்ட்டல் காப்பக அடையாளம் கிடைக்கவில்லை</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">இந்த ஸ்ட்ரீம் கிடைக்கவில்லை. வேறு சேனலை முயற்சிக்கவும்.</string>
     <string name="iptv_multiview_provider_trouble">வழங்குநருக்குச் சிக்கல் உள்ளது. பிறகு மீண்டும் முயற்சிக்கவும்.</string>
     <string name="iptv_multiview_provider_cant_open">வழங்குநரால் இந்த ஸ்ட்ரீமைத் திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="iptv_multiview_cant_decode">இந்த டிவியால் இந்த ஸ்ட்ரீமை மற்றவற்றுடன் சேர்த்து டிகோட் செய்ய முடியாது. ஒரு பலகையை அகற்றவும் அல்லது வேறு சேனலைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="iptv_multiview_cant_decode">இந்த சாதனத்தால் இந்த ஸ்ட்ரீமை மற்றவற்றுடன் சேர்த்து டிகோட் செய்ய முடியாது. ஒரு பலகையை அகற்றவும் அல்லது வேறு சேனலைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_multiview_protected_locked">இந்தப் பாதுகாக்கப்பட்ட சேனலைத் திறக்க முடியவில்லை. வேறு சேனலை முயற்சிக்கவும்.</string>
     <string name="iptv_multiview_cant_reach">இந்த ஸ்ட்ரீமை அணுக முடியவில்லை. இணைப்பைச் சரிபார்க்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.</string>
     <string name="iptv_multiview_couldnt_play">இந்த ஸ்ட்ரீமை இயக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது வேறு சேனலைத் தேர்ந்தெடுக்கவும்.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d நி</string>
     <string name="iptv_sports_age_hours">%1$d ம</string>
     <string name="iptv_sports_age_days">%1$d நாட்கள்</string>
-    <string name="iptv_multiview_couldnt_start">இந்த டிவியால் இந்த ஸ்ட்ரீமைத் தொடங்க முடியவில்லை. வேறு சேனலை முயற்சிக்கவும்.</string>
+    <string name="iptv_multiview_couldnt_start">இந்த சாதனத்தால் இந்த ஸ்ட்ரீமைத் தொடங்க முடியவில்லை. வேறு சேனலை முயற்சிக்கவும்.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">சேனல்</string>
     <string name="iptv_sports_region_us">அமெரிக்கா</string>

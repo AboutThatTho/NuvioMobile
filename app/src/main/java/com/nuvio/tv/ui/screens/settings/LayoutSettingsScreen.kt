@@ -66,7 +66,7 @@ fun LayoutSettingsContent(
     val context = LocalContext.current
     val sections = visibleLayoutSections(
         essentialMode = essentialMode,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions()
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nothing is highlighted on a touch screen
     )
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
@@ -106,7 +106,8 @@ fun LayoutSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.layout_title),
+            // A phone shows one title: the name the page has in the list, beside the back arrow
+            title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
             subtitle = stringResource(
                 if (essentialMode) R.string.layout_selection_subtitle else R.string.layout_subtitle
             )

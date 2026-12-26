@@ -66,12 +66,12 @@
     <string name="iptv_multiview_error_gone">"Stream ini tidak tersedia. Coba saluran lain."</string>
     <string name="iptv_multiview_error_provider_trouble">"Penyedia sedang bermasalah. Coba lagi nanti."</string>
     <string name="iptv_multiview_error_provider_failed">"Penyedia tidak dapat membuka stream ini. Coba lagi."</string>
-    <string name="iptv_multiview_error_decode">"TV ini tidak dapat mendekode stream ini bersama yang lain. Hapus satu panel atau pilih saluran lain."</string>
+    <string name="iptv_multiview_error_decode">"Perangkat ini tidak dapat mendekode stream ini bersama yang lain. Hapus satu panel atau pilih saluran lain."</string>
     <string name="iptv_multiview_error_drm">"Saluran terlindungi ini tidak dapat dibuka. Coba saluran lain."</string>
     <string name="iptv_multiview_error_unreachable">"Tidak dapat menjangkau stream ini. Periksa koneksi atau coba lagi."</string>
     <string name="iptv_multiview_error_failed">"Stream ini tidak dapat diputar. Coba lagi atau pilih saluran lain."</string>
     <string name="iptv_multiview_error_lost">"Koneksi ke stream ini terputus. Coba lagi atau pilih saluran lain."</string>
-    <string name="iptv_multiview_error_start">"TV ini tidak dapat memulai stream ini. Coba saluran lain."</string>
+    <string name="iptv_multiview_error_start">"Perangkat ini tidak dapat memulai stream ini. Coba saluran lain."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_playlist">"Playlist"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>

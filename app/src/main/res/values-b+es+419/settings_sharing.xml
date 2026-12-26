@@ -26,12 +26,12 @@
     <string name="sharing_use_for">"Usar este ajuste para"</string>
     <string name="sharing_all_profiles">"Todos los perfiles"</string>
     <string name="sharing_this_profile">"Este perfil"</string>
-    <string name="sharing_kept_on_device">"Guardado en este televisor"</string>
+    <string name="sharing_kept_on_device">"Guardado en este dispositivo"</string>
     <string name="sharing_sync_devices">"Sincronizar con otros dispositivos"</string>
     <string name="sharing_search">"Buscar ajustes"</string>
     <string name="sharing_search_summary">"Busca un ajuste por su nombre."</string>
     <string name="sharing_search_hint">"Nombre del ajuste"</string>
-    <string name="sharing_device_only">"Solo este televisor"</string>
+    <string name="sharing_device_only">"Solo este dispositivo"</string>
     <string name="sharing_syncs">"Se sincroniza"</string>
     <string name="sharing_no_sync">"No se sincroniza"</string>
     <string name="sharing_value_pair">"%1$s · %2$s"</string>
@@ -41,7 +41,7 @@
     <string name="sharing_main_profile">"Perfil principal"</string>
     <string name="sharing_unknown_setting">"Ajuste"</string>
     <string name="sharing_group_sync">"Sincronizar con tus otros dispositivos"</string>
-    <string name="sharing_group_profiles">"Perfiles en este televisor"</string>
+    <string name="sharing_group_profiles">"Perfiles en este dispositivo"</string>
     <string name="sharing_group_settings">"Todos los ajustes"</string>
     <string name="sharing_part_open">"Elegir ajustes sueltos"</string>
     <string name="sharing_part_whole">"Sincronizar todo esto"</string>
@@ -52,7 +52,7 @@
     <string name="sharing_err_profile_changed">"El perfil cambió. Inténtalo de nuevo."</string>
     <string name="sharing_err_main_profile_copy">"Abre el perfil principal para copiar ajustes."</string>
     <string name="sharing_err_try_again">"Tus elecciones cambiaron mientras tanto. Inténtalo de nuevo."</string>
-    <string name="sharing_err_not_saved_device">"Tus elecciones no se pudieron guardar en este televisor."</string>
+    <string name="sharing_err_not_saved_device">"Tus elecciones no se pudieron guardar en este dispositivo."</string>
     <string name="sharing_selected_count">"%1$d elegidos"</string>
     <string name="sharing_manage_profiles_summary">"Agrega, edita, elimina y bloquea perfiles."</string>
     <string name="sharing_section_choices">"Opciones de cada ajuste"</string>
@@ -574,7 +574,7 @@
     <string name="sharing_subtitle">"Elige qué perfiles usan cada ajuste y qué ajustes van a tus otros dispositivos."</string>
     <string name="sharing_copy_subtitle">"Copia una vez los ajustes elegidos a otros perfiles. Los revisas antes de que cambie algo."</string>
     <string name="sharing_copy_review_note">"Los ajustes que no elegiste, el historial y los recordatorios quedan como están."</string>
-    <string name="sharing_use_for_device_wide">"Ya es igual para todos los perfiles de este televisor."</string>
+    <string name="sharing_use_for_device_wide">"Ya es igual para todos los perfiles de este dispositivo."</string>
     <string name="sharing_use_for_note">"Todos los perfiles comparten un valor. Un perfil configurado en Este perfil conserva el suyo."</string>
     <string name="sharing_sync_performance_note">"Desactivado salvo que lo actives: puede afectar la velocidad, la memoria, el almacenamiento o lo que este televisor puede reproducir."</string>
     <string name="sharing_sync_note">"Enviar este ajuste al mismo perfil en tus otros televisores y teléfonos."</string>
@@ -589,7 +589,7 @@
     <string name="sharing_err_review_again">"Algo cambió desde que revisaste. Revisa la copia otra vez."</string>
     <string name="sharing_err_changed_during_copy">"La cuenta o el perfil cambiaron durante la copia."</string>
     <string name="sharing_err_busy">"Se están restaurando o copiando ajustes. Inténtalo de nuevo."</string>
-    <string name="sharing_page_subtitle">"Perfiles en este televisor, sincronización con tus otros dispositivos y copias de seguridad, todo en un solo lugar."</string>
+    <string name="sharing_page_subtitle">"Perfiles en este dispositivo, sincronización con tus otros dispositivos y copias de seguridad, todo en un solo lugar."</string>
     <string name="sharing_section_profiles_summary">"Gestiona perfiles y copia ajustes entre ellos"</string>
     <string name="sharing_section_choices_summary">"Qué ajustes comparten los perfiles y cuáles se sincronizan"</string>
     <string name="sharing_dev_authorize_this_connection_in_its_account_setting">"Autoriza esta conexión en los ajustes de su cuenta."</string>

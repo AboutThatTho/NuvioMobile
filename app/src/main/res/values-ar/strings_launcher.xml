@@ -268,6 +268,7 @@
     <string name="launcher_settings_background_glow_desc">"خلف الرئيسية أثناء تحديد تطبيق: توهّج خافت بألوان السمة."</string>
     <string name="launcher_settings_background_artwork_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة ذلك التطبيق مموّهة."</string>
     <string name="launcher_settings_background_custom_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة من اختيارك."</string>
+    <string name="launcher_settings_background_none_desc">"خلف الرئيسية أثناء تحديد تطبيق: الخلفية العادية فقط."</string>
     <string name="launcher_settings_wallpaper_desc">"صورة من تخزين التلفزيون أو قرص USB."</string>
     <string name="launcher_settings_icon_pack_desc">"أيقونات من تطبيق حزمة أيقونات لكل التطبيقات. اضغط مطوّلًا على OK فوق تطبيق لتغيير أيقونته فقط."</string>
     <string name="launcher_settings_now_playing_card_desc">"ما يتم تشغيله، مع تشغيل/إيقاف مؤقت والتالي، في الشريط العلوي للرئيسية بجانب الإشعارات."</string>
@@ -424,11 +425,11 @@
     <string name="preflight_item_pairing">إقران الهاتف</string>
     <string name="preflight_pairing_body">انتقل إلى %1$s ← خيارات المطوّرين ← تصحيح الأخطاء اللاسلكي واختر «إقران الجهاز باستخدام رمز الإقران». اترك الرمز على الشاشة واكتبه في هاتفك.</string>
     <string name="setup_sync_title">مزامنة الإعداد</string>
-    <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا التلفزيون…</string>
+    <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا الجهاز…</string>
     <string name="setup_sync_background">المتابعة أثناء المزامنة</string>
     <string name="setup_sync_done">إعدادك هنا</string>
     <string name="setup_sync_not_done">لم تتم مزامنة الإعداد بعد</string>
-    <string name="setup_sync_not_done_body">تعذر التأكد من وصول إعدادك إلى هذا التلفزيون. تحقق من اتصال التلفزيون بالإنترنت وحاول مجددًا.</string>
+    <string name="setup_sync_not_done_body">تعذر التأكد من وصول إعدادك إلى هذا الجهاز. تحقق من اتصال الجهاز بالإنترنت وحاول مجددًا.</string>
     <string name="setup_sync_retry">إعادة المحاولة</string>
     <string name="setup_sync_later">لاحقًا</string>
     <string name="preflight_ready_body_paired">هاتفك ينهي الإعداد.</string>
@@ -490,7 +491,7 @@
     <string name="camera_add">إضافة</string>
     <string name="camera_added">تمت الإضافة</string>
     <string name="cameras_searching">جارٍ البحث في شبكتك…</string>
-    <string name="cameras_none_found">لم تستجب أي كاميرا. تأكد أنها على شبكة التلفزيون نفسها وأن ONVIF مفعّل في تطبيق الكاميرا، ثم ابحث مجددًا.</string>
+    <string name="cameras_none_found">لم تستجب أي كاميرا. تأكد أنها على شبكة الجهاز نفسها وأن ONVIF مفعّل في تطبيق الكاميرا، ثم ابحث مجددًا.</string>
     <string name="cameras_search_again">البحث مجددًا</string>
     <string name="camera_login_sub">الاسم وكلمة المرور المحددان في تطبيق الكاميرا.</string>
     <string name="camera_user">اسم المستخدم</string>
@@ -499,13 +500,13 @@
     <string name="camera_no_stream">استجابت الكاميرا لكنها لم ترسل فيديو. تأكد من تفعيل ONVIF وRTSP في تطبيقها.</string>
     <string name="camera_checking">جارٍ التحقق…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">أنشئ رمز وصول طويل الأمد في Home Assistant: ملفك الشخصي، الأمان، إنشاء رمز. يبقى على هذا التلفزيون.</string>
+    <string name="home_assistant_sub">أنشئ رمز وصول طويل الأمد في Home Assistant: ملفك الشخصي، الأمان، إنشاء رمز. يبقى على هذا الجهاز.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">رمز الوصول</string>
     <string name="home_assistant_connect">اتصال</string>
     <string name="home_assistant_change">تغيير العنوان أو الرمز</string>
     <string name="home_assistant_wrong_token">لم يقبل Home Assistant ذلك الرمز.</string>
-    <string name="home_assistant_no_answer">لم يستجب Home Assistant. تحقق من العنوان ومن أن التلفزيون على الشبكة نفسها.</string>
+    <string name="home_assistant_no_answer">لم يستجب Home Assistant. تحقق من العنوان ومن أن الجهاز على الشبكة نفسها.</string>
     <string name="home_assistant_no_cameras">لا توجد كاميرات في Home Assistant بعد.</string>
     <string name="cameras_done">تم</string>
     <string name="camera_phone_title">إضافة كاميرات من هاتفك</string>

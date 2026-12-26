@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">यह टीवी यह वीडियो नहीं चला सका। दूसरा स्रोत आज़माएँ, या MPV पर स्विच करें।</string>
+    <string name="player_error_decoder_message">यह डिवाइस यह वीडियो नहीं चला सका। दूसरा स्रोत आज़माएँ, या MPV पर स्विच करें।</string>
     <string name="iptv_settings_show_on_profiles">प्रोफ़ाइल पर दिखाएँ</string>
     <string name="iptv_settings_show_on_profiles_value">प्रोफ़ाइल पर दिखाएँ: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">सभी</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">यहाँ बंद की गई प्रोफ़ाइल को %1$s से कोई चैनल, On Demand या स्पोर्ट्स नहीं मिलता। प्लेलिस्ट स्वयं सभी के लिए रहती है</string>
     <string name="iptv_backup_file">बैकअप फ़ाइल</string>
     <string name="iptv_backup_file_summary">अपना सेटअप फ़ाइल के रूप में सहेजें, या एक बहाल करें</string>
-    <string name="iptv_backup_file_description">आपके Live TV सेटअप की एक कॉपी एक .nptv फ़ाइल में: प्लेलिस्ट और उनके लॉगिन, गाइड, पसंदीदा, ग्रुप, स्पोर्ट्स और सेटिंग्स। Setup Sync के बिना उपयोगी, या अपनी खुद की कॉपी रखने के लिए।</string>
+    <string name="iptv_backup_file_description">आपकी .nptv फ़ाइल में प्लेलिस्ट और उनके लॉगिन, गाइड, पसंदीदा, ग्रुप और VPN प्रोफ़ाइल होते हैं, साथ ही लॉन्चर, Live TV, Sports, डिस्कवर, Music, nuTube और प्लेबैक की सेटिंग्स। Music और nuTube के साइन-इन, इतिहास और डाउनलोड इसी डिवाइस पर रहते हैं।</string>
     <string name="iptv_backup_with_phone">अपने फ़ोन से बैकअप लें या बहाल करें</string>
     <string name="iptv_backup_with_phone_description">फ़ाइल अपने फ़ोन पर सहेजने के लिए कोड स्कैन करें, या एक वापस भेजें</string>
-    <string name="iptv_backup_save_on_tv">इस टीवी पर बैकअप सहेजें</string>
+    <string name="iptv_backup_save_on_tv">इस डिवाइस पर बैकअप सहेजें</string>
     <string name="iptv_backup_save_on_tv_description">Downloads › Nuvio Launcher में सहेजा गया</string>
-    <string name="iptv_backup_restore_on_tv">इस टीवी से बहाल करें</string>
-    <string name="iptv_backup_restore_on_tv_description">इस टीवी पर सहेजे गए बैकअप, सबसे नया पहले</string>
-    <string name="iptv_backup_none_on_tv">इस टीवी पर अभी तक कोई बैकअप सहेजा नहीं गया। पहले एक सहेजें, या अपना फ़ोन उपयोग करें।</string>
+    <string name="iptv_backup_restore_on_tv">इस डिवाइस से बहाल करें</string>
+    <string name="iptv_backup_restore_on_tv_description">इस डिवाइस पर सहेजे गए बैकअप, सबसे नया पहले</string>
+    <string name="iptv_backup_none_on_tv">इस डिवाइस पर अभी तक कोई बैकअप सहेजा नहीं गया। पहले एक सहेजें, या अपना फ़ोन उपयोग करें।</string>
     <string name="iptv_backup_saving">सेव हो रहा है…</string>
     <string name="iptv_backup_saved_to">%1$s पर सहेजा गया</string>
-    <string name="iptv_backup_save_failed">बैकअप इस टीवी पर सहेजा नहीं जा सका। इसके बजाय अपने फ़ोन से कोशिश करें।</string>
+    <string name="iptv_backup_save_failed">बैकअप इस डिवाइस पर सहेजा नहीं जा सका। इसके बजाय अपने फ़ोन से कोशिश करें।</string>
     <string name="iptv_backup_restoring">बहाल किया जा रहा है…</string>
     <string name="iptv_backup_restored">बैकअप बहाल किया गया। बदली हुई प्लेलिस्ट और गाइड लोड हो रही हैं।</string>
     <string name="iptv_backup_restore_failed">वह बैकअप बहाल नहीं किया जा सका (इसमें कोई प्लेलिस्ट या गाइड नहीं है)।</string>
     <string name="iptv_backup_restore_confirm_title">यह बैकअप पुनर्स्थापित करें?</string>
-    <string name="iptv_backup_restore_confirm_message">%2$s पर %1$s सहेजा गया। यह इस टीवी के Nuvio सेटअप को बदल देता है। Setup Sync चालू होने पर, आपके अन्य टीवी भी बदल जाते हैं।</string>
+    <string name="iptv_backup_restore_confirm_message">%2$s पर %1$s सहेजा गया। यह इस डिवाइस के Nuvio सेटअप को बदल देता है। Setup Sync चालू होने पर, आपके अन्य डिवाइस भी बदल जाते हैं।</string>
     <string name="iptv_backup_restore_confirm_button">बहाल करें</string>
     <string name="iptv_backup_not_a_backup">वह Nuvio Launcher बैकअप फ़ाइल (.nptv) नहीं है।</string>
     <string name="iptv_backup_private_note">बैकअप फ़ाइल में आपके प्लेलिस्ट लॉगिन हैं। इसे निजी रखें।</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">My Sports पर आपकी टीमों और लीग की पंक्तियों का क्रम</string>
     <string name="iptv_sports_your_region">आपका क्षेत्र</string>
     <string name="iptv_sports_your_region_hint">All Events में आपके क्षेत्र की लीग दिखती हैं, साथ ही वह सब कुछ जिसे आप फ़ॉलो करते हैं</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (यह टीवी)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (यह डिवाइस)</string>
     <string name="iptv_sports_hide_scores_hint">जब आप कैच-अप पर या बाद में देख रहे हों। गेम दिखाते हैं कि कौन खेल रहा है और कब, पर स्कोर नहीं</string>
     <string name="iptv_sports_score_delay">स्कोर देरी</string>
     <string name="iptv_sports_score_delay_hint">IPTV लाइव गेम से पीछे चलता है। स्कोर, गेम की घड़ियाँ, परिणाम और स्कोरिंग अलर्ट इतनी देर रुकते हैं ताकि वे आपके देखने से पहले न दिखें</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">खत्म हुए गेम के पेज पर कंडेंस्ड गेम दिखते हैं: पूरा गेम सिर्फ़ एक्शन तक काटा हुआ</string>
     <string name="iptv_sports_data_credit">स्कोर, शेड्यूल, टीम लोगो और रंग ESPN के मुफ़्त सार्वजनिक फ़ीड से आते हैं। कुछ इवेंट तारीखें sporting-events.org से आती हैं, और कुश्ती का शेड्यूल और लोगो TheSportsDB से। डार्ट्स, स्नूकर, रग्बी और दूसरे खेल जिन्हें वे कवर नहीं करते, आपके अपने टीवी गाइड में मिलते हैं।</string>
     <string name="iptv_sports_your_region_dialog">आपका क्षेत्र</string>
-    <string name="iptv_sports_region_same_tv">इस टीवी जैसा ही (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">इस डिवाइस जैसा ही (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">अपने चैनल फ़िक्स भूल जाएँ?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">स्पोर्ट्स फिर से खुद चैनल ढूँढने लगता है। आपकी टीमें और सेटिंग्स रहती हैं।</string>
     <string name="iptv_sports_forget_them">उन्हें भूल जाएँ</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">%1$s पर कॉपी पूरी नहीं हो सकी</string>
     <string name="iptv_rec_problem_no_space">रिकॉर्ड करने के लिए पर्याप्त स्टोरेज नहीं है</string>
     <string name="iptv_rec_problem_stopped_before_anything">कुछ रिकॉर्ड होने से पहले ही रुक गया</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">जब यह बॉक्स उसी प्रोवाइडर से दूसरा चैनल चला रहा था तब %1$s (कई खातों में एक बार में सिर्फ़ एक कनेक्शन मिलता है)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">जब यह डिवाइस उसी प्रोवाइडर से दूसरा चैनल चला रहा था तब %1$s (कई खातों में एक बार में सिर्फ़ एक कनेक्शन मिलता है)</string>
     <string name="iptv_rec_problem_portal_format_changed">रिकॉर्डिंग के दौरान पोर्टल ने स्ट्रीम का फ़ॉर्मैट बदल दिया। नई रिकॉर्डिंग शुरू करें।</string>
     <string name="iptv_rec_problem_http">प्रोवाइडर ने HTTP %1$d जवाब दिया</string>
     <string name="iptv_rec_problem_storage_ran_out">स्टोरेज खत्म हो गया, इसलिए यह जल्दी रुक गया</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">%2$s पर \"%1$s\" के नए एपिसोड रिकॉर्ड हो रहे हैं</string>
     <string name="iptv_rec_recording_every_on">%2$s पर हर \"%1$s\" रिकॉर्ड हो रहा है</string>
     <string name="iptv_rec_manual_recording">%3$s पर %2$s, \"%1$s\" रिकॉर्ड हो रहा है</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" छूट गया (बॉक्स बंद था या सो रहा था)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" छूट गया (डिवाइस बंद था या सो रहा था)</string>
     <string name="iptv_rec_missed">\"%1$s\" छूट गया</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\" सहेजा नहीं जा सका: उसकी पोर्टल पहचान बदल गई</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\" सहेजा नहीं जा सका: उसका पोर्टल आर्काइव पहचानकर्ता उपलब्ध नहीं है</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">यह स्ट्रीम उपलब्ध नहीं है। दूसरा चैनल आज़माएँ।</string>
     <string name="iptv_multiview_provider_trouble">प्रोवाइडर को दिक्कत हो रही है। बाद में फिर कोशिश करें।</string>
     <string name="iptv_multiview_provider_cant_open">प्रोवाइडर यह स्ट्रीम खोल नहीं सका। फिर कोशिश करें।</string>
-    <string name="iptv_multiview_cant_decode">यह टीवी इस स्ट्रीम को बाकियों के साथ डिकोड नहीं कर सकता। पैन हटाएँ या दूसरा चैनल चुनें।</string>
+    <string name="iptv_multiview_cant_decode">यह डिवाइस इस स्ट्रीम को बाकियों के साथ डिकोड नहीं कर सकता। पैन हटाएँ या दूसरा चैनल चुनें।</string>
     <string name="iptv_multiview_protected_locked">यह सुरक्षित चैनल अनलॉक नहीं हो सका। दूसरा चैनल आज़माएँ।</string>
     <string name="iptv_multiview_cant_reach">इस स्ट्रीम तक नहीं पहुँच सके। कनेक्शन देखें या फिर कोशिश करें।</string>
     <string name="iptv_multiview_couldnt_play">यह स्ट्रीम नहीं चल सकी। फिर कोशिश करें या दूसरा चैनल चुनें।</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d मिनट</string>
     <string name="iptv_sports_age_hours">%1$d घंटे</string>
     <string name="iptv_sports_age_days">%1$d दिन</string>
-    <string name="iptv_multiview_couldnt_start">यह टीवी इस स्ट्रीम को शुरू नहीं कर सका। दूसरा चैनल आज़माएँ।</string>
+    <string name="iptv_multiview_couldnt_start">यह डिवाइस इस स्ट्रीम को शुरू नहीं कर सका। दूसरा चैनल आज़माएँ।</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">चैनल</string>
     <string name="iptv_sports_region_us">संयुक्त राज्य अमेरिका</string>

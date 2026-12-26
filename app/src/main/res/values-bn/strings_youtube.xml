@@ -69,13 +69,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"সাবস্ক্রিপশন, প্লেলিস্ট ও হিস্ট্রির জন্য YouTube অ্যাকাউন্ট লিঙ্ক করুন। মিউজিকও একই অ্যাকাউন্ট ব্যবহার করে।"</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"শেষ করতে ফোন বা কম্পিউটারে সাইন-ইন অনুমোদন করুন"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"শুধু এই টিভিতে অ্যাকাউন্টটি আনলিঙ্ক করে"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"শুধু এই ডিভাইসে অ্যাকাউন্টটি আনলিঙ্ক করে"</string>
     <string name="nutube_settings_thumbnail_previews">"হাইলাইটে প্রিভিউ"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"যে কার্ডে থামেন তাতে ছোট ক্লিপ চলে"</string>
     <string name="nutube_settings_automatically_select_subtitles">"ডিফল্টভাবে সাবটাইটেল চালু"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"ভিডিওতে আপনার ভাষার সাবটাইটেল থাকলেই চালু করে"</string>
     <string name="nutube_settings_content_region">"ভিডিওর দেশ"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"খবর ও লাইভ ট্যাবের দেশ ঠিক করে। স্বয়ংক্রিয় এই টিভির অঞ্চল ব্যবহার করে।"</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"খবর ও লাইভ ট্যাবের দেশ ঠিক করে। স্বয়ংক্রিয় এই ডিভাইসের অঞ্চল ব্যবহার করে।"</string>
     <string name="nutube_settings_autoplay_next_video">"চালিয়ে যান"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"ভিডিও শেষে পরেরটিতে (বা প্রস্তাবিত একটিতে) যায়"</string>
     <string name="nutube_settings_device_compatibility">"প্লেব্যাকের সামঞ্জস্য"</string>
@@ -199,6 +199,15 @@
     <string name="nutube_add_to_playlist">"প্লেলিস্টে সেভ"</string>
     <string name="nutube_block_channel">"এই চ্যানেল আর দেখাবেন না"</string>
     <string name="nutube_not_interested">"আগ্রহী নই"</string>
+    <string name="nutube_remove_from_history">দেখার ইতিহাস থেকে সরান</string>
+    <string name="nutube_history_not_removed">YouTube এটি সরায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="nutube_when_it_ends">শেষ হলে</string>
+    <string name="nutube_you">আপনি</string>
+    <string name="nutube_watch_later">পরে দেখুন</string>
+    <string name="nutube_liked_videos">পছন্দ করা ভিডিও</string>
+    <string name="nutube_new_videos">নতুন ভিডিও</string>
+    <string name="nutube_phone_previews">স্ক্রল করার সময় প্রিভিউ</string>
+    <string name="nutube_phone_previews_sub">স্ক্রিনে থাকা ভিডিওটি শব্দ ছাড়া চলে। মোবাইল ডেটায় কখনও নয়।</string>
     <string name="nutube_playlist_tag">"প্লেলিস্ট"</string>
     <string name="nutube_code_hint">"%1$s-এ লেখার জন্য একটি কোড পাবেন।"</string>
     <string name="nutube_scan_code_hint">"ফোন দিয়ে স্ক্যান করুন, অথবা %1$s-এ গিয়ে এই কোড লিখুন:"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_label_like">"লাইক"</string>
     <string name="nutube_label_subscribe">"সাবস্ক্রাইব"</string>
     <string name="nutube_label_background_audio">ব্যাকগ্রাউন্ডে অডিও চালান</string>
+    <string name="nutube_more_replies">আরও উত্তর</string>
+    <string name="nutube_hide_replies">উত্তর লুকান</string>
+    <string name="nutube_comment_reply">উত্তর দিন</string>
+    <string name="nutube_comment_replying">%1$s-কে উত্তর দেওয়া হচ্ছে</string>
+    <string name="nutube_comment_write">মন্তব্য…</string>
+    <string name="nutube_comment_send">পোস্ট করুন</string>
+    <string name="nutube_comment_copy">লেখা কপি করুন</string>
+    <string name="nutube_comment_posted">মন্তব্য পোস্ট হয়েছে।</string>
+    <string name="nutube_comment_post_failed">YouTube আপনার মন্তব্য নিশ্চিত করেনি। আবার চেষ্টা করুন।</string>
+    <string name="nutube_tab_posts">পোস্ট</string>
+    <string name="nutube_channel_verified">যাচাই করা</string>
 </resources>

@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Kopie toepassen</string>
     <string name="sharing_managed_separately">Apart beheerd</string>
     <string name="sharing_use_for">Deze instelling gebruiken voor</string>
-    <string name="sharing_use_for_device_wide">Al hetzelfde voor elk profiel op deze tv.</string>
+    <string name="sharing_use_for_device_wide">Al hetzelfde voor elk profiel op dit apparaat.</string>
     <string name="sharing_use_for_note">Alle profielen delen één waarde. Een profiel dat op Dit profiel staat, houdt zijn eigen waarde.</string>
     <string name="sharing_all_profiles">Alle profielen</string>
     <string name="sharing_this_profile">Dit profiel</string>
-    <string name="sharing_kept_on_device">Bewaard op deze tv</string>
+    <string name="sharing_kept_on_device">Bewaard op dit apparaat</string>
     <string name="sharing_sync_devices">Synchroniseren met andere apparaten</string>
     <string name="sharing_sync_performance_note">Uit, tenzij je het aanzet: het kan invloed hebben op snelheid, geheugen, opslag of wat deze tv kan afspelen.</string>
     <string name="sharing_sync_note">Stuur deze instelling naar hetzelfde profiel op je andere tv\'s en telefoons.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Zoek een instelling op naam.</string>
     <string name="sharing_search_hint">Naam van instelling</string>
     <string name="sharing_search_confirm">Zoeken</string>
-    <string name="sharing_device_only">Alleen deze tv</string>
+    <string name="sharing_device_only">Alleen dit apparaat</string>
     <string name="sharing_syncs">Synchroniseert</string>
     <string name="sharing_no_sync">Synchroniseert niet</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Instelling</string>
     <string name="sharing_group_sync">Synchroniseren met je andere apparaten</string>
     <string name="sharing_group_sync_off">Setup Sync staat uit. Zet het aan in de Live TV-instellingen om tussen apparaten te synchroniseren.</string>
-    <string name="sharing_group_profiles">Profielen op deze tv</string>
+    <string name="sharing_group_profiles">Profielen op dit apparaat</string>
     <string name="sharing_group_settings">Alle instellingen</string>
     <string name="sharing_part_open">Losse instellingen kiezen</string>
     <string name="sharing_part_whole">Dit alles synchroniseren</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Het account of profiel is veranderd tijdens het kopiëren.</string>
     <string name="sharing_err_busy">Instellingen worden teruggezet of gekopieerd. Probeer het opnieuw.</string>
     <string name="sharing_err_try_again">Je keuzes zijn intussen veranderd. Probeer het opnieuw.</string>
-    <string name="sharing_err_not_saved_device">Je keuzes konden niet op deze tv worden opgeslagen.</string>
+    <string name="sharing_err_not_saved_device">Je keuzes konden niet op dit apparaat worden opgeslagen.</string>
     <string name="sharing_selected_count">%1$d gekozen</string>
     <string name="sharing_parts_on">%1$d van %2$d aan</string>
     <string name="sharing_cat_profiles">Profielen &amp; ouderlijk toezicht</string>
@@ -677,7 +677,7 @@
         <item quantity="one">%d instelling</item>
         <item quantity="other">%d instellingen</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profielen op deze tv, synchronisatie met je andere apparaten en back-ups, alles op één plek.</string>
+    <string name="sharing_page_subtitle">Profielen op dit apparaat, synchronisatie met je andere apparaten en back-ups, alles op één plek.</string>
     <string name="sharing_section_profiles">Profielen</string>
     <string name="sharing_section_profiles_summary">Profielen beheren en instellingen tussen profielen kopiëren</string>
     <string name="sharing_manage_profiles_summary">Profielen toevoegen, bewerken, verwijderen en vergrendelen.</string>
@@ -698,7 +698,7 @@
     <string name="sharing_err_dest_profile_removed">Er is een bestemmingsprofiel verwijderd.</string>
     <string name="sharing_err_playback_backup_restore">De back-up van de afspeelinstellingen kon niet worden hersteld. Controleer de instellingen.</string>
     <string name="sharing_group_all">Alle instellingen in deze groep</string>
-    <string name="sharing_group_all_note">Wijzigt alle instellingen in deze groep in één keer. Instellingen die op deze tv blijven, veranderen niet.</string>
+    <string name="sharing_group_all_note">Wijzigt alle instellingen in deze groep in één keer. Instellingen die op dit apparaat blijven, veranderen niet.</string>
     <string name="sharing_value_mixed">Gemengd</string>
     <string name="sharing_sec_playlists">Afspeellijsten</string>
     <string name="sharing_sec_backup_channels">Reservezenders</string>

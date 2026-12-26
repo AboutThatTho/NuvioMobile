@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Folder unduhan</string>
     <string name="iptv_od_dl_folder_hint">Pilih tempat menyimpan film dan episode baru.</string>
     <string name="iptv_od_choose_folder">Pilih folder</string>
-    <string name="iptv_od_use_browse">Gunakan Jelajahi drive di TV ini.</string>
-    <string name="iptv_od_no_picker">TV ini tidak menyediakan pemilih folder.</string>
+    <string name="iptv_od_use_browse">Gunakan Jelajahi drive di perangkat ini.</string>
+    <string name="iptv_od_no_picker">Perangkat ini tidak menyediakan pemilih folder.</string>
     <string name="iptv_od_browse_drives">Jelajahi drive</string>
     <string name="iptv_od_browse_drives_hint">Penyimpanan internal, kartu SD, atau drive USB</string>
-    <string name="iptv_od_no_file_settings">TV ini tidak membuka setelan akses file.</string>
+    <string name="iptv_od_no_file_settings">Perangkat ini tidak membuka setelan akses file.</string>
     <string name="iptv_od_err_choose_episode">Pilih episode yang akan diunduh.</string>
     <string name="iptv_od_err_episode_playlist">Pilih episode dari playlist ini.</string>
     <string name="iptv_od_err_choose_folder">Pilih folder unduhan terlebih dahulu.</string>

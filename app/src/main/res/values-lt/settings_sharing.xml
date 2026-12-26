@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Taikyti kopiją</string>
     <string name="sharing_managed_separately">Tvarkoma atskirai</string>
     <string name="sharing_use_for">Naudoti šį nustatymą:</string>
-    <string name="sharing_use_for_device_wide">Jau vienoda kiekvienam profiliui šiame televizoriuje.</string>
+    <string name="sharing_use_for_device_wide">Jau vienoda kiekvienam profiliui šiame įrenginyje.</string>
     <string name="sharing_use_for_note">Visi profiliai dalijasi viena reikšme. Profilis, nustatytas kaip „Šis profilis“, išlaiko savąją.</string>
     <string name="sharing_all_profiles">Visi profiliai</string>
     <string name="sharing_this_profile">Šis profilis</string>
-    <string name="sharing_kept_on_device">Laikoma šiame televizoriuje</string>
+    <string name="sharing_kept_on_device">Laikoma šiame įrenginyje</string>
     <string name="sharing_sync_devices">Sinchronizuoti su kitais įrenginiais</string>
     <string name="sharing_sync_performance_note">Išjungta, kol neįjungsite: gali turėti įtakos greičiui, atminčiai, saugyklai arba tam, ką šis televizorius gali atkurti.</string>
     <string name="sharing_sync_note">Siųsti šį nustatymą tam pačiam profiliui kituose jūsų televizoriuose ir telefonuose.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Raskite nustatymą pagal pavadinimą.</string>
     <string name="sharing_search_hint">Nustatymo pavadinimas</string>
     <string name="sharing_search_confirm">Paieška</string>
-    <string name="sharing_device_only">Tik šis televizorius</string>
+    <string name="sharing_device_only">Tik šis įrenginys</string>
     <string name="sharing_syncs">Sinchronizuojama</string>
     <string name="sharing_no_sync">Nesinchronizuojama</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Nustatymas</string>
     <string name="sharing_group_sync">Sinchronizuoti su kitais jūsų įrenginiais</string>
     <string name="sharing_group_sync_off">Sąrankos sinchronizavimas išjungtas. Įjunkite jį Live TV nustatymuose, kad sinchronizuotumėte tarp įrenginių.</string>
-    <string name="sharing_group_profiles">Profiliai šiame televizoriuje</string>
+    <string name="sharing_group_profiles">Profiliai šiame įrenginyje</string>
     <string name="sharing_group_settings">Visi nustatymai</string>
     <string name="sharing_part_open">Pasirinkite atskirus nustatymus</string>
     <string name="sharing_part_whole">Sinchronizuoti visus šiuos</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Kopijavimo metu pasikeitė paskyra arba profilis.</string>
     <string name="sharing_err_busy">Nustatymai atkuriami arba kopijuojami. Bandykite dar kartą.</string>
     <string name="sharing_err_try_again">Tuo tarpu jūsų pasirinkimai pasikeitė. Bandykite dar kartą.</string>
-    <string name="sharing_err_not_saved_device">Jūsų pasirinkimų nepavyko išsaugoti šiame televizoriuje.</string>
+    <string name="sharing_err_not_saved_device">Jūsų pasirinkimų nepavyko išsaugoti šiame įrenginyje.</string>
     <string name="sharing_selected_count">Pasirinkta: %1$d</string>
     <string name="sharing_parts_on">%1$d iš %2$d įjungta</string>
     <string name="sharing_cat_profiles">Profiliai ir tėvų kontrolė</string>
@@ -679,7 +679,7 @@
         <item quantity="many">%d nustatymai</item>
         <item quantity="other">%d nustatymų</item>
     </plurals>
-    <string name="sharing_page_subtitle">Šio televizoriaus profiliai, sinchronizavimas su kitais įrenginiais ir atsarginės kopijos vienoje vietoje.</string>
+    <string name="sharing_page_subtitle">Šio įrenginio profiliai, sinchronizavimas su kitais įrenginiais ir atsarginės kopijos vienoje vietoje.</string>
     <string name="sharing_section_profiles">Profiliai</string>
     <string name="sharing_section_profiles_summary">Tvarkykite profilius ir kopijuokite nustatymus tarp jų</string>
     <string name="sharing_manage_profiles_summary">Pridėkite, redaguokite, ištrinkite ir užrakinkite profilius.</string>
@@ -700,7 +700,7 @@
     <string name="sharing_err_dest_profile_removed">Paskirties profilis buvo pašalintas.</string>
     <string name="sharing_err_playback_backup_restore">Nepavyko atkurti atkūrimo nustatymų atsarginės kopijos. Patikrinkite nustatymus.</string>
     <string name="sharing_group_all">Visi šios grupės nustatymai</string>
-    <string name="sharing_group_all_note">Pakeičia visus šios grupės nustatymus iš karto. Šiame televizoriuje liekantys nustatymai nekeičiami.</string>
+    <string name="sharing_group_all_note">Pakeičia visus šios grupės nustatymus iš karto. Šiame įrenginyje liekantys nustatymai nekeičiami.</string>
     <string name="sharing_value_mixed">Mišrūs</string>
     <string name="sharing_sec_playlists">Grojaraščiai</string>
     <string name="sharing_sec_backup_channels">Atsarginiai kanalai</string>

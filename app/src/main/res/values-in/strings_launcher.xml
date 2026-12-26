@@ -261,6 +261,7 @@
     <string name="launcher_settings_background_glow_desc">"Di belakang Beranda saat aplikasi disorot: cahaya redup dalam warna tema Anda."</string>
     <string name="launcher_settings_background_artwork_desc">"Di belakang Beranda saat aplikasi disorot: gambar aplikasi itu sendiri, diburamkan."</string>
     <string name="launcher_settings_background_custom_desc">"Di belakang Beranda saat aplikasi disorot: gambar milik Anda."</string>
+    <string name="launcher_settings_background_none_desc">"Di belakang Beranda saat aplikasi disorot: hanya latar belakang polos."</string>
     <string name="launcher_settings_wallpaper_desc">"Gambar dari penyimpanan TV atau drive USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikon dari aplikasi paket ikon, untuk semua aplikasi. Tahan OK pada aplikasi untuk mengganti ikonnya saja."</string>
     <string name="launcher_settings_now_playing_card_desc">"Yang sedang diputar, dengan putar/jeda dan berikutnya, di bilah atas Beranda di samping Notifikasi."</string>
@@ -409,11 +410,11 @@
     <string name="preflight_item_pairing">Penyandingan Ponsel</string>
     <string name="preflight_pairing_body">Buka %1$s → Opsi developer → Proses debug nirkabel lalu pilih Sambungkan perangkat dengan kode penyambungan. Biarkan kode di layar dan ketik di ponsel.</string>
     <string name="setup_sync_title">Sinkronisasi Penyiapan</string>
-    <string name="setup_sync_working">Membawa Penyiapan Anda ke TV Ini…</string>
+    <string name="setup_sync_working">Membawa Penyiapan Anda ke perangkat Ini…</string>
     <string name="setup_sync_background">Lanjutkan Selagi Sinkronisasi</string>
     <string name="setup_sync_done">Penyiapan Anda Sudah Ada</string>
     <string name="setup_sync_not_done">Penyiapan Belum Tersinkron</string>
-    <string name="setup_sync_not_done_body">Tidak bisa memastikan penyiapan sudah sampai di TV ini. Periksa koneksi internet TV lalu coba lagi.</string>
+    <string name="setup_sync_not_done_body">Tidak bisa memastikan penyiapan sudah sampai di perangkat ini. Periksa koneksi internet perangkat lalu coba lagi.</string>
     <string name="setup_sync_retry">Coba Lagi</string>
     <string name="setup_sync_later">Nanti Saja</string>
     <string name="preflight_ready_body_paired">Ponsel Anda sedang menyelesaikan penyiapan.</string>
@@ -475,7 +476,7 @@
     <string name="camera_add">Tambah</string>
     <string name="camera_added">Ditambahkan</string>
     <string name="cameras_searching">Mencari di Jaringan Anda…</string>
-    <string name="cameras_none_found">Tidak ada kamera yang menjawab. Periksa bahwa kamera di jaringan yang sama dengan TV dan ONVIF aktif di aplikasi kamera, lalu cari lagi.</string>
+    <string name="cameras_none_found">Tidak ada kamera yang menjawab. Periksa bahwa kamera di jaringan yang sama dengan perangkat dan ONVIF aktif di aplikasi kamera, lalu cari lagi.</string>
     <string name="cameras_search_again">Cari Lagi</string>
     <string name="camera_login_sub">Nama dan sandi yang diatur di aplikasi kamera.</string>
     <string name="camera_user">Nama pengguna</string>
@@ -484,13 +485,13 @@
     <string name="camera_no_stream">Kamera menjawab tetapi tidak memberi video. Periksa apakah ONVIF dan RTSP aktif di aplikasinya.</string>
     <string name="camera_checking">Memeriksa…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Buat token akses jangka panjang di Home Assistant: profil Anda, Keamanan, Buat Token. Token tetap di TV ini.</string>
+    <string name="home_assistant_sub">Buat token akses jangka panjang di Home Assistant: profil Anda, Keamanan, Buat Token. Token tetap di perangkat ini.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Token akses</string>
     <string name="home_assistant_connect">Hubungkan</string>
     <string name="home_assistant_change">Ubah Alamat atau Token</string>
     <string name="home_assistant_wrong_token">Home Assistant tidak menerima token itu.</string>
-    <string name="home_assistant_no_answer">Home Assistant tidak menjawab. Periksa alamat dan pastikan TV di jaringan yang sama.</string>
+    <string name="home_assistant_no_answer">Home Assistant tidak menjawab. Periksa alamat dan pastikan perangkat di jaringan yang sama.</string>
     <string name="home_assistant_no_cameras">Home Assistant belum punya kamera.</string>
     <string name="cameras_done">Selesai</string>
     <string name="camera_phone_title">Tambah Kamera dari Ponsel</string>

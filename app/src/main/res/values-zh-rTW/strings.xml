@@ -1903,7 +1903,7 @@
     <string name="auth_qr_manual_instruction">或前往 %1$s 並輸入</string>
     <string name="auth_qr_refresh">重新整理 QR</string>
     <string name="auth_qr_continue_without_account">不使用帳戶繼續</string>
-    <string name="auth_qr_connected">您的帳戶已在此電視上連線。</string>
+    <string name="auth_qr_connected">您的帳戶已在此裝置上連線。</string>
     <string name="auth_qr_synced_data">您的同步資料</string>
     <string name="auth_qr_generating">正在產生 QR…</string>
     <string name="auth_qr_unavailable">QR 無法使用。重新整理以重試。</string>
@@ -3034,7 +3034,7 @@
     <string name="sub_font_serif">"襯線"</string>
     <string name="sub_font_mono">"等寬"</string>
     <string name="sub_font_import">"從手機匯入"</string>
-    <string name="sub_font_import_desc">"新增最大 10 MB 的 .ttf 或 .otf 字型。匯入的字型只保留在這台電視上。"</string>
+    <string name="sub_font_import_desc">"新增最大 10 MB 的 .ttf 或 .otf 字型。匯入的字型只保留在此裝置上。"</string>
     <string name="sub_font_import_qr">"用手機掃描以新增 .ttf 或 .otf 字型"</string>
     <string name="sub_font_missing">"此裝置沒有該字型。改用預設字型。"</string>
     <string name="sub_font_remove">"移除 %1$s"</string>
@@ -3352,14 +3352,14 @@
     <string name="debrid_stream_min_quality_title">"最低畫質"</string>
     <string name="player_mark_link_not_working">"標示為失效連結"</string>
     <string name="player_mark_dead_title">"要標示為失效連結嗎？"</string>
-    <string name="player_mark_dead_message">"此連結將在這台電視上標示為失效。它會從來源清單中移除，「最佳畫質」自動播放之後會略過它。此操作在這台電視上無法復原。"</string>
+    <string name="player_mark_dead_message">"此連結將在此裝置上標示為失效。它會從來源清單中移除，「最佳畫質」自動播放之後會略過它。此操作在此裝置上無法復原。"</string>
     <string name="player_mark_dead_confirm">"標示為失效"</string>
     <string name="dead_link_title">"此連結無法使用"</string>
     <string name="dead_link_body">"這部影片比該片應有的長度短很多，看起來是佔位內容。之後不會再選它。"</string>
     <string name="dead_link_play_next_best">"播放下一個最佳結果"</string>
     <string name="dead_link_keep_watching">"繼續觀看"</string>
     <string name="stream_play_best">播放最佳來源  ·  %1$s</string>
-    <string name="stream_picked_for_tv">為這台電視挑選：可播放 %1$s</string>
+    <string name="stream_picked_for_tv">為此裝置挑選：可播放 %1$s</string>
     <string name="stream_picked_speed">%1$s · 網速約 %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">最高 1080p</string>
     <string name="stream_picked_and">%1$s 和 %2$s</string>

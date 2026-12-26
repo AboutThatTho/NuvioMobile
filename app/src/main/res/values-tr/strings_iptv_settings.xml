@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Rehber, Ana sayfadaki satırı ve Canlı TV’nin diğer her şeyi kapalı. Ayarlar → Kenar Çubuğu’den açılıp kapatılır."</string>
     <string name="iptv_settings_turn_on">"Aç"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Önceki kopya geri yüklensin mi?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Bu TV’nin kurulumu, son kayıttan önce kaydedilen kopyayla değiştirilir."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Bu cihazın kurulumu, son kayıttan önce kaydedilen kopyayla değiştirilir."</string>
     <string name="iptv_settings_restore">"Geri yükle"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Kayıtlı kurulum silinsin mi?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Kayıtlı kopya silinir ve bu TV eşitlemeyi bırakır. Bu TV kendi kurulumunu korur."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Kayıtlı kopya silinir ve bu cihaz eşitlemeyi bırakır. Bu cihaz kendi kurulumunu korur."</string>
     <string name="iptv_settings_disconnect_google_drive">"Google Drive bağlantısı kesilsin mi?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Bu TV eşitlemeyi bırakır. Yedeğin Google Drive’ında kalır."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Bu cihaz eşitlemeyi bırakır. Yedeğin Google Drive’ında kalır."</string>
     <string name="iptv_settings_disconnect">"Bağlantıyı kes"</string>
     <string name="iptv_settings_playlists_guides">"Oynatma listeleri ve rehberler"</string>
     <string name="iptv_settings_playlists">"Oynatma listeleri"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"Hesap"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Canlı TV kurulumunun kaydedildiği Google hesabı"</string>
     <string name="iptv_settings_connected">"Bağlı"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Bu TV’de eşitlemeyi durdur (yedeğin Drive’da kalır)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Bu cihazda eşitlemeyi durdur (yedeğin Drive’da kalır)"</string>
     <string name="iptv_settings_setup_sync">"Kurulum eşitleme"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Oynatma listelerin (girişleri dahil), rehberlerin, favorilerin, Spor ve Takvim seçimlerin ve Canlı TV ayarların kaydedilir ve giriş yaptığın her cihazda aynı tutulur. Açtıktan sonra neyin dahil olacağını seçersin."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Bu TV’nin kurulumunu kaydet ve tüm cihazları aynı tut"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Bu cihazın kurulumunu kaydet ve tüm cihazları aynı tut"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Oynatma listelerini ve ayarlarını giriş yaptığın her cihazda aynı tutar."</string>
     <string name="iptv_settings_what_to_sync">"Neler eşitlenecek"</string>
     <string name="iptv_settings_sync_now">"Şimdi eşitle"</string>
@@ -752,6 +752,7 @@
     <string name="iptv_side_menu_menu_features">"Kenar Çubuğu"</string>
     <string name="phone_same_menu">"Kenar Çubuğunu TV ile Eşitle"</string>
     <string name="phone_same_menu_on">"Bu cihaz ve TV'niz aynı sayfaları, sırayı ve açılış sayfasını kullanır."</string>
+    <string name="phone_last_profile_sub">Profil seçimini atlar ve bu cihazda en son kullanılan profili açar. TV\'niz kendi seçimini korur.</string>
     <string name="phone_same_menu_off">"Bu cihazın kendi sayfaları, sırası ve açılış sayfası var."</string>
     <string name="phone_own_menu_bar">"İlk dört sayfa alttaki çubuğu oluşturur."</string>
     <string name="phone_menu_about">"Uygulamadaki sayfalar, sıraları ve açıldığı sayfa. Kapalı bir sayfa her yerde kapalıdır."</string>
@@ -985,7 +986,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Kurulumumu Kaydet"</string>
     <string name="iptv_settings_setup_sync_not_now">"Şimdi Değil"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Kaydedilmiş bir Live TV kurulumun var"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Bu TV\'nin de kendi kurulumu var. Birleştir, ikisinin de çalma listelerini ve rehberlerini korur. Kaydedilmiş kurulumu kullan, bu TV\'dekinin yerine geçer."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Bu cihazın de kendi kurulumu var. Birleştir, ikisinin de çalma listelerini ve rehberlerini korur. Kaydedilmiş kurulumu kullan, bu cihazdakinin yerine geçer."</string>
     <string name="iptv_settings_setup_sync_combine_both">"İkisini Birleştir"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Kaydedilmiş Kurulumu Kullan"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1017,4 +1018,6 @@
     <string name="iptv_settings_sports_only">Yalnızca Spor Merkezi</string>
     <string name="iptv_settings_sports_only_value">Yalnızca Spor Merkezi: %1$s</string>
     <string name="iptv_settings_sports_only_help">Bu kanalları Canlı TV\'den gizle. Spor Merkezi yine de bulup oynatabilir.</string>
+    <string name="iptv_settings_use_https">HTTPS kullan</string>
+    <string name="iptv_settings_use_https_sub">Sağlayıcınızın adresi https:// ile başlıyorsa açın</string>
 </resources>

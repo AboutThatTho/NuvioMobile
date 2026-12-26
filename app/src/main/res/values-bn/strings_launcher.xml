@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: আপনার থিমের রঙে মৃদু আভা।"</string>
     <string name="launcher_settings_background_artwork_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: সেই অ্যাপের নিজের ছবি, ঝাপসা করা।"</string>
     <string name="launcher_settings_background_custom_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: আপনার নিজের ছবি।"</string>
+    <string name="launcher_settings_background_none_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: শুধু সাধারণ ব্যাকগ্রাউন্ড।"</string>
     <string name="launcher_settings_wallpaper_desc">"টিভির স্টোরেজ বা USB ড্রাইভের একটি ছবি।"</string>
     <string name="launcher_settings_icon_pack_desc">"আইকন প্যাক অ্যাপের আইকন, সব অ্যাপের জন্য। শুধু একটির আইকন বদলাতে সেই অ্যাপে OK ধরে রাখুন।"</string>
     <string name="launcher_settings_now_playing_card_desc">"যা চলছে, চালান/থামান ও পরেরটিসহ, হোমের উপরের বারে নোটিফিকেশনের পাশে।"</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">ফোন পেয়ারিং</string>
     <string name="preflight_pairing_body">%1$s → ডেভেলপার বিকল্প → ওয়্যারলেস ডিবাগিং-এ যান এবং \'পেয়ারিং কোড দিয়ে ডিভাইস পেয়ার করুন\' বেছে নিন। কোডটি স্ক্রিনে রেখে ফোনে টাইপ করুন।</string>
     <string name="setup_sync_title">সেটআপ সিঙ্ক</string>
-    <string name="setup_sync_working">আপনার সেটআপ এই টিভিতে আনা হচ্ছে…</string>
+    <string name="setup_sync_working">আপনার সেটআপ এই ডিভাইসে আনা হচ্ছে…</string>
     <string name="setup_sync_background">সিঙ্ক চলাকালে চালিয়ে যান</string>
     <string name="setup_sync_done">আপনার সেটআপ এসে গেছে</string>
     <string name="setup_sync_not_done">সেটআপ এখনো সিঙ্ক হয়নি</string>
-    <string name="setup_sync_not_done_body">সেটআপ এই টিভিতে পৌঁছেছে কি না নিশ্চিত করা যায়নি। টিভির ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
+    <string name="setup_sync_not_done_body">সেটআপ এই ডিভাইসে পৌঁছেছে কি না নিশ্চিত করা যায়নি। ডিভাইসের ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
     <string name="setup_sync_retry">আবার চেষ্টা করুন</string>
     <string name="setup_sync_later">পরে করুন</string>
     <string name="preflight_ready_body_paired">আপনার ফোন সেটআপ শেষ করছে।</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">যোগ করুন</string>
     <string name="camera_added">যোগ হয়েছে</string>
     <string name="cameras_searching">আপনার নেটওয়ার্কে খোঁজা হচ্ছে…</string>
-    <string name="cameras_none_found">কোনো ক্যামেরা সাড়া দেয়নি। সেগুলো টিভির নেটওয়ার্কে আছে ও ক্যামেরা অ্যাপে ONVIF চালু কি না দেখে আবার খুঁজুন।</string>
+    <string name="cameras_none_found">কোনো ক্যামেরা সাড়া দেয়নি। সেগুলো ডিভাইসের নেটওয়ার্কে আছে ও ক্যামেরা অ্যাপে ONVIF চালু কি না দেখে আবার খুঁজুন।</string>
     <string name="cameras_search_again">আবার খুঁজুন</string>
     <string name="camera_login_sub">ক্যামেরা অ্যাপে সেট করা নাম ও পাসওয়ার্ড।</string>
     <string name="camera_user">ব্যবহারকারীর নাম</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">ক্যামেরা সাড়া দিয়েছে কিন্তু ভিডিও দেয়নি। তার অ্যাপে ONVIF ও RTSP চালু কি না দেখুন।</string>
     <string name="camera_checking">পরীক্ষা করা হচ্ছে…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Home Assistant-এ একটি দীর্ঘমেয়াদি অ্যাক্সেস টোকেন তৈরি করুন: আপনার প্রোফাইল, নিরাপত্তা, টোকেন তৈরি করুন। এটি এই টিভিতেই থাকে।</string>
+    <string name="home_assistant_sub">Home Assistant-এ একটি দীর্ঘমেয়াদি অ্যাক্সেস টোকেন তৈরি করুন: আপনার প্রোফাইল, নিরাপত্তা, টোকেন তৈরি করুন। এটি এই ডিভাইসেই থাকে।</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">অ্যাক্সেস টোকেন</string>
     <string name="home_assistant_connect">সংযোগ করুন</string>
     <string name="home_assistant_change">ঠিকানা বা টোকেন বদলান</string>
     <string name="home_assistant_wrong_token">Home Assistant ওই টোকেন গ্রহণ করেনি।</string>
-    <string name="home_assistant_no_answer">Home Assistant সাড়া দেয়নি। ঠিকানা ও টিভি একই নেটওয়ার্কে আছে কি না দেখুন।</string>
+    <string name="home_assistant_no_answer">Home Assistant সাড়া দেয়নি। ঠিকানা ও ডিভাইস একই নেটওয়ার্কে আছে কি না দেখুন।</string>
     <string name="home_assistant_no_cameras">Home Assistant-এ এখনো কোনো ক্যামেরা নেই।</string>
     <string name="cameras_done">সম্পন্ন</string>
     <string name="camera_phone_title">ফোন থেকে ক্যামেরা যোগ করুন</string>

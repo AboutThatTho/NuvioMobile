@@ -314,7 +314,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         } else if (stalkerMediaPolicy == null && directLoopback) {
             PlayerPlaybackNetworking.createHttpDataSourceFactory(sanitizedHeaders, useLongReadTimeout = true)
         } else if (!isHls && !isDash && RedirectPinningDataSource.isHttpUrl(url)) {
-            RedirectPinningDataSource.Factory(
+            com.nuvio.tv.core.player.EarlyVideo.networkFor(url, sanitizedHeaders) ?: RedirectPinningDataSource.Factory(
                 upstream = httpDataSourceFactory,
                 requestedUrl = url,
                 requestHeaders = sanitizedHeaders
@@ -324,7 +324,9 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         }
         val progressiveUpstreamFactory: DataSource.Factory =
             RedirectReportingDataSource.Factory(
-                networkProgressiveFactory, url,
+                // Fork: the first seconds the title page read already (EarlyVideo.kt).
+                if (isHls || isDash || stalkerMediaPolicy != null) networkProgressiveFactory
+                else com.nuvio.tv.core.player.EarlyVideo.inFrontOf(networkProgressiveFactory, url, sanitizedHeaders), url,
                 startupTrace = if (isHls || isDash) null else startupTrace
             ) { resolvedUrl ->
                 onStreamRedirected?.invoke(url, resolvedUrl)

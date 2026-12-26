@@ -37,9 +37,10 @@ private const val PREVIEW_LIMIT_MS = 30_000L
 /** A stopped preview is released once the page (or the player opening over it) has settled. */
 private const val RELEASE_DELAY_MS = 1_000L
 
+/** [silent]: a phone's list, where it never has sound and needs no more than the card's own sharpness. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) {
+internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, silent: Boolean = false) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     var resumed by remember(owner) { mutableStateOf(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -67,7 +68,7 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
     if (!resumed) return
     var ready by remember(video.url) { mutableStateOf(false) }
     // With Preview Sound on, whatever else is playing pauses for the preview and carries on after it.
-    val soundOn = remember { YouTubeSettings.previewSound(context) }
+    val soundOn = remember { !silent && YouTubeSettings.previewSound(context) }
     val sound = rememberBorrowedSound(active = soundOn && ready, lifecycleOwner = owner)
     val player = remember(video.url) {
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(video.headers)
@@ -76,7 +77,8 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
             .build().apply {
                 setAudioAttributes(PreviewAudioAttributes, false)
                 volume = 0f
-                trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
+                trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+                    .apply { if (silent) setMaxVideoSize(1280, 720).setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true) }.build()
                 repeatMode = Player.REPEAT_MODE_ONE
                 setMediaItem(MediaItem.fromUri(video.url))
                 prepare()

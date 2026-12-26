@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Koden gick ut. Försök igen."</string>
     <string name="iptv_status_google_no_sign_in">"Google returnerade ingen inloggning. Försök igen."</string>
     <string name="iptv_status_drive_disconnected">"Frånkopplad. Din säkerhetskopia stannar i din Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Uppdaterad från din andra TV."</string>
+    <string name="iptv_status_updated_other_tv">"Uppdaterad från din andra enhet."</string>
     <string name="iptv_status_timed_out">"tidsgränsen gick ut"</string>
     <string name="iptv_status_google_lookup_failed">"kunde inte slå upp Googles adress"</string>
     <string name="iptv_status_secure_connection_refused">"säker anslutning nekades"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"För många försök. Vänta en minut och försök igen."</string>
     <string name="iptv_status_google_sign_in_failed">"Google-inloggningen misslyckades (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Uppdaterad."</string>
-    <string name="iptv_status_sync_deleted">"Raderade din sparade Live TV-konfiguration från molnet. Den här TV:n behåller sin egen konfiguration."</string>
+    <string name="iptv_status_sync_deleted">"Raderade din sparade Live TV-konfiguration från molnet. Den här enheten behåller sin egen konfiguration."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Det finns ingen tidigare kopia än."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Återställde den tidigare kopian."</string>
     <string name="iptv_status_sync_saved_unreachable">"Kunde inte nå din sparade konfiguration. Försök igen."</string>
@@ -42,7 +42,7 @@
     <string name="iptv_status_sync_restored">"Återställde din Live TV-konfiguration."</string>
     <string name="iptv_status_sync_saved">"Din Live TV-konfiguration är sparad."</string>
     <string name="iptv_status_sync_incomplete">"Kunde inte slutföra synkroniseringen. Försöker igen."</string>
-    <string name="iptv_status_sync_conflict">"Din sparade konfiguration ändrades på en annan TV. Försök igen."</string>
+    <string name="iptv_status_sync_conflict">"Din sparade konfiguration ändrades på en annan enhet. Försök igen."</string>
     <string name="iptv_status_sync_too_big">"Din Live TV-konfiguration är för stor för att spara i molnet."</string>
     <string name="iptv_status_sync_unreachable">"Kunde inte nå synkroniseringen. Försöker igen."</string>
     <string name="iptv_setup_sync_heading">"Setup Sync"</string>

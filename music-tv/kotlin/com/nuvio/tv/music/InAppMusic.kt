@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import kotlinx.coroutines.withContext
 
 /**
@@ -60,6 +61,14 @@ internal object InAppMusic {
         player.playFrom(song, positionMs)
     }
 
+    /** Has the stream of [videoId] ready ahead of [playFrom], which then starts at once. */
+    suspend fun getReady(context: Context, videoId: String) {
+        val runtime = open(context)
+        runtime.musicPlayer.init(context)
+        NuTubeStreamRefresh.lookup(videoId)?.getOrNull()?.takeIf { it.isFresh }
+            ?.let { runtime.musicStreamResolver.adopt(videoId, it.url, it.headers) }
+    }
+
     suspend fun playQueue(context: Context, songs: List<Song>, start: Int) {
         val player = open(context).musicPlayer
         player.init(context)
@@ -70,6 +79,7 @@ internal object InAppMusic {
     fun next() { player?.next() }
     fun previous() { player?.previous() }
     fun pause() { player?.pause() }
+    fun playAlongside(on: Boolean) { player?.playAlongside(on) }
     fun pauseForVideo() { player?.pauseForVideo() }
     fun currentPositionMs(): Long = player?.currentPositionMs() ?: 0L
     fun stopAndClear(context: Context) = MusicPlaybackService.stopAndClear(context)

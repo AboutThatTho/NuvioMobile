@@ -953,7 +953,7 @@
     <string name="sub_font_serif">Serifada</string>
     <string name="sub_font_mono">Monoespaçada</string>
     <string name="sub_font_import">Importar do celular</string>
-    <string name="sub_font_import_desc">Adicione uma fonte .ttf ou .otf de até 10 MB. As fontes importadas ficam nesta TV.</string>
+    <string name="sub_font_import_desc">Adicione uma fonte .ttf ou .otf de até 10 MB. As fontes importadas ficam neste dispositivo.</string>
     <string name="sub_font_import_qr">Escaneie com o celular para adicionar uma fonte .ttf ou .otf</string>
     <string name="sub_font_missing">Fonte indisponível neste dispositivo. Usando a fonte padrão.</string>
     <string name="sub_font_remove">Remover %1$s</string>
@@ -2220,7 +2220,7 @@
     <string name="auth_qr_manual_instruction">Ou acesse %1$s e digite</string>
     <string name="auth_qr_refresh">Atualizar QR Code</string>
     <string name="auth_qr_continue_without_account">Continuar sem conta</string>
-    <string name="auth_qr_connected">Sua conta está conectada nesta TV.</string>
+    <string name="auth_qr_connected">Sua conta está conectada neste dispositivo.</string>
     <string name="auth_qr_synced_data">Seus dados sincronizados</string>
     <string name="auth_qr_generating">Gerando QR Code\u2026</string>
     <string name="auth_qr_unavailable">QR Code indisponível. Tente atualizar.</string>
@@ -3397,14 +3397,14 @@
     <string name="debrid_stream_min_quality_title">"Qualidade mínima"</string>
     <string name="player_mark_link_not_working">"Marcar como link quebrado"</string>
     <string name="player_mark_dead_title">"Marcar como link quebrado?"</string>
-    <string name="player_mark_dead_message">"Este link será marcado como quebrado nesta TV. Ele sai da lista de fontes, e a reprodução automática por Melhor qualidade o ignora a partir de agora. Isso não pode ser desfeito nesta TV."</string>
+    <string name="player_mark_dead_message">"Este link será marcado como quebrado neste dispositivo. Ele sai da lista de fontes, e a reprodução automática por Melhor qualidade o ignora a partir de agora. Isso não pode ser desfeito neste dispositivo."</string>
     <string name="player_mark_dead_confirm">"Marcar como quebrado"</string>
     <string name="dead_link_title">"Este link não está funcionando"</string>
     <string name="dead_link_body">"Este vídeo é muito mais curto do que o título deveria ser, então parece um vídeo de aviso. Ele não será escolhido de novo."</string>
     <string name="dead_link_play_next_best">"Tocar a próxima melhor opção"</string>
     <string name="dead_link_keep_watching">"Continuar assistindo"</string>
     <string name="stream_play_best">Melhor fonte  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Escolhida para esta TV: reproduz %1$s</string>
+    <string name="stream_picked_for_tv">Escolhida para este dispositivo: reproduz %1$s</string>
     <string name="stream_picked_speed">%1$s · internet em torno de %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">até 1080p</string>
     <string name="stream_picked_and">%1$s e %2$s</string>

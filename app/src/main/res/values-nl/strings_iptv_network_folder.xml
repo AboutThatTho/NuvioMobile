@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Gebruikersnaam"</string>
     <string name="iptv_network_username_hint">"Leeg laten voor gasttoegang"</string>
     <string name="iptv_network_password">"Wachtwoord"</string>
-    <string name="iptv_network_tips">"Gebruik het IP-adres van de computer (namen worden vaak niet gevonden). Deel de map in Windows met lezen/schrijven voor die gebruiker en zet het netwerk op Privé. Staat de VPN van dit kastje aan, dan moet je thuisnetwerk misschien worden doorgelaten."</string>
+    <string name="iptv_network_tips">"Gebruik het IP-adres van de computer (namen worden vaak niet gevonden). Deel de map in Windows met lezen/schrijven voor die gebruiker en zet het netwerk op Privé. Staat de VPN van dit apparaat aan, dan moet je thuisnetwerk misschien worden doorgelaten."</string>
     <string name="iptv_network_test_save">"Testen en opslaan"</string>
     <string name="iptv_network_save_anyway">"Toch opslaan"</string>
     <string name="iptv_network_remove">"Verwijderen"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Thuisnetwerk wordt doorzocht…"</string>
     <string name="iptv_network_find_pick">"Kies de computer of NAS om opnames op te slaan."</string>
     <string name="iptv_network_find_none">"Niets gevonden. Controleer of de computer of NAS aan staat, in hetzelfde netwerk zit en bestandsdeling aan heeft, en zoek opnieuw. Of typ het adres."</string>
-    <string name="iptv_network_find_no_network">"Deze tv zit niet in een thuisnetwerk (wifi of ethernet), dus er is niets te doorzoeken."</string>
-    <string name="iptv_network_find_vpn">"De VPN van dit kastje staat aan, dus sommige computers verschijnen misschien niet. Staat de jouwe er niet bij, typ dan het adres."</string>
+    <string name="iptv_network_find_no_network">"Dit apparaat zit niet in een thuisnetwerk (wifi of ethernet), dus er is niets te doorzoeken."</string>
+    <string name="iptv_network_find_vpn">"De VPN van dit apparaat staat aan, dus sommige computers verschijnen misschien niet. Staat de jouwe er niet bij, typ dan het adres."</string>
     <string name="iptv_network_find_again">"Opnieuw zoeken"</string>
     <string name="iptv_network_find_back">"Terug"</string>
     <string name="iptv_network_find_login_subtitle">"Inloggen bij %1$s."</string>

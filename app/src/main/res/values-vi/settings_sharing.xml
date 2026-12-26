@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Áp dụng bản sao</string>
     <string name="sharing_managed_separately">Quản lý riêng</string>
     <string name="sharing_use_for">Dùng cài đặt này cho</string>
-    <string name="sharing_use_for_device_wide">Đã giống nhau cho mọi hồ sơ trên TV này.</string>
+    <string name="sharing_use_for_device_wide">Đã giống nhau cho mọi hồ sơ trên thiết bị này.</string>
     <string name="sharing_use_for_note">Mọi hồ sơ dùng chung một giá trị. Hồ sơ đặt là Hồ sơ này giữ giá trị riêng.</string>
     <string name="sharing_all_profiles">Tất cả hồ sơ</string>
     <string name="sharing_this_profile">Hồ sơ này</string>
-    <string name="sharing_kept_on_device">Giữ trên TV này</string>
+    <string name="sharing_kept_on_device">Giữ trên thiết bị này</string>
     <string name="sharing_sync_devices">Đồng bộ sang thiết bị khác</string>
     <string name="sharing_sync_performance_note">Tắt trừ khi bạn bật: có thể ảnh hưởng đến tốc độ, bộ nhớ, dung lượng hoặc nội dung TV này phát được.</string>
     <string name="sharing_sync_note">Gửi cài đặt này tới cùng hồ sơ trên các TV và điện thoại khác của bạn.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Tìm cài đặt theo tên.</string>
     <string name="sharing_search_hint">Tên cài đặt</string>
     <string name="sharing_search_confirm">Tìm kiếm</string>
-    <string name="sharing_device_only">Chỉ TV này</string>
+    <string name="sharing_device_only">Chỉ thiết bị này</string>
     <string name="sharing_syncs">Đồng bộ</string>
     <string name="sharing_no_sync">Không đồng bộ</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Cài đặt</string>
     <string name="sharing_group_sync">Đồng bộ sang các thiết bị khác của bạn</string>
     <string name="sharing_group_sync_off">Đồng bộ thiết lập đang tắt. Bật trong cài đặt Live TV để đồng bộ giữa các thiết bị.</string>
-    <string name="sharing_group_profiles">Hồ sơ trên TV này</string>
+    <string name="sharing_group_profiles">Hồ sơ trên thiết bị này</string>
     <string name="sharing_group_settings">Tất cả cài đặt</string>
     <string name="sharing_part_open">Chọn từng cài đặt</string>
     <string name="sharing_part_whole">Đồng bộ tất cả các mục này</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Tài khoản hoặc hồ sơ đã thay đổi trong lúc sao chép.</string>
     <string name="sharing_err_busy">Cài đặt đang được khôi phục hoặc sao chép. Hãy thử lại.</string>
     <string name="sharing_err_try_again">Lựa chọn của bạn đã thay đổi trong lúc đó. Hãy thử lại.</string>
-    <string name="sharing_err_not_saved_device">Không thể lưu lựa chọn của bạn trên TV này.</string>
+    <string name="sharing_err_not_saved_device">Không thể lưu lựa chọn của bạn trên thiết bị này.</string>
     <string name="sharing_selected_count">Đã chọn %1$d</string>
     <string name="sharing_parts_on">%1$d/%2$d đang bật</string>
     <string name="sharing_cat_profiles">Hồ sơ &amp; kiểm soát của phụ huynh</string>
@@ -676,7 +676,7 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d cài đặt</item>
     </plurals>
-    <string name="sharing_page_subtitle">Hồ sơ trên TV này, đồng bộ với thiết bị khác và bản sao lưu, tất cả ở một nơi.</string>
+    <string name="sharing_page_subtitle">Hồ sơ trên thiết bị này, đồng bộ với thiết bị khác và bản sao lưu, tất cả ở một nơi.</string>
     <string name="sharing_section_profiles">Hồ sơ</string>
     <string name="sharing_section_profiles_summary">Quản lý hồ sơ và sao chép cài đặt giữa chúng</string>
     <string name="sharing_manage_profiles_summary">Thêm, sửa, xóa và khóa hồ sơ.</string>
@@ -697,7 +697,7 @@
     <string name="sharing_err_dest_profile_removed">Đã xóa một hồ sơ đích.</string>
     <string name="sharing_err_playback_backup_restore">Không thể khôi phục bản sao lưu cài đặt phát lại. Hãy kiểm tra cài đặt của nó.</string>
     <string name="sharing_group_all">Tất cả cài đặt trong nhóm này</string>
-    <string name="sharing_group_all_note">Đổi cùng lúc mọi cài đặt trong nhóm này. Cài đặt giữ trên TV này không thay đổi.</string>
+    <string name="sharing_group_all_note">Đổi cùng lúc mọi cài đặt trong nhóm này. Cài đặt giữ trên thiết bị này không thay đổi.</string>
     <string name="sharing_value_mixed">Hỗn hợp</string>
     <string name="sharing_sec_playlists">Danh sách phát</string>
     <string name="sharing_sec_backup_channels">Kênh dự phòng</string>

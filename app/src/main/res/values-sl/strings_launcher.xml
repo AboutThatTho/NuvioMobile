@@ -262,6 +262,7 @@
     <string name="launcher_settings_background_glow_desc">"Za stranjo Domov, ko je aplikacija označena: nežen sij v barvah vaše teme."</string>
     <string name="launcher_settings_background_artwork_desc">"Za stranjo Domov, ko je aplikacija označena: njena lastna slika, zamegljena."</string>
     <string name="launcher_settings_background_custom_desc">"Za stranjo Domov, ko je aplikacija označena: vaša slika."</string>
+    <string name="launcher_settings_background_none_desc">"Za stranjo Domov, ko je aplikacija označena: samo navadno ozadje."</string>
     <string name="launcher_settings_wallpaper_desc">"Slika iz shrambe televizorja ali s pogona USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Ikone iz aplikacije s paketom ikon, za vse aplikacije. Držite OK na aplikaciji, da spremenite samo njeno ikono."</string>
     <string name="launcher_settings_now_playing_card_desc">"Kaj se predvaja, s predvajanjem/premorom in naslednjim, v zgornji vrstici strani Domov ob Obvestilih."</string>
@@ -418,11 +419,11 @@
     <string name="preflight_item_pairing">Seznanjanje telefona</string>
     <string name="preflight_pairing_body">Pojdite v %1$s → Možnosti za razvijalce → Brezžično odpravljanje napak in izberite Seznani napravo s kodo za seznanjanje. Kodo pustite na zaslonu in jo vnesite v telefon.</string>
     <string name="setup_sync_title">Sinhronizacija nastavitev</string>
-    <string name="setup_sync_working">Prenašanje nastavitev na ta televizor…</string>
+    <string name="setup_sync_working">Prenašanje nastavitev na to napravo…</string>
     <string name="setup_sync_background">Nadaljuj med sinhronizacijo</string>
     <string name="setup_sync_done">Vaše nastavitve so tu</string>
     <string name="setup_sync_not_done">Nastavitve še niso sinhronizirane</string>
-    <string name="setup_sync_not_done_body">Ni bilo mogoče potrditi, da so nastavitve prispele na ta televizor. Preverite internetno povezavo televizorja in poskusite znova.</string>
+    <string name="setup_sync_not_done_body">Ni bilo mogoče potrditi, da so nastavitve prispele na to napravo. Preverite internetno povezavo naprave in poskusite znova.</string>
     <string name="setup_sync_retry">Poskusi znova</string>
     <string name="setup_sync_later">Pozneje</string>
     <string name="preflight_ready_body_paired">Telefon zaključuje nastavitev.</string>
@@ -484,7 +485,7 @@
     <string name="camera_add">Dodaj</string>
     <string name="camera_added">Dodano</string>
     <string name="cameras_searching">Iskanje po omrežju…</string>
-    <string name="cameras_none_found">Nobena kamera se ni odzvala. Preverite, ali so v istem omrežju kot televizor in ali je v aplikaciji kamere vklopljen ONVIF, nato iščite znova.</string>
+    <string name="cameras_none_found">Nobena kamera se ni odzvala. Preverite, ali so v istem omrežju kot naprava in ali je v aplikaciji kamere vklopljen ONVIF, nato iščite znova.</string>
     <string name="cameras_search_again">Išči znova</string>
     <string name="camera_login_sub">Ime in geslo, nastavljena v aplikaciji kamere.</string>
     <string name="camera_user">Uporabniško ime</string>
@@ -493,13 +494,13 @@
     <string name="camera_no_stream">Kamera se je odzvala, a ni poslala videa. Preverite, ali sta v njeni aplikaciji vklopljena ONVIF in RTSP.</string>
     <string name="camera_checking">Preverjanje…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">V Home Assistant ustvarite dolgotrajni dostopni žeton: vaš profil, Varnost, Ustvari žeton. Ostane na tem televizorju.</string>
+    <string name="home_assistant_sub">V Home Assistant ustvarite dolgotrajni dostopni žeton: vaš profil, Varnost, Ustvari žeton. Ostane na tej napravi.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Dostopni žeton</string>
     <string name="home_assistant_connect">Poveži</string>
     <string name="home_assistant_change">Spremeni naslov ali žeton</string>
     <string name="home_assistant_wrong_token">Home Assistant ni sprejel tega žetona.</string>
-    <string name="home_assistant_no_answer">Home Assistant se ni odzval. Preverite naslov in ali je televizor v istem omrežju.</string>
+    <string name="home_assistant_no_answer">Home Assistant se ni odzval. Preverite naslov in ali je naprava v istem omrežju.</string>
     <string name="home_assistant_no_cameras">Home Assistant še nima kamer.</string>
     <string name="cameras_done">Končano</string>
     <string name="camera_phone_title">Dodaj kamere s telefona</string>

@@ -1577,7 +1577,7 @@
     <string name="auth_qr_scan_instruction">Naskenujte QR, schvalte v prohlížeči a poté se sem vraťte.</string>
     <string name="auth_qr_refresh">Obnovit QR</string>
     <string name="auth_qr_continue_without_account">Pokračovat bez účtu</string>
-    <string name="auth_qr_connected">Váš účet je na této TV připojen.</string>
+    <string name="auth_qr_connected">Váš účet je na tomto zařízení připojen.</string>
     <string name="auth_qr_synced_data">Vaše synchronizovaná data</string>
     <string name="auth_qr_generating">Generování QR…</string>
     <string name="auth_qr_unavailable">QR nedostupný. Obnovte pro opakování.</string>
@@ -2785,7 +2785,7 @@
     <string name="sub_font_serif">"Patkové"</string>
     <string name="sub_font_mono">"Neproporcionální"</string>
     <string name="sub_font_import">"Importovat z telefonu"</string>
-    <string name="sub_font_import_desc">"Přidejte písmo .ttf nebo .otf do 10 MB. Importovaná písma zůstanou na této televizi."</string>
+    <string name="sub_font_import_desc">"Přidejte písmo .ttf nebo .otf do 10 MB. Importovaná písma zůstanou na tomto zařízení."</string>
     <string name="sub_font_import_qr">"Naskenujte telefonem a přidejte písmo .ttf nebo .otf"</string>
     <string name="sub_font_missing">"Písmo není v tomto zařízení dostupné. Používá se výchozí."</string>
     <string name="sub_font_remove">"Odebrat %1$s"</string>
@@ -3368,14 +3368,14 @@
     <string name="debrid_stream_min_quality_title">"Minimální kvalita"</string>
     <string name="player_mark_link_not_working">"Označit jako nefunkční odkaz"</string>
     <string name="player_mark_dead_title">"Označit jako nefunkční odkaz?"</string>
-    <string name="player_mark_dead_message">"Odkaz bude na této televizi označen jako nefunkční. Zmizí ze seznamu zdrojů a automatické přehrání nejlepší kvality ho bude přeskakovat. Na této televizi to nelze vrátit."</string>
+    <string name="player_mark_dead_message">"Odkaz bude na tomto zařízení označen jako nefunkční. Zmizí ze seznamu zdrojů a automatické přehrání nejlepší kvality ho bude přeskakovat. Na tomto zařízení to nelze vrátit."</string>
     <string name="player_mark_dead_confirm">"Označit"</string>
     <string name="dead_link_title">"Tento odkaz nefunguje"</string>
     <string name="dead_link_body">"Video je mnohem kratší, než by titul měl být, takže vypadá jako zástupné. Znovu se nevybere."</string>
     <string name="dead_link_play_next_best">"Přehrát další nejlepší"</string>
     <string name="dead_link_keep_watching">"Sledovat dál"</string>
     <string name="stream_play_best">Nejlepší zdroj  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Vybráno pro tuto televizi: přehraje %1$s</string>
+    <string name="stream_picked_for_tv">Vybráno pro toto zařízení: přehraje %1$s</string>
     <string name="stream_picked_speed">%1$s · internet asi %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">až 1080p</string>
     <string name="stream_picked_and">%1$s a %2$s</string>

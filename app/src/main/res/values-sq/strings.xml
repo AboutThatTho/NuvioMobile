@@ -1652,7 +1652,7 @@
     <string name="auth_qr_scan_instruction">Skano QR-në, miratoje në shfletues, pastaj kthehu këtu.</string>
     <string name="auth_qr_refresh">Rifresko QR-në</string>
     <string name="auth_qr_continue_without_account">Vazhdo pa llogari</string>
-    <string name="auth_qr_connected">Llogaria jote është lidhur në këtë TV.</string>
+    <string name="auth_qr_connected">Llogaria jote është lidhur në këtë pajisje.</string>
     <string name="auth_qr_synced_data">Të dhënat e tua të sinkronizuara</string>
     <string name="auth_qr_generating">Duke gjeneruar QR-në\u2026</string>
     <string name="auth_qr_unavailable">QR-ja nuk është e disponueshme. Rifresko për të provuar përsëri.</string>
@@ -2782,7 +2782,7 @@
     <string name="sub_font_serif">"Me serifë"</string>
     <string name="sub_font_mono">"Me gjerësi të njëjtë"</string>
     <string name="sub_font_import">"Importo nga telefoni"</string>
-    <string name="sub_font_import_desc">"Shto një font .ttf ose .otf deri në 10 MB. Fontet e importuara mbeten në këtë televizor."</string>
+    <string name="sub_font_import_desc">"Shto një font .ttf ose .otf deri në 10 MB. Fontet e importuara mbeten në këtë pajisje."</string>
     <string name="sub_font_import_qr">"Skano me telefon për të shtuar një font .ttf ose .otf"</string>
     <string name="sub_font_missing">"Fonti nuk gjendet në këtë pajisje. Po përdoret fonti parazgjedhur."</string>
     <string name="sub_font_remove">"Hiq %1$s"</string>
@@ -3222,14 +3222,14 @@
     <string name="debrid_stream_min_quality_title">"Cilësia minimale"</string>
     <string name="player_mark_link_not_working">"Shëno si lidhje e vdekur"</string>
     <string name="player_mark_dead_title">"Të shënohet si lidhje e vdekur?"</string>
-    <string name="player_mark_dead_message">"Lidhja do të shënohet si e vdekur në këtë televizor. Del nga lista e burimeve dhe luajtja automatike me cilësinë më të mirë do ta kapërcejë. Kjo nuk mund të zhbëhet në këtë televizor."</string>
+    <string name="player_mark_dead_message">"Lidhja do të shënohet si e vdekur në këtë pajisje. Del nga lista e burimeve dhe luajtja automatike me cilësinë më të mirë do ta kapërcejë. Kjo nuk mund të zhbëhet në këtë pajisje."</string>
     <string name="player_mark_dead_confirm">"Shëno si e vdekur"</string>
     <string name="dead_link_title">"Kjo lidhje nuk punon"</string>
     <string name="dead_link_body">"Kjo video është shumë më e shkurtër se sa duhet të jetë titulli, ndaj duket si zëvendësuese. Nuk do të zgjidhet më."</string>
     <string name="dead_link_play_next_best">"Luaj përputhjen tjetër"</string>
     <string name="dead_link_keep_watching">"Vazhdo shikimin"</string>
     <string name="stream_play_best">Burimi më i mirë  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Zgjedhur për këtë televizor: luan %1$s</string>
+    <string name="stream_picked_for_tv">Zgjedhur për këtë pajisje: luan %1$s</string>
     <string name="stream_picked_speed">%1$s · internet rreth %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">deri në 1080p</string>
     <string name="stream_picked_and">%1$s dhe %2$s</string>

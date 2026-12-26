@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">Dette TV kunne ikke afspille denne video. Prøv en anden kilde, eller skift til MPV.</string>
+    <string name="player_error_decoder_message">Denne enhed kunne ikke afspille denne video. Prøv en anden kilde, eller skift til MPV.</string>
     <string name="iptv_settings_show_on_profiles">Vis på profiler</string>
     <string name="iptv_settings_show_on_profiles_value">Vis på profiler: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">Alle</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Profiler, der er slået fra her, får ingen kanaler, On Demand eller Sport fra %1$s. Selve playlisten forbliver for alle</string>
     <string name="iptv_backup_file">Sikkerhedskopifil</string>
     <string name="iptv_backup_file_summary">Gem din opsætning som en fil, eller gendan en</string>
-    <string name="iptv_backup_file_description">En kopi af din Live TV-opsætning i én .nptv-fil: playlister og deres logins, guider, favoritter, grupper, Sport og indstillinger. Praktisk uden Setup Sync, eller til at beholde din egen kopi.</string>
+    <string name="iptv_backup_file_description">Din .nptv-fil indeholder dine playlister og deres logins, guider, favoritter, grupper og VPN-profiler samt dine indstillinger for launcheren, Live TV, Sports, Opdag, Music, nuTube og afspilning. Login til Music og nuTube, historik og downloads bliver på denne enhed.</string>
     <string name="iptv_backup_with_phone">Sikkerhedskopiér eller gendan med din telefon</string>
     <string name="iptv_backup_with_phone_description">Scan en kode for at gemme filen på din telefon, eller send en tilbage</string>
-    <string name="iptv_backup_save_on_tv">Gem en sikkerhedskopi på dette TV</string>
+    <string name="iptv_backup_save_on_tv">Gem en sikkerhedskopi på denne enhed</string>
     <string name="iptv_backup_save_on_tv_description">Gemt i Downloads › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Gendan fra dette TV</string>
-    <string name="iptv_backup_restore_on_tv_description">Sikkerhedskopier gemt på dette TV, nyeste først</string>
-    <string name="iptv_backup_none_on_tv">Ingen sikkerhedskopier gemt på dette TV endnu. Gem en først, eller brug din telefon.</string>
+    <string name="iptv_backup_restore_on_tv">Gendan fra denne enhed</string>
+    <string name="iptv_backup_restore_on_tv_description">Sikkerhedskopier gemt på denne enhed, nyeste først</string>
+    <string name="iptv_backup_none_on_tv">Ingen sikkerhedskopier gemt på denne enhed endnu. Gem en først, eller brug din telefon.</string>
     <string name="iptv_backup_saving">Gemmer…</string>
     <string name="iptv_backup_saved_to">Gemt i %1$s</string>
-    <string name="iptv_backup_save_failed">Sikkerhedskopien kunne ikke gemmes på dette TV. Prøv din telefon i stedet.</string>
+    <string name="iptv_backup_save_failed">Sikkerhedskopien kunne ikke gemmes på denne enhed. Prøv din telefon i stedet.</string>
     <string name="iptv_backup_restoring">Gendanner…</string>
     <string name="iptv_backup_restored">Sikkerhedskopi gendannet. Playlister og guider, der er ændret, indlæses.</string>
     <string name="iptv_backup_restore_failed">Den sikkerhedskopi kunne ikke gendannes (den har ingen playlister eller guider).</string>
     <string name="iptv_backup_restore_confirm_title">Gendan denne sikkerhedskopi?</string>
-    <string name="iptv_backup_restore_confirm_message">Gemt %1$s på %2$s. Den erstatter Nuvio-opsætningen på dette TV. Med Setup Sync slået til ændres dine andre TV også.</string>
+    <string name="iptv_backup_restore_confirm_message">Gemt %1$s på %2$s. Den erstatter Nuvio-opsætningen på denne enhed. Med Setup Sync slået til ændres dine andre enheder også.</string>
     <string name="iptv_backup_restore_confirm_button">Gendan</string>
     <string name="iptv_backup_not_a_backup">Det er ikke en Nuvio Launcher-sikkerhedskopifil (.nptv).</string>
     <string name="iptv_backup_private_note">Sikkerhedskopifilen indeholder dine playliste-logins. Hold den privat.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Rækkefølgen af dine holds og ligaers rækker under Min Sport</string>
     <string name="iptv_sports_your_region">Din region</string>
     <string name="iptv_sports_your_region_hint">Alle begivenheder viser din regions ligaer plus alt, du følger</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (dette tv)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (denne enhed)</string>
     <string name="iptv_sports_hide_scores_hint">Til når du ser på catch-up eller senere. Kampe viser, hvem der spiller, og hvornår, men ikke resultatet</string>
     <string name="iptv_sports_score_delay">Resultatforsinkelse</string>
     <string name="iptv_sports_score_delay_hint">IPTV er bagud i forhold til den live kamp. Resultater, kampure, resultater og scoringsalarmer venter så længe, så de ikke vises, før du ser det</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">En færdig kamps side viser forkortede kampe: hele kampen skåret ned til handlingen</string>
     <string name="iptv_sports_data_credit">Resultater, program, holdlogoer og farver kommer fra ESPN\'s gratis offentlige feed. Nogle begivenhedsdatoer kommer fra sporting-events.org, og brydningsprogrammet og logoer fra TheSportsDB. Dart, snooker, rugby og andre sportsgrene, de ikke dækker, findes i din egen tv-guide.</string>
     <string name="iptv_sports_your_region_dialog">Din region</string>
-    <string name="iptv_sports_region_same_tv">Samme som dette tv (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Samme som denne enhed (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Glem dine kanalrettelser?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sport finder selv kanaler igen. Dine hold og indstillinger bliver.</string>
     <string name="iptv_sports_forget_them">Glem dem</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">kunne ikke færdiggøre kopieringen til %1$s</string>
     <string name="iptv_rec_problem_no_space">Ikke nok lagerplads til at optage</string>
     <string name="iptv_rec_problem_stopped_before_anything">Stoppet, før noget blev optaget</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, mens denne boks afspillede en anden kanal fra samme udbyder (mange konti tillader kun én forbindelse ad gangen)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s, mens denne enhed afspillede en anden kanal fra samme udbyder (mange konti tillader kun én forbindelse ad gangen)</string>
     <string name="iptv_rec_problem_portal_format_changed">Portalen ændrede streamformat under optagelsen. Start en ny optagelse.</string>
     <string name="iptv_rec_problem_http">Udbyderen svarede HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Lagerpladsen slap op, så den stoppede tidligt</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Optager nye afsnit af \"%1$s\" på %2$s</string>
     <string name="iptv_rec_recording_every_on">Optager alle \"%1$s\" på %2$s</string>
     <string name="iptv_rec_manual_recording">Optager \"%1$s\" %2$s kl. %3$s</string>
-    <string name="iptv_rec_missed_off">\"%1$s\" blev misset (boksen var slukket eller i dvale)</string>
+    <string name="iptv_rec_missed_off">\"%1$s\" blev misset (enheden var slukket eller i dvale)</string>
     <string name="iptv_rec_missed">\"%1$s\" blev misset</string>
     <string name="iptv_rec_couldnt_save_portal_changed">\"%1$s\" kunne ikke gemmes: dens portalidentitet ændrede sig</string>
     <string name="iptv_rec_couldnt_save_archive_id">\"%1$s\" kunne ikke gemmes: dens portalarkiv-id er utilgængelig</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Denne stream er utilgængelig. Prøv en anden kanal.</string>
     <string name="iptv_multiview_provider_trouble">Udbyderen har problemer. Prøv igen senere.</string>
     <string name="iptv_multiview_provider_cant_open">Udbyderen kunne ikke åbne denne stream. Prøv igen.</string>
-    <string name="iptv_multiview_cant_decode">Dette tv kan ikke afkode denne stream sammen med de andre. Fjern en rude, eller vælg en anden kanal.</string>
+    <string name="iptv_multiview_cant_decode">Denne enhed kan ikke afkode denne stream sammen med de andre. Fjern en rude, eller vælg en anden kanal.</string>
     <string name="iptv_multiview_protected_locked">Denne beskyttede kanal kunne ikke låses op. Prøv en anden kanal.</string>
     <string name="iptv_multiview_cant_reach">Kan ikke nå denne stream. Tjek forbindelsen, eller prøv igen.</string>
     <string name="iptv_multiview_couldnt_play">Denne stream kunne ikke afspilles. Prøv igen, eller vælg en anden kanal.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d t</string>
     <string name="iptv_sports_age_days">%1$d dage</string>
-    <string name="iptv_multiview_couldnt_start">Dette tv kunne ikke starte denne stream. Prøv en anden kanal.</string>
+    <string name="iptv_multiview_couldnt_start">Denne enhed kunne ikke starte denne stream. Prøv en anden kanal.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>
     <string name="iptv_sports_region_us">USA</string>

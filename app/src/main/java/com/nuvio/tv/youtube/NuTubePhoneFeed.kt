@@ -4,45 +4,61 @@ package com.nuvio.tv.youtube
 internal sealed interface PhoneEntry {
     val key: String
 
-    data class Heading(override val key: String, val title: String) : PhoneEntry
+    /** [all]: See All opens that list (the You page). */
+    data class Heading(override val key: String, val title: String, val all: YtYours? = null) : PhoneEntry
     /** A video or playlist; [small]: its picture beside its name. [from]: the list it plays on through. */
     data class Video(override val key: String, val item: YtItem, val from: List<YtItem>, val small: Boolean = false) : PhoneEntry
-    /** A Short in a page of Shorts, two across. */
+    /** A Short, two across; Up and Down in it go through [from]. */
     data class Short(override val key: String, val item: YtItem, val from: List<YtItem>) : PhoneEntry
-    data class Shorts(override val key: String, val items: List<YtItem>) : PhoneEntry
+    /** The room under a feed's Shorts. */
+    data class Gap(override val key: String) : PhoneEntry
+    /** Small cards in a row (the You page). */
+    data class Cards(override val key: String, val items: List<YtItem>) : PhoneEntry
     /** A search's channel, on a line of its own. */
     data class Channel(override val key: String, val item: YtItem) : PhoneEntry
     /** Channels as round pictures in a row. */
     data class Channels(override val key: String, val items: List<YtItem>) : PhoneEntry
-    /** Shows [count] more of [section], whose row in the page is [row] (null: all of it has been loaded). */
-    data class More(override val key: String, val section: String, val count: Int, val row: Int?) : PhoneEntry
 }
 
 /** [endless]: the row of the page whose next videos load as the end comes near. */
 internal class PhoneFeed(val entries: List<PhoneEntry>, val endless: Int? = null)
 
-/** How many videos a section shows at first, and how many more each time. */
-internal const val PHONE_SECTION = 4
+/** How many videos of each row come first, under its heading. */
+private const val PHONE_SECTION = 4
 
 /** Where the Shorts come in a feed: after this many videos (an even number, for a tablet's two across). */
 private const val SHORTS_AFTER = 2
+
+/** How many Shorts a feed shows, two across; the rest come up in the Shorts player. */
+private const val SHORTS_IN_FEED = 4
 
 /** The most channels over a search's videos; the Channels filter has them all. */
 private const val SEARCH_CHANNELS = 2
 
 /**
  * The page as a phone lists it, as the YouTube app does: one video under the other. Home and a search are one long
- * list; the other pages of rows have a heading and the first few videos of each row. [shown]: how many videos a
- * section has been opened to; [shortsTitle] and the others are headings the page has no words for.
+ * list; the other pages of rows have a heading and the first few videos of each row, then the rest.
+ * [shortsTitle] and the others are headings the page has no words for.
  */
-internal fun phoneFeed(page: YtUiState, shown: Map<String, Int>, shortsTitle: String, relevantTitle: String, latestTitle: String): PhoneFeed = when {
-    page.rows.isEmpty() -> phoneGrid(page, shown, shortsTitle, relevantTitle, latestTitle)
+internal fun phoneFeed(page: YtUiState, shortsTitle: String, relevantTitle: String, latestTitle: String, moreTitle: String): PhoneFeed = when {
+    page.isYou -> youPage(page)
+    page.rows.isEmpty() -> phoneGrid(page, shortsTitle, relevantTitle, latestTitle)
     page.search != null || (page.tab == YtTab.HOME && page.subTitle == null) -> oneList(page, shortsTitle)
-    else -> sections(page, shown)
+    else -> sections(page, moreTitle)
 }
 
 private fun List<YtItem>.all(kind: YtKind) = isNotEmpty() && all { it.kind == kind }
 private fun List<YtItem>.allShorts() = isNotEmpty() && all { it.isShorts }
+
+private fun youPage(page: YtUiState) = PhoneFeed(rowKeys(page.rows).zip(page.rows).flatMap { (key, row) ->
+    listOf(PhoneEntry.Heading("$key title", row.title, row.all), PhoneEntry.Cards(key, row.items))
+})
+
+/** A feed's Shorts: two rows of two, or one of what there is. */
+private fun shortCards(key: String, shorts: List<YtItem>): List<PhoneEntry> {
+    val few = if (shorts.size >= SHORTS_IN_FEED) SHORTS_IN_FEED else minOf(shorts.size, 2)
+    return shorts.take(few).map { PhoneEntry.Short("$key ${it.uniqueKey()}", it, shorts) } + PhoneEntry.Gap("$key gap")
+}
 
 /** The first row's videos (Recommended, on Home), then the next row's once that one has no more. */
 private fun oneList(page: YtUiState, shortsTitle: String): PhoneFeed {
@@ -67,49 +83,59 @@ private fun oneList(page: YtUiState, shortsTitle: String): PhoneFeed {
         addAll(cards.take(SHORTS_AFTER))
         if (shorts.isNotEmpty()) {
             add(PhoneEntry.Heading("shorts title", shortsTitle)) // theme-check: ok: a list key
-            add(PhoneEntry.Shorts("shorts", shorts.distinctBy { it.uniqueKey() }))
+            addAll(shortCards("shorts", shorts.distinctBy { it.uniqueKey() }))
         }
         addAll(cards.drop(SHORTS_AFTER))
     }, endless)
 }
 
-/** Each row under its heading: Shorts and channels in a row, videos under each other, the rest behind Show More. */
-private fun sections(page: YtUiState, shown: Map<String, Int>): PhoneFeed {
+/**
+ * Each row under its heading: Shorts and channels in a row, and the first few videos. The rest of the videos follow
+ * under [moreTitle] as one endless list, a row at a time: what loads only ever comes at the end.
+ */
+private fun sections(page: YtUiState, moreTitle: String): PhoneFeed {
     val keys = rowKeys(page.rows)
-    val onlyOne = page.rows.singleOrNull()?.items?.let { !it.allShorts() && !it.all(YtKind.CHANNEL) } == true
-    return PhoneFeed(buildList {
-        page.rows.forEachIndexed { i, row ->
-            val key = keys[i]
-            if (row.title.isNotBlank()) add(PhoneEntry.Heading("$key title", row.title))
-            when {
-                row.items.allShorts() -> add(PhoneEntry.Shorts("$key shorts", row.items))
-                row.items.all(YtKind.CHANNEL) -> add(PhoneEntry.Channels("$key channels", row.items))
-                else -> section(key, row.items, if (onlyOne) row.items.size else shown[key] ?: PHONE_SECTION, i.takeIf { row.canLoadMore && !onlyOne })
+    val videoRows = page.rows.indices.filter { i -> page.rows[i].items.let { !it.allShorts() && !it.all(YtKind.CHANNEL) } }
+    val onlyOne = page.rows.size == 1
+    val seen = HashSet<String>()
+    val entries = mutableListOf<PhoneEntry>()
+    page.rows.forEachIndexed { i, row ->
+        val key = keys[i]
+        if (row.title.isNotBlank()) entries += PhoneEntry.Heading("$key title", row.title)
+        when {
+            row.items.allShorts() -> entries += shortCards("$key shorts", row.items)
+            row.items.all(YtKind.CHANNEL) -> entries += PhoneEntry.Channels("$key channels", row.items)
+            else -> row.items.take(if (onlyOne) row.items.size else PHONE_SECTION).forEach {
+                seen += it.uniqueKey()
+                entries += PhoneEntry.Video("$key ${it.uniqueKey()}", it, row.items)
             }
         }
-    }, if (onlyOne && page.rows.single().canLoadMore) 0 else null)
-}
-
-private fun MutableList<PhoneEntry>.section(key: String, items: List<YtItem>, limit: Int, row: Int?) {
-    items.take(limit).forEach { add(PhoneEntry.Video("$key ${it.uniqueKey()}", it, items)) }
-    val left = items.size - limit
-    if (left > 0 || row != null) add(PhoneEntry.More("$key more", key, if (row != null) PHONE_SECTION else minOf(PHONE_SECTION, left), row))
+    }
+    val rest = mutableListOf<PhoneEntry>()
+    var endless: Int? = null
+    for (i in videoRows) {
+        val row = page.rows[i]
+        row.items.forEach { if (seen.add(it.uniqueKey())) rest += PhoneEntry.Video("more ${it.uniqueKey()}", it, row.items) }
+        if (row.canLoadMore) { endless = i; break }
+    }
+    if (rest.isNotEmpty()) entries += PhoneEntry.Heading("more title", moreTitle) // theme-check: ok: a list key
+    return PhoneFeed(entries + rest, endless)
 }
 
 /** A page that is one long list: Subscriptions (with its channels, Most Relevant and Shorts over it), History, a playlist. */
-private fun phoneGrid(page: YtUiState, shown: Map<String, Int>, shortsTitle: String, relevantTitle: String, latestTitle: String): PhoneFeed {
-    val small = page.isPlaylist || (page.subTitle == null && (page.tab == YtTab.HISTORY || page.tab == YtTab.PLAYLISTS))
+private fun phoneGrid(page: YtUiState, shortsTitle: String, relevantTitle: String, latestTitle: String): PhoneFeed {
+    val small = page.isPlaylist || page.yours != null || page.channel?.tab != null
     return PhoneFeed(buildList {
         page.subs?.let { subs ->
             val channels = (subs.topChannels + subs.channels).distinctBy { it.uniqueKey() }
             if (channels.isNotEmpty()) add(PhoneEntry.Channels("channels", channels))
             if (subs.relevant.isNotEmpty()) {
                 add(PhoneEntry.Heading("relevant title", subs.relevantTitle ?: relevantTitle)) // theme-check: ok: a list key
-                section("relevant", subs.relevant, shown["relevant"] ?: PHONE_SECTION, null)
+                subs.relevant.forEach { add(PhoneEntry.Video("relevant ${it.uniqueKey()}", it, subs.relevant)) }
             }
             if (subs.shorts.isNotEmpty()) {
                 add(PhoneEntry.Heading("shorts title", shortsTitle)) // theme-check: ok: a list key
-                add(PhoneEntry.Shorts("shorts", subs.shorts))
+                addAll(shortCards("shorts", subs.shorts))
             }
             if (page.grid.isNotEmpty()) add(PhoneEntry.Heading("latest title", latestTitle)) // theme-check: ok: a list key
         }

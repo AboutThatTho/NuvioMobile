@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Udhëzuesi, rreshti i tij në faqen kryesore dhe çdo gjë tjetër e Live TV është e fikur. Ndizet dhe fiket te Cilësimet → Shiriti anësor."</string>
     <string name="iptv_settings_turn_on">"Ndiz"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Të rikthehet kopja e mëparshme?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Konfigurimi i këtij televizori zëvendësohet me kopjen e ruajtur para ruajtjes së fundit."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Konfigurimi i kësaj pajisjeje zëvendësohet me kopjen e ruajtur para ruajtjes së fundit."</string>
     <string name="iptv_settings_restore">"Rikthe"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Të fshihet konfigurimi i ruajtur?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Kopja e ruajtur fshihet dhe ky televizor ndalon sinkronizimin. Ky televizor mban konfigurimin e vet."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Kopja e ruajtur fshihet dhe kjo pajisje ndalon sinkronizimin. Kjo pajisje mban konfigurimin e vet."</string>
     <string name="iptv_settings_disconnect_google_drive">"Të shkëputet Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Ky televizor ndalon sinkronizimin. Rezerva jote mbetet në Google Drive yt."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Kjo pajisje ndalon sinkronizimin. Rezerva jote mbetet në Google Drive yt."</string>
     <string name="iptv_settings_disconnect">"Shkëput"</string>
     <string name="iptv_settings_playlists_guides">"Listat e kanaleve dhe udhëzuesit"</string>
     <string name="iptv_settings_playlists">"Listat e kanaleve"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"Llogaria"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Llogaria Google ku ruhet konfigurimi yt Live TV"</string>
     <string name="iptv_settings_connected">"I lidhur"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Ndalo sinkronizimin në këtë televizor (rezerva jote mbetet në Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Ndalo sinkronizimin në këtë pajisje (rezerva jote mbetet në Drive)"</string>
     <string name="iptv_settings_setup_sync">"Sinkronizimi i konfigurimit"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Listat e tua të kanaleve (përfshirë hyrjet e tyre), udhëzuesit, të preferuarat, zgjedhjet e Sports dhe Kalendarit dhe cilësimet e Live TV ruhen dhe mbahen njësoj në çdo pajisje ku hyn. Pasi të aktivizohet, ti zgjedh çfarë përfshihet."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Ruaj konfigurimin e këtij televizori dhe mbaji të gjitha pajisjet njësoj"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Ruaj konfigurimin e kësaj pajisjeje dhe mbaji të gjitha pajisjet njësoj"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"I mban listat e tua të kanaleve dhe cilësimet njësoj në çdo pajisje ku hyn."</string>
     <string name="iptv_settings_what_to_sync">"Çfarë të sinkronizohet"</string>
     <string name="iptv_settings_sync_now">"Sinkronizo tani"</string>
@@ -749,6 +749,7 @@
     <string name="iptv_side_menu_menu_features">"Shiriti anësor"</string>
     <string name="phone_same_menu">"Sinkronizo shiritin anësor me TV-në"</string>
     <string name="phone_same_menu_on">"Kjo pajisje dhe TV-ja kanë të njëjtat faqe, renditje dhe faqe hapjeje."</string>
+    <string name="phone_last_profile_sub">Kapërcen zgjedhjen e profilit dhe hap profilin e fundit të përdorur në këtë pajisje. Televizori ruan zgjedhjen e vet.</string>
     <string name="phone_same_menu_off">"Kjo pajisje ka faqet, renditjen dhe faqen e hapjes të vetat."</string>
     <string name="phone_own_menu_bar">"Katër faqet e para janë shiriti në fund."</string>
     <string name="phone_menu_about">"Faqet në aplikacion, renditja e tyre dhe faqja ku hapet. Një faqe e fikur është e fikur kudo."</string>
@@ -982,7 +983,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Ruaj konfigurimin tim"</string>
     <string name="iptv_settings_setup_sync_not_now">"Jo tani"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Keni një konfigurim të ruajtur Live TV"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Ky TV ka edhe konfigurimin e vet. Kombino i mban listat e luajtjes dhe udhëzuesit nga të dyja. Përdor konfigurimin e ruajtur zëvendëson çfarë është në këtë TV."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Kjo pajisje ka edhe konfigurimin e vet. Kombino i mban listat e luajtjes dhe udhëzuesit nga të dyja. Përdor konfigurimin e ruajtur zëvendëson çfarë është në këtë pajisje."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Kombino të dyja"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Përdor konfigurimin e ruajtur"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1014,4 +1015,6 @@
     <string name="iptv_settings_sports_only">Vetëm te Qendra sportive</string>
     <string name="iptv_settings_sports_only_value">Vetëm te Qendra sportive: %1$s</string>
     <string name="iptv_settings_sports_only_help">Fshihi këto kanale nga TV direkt. Qendra sportive mund t’i gjejë dhe luajë sërish.</string>
+    <string name="iptv_settings_use_https">Përdor HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Aktivizoje nëse adresa e ofruesit tënd fillon me https://</string>
 </resources>

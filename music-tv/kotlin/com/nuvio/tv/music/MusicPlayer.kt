@@ -112,7 +112,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var trackSelector: DefaultTrackSelector? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
     private var resolutionJob: Job? = null
-    private var recovery = HttpStreamRecovery("Music", timeoutMs = 30_000L)
+    private var recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES, timeoutMs = 30_000L)
     private var onlineTrack: ResolvedMusicStream? = null
     private var prefetchJob: Job? = null
     private var videoJob: Job? = null
@@ -210,18 +210,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                             com.nuvio.tv.youtube.VideoSource(headerAwareFactory.createDataSource(), allowLocalMusic = true)
                         }
                     )
-                )
+                ).setLoadErrorHandlingPolicy(com.nuvio.tv.youtube.RefusedLinksPolicy)
             )
             .build()
             .apply {
                 setAudioSessionId(audioSessionId)
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(C.USAGE_MEDIA)
-                        .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
-                        .build(),
-                    true
-                )
+                setAudioAttributes(soundKind, true)
                 setHandleAudioBecomingNoisy(true)
                 setWakeMode(C.WAKE_MODE_NETWORK)
                 setSkipSilenceEnabled(MusicSettings.skipSilence.value)
@@ -278,6 +272,11 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         resumePositionMs = positionMs.coerceAtLeast(0L)
         playCurrent()
     }
+
+    private val soundKind = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
+
+    /** [on]: another player starting doesn't pause this one (nuTube's video taking over from its own sound). */
+    fun playAlongside(on: Boolean) { player?.setAudioAttributes(soundKind, !on) }
 
     /** The playhead right now; the state's position only follows a few times a second. */
     fun currentPositionMs(): Long = player?.currentPosition?.coerceAtLeast(0L) ?: 0L
@@ -686,7 +685,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private fun playCurrent() {
         recovery.cancel()
         onlineTrack = null
-        recovery = HttpStreamRecovery("Music", timeoutMs = 30_000L)
+        recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES, timeoutMs = 30_000L)
         val song = _state.value.queue.getOrNull(_state.value.index) ?: return
         val p = player ?: return
         val paused = startPaused
@@ -990,7 +989,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             ) {
                 if (recovery.attempt(
                     scope, error, p.currentPosition, eligible = true,
-                    refresh = { library.musicStreamResolver.refreshPlayback(stream) },
+                    refresh = { library.musicStreamResolver.refreshPlayback(stream, refused = error.mediaHttpStatus() == 403) },
                     current = { player === p && onlineTrack === stream && _state.value.song?.videoId == song.videoId },
                     resume = { fresh, position ->
                         currentHeaders = fresh.headers
@@ -1210,3 +1209,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 }
+
+/** New links for one song: each lookup skips the clients YouTube refused before, so another try asks for another kind. */
+private const val REFRESH_TRIES = 3

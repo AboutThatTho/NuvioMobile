@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,11 +29,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -115,11 +119,12 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
     Box((if (whole) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(BACKDROP_HEIGHT)).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {
-                AsyncImage(
+                if (!person) MusicWholePicture(url, upright, Modifier.align(Alignment.TopEnd))
+                else AsyncImage(
                     model = url?.artworkAt(1080),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    alignment = if (person) Alignment.TopCenter else Alignment.Center,
+                    alignment = Alignment.TopCenter,
                     modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (upright) 1f else if (whole) 0.76f else 0.68f).fillMaxHeight()
                 )
             }
@@ -135,6 +140,37 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(*down.toTypedArray())))
     }
 }
+
+/**
+ * A cover or a video's picture, which often has words in it, so it keeps its shape instead of filling the page: across
+ * an upright phone, under the tabs when it is a wide one, or at the top right on a TV. Its foot fades into the page.
+ */
+@Composable
+private fun MusicWholePicture(url: String?, upright: Boolean, modifier: Modifier) {
+    var wide by remember(url) { mutableStateOf<Boolean?>(null) }
+    val shape = wide
+    val fades = Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen; alpha = if (shape == null) 0f else 1f }.drawWithContent {
+        drawContent()
+        val top = if (upright && shape == true) 0.14f else 0f
+        drawRect(Brush.verticalGradient(0f to if (top > 0f) Color.Transparent else Color.Black, top to Color.Black, 0.78f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
+    }
+    AsyncImage(
+        model = url?.artworkAt(1080),
+        contentDescription = null,
+        contentScale = ContentScale.Crop, // Only the black bars some video pictures come with
+        onSuccess = { wide = it.result.image.run { width > height * WIDE_PICTURE } },
+        modifier = modifier
+            .then(if (upright && shape == true) Modifier.underTabs() else Modifier)
+            .fillMaxWidth(if (upright) 1f else 0.76f)
+            .then(if (shape == false && !upright) Modifier.fillMaxHeight() else Modifier.aspectRatio(if (shape == false) 1f else 16f / 9f))
+            .then(fades)
+    )
+}
+
+/** Room for the clock and Music's tabs above a wide picture on an upright phone. */
+private fun Modifier.underTabs() = padding(top = 84.dp)
+/** A picture this much wider than it is tall is a video's. */
+private const val WIDE_PICTURE = 1.2f
 
 /**
  * The top of Music's Home: a few picks from the shelves, one at a time over their own picture ([MusicHeroBackdrop]).

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Mapa za preuzimanja</string>
     <string name="iptv_od_dl_folder_hint">Odaberite gdje spremati nove filmove i epizode.</string>
     <string name="iptv_od_choose_folder">Odaberi mapu</string>
-    <string name="iptv_od_use_browse">Na ovom televizoru koristite Pregledaj diskove.</string>
-    <string name="iptv_od_no_picker">Ovaj televizor nema odabir mape.</string>
+    <string name="iptv_od_use_browse">Na ovom uređaju koristite Pregledaj diskove.</string>
+    <string name="iptv_od_no_picker">Ovaj uređaj nema odabir mape.</string>
     <string name="iptv_od_browse_drives">Pregledaj diskove</string>
     <string name="iptv_od_browse_drives_hint">Unutarnja pohrana, SD kartica ili USB disk</string>
-    <string name="iptv_od_no_file_settings">Ovaj televizor nije otvorio postavke pristupa datotekama.</string>
+    <string name="iptv_od_no_file_settings">Ovaj uređaj nije otvorio postavke pristupa datotekama.</string>
     <string name="iptv_od_err_choose_episode">Odaberite epizodu za preuzimanje.</string>
     <string name="iptv_od_err_episode_playlist">Odaberite epizodu s ovog popisa.</string>
     <string name="iptv_od_err_choose_folder">Najprije odaberite mapu za preuzimanja.</string>

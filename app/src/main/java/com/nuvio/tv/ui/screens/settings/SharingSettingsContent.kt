@@ -95,6 +95,7 @@ internal fun SharingSettingsContent(
     val viewFirst = remember { FocusRequester() }
     val sectionRows = remember { mutableMapOf<String, FocusRequester>() }
     val phone = com.nuvio.tv.mobile.rememberIsMobileView()
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     fun sectionRequester(key: String) = sectionRows.getOrPut(key) { FocusRequester() }
 
     fun startCopy(target: Int?) {
@@ -325,7 +326,7 @@ internal fun SharingSettingsContent(
                                 withLogins {
                                     backupMessage = context.getString(R.string.iptv_backup_saving)
                                     live.saveBackupOnTv { where ->
-                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else context.getString(R.string.iptv_backup_save_failed)
+                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_save_failed))
                                     }
                                 }
                             })
@@ -333,7 +334,7 @@ internal fun SharingSettingsContent(
                         item(key = "backup_restore") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_restore_on_tv), context.getString(R.string.iptv_backup_restore_on_tv_description), onClick = { dialog = SyncDialog.BackupsOnTv }, modifier = indent)
                         }
-                        item(key = "backup_phone") {
+                        if (!onPhone) item(key = "backup_phone") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withLogins { dialog = SyncDialog.BackupPhone } }, modifier = indent)
                         }
                     }

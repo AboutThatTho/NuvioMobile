@@ -67,7 +67,7 @@
     <string name="library_servers_empty_message">"請在「設定 → 內容與探索 → 媒體伺服器」中選擇要顯示的媒體庫。"</string>
     <string name="library_server_load_failed">"無法載入 %1$s"</string>
     <string name="plex_add_description">"在 plex.tv/link 用代碼登入。"</string>
-    <string name="plex_sign_in_subtitle">"將這台電視連結到你的 Plex 帳戶。絕不會在此輸入 Plex 密碼。"</string>
+    <string name="plex_sign_in_subtitle">"將此裝置連結到你的 Plex 帳戶。絕不會在此輸入 Plex 密碼。"</string>
     <string name="servers_code_starting">"正在取得代碼…"</string>
     <string name="plex_code_instructions">"在手機或電腦上開啟 %1$s，登入 Plex 並輸入此代碼。"</string>
     <string name="plex_code_waiting">"正在等待輸入代碼…"</string>
@@ -84,7 +84,7 @@
     <string name="plex_reach_remote">"網際網路"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay 會限制影片畫質"</string>
-    <string name="plex_reach_offline_detail">"這台電視無法連上"</string>
+    <string name="plex_reach_offline_detail">"此裝置無法連上"</string>
     <string name="plex_users_title">"選擇 Plex Home 使用者"</string>
     <string name="plex_users_subtitle">"誰在 %1$s 上觀看？"</string>
     <string name="plex_user_admin">"管理員"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"輸入你在瀏覽器中開啟 Silo 的位址。"</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"正在尋找 Silo…"</string>
-    <string name="silo_code_subtitle">"用手機或電腦在 %1$s 上核准這台電視。"</string>
+    <string name="silo_code_subtitle">"用手機或電腦在 %1$s 上核准此裝置。"</string>
     <string name="silo_code_instructions">"掃描 QR 碼，或在已登入的裝置上開啟此位址並輸入代碼。"</string>
     <string name="silo_code_denied">"此次登入遭拒。"</string>
     <string name="silo_code_unavailable">"此伺服器不支援代碼登入。"</string>

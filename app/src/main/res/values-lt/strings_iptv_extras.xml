@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">Šis televizorius negalėjo atkurti šio vaizdo įrašo. Pabandykite kitą šaltinį arba perjunkite į MPV.</string>
+    <string name="player_error_decoder_message">Šis įrenginys negalėjo atkurti šio vaizdo įrašo. Pabandykite kitą šaltinį arba perjunkite į MPV.</string>
     <string name="iptv_settings_show_on_profiles">Rodyti profiliuose</string>
     <string name="iptv_settings_show_on_profiles_value">Rodyti profiliuose: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">Visi</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Čia išjungti profiliai negaus kanalų, On Demand ar sporto iš %1$s. Pats grojaraštis liks visiems</string>
     <string name="iptv_backup_file">Atsarginės kopijos failas</string>
     <string name="iptv_backup_file_summary">Išsaugokite sąranką faile arba atkurkite ją</string>
-    <string name="iptv_backup_file_description">Jūsų Live TV sąrankos kopija viename .nptv faile: grojaraščiai ir jų prisijungimo duomenys, gidai, mėgstami, grupės, sportas ir nustatymai. Patogu be „Setup Sync“ arba norint turėti savo kopiją.</string>
+    <string name="iptv_backup_file_description">.nptv faile yra jūsų grojaraščiai ir jų prisijungimai, programų gidai, mėgstamiausi, grupės ir VPN profiliai, taip pat paleidyklės, „Live TV“, „Sports“, „Atrasti“, „Music“, „nuTube“ ir atkūrimo nustatymai. „Music“ ir „nuTube“ prisijungimai, istorija ir atsisiuntimai lieka šiame įrenginyje.</string>
     <string name="iptv_backup_with_phone">Atsarginė kopija arba atkūrimas telefonu</string>
     <string name="iptv_backup_with_phone_description">Nuskaitykite kodą, kad išsaugotumėte failą telefone arba atsiųstumėte jį atgal</string>
-    <string name="iptv_backup_save_on_tv">Išsaugoti atsarginę kopiją šiame televizoriuje</string>
+    <string name="iptv_backup_save_on_tv">Išsaugoti atsarginę kopiją šiame įrenginyje</string>
     <string name="iptv_backup_save_on_tv_description">Išsaugota: Atsisiuntimai › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Atkurti iš šio televizoriaus</string>
-    <string name="iptv_backup_restore_on_tv_description">Šiame televizoriuje išsaugotos atsarginės kopijos, naujausios pirmos</string>
-    <string name="iptv_backup_none_on_tv">Šiame televizoriuje dar nėra išsaugotų atsarginių kopijų. Pirmiausia išsaugokite vieną arba naudokite telefoną.</string>
+    <string name="iptv_backup_restore_on_tv">Atkurti iš šio įrenginio</string>
+    <string name="iptv_backup_restore_on_tv_description">Šiame įrenginyje išsaugotos atsarginės kopijos, naujausios pirmos</string>
+    <string name="iptv_backup_none_on_tv">Šiame įrenginyje dar nėra išsaugotų atsarginių kopijų. Pirmiausia išsaugokite vieną arba naudokite telefoną.</string>
     <string name="iptv_backup_saving">Išsaugoma…</string>
     <string name="iptv_backup_saved_to">Išsaugota: %1$s</string>
-    <string name="iptv_backup_save_failed">Atsarginės kopijos nepavyko išsaugoti šiame televizoriuje. Pabandykite telefoną.</string>
+    <string name="iptv_backup_save_failed">Atsarginės kopijos nepavyko išsaugoti šiame įrenginyje. Pabandykite telefoną.</string>
     <string name="iptv_backup_restoring">Atkuriama…</string>
     <string name="iptv_backup_restored">Atsarginė kopija atkurta. Įkeliami pasikeitę grojaraščiai ir gidai.</string>
     <string name="iptv_backup_restore_failed">Šios atsarginės kopijos atkurti nepavyko (joje nėra grojaraščių ar gidų).</string>
     <string name="iptv_backup_restore_confirm_title">Atkurti šią atsarginę kopiją?</string>
-    <string name="iptv_backup_restore_confirm_message">Išsaugota %1$s, %2$s. Ji pakeis šio televizoriaus Nuvio sąranką. Įjungus „Setup Sync“, pasikeis ir kiti jūsų televizoriai.</string>
+    <string name="iptv_backup_restore_confirm_message">Išsaugota %1$s, %2$s. Ji pakeis šio įrenginio Nuvio sąranką. Įjungus „Setup Sync“, pasikeis ir kiti jūsų įrenginiai.</string>
     <string name="iptv_backup_restore_confirm_button">Atkurti</string>
     <string name="iptv_backup_not_a_backup">Tai nėra Nuvio Launcher atsarginės kopijos failas (.nptv).</string>
     <string name="iptv_backup_private_note">Atsarginės kopijos faile yra jūsų grojaraščių prisijungimo duomenys. Saugokite jį privačiai.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Jūsų komandų ir lygų eilučių tvarka „Mano sportas“ puslapyje</string>
     <string name="iptv_sports_your_region">Jūsų regionas</string>
     <string name="iptv_sports_your_region_hint">„Visi įvykiai“ rodo jūsų regiono lygas ir viską, ką stebite</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (šis televizorius)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (šis įrenginys)</string>
     <string name="iptv_sports_hide_scores_hint">Kai žiūrite pakartojimą ar vėliau. Rungtynės rodo, kas žaidžia ir kada, bet ne rezultatą</string>
     <string name="iptv_sports_score_delay">Rezultatų vėlavimas</string>
     <string name="iptv_sports_score_delay_hint">IPTV atsilieka nuo tiesioginių rungtynių. Rezultatai, rungtynių laikrodžiai, galutiniai rezultatai ir įvarčių įspėjimai laukia tiek laiko, kad nepasirodytų anksčiau, nei pamatote</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Pasibaigusių rungtynių puslapyje pateikiamos sutrumpintos rungtynės: visos rungtynės, sutrumpintos iki veiksmo</string>
     <string name="iptv_sports_data_credit">Rezultatai, tvarkaraščiai, komandų logotipai ir spalvos gaunami iš nemokamo viešo ESPN srauto. Kai kurios įvykių datos – iš sporting-events.org, o imtynių tvarkaraštis ir logotipai – iš TheSportsDB. Smiginis, snukeris, regbis ir kitos sporto šakos, kurių jie neapima, randamos jūsų TV programoje.</string>
     <string name="iptv_sports_your_region_dialog">Jūsų regionas</string>
-    <string name="iptv_sports_region_same_tv">Tas pats kaip šiame televizoriuje (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Tas pats kaip šiame įrenginyje (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Pamiršti jūsų kanalų taisymus?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sportas vėl pats ieškos kanalų. Jūsų komandos ir nustatymai išlieka.</string>
     <string name="iptv_sports_forget_them">Pamiršti</string>
@@ -1147,7 +1147,7 @@
     <string name="iptv_multiview_stream_not_available">Šis srautas nepasiekiamas. Bandykite kitą kanalą.</string>
     <string name="iptv_multiview_provider_trouble">Teikėjui kilo problemų. Bandykite vėliau.</string>
     <string name="iptv_multiview_provider_cant_open">Teikėjas nepavyko atidaryti šio srauto. Bandykite dar kartą.</string>
-    <string name="iptv_multiview_cant_decode">Šis televizorius negali dekoduoti šio srauto kartu su kitais. Pašalinkite langą arba pasirinkite kitą kanalą.</string>
+    <string name="iptv_multiview_cant_decode">Šis įrenginys negali dekoduoti šio srauto kartu su kitais. Pašalinkite langą arba pasirinkite kitą kanalą.</string>
     <string name="iptv_multiview_protected_locked">Šio apsaugoto kanalo nepavyko atrakinti. Bandykite kitą kanalą.</string>
     <string name="iptv_multiview_cant_reach">Nepavyko pasiekti šio srauto. Patikrinkite ryšį arba bandykite dar kartą.</string>
     <string name="iptv_multiview_couldnt_play">Šis srautas nepaleidžiamas. Bandykite dar kartą arba pasirinkite kitą kanalą.</string>
@@ -1430,7 +1430,7 @@
     <string name="iptv_sports_age_min">%1$d min.</string>
     <string name="iptv_sports_age_hours">%1$d val.</string>
     <string name="iptv_sports_age_days">%1$d d.</string>
-    <string name="iptv_multiview_couldnt_start">Šis televizorius nepaleido šio srauto. Bandykite kitą kanalą.</string>
+    <string name="iptv_multiview_couldnt_start">Šis įrenginys nepaleido šio srauto. Bandykite kitą kanalą.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanalas</string>
     <string name="iptv_sports_region_us">Jungtinės Amerikos Valstijos</string>

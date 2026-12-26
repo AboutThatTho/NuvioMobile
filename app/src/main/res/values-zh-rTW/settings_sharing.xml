@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">套用複製</string>
     <string name="sharing_managed_separately">單獨管理</string>
     <string name="sharing_use_for">此設定用於</string>
-    <string name="sharing_use_for_device_wide">此電視上的所有個人資料已相同。</string>
+    <string name="sharing_use_for_device_wide">此裝置上的所有個人資料已相同。</string>
     <string name="sharing_use_for_note">所有個人資料共享一個值。設為“此個人資料”的會保留自己的值。</string>
     <string name="sharing_all_profiles">所有個人資料</string>
     <string name="sharing_this_profile">此個人資料</string>
-    <string name="sharing_kept_on_device">僅儲存在此電視上</string>
+    <string name="sharing_kept_on_device">僅儲存在此裝置上</string>
     <string name="sharing_sync_devices">同步到其他裝置</string>
     <string name="sharing_sync_performance_note">預設關閉，需手動開啟：它可能影響速度、記憶體、儲存或此電視可播放的內容。</string>
     <string name="sharing_sync_note">將此設定傳送到你的其他電視和手機上的同一個人資料。</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">按名稱查詢設定。</string>
     <string name="sharing_search_hint">設定名稱</string>
     <string name="sharing_search_confirm">搜尋</string>
-    <string name="sharing_device_only">僅此電視</string>
+    <string name="sharing_device_only">僅此裝置</string>
     <string name="sharing_syncs">會同步</string>
     <string name="sharing_no_sync">不同步</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">設定</string>
     <string name="sharing_group_sync">同步到你的其他裝置</string>
     <string name="sharing_group_sync_off">設定同步已關閉。在 Live TV 設定中開啟後即可在裝置間同步。</string>
-    <string name="sharing_group_profiles">此電視上的個人資料</string>
+    <string name="sharing_group_profiles">此裝置上的個人資料</string>
     <string name="sharing_group_settings">所有設定</string>
     <string name="sharing_part_open">選擇單個設定</string>
     <string name="sharing_part_whole">同步全部</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">複製過程中帳號或個人資料發生了變化。</string>
     <string name="sharing_err_busy">設定正在恢復或複製中。請重試。</string>
     <string name="sharing_err_try_again">你的選擇在此期間發生了變化。請重試。</string>
-    <string name="sharing_err_not_saved_device">無法在此電視上儲存你的選擇。</string>
+    <string name="sharing_err_not_saved_device">無法在此裝置上儲存你的選擇。</string>
     <string name="sharing_selected_count">已選 %1$d 項</string>
     <string name="sharing_parts_on">%2$d 項中已開啟 %1$d 項</string>
     <string name="sharing_cat_profiles">個人資料與家長控制</string>
@@ -676,7 +676,7 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d 項設定</item>
     </plurals>
-    <string name="sharing_page_subtitle">這台電視上的個人檔案、與其他裝置的同步以及備份，都在同一處。</string>
+    <string name="sharing_page_subtitle">此裝置上的個人檔案、與其他裝置的同步以及備份，都在同一處。</string>
     <string name="sharing_section_profiles">個人檔案</string>
     <string name="sharing_section_profiles_summary">管理個人檔案並在它們之間複製設定</string>
     <string name="sharing_manage_profiles_summary">新增、編輯、刪除和鎖定個人檔案。</string>
@@ -697,7 +697,7 @@
     <string name="sharing_err_dest_profile_removed">目標資料已被刪除。</string>
     <string name="sharing_err_playback_backup_restore">播放設定備份無法恢復。請檢查相關設定。</string>
     <string name="sharing_group_all">此群組中的所有設定</string>
-    <string name="sharing_group_all_note">一次變更此群組中的所有設定。只儲存在這台電視上的設定不會變更。</string>
+    <string name="sharing_group_all_note">一次變更此群組中的所有設定。只儲存在此裝置上的設定不會變更。</string>
     <string name="sharing_value_mixed">不一致</string>
     <string name="sharing_sec_playlists">播放清單</string>
     <string name="sharing_sec_backup_channels">備用頻道</string>

@@ -667,7 +667,7 @@
     <string name="auth_qr_scan_instruction">Nuskenuokite QR kodą arba įveskite trumpąjį kodą naršyklėje.</string>
     <string name="auth_qr_refresh">Atnaujinti kodą</string>
     <string name="auth_qr_continue_without_account">Tęsti be paskyros</string>
-    <string name="auth_qr_connected">Jūsų paskyra prijungta šiame televizoriuje.</string>
+    <string name="auth_qr_connected">Jūsų paskyra prijungta šiame įrenginyje.</string>
     <string name="auth_qr_synced_data">Jūsų sinchronizuojami duomenys</string>
     <string name="auth_qr_generating">Generuojama…</string>
     <string name="auth_qr_unavailable">QR kodas nepasiekiamas. Atnaujinkite ir bandykite dar kartą.</string>
@@ -2999,7 +2999,7 @@
     <string name="sub_font_serif">"Su užraitais"</string>
     <string name="sub_font_mono">"Lygiaplotis"</string>
     <string name="sub_font_import">"Importuoti iš telefono"</string>
-    <string name="sub_font_import_desc">"Pridėkite .ttf arba .otf šriftą iki 10 MB. Importuoti šriftai lieka šiame televizoriuje."</string>
+    <string name="sub_font_import_desc">"Pridėkite .ttf arba .otf šriftą iki 10 MB. Importuoti šriftai lieka šiame įrenginyje."</string>
     <string name="sub_font_import_qr">"Nuskaitykite telefonu, kad pridėtumėte .ttf arba .otf šriftą"</string>
     <string name="sub_font_missing">"Šiame įrenginyje šriftas nepasiekiamas. Naudojamas numatytasis."</string>
     <string name="sub_font_remove">"Pašalinti %1$s"</string>
@@ -3206,14 +3206,14 @@
     <string name="debrid_stream_min_quality_title">"Minimali kokybė"</string>
     <string name="player_mark_link_not_working">"Žymėti kaip neveikiančią"</string>
     <string name="player_mark_dead_title">"Žymėti nuorodą kaip neveikiančią?"</string>
-    <string name="player_mark_dead_message">"Ši nuoroda bus pažymėta kaip neveikianti šiame televizoriuje. Ji bus pašalinta iš šaltinių sąrašo, o geriausios kokybės automatinis paleidimas ją praleis. Šiame televizoriuje to anuliuoti negalima."</string>
+    <string name="player_mark_dead_message">"Ši nuoroda bus pažymėta kaip neveikianti šiame įrenginyje. Ji bus pašalinta iš šaltinių sąrašo, o geriausios kokybės automatinis paleidimas ją praleis. Šiame įrenginyje to anuliuoti negalima."</string>
     <string name="player_mark_dead_confirm">"Pažymėti"</string>
     <string name="dead_link_title">"Ši nuoroda neveikia"</string>
     <string name="dead_link_body">"Šis vaizdo įrašas daug trumpesnis, nei turėtų būti, todėl panašu į laikiną užpildą. Daugiau jis nebus parinktas."</string>
     <string name="dead_link_play_next_best">"Leisti kitą geriausią"</string>
     <string name="dead_link_keep_watching">"Žiūrėti toliau"</string>
     <string name="stream_play_best">Geriausias šaltinis  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Parinkta šiam televizoriui: rodo %1$s</string>
+    <string name="stream_picked_for_tv">Parinkta šiam įrenginiui: rodo %1$s</string>
     <string name="stream_picked_speed">%1$s · internetas apie %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">iki 1080p</string>
     <string name="stream_picked_and">%1$s ir %2$s</string>

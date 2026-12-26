@@ -96,11 +96,13 @@ internal fun YouTubeViewModel.resolveBlocking(
 }
 
 /** The qualities [target] can be downloaded in, best first. */
-internal suspend fun YouTubeViewModel.downloadChoices(target: YtDownloadTarget): List<YtDownloadChoice> =
+internal suspend fun YouTubeViewModel.downloadChoices(target: YtDownloadTarget): List<YtDownloadChoice> = downloadChoices(target.videoId)
+
+internal suspend fun YouTubeViewModel.downloadChoices(videoId: String): List<YtDownloadChoice> =
     kotlinx.coroutines.withContext(Dispatchers.IO) {
-        val info = synchronized(LOOKUP_LOCK) { formatInfo(target.videoId) { false } }
+        val info = synchronized(LOOKUP_LOCK) { formatInfo(videoId) { false } }
         if (info.isLive) error(text(R.string.nutube_dl_err_live))
-        youTubeDownloadChoices(info.adaptiveFormats.orEmpty(), info.clientInfo?.userAgent.orEmpty(), target.videoId)
+        youTubeDownloadChoices(info.adaptiveFormats.orEmpty(), info.clientInfo?.userAgent.orEmpty(), videoId, info.clientInfo?.clientName.orEmpty())
             .ifEmpty { error(text(R.string.nutube_dl_err_none)) }
     }
 

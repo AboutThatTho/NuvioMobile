@@ -65,13 +65,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Povežite račun YouTube za svoje naročnine, sezname predvajanja in zgodovino. Glasba uporablja isti račun."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Za dokončanje odobrite prijavo na telefonu ali računalniku"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Prekine povezavo s tem računom samo na tem televizorju"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Prekine povezavo s tem računom samo na tej napravi"</string>
     <string name="nutube_settings_thumbnail_previews">"Predogled ob označitvi"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Na kartici, na kateri se ustavite, se predvaja kratek posnetek"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Podnapisi privzeto vklopljeni"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Vklopi podnapise v vašem jeziku, kadar jih video ima"</string>
     <string name="nutube_settings_content_region">"Država za videe"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Določi državo za zavihka Novice in V živo. Samodejno uporabi regijo tega televizorja."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Določi državo za zavihka Novice in V živo. Samodejno uporabi regijo te naprave."</string>
     <string name="nutube_settings_autoplay_next_video">"Predvajaj naprej"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Na koncu videa nadaljuje z naslednjim (ali predlaganim)"</string>
     <string name="nutube_settings_device_compatibility">"Združljivost predvajanja"</string>
@@ -209,6 +209,15 @@
     <string name="nutube_save_to_playlist">"Shrani na seznam"</string>
     <string name="nutube_block_channel">"Nikoli ne prikaži tega kanala"</string>
     <string name="nutube_not_interested">"Ne zanima me"</string>
+    <string name="nutube_remove_from_history">Odstrani iz zgodovine ogledov</string>
+    <string name="nutube_history_not_removed">YouTube ga ni odstranil. Poskusite znova čez trenutek.</string>
+    <string name="nutube_when_it_ends">Ko se konča</string>
+    <string name="nutube_you">Vi</string>
+    <string name="nutube_watch_later">Glej pozneje</string>
+    <string name="nutube_liked_videos">Všečkani videoposnetki</string>
+    <string name="nutube_new_videos">Novi videoposnetki</string>
+    <string name="nutube_phone_previews">Predogled med drsenjem</string>
+    <string name="nutube_phone_previews_sub">Videoposnetek na zaslonu se predvaja brez zvoka. Nikoli prek mobilnih podatkov.</string>
     <string name="nutube_playlist_tag">"SEZNAM"</string>
     <string name="nutube_code_hint">"Prejeli boste kodo za vnos na %1$s."</string>
     <string name="nutube_scan_code_hint">"Skenirajte s telefonom ali obiščite %1$s in vnesite to kodo:"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_press_ok">"Pritisnite OK"</string>
     <string name="nutube_quality_auto">"Samodejno"</string>
     <string name="nutube_label_background_audio">Predvajaj zvok v ozadju</string>
+    <string name="nutube_more_replies">Več odgovorov</string>
+    <string name="nutube_hide_replies">Skrij odgovore</string>
+    <string name="nutube_comment_reply">Odgovori</string>
+    <string name="nutube_comment_replying">Odgovor za %1$s</string>
+    <string name="nutube_comment_write">Komentar…</string>
+    <string name="nutube_comment_send">Objavi</string>
+    <string name="nutube_comment_copy">Kopiraj besedilo</string>
+    <string name="nutube_comment_posted">Komentar je objavljen.</string>
+    <string name="nutube_comment_post_failed">YouTube komentarja ni potrdil. Poskusite znova.</string>
+    <string name="nutube_tab_posts">Objave</string>
+    <string name="nutube_channel_verified">Preverjeno</string>
 </resources>

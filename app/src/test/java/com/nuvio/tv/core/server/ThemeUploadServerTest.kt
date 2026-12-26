@@ -62,7 +62,9 @@ class ThemeUploadServerTest {
     fun `what can't be added says why`() {
         val good = ThemeFile.write(UserTheme("One", "", SkinSpec()))
         assertEquals(400, ask("/api/theme", "not a theme").first)
-        assertTrue(ask("/api/theme", "x".repeat(ThemeFile.MAX_BYTES + 1)).first >= 400)
+        // The server may hang up before it has read all of one this large: also a no.
+        val large = try { ask("/api/theme", "x".repeat(ThemeFile.MAX_BYTES + 1)).first } catch (_: java.io.IOException) { 413 }
+        assertTrue("$large", large >= 400)
         assertEquals("a page on another site can't add one", 404, ask("/api/theme", good, header = false).first)
         assertTrue(got.isEmpty())
         room = false

@@ -592,7 +592,7 @@
     <string name="sportsui_not_found_live">"Încă nu a fost găsit pe canalele tale. Se verifică din nou în fiecare minut cât timp pagina este deschisă."</string>
     <string name="sportsui_now_prefix">"Acum: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Se redă pe acest TV"</string>
+    <string name="sportsui_playing_on_tv">"Se redă pe acest dispozitiv"</string>
     <string name="sportsui_postponed_caps">"AMÂNAT"</string>
     <string name="sportsui_premium_event">"EVENIMENT PREMIUM LIVE"</string>
     <string name="sportsui_rec">"REC"</string>

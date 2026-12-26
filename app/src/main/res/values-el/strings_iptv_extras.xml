@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">Αυτή η TV δεν μπόρεσε να αναπαράγει αυτό το βίντεο. Δοκιμάστε άλλη πηγή ή αλλάξτε σε MPV.</string>
+    <string name="player_error_decoder_message">Αυτή η συσκευή δεν μπόρεσε να αναπαράγει αυτό το βίντεο. Δοκιμάστε άλλη πηγή ή αλλάξτε σε MPV.</string>
     <string name="iptv_settings_show_on_profiles">Εμφάνιση στα προφίλ</string>
     <string name="iptv_settings_show_on_profiles_value">Εμφάνιση σε προφίλ: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">Όλα</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Τα προφίλ που είναι απενεργοποιημένα εδώ δεν λαμβάνουν κανάλια, On Demand ή Sports από %1$s. Η ίδια η λίστα αναπαραγωγής παραμένει για όλους</string>
     <string name="iptv_backup_file">Αρχείο αντιγράφου ασφαλείας</string>
     <string name="iptv_backup_file_summary">Αποθηκεύστε τη ρύθμισή σας ως αρχείο ή επαναφέρετε μία</string>
-    <string name="iptv_backup_file_description">Αντίγραφο της ρύθμισης Live TV σε ένα αρχείο .nptv: λίστες αναπαραγωγής και οι συνδέσεις τους, οδηγοί, αγαπημένα, ομάδες, Sports και ρυθμίσεις. Χρήσιμο χωρίς το Setup Sync ή για να κρατήσετε δικό σας αντίγραφο.</string>
+    <string name="iptv_backup_file_description">Το αρχείο .nptv περιέχει τις λίστες σας και τα στοιχεία σύνδεσής τους, τους οδηγούς, τα αγαπημένα, τις ομάδες και τα προφίλ VPN, καθώς και τις ρυθμίσεις για το launcher, το Live TV, τα Sports, την Ανακάλυψη, το Music, το nuTube και την αναπαραγωγή. Οι συνδέσεις σε Music και nuTube, το ιστορικό και οι λήψεις μένουν σε αυτή τη συσκευή.</string>
     <string name="iptv_backup_with_phone">Δημιουργία αντιγράφου ασφαλείας ή επαναφορά με το τηλέφωνό σας</string>
     <string name="iptv_backup_with_phone_description">Σαρώστε έναν κωδικό για να αποθηκεύσετε το αρχείο στο τηλέφωνό σας ή στείλτε ένα πίσω</string>
-    <string name="iptv_backup_save_on_tv">Αποθήκευση αντιγράφου ασφαλείας σε αυτή την τηλεόραση</string>
+    <string name="iptv_backup_save_on_tv">Αποθήκευση αντιγράφου ασφαλείας σε αυτή τη συσκευή</string>
     <string name="iptv_backup_save_on_tv_description">Αποθηκεύτηκε στα Ληφθέντα › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Επαναφορά από αυτήν την TV</string>
-    <string name="iptv_backup_restore_on_tv_description">Αντίγραφα ασφαλείας αποθηκευμένα σε αυτή την TV, πρώτα τα νεότερα</string>
-    <string name="iptv_backup_none_on_tv">Δεν υπάρχουν ακόμα αποθηκευμένα αντίγραφα ασφαλείας σε αυτή την TV. Αποθηκεύστε ένα πρώτα ή χρησιμοποιήστε το τηλέφωνό σας.</string>
+    <string name="iptv_backup_restore_on_tv">Επαναφορά από αυτήν τη συσκευή</string>
+    <string name="iptv_backup_restore_on_tv_description">Αντίγραφα ασφαλείας αποθηκευμένα σε αυτή τη συσκευή, πρώτα τα νεότερα</string>
+    <string name="iptv_backup_none_on_tv">Δεν υπάρχουν ακόμα αποθηκευμένα αντίγραφα ασφαλείας σε αυτή τη συσκευή. Αποθηκεύστε ένα πρώτα ή χρησιμοποιήστε το τηλέφωνό σας.</string>
     <string name="iptv_backup_saving">Αποθήκευση…</string>
     <string name="iptv_backup_saved_to">Αποθηκεύτηκε σε %1$s</string>
-    <string name="iptv_backup_save_failed">Το αντίγραφο ασφαλείας δεν μπόρεσε να αποθηκευτεί σε αυτή την τηλεόραση. Δοκιμάστε το κινητό σας.</string>
+    <string name="iptv_backup_save_failed">Το αντίγραφο ασφαλείας δεν μπόρεσε να αποθηκευτεί σε αυτή τη συσκευή. Δοκιμάστε το κινητό σας.</string>
     <string name="iptv_backup_restoring">Επαναφορά…</string>
     <string name="iptv_backup_restored">Το αντίγραφο ασφαλείας επαναφέρθηκε. Οι λίστες αναπαραγωγής και οι οδηγοί που άλλαξαν φορτώνονται.</string>
     <string name="iptv_backup_restore_failed">Δεν ήταν δυνατή η επαναφορά αυτού του αντιγράφου ασφαλείας (δεν έχει λίστες αναπαραγωγής ή οδηγούς).</string>
     <string name="iptv_backup_restore_confirm_title">Επαναφορά αυτού του αντιγράφου ασφαλείας;</string>
-    <string name="iptv_backup_restore_confirm_message">Αποθηκεύτηκε το %1$s στο %2$s. Αντικαθιστά τη ρύθμιση Nuvio αυτής της TV. Με ενεργό το Setup Sync, αλλάζουν και οι άλλες TV σας.</string>
+    <string name="iptv_backup_restore_confirm_message">Αποθηκεύτηκε το %1$s στο %2$s. Αντικαθιστά τη ρύθμιση Nuvio αυτής της συσκευής. Με ενεργό το Setup Sync, αλλάζουν και οι άλλες συσκευές σας.</string>
     <string name="iptv_backup_restore_confirm_button">Επαναφορά</string>
     <string name="iptv_backup_not_a_backup">Αυτό δεν είναι αρχείο αντιγράφου ασφαλείας Nuvio Launcher (.nptv).</string>
     <string name="iptv_backup_private_note">Το αρχείο αντιγράφου ασφαλείας περιέχει τα στοιχεία σύνδεσης των λιστών αναπαραγωγής σας. Κρατήστε το ιδιωτικό.</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Η σειρά των σειρών των ομάδων και των λιγκών σας στα Αθλήματά μου</string>
     <string name="iptv_sports_your_region">Η περιοχή σας</string>
     <string name="iptv_sports_your_region_hint">Το «Όλα τα γεγονότα» δείχνει τις λίγκες της περιοχής σας, συν ό,τι ακολουθείτε</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (αυτή η τηλεόραση)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (αυτή η συσκευή)</string>
     <string name="iptv_sports_hide_scores_hint">Για όταν παρακολουθείτε σε catch-up ή αργότερα. Οι αγώνες δείχνουν ποιοι παίζουν και πότε, αλλά όχι το σκορ</string>
     <string name="iptv_sports_score_delay">Καθυστέρηση σκορ</string>
     <string name="iptv_sports_score_delay_hint">Το IPTV έχει καθυστέρηση σε σχέση με τον ζωντανό αγώνα. Τα σκορ, τα χρονόμετρα, τα αποτελέσματα και οι ειδοποιήσεις σκοραρίσματος περιμένουν τόσο, ώστε να μην εμφανίζονται πριν τα δείτε</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">Η σελίδα ενός ολοκληρωμένου αγώνα εμφανίζει συμπυκνωμένους αγώνες: ολόκληρος ο αγώνας περιορισμένος στη δράση</string>
     <string name="iptv_sports_data_credit">Τα σκορ, τα προγράμματα, τα λογότυπα και τα χρώματα των ομάδων προέρχονται από τη δωρεάν δημόσια ροή του ESPN. Ορισμένες ημερομηνίες γεγονότων προέρχονται από το sporting-events.org, και το πρόγραμμα πάλης και τα λογότυπα από το TheSportsDB. Τα νταρτς, το σνούκερ, το ράγκμπι και άλλα αθλήματα που δεν καλύπτουν βρίσκονται στον δικό σας τηλεοπτικό οδηγό.</string>
     <string name="iptv_sports_your_region_dialog">Η περιοχή σας</string>
-    <string name="iptv_sports_region_same_tv">Ίδια με αυτή την τηλεόραση (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Ίδια με αυτή τη συσκευή (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Λήθη των διορθώσεων καναλιών σας;</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Τα Αθλήματα επιστρέφουν στην αυτόματη εύρεση καναλιών. Οι ομάδες και οι ρυθμίσεις σας παραμένουν.</string>
     <string name="iptv_sports_forget_them">Ξεχάστε τα</string>
@@ -766,7 +766,7 @@
     <string name="iptv_rec_move_copy_finish_failed">δεν ολοκληρώθηκε η αντιγραφή στο %1$s</string>
     <string name="iptv_rec_problem_no_space">Δεν υπάρχει αρκετός χώρος αποθήκευσης για εγγραφή</string>
     <string name="iptv_rec_problem_stopped_before_anything">Σταμάτησε πριν εγγραφεί οτιδήποτε</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s ενώ αυτό το κουτί έπαιζε άλλο κανάλι από τον ίδιο πάροχο (πολλοί λογαριασμοί επιτρέπουν μόνο μία σύνδεση τη φορά)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s ενώ αυτή η συσκευή έπαιζε άλλο κανάλι από τον ίδιο πάροχο (πολλοί λογαριασμοί επιτρέπουν μόνο μία σύνδεση τη φορά)</string>
     <string name="iptv_rec_problem_portal_format_changed">Η πύλη άλλαξε μορφή ροής κατά την εγγραφή. Ξεκινήστε μια νέα εγγραφή.</string>
     <string name="iptv_rec_problem_http">Ο πάροχος απάντησε HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Ο χώρος αποθήκευσης τελείωσε, οπότε σταμάτησε νωρίς</string>
@@ -1035,7 +1035,7 @@
     <string name="iptv_rec_recording_new_episodes_on">Εγγραφή νέων επεισοδίων του \"%1$s\" στο %2$s</string>
     <string name="iptv_rec_recording_every_on">Εγγραφή κάθε \"%1$s\" στο %2$s</string>
     <string name="iptv_rec_manual_recording">Εγγραφή του \"%1$s\" %2$s στις %3$s</string>
-    <string name="iptv_rec_missed_off">Το \"%1$s\" χάθηκε (το κουτί ήταν κλειστό ή σε αναστολή)</string>
+    <string name="iptv_rec_missed_off">Το \"%1$s\" χάθηκε (η συσκευή ήταν κλειστή ή σε αναστολή)</string>
     <string name="iptv_rec_missed">Το \"%1$s\" χάθηκε</string>
     <string name="iptv_rec_couldnt_save_portal_changed">Το \"%1$s\" δεν μπόρεσε να αποθηκευτεί: η ταυτότητα πύλης του άλλαξε</string>
     <string name="iptv_rec_couldnt_save_archive_id">Το \"%1$s\" δεν μπόρεσε να αποθηκευτεί: το αναγνωριστικό αρχείου πύλης του δεν είναι διαθέσιμο</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Αυτή η ροή δεν είναι διαθέσιμη. Δοκιμάστε άλλο κανάλι.</string>
     <string name="iptv_multiview_provider_trouble">Ο πάροχος αντιμετωπίζει πρόβλημα. Δοκιμάστε ξανά αργότερα.</string>
     <string name="iptv_multiview_provider_cant_open">Ο πάροχος δεν μπόρεσε να ανοίξει αυτή τη ροή. Δοκιμάστε ξανά.</string>
-    <string name="iptv_multiview_cant_decode">Αυτή η τηλεόραση δεν μπορεί να αποκωδικοποιήσει αυτή τη ροή μαζί με τις άλλες. Αφαιρέστε ένα παράθυρο ή διαλέξτε άλλο κανάλι.</string>
+    <string name="iptv_multiview_cant_decode">Αυτή η συσκευή δεν μπορεί να αποκωδικοποιήσει αυτή τη ροή μαζί με τις άλλες. Αφαιρέστε ένα παράθυρο ή διαλέξτε άλλο κανάλι.</string>
     <string name="iptv_multiview_protected_locked">Δεν ήταν δυνατό το ξεκλείδωμα αυτού του προστατευμένου καναλιού. Δοκιμάστε άλλο κανάλι.</string>
     <string name="iptv_multiview_cant_reach">Δεν είναι δυνατή η πρόσβαση σε αυτή τη ροή. Ελέγξτε τη σύνδεση ή δοκιμάστε ξανά.</string>
     <string name="iptv_multiview_couldnt_play">Αυτή η ροή δεν μπόρεσε να αναπαραχθεί. Δοκιμάστε ξανά ή διαλέξτε άλλο κανάλι.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d λ</string>
     <string name="iptv_sports_age_hours">%1$d ώ</string>
     <string name="iptv_sports_age_days">%1$d ημέρες</string>
-    <string name="iptv_multiview_couldnt_start">Αυτή η τηλεόραση δεν μπόρεσε να ξεκινήσει αυτή τη ροή. Δοκιμάστε άλλο κανάλι.</string>
+    <string name="iptv_multiview_couldnt_start">Αυτή η συσκευή δεν μπόρεσε να ξεκινήσει αυτή τη ροή. Δοκιμάστε άλλο κανάλι.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Κανάλι</string>
     <string name="iptv_sports_region_us">Ηνωμένες Πολιτείες</string>

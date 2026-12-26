@@ -113,6 +113,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.OndemandVideo
 
 internal data class SettingsSectionSpec(
@@ -160,6 +161,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.WATCH_PARTY -> SettingsSectionSpec(category, stringResource(R.string.party_title), Icons.Rounded.Groups)
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette)
     SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView)
+    SettingsCategory.NOTIFICATIONS -> SettingsSectionSpec(category, stringResource(R.string.notifications_title), Icons.Default.Notifications)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore)
     SettingsCategory.DISCOVER -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
     SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow)
@@ -224,12 +226,14 @@ fun SettingsScreen(
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView) {
+    val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             // On a TV it is in the gear panel, which the phone view does not have.
-            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView
+            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
+            isPhone = phoneDevice
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
@@ -252,6 +256,7 @@ fun SettingsScreen(
     remember(launchCategory) { if (launchCategory != null) selectedCategory = launchCategory }
     var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first, or the section it was sent to
     remember(launchCategory) { if (launchCategory != null) mobileDetailOpen = true }
+    val mobileListState = androidx.compose.foundation.lazy.rememberLazyListState() // Back from a section finds the list where it was
     // One per section for the screen's life: made again when a section appeared late (Watch Party, on the first
     // visit), a focus attempt still holding the old ones missed and the rail stepped on to the section below.
     val railFocusRequesters = remember { SettingsCategory.entries.associateWith { FocusRequester() } }
@@ -263,6 +268,7 @@ fun SettingsScreen(
             SettingsCategory.SHARING to FocusRequester(),
             SettingsCategory.WATCH_PARTY to FocusRequester(),
             SettingsCategory.LAYOUT to FocusRequester(),
+            SettingsCategory.NOTIFICATIONS to FocusRequester(),
             SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
             SettingsCategory.DISCOVER to FocusRequester(),
             SettingsCategory.INTEGRATION to FocusRequester(),
@@ -313,8 +319,9 @@ fun SettingsScreen(
     }
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
     val context = LocalContext.current
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, context::getString) }
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
@@ -675,6 +682,7 @@ fun SettingsScreen(
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
                 com.nuvio.tv.mobile.MobileSettingsList(
+                    state = mobileListState,
                     entries = visibleSections.mapIndexed { index, section ->
                         com.nuvio.tv.mobile.MobileSettingsEntry(
                             title = section.title, icon = section.icon, rawIconRes = section.rawIconRes,

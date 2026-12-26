@@ -919,7 +919,7 @@
     <string name="sub_font_serif">Schreef</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Importeren vanaf telefoon</string>
-    <string name="sub_font_import_desc">Voeg een .ttf- of .otf-lettertype van maximaal 10 MB toe. Geïmporteerde lettertypen blijven op deze tv.</string>
+    <string name="sub_font_import_desc">Voeg een .ttf- of .otf-lettertype van maximaal 10 MB toe. Geïmporteerde lettertypen blijven op dit apparaat.</string>
     <string name="sub_font_import_qr">Scan met je telefoon om een .ttf- of .otf-lettertype toe te voegen</string>
     <string name="sub_font_missing">Lettertype niet beschikbaar op dit apparaat. Het standaardlettertype wordt gebruikt.</string>
     <string name="sub_font_remove">%1$s verwijderen</string>
@@ -2144,7 +2144,7 @@
     <string name="auth_qr_manual_instruction">Of ga naar %1$s en voer in</string>
     <string name="auth_qr_refresh">QR vernieuwen</string>
     <string name="auth_qr_continue_without_account">Doorgaan zonder account</string>
-    <string name="auth_qr_connected">Je account is verbonden op deze tv.</string>
+    <string name="auth_qr_connected">Je account is verbonden op dit apparaat.</string>
     <string name="auth_qr_synced_data">Je gesynchroniseerde gegevens</string>
     <string name="auth_qr_generating">QR genereren\u2026</string>
     <string name="auth_qr_unavailable">QR niet beschikbaar. Vernieuw om opnieuw te proberen.</string>
@@ -3214,14 +3214,14 @@
     <string name="debrid_stream_min_quality_title">"Minimale kwaliteit"</string>
     <string name="player_mark_link_not_working">"Als dode link markeren"</string>
     <string name="player_mark_dead_title">"Markeren als dode link?"</string>
-    <string name="player_mark_dead_message">"Deze link wordt op deze tv als dood gemarkeerd. Hij verdwijnt uit de bronnenlijst en automatisch afspelen in beste kwaliteit slaat hem voortaan over. Dit kan op deze tv niet ongedaan worden gemaakt."</string>
+    <string name="player_mark_dead_message">"Deze link wordt op dit apparaat als dood gemarkeerd. Hij verdwijnt uit de bronnenlijst en automatisch afspelen in beste kwaliteit slaat hem voortaan over. Dit kan op dit apparaat niet ongedaan worden gemaakt."</string>
     <string name="player_mark_dead_confirm">"Als dood markeren"</string>
     <string name="dead_link_title">"Deze link werkt niet"</string>
     <string name="dead_link_body">"Deze video is veel korter dan de titel zou moeten zijn, dus het lijkt een vervangvideo. Hij wordt niet meer gekozen."</string>
     <string name="dead_link_play_next_best">"Volgende beste afspelen"</string>
     <string name="dead_link_keep_watching">"Blijven kijken"</string>
     <string name="stream_play_best">Beste bron  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Gekozen voor deze tv: speelt %1$s af</string>
+    <string name="stream_picked_for_tv">Gekozen voor dit apparaat: speelt %1$s af</string>
     <string name="stream_picked_speed">%1$s · internet ongeveer %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">tot 1080p</string>
     <string name="stream_picked_and">%1$s en %2$s</string>

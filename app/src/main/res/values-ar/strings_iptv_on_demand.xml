@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">مجلد التنزيل</string>
     <string name="iptv_od_dl_folder_hint">اختر مكان حفظ الأفلام والحلقات الجديدة.</string>
     <string name="iptv_od_choose_folder">اختيار مجلد</string>
-    <string name="iptv_od_use_browse">استخدم «تصفح وحدات التخزين» على هذا التلفاز.</string>
-    <string name="iptv_od_no_picker">لا يوفر هذا التلفاز أداة لاختيار المجلدات.</string>
+    <string name="iptv_od_use_browse">استخدم «تصفح وحدات التخزين» على هذا الجهاز.</string>
+    <string name="iptv_od_no_picker">لا يوفر هذا الجهاز أداة لاختيار المجلدات.</string>
     <string name="iptv_od_browse_drives">تصفح وحدات التخزين</string>
     <string name="iptv_od_browse_drives_hint">وحدة التخزين الداخلية أو بطاقة SD أو وحدة USB</string>
-    <string name="iptv_od_no_file_settings">لم يفتح هذا التلفاز إعدادات الوصول إلى الملفات.</string>
+    <string name="iptv_od_no_file_settings">لم يفتح هذا الجهاز إعدادات الوصول إلى الملفات.</string>
     <string name="iptv_od_err_choose_episode">اختر حلقة لتنزيلها.</string>
     <string name="iptv_od_err_episode_playlist">اختر حلقة من قائمة التشغيل هذه.</string>
     <string name="iptv_od_err_choose_folder">اختر مجلدًا للتنزيل أولًا.</string>

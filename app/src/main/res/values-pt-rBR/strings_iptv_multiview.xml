@@ -23,12 +23,12 @@
     <string name="iptv_multiview_error_gone">"Este stream não está disponível. Tente outro canal."</string>
     <string name="iptv_multiview_error_provider_trouble">"O provedor está com problemas. Tente mais tarde."</string>
     <string name="iptv_multiview_error_provider_failed">"O provedor não conseguiu abrir este stream. Tente de novo."</string>
-    <string name="iptv_multiview_error_decode">"Esta TV não consegue decodificar este stream junto com os outros. Remova um painel ou escolha outro canal."</string>
+    <string name="iptv_multiview_error_decode">"Este dispositivo não consegue decodificar este stream junto com os outros. Remova um painel ou escolha outro canal."</string>
     <string name="iptv_multiview_error_drm">"Não foi possível desbloquear este canal protegido. Tente outro canal."</string>
     <string name="iptv_multiview_error_unreachable">"Não foi possível acessar este stream. Verifique a conexão ou tente de novo."</string>
     <string name="iptv_multiview_error_failed">"Não foi possível reproduzir este stream. Tente de novo ou escolha outro canal."</string>
     <string name="iptv_multiview_error_lost">"A conexão com este stream caiu. Tente de novo ou escolha outro canal."</string>
-    <string name="iptv_multiview_error_start">"Esta TV não conseguiu iniciar este stream. Tente outro canal."</string>
+    <string name="iptv_multiview_error_start">"Este dispositivo não conseguiu iniciar este stream. Tente outro canal."</string>
     <string name="iptv_multiview_search_channels">"Pesquisar canais"</string>
     <string name="iptv_multiview_no_streams_available_for_this_game">"Nenhum stream disponível para este jogo."</string>
     <string name="iptv_multiview_loading_games">"Carregando jogos…"</string>

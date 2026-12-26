@@ -1,12 +1,12 @@
 <resources>
     <string name="webhook_title">Playback Webhooks</string>
     <string name="webhook_summary">Send playback events to Home Assistant or another automation service.</string>
-    <string name="webhook_local">Only on this TV. Applies to all profiles. Use a trusted endpoint.</string>
+    <string name="webhook_local">Only on this device. Applies to all profiles. Use a trusted endpoint.</string>
     <string name="webhook_enable">Send playback events</string>
     <string name="webhook_privacy">Shares titles, playback times and selected chapter details. Clear the URL to disconnect.</string>
     <string name="webhook_url">Webhook URL</string>
     <string name="webhook_prompt">Enter your private webhook URL</string>
-    <string name="webhook_configured">Saved on this TV. Select to replace or clear.</string>
+    <string name="webhook_configured">Saved on this device. Select to replace or clear.</string>
     <string name="webhook_invalid">Use HTTPS or a local HTTP address like http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Movies</string>
     <string name="webhook_episodes">TV episodes</string>

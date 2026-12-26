@@ -597,7 +597,7 @@
     <string name="sportsui_not_found_guides">"Teď není v průvodcích vašich kanálů. Průvodci se během dne aktualizují, zkuste to blíž začátku."</string>
     <string name="sportsui_not_found_live">"Zatím ve vašich kanálech nenalezeno. Dokud je stránka otevřená, kontroluje se každou minutu."</string>
     <string name="sportsui_now_prefix">"Nyní: "</string>
-    <string name="sportsui_playing_on_tv">"Hraje na této televizi"</string>
+    <string name="sportsui_playing_on_tv">"Hraje na tomto zařízení"</string>
     <string name="sportsui_postponed_caps">"ODLOŽENO"</string>
     <string name="sportsui_premium_event">"PRÉMIOVÁ ŽIVÁ AKCE"</string>
     <string name="sportsui_rec">"REC"</string>

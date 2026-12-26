@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Ім’я користувача"</string>
     <string name="iptv_network_username_hint">"Лишіть порожнім для гостьового доступу"</string>
     <string name="iptv_network_password">"Пароль"</string>
-    <string name="iptv_network_tips">"Використовуйте IP-адресу комп’ютера (імена часто не знаходяться). У Windows надайте спільний доступ до папки на читання/запис для цього користувача і зробіть мережу приватною. Якщо на приставці ввімкнено VPN, можливо, треба пропустити домашню мережу."</string>
+    <string name="iptv_network_tips">"Використовуйте IP-адресу комп’ютера (імена часто не знаходяться). У Windows надайте спільний доступ до папки на читання/запис для цього користувача і зробіть мережу приватною. Якщо на пристрої ввімкнено VPN, можливо, треба пропустити домашню мережу."</string>
     <string name="iptv_network_test_save">"Перевірити і зберегти"</string>
     <string name="iptv_network_save_anyway">"Усе одно зберегти"</string>
     <string name="iptv_network_remove">"Видалити"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Пошук у домашній мережі…"</string>
     <string name="iptv_network_find_pick">"Виберіть комп’ютер або NAS для записів."</string>
     <string name="iptv_network_find_none">"Нічого не знайдено. Перевірте, що комп’ютер або NAS увімкнений, у тій самій мережі й зі спільним доступом до файлів, і повторіть пошук. Або введіть адресу."</string>
-    <string name="iptv_network_find_no_network">"Цей телевізор не підключено до домашньої мережі (Wi-Fi або Ethernet), тож шукати ніде."</string>
-    <string name="iptv_network_find_vpn">"На приставці ввімкнено VPN, тож деякі комп’ютери можуть не з’явитися. Якщо вашого немає, введіть його адресу."</string>
+    <string name="iptv_network_find_no_network">"Цей пристрій не підключено до домашньої мережі (Wi-Fi або Ethernet), тож шукати ніде."</string>
+    <string name="iptv_network_find_vpn">"На пристрої ввімкнено VPN, тож деякі комп’ютери можуть не з’явитися. Якщо вашого немає, введіть його адресу."</string>
     <string name="iptv_network_find_again">"Шукати знову"</string>
     <string name="iptv_network_find_back">"Назад"</string>
     <string name="iptv_network_find_login_subtitle">"Вхід у %1$s."</string>

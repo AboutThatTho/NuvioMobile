@@ -106,7 +106,7 @@ internal fun PlaybackAudioSection(
             onClick = { onOpenDialog(PlaybackDialog.DOWNMIX_LFE_LEVEL) }
         )
     }
-    SettingsToggleRow(
+    if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) SettingsToggleRow(
         title = stringResource(R.string.audio_tunneled),
         subtitle = stringResource(R.string.audio_tunneled_sub),
         checked = settings.effectiveTunnelingEnabled,

@@ -155,6 +155,11 @@ fun BoxScope.YouTubePlayerPanel(
             viewModel.loadRelated()
         }
     }
+    // An upright phone: the comments rise from the bottom, as in the YouTube app.
+    if (startInComments && com.nuvio.tv.mobile.rememberIsMobileView()) {
+        NuTubeCommentsSheet(viewModel, state, onClose, onSeekTo)
+        return
+    }
     // One Back press moves one level: replies → comments → the panel's main page → closed.
     val goBack: () -> Unit = {
         when (mode) {
@@ -544,7 +549,7 @@ private fun RecommendationsContent(
 }
 
 @Composable
-private fun RecommendationCard(
+internal fun RecommendationCard(
     title: String,
     detail: String,
     thumbnail: String?,
@@ -555,6 +560,7 @@ private fun RecommendationCard(
     focusRequester: FocusRequester?,
     upFocusRequester: FocusRequester? = null,
     onUpFromTop: () -> Unit = {},
+    width: androidx.compose.ui.unit.Dp = 220.dp,
     onClick: () -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -574,7 +580,7 @@ private fun RecommendationCard(
                     false
                 }
             } else Modifier)
-            .width(220.dp)
+            .width(width)
             .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg) // theme-check: ok: a card in the player's panel
             .nuTubeHoldOk(onHold)
             .mobileHold(onHold)

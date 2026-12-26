@@ -596,7 +596,7 @@
     <string name="sportsui_not_found_guides">"Ahora mismo no aparece en las guías de tus canales. Las guías se actualizan durante el día, así que vuelve a mirar cerca del inicio."</string>
     <string name="sportsui_not_found_live">"Aún no se ha encontrado en tus canales. Se vuelve a comprobar cada minuto mientras esta página está abierta."</string>
     <string name="sportsui_now_prefix">"Ahora: "</string>
-    <string name="sportsui_playing_on_tv">"Reproduciéndose en esta tele"</string>
+    <string name="sportsui_playing_on_tv">"Reproduciéndose en este dispositivo"</string>
     <string name="sportsui_playoffs">"Playoffs"</string>
     <string name="sportsui_plus_n_streams">"+%1$d emisiones"</string>
     <string name="sportsui_postponed_caps">"APLAZADO"</string>

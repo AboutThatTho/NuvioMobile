@@ -61,7 +61,7 @@ import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
 
 /** Separators YouTube puts between the parts of a card's second line. */
-private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n")
+private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n|\\s+\\u00A0\\s+")
 
 /** Bidi and zero-width marks the engine wraps around these parts; they stop "@" checks matching. */
 private val YOUTUBE_INVISIBLE = Regex("[\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069\\u061C\\uFEFF]")
@@ -316,6 +316,9 @@ internal fun shortPostTime(text: String): String = POST_TIME.replace(text) { m -
     m.groupValues[1] + unit + " ago"
 }
 
+/** All of a part is a post time ("1 day ago", "12d ago"): a channel's own page leaves its name out of the line. */
+private val AGO = Regex("\\d+\\s*\\p{L}+\\s+ago", RegexOption.IGNORE_CASE)
+
 private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago", RegexOption.IGNORE_CASE)
 
 /**
@@ -328,7 +331,7 @@ internal fun cardInfoLines(item: YtItem): Pair<String?, String> {
         item.author?.let { addAll(youtubeInfoSegments(it)) }
         item.meta?.let { addAll(youtubeInfoSegments(it)) }
     }
-    val channel = infoSegments.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) }
+    val channel = infoSegments.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) && !AGO.matches(it) }
     val channelKey = channel?.let(::youtubeInfoKey)
     val details = infoSegments
         .filter { !it.startsWith("@") }

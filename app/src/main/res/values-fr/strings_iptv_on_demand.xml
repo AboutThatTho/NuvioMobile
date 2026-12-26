@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Dossier de téléchargement</string>
     <string name="iptv_od_dl_folder_hint">Choisissez où enregistrer les nouveaux films et épisodes.</string>
     <string name="iptv_od_choose_folder">Choisir un dossier</string>
-    <string name="iptv_od_use_browse">Utilisez « Parcourir les disques » sur ce téléviseur.</string>
-    <string name="iptv_od_no_picker">Ce téléviseur ne propose pas de sélecteur de dossier.</string>
+    <string name="iptv_od_use_browse">Utilisez « Parcourir les disques » sur cet appareil.</string>
+    <string name="iptv_od_no_picker">Cet appareil ne propose pas de sélecteur de dossier.</string>
     <string name="iptv_od_browse_drives">Parcourir les disques</string>
     <string name="iptv_od_browse_drives_hint">Stockage interne, carte SD ou clé USB</string>
-    <string name="iptv_od_no_file_settings">Ce téléviseur n\'a pas ouvert les paramètres d\'accès aux fichiers.</string>
+    <string name="iptv_od_no_file_settings">Cet appareil n\'a pas ouvert les paramètres d\'accès aux fichiers.</string>
     <string name="iptv_od_err_choose_episode">Choisissez un épisode à télécharger.</string>
     <string name="iptv_od_err_episode_playlist">Choisissez un épisode de cette playlist.</string>
     <string name="iptv_od_err_choose_folder">Choisissez d\'abord un dossier de téléchargement.</string>

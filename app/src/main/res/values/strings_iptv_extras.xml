@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">This TV couldn\'t play this video. Try another source, or switch to MPV.</string>
+    <string name="player_error_decoder_message">This device couldn\'t play this video. Try another source, or switch to MPV.</string>
     <string name="iptv_settings_show_on_profiles">Show on Profiles</string>
     <string name="iptv_settings_show_on_profiles_value">Show on Profiles: %1$s</string>
     <string name="iptv_settings_show_on_profiles_all">All</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">Profiles switched off here get no channels, On Demand or Sports from %1$s. The playlist itself stays for everyone</string>
     <string name="iptv_backup_file">Backup File</string>
     <string name="iptv_backup_file_summary">Save your setup as a file, or restore one</string>
-    <string name="iptv_backup_file_description">Your .nptv file includes playlists and their logins, guides, favorites, groups, Sports, and settings for Music and NuTube. Music and NuTube sign-ins, history and downloads stay on this TV.</string>
+    <string name="iptv_backup_file_description">Your .nptv file holds your playlists and their logins, guides, favorites, groups and VPN profiles, plus your settings for the launcher, Live TV, Sports, Discover, Music, nuTube and playback. Music and nuTube sign-ins, history and downloads stay on this device.</string>
     <string name="iptv_backup_with_phone">Back Up or Restore with Your Phone</string>
     <string name="iptv_backup_with_phone_description">Scan a code to save the file on your phone, or send one back</string>
-    <string name="iptv_backup_save_on_tv">Save a Backup on This TV</string>
+    <string name="iptv_backup_save_on_tv">Save a Backup on This Device</string>
     <string name="iptv_backup_save_on_tv_description">Saved in Downloads › Nuvio Launcher</string>
-    <string name="iptv_backup_restore_on_tv">Restore from This TV</string>
-    <string name="iptv_backup_restore_on_tv_description">Backups saved on this TV, newest first</string>
-    <string name="iptv_backup_none_on_tv">No backups saved on this TV yet. Save one first, or use your phone.</string>
+    <string name="iptv_backup_restore_on_tv">Restore from This Device</string>
+    <string name="iptv_backup_restore_on_tv_description">Backups saved on this device, newest first</string>
+    <string name="iptv_backup_none_on_tv">No backups saved on this device yet. Save one first, or use your phone.</string>
     <string name="iptv_backup_saving">Saving…</string>
     <string name="iptv_backup_saved_to">Saved to %1$s</string>
-    <string name="iptv_backup_save_failed">The backup couldn\'t be saved on this TV. Try your phone instead.</string>
+    <string name="iptv_backup_save_failed">The backup couldn\'t be saved on this device. Try your phone instead.</string>
     <string name="iptv_backup_restoring">Restoring…</string>
     <string name="iptv_backup_restored">Backup restored. Playlists and guides that changed are loading.</string>
     <string name="iptv_backup_restore_failed">That backup couldn\'t be restored (it has no playlists or guides).</string>
     <string name="iptv_backup_restore_confirm_title">Restore This Backup?</string>
-    <string name="iptv_backup_restore_confirm_message">Saved %1$s on %2$s. It replaces this TV\'s Nuvio setup. With Setup Sync on, your other TVs change too.</string>
+    <string name="iptv_backup_restore_confirm_message">Saved %1$s on %2$s. It replaces this device\'s Nuvio setup. With Setup Sync on, your other devices change too.</string>
     <string name="iptv_backup_restore_confirm_button">Restore</string>
     <string name="iptv_backup_not_a_backup">That isn\'t a Nuvio Launcher backup file (.nptv).</string>
     <string name="iptv_backup_private_note">The backup file holds your playlist logins. Keep it private.</string>
@@ -467,7 +467,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">The order of your teams\' and leagues\' rows on My Sports</string>
     <string name="iptv_sports_your_region">Your Region</string>
     <string name="iptv_sports_your_region_hint">All Events shows your region\'s leagues, plus anything you follow</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (this TV)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (this device)</string>
     <string name="iptv_sports_hide_scores_hint">For when you\'re watching on catch-up or later. Games show who\'s playing and when, but not the score</string>
     <string name="iptv_sports_score_delay">Score Delay</string>
     <string name="iptv_sports_score_delay_hint">IPTV runs behind the live game. Scores, game clocks, results and scoring alerts wait this long so they don\'t show before you see it</string>
@@ -514,7 +514,7 @@
     <string name="iptv_sports_show_condensed_hint">A finished game\'s page lists condensed games: the whole game cut down to the action</string>
     <string name="iptv_sports_data_credit">Scores, schedules, team logos and colors come from ESPN\'s free public feed. Some event dates come from sporting-events.org, and the wrestling schedule and logos from TheSportsDB. Darts, snooker, rugby and other sports they don\'t cover are found in your own TV guide.</string>
     <string name="iptv_sports_your_region_dialog">Your region</string>
-    <string name="iptv_sports_region_same_tv">Same as this TV (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Same as this device (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Forget your channel fixes?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sports goes back to finding channels by itself. Your teams and settings stay.</string>
     <string name="iptv_sports_forget_them">Forget Them</string>
@@ -767,7 +767,7 @@
     <string name="iptv_rec_move_copy_finish_failed">couldn\'t finish copying to %1$s</string>
     <string name="iptv_rec_problem_no_space">Not enough storage space to record</string>
     <string name="iptv_rec_problem_stopped_before_anything">Stopped before anything was recorded</string>
-    <string name="iptv_rec_problem_while_watching_same_provider">%1$s while this box was playing another channel from the same provider (many accounts allow only one connection at a time)</string>
+    <string name="iptv_rec_problem_while_watching_same_provider">%1$s while this device was playing another channel from the same provider (many accounts allow only one connection at a time)</string>
     <string name="iptv_rec_problem_portal_format_changed">The portal changed stream format during recording. Start a new recording.</string>
     <string name="iptv_rec_problem_http">The provider answered HTTP %1$d</string>
     <string name="iptv_rec_problem_storage_ran_out">Storage ran out, so it stopped early</string>
@@ -1038,7 +1038,7 @@
 <string name="iptv_rec_recording_new_episodes_on">Recording new episodes of "%1$s" on %2$s</string>
 <string name="iptv_rec_recording_every_on">Recording every "%1$s" on %2$s</string>
 <string name="iptv_rec_manual_recording">Recording "%1$s" %2$s at %3$s</string>
-<string name="iptv_rec_missed_off">"%1$s" was missed (the box was off or asleep)</string>
+<string name="iptv_rec_missed_off">"%1$s" was missed (the device was off or asleep)</string>
 <string name="iptv_rec_missed">"%1$s" was missed</string>
 <string name="iptv_rec_couldnt_save_portal_changed">"%1$s" couldn\'t be saved: its portal identity changed</string>
 <string name="iptv_rec_couldnt_save_archive_id">"%1$s" couldn\'t be saved: its portal archive identifier is unavailable</string>
@@ -1155,7 +1155,7 @@
 <string name="iptv_multiview_stream_not_available">This stream is unavailable. Try another channel.</string>
 <string name="iptv_multiview_provider_trouble">The provider is having trouble. Try again later.</string>
 <string name="iptv_multiview_provider_cant_open">The provider couldn\'t open this stream. Try again.</string>
-<string name="iptv_multiview_cant_decode">This TV can\'t decode this stream alongside the others. Remove a pane or choose another channel.</string>
+<string name="iptv_multiview_cant_decode">This device can\'t decode this stream alongside the others. Remove a pane or choose another channel.</string>
 <string name="iptv_multiview_protected_locked">This protected channel couldn\'t be unlocked. Try another channel.</string>
 <string name="iptv_multiview_cant_reach">Can\'t reach this stream. Check the connection or try again.</string>
 <string name="iptv_multiview_couldnt_play">This stream couldn\'t play. Retry or choose another channel.</string>
@@ -1438,7 +1438,7 @@
 <string name="iptv_sports_age_min">%1$d min</string>
 <string name="iptv_sports_age_hours">%1$d h</string>
 <string name="iptv_sports_age_days">%1$d days</string>
-<string name="iptv_multiview_couldnt_start">This TV couldn\'t start this stream. Try another channel.</string>
+<string name="iptv_multiview_couldnt_start">This device couldn\'t start this stream. Try another channel.</string>
 <string name="iptv_od_streams_group">📡 On Demand</string>
 <string name="iptv_channel_fallback">Channel</string>
 <string name="iptv_sports_region_us">United States</string>

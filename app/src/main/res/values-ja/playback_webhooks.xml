@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">再生Webhook</string>
     <string name="webhook_summary">再生イベントをHome Assistantなどの自動化サービスに送信します。</string>
-    <string name="webhook_local">このテレビのみ。すべてのプロフィールに適用されます。信頼できる送信先を使ってください。</string>
+    <string name="webhook_local">このデバイスのみ。すべてのプロフィールに適用されます。信頼できる送信先を使ってください。</string>
     <string name="webhook_enable">再生イベントを送信</string>
     <string name="webhook_privacy">タイトル、再生時刻、一部のチャプター情報を共有します。URLを消すと接続を解除します。</string>
     <string name="webhook_url">Webhook URL</string>
     <string name="webhook_prompt">自分専用のWebhook URLを入力</string>
-    <string name="webhook_configured">このテレビに保存済み。選択すると置き換えまたは消去できます。</string>
+    <string name="webhook_configured">このデバイスに保存済み。選択すると置き換えまたは消去できます。</string>
     <string name="webhook_invalid">HTTPSか、http://homeassistant.local:8123/api/webhook/… のようなローカルHTTPアドレスを使ってください</string>
     <string name="webhook_movies">映画</string>
     <string name="webhook_episodes">ドラマのエピソード</string>

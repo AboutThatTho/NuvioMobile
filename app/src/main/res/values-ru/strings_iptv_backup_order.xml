@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Порядок плейлистов и аддонов"</string>
     <string name="iptv_backup_order_sources_hint">"стрелки перемещают пункт; новые идут в конец"</string>
     <string name="iptv_backup_order_qualities">"Порядок качества"</string>
-    <string name="iptv_backup_order_qualities_hint">"поставьте FHD выше 4K, если 4K тормозит на этом ТВ"</string>
+    <string name="iptv_backup_order_qualities_hint">"поставьте FHD выше 4K, если 4K тормозит на этом устройстве"</string>
     <string name="iptv_backup_order_quality_unknown">"Качество не указано в названии"</string>
     <string name="iptv_backup_order_reset">"Вернуть порядок по умолчанию"</string>
     <string name="iptv_backup_order_no_sources">"Пока нет плейлистов и аддонов"</string>

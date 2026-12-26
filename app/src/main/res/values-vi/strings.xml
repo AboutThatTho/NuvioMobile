@@ -934,7 +934,7 @@
     <string name="sub_font_serif">Có chân</string>
     <string name="sub_font_mono">Đơn cách</string>
     <string name="sub_font_import">Nhập từ điện thoại</string>
-    <string name="sub_font_import_desc">Thêm phông chữ .ttf hoặc .otf có dung lượng tối đa 10 MB. Phông chữ đã nhập sẽ được lưu trên TV này.</string>
+    <string name="sub_font_import_desc">Thêm phông chữ .ttf hoặc .otf có dung lượng tối đa 10 MB. Phông chữ đã nhập sẽ được lưu trên thiết bị này.</string>
     <string name="sub_font_import_qr">Quét bằng điện thoại để thêm phông chữ .ttf hoặc .otf</string>
     <string name="sub_font_missing">Phông chữ không có sẵn trên thiết bị này. Đang sử dụng phông chữ mặc định.</string>
     <string name="sub_font_remove">Xóa %1$s</string>
@@ -2162,7 +2162,7 @@
     <string name="auth_qr_manual_instruction">Hoặc truy cập %1$s và nhập</string>
     <string name="auth_qr_refresh">Làm mới mã QR</string>
     <string name="auth_qr_continue_without_account">Tiếp tục không cần tài khoản</string>
-    <string name="auth_qr_connected">Tài khoản của bạn đã được kết nối trên TV này.</string>
+    <string name="auth_qr_connected">Tài khoản của bạn đã được kết nối trên thiết bị này.</string>
     <string name="auth_qr_synced_data">Dữ liệu đã đồng bộ</string>
     <string name="auth_qr_generating">Đang tạo mã QR\u2026</string>
     <string name="auth_qr_unavailable">Mã QR không khả dụng. Làm mới để thử lại.</string>
@@ -3232,14 +3232,14 @@
     <string name="debrid_stream_min_quality_title">"Chất lượng tối thiểu"</string>
     <string name="player_mark_link_not_working">"Đánh dấu liên kết hỏng"</string>
     <string name="player_mark_dead_title">"Đánh dấu là liên kết hỏng?"</string>
-    <string name="player_mark_dead_message">"Liên kết này sẽ bị đánh dấu là hỏng trên TV này. Nó sẽ bị loại khỏi danh sách nguồn và tính năng tự phát chất lượng tốt nhất sẽ bỏ qua nó từ nay. Không thể hoàn tác trên TV này."</string>
+    <string name="player_mark_dead_message">"Liên kết này sẽ bị đánh dấu là hỏng trên thiết bị này. Nó sẽ bị loại khỏi danh sách nguồn và tính năng tự phát chất lượng tốt nhất sẽ bỏ qua nó từ nay. Không thể hoàn tác trên thiết bị này."</string>
     <string name="player_mark_dead_confirm">"Đánh dấu hỏng"</string>
     <string name="dead_link_title">"Liên kết này không hoạt động"</string>
     <string name="dead_link_body">"Video này ngắn hơn nhiều so với thời lượng thực của nội dung, nên có vẻ là video giữ chỗ. Nó sẽ không được chọn lại."</string>
     <string name="dead_link_play_next_best">"Phát nguồn phù hợp tiếp theo"</string>
     <string name="dead_link_keep_watching">"Tiếp tục xem"</string>
     <string name="stream_play_best">Nguồn tốt nhất  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Chọn cho TV này: phát %1$s</string>
+    <string name="stream_picked_for_tv">Chọn cho thiết bị này: phát %1$s</string>
     <string name="stream_picked_speed">%1$s · internet khoảng %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">tối đa 1080p</string>
     <string name="stream_picked_and">%1$s và %2$s</string>

@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Gidas, jo eilutė pradžios ekrane ir visa kita, kas susiję su Live TV, išjungta. Įjungiama ir išjungiama skiltyje Nustatymai → Šoninė juosta."</string>
     <string name="iptv_settings_turn_on">"Įjungti"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Atkurti ankstesnę kopiją?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Šio televizoriaus sąranka pakeičiama kopija, išsaugota prieš paskutinį išsaugojimą."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Šio įrenginio sąranka pakeičiama kopija, išsaugota prieš paskutinį išsaugojimą."</string>
     <string name="iptv_settings_restore">"Atkurti"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Ištrinti išsaugotą sąranką?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Išsaugota kopija ištrinama ir šis televizorius nustoja sinchronizuotis. Šis televizorius išlaiko savo sąranką."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Išsaugota kopija ištrinama ir šis įrenginys nustoja sinchronizuotis. Šis įrenginys išlaiko savo sąranką."</string>
     <string name="iptv_settings_disconnect_google_drive">"Atjungti „Google“ diską?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Šis televizorius nustoja sinchronizuotis. Jūsų atsarginė kopija lieka „Google“ diske."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Šis įrenginys nustoja sinchronizuotis. Jūsų atsarginė kopija lieka „Google“ diske."</string>
     <string name="iptv_settings_disconnect">"Atjungti"</string>
     <string name="iptv_settings_playlists_guides">"Grojaraščiai ir gidai"</string>
     <string name="iptv_settings_playlists">"Grojaraščiai"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"Paskyra"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Google paskyra, kurioje saugomi jūsų Live TV nustatymai"</string>
     <string name="iptv_settings_connected">"Prijungta"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Sustabdyti sinchronizavimą šiame TV (atsarginė kopija lieka Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Sustabdyti sinchronizavimą šiame įrenginyje (atsarginė kopija lieka Drive)"</string>
     <string name="iptv_settings_setup_sync">"Nustatymų sinchronizavimas"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Jūsų grojaraščiai (įskaitant prisijungimus), gidai, mėgstami, Sports ir Calendar pasirinkimai bei Live TV nustatymai saugomi ir išlaikomi tie patys kiekviename įrenginyje, kuriame prisijungiate. Įjungę pasirinksite, kas įtraukta."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Išsaugokite šio TV nustatymus ir išlaikykite visus įrenginius vienodus"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Išsaugokite šio įrenginio nustatymus ir išlaikykite visus įrenginius vienodus"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Išlaiko jūsų grojaraščius ir nustatymus tuos pačius kiekviename įrenginyje, kuriame prisijungiate."</string>
     <string name="iptv_settings_what_to_sync">"Ką sinchronizuoti"</string>
     <string name="iptv_settings_sync_now">"Sinchronizuoti dabar"</string>
@@ -751,6 +751,7 @@
     <string name="iptv_side_menu_menu_features">"Šoninė juosta"</string>
     <string name="phone_same_menu">"Sinchronizuoti šoninę juostą su TV"</string>
     <string name="phone_same_menu_on">"Šis įrenginys ir televizorius naudoja tuos pačius puslapius, tvarką ir pradžios puslapį."</string>
+    <string name="phone_last_profile_sub">Praleidžia profilio pasirinkimą ir atidaro paskutinį šiame įrenginyje naudotą profilį. Televizorius išlaiko savo pasirinkimą.</string>
     <string name="phone_same_menu_off">"Šis įrenginys turi savo puslapius, tvarką ir pradžios puslapį."</string>
     <string name="phone_own_menu_bar">"Pirmi keturi puslapiai sudaro apatinę juostą."</string>
     <string name="phone_menu_about">"Programos puslapiai, jų tvarka ir puslapis, kuriame ji atsidaro. Išjungtas puslapis išjungtas visur."</string>
@@ -984,7 +985,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Išsaugoti mano sąranką"</string>
     <string name="iptv_settings_setup_sync_not_now">"Ne dabar"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Turite išsaugotą Live TV sąranką"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Šis televizorius taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame televizoriuje."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Šis įrenginys taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame įrenginyje."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Sujungti abi"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Naudoti išsaugotą sąranką"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1016,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Tik sporto centre</string>
     <string name="iptv_settings_sports_only_value">Tik sporto centre: %1$s</string>
     <string name="iptv_settings_sports_only_help">Slėpti šiuos kanalus tiesioginėje TV. Sporto centras vis tiek gali juos rasti ir paleisti.</string>
+    <string name="iptv_settings_use_https">Naudoti HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Įjunkite, jei jūsų tiekėjo adresas prasideda https://</string>
 </resources>

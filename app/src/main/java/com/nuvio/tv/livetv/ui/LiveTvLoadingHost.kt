@@ -172,11 +172,12 @@ fun LiveTvLoadingHost(navController: NavController) {
         kotlinx.coroutines.delay(if (n.retry) 10_000 else if (n.text.length > 60) 6_000 else 4_000)
         com.nuvio.tv.livetv.record.LiveTvNotice.clear(n)
     }
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Its buttons are at the top, so the card goes above the bar at the bottom
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
         AnimatedVisibility(
             visible = notice != null,
             enter = fadeIn(), exit = fadeOut(),
-            modifier = Modifier.align(if (notice?.retry == true) Alignment.TopEnd else Alignment.BottomCenter)
+            modifier = Modifier.align(if (notice?.retry == true && !phone) Alignment.TopEnd else Alignment.BottomCenter)
         ) {
             com.nuvio.tv.livetv.mui.MuiTheme {
                 val n = notice
@@ -188,7 +189,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                     }
                     Row(
                         modifier = Modifier
-                            .padding(top = 28.dp, start = mobileDp(32.dp, 16.dp), end = mobileDp(32.dp, 16.dp))
+                            .padding(top = 28.dp, start = mobileDp(32.dp, 16.dp), end = mobileDp(32.dp, 16.dp), bottom = mobileDp(0.dp, 96.dp))
                             .widthIn(max = 430.dp) // A phone is narrower
                             .skinPanel(RoundedCornerShape(16.dp), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                             .padding(horizontal = 16.dp, vertical = 14.dp),

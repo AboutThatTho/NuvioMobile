@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -54,6 +56,9 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
+import com.liskovsoft.youtubeapi.community.ChannelPost
+import com.liskovsoft.youtubeapi.community.ChannelTab
+import com.liskovsoft.youtubeapi.community.YouTubeCommunity
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -76,21 +81,60 @@ data class NuTubeChannel(
     val subscribers: String? = null,
     val subscribed: Boolean? = null,
     val busy: Boolean = false,
-)
+    /** "@handle", and "2.69M subscribers", "6.1K videos" in YouTube's own words. */
+    val handle: String? = null,
+    val facts: List<String> = emptyList(),
+    val about: String? = null,
+    val links: String? = null,
+    /** The wide strip over its page. */
+    val banner: String? = null,
+    val verified: Boolean = false,
+    /** Phone: the page's tabs beside Home, and the one open (null: Home). See NuTubeChannelTabs.kt. */
+    val tabs: List<ChannelTab> = emptyList(),
+    val tab: ChannelTab? = null,
+    /** Home's rows, while another tab is open. */
+    val homeRows: List<YtRow>? = null,
+    val posts: List<ChannelPost> = emptyList(),
+) {
+    /** One line: the handle, subscribers and videos, or the subscribers alone until its page has answered. */
+    val factsLine: String? get() = (listOfNotNull(handle) + facts).joinToString("  •  ").takeIf { it.isNotBlank() }
+}
+
+/** The whole 16:9 picture that a channel's strip is cut from, for a TV; the strip itself when its address has another form. */
+internal fun wideBanner(strip: String): String = strip.replace(Regex("=w\\d+-fcrop64=1,[0-9a-fA-F]+"), "=w1920-fcrop64=1,00000000ffffffff")
+
+/** So many of the channel's videos are asked for its picture and count. */
+private const val DETAILS_ASKED = 5
 
 /** Called as a channel page opens: shows its name straight away, then fills in the rest. */
 internal fun YouTubeViewModel.loadChannelDetails(channelId: String, name: String, avatar: String? = null, subscribers: String? = null) {
     _state.update { it.copy(channel = NuTubeChannel(channelId, name, avatar = avatar, subscribers = subscribers)) }
+    viewModelScope.launch {
+        val about = withContext(Dispatchers.IO) {
+            runCatching { YouTubeCommunity.about(channelId) }.onFailure { android.util.Log.w("NuTubeChannel", "no channel details", it) }.getOrNull()
+        } ?: return@launch
+        _state.update { s ->
+            val c = s.channel?.takeIf { it.id == channelId } ?: return@update s
+            s.copy(
+                channel = c.copy(
+                    handle = about.handle, facts = about.facts, about = about.description, links = about.links, banner = about.banner,
+                    verified = about.verified, tabs = about.tabs, avatar = c.avatar ?: about.avatar
+                )
+            )
+        }
+    }
     viewModelScope.launch {
         // The rows arrive first; the page may also be left before they do.
         val rows = runCatching {
             _state.first { it.channel?.id != channelId || it.rows.isNotEmpty() || (!it.loading && it.isEmpty) }
         }.getOrNull() ?: return@launch
         if (rows.channel?.id != channelId) return@launch
-        val newest = channelNewestVideo(rows) ?: return@launch
-        val videoId = newest.videoId ?: return@launch
+        // A video made with another channel can be that channel's, with its picture and count: then the next one is asked.
+        val videos = rows.rows.flatMap { it.items }.filter { it.kind == YtKind.VIDEO }.mapNotNull { it.videoId }.distinct().take(DETAILS_ASKED)
         val meta = withContext(Dispatchers.IO) {
-            runCatching { service.mediaItemService.getMetadata(videoId) }.getOrNull()
+            videos.firstNotNullOfOrNull { id ->
+                runCatching { service.mediaItemService.getMetadata(id) }.getOrNull()?.takeIf { it.channelId == null || it.channelId == channelId }
+            }
         } ?: return@launch
         _state.update { s ->
             val c = s.channel?.takeIf { it.id == channelId } ?: return@update s
@@ -175,22 +219,26 @@ private fun rememberChannelHeaderHeight(pageInsets: Dp): Dp {
  */
 @Composable
 internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp) {
-    val newest = channelNewestVideo(state) ?: return
-    val thumbnail = newest.thumbnail ?: return
+    val newest = channelNewestVideo(state)
+    val banner = state.channel?.banner?.let(::wideBanner)
+    // Its own banner, or a still of its newest video when it has none.
+    val thumbnail = newest?.thumbnail ?: banner ?: return
     val alpha by animateFloatAsState(if (shown) 1f else 0f, tween(220), label = "channelBackdrop") // theme-check: ok: an animation's debug name, never shown
     val page = NuvioTheme.colors.Background
     Box(Modifier.fillMaxWidth().height(height).behindStatusBar().graphicsLayer { this.alpha = alpha }) {
         AsyncImage(
             // The biggest still YouTube keeps; older videos may not have it, then the card's own picture.
-            model = newest.videoId?.let { "https://i.ytimg.com/vi/$it/maxresdefault.jpg" } ?: thumbnail,
+            model = banner ?: newest?.videoId?.let { "https://i.ytimg.com/vi/$it/maxresdefault.jpg" } ?: thumbnail,
             error = coil3.compose.rememberAsyncImagePainter(thumbnail),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.68f).fillMaxHeight()
+            modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (banner != null) 1f else 0.68f).fillMaxHeight()
         )
         Box(
             Modifier.fillMaxSize().background(
-                Brush.horizontalGradient(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
+                // The banner runs on under the text, darker there.
+                if (banner != null) Brush.horizontalGradient(0f to page.copy(alpha = 0.92f), 0.4f to page.copy(alpha = 0.8f), 0.62f to page.copy(alpha = 0.6f), 0.85f to page.copy(alpha = 0.1f), 1f to Color.Transparent)
+                else Brush.horizontalGradient(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
             )
         )
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to page)))
@@ -200,8 +248,8 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
 /**
  * A channel's header, the first thing in its page's list (it scrolls away with the rows, as Home's hero does):
  * its round picture, name and subscribers, the newest video's title, and the details page's buttons: Play (the
- * newest video), then round Subscribe and Pin buttons. The picture behind it is [NuTubeChannelBackdrop]. The engine
- * gives no banner or channel description, so those are left out. With big cards the picture shrinks, then the
+ * newest video), then round Subscribe and Pin buttons. The picture behind it is [NuTubeChannelBackdrop]; the
+ * channel's own words take one line, and an info button opens all of them. With big cards the picture shrinks, then the
  * newest title goes, so the first row still fits under it.
  */
 @Composable
@@ -220,6 +268,8 @@ internal fun NuTubeChannelHeader(
     val showNewest = height >= 180.dp
     // What's left of the height beside the buttons, the newest title and the gaps.
     val avatarSize = (height - if (showNewest) 116.dp else 80.dp).coerceIn(60.dp, 76.dp)
+    var reading by androidx.compose.runtime.remember(channel.id) { androidx.compose.runtime.mutableStateOf(false) }
+    if (reading) com.nuvio.tv.ui.components.SynopsisOverlay(channel.name, listOfNotNull(channel.about, channel.links).joinToString("\n\n")) { reading = false }
     val pinned = androidx.compose.runtime.remember(NuTubePinnedChannels.changes, channel.id) {
         NuTubePinnedChannels.isPinned(context, channel.id)
     }
@@ -248,18 +298,16 @@ internal fun NuTubeChannelHeader(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.spokenHeading()
                 )
-                channel.subscribers?.let {
-                    Text(
-                        stringResource(R.string.nutube_channel_subscriber_count, it),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextSecondary
-                    )
+                (channel.factsLine ?: channel.subscribers?.let { stringResource(R.string.nutube_channel_subscriber_count, it) })?.let {
+                    Text(it, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
-        if (newest != null && showNewest) {
+        val line = channel.about?.lineSequence()?.firstOrNull { it.isNotBlank() }?.trim() ?: newest?.let { stringResource(R.string.nutube_channel_newest, it.title) }
+        if (line != null && showNewest) {
             Text(
-                stringResource(R.string.nutube_channel_newest, newest.title),
+                line,
+                modifier = Modifier.fillMaxWidth(0.6f),
                 style = MaterialTheme.typography.bodyLarge,
                 color = NuvioTheme.colors.TextSecondary,
                 maxLines = 1,
@@ -290,6 +338,9 @@ internal fun NuTubeChannelHeader(
                 selected = pinned,
                 focus = if (newest == null) firstButton else null // Pin is always there
             ) { toggleChannelPin(context, channel) }
+            if (channel.about != null) ChannelIconButton(
+                Icons.Outlined.Info, stringResource(R.string.library_list_description_label), selected = false
+            ) { reading = true }
         }
     }
 }

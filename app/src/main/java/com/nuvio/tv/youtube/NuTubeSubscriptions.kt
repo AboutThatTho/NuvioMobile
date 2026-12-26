@@ -92,7 +92,7 @@ private val LIST_WIDTH = 260.dp
 private val LIST_WIDTH_SMALL = 60.dp
 
 /** A Short's card is this much of a video card's width. */
-private const val SHORT_CARD_SHARE = 0.56f
+internal const val SHORT_CARD_SHARE = 0.56f
 
 /** The channel list's "All" line. */
 private const val ALL = "all"

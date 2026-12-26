@@ -909,7 +909,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Importă de pe telefon</string>
-    <string name="sub_font_import_desc">Adaugă un font .ttf sau .otf de până la 10 MB. Fonturile importate rămân pe acest TV.</string>
+    <string name="sub_font_import_desc">Adaugă un font .ttf sau .otf de până la 10 MB. Fonturile importate rămân pe acest dispozitiv.</string>
     <string name="sub_font_import_qr">Scanează cu telefonul pentru a adăuga un font .ttf sau .otf</string>
     <string name="sub_font_missing">Fontul nu este disponibil pe acest dispozitiv. Se folosește fontul implicit.</string>
     <string name="sub_font_remove">Elimină %1$s</string>
@@ -2103,7 +2103,7 @@
     <string name="auth_qr_manual_instruction">Sau accesează %1$s și introdu</string>
     <string name="auth_qr_refresh">Generează alt cod QR</string>
     <string name="auth_qr_continue_without_account">Continuă fără cont</string>
-    <string name="auth_qr_connected">Contul tău este conectat pe acest TV.</string>
+    <string name="auth_qr_connected">Contul tău este conectat pe acest dispozitiv.</string>
     <string name="auth_qr_synced_data">Datele tale sincronizate</string>
     <string name="auth_qr_generating">Se generează QR\u2026</string>
     <string name="auth_qr_unavailable">Codul QR nu este disponibil. Reîncarcă pentru a încerca din nou.</string>
@@ -3226,14 +3226,14 @@
     <string name="youtube_continue_watching_video">"Videoclip YouTube"</string>
     <string name="player_mark_link_not_working">"Marchează ca link mort"</string>
     <string name="player_mark_dead_title">"Marchezi ca link mort?"</string>
-    <string name="player_mark_dead_message">"Acest link va fi marcat ca mort pe acest TV. Dispare din lista de surse, iar redarea automată Cea mai bună calitate îl va sări de acum. Acțiunea nu poate fi anulată pe acest TV."</string>
+    <string name="player_mark_dead_message">"Acest link va fi marcat ca mort pe acest dispozitiv. Dispare din lista de surse, iar redarea automată Cea mai bună calitate îl va sări de acum. Acțiunea nu poate fi anulată pe acest dispozitiv."</string>
     <string name="player_mark_dead_confirm">"Marchează ca mort"</string>
     <string name="dead_link_title">"Acest link nu funcționează"</string>
     <string name="dead_link_body">"Videoclipul este mult mai scurt decât ar trebui să fie titlul, deci pare un substituent. Nu va mai fi ales."</string>
     <string name="dead_link_play_next_best">"Redă următoarea potrivire"</string>
     <string name="dead_link_keep_watching">"Continuă să vizionezi"</string>
     <string name="stream_play_best">Cea mai bună sursă  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Aleasă pentru acest televizor: redă %1$s</string>
+    <string name="stream_picked_for_tv">Aleasă pentru acest dispozitiv: redă %1$s</string>
     <string name="stream_picked_speed">%1$s · internet aproximativ %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">până la 1080p</string>
     <string name="stream_picked_and">%1$s și %2$s</string>

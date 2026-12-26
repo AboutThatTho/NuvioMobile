@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Przewodnik, jego rząd na ekranie głównym i cała reszta telewizji na żywo są wyłączone. Włącza się i wyłącza w Ustawienia → Pasek boczny."</string>
     <string name="iptv_settings_turn_on">"Włącz"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Przywrócić wcześniejszą kopię?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Konfiguracja tego telewizora zostanie zastąpiona kopią zapisaną przed ostatnim zapisem."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Konfiguracja tego urządzenia zostanie zastąpiona kopią zapisaną przed ostatnim zapisem."</string>
     <string name="iptv_settings_restore">"Przywróć"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Usunąć zapisaną konfigurację?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Zapisana kopia zostanie usunięta, a ten telewizor przestanie synchronizować. Ten telewizor zachowa własną konfigurację."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Zapisana kopia zostanie usunięta, a to urządzenie przestanie synchronizować. To urządzenie zachowa własną konfigurację."</string>
     <string name="iptv_settings_disconnect_google_drive">"Odłączyć Dysk Google?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Ten telewizor przestanie synchronizować. Kopia pozostanie na Dysku Google."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"To urządzenie przestanie synchronizować. Kopia pozostanie na Dysku Google."</string>
     <string name="iptv_settings_disconnect">"Odłącz"</string>
     <string name="iptv_settings_playlists_guides">"Playlisty i przewodniki"</string>
     <string name="iptv_settings_playlists">"Playlisty"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"Konto"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Konto Google, na którym zapisana jest konfiguracja telewizji na żywo"</string>
     <string name="iptv_settings_connected">"Połączono"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Zatrzymaj synchronizację na tym telewizorze (kopia zostaje na Dysku)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Zatrzymaj synchronizację na tym urządzeniu (kopia zostaje na Dysku)"</string>
     <string name="iptv_settings_setup_sync">"Synchronizacja konfiguracji"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Twoje playlisty (z loginami), przewodniki, ulubione, wybory w Sporcie i Kalendarzu oraz ustawienia telewizji na żywo są zapisywane i takie same na każdym urządzeniu, na którym się zalogujesz. Po włączeniu wybierasz, co ma być uwzględnione."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Zapisz konfigurację tego telewizora i utrzymuj wszystkie urządzenia takie same"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Zapisz konfigurację tego urządzenia i utrzymuj wszystkie urządzenia takie same"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Utrzymuje te same playlisty i ustawienia na każdym urządzeniu, na którym się zalogujesz."</string>
     <string name="iptv_settings_what_to_sync">"Co synchronizować"</string>
     <string name="iptv_settings_sync_now">"Synchronizuj teraz"</string>
@@ -754,6 +754,7 @@
     <string name="iptv_side_menu_menu_features">"Pasek boczny"</string>
     <string name="phone_same_menu">"Synchronizuj pasek boczny z TV"</string>
     <string name="phone_same_menu_on">"To urządzenie i telewizor mają te same strony, kolejność i stronę startową."</string>
+    <string name="phone_last_profile_sub">Pomija wybór profilu i otwiera ostatni profil używany na tym urządzeniu. Telewizor zachowuje własne ustawienie.</string>
     <string name="phone_same_menu_off">"To urządzenie ma własne strony, kolejność i stronę startową."</string>
     <string name="phone_own_menu_bar">"Pierwsze cztery strony tworzą pasek na dole."</string>
     <string name="phone_menu_about">"Strony w aplikacji, ich kolejność i strona, na której się otwiera. Wyłączona strona jest wyłączona wszędzie."</string>
@@ -987,7 +988,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Zapisz moje ustawienia"</string>
     <string name="iptv_settings_setup_sync_not_now">"Nie teraz"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Masz zapisane ustawienia Live TV"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Ten telewizor ma też własne ustawienia. Połączenie zachowuje playlisty i przewodniki z obu. Użycie zapisanych ustawień zastępuje to, co jest na tym telewizorze."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"To urządzenie ma też własne ustawienia. Połączenie zachowuje playlisty i przewodniki z obu. Użycie zapisanych ustawień zastępuje to, co jest na tym urządzeniu."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Połącz oba"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Użyj zapisanych ustawień"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1019,4 +1020,6 @@
     <string name="iptv_settings_sports_only">Tylko w centrum sportu</string>
     <string name="iptv_settings_sports_only_value">Tylko w centrum sportu: %1$s</string>
     <string name="iptv_settings_sports_only_help">Ukryj te kanały w TV na żywo. Centrum sportu nadal może je znaleźć i odtworzyć.</string>
+    <string name="iptv_settings_use_https">Użyj HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Włącz, jeśli adres Twojego dostawcy zaczyna się od https://</string>
 </resources>

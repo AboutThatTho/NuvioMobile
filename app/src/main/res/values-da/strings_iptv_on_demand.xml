@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Downloadmappe</string>
     <string name="iptv_od_dl_folder_hint">Vælg, hvor nye film og afsnit skal gemmes.</string>
     <string name="iptv_od_choose_folder">Vælg mappe</string>
-    <string name="iptv_od_use_browse">Brug Gennemse drev på dette tv.</string>
-    <string name="iptv_od_no_picker">Dette tv har ingen mappevælger.</string>
+    <string name="iptv_od_use_browse">Brug Gennemse drev på denne enhed.</string>
+    <string name="iptv_od_no_picker">Denne enhed har ingen mappevælger.</string>
     <string name="iptv_od_browse_drives">Gennemse drev</string>
     <string name="iptv_od_browse_drives_hint">Intern lagerplads, SD-kort eller USB-drev</string>
-    <string name="iptv_od_no_file_settings">Dette tv åbnede ikke indstillingerne for filadgang.</string>
+    <string name="iptv_od_no_file_settings">Denne enhed åbnede ikke indstillingerne for filadgang.</string>
     <string name="iptv_od_err_choose_episode">Vælg et afsnit at downloade.</string>
     <string name="iptv_od_err_episode_playlist">Vælg et afsnit fra denne playliste.</string>
     <string name="iptv_od_err_choose_folder">Vælg først en downloadmappe.</string>

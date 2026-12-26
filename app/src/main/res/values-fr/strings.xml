@@ -934,7 +934,7 @@
     <string name="sub_font_serif">Avec empattement</string>
     <string name="sub_font_mono">Chasse fixe</string>
     <string name="sub_font_import">Importer depuis le téléphone</string>
-    <string name="sub_font_import_desc">Ajoutez une police .ttf ou .otf jusqu’à 10 Mo. Les polices importées restent sur cette TV.</string>
+    <string name="sub_font_import_desc">Ajoutez une police .ttf ou .otf jusqu’à 10 Mo. Les polices importées restent sur cet appareil.</string>
     <string name="sub_font_import_qr">Scannez avec votre téléphone pour ajouter une police .ttf ou .otf.</string>
     <string name="sub_font_missing">Police indisponible sur cet appareil. Utilisation de la police par défaut.</string>
     <string name="sub_font_remove">Retirer %1$s</string>
@@ -2163,7 +2163,7 @@
     <string name="auth_qr_manual_instruction">Ou rendez-vous sur %1$s et saisissez</string>
     <string name="auth_qr_refresh">Actualiser le code QR</string>
     <string name="auth_qr_continue_without_account">Continuer sans compte</string>
-    <string name="auth_qr_connected">Votre compte est connecté sur cette TV.</string>
+    <string name="auth_qr_connected">Votre compte est connecté sur cet appareil.</string>
     <string name="auth_qr_synced_data">Vos données synchronisées</string>
     <string name="auth_qr_generating">Génération du code QR…</string>
     <string name="auth_qr_unavailable">Code QR indisponible. Actualisez pour réessayer.</string>
@@ -3232,14 +3232,14 @@
     <string name="debrid_stream_min_quality_title">"Qualité minimale"</string>
     <string name="player_mark_link_not_working">"Signaler comme lien mort"</string>
     <string name="player_mark_dead_title">"Signaler comme lien mort ?"</string>
-    <string name="player_mark_dead_message">"Ce lien sera marqué comme mort sur ce téléviseur. Il quitte la liste des sources, et la lecture auto en meilleure qualité l’ignorera désormais. Impossible d’annuler sur ce téléviseur."</string>
+    <string name="player_mark_dead_message">"Ce lien sera marqué comme mort sur cet appareil. Il quitte la liste des sources, et la lecture auto en meilleure qualité l’ignorera désormais. Impossible d’annuler sur cet appareil."</string>
     <string name="player_mark_dead_confirm">"Marquer comme mort"</string>
     <string name="dead_link_title">"Ce lien ne fonctionne pas"</string>
     <string name="dead_link_body">"Cette vidéo est bien plus courte qu’elle ne devrait l’être : il s’agit sans doute d’une vidéo de remplacement. Elle ne sera plus choisie."</string>
     <string name="dead_link_play_next_best">"Lire le choix suivant"</string>
     <string name="dead_link_keep_watching">"Continuer à regarder"</string>
     <string name="stream_play_best">Meilleure source  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Choisi pour ce téléviseur : lit %1$s</string>
+    <string name="stream_picked_for_tv">Choisi pour cet appareil : lit %1$s</string>
     <string name="stream_picked_speed">%1$s · internet environ %2$s Mbit/s</string>
     <string name="stream_picked_up_to_1080p">jusqu\'à 1080p</string>
     <string name="stream_picked_and">%1$s et %2$s</string>

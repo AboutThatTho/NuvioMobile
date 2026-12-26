@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Dosar de descărcare</string>
     <string name="iptv_od_dl_folder_hint">Alege unde se salvează filmele și episoadele noi.</string>
     <string name="iptv_od_choose_folder">Alege dosarul</string>
-    <string name="iptv_od_use_browse">Folosește Răsfoiește unitățile pe acest televizor.</string>
-    <string name="iptv_od_no_picker">Acest televizor nu oferă un selector de dosare.</string>
+    <string name="iptv_od_use_browse">Folosește Răsfoiește unitățile pe acest dispozitiv.</string>
+    <string name="iptv_od_no_picker">Acest dispozitiv nu oferă un selector de dosare.</string>
     <string name="iptv_od_browse_drives">Răsfoiește unitățile</string>
     <string name="iptv_od_browse_drives_hint">Memorie internă, card SD sau unitate USB</string>
-    <string name="iptv_od_no_file_settings">Acest televizor nu a deschis setările de acces la fișiere.</string>
+    <string name="iptv_od_no_file_settings">Acest dispozitiv nu a deschis setările de acces la fișiere.</string>
     <string name="iptv_od_err_choose_episode">Alege un episod de descărcat.</string>
     <string name="iptv_od_err_episode_playlist">Alege un episod din acest playlist.</string>
     <string name="iptv_od_err_choose_folder">Alege mai întâi un dosar de descărcare.</string>

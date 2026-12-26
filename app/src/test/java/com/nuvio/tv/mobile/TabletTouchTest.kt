@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -296,5 +298,33 @@ class TabletTouchTest {
         drag(Offset(700f, 200f), Offset(700f, 20f))
         assertTrue("scrolled from the hero", at("Continue Watching").y < title.y - 100f)
         picture("home-scrolled")
+    }
+
+    /** A source card and the like: a TV card with no touch of its own. */
+    @Test
+    fun `a tap that slides a little or is slow to lift still counts, a drag or a resting thumb doesn't`() {
+        var clicks = 0
+        var holds = 0
+        show {
+            androidx.compose.foundation.layout.Column {
+                androidx.tv.material3.Card(onClick = { clicks++ }, modifier = Modifier.padding(20.dp).size(400.dp, 200.dp)) {}
+                androidx.tv.material3.Card(onClick = { clicks++ }, onLongClick = { holds++ }, modifier = Modifier.padding(20.dp).size(400.dp, 200.dp)) {}
+            }
+        }
+        fun press(from: Offset, to: Offset, ms: Long) { window().performTouchInput { down(from); moveTo(to, ms / 2); advanceEventTime(ms / 2); up() }; settle() }
+        val plain = Offset(200f, 120f)
+        press(plain, plain, 100)
+        assertEquals("still", 1, clicks)
+        press(plain, plain + Offset(15f, 3f), 150)
+        assertEquals("slid a little", 2, clicks)
+        press(plain, plain, 700)
+        assertEquals("slow", 3, clicks)
+        press(plain, plain + Offset(120f, 0f), 200)
+        assertEquals("a drag", 3, clicks)
+        press(plain, plain, 3_000)
+        assertEquals("a thumb at rest", 3, clicks)
+        press(Offset(200f, 360f), Offset(200f, 360f), 900)
+        assertEquals("holding a card with a hold action isn't a tap", 3, clicks)
+        assertEquals(1, holds)
     }
 }

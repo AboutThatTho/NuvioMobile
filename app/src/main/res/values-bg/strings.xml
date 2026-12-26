@@ -1965,7 +1965,7 @@
     <string name="auth_qr_manual_instruction">Или отидете на %1$s и въведете</string>
     <string name="auth_qr_refresh">Обновяване на QR код</string>
     <string name="auth_qr_continue_without_account">Продължи без акаунт</string>
-    <string name="auth_qr_connected">Вашият акаунт е свързан с този телевизор.</string>
+    <string name="auth_qr_connected">Вашият акаунт е свързан с това устройство.</string>
     <string name="auth_qr_synced_data">Вашите синхронизирани данни</string>
     <string name="auth_qr_generating">Генериране на QR\u2026</string>
     <string name="auth_qr_unavailable">QR кодът не е наличен. Опреснете, за да опитате отново.</string>
@@ -3013,7 +3013,7 @@
     <string name="sub_font_serif">"Със серифи"</string>
     <string name="sub_font_mono">"Равноширок"</string>
     <string name="sub_font_import">"Импортиране от телефона"</string>
-    <string name="sub_font_import_desc">"Добавете шрифт .ttf или .otf до 10 MB. Импортираните шрифтове остават на този телевизор."</string>
+    <string name="sub_font_import_desc">"Добавете шрифт .ttf или .otf до 10 MB. Импортираните шрифтове остават на това устройство."</string>
     <string name="sub_font_import_qr">"Сканирайте с телефона, за да добавите шрифт .ttf или .otf"</string>
     <string name="sub_font_missing">"Шрифтът не е наличен на това устройство. Използва се шрифтът по подразбиране."</string>
     <string name="sub_font_remove">"Премахване на %1$s"</string>
@@ -3232,14 +3232,14 @@
     <string name="debrid_stream_min_quality_title">"Минимално качество"</string>
     <string name="player_mark_link_not_working">"Отбелязване като мъртва връзка"</string>
     <string name="player_mark_dead_title">"Отбелязване като мъртва връзка?"</string>
-    <string name="player_mark_dead_message">"Връзката ще бъде отбелязана като мъртва на този телевизор. Изчезва от списъка с източници и автоматичното пускане на най-доброто качество вече ще я прескача. Това не може да се отмени на този телевизор."</string>
+    <string name="player_mark_dead_message">"Връзката ще бъде отбелязана като мъртва на това устройство. Изчезва от списъка с източници и автоматичното пускане на най-доброто качество вече ще я прескача. Това не може да се отмени на това устройство."</string>
     <string name="player_mark_dead_confirm">"Отбелязване"</string>
     <string name="dead_link_title">"Тази връзка не работи"</string>
     <string name="dead_link_body">"Видеото е много по-кратко, отколкото трябва да е заглавието, така че изглежда като заместител. Няма да се избира отново."</string>
     <string name="dead_link_play_next_best">"Следващото най-добро"</string>
     <string name="dead_link_keep_watching">"Гледай още"</string>
     <string name="stream_play_best">Най-добър източник  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Избрано за този телевизор: възпроизвежда %1$s</string>
+    <string name="stream_picked_for_tv">Избрано за това устройство: възпроизвежда %1$s</string>
     <string name="stream_picked_speed">%1$s · интернет около %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">до 1080p</string>
     <string name="stream_picked_and">%1$s и %2$s</string>

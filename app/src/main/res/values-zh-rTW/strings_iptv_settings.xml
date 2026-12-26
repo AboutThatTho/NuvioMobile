@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"節目指南、主頁上的行以及 Live TV 的所有功能都已關閉。可在 設定 → 側邊欄 中開啟或關閉。"</string>
     <string name="iptv_settings_turn_on">"開啟"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"恢復之前的副本？"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"這臺電視的設定將被替換為上次儲存之前的副本。"</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"此裝置的設定將被替換為上次儲存之前的副本。"</string>
     <string name="iptv_settings_restore">"恢復"</string>
     <string name="iptv_settings_delete_the_saved_setup">"刪除已儲存的設定？"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"已儲存的副本將被刪除，這臺電視停止同步。這臺電視保留自己的設定。"</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"已儲存的副本將被刪除，此裝置停止同步。此裝置保留自己的設定。"</string>
     <string name="iptv_settings_disconnect_google_drive">"斷開 Google Drive？"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"這臺電視將停止同步。你的備份仍保留在 Google Drive 中。"</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"此裝置將停止同步。你的備份仍保留在 Google Drive 中。"</string>
     <string name="iptv_settings_disconnect">"斷開"</string>
     <string name="iptv_settings_playlists_guides">"播放清單和節目指南"</string>
     <string name="iptv_settings_playlists">"播放清單"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"賬戶"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"儲存 Nuvio 設定的 Google 賬戶"</string>
     <string name="iptv_settings_connected">"已連線"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"在這臺電視上停止同步（備份保留在 Drive 中）"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"在此裝置上停止同步（備份保留在 Drive 中）"</string>
     <string name="iptv_settings_setup_sync">"設定同步"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"你的播放清單（包括登入資訊）、節目指南、收藏、體育和日曆選擇以及 Live TV 設定都會儲存，並在你登入的每臺裝置上保持一致。開啟後可以選擇包含哪些內容。"</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"儲存這臺電視的設定，並讓所有裝置保持一致"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"儲存此裝置的設定，並讓所有裝置保持一致"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"讓你登入的每臺裝置上的播放清單和設定保持一致。"</string>
     <string name="iptv_settings_what_to_sync">"同步內容"</string>
     <string name="iptv_settings_sync_now">"立即同步"</string>
@@ -751,6 +751,7 @@
     <string name="iptv_side_menu_menu_features">"側邊欄"</string>
     <string name="phone_same_menu">"與電視同步側邊欄"</string>
     <string name="phone_same_menu_on">"此裝置與電視使用相同的頁面、順序和啟動頁面。"</string>
+    <string name="phone_last_profile_sub">略過選擇個人檔案，直接開啟此裝置上次使用的個人檔案。電視會保留自己的選擇。</string>
     <string name="phone_same_menu_off">"此裝置有自己的頁面、順序和啟動頁面。"</string>
     <string name="phone_own_menu_bar">"前四個頁面會顯示在底部列。"</string>
     <string name="phone_menu_about">"應用程式中的頁面、其順序，以及開啟時顯示的頁面。關閉的頁面在任何地方都不會顯示。"</string>
@@ -984,7 +985,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">儲存我的設定</string>
     <string name="iptv_settings_setup_sync_not_now">暫不</string>
     <string name="iptv_settings_setup_sync_saved_title">你有一個已儲存的 Live TV 設定</string>
-    <string name="iptv_settings_setup_sync_saved_body">本電視也有自己的設定。“合併”會保留兩邊的播放清單和節目單。“使用已儲存的設定”會替換本電視上的設定。</string>
+    <string name="iptv_settings_setup_sync_saved_body">此裝置也有自己的設定。“合併”會保留兩邊的播放清單和節目單。“使用已儲存的設定”會替換此裝置上的設定。</string>
     <string name="iptv_settings_setup_sync_combine_both">合併兩者</string>
     <string name="iptv_settings_setup_sync_use_saved">使用已儲存的設定</string>
     <string name="iptv_sharing_copy_summary">%1$s。%2$s</string>
@@ -1016,4 +1017,6 @@
     <string name="iptv_settings_sports_only">僅限體育中心</string>
     <string name="iptv_settings_sports_only_value">僅限體育中心：%1$s</string>
     <string name="iptv_settings_sports_only_help">在電視直播中隱藏這些頻道。體育中心仍可找到並播放它們。</string>
+    <string name="iptv_settings_use_https">使用 HTTPS</string>
+    <string name="iptv_settings_use_https_sub">如果供應商的網址以 https:// 開頭，請開啟</string>
 </resources>

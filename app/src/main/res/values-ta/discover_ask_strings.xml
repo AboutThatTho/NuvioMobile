@@ -46,7 +46,7 @@
     <string name="discover_ai_groq_line">மிக வேகம், தொடங்க இலவசம், தேர்வுகள் சற்று சுமார்</string>
     <string name="discover_ai_chatgpt_line">GPT. பயன்பாட்டுக்குக் கட்டணம், மிக மலிவு, சிறந்த தேர்வுகள்</string>
     <string name="discover_ai_claude_line">Anthropic. பயன்பாட்டுக்குக் கட்டணம்</string>
-    <string name="discover_ai_stored_lead">Discover உங்கள் சொந்த விசையைப் பயன்படுத்தும். அது இந்தப் பெட்டியில் குறியாக்கத்துடன் இருக்கும்; கணக்குடன் ஒத்திசையாது.</string>
+    <string name="discover_ai_stored_lead">Discover உங்கள் சொந்த விசையைப் பயன்படுத்தும். அது இந்த சாதனத்தில் குறியாக்கத்துடன் இருக்கும்; கணக்குடன் ஒத்திசையாது.</string>
     <string name="discover_ai_add_title">உங்கள் %1$s விசையைச் சேர் அல்லது மாற்று</string>
     <string name="discover_ai_step_1">இதை ஃபோனால் ஸ்கேன் செய்யவும்</string>
     <string name="discover_ai_step_2">விசையைப் பெற இணைப்பைப் பின்தொடரவும்</string>

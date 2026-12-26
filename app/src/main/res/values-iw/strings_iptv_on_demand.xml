@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">תיקיית הורדות</string>
     <string name="iptv_od_dl_folder_hint">בחרו היכן לשמור סרטים ופרקים חדשים.</string>
     <string name="iptv_od_choose_folder">בחירת תיקייה</string>
-    <string name="iptv_od_use_browse">השתמשו ב\"עיון בכוננים\" בטלוויזיה הזו.</string>
-    <string name="iptv_od_no_picker">בטלוויזיה הזו אין בורר תיקיות.</string>
+    <string name="iptv_od_use_browse">השתמשו ב\"עיון בכוננים\" במכשיר הזה.</string>
+    <string name="iptv_od_no_picker">במכשיר הזה אין בורר תיקיות.</string>
     <string name="iptv_od_browse_drives">עיון בכוננים</string>
     <string name="iptv_od_browse_drives_hint">אחסון פנימי, כרטיס SD או כונן USB</string>
-    <string name="iptv_od_no_file_settings">הטלוויזיה הזו לא פתחה את הגדרות הגישה לקבצים.</string>
+    <string name="iptv_od_no_file_settings">המכשיר הזה לא פתח את הגדרות הגישה לקבצים.</string>
     <string name="iptv_od_err_choose_episode">בחרו פרק להורדה.</string>
     <string name="iptv_od_err_episode_playlist">בחרו פרק מהפלייליסט הזה.</string>
     <string name="iptv_od_err_choose_folder">בחרו קודם תיקיית הורדות.</string>

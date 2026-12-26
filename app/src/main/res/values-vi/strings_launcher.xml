@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"Phía sau Trang chủ khi chọn ứng dụng: ánh sáng mờ theo màu chủ đề."</string>
     <string name="launcher_settings_background_artwork_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của chính ứng dụng đó, làm mờ."</string>
     <string name="launcher_settings_background_custom_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của riêng bạn."</string>
+    <string name="launcher_settings_background_none_desc">"Phía sau Trang chủ khi chọn ứng dụng: chỉ nền trơn."</string>
     <string name="launcher_settings_wallpaper_desc">"Hình từ bộ nhớ của TV hoặc ổ USB."</string>
     <string name="launcher_settings_icon_pack_desc">"Biểu tượng từ ứng dụng gói biểu tượng, cho mọi ứng dụng. Giữ OK trên một ứng dụng để chỉ đổi biểu tượng của nó."</string>
     <string name="launcher_settings_now_playing_card_desc">"Nội dung đang phát, kèm phát/tạm dừng và tiếp theo, ở thanh trên cùng của Trang chủ cạnh Thông báo."</string>
@@ -409,11 +410,11 @@
     <string name="preflight_item_pairing">Ghép nối điện thoại</string>
     <string name="preflight_pairing_body">Vào %1$s → Tùy chọn cho nhà phát triển → Gỡ lỗi không dây và chọn Ghép nối thiết bị bằng mã ghép nối. Để mã trên màn hình và nhập trên điện thoại.</string>
     <string name="setup_sync_title">Đồng bộ thiết lập</string>
-    <string name="setup_sync_working">Đang đưa thiết lập sang TV này…</string>
+    <string name="setup_sync_working">Đang đưa thiết lập sang thiết bị này…</string>
     <string name="setup_sync_background">Tiếp tục trong khi đồng bộ</string>
     <string name="setup_sync_done">Thiết lập của bạn đã có</string>
     <string name="setup_sync_not_done">Thiết lập chưa được đồng bộ</string>
-    <string name="setup_sync_not_done_body">Không xác nhận được thiết lập đã đến TV này. Kiểm tra kết nối internet của TV rồi thử lại.</string>
+    <string name="setup_sync_not_done_body">Không xác nhận được thiết lập đã đến thiết bị này. Kiểm tra kết nối internet của thiết bị rồi thử lại.</string>
     <string name="setup_sync_retry">Thử lại</string>
     <string name="setup_sync_later">Để sau</string>
     <string name="preflight_ready_body_paired">Điện thoại đang hoàn tất thiết lập.</string>
@@ -475,7 +476,7 @@
     <string name="camera_add">Thêm</string>
     <string name="camera_added">Đã thêm</string>
     <string name="cameras_searching">Đang tìm trên mạng…</string>
-    <string name="cameras_none_found">Không camera nào trả lời. Kiểm tra camera cùng mạng với TV và ONVIF đã bật trong ứng dụng camera, rồi tìm lại.</string>
+    <string name="cameras_none_found">Không camera nào trả lời. Kiểm tra camera cùng mạng với thiết bị và ONVIF đã bật trong ứng dụng camera, rồi tìm lại.</string>
     <string name="cameras_search_again">Tìm lại</string>
     <string name="camera_login_sub">Tên và mật khẩu đặt trong ứng dụng camera.</string>
     <string name="camera_user">Tên người dùng</string>
@@ -484,13 +485,13 @@
     <string name="camera_no_stream">Camera trả lời nhưng không có video. Kiểm tra ONVIF và RTSP đã bật trong ứng dụng của camera.</string>
     <string name="camera_checking">Đang kiểm tra…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Trong Home Assistant, tạo mã truy cập dài hạn: hồ sơ của bạn, Bảo mật, Tạo mã. Mã được giữ trên TV này.</string>
+    <string name="home_assistant_sub">Trong Home Assistant, tạo mã truy cập dài hạn: hồ sơ của bạn, Bảo mật, Tạo mã. Mã được giữ trên thiết bị này.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Mã truy cập</string>
     <string name="home_assistant_connect">Kết nối</string>
     <string name="home_assistant_change">Đổi địa chỉ hoặc mã</string>
     <string name="home_assistant_wrong_token">Home Assistant không chấp nhận mã đó.</string>
-    <string name="home_assistant_no_answer">Home Assistant không phản hồi. Kiểm tra địa chỉ và TV có cùng mạng không.</string>
+    <string name="home_assistant_no_answer">Home Assistant không phản hồi. Kiểm tra địa chỉ và thiết bị có cùng mạng không.</string>
     <string name="home_assistant_no_cameras">Home Assistant chưa có camera nào.</string>
     <string name="cameras_done">Xong</string>
     <string name="camera_phone_title">Thêm camera từ điện thoại</string>

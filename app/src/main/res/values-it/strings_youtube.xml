@@ -58,6 +58,15 @@
     <string name="nutube_add_to_playlist">Aggiungi alla playlist</string>
     <string name="nutube_block_channel">Blocca questo canale</string>
     <string name="nutube_not_interested">Non interessato</string>
+    <string name="nutube_remove_from_history">Rimuovi dalla cronologia visualizzazioni</string>
+    <string name="nutube_history_not_removed">YouTube non lo ha rimosso. Riprova tra un momento.</string>
+    <string name="nutube_when_it_ends">Quando finisce</string>
+    <string name="nutube_you">Tu</string>
+    <string name="nutube_watch_later">Guarda più tardi</string>
+    <string name="nutube_liked_videos">Video piaciuti</string>
+    <string name="nutube_new_videos">Nuovi video</string>
+    <string name="nutube_phone_previews">Anteprima durante lo scorrimento</string>
+    <string name="nutube_phone_previews_sub">Il video visibile viene riprodotto senza audio. Mai con i dati mobili.</string>
     <string name="nutube_see_all">Vedi tutto</string>
     <string name="nutube_resume">Riprendi</string>
     <string name="nutube_channel_tag">CANALE</string>
@@ -193,13 +202,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Collega un account YouTube per iscrizioni, playlist e cronologia. Musica usa lo stesso account."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Approva l\'accesso sul telefono o computer per finire"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Scollega questo account solo su questa TV"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Scollega questo account solo su questo dispositivo"</string>
     <string name="nutube_settings_thumbnail_previews">"Anteprima all\'evidenziazione"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Sulla scheda su cui ti fermi parte una breve clip"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Sottotitoli attivi per impostazione predefinita"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Attiva i sottotitoli nella tua lingua quando un video li ha"</string>
     <string name="nutube_settings_content_region">"Paese dei video"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Imposta il paese delle schede Notizie e In diretta. Automatico usa la regione di questa TV."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Imposta il paese delle schede Notizie e In diretta. Automatico usa la regione di questo dispositivo."</string>
     <string name="nutube_settings_autoplay_next_video">"Continua a riprodurre"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Alla fine di un video passa al successivo (o a uno suggerito)"</string>
     <string name="nutube_settings_device_compatibility">"Compatibilità di riproduzione"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_settings_in_use">"In uso"</string>
     <string name="nutube_compat_off">"Off"</string>
     <string name="nutube_label_background_audio">Riproduci audio in background</string>
+    <string name="nutube_more_replies">Altre risposte</string>
+    <string name="nutube_hide_replies">Nascondi risposte</string>
+    <string name="nutube_comment_reply">Rispondi</string>
+    <string name="nutube_comment_replying">Risposta a %1$s</string>
+    <string name="nutube_comment_write">Commenta…</string>
+    <string name="nutube_comment_send">Pubblica</string>
+    <string name="nutube_comment_copy">Copia testo</string>
+    <string name="nutube_comment_posted">Commento pubblicato.</string>
+    <string name="nutube_comment_post_failed">YouTube non ha confermato il commento. Riprova.</string>
+    <string name="nutube_tab_posts">Post</string>
+    <string name="nutube_channel_verified">Verificato</string>
 </resources>

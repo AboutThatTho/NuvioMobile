@@ -31,6 +31,7 @@ internal fun YouTubeItemMenuDialog(
     onTogglePinned: () -> Unit,
     onDeletePlaylist: () -> Unit,
     onNotInterested: () -> Unit,
+    onRemoveFromHistory: () -> Unit,
     onBlockChannel: () -> Unit,
     onRemoveFromPlaylist: () -> Unit,
     onDownload: () -> Unit,
@@ -102,6 +103,10 @@ internal fun YouTubeItemMenuDialog(
                 // Fork: every row a video's menu will have is there from the start, waiting ("…") until its lookup
                 // answers, so rows don't pop in and push the others about.
                 val waiting = "…" // theme-check: ok: a symbol, not text
+                if (menu.saving) {
+                    SavePlaylists(menu, waiting, onTogglePlaylist) { creatingPlaylist = true }
+                    return@NuvioMenuDialog
+                }
                 if (isVideo) NuvioMenuRow(
                     stringResource(R.string.nutube_open_channel),
                     onClick = onOpenChannel,
@@ -161,7 +166,9 @@ internal fun YouTubeItemMenuDialog(
                 if (isVideo && menu.playlistId != null && menu.signedIn) {
                     NuvioMenuRow(stringResource(R.string.nutube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
                 }
-                if (isVideo) {
+                if (isVideo && menu.onHistory) {
+                    NuvioMenuRow(stringResource(R.string.nutube_remove_from_history), onClick = onRemoveFromHistory, enabled = !menu.busy)
+                } else if (isVideo) {
                     NuvioMenuRow(stringResource(R.string.nutube_not_interested), onClick = onNotInterested, enabled = !menu.busy)
                 }
                 if (rowTitle != null) {
@@ -174,4 +181,15 @@ internal fun YouTubeItemMenuDialog(
             }
         }
     }
+}
+
+/** Save under a video: your playlists, ticked where it is in one, and a new one. */
+@Composable
+private fun SavePlaylists(menu: YtItemMenu, waiting: String, onToggle: (YtPlaylistRow) -> Unit, onNew: () -> Unit) {
+    val playlists = menu.playlists
+    if (playlists == null) NuvioMenuRow(stringResource(R.string.nutube_add_to_playlist), onClick = {}, enabled = false, value = waiting)
+    playlists?.forEach { row ->
+        NuvioMenuRow(row.title, onClick = { onToggle(row) }, value = if (row.contains) "✓" else null, enabled = !menu.busy)
+    }
+    NuvioMenuRow(stringResource(R.string.nutube_new_playlist), onClick = onNew, enabled = !menu.busy)
 }

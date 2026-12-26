@@ -408,6 +408,8 @@ internal fun MuiLiveTvScreen(
     val pageSidebarOpen = com.nuvio.tv.LocalSidebarExpanded.current
     BackHandler(enabled = !full && !pageSidebarOpen && settings.showInSidebar) { openSidebar() }
 
+    // A phone turned upright: out of full screen, and the upright page has the channel over its list (PhoneTurn.kt).
+    com.nuvio.tv.mobile.PhoneHeldEffect(full && settings.showPreview && playing != null && vm.catchup.collectAsStateWithLifecycle().value?.recordingId == null && !com.nuvio.tv.livetv.sports.SportsLaunch.isWatchingFromSports) { if (!it) exitFull(true) }
     // Use the fullscreen exit path when Android delivers Back through the dispatcher instead of the player.
     BackHandler(enabled = full) { exitFull(true) }
 

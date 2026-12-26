@@ -29,7 +29,7 @@
     <string name="iptv_recorder_already_set">"\"%1$s\" is already set to record"</string>
     <string name="iptv_recorder_series_new">"Recording new episodes of \"%1$s\" on %2$s"</string>
     <string name="iptv_recorder_series_every">"Recording every \"%1$s\" on %2$s"</string>
-    <string name="iptv_recorder_missed_off">"\"%1$s\" was missed (the box was off or asleep)"</string>
+    <string name="iptv_recorder_missed_off">"\"%1$s\" was missed (the device was off or asleep)"</string>
     <string name="iptv_recorder_missed">"\"%1$s\" was missed"</string>
     <string name="iptv_recorder_lost_portal">"\"%1$s\" couldn\'t be saved: its portal identity changed"</string>
     <string name="iptv_recorder_lost_archive">"\"%1$s\" couldn\'t be saved: its portal archive identifier is unavailable"</string>
@@ -66,7 +66,7 @@
     <string name="iptv_problem_dropped">The connection dropped (%1$s)</string>
     <string name="iptv_problem_carried_on">%1$s; it carried on from where it got to</string>
     <string name="iptv_problem_reconnected">%1$s; it reconnected where it could</string>
-    <string name="iptv_problem_other_channel">%1$s while this box was playing another channel from the same provider (many accounts allow only one connection at a time)</string>
+    <string name="iptv_problem_other_channel">%1$s while this device was playing another channel from the same provider (many accounts allow only one connection at a time)</string>
     <string name="iptv_problem_archive_short">The portal archive download ended before the whole program was saved.</string>
     <string name="iptv_problem_unreadable">This channel\'s stream couldn\'t be read</string>
     <string name="iptv_problem_encrypted">This channel is encrypted and can\'t be recorded</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="player_error_decoder_message">"Цей телевізор не зміг відтворити відео. Спробуйте інше джерело або перейдіть на MPV."</string>
+    <string name="player_error_decoder_message">"Цей пристрій не зміг відтворити відео. Спробуйте інше джерело або перейдіть на MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Показувати в профілях"</string>
     <string name="iptv_settings_show_on_profiles_value">"Показувати в профілях: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Усі"</string>
@@ -8,22 +8,22 @@
     <string name="iptv_settings_show_on_profiles_description">"Профілі, вимкнені тут, не отримують каналів, On Demand і Sports з %1$s. Сам плейлист лишається для всіх"</string>
     <string name="iptv_backup_file">"Файл резервної копії"</string>
     <string name="iptv_backup_file_summary">"Збережіть налаштування у файл або відновіть їх"</string>
-    <string name="iptv_backup_file_description">"Копія ваших налаштувань Live TV в одному файлі .nptv: плейлисти з логінами, телегіди, обране, групи, Sports і налаштування. Зручно без Setup Sync або щоб мати власну копію."</string>
+    <string name="iptv_backup_file_description">Файл .nptv містить плейлисти та їхні дані для входу, програми передач, обране, групи й профілі VPN, а також налаштування лаунчера, Live TV, Sports, «Навігатора», Music, nuTube і відтворення. Входи в Music і nuTube, історія та завантаження залишаються на цьому пристрої.</string>
     <string name="iptv_backup_with_phone">"Копія або відновлення через телефон"</string>
     <string name="iptv_backup_with_phone_description">"Відскануйте код, щоб зберегти файл на телефоні або надіслати його назад"</string>
-    <string name="iptv_backup_save_on_tv">"Зберегти копію на цьому телевізорі"</string>
+    <string name="iptv_backup_save_on_tv">"Зберегти копію на цьому пристрої"</string>
     <string name="iptv_backup_save_on_tv_description">"Зберігається в Завантаження › Nuvio Launcher"</string>
-    <string name="iptv_backup_restore_on_tv">"Відновити з цього телевізора"</string>
-    <string name="iptv_backup_restore_on_tv_description">"Копії на цьому телевізорі, спершу нові"</string>
-    <string name="iptv_backup_none_on_tv">"На цьому телевізорі ще немає копій. Спершу збережіть копію або скористайтеся телефоном."</string>
+    <string name="iptv_backup_restore_on_tv">"Відновити з цього пристрою"</string>
+    <string name="iptv_backup_restore_on_tv_description">"Копії на цьому пристрої, спершу нові"</string>
+    <string name="iptv_backup_none_on_tv">"На цьому пристрої ще немає копій. Спершу збережіть копію або скористайтеся телефоном."</string>
     <string name="iptv_backup_saving">"Збереження…"</string>
     <string name="iptv_backup_saved_to">"Збережено в %1$s"</string>
-    <string name="iptv_backup_save_failed">"Не вдалося зберегти копію на цьому телевізорі. Спробуйте через телефон."</string>
+    <string name="iptv_backup_save_failed">"Не вдалося зберегти копію на цьому пристрої. Спробуйте через телефон."</string>
     <string name="iptv_backup_restoring">"Відновлення…"</string>
     <string name="iptv_backup_restored">"Копію відновлено. Змінені плейлисти й телегіди завантажуються."</string>
     <string name="iptv_backup_restore_failed">"Не вдалося відновити копію (у ній немає плейлистів і телегідів)."</string>
     <string name="iptv_backup_restore_confirm_title">"Відновити цю копію?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Збережено %1$s на %2$s. Вона замінить налаштування Nuvio на цьому телевізорі. Якщо Setup Sync увімкнено, зміняться й інші телевізори."</string>
+    <string name="iptv_backup_restore_confirm_message">"Збережено %1$s на %2$s. Вона замінить налаштування Nuvio на цьому пристрої. Якщо Setup Sync увімкнено, зміняться й інші пристрої."</string>
     <string name="iptv_backup_restore_confirm_button">"Відновити"</string>
     <string name="iptv_backup_not_a_backup">"Це не файл резервної копії Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"Файл копії містить логіни ваших плейлистів. Зберігайте його в таємниці."</string>
@@ -466,7 +466,7 @@
     <string name="iptv_sports_arrange_my_sports_hint">Порядок рядків ваших команд і ліг у «Мій спорт»</string>
     <string name="iptv_sports_your_region">Ваш регіон</string>
     <string name="iptv_sports_your_region_hint">«Усі події» показує ліги вашого регіону, а також усе, за чим ви стежите</string>
-    <string name="iptv_sports_region_name_this_tv">%1$s (цей ТБ)</string>
+    <string name="iptv_sports_region_name_this_tv">%1$s (цей пристрій)</string>
     <string name="iptv_sports_hide_scores_hint">На випадок, коли ви дивитеся через catch-up або пізніше. Ігри показують, хто грає і коли, але не рахунок</string>
     <string name="iptv_sports_score_delay">Затримка рахунку</string>
     <string name="iptv_sports_score_delay_hint">IPTV відстає від живої гри. Рахунки, ігровий годинник, результати та сповіщення про голи затримуються на цей час, щоб не показуватися раніше, ніж ви це побачите</string>
@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed_hint">На сторінці завершеної гри показуються скорочені ігри: уся гра, скорочена до головних моментів</string>
     <string name="iptv_sports_data_credit">Рахунки, розклади, логотипи та кольори команд — із безкоштовного відкритого каналу ESPN. Деякі дати подій — із sporting-events.org, а розклад і логотипи боротьби — із TheSportsDB. Дартс, снукер, регбі та інші види спорту, яких вони не охоплюють, шукаються у вашому власному гіді ТБ.</string>
     <string name="iptv_sports_your_region_dialog">Ваш регіон</string>
-    <string name="iptv_sports_region_same_tv">Як на цьому ТБ (%1$s)</string>
+    <string name="iptv_sports_region_same_tv">Як на цьому пристрої (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Забути виправлення каналів?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Спорт знову сам шукатиме канали. Ваші команди та налаштування залишаться.</string>
     <string name="iptv_sports_forget_them">Забути їх</string>
@@ -1145,7 +1145,7 @@
     <string name="iptv_multiview_stream_not_available">Цей потік недоступний. Спробуйте інший канал.</string>
     <string name="iptv_multiview_provider_trouble">У провайдера проблеми. Спробуйте пізніше.</string>
     <string name="iptv_multiview_provider_cant_open">Провайдер не зміг відкрити цей потік. Спробуйте знову.</string>
-    <string name="iptv_multiview_cant_decode">Цей ТБ не може декодувати цей потік разом з іншими. Приберіть панель або виберіть інший канал.</string>
+    <string name="iptv_multiview_cant_decode">Цей пристрій не може декодувати цей потік разом з іншими. Приберіть панель або виберіть інший канал.</string>
     <string name="iptv_multiview_protected_locked">Цей захищений канал не вдалося розблокувати. Спробуйте інший канал.</string>
     <string name="iptv_multiview_cant_reach">Не вдається дістатися до цього потоку. Перевірте з\'єднання або спробуйте знову.</string>
     <string name="iptv_multiview_couldnt_play">Цей потік не вдалося відтворити. Повторіть спробу або виберіть інший канал.</string>
@@ -1428,7 +1428,7 @@
     <string name="iptv_sports_age_min">%1$d хв</string>
     <string name="iptv_sports_age_hours">%1$d год</string>
     <string name="iptv_sports_age_days">%1$d днів</string>
-    <string name="iptv_multiview_couldnt_start">Цей ТБ не зміг запустити цей потік. Спробуйте інший канал.</string>
+    <string name="iptv_multiview_couldnt_start">Цей пристрій не зміг запустити цей потік. Спробуйте інший канал.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Канал</string>
     <string name="iptv_sports_region_us">США</string>

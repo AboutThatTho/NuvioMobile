@@ -590,7 +590,7 @@
     <string name="sportsui_not_found_live">"Nog niet gevonden in je zenders. Elke minuut wordt opnieuw gezocht zolang deze pagina open is."</string>
     <string name="sportsui_now_prefix">"Nu: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Speelt op deze tv"</string>
+    <string name="sportsui_playing_on_tv">"Speelt op dit apparaat"</string>
     <string name="sportsui_plus_n_streams">"+%1$d streams"</string>
     <string name="sportsui_plus_one_stream">"+1 stream"</string>
     <string name="sportsui_postponed_caps">"UITGESTELD"</string>

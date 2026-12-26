@@ -28,7 +28,9 @@ data class ResolvedMusicStream(
     /** The addon that served this stream, when it came from one; null for YouTube. */
     val sourceName: String? = null,
     val lookedUpAt: Long = SystemClock.elapsedRealtime(),
-    val refreshable: Boolean = false
+    val refreshable: Boolean = false,
+    /** The engine's client that asked for a YouTube track's links. */
+    val client: String? = null
 ) {
     /** YouTube's stream links stop working after a few hours. */
     val isFresh: Boolean get() = SystemClock.elapsedRealtime() - lookedUpAt < 20 * 60 * 1000L
@@ -45,6 +47,8 @@ data class ResolvedMusicStream(
 class MusicStreamResolverStore internal constructor(private val library: MusicRuntime) {
     private val TAG = "MusicStream"
     private val MAX_CLIENT_SWITCHES = 5
+    /** Added to a video's id for the links Music looked up itself. */
+    private val OWN_LINKS = "~music"
     /** Addon URLs are signed by their server; assume a shorter life than YouTube's. */
     private val ADDON_STREAM_TTL_MS = 4 * 60 * 1000L
 
@@ -92,6 +96,17 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
             SystemClock.elapsedRealtime() - stream.lookedUpAt < ttl
         }
 
+    /**
+     * Takes the links nuTube is already playing [videoId] from, so its sound carries on without another lookup. They
+     * replace any kept from before: YouTube refuses links that are a minute or so old, and nuTube has newer ones then.
+     */
+    fun adopt(videoId: String, url: String, headers: Map<String, String>) {
+        val hls = url.contains(".m3u8", ignoreCase = true)
+        // Its own address for the media cache, which keys generated MPDs by it (see resolveYouTube).
+        val address = if (url.startsWith("http://127.0.0.1:")) "$url?refresh=${SystemClock.elapsedRealtime()}" else url
+        cache[videoId] = ResolvedMusicStream(videoId, address, headers, if (hls) "application/x-mpegURL" else "application/dash+xml", refreshable = true, client = NuTubeStreamRefresh.clientFor(videoId))
+    }
+
     /** Blocking; call from an IO dispatcher. */
     fun resolve(videoId: String): ResolvedMusicStream {
         cached(videoId)?.let { return it }
@@ -100,12 +115,13 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
     }
 
     /**
-     * New links for a track whose links YouTube refused, from another client: the same one's would be refused again,
-     * at the same place. Links that are only old say nothing about their client.
+     * New links for a track whose own stopped working mid-way. [refused] (HTTP 403): in some countries YouTube lets a
+     * client's links play for less than a minute, so that client is skipped from now on, here and in nuTube's player.
+     * Links that are only old say nothing about their client.
      */
-    internal fun refreshPlayback(stream: ResolvedMusicStream): ResolvedMusicStream? {
+    internal fun refreshPlayback(stream: ResolvedMusicStream, refused: Boolean): ResolvedMusicStream? {
         if (!stream.refreshable || !library.job.isActive) return null
-        if (stream.isFresh) NuTubeStreamRefresh.refuseClientOf(stream.videoId)
+        if (refused && stream.isFresh) NuTubeStreamRefresh.refuse(stream.client)
         cache.remove(stream.videoId, stream)
         return resolveYouTube(stream.videoId, refresh = true).takeIf { it.refreshable }
     }
@@ -158,12 +174,11 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
             "resolved $videoId client=${info.clientInfo?.clientName} " +
                 "dash=${info.containsDashFormats()} hls=${info.containsHlsUrl()}"
         )
-        NuTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
         // The temporary media cache keys generated MPDs by URI, even when their signed
         // segment URLs have changed: every lookup gets its own address, or a song played again later
         // would get its old, expired links back. The in-memory server reads only the path.
         val address = if (localDashUrl != null) "$url?lookup=${SystemClock.elapsedRealtime()}" else url
-        val resolved = ResolvedMusicStream(videoId, address, headers, mimeType, refreshable = !info.isLive)
+        val resolved = ResolvedMusicStream(videoId, address, headers, mimeType, refreshable = !info.isLive, client = info.clientInfo?.clientName)
         if (cache.size >= 64) cache.clear()
         cache[videoId] = resolved
         return resolved
@@ -194,7 +209,7 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         runCatching { manager.resetPlaybackClient() }
         var info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         var attempts = 0
-        while (!playable(info) && attempts++ < MAX_CLIENT_SWITCHES) {
+        while ((!playable(info) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
             runCatching { manager.switchNextClientNow() }
             info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         }
@@ -266,7 +281,9 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         // A dynamic manifest needs an availability time the DASH engine doesn't get; leave live
         // audio to HLS.
         if (mpd.toString(Charsets.UTF_8).contains("type=\"dynamic\"")) return null
-        return runCatching { YouTubeMpdServer.publish(videoId, mpd, info.visitorCookie) }.getOrNull()
+        // Under a name of its own: at nuTube's address it would swap the links under nuTube's player, which asks for
+        // them as another client and is then refused (HTTP 403).
+        return runCatching { YouTubeMpdServer.publish("$videoId$OWN_LINKS", mpd, info.visitorCookie) }.getOrNull()
     }
 
     private fun friendlyReason(reason: String?): String {

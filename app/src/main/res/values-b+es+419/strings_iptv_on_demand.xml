@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Carpeta de descargas</string>
     <string name="iptv_od_dl_folder_hint">Elige dónde guardar las nuevas películas y episodios.</string>
     <string name="iptv_od_choose_folder">Elegir carpeta</string>
-    <string name="iptv_od_use_browse">Usa «Explorar unidades» en este televisor.</string>
-    <string name="iptv_od_no_picker">Este televisor no ofrece un selector de carpetas.</string>
+    <string name="iptv_od_use_browse">Usa «Explorar unidades» en este dispositivo.</string>
+    <string name="iptv_od_no_picker">Este dispositivo no ofrece un selector de carpetas.</string>
     <string name="iptv_od_browse_drives">Explorar unidades</string>
     <string name="iptv_od_browse_drives_hint">Almacenamiento interno, tarjeta SD o unidad USB</string>
-    <string name="iptv_od_no_file_settings">Este televisor no abrió los configuración de acceso a archivos.</string>
+    <string name="iptv_od_no_file_settings">Este dispositivo no abrió los configuración de acceso a archivos.</string>
     <string name="iptv_od_err_choose_episode">Elige un episodio para descargar.</string>
     <string name="iptv_od_err_episode_playlist">Elige un episodio de esta playlist.</string>
     <string name="iptv_od_err_choose_folder">Elige primero una carpeta de descargas.</string>

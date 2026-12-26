@@ -61,6 +61,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 /** What the buttons and cards under the upright video do. */
 class NuTubeUprightActions(
     val onLoadRelated: () -> Unit,
+    val onLoadComments: () -> Unit,
     val onChannel: () -> Unit,
     val onSubscribe: () -> Unit,
     val onLike: () -> Unit,
@@ -82,6 +83,7 @@ class NuTubeUprightActions(
 fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTubeUprightActions) {
     val info = state.info
     LaunchedEffect(info?.videoId) { if (info != null) actions.onLoadRelated() }
+    LaunchedEffect(info?.videoId, info?.commentsKey) { if (info?.commentsKey != null) actions.onLoadComments() }
     val edge = NuvioTheme.spacing.lg
     val queued = rememberNuTubeQueue()
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
@@ -95,6 +97,9 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
         if (info != null) {
             item(key = "channel") { ChannelLine(info, actions, Modifier.padding(horizontal = edge)) }
             item(key = "actions") { ActionRow(info, actions, edge) }
+            if (info.commentsKey != null && state.comments.isNotEmpty()) {
+                item(key = "comments") { NuTubeCommentsCard(info.commentCount, state.comments, actions.onComments, Modifier.padding(horizontal = edge)) }
+            }
             if (info.chapters.isNotEmpty()) {
                 item(key = "chapters") { Chapters(info, actions.onSeekTo, edge) }
             }

@@ -66,13 +66,13 @@
     <string name="nutube_settings_nutube">"nuTube"</string>
     <string name="nutube_settings_sign_in_to_see_your_subscriptions_and_watch">"Propojte účet YouTube kvůli odběrům, playlistům a historii. Hudba používá stejný účet."</string>
     <string name="nutube_settings_waiting_for_you_to_approve_on_your_other">"Dokončete schválením přihlášení v telefonu nebo počítači"</string>
-    <string name="nutube_settings_removes_the_account_from_this_device">"Odpojí tento účet jen na této TV"</string>
+    <string name="nutube_settings_removes_the_account_from_this_device">"Odpojí tento účet jen na tomto zařízení"</string>
     <string name="nutube_settings_thumbnail_previews">"Náhled při zvýraznění"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Na kartě, na které zůstanete, se přehraje krátký klip"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Titulky ve výchozím stavu zapnuté"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Zapne titulky ve vašem jazyce vždy, když je video má"</string>
     <string name="nutube_settings_content_region">"Země pro videa"</string>
-    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Nastaví zemi pro karty Zprávy a Živě. Automaticky se řídí regionem této TV."</string>
+    <string name="nutube_settings_the_country_whose_videos_show_in_news_and">"Nastaví zemi pro karty Zprávy a Živě. Automaticky se řídí regionem tohoto zařízení."</string>
     <string name="nutube_settings_autoplay_next_video">"Přehrávat dál"</string>
     <string name="nutube_settings_when_a_video_ends_play_a_related_video">"Na konci videa pokračovat dalším (nebo doporučeným)"</string>
     <string name="nutube_settings_device_compatibility">"Kompatibilita přehrávání"</string>
@@ -198,6 +198,15 @@
     <string name="nutube_add_to_playlist">"Uložit do playlistu"</string>
     <string name="nutube_block_channel">"Tento kanál nezobrazovat"</string>
     <string name="nutube_not_interested">"Nemám zájem"</string>
+    <string name="nutube_remove_from_history">Odebrat z historie sledování</string>
+    <string name="nutube_history_not_removed">YouTube ho neodebral. Zkuste to za chvíli znovu.</string>
+    <string name="nutube_when_it_ends">Až skončí</string>
+    <string name="nutube_you">Vy</string>
+    <string name="nutube_watch_later">Přehrát později</string>
+    <string name="nutube_liked_videos">Videa, která se vám líbí</string>
+    <string name="nutube_new_videos">Nová videa</string>
+    <string name="nutube_phone_previews">Náhled při posouvání</string>
+    <string name="nutube_phone_previews_sub">Video na obrazovce se přehrává bez zvuku. Nikdy přes mobilní data.</string>
     <string name="nutube_playlist_tag">"PLAYLIST"</string>
     <string name="nutube_code_hint">"Zobrazí se kód, který zadáte na %1$s."</string>
     <string name="nutube_scan_code_hint">"Naskenujte telefonem nebo navštivte %1$s a zadejte tento kód:"</string>
@@ -292,4 +301,15 @@
     <string name="nutube_label_like">"To se mi líbí"</string>
     <string name="nutube_label_subscribe">"Odebírat"</string>
     <string name="nutube_label_background_audio">Přehrávat zvuk na pozadí</string>
+    <string name="nutube_more_replies">Další odpovědi</string>
+    <string name="nutube_hide_replies">Skrýt odpovědi</string>
+    <string name="nutube_comment_reply">Odpovědět</string>
+    <string name="nutube_comment_replying">Odpověď pro %1$s</string>
+    <string name="nutube_comment_write">Komentář…</string>
+    <string name="nutube_comment_send">Zveřejnit</string>
+    <string name="nutube_comment_copy">Kopírovat text</string>
+    <string name="nutube_comment_posted">Komentář byl zveřejněn.</string>
+    <string name="nutube_comment_post_failed">YouTube komentář nepotvrdil. Zkuste to znovu.</string>
+    <string name="nutube_tab_posts">Příspěvky</string>
+    <string name="nutube_channel_verified">Ověřeno</string>
 </resources>

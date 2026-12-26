@@ -599,7 +599,7 @@
     <string name="sportsui_not_found_live">"S\'u gjet ende në kanalet e tua. Kontrollohet çdo minutë ndërsa kjo faqe është e hapur."</string>
     <string name="sportsui_now_prefix">"Tani: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Po luhet në këtë televizor"</string>
+    <string name="sportsui_playing_on_tv">"Po luhet në këtë pajisje"</string>
     <string name="sportsui_postponed_caps">"E SHTYRË"</string>
     <string name="sportsui_premium_event">"NGJARJE PREMIUM DIREKT"</string>
     <string name="sportsui_rec">"REC"</string>

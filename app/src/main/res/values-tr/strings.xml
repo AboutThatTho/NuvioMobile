@@ -920,7 +920,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Sabit Genişlik</string>
     <string name="sub_font_import">Telefondan İçe Aktar</string>
-    <string name="sub_font_import_desc">10 MB\'a kadar .ttf veya .otf yazı tipi ekle. İçe aktarılan yazı tipleri bu TV\'de kalır.</string>
+    <string name="sub_font_import_desc">10 MB\'a kadar .ttf veya .otf yazı tipi ekle. İçe aktarılan yazı tipleri bu cihazda kalır.</string>
     <string name="sub_font_import_qr">Telefonunuzla tarayarak .ttf veya .otf yazı tipi ekleyin</string>
     <string name="sub_font_missing">Bu cihazda yazı tipi kullanılamıyor. Varsayılan yazı tipi kullanılıyor.</string>
     <string name="sub_font_remove">%1$s yazı tipini kaldır</string>
@@ -2130,7 +2130,7 @@
     <string name="auth_qr_manual_instruction">Veya %1$s adresine gidin ve şunu girin</string>
     <string name="auth_qr_refresh">QR Kodunu Yenile</string>
     <string name="auth_qr_continue_without_account">Hesapsız devam et</string>
-    <string name="auth_qr_connected">Hesabınız bu TV\'ye bağlandı.</string>
+    <string name="auth_qr_connected">Hesabınız bu cihaza bağlandı.</string>
     <string name="auth_qr_synced_data">Senkronize edilmiş verileriniz</string>
     <string name="auth_qr_generating">QR oluşturuluyor\u2026</string>
     <string name="auth_qr_unavailable">QR kodu kullanılamıyor. Yeniden denemek için yenileyin.</string>
@@ -3377,14 +3377,14 @@
     <string name="debrid_stream_min_quality_title">"En Düşük Kalite"</string>
     <string name="player_mark_link_not_working">"Ölü Bağlantı Olarak İşaretle"</string>
     <string name="player_mark_dead_title">"Ölü bağlantı olarak işaretlensin mi?"</string>
-    <string name="player_mark_dead_message">"Bu bağlantı bu TV\'de ölü olarak işaretlenecek. Kaynak listesinden çıkar ve en iyi kalite otomatik oynatma bundan sonra onu atlar. Bu TV\'de geri alınamaz."</string>
+    <string name="player_mark_dead_message">"Bu bağlantı bu cihazda ölü olarak işaretlenecek. Kaynak listesinden çıkar ve en iyi kalite otomatik oynatma bundan sonra onu atlar. Bu cihazda geri alınamaz."</string>
     <string name="player_mark_dead_confirm">"Ölü İşaretle"</string>
     <string name="dead_link_title">"Bu Bağlantı Çalışmıyor"</string>
     <string name="dead_link_body">"Bu video, yapımın olması gerekenden çok daha kısa; bu yüzden bir yer tutucu gibi görünüyor. Bir daha seçilmeyecek."</string>
     <string name="dead_link_play_next_best">"Sıradaki En İyiyi Oynat"</string>
     <string name="dead_link_keep_watching">"İzlemeye Devam Et"</string>
     <string name="stream_play_best">En İyisini Oynat  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Bu TV için seçildi: %1$s oynatır</string>
+    <string name="stream_picked_for_tv">Bu cihaz için seçildi: %1$s oynatır</string>
     <string name="stream_picked_speed">%1$s · internet yaklaşık %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">en fazla 1080p</string>
     <string name="stream_picked_and">%1$s ve %2$s</string>

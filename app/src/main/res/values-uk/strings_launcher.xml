@@ -263,6 +263,7 @@
     <string name="launcher_settings_background_glow_desc">"За Головною, коли застосунок виділено: м\'яке сяйво в кольорах вашої теми."</string>
     <string name="launcher_settings_background_artwork_desc">"За Головною, коли застосунок виділено: розмита ілюстрація цього застосунку."</string>
     <string name="launcher_settings_background_custom_desc">"За Головною, коли застосунок виділено: ваше власне зображення."</string>
+    <string name="launcher_settings_background_none_desc">"За Головною, коли застосунок виділено: лише звичайне тло."</string>
     <string name="launcher_settings_wallpaper_desc">"Зображення зі сховища телевізора або USB-накопичувача."</string>
     <string name="launcher_settings_icon_pack_desc">"Значки з набору значків для всіх застосунків. Утримуйте OK на застосунку, щоб змінити лише його значок."</string>
     <string name="launcher_settings_now_playing_card_desc">"Що грає, з кнопками відтворення/паузи й далі, на верхній панелі Головної біля Сповіщень."</string>
@@ -418,11 +419,11 @@
     <string name="preflight_item_pairing">Сполучення з телефоном</string>
     <string name="preflight_pairing_body">Відкрийте %1$s → Параметри розробника → Бездротове налагодження та виберіть «Підключити пристрій за кодом сполучення». Залиште код на екрані та введіть його на телефоні.</string>
     <string name="setup_sync_title">Синхронізація налаштувань</string>
-    <string name="setup_sync_working">Переносимо ваші налаштування на цей телевізор…</string>
+    <string name="setup_sync_working">Переносимо ваші налаштування на цей пристрій…</string>
     <string name="setup_sync_background">Продовжити під час синхронізації</string>
     <string name="setup_sync_done">Ваші налаштування вже тут</string>
     <string name="setup_sync_not_done">Налаштування ще не синхронізовано</string>
-    <string name="setup_sync_not_done_body">Не вдалося підтвердити, що налаштування дійшли до цього телевізора. Перевірте інтернет на телевізорі та спробуйте знову.</string>
+    <string name="setup_sync_not_done_body">Не вдалося підтвердити, що налаштування дійшли до цього пристрою. Перевірте інтернет на пристрої та спробуйте знову.</string>
     <string name="setup_sync_retry">Повторити</string>
     <string name="setup_sync_later">Пізніше</string>
     <string name="preflight_ready_body_paired">Телефон завершує налаштування.</string>
@@ -484,7 +485,7 @@
     <string name="camera_add">Додати</string>
     <string name="camera_added">Додано</string>
     <string name="cameras_searching">Пошук у мережі…</string>
-    <string name="cameras_none_found">Жодна камера не відповіла. Перевірте, що вони в одній мережі з телевізором і в застосунку камери ввімкнено ONVIF, і шукайте знову.</string>
+    <string name="cameras_none_found">Жодна камера не відповіла. Перевірте, що вони в одній мережі з пристроєм і в застосунку камери ввімкнено ONVIF, і шукайте знову.</string>
     <string name="cameras_search_again">Шукати знову</string>
     <string name="camera_login_sub">Ім\'я та пароль, задані в застосунку камери.</string>
     <string name="camera_user">Ім\'я користувача</string>
@@ -493,13 +494,13 @@
     <string name="camera_no_stream">Камера відповіла, але не передала відео. Перевірте, що в її застосунку увімкнено ONVIF і RTSP.</string>
     <string name="camera_checking">Перевірка…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Створіть довгостроковий токен доступу в Home Assistant: ваш профіль, «Безпека», «Створити токен». Він зберігається на цьому телевізорі.</string>
+    <string name="home_assistant_sub">Створіть довгостроковий токен доступу в Home Assistant: ваш профіль, «Безпека», «Створити токен». Він зберігається на цьому пристрої.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Токен доступу</string>
     <string name="home_assistant_connect">Підключити</string>
     <string name="home_assistant_change">Змінити адресу або токен</string>
     <string name="home_assistant_wrong_token">Home Assistant не прийняв цей токен.</string>
-    <string name="home_assistant_no_answer">Home Assistant не відповів. Перевірте адресу та чи телевізор у тій самій мережі.</string>
+    <string name="home_assistant_no_answer">Home Assistant не відповів. Перевірте адресу та чи пристрій у тій самій мережі.</string>
     <string name="home_assistant_no_cameras">У Home Assistant ще немає камер.</string>
     <string name="cameras_done">Готово</string>
     <string name="camera_phone_title">Додати камери з телефона</string>

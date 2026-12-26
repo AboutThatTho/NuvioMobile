@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Уебкуки за възпроизвеждане</string>
     <string name="webhook_summary">Изпращане на събития от възпроизвеждането към Home Assistant или друга услуга за автоматизация.</string>
-    <string name="webhook_local">Само на този телевизор. Важи за всички профили. Използвайте надежден адрес.</string>
+    <string name="webhook_local">Само на това устройство. Важи за всички профили. Използвайте надежден адрес.</string>
     <string name="webhook_enable">Изпращане на събития от възпроизвеждането</string>
     <string name="webhook_privacy">Споделя заглавия, времена на възпроизвеждане и данни за избрани глави. Изчистете URL, за да прекъснете връзката.</string>
     <string name="webhook_url">URL на уебкуката</string>
     <string name="webhook_prompt">Въведете личния URL на уебкуката</string>
-    <string name="webhook_configured">Запазено на този телевизор. Изберете, за да замените или изчистите.</string>
+    <string name="webhook_configured">Запазено на това устройство. Изберете, за да замените или изчистите.</string>
     <string name="webhook_invalid">Използвайте HTTPS или локален HTTP адрес, напр. http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Филми</string>
     <string name="webhook_episodes">Епизоди на сериали</string>

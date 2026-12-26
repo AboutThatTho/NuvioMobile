@@ -600,7 +600,7 @@
     <string name="sportsui_not_found_live">"Kanallarınızda henüz bulunamadı. Bu sayfa açıkken her dakika yeniden kontrol edilir."</string>
     <string name="sportsui_now_prefix">"Şimdi: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Bu TV\'de oynuyor"</string>
+    <string name="sportsui_playing_on_tv">"Bu cihazda oynuyor"</string>
     <string name="sportsui_postponed_caps">"ERTELENDİ"</string>
     <string name="sportsui_premium_event">"PREMIUM CANLI ETKİNLİK"</string>
     <string name="sportsui_rec">"REC"</string>

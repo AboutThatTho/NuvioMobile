@@ -259,6 +259,7 @@
     <string name="launcher_settings_background_glow_desc">"Hinter der Startseite, während eine App markiert ist: ein sanftes Leuchten in den Farben deines Designs."</string>
     <string name="launcher_settings_background_artwork_desc">"Hinter der Startseite, während eine App markiert ist: das unscharfe Bild dieser App."</string>
     <string name="launcher_settings_background_custom_desc">"Hinter der Startseite, während eine App markiert ist: ein eigenes Bild."</string>
+    <string name="launcher_settings_background_none_desc">"Hinter der Startseite, während eine App markiert ist: nur der schlichte Hintergrund."</string>
     <string name="launcher_settings_wallpaper_desc">"Ein Bild aus dem Speicher des Fernsehers oder von einem USB-Laufwerk."</string>
     <string name="launcher_settings_icon_pack_desc">"Symbole aus einer Symbolpaket-App, für jede App. Halte OK auf einer App, um nur ihr Symbol zu ändern."</string>
     <string name="launcher_settings_now_playing_card_desc">"Was gerade läuft, mit Wiedergabe/Pause und Weiter, in der oberen Leiste der Startseite neben den Benachrichtigungen."</string>
@@ -412,11 +413,11 @@
     <string name="preflight_item_pairing">Handy-Kopplung</string>
     <string name="preflight_pairing_body">Gehe zu %1$s → Entwickleroptionen → Debugging über WLAN und wähle „Gerät mit Kopplungscode koppeln“. Lass den Code auf dem Bildschirm und gib ihn auf deinem Handy ein.</string>
     <string name="setup_sync_title">Setup-Synchronisierung</string>
-    <string name="setup_sync_working">Dein Setup wird auf diesen TV übertragen…</string>
+    <string name="setup_sync_working">Dein Setup wird auf dieses Gerät übertragen…</string>
     <string name="setup_sync_background">Während der Synchronisierung weitermachen</string>
     <string name="setup_sync_done">Dein Setup ist da</string>
     <string name="setup_sync_not_done">Setup noch nicht synchronisiert</string>
-    <string name="setup_sync_not_done_body">Es konnte nicht bestätigt werden, dass dein Setup auf diesem TV angekommen ist. Prüfe die Internetverbindung des TVs und versuche es erneut.</string>
+    <string name="setup_sync_not_done_body">Es konnte nicht bestätigt werden, dass dein Setup auf diesem Gerät angekommen ist. Prüfe die Internetverbindung des Geräts und versuche es erneut.</string>
     <string name="setup_sync_retry">Erneut versuchen</string>
     <string name="setup_sync_later">Später erledigen</string>
     <string name="preflight_ready_body_paired">Dein Handy schließt die Einrichtung ab.</string>
@@ -478,7 +479,7 @@
     <string name="camera_add">Hinzufügen</string>
     <string name="camera_added">Hinzugefügt</string>
     <string name="cameras_searching">Netzwerk wird durchsucht…</string>
-    <string name="cameras_none_found">Keine Kamera hat geantwortet. Prüfe, ob sie im selben Netzwerk wie der TV sind und ONVIF in der App der Kamera aktiviert ist, und suche erneut.</string>
+    <string name="cameras_none_found">Keine Kamera hat geantwortet. Prüfe, ob sie im selben Netzwerk wie dieses Gerät sind und ONVIF in der App der Kamera aktiviert ist, und suche erneut.</string>
     <string name="cameras_search_again">Erneut suchen</string>
     <string name="camera_login_sub">Name und Passwort, die in der App der Kamera festgelegt sind.</string>
     <string name="camera_user">Benutzername</string>
@@ -487,13 +488,13 @@
     <string name="camera_no_stream">Die Kamera hat geantwortet, aber kein Video geliefert. Prüfe, ob ONVIF und RTSP in ihrer App aktiviert sind.</string>
     <string name="camera_checking">Wird geprüft…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Erstelle in Home Assistant ein langlebiges Zugriffstoken: dein Profil, Sicherheit, Token erstellen. Es bleibt auf diesem TV.</string>
+    <string name="home_assistant_sub">Erstelle in Home Assistant ein langlebiges Zugriffstoken: dein Profil, Sicherheit, Token erstellen. Es bleibt auf diesem Gerät.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Zugriffstoken</string>
     <string name="home_assistant_connect">Verbinden</string>
     <string name="home_assistant_change">Adresse oder Token ändern</string>
     <string name="home_assistant_wrong_token">Home Assistant hat dieses Token nicht akzeptiert.</string>
-    <string name="home_assistant_no_answer">Home Assistant hat nicht geantwortet. Prüfe die Adresse und ob der TV im selben Netzwerk ist.</string>
+    <string name="home_assistant_no_answer">Home Assistant hat nicht geantwortet. Prüfe die Adresse und ob das Gerät im selben Netzwerk ist.</string>
     <string name="home_assistant_no_cameras">Home Assistant hat noch keine Kameras.</string>
     <string name="cameras_done">Fertig</string>
     <string name="camera_phone_title">Kameras vom Handy hinzufügen</string>

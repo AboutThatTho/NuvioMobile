@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooks αναπαραγωγής</string>
     <string name="webhook_summary">Αποστολή συμβάντων αναπαραγωγής στο Home Assistant ή σε άλλη υπηρεσία αυτοματισμού.</string>
-    <string name="webhook_local">Μόνο σε αυτή την τηλεόραση. Ισχύει για όλα τα προφίλ. Χρησιμοποιήστε αξιόπιστη διεύθυνση.</string>
+    <string name="webhook_local">Μόνο σε αυτή τη συσκευή. Ισχύει για όλα τα προφίλ. Χρησιμοποιήστε αξιόπιστη διεύθυνση.</string>
     <string name="webhook_enable">Αποστολή συμβάντων αναπαραγωγής</string>
     <string name="webhook_privacy">Κοινοποιεί τίτλους, χρόνους αναπαραγωγής και στοιχεία επιλεγμένων κεφαλαίων. Διαγράψτε το URL για αποσύνδεση.</string>
     <string name="webhook_url">URL webhook</string>
     <string name="webhook_prompt">Εισαγάγετε το ιδιωτικό URL του webhook</string>
-    <string name="webhook_configured">Αποθηκεύτηκε σε αυτή την τηλεόραση. Επιλέξτε για αντικατάσταση ή διαγραφή.</string>
+    <string name="webhook_configured">Αποθηκεύτηκε σε αυτή τη συσκευή. Επιλέξτε για αντικατάσταση ή διαγραφή.</string>
     <string name="webhook_invalid">Χρησιμοποιήστε HTTPS ή τοπική διεύθυνση HTTP, π.χ. http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Ταινίες</string>
     <string name="webhook_episodes">Επεισόδια σειρών</string>

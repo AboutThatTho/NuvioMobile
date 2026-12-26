@@ -239,6 +239,45 @@ class SyncComparisonCacheRecoveryTest {
         }
     }
 
+    @Test fun `turning VPN sync on from a device with no VPNs never empties the other list, removing the last one does`() {
+        val key = "vpn_profiles_v1"
+        val none = entry("""{"version":1,"profiles":[]}""")
+        val some = entry("""{"version":1,"profiles":[{"protocol":"WIREGUARD","id":"a"}],"selected":"a"}""")
+        fun select(rules: SharingRules) = SharingPolicy.install(rules.encode()) { true }
+        fun value(data: JSONObject) = data.getJSONObject(key).getString("v")
+        val prior = SharingPolicy.current
+        val turnedOn = AccountSwitches.choosePart(SharingRules(), "VPN", true)
+        try {
+            // Turned on here, where there are none: the saved list comes to this device.
+            var server = FakeDrive(copy(local).put(key, copy(some)))
+            select(turnedOn)
+            local.put(key, copy(none))
+            suspendInvoke<Unit>(newCloud(newDrive(server)), "reconcileAndReport", "account-a", null)
+            assertEquals(some.getString("v"), value(server.data))
+            assertEquals(some.getString("v"), value(local))
+
+            // Turned on by another device with none, which saved its empty list: this device's list stays and is saved.
+            cloudStore().edit().clear().commit()
+            server = FakeDrive(copy(local).put(key, copy(none))
+                .put(AccountSwitches.KEY, entry(AccountSwitches.encode(turnedOn))))
+            select(SharingRules())
+            local.put(key, copy(some))
+            suspendInvoke<Unit>(newCloud(newDrive(server)), "reconcileAndReport", "account-a", null)
+            assertEquals(some.getString("v"), value(server.data))
+            assertEquals(some.getString("v"), value(local))
+
+            // Both agreed on the list, then its last VPN was removed here: it goes on the others too.
+            val cloud = newCloud(newDrive(server))
+            cache(cloud).writeText(server.data.toString())
+            cloudStore().edit().putString("base_user", "account-a").commit()
+            local.put(key, copy(none))
+            suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
+            assertEquals(none.getString("v"), value(server.data))
+        } finally {
+            select(prior)
+        }
+    }
+
     @Test fun `automatic Cloud reconciliation completes merge and acknowledgments after cache failures`() {
         val server = FakeDrive(remote())
         val drive = newDrive(server)

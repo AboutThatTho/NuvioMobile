@@ -60,6 +60,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onKeyEvent
@@ -92,12 +93,14 @@ import androidx.media3.exoplayer.source.preload.DefaultPreloadManager
 import androidx.media3.exoplayer.source.preload.TargetPreloadStatusControl
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.tv.material3.Icon
+import androidx.tv.material3.MaterialTheme
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.muiTakeFocus
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.mobile.MobilePlayerButtons
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlin.math.pow
@@ -460,25 +463,32 @@ internal fun ShortsPlayer(
         }
         LaunchedEffect(sheet) { if (sheet == ShortsSheet.NONE) muiTakeFocus(rootFocus, 30L) }
         // The background is the app theme's own (the same one the Modern pages draw), not a picture from the Short.
-        BoxWithConstraints(Modifier.fillMaxSize().muiScreenBackground()) {
+        BoxWithConstraints(
+            // A finger's swipe anywhere, also over the title and buttons; an open panel has its own.
+            Modifier.fillMaxSize().muiScreenBackground().then(
+                if (sheet == ShortsSheet.NONE) Modifier.mobileSwipeVertical(onUp = { advance(previous = false) }, onDown = { advance(previous = true) }) else Modifier
+            )
+        ) {
             // An upright phone: the Short across the whole width, its title and buttons over the bottom of it.
             val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-            val frameHeight = if (upright) minOf(maxHeight, maxWidth / ratio) else maxHeight * 0.92f
+            val frameHeight = if (upright) minOf(maxHeight, maxWidth / ratio) else maxHeight * 0.96f
             val frameWidth = frameHeight * ratio
-            val frameCentre = if (upright) maxWidth / 2 else maxWidth * 0.46f
+            // A tall one starts at the very top, behind the clock and the Back button; a squarer one stays in the middle.
+            val fromTop = upright && ratio < TALL_SHORT
+            val frameShape = if (fromTop) RectangleShape else RoundedCornerShape(if (upright) NuvioTheme.radii.md else NuvioTheme.radii.xl)
+            val frameCentre = if (upright) maxWidth / 2 else maxWidth * 0.42f
             val frameStart = frameCentre - frameWidth / 2
             val infoStart = if (upright) 16.dp else frameStart + frameWidth + 36.dp
             val infoWidth = (maxWidth - infoStart - if (upright) 16.dp else 48.dp).coerceAtLeast(180.dp)
 
             Box(
                 Modifier
-                    .align(Alignment.CenterStart)
+                    .align(if (fromTop) Alignment.TopStart else Alignment.CenterStart)
                     .padding(start = frameStart)
                     .size(frameWidth, frameHeight)
-                    .clip(RoundedCornerShape(NuvioTheme.radii.md))
+                    .clip(frameShape)
                     .background(Color.Black)
-                    .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(NuvioTheme.radii.md))
-                    .mobileSwipeVertical(onUp = { advance(previous = false) }, onDown = { advance(previous = true) })
+                    .then(if (fromTop) Modifier else Modifier.border(1.dp, Color.White.copy(alpha = 0.18f), frameShape))
                     .mobileTap(onClick = { onOk(ShortsSpot.VIDEO) })
             ) {
                 AndroidView(
@@ -524,12 +534,17 @@ internal fun ShortsPlayer(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))))
             )
 
+            if (fromTop) Box(
+                Modifier.align(Alignment.TopStart).fillMaxWidth().height(96.dp)
+                    .background(Brush.verticalGradient(listOf(NuTubeColors.Shade.copy(alpha = 0.45f), Color.Transparent)))
+            )
+
             // Title, channel, Subscribe and the buttons, beside the Short (lower half, like YouTube).
             val about = info.info
             Column(
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = infoStart, bottom = maxHeight * if (upright) 0.05f else 0.1f)
+                    .padding(start = infoStart, bottom = maxHeight * if (upright) 0.05f else 0.08f)
                     .width(infoWidth)
                     .graphicsLayer {
                         // The details slide in the way the Short came: from below for Down, from above for Up.
@@ -537,22 +552,24 @@ internal fun ShortsPlayer(
                         translationY = if (fromBelow) shift else -shift
                         alpha = 1f - enter.value
                     },
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(if (upright) 14.dp else 18.dp)
             ) {
                 LiveText(
                     about?.title?.takeIf { it.isNotBlank() } ?: video.title,
-                    size = 22.sp, weight = FontWeight.Bold, color = Mui.Text, maxLines = 3
+                    size = if (upright) 22.sp else MaterialTheme.typography.headlineLarge.fontSize, weight = FontWeight.Bold, color = Mui.Text, maxLines = 3
                 )
+                val facts = listOfNotNull(about?.viewCount, about?.publishedDate).joinToString("  •  ")
+                if (!upright && facts.isNotBlank()) LiveText(facts, size = MaterialTheme.typography.bodyMedium.fontSize, color = Mui.Text.copy(alpha = 0.7f), maxLines = 1)
                 val channel = about?.author?.takeIf { it.isNotBlank() }
                 if (channel != null) Row(verticalAlignment = Alignment.CenterVertically) {
                     if (about?.authorImage != null) {
                         AsyncImage(
                             model = about?.authorImage, contentDescription = null, contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f))
+                            modifier = Modifier.size(if (upright) 34.dp else 44.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f))
                         )
                         Spacer(Modifier.width(10.dp))
                     }
-                    LiveText(channel, size = 15.sp, weight = FontWeight.SemiBold, color = Mui.Text)
+                    LiveText(channel, size = if (upright) 15.sp else MaterialTheme.typography.titleLarge.fontSize, weight = FontWeight.SemiBold, color = Mui.Text)
                 }
                 val subscribed = about?.subscribed == true
                 ShortsButton(
@@ -603,7 +620,7 @@ internal fun ShortsPlayer(
                     .focusable() // theme-check: ok: the remote's spot; the phone swipes and has buttons
             )
 
-            com.nuvio.tv.mobile.MobileBackArrow(onClose, Modifier.align(Alignment.TopStart).padding(8.dp))
+            if (upright) MobilePlayerButtons(onClose, upright = true, onFullScreen = null)
             when (sheet) {
                 ShortsSheet.NONE -> Unit
                 ShortsSheet.DOWNLOAD -> NuTubeDownloadSheet(
@@ -630,6 +647,9 @@ internal fun ShortsPlayer(
         }
     }
 }
+
+/** Narrower than this (width / height), a Short fills an upright phone's width from the top. */
+private const val TALL_SHORT = 0.7f
 
 /** A Shorts button over the video: the shared button, drawn only, as the page moves the highlight. Its name unless [iconOnly]. */
 @Composable

@@ -103,11 +103,11 @@
     <string name="iptv_od_dl_folder">Letöltési mappa</string>
     <string name="iptv_od_dl_folder_hint">Válaszd ki, hová mentsük az új filmeket és epizódokat.</string>
     <string name="iptv_od_choose_folder">Mappa kiválasztása</string>
-    <string name="iptv_od_use_browse">Ezen a tévén használd a Meghajtók böngészése lehetőséget.</string>
-    <string name="iptv_od_no_picker">Ez a tévé nem kínál mappaválasztót.</string>
+    <string name="iptv_od_use_browse">Ezen az eszközön használd a Meghajtók böngészése lehetőséget.</string>
+    <string name="iptv_od_no_picker">Ez az eszköz nem kínál mappaválasztót.</string>
     <string name="iptv_od_browse_drives">Meghajtók böngészése</string>
     <string name="iptv_od_browse_drives_hint">Belső tárhely, SD-kártya vagy USB-meghajtó</string>
-    <string name="iptv_od_no_file_settings">Ez a tévé nem nyitotta meg a fájlhozzáférés beállításait.</string>
+    <string name="iptv_od_no_file_settings">Ez az eszköz nem nyitotta meg a fájlhozzáférés beállításait.</string>
     <string name="iptv_od_err_choose_episode">Válassz letöltendő epizódot.</string>
     <string name="iptv_od_err_episode_playlist">Válassz epizódot ebből a lejátszási listából.</string>
     <string name="iptv_od_err_choose_folder">Előbb válassz letöltési mappát.</string>

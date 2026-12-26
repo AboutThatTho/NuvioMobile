@@ -163,15 +163,17 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_thumbnail_previews),
-                subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
-                value = stringResource(preview.labelRes),
-                onClick = {
-                    preview = preview.next()
-                    YouTubeSettings.setPreviewMode(context, preview)
-                }
-            )
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // Nothing is highlighted on a touch screen
+                SettingsActionRow(
+                    title = stringResource(R.string.nutube_settings_thumbnail_previews),
+                    subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
+                    value = stringResource(preview.labelRes),
+                    onClick = {
+                        preview = preview.next()
+                        YouTubeSettings.setPreviewMode(context, preview)
+                    }
+                )
+            } else com.nuvio.tv.mobile.NuTubePhonePreviewsRow()
             SettingsToggleRow(
                 title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
                 subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),

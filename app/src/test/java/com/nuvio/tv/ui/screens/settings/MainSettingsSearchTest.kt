@@ -30,6 +30,14 @@ class MainSettingsSearchTest {
     }
 
     @Test
+    fun `backing up by scanning a code with your phone is not offered on the phone`() {
+        fun titles(phone: Boolean) = settingsSearchCatalogue(mapOf(SettingsCategory.SHARING to "Account"), false, phone) { "resource $it" }.map { it.title }
+        assertTrue("resource ${R.string.iptv_backup_with_phone}" in titles(phone = false))
+        assertTrue("resource ${R.string.iptv_backup_with_phone}" !in titles(phone = true))
+        assertTrue("resource ${R.string.iptv_backup_save_on_tv}" in titles(phone = true))
+    }
+
+    @Test
     fun `sidebar settings are found by the names they had before`() {
         val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SIDE_MENU to "Sidebar"), false) { "resource $it" }
         fun found(query: String) = findSettings(catalogue, query).map { it.title }

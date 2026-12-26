@@ -603,7 +603,7 @@
     <string name="sportsui_not_found_guides">"Зараз немає в телегідах ваших каналів. Телегіди оновлюються впродовж дня, перевірте ближче до початку."</string>
     <string name="sportsui_not_found_live">"У ваших каналах ще не знайдено. Поки сторінка відкрита, перевіряється щохвилини."</string>
     <string name="sportsui_now_prefix">"Зараз: "</string>
-    <string name="sportsui_playing_on_tv">"Грає на цьому TV"</string>
+    <string name="sportsui_playing_on_tv">"Грає на цьому пристрої"</string>
     <string name="sportsui_postponed_caps">"ПЕРЕНЕСЕНО"</string>
     <string name="sportsui_premium_event">"ПРЕМІУМ-ПОДІЯ НАЖИВО"</string>
     <string name="sportsui_rec">"REC"</string>

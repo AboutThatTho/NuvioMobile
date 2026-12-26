@@ -603,7 +603,7 @@
     <string name="sportsui_not_found_guides">"Засега не е в програмата на каналите ви. Програмите се обновяват през деня, проверете пак по-близо до началото."</string>
     <string name="sportsui_not_found_live">"Още не е намерен в каналите ви. Проверява се всяка минута, докато тази страница е отворена."</string>
     <string name="sportsui_now_prefix">"Сега: "</string>
-    <string name="sportsui_playing_on_tv">"Пуснато на телевизора"</string>
+    <string name="sportsui_playing_on_tv">"Пуснато на устройството"</string>
     <string name="sportsui_postponed_caps">"ОТЛОЖЕН"</string>
     <string name="sportsui_premium_event">"ПРЕМИУМ СЪБИТИЕ НА ЖИВО"</string>
     <string name="sportsui_rec">"REC"</string>

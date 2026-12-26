@@ -737,6 +737,9 @@ internal fun SettingsToggleRow(
     }
 }
 
+/** The longest value that still fits beside a row's text on an upright phone. */
+private const val PHONE_VALUE_BESIDE = 9
+
 @Composable
 internal fun SettingsActionRow(
     title: String,
@@ -757,6 +760,8 @@ internal fun SettingsActionRow(
     valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
+    // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
+    val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE
     var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
@@ -836,9 +841,17 @@ internal fun SettingsActionRow(
                         onTextLayout = { tall = it.lineCount > 2 }
                     )
                 }
+                if (valueUnder) {
+                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
+                    Text(
+                        text = value.orEmpty(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = valueColor.copy(alpha = contentAlpha)
+                    )
+                }
             }
 
-            if (!value.isNullOrBlank()) {
+            if (!value.isNullOrBlank() && !valueUnder) {
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = value,

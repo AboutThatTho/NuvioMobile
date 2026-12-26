@@ -8,7 +8,7 @@
     <string name="iptv_player_err_unreachable">目前無法連線到供應商</string>
     <string name="iptv_player_err_no_stream">供應商目前沒有此頻道的串流</string>
     <string name="iptv_player_err_protected">此頻道受保護，無法解鎖</string>
-    <string name="iptv_player_err_cant_play">此電視無法播放該頻道的畫面或聲音</string>
+    <string name="iptv_player_err_cant_play">此裝置無法播放該頻道的畫面或聲音</string>
     <string name="iptv_player_err_not_playing">此頻道目前無法播放</string>
     <string name="iptv_player_err_ended">串流已結束</string>
     <string name="iptv_player_err_catchup_nothing">回看未能開始：供應商沒有傳送此節目的任何內容</string>
@@ -16,8 +16,8 @@
     <string name="iptv_player_err_recording_stopped">此錄製已停止播放</string>
     <string name="iptv_player_err_addon_damaged">此頻道的外掛資訊已損毀。請更新播放清單。</string>
     <string name="iptv_player_err_addon_no_link">%1$s 目前沒有可用連結。請稍後重試或選擇其他頻道。</string>
-    <string name="iptv_player_err_addon_unreachable">無法連線到 %1$s 的外掛。如果它是此電視上的應用程式（例如 CNCVerse Bridge），請開啟它再重試。</string>
-    <string name="iptv_player_err_addon_no_answer">%1$s 的外掛沒有回應。如果它是此電視上的應用程式（例如 CNCVerse Bridge），請確認它正在執行，然後重試。</string>
+    <string name="iptv_player_err_addon_unreachable">無法連線到 %1$s 的外掛。如果它是此裝置上的應用程式（例如 CNCVerse Bridge），請開啟它再重試。</string>
+    <string name="iptv_player_err_addon_no_answer">%1$s 的外掛沒有回應。如果它是此裝置上的應用程式（例如 CNCVerse Bridge），請確認它正在執行，然後重試。</string>
     <string name="iptv_player_err_list_gone">該頻道已不存在</string>
     <string name="iptv_player_err_list_empty">無法從其清單載入任何影片</string>
     <string name="iptv_player_err_list_no_stream">找不到 %1$s 的可播放串流</string>

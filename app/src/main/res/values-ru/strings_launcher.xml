@@ -264,6 +264,7 @@
     <string name="launcher_settings_background_glow_desc">"За главной, пока выделено приложение: мягкое свечение в цветах темы."</string>
     <string name="launcher_settings_background_artwork_desc">"За главной, пока выделено приложение: размытая обложка этого приложения."</string>
     <string name="launcher_settings_background_custom_desc">"За главной, пока выделено приложение: ваша картинка."</string>
+    <string name="launcher_settings_background_none_desc">"За главной, пока выделено приложение: только обычный фон."</string>
     <string name="launcher_settings_wallpaper_desc">"Картинка из памяти телевизора или с USB-накопителя."</string>
     <string name="launcher_settings_icon_pack_desc">"Значки из набора для всех приложений. Удерживайте OK на приложении, чтобы сменить только его значок."</string>
     <string name="launcher_settings_now_playing_card_desc">"Что сейчас играет, с паузой и переходом дальше, на верхней панели главной рядом с уведомлениями."</string>
@@ -418,11 +419,11 @@
     <string name="preflight_item_pairing">Сопряжение с телефоном</string>
     <string name="preflight_pairing_body">Откройте %1$s → Для разработчиков → Отладка по Wi-Fi и выберите «Подключить устройство с помощью кода сопряжения». Оставьте код на экране и введите его на телефоне.</string>
     <string name="setup_sync_title">Синхронизация настроек</string>
-    <string name="setup_sync_working">Переносим настройки на этот телевизор…</string>
+    <string name="setup_sync_working">Переносим настройки на это устройство…</string>
     <string name="setup_sync_background">Продолжить во время синхронизации</string>
     <string name="setup_sync_done">Настройки перенесены</string>
     <string name="setup_sync_not_done">Настройки ещё не синхронизированы</string>
-    <string name="setup_sync_not_done_body">Не удалось подтвердить, что настройки дошли до этого телевизора. Проверьте интернет на телевизоре и повторите.</string>
+    <string name="setup_sync_not_done_body">Не удалось подтвердить, что настройки дошли до этого устройства. Проверьте интернет на устройстве и повторите.</string>
     <string name="setup_sync_retry">Повторить</string>
     <string name="setup_sync_later">Позже</string>
     <string name="preflight_ready_body_paired">Телефон завершает настройку.</string>
@@ -484,7 +485,7 @@
     <string name="camera_add">Добавить</string>
     <string name="camera_added">Добавлена</string>
     <string name="cameras_searching">Поиск в сети…</string>
-    <string name="cameras_none_found">Камеры не ответили. Проверьте, что они в одной сети с телевизором и в приложении камеры включён ONVIF, и повторите поиск.</string>
+    <string name="cameras_none_found">Камеры не ответили. Проверьте, что они в одной сети с устройством и в приложении камеры включён ONVIF, и повторите поиск.</string>
     <string name="cameras_search_again">Искать снова</string>
     <string name="camera_login_sub">Имя и пароль, заданные в приложении камеры.</string>
     <string name="camera_user">Имя пользователя</string>
@@ -493,13 +494,13 @@
     <string name="camera_no_stream">Камера ответила, но не передала видео. Проверьте, что в её приложении включены ONVIF и RTSP.</string>
     <string name="camera_checking">Проверка…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Создайте долгосрочный токен доступа в Home Assistant: ваш профиль, «Безопасность», «Создать токен». Он хранится на этом телевизоре.</string>
+    <string name="home_assistant_sub">Создайте долгосрочный токен доступа в Home Assistant: ваш профиль, «Безопасность», «Создать токен». Он хранится на этом устройстве.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Токен доступа</string>
     <string name="home_assistant_connect">Подключить</string>
     <string name="home_assistant_change">Изменить адрес или токен</string>
     <string name="home_assistant_wrong_token">Home Assistant не принял этот токен.</string>
-    <string name="home_assistant_no_answer">Home Assistant не ответил. Проверьте адрес и то, что телевизор в той же сети.</string>
+    <string name="home_assistant_no_answer">Home Assistant не ответил. Проверьте адрес и то, что устройство в той же сети.</string>
     <string name="home_assistant_no_cameras">В Home Assistant пока нет камер.</string>
     <string name="cameras_done">Готово</string>
     <string name="camera_phone_title">Добавить камеры с телефона</string>

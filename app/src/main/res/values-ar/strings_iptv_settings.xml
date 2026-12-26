@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"الدليل وصفه في الرئيسية وكل ما يخص Live TV متوقف. يُشغَّل ويُوقف من الإعدادات ← الشريط الجانبي."</string>
     <string name="iptv_settings_turn_on">"تشغيل"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"استعادة النسخة السابقة؟"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"يُستبدل إعداد هذا التلفاز بالنسخة المحفوظة قبل آخر حفظ."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"يُستبدل إعداد هذا الجهاز بالنسخة المحفوظة قبل آخر حفظ."</string>
     <string name="iptv_settings_restore">"استعادة"</string>
     <string name="iptv_settings_delete_the_saved_setup">"حذف الإعداد المحفوظ؟"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"تُحذف النسخة المحفوظة ويتوقف هذا التلفاز عن المزامنة. يحتفظ هذا التلفاز بإعداده."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"تُحذف النسخة المحفوظة ويتوقف هذا الجهاز عن المزامنة. يحتفظ هذا الجهاز بإعداده."</string>
     <string name="iptv_settings_disconnect_google_drive">"فصل Google Drive؟"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"يتوقف هذا التلفاز عن المزامنة. تبقى نسختك الاحتياطية في Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"يتوقف هذا الجهاز عن المزامنة. تبقى نسختك الاحتياطية في Google Drive."</string>
     <string name="iptv_settings_disconnect">"فصل"</string>
     <string name="iptv_settings_playlists_guides">"قوائم التشغيل والأدلة"</string>
     <string name="iptv_settings_playlists">"قوائم التشغيل"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"الحساب"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"حساب Google الذي يُحفظ فيه إعداد Nuvio"</string>
     <string name="iptv_settings_connected">"متصل"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"إيقاف المزامنة على هذا التلفاز (تبقى النسخة في Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"إيقاف المزامنة على هذا الجهاز (تبقى النسخة في Drive)"</string>
     <string name="iptv_settings_setup_sync">"مزامنة الإعداد"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"تُحفظ قوائم التشغيل (مع بيانات الدخول) والأدلة والمفضلة واختيارات الرياضة والتقويم وإعدادات Live TV وتبقى متطابقة على كل جهاز تسجّل الدخول عليه. بعد تفعيلها، تختار ما يُضمَّن."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"حفظ إعداد هذا التلفاز وإبقاء كل الأجهزة متطابقة"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"حفظ إعداد هذا الجهاز وإبقاء كل الأجهزة متطابقة"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"يُبقي قوائم التشغيل والإعدادات متطابقة على كل جهاز تسجّل الدخول عليه."</string>
     <string name="iptv_settings_what_to_sync">"ما يُزامَن"</string>
     <string name="iptv_settings_sync_now">"مزامنة الآن"</string>
@@ -756,6 +756,7 @@
     <string name="iptv_side_menu_menu_features">"الشريط الجانبي"</string>
     <string name="phone_same_menu">"مزامنة الشريط الجانبي مع التلفاز"</string>
     <string name="phone_same_menu_on">"يتشارك هذا الجهاز والتلفاز الصفحات نفسها وترتيبها وصفحة البدء."</string>
+    <string name="phone_last_profile_sub">تخطي شاشة اختيار الملف الشخصي وفتح آخر ملف شخصي مستخدم على هذا الجهاز. يحتفظ التلفزيون باختياره الخاص.</string>
     <string name="phone_same_menu_off">"لهذا الجهاز صفحاته وترتيبها وصفحة بدء خاصة به."</string>
     <string name="phone_own_menu_bar">"أول أربع صفحات هي الشريط السفلي."</string>
     <string name="phone_menu_about">"صفحات التطبيق وترتيبها والصفحة التي يفتح عليها. الصفحة المتوقفة تكون متوقفة في كل مكان."</string>
@@ -989,7 +990,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"حفظ إعداداتي"</string>
     <string name="iptv_settings_setup_sync_not_now">"ليس الآن"</string>
     <string name="iptv_settings_setup_sync_saved_title">"لديك إعدادات Live TV محفوظة"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"لهذا التلفاز إعداداته الخاصة أيضًا. «دمج» يحتفظ بقوائم التشغيل والأدلة من كليهما. «استخدام الإعدادات المحفوظة» يستبدل ما على هذا التلفاز."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"لهذا الجهاز إعداداته الخاصة أيضًا. «دمج» يحتفظ بقوائم التشغيل والأدلة من كليهما. «استخدام الإعدادات المحفوظة» يستبدل ما على هذا الجهاز."</string>
     <string name="iptv_settings_setup_sync_combine_both">"دمج الاثنين"</string>
     <string name="iptv_settings_setup_sync_use_saved">"استخدام الإعدادات المحفوظة"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1021,4 +1022,6 @@
     <string name="iptv_settings_sports_only">مركز الرياضة فقط</string>
     <string name="iptv_settings_sports_only_value">مركز الرياضة فقط: %1$s</string>
     <string name="iptv_settings_sports_only_help">إخفاء هذه القنوات من البث المباشر. يظل بإمكان مركز الرياضة العثور عليها وتشغيلها.</string>
+    <string name="iptv_settings_use_https">استخدام HTTPS</string>
+    <string name="iptv_settings_use_https_sub">فعّله إذا كان عنوان مزوّدك يبدأ بـ https://</string>
 </resources>

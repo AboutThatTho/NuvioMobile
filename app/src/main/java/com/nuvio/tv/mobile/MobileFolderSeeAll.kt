@@ -61,7 +61,7 @@ fun MobileFolderSeeAll(
         }
         LazyVerticalGrid(
             state = state,
-            columns = GridCells.Fixed(3),
+            columns = GridCells.Adaptive(phonePosterCell(com.nuvio.tv.ui.components.LocalLandscapePosterMode.current)),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),

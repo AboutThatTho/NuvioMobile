@@ -76,12 +76,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Spored, njegova vrsta na zaslonu Domov in vse ostalo v Live TV je izklopljeno. Vklopi in izklopi se v Nastavitve → Stranska vrstica."</string>
     <string name="iptv_settings_turn_on">"Vklopi"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Obnovi prejšnjo kopijo?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Nastavitev tega televizorja se zamenja s kopijo, shranjeno pred zadnjim shranjevanjem."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"Nastavitev te naprave se zamenja s kopijo, shranjeno pred zadnjim shranjevanjem."</string>
     <string name="iptv_settings_restore">"Obnovi"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Izbriši shranjeno nastavitev?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Shranjena kopija se izbriše in ta televizor preneha sinhronizirati. Ta televizor obdrži svojo nastavitev."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Shranjena kopija se izbriše in ta naprava preneha sinhronizirati. Ta naprava obdrži svojo nastavitev."</string>
     <string name="iptv_settings_disconnect_google_drive">"Prekini povezavo z Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Ta televizor preneha sinhronizirati. Varnostna kopija ostane v vašem Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Ta naprava preneha sinhronizirati. Varnostna kopija ostane v vašem Google Drive."</string>
     <string name="iptv_settings_disconnect">"Prekini povezavo"</string>
     <string name="iptv_settings_playlists_guides">"Seznami predvajanja in sporedi"</string>
     <string name="iptv_settings_playlists">"Seznami predvajanja"</string>
@@ -574,10 +574,10 @@
     <string name="iptv_settings_account_2">"Račun"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Googlov račun, v katerega je shranjena vaša nastavitev Live TV"</string>
     <string name="iptv_settings_connected">"Povezano"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Ustavite sinhronizacijo na tem televizorju (vaša varnostna kopija ostane v Drivu)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Ustavite sinhronizacijo na tej napravi (vaša varnostna kopija ostane v Drivu)"</string>
     <string name="iptv_settings_setup_sync">"Sinhronizacija nastavitve"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vaši seznami predvajanja (vključno z njihovimi prijavami), sporedi, priljubljene, izbire za Šport in Koledar ter nastavitve Live TV so shranjeni in enaki na vsaki napravi, v katero se prijavite. Ko je vklopljeno, izberete, kaj je vključeno."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Shranite nastavitev tega televizorja in ohranite vse naprave enake"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Shranite nastavitev te naprave in ohranite vse naprave enake"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Ohranja vaše sezname predvajanja in nastavitve enake na vsaki napravi, v katero se prijavite."</string>
     <string name="iptv_settings_what_to_sync">"Kaj sinhronizirati"</string>
     <string name="iptv_settings_sync_now">"Sinhronizirajte zdaj"</string>
@@ -751,6 +751,7 @@
     <string name="iptv_side_menu_menu_features">"Stranska vrstica"</string>
     <string name="phone_same_menu">"Sinhroniziraj stransko vrstico s TV"</string>
     <string name="phone_same_menu_on">"Ta naprava in televizor imata iste strani, vrstni red in začetno stran."</string>
+    <string name="phone_last_profile_sub">Preskoči izbiro profila in odpre zadnji profil, uporabljen v tej napravi. Televizor ohrani svojo izbiro.</string>
     <string name="phone_same_menu_off">"Ta naprava ima svoje strani, vrstni red in začetno stran."</string>
     <string name="phone_own_menu_bar">"Prve štiri strani sestavljajo vrstico na dnu."</string>
     <string name="phone_menu_about">"Strani v aplikaciji, njihov vrstni red in stran, na kateri se odpre. Izklopljena stran je izklopljena povsod."</string>
@@ -984,7 +985,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Shrani mojo nastavitev"</string>
     <string name="iptv_settings_setup_sync_not_now">"Ne zdaj"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Imate shranjeno nastavitev Live TV"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Ta televizor ima tudi svojo nastavitev. Združi obdrži sezname predvajanja in vodnike obeh. Uporabi shranjeno nastavitev nadomesti tisto, kar je na tem televizorju."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Ta naprava ima tudi svojo nastavitev. Združi obdrži sezname predvajanja in vodnike obeh. Uporabi shranjeno nastavitev nadomesti tisto, kar je na tej napravi."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Združi obe"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Uporabi shranjeno nastavitev"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1016,4 +1017,6 @@
     <string name="iptv_settings_sports_only">Samo v športnem središču</string>
     <string name="iptv_settings_sports_only_value">Samo v športnem središču: %1$s</string>
     <string name="iptv_settings_sports_only_help">Skrij te kanale v TV v živo. Športno središče jih še vedno najde in predvaja.</string>
+    <string name="iptv_settings_use_https">Uporabi HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Vklopite, če se naslov vašega ponudnika začne s https://</string>
 </resources>

@@ -186,11 +186,11 @@
     <string name="discover_country_why_made_series">Serija iz ove zemlje (%1$s), sada među najpopularnijima.</string>
     <string name="discover_country_why_made_film">Film iz ove zemlje (%1$s), sada među najpopularnijima.</string>
     <string name="discover_country_setting">Prikaži moju zemlju u „Otkrijte”</string>
-    <string name="discover_country_setting_sub">Top 10 za striming, šta je u bioskopima i šta nastaje u zemlji podešenoj na vašem Android TV-u</string>
+    <string name="discover_country_setting_sub">Top 10 za striming, šta je u bioskopima i šta nastaje u zemlji podešenoj na vašem uređaju</string>
     <string name="licenses_attributions_justwatch_body">Podaci o dostupnosti strimovanja: JustWatch.</string>
     <string name="discover_country_change">Promeni zemlju</string>
     <string name="discover_country_choose">Odaberi zemlju</string>
-    <string name="discover_country_this_tv">Ovaj TV</string>
+    <string name="discover_country_this_tv">Ovaj uređaj</string>
     <string name="discover_country_empty">Trenutačno nema ničega za %1$s</string>
     <string name="discover_country_empty_sub">Pokušaj kasnije ili promeni zemlju.</string>
     <string name="discover_regional">"Regionalno"</string>

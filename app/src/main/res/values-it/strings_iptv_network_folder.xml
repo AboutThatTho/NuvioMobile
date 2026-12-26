@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Nome utente"</string>
     <string name="iptv_network_username_hint">"Lascia vuoto per l’accesso ospite"</string>
     <string name="iptv_network_password">"Password"</string>
-    <string name="iptv_network_tips">"Usa l’indirizzo IP del computer (spesso i nomi non vengono trovati). Su Windows condividi la cartella in lettura/scrittura per quell’utente e imposta la rete come Privata. Se la VPN di questo box è attiva, potrebbe essere necessario far passare la rete di casa."</string>
+    <string name="iptv_network_tips">"Usa l’indirizzo IP del computer (spesso i nomi non vengono trovati). Su Windows condividi la cartella in lettura/scrittura per quell’utente e imposta la rete come Privata. Se la VPN di questo dispositivo è attiva, potrebbe essere necessario far passare la rete di casa."</string>
     <string name="iptv_network_test_save">"Prova e salva"</string>
     <string name="iptv_network_save_anyway">"Salva comunque"</string>
     <string name="iptv_network_remove">"Rimuovi"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Ricerca nella rete di casa…"</string>
     <string name="iptv_network_find_pick">"Scegli il computer o il NAS su cui salvare le registrazioni."</string>
     <string name="iptv_network_find_none">"Non è stato trovato niente. Controlla che il computer o il NAS sia acceso, nella stessa rete e con la condivisione file attiva, poi cerca di nuovo. Oppure scrivi il suo indirizzo."</string>
-    <string name="iptv_network_find_no_network">"Questa TV non è in una rete di casa (Wi-Fi o Ethernet), quindi non c’è niente da cercare."</string>
-    <string name="iptv_network_find_vpn">"La VPN di questo box è attiva, quindi alcuni computer potrebbero non comparire. Se il tuo non è in elenco, scrivi il suo indirizzo."</string>
+    <string name="iptv_network_find_no_network">"Questo dispositivo non è in una rete di casa (Wi-Fi o Ethernet), quindi non c’è niente da cercare."</string>
+    <string name="iptv_network_find_vpn">"La VPN di questo dispositivo è attiva, quindi alcuni computer potrebbero non comparire. Se il tuo non è in elenco, scrivi il suo indirizzo."</string>
     <string name="iptv_network_find_again">"Cerca di nuovo"</string>
     <string name="iptv_network_find_back">"Indietro"</string>
     <string name="iptv_network_find_login_subtitle">"Accedi a %1$s."</string>

@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Másolás alkalmazása</string>
     <string name="sharing_managed_separately">Külön kezelve</string>
     <string name="sharing_use_for">Ezt a beállítást alkalmazd:</string>
-    <string name="sharing_use_for_device_wide">Már minden profilnál ugyanaz ezen a TV-n.</string>
+    <string name="sharing_use_for_device_wide">Már minden profilnál ugyanaz ezen az eszközön.</string>
     <string name="sharing_use_for_note">Minden profil közös értéket használ. Az Ez a profil beállítású profil megtartja a sajátját.</string>
     <string name="sharing_all_profiles">Minden profil</string>
     <string name="sharing_this_profile">Ez a profil</string>
-    <string name="sharing_kept_on_device">Ezen a TV-n marad</string>
+    <string name="sharing_kept_on_device">Ezen az eszközön marad</string>
     <string name="sharing_sync_devices">Szinkronizálás más eszközökre</string>
     <string name="sharing_sync_performance_note">Kikapcsolva, amíg be nem kapcsolod: hatással lehet a sebességre, a memóriára, a tárhelyre vagy arra, mit tud lejátszani ez a TV.</string>
     <string name="sharing_sync_note">Küldd el ezt a beállítást ugyanahhoz a profilhoz a többi TV-den és telefonodon.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Keress meg egy beállítást név alapján.</string>
     <string name="sharing_search_hint">Beállítás neve</string>
     <string name="sharing_search_confirm">Keresés</string>
-    <string name="sharing_device_only">Csak ezen a TV-n</string>
+    <string name="sharing_device_only">Csak ezen az eszközön</string>
     <string name="sharing_syncs">Szinkronizálódik</string>
     <string name="sharing_no_sync">Nem szinkronizálódik</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Beállítás</string>
     <string name="sharing_group_sync">Szinkronizálás a többi eszközödre</string>
     <string name="sharing_group_sync_off">A beállítások szinkronizálása ki van kapcsolva. Kapcsold be a Live TV beállításaiban az eszközök közötti szinkronizáláshoz.</string>
-    <string name="sharing_group_profiles">Profilok ezen a TV-n</string>
+    <string name="sharing_group_profiles">Profilok ezen az eszközön</string>
     <string name="sharing_group_settings">Minden beállítás</string>
     <string name="sharing_part_open">Egyedi beállítások kiválasztása</string>
     <string name="sharing_part_whole">Mindezek szinkronizálása</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">A fiók vagy a profil megváltozott másolás közben.</string>
     <string name="sharing_err_busy">A beállítások visszaállítása vagy másolása folyamatban van. Próbáld újra.</string>
     <string name="sharing_err_try_again">Közben megváltoztak a választásaid. Próbáld újra.</string>
-    <string name="sharing_err_not_saved_device">A választásaidat nem sikerült menteni ezen a TV-n.</string>
+    <string name="sharing_err_not_saved_device">A választásaidat nem sikerült menteni ezen az eszközön.</string>
     <string name="sharing_selected_count">%1$d kiválasztva</string>
     <string name="sharing_parts_on">%1$d / %2$d bekapcsolva</string>
     <string name="sharing_cat_profiles">Profilok és szülői felügyelet</string>
@@ -677,7 +677,7 @@
         <item quantity="one">%d beállítás</item>
         <item quantity="other">%d beállítás</item>
     </plurals>
-    <string name="sharing_page_subtitle">A tévé profiljai, a szinkronizálás a többi eszközöddel és a biztonsági mentések egy helyen.</string>
+    <string name="sharing_page_subtitle">Az eszköz profiljai, a szinkronizálás a többi eszközöddel és a biztonsági mentések egy helyen.</string>
     <string name="sharing_section_profiles">Profilok</string>
     <string name="sharing_section_profiles_summary">Profilok kezelése és beállítások másolása köztük</string>
     <string name="sharing_manage_profiles_summary">Profilok hozzáadása, szerkesztése, törlése és zárolása.</string>
@@ -698,7 +698,7 @@
     <string name="sharing_err_dest_profile_removed">Egy célprofilt eltávolítottak.</string>
     <string name="sharing_err_playback_backup_restore">A lejátszási beállítások biztonsági másolatát nem sikerült visszaállítani. Ellenőrizd a beállításait.</string>
     <string name="sharing_group_all">A csoport összes beállítása</string>
-    <string name="sharing_group_all_note">Egyszerre módosítja a csoport összes beállítását. Az ezen a tévén maradó beállítások nem változnak.</string>
+    <string name="sharing_group_all_note">Egyszerre módosítja a csoport összes beállítását. Az ezen az eszközön maradó beállítások nem változnak.</string>
     <string name="sharing_value_mixed">Vegyes</string>
     <string name="sharing_sec_playlists">Lejátszási listák</string>
     <string name="sharing_sec_backup_channels">Tartalék csatornák</string>

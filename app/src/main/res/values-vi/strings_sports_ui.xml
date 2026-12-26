@@ -600,7 +600,7 @@
     <string name="sportsui_not_found_guides">"Hiện chưa có trong lịch phát sóng các kênh của bạn. Lịch được cập nhật trong ngày, hãy xem lại khi gần giờ bắt đầu."</string>
     <string name="sportsui_not_found_live">"Chưa tìm thấy trong các kênh của bạn. Sẽ kiểm tra lại mỗi phút khi trang này đang mở."</string>
     <string name="sportsui_now_prefix">"Đang phát: "</string>
-    <string name="sportsui_playing_on_tv">"Đang phát trên TV này"</string>
+    <string name="sportsui_playing_on_tv">"Đang phát trên thiết bị này"</string>
     <string name="sportsui_postponed_caps">"HOÃN"</string>
     <string name="sportsui_premium_event">"SỰ KIỆN TRỰC TIẾP CAO CẤP"</string>
     <string name="sportsui_rec">"REC"</string>

@@ -30,7 +30,7 @@
     <string name="iptv_recorder_already_set">"Запись «%1$s» уже запланирована"</string>
     <string name="iptv_recorder_series_new">"Записываются новые серии «%1$s» на %2$s"</string>
     <string name="iptv_recorder_series_every">"Записываются все показы «%1$s» на %2$s"</string>
-    <string name="iptv_recorder_missed_off">"«%1$s» пропущено (приставка была выключена или спала)"</string>
+    <string name="iptv_recorder_missed_off">"«%1$s» пропущено (устройство было выключено или спало)"</string>
     <string name="iptv_recorder_missed">"«%1$s» пропущено"</string>
     <string name="iptv_recorder_lost_portal">"Не удалось сохранить «%1$s»: изменились данные портала"</string>
     <string name="iptv_recorder_lost_archive">"Не удалось сохранить «%1$s»: недоступен идентификатор архива портала"</string>

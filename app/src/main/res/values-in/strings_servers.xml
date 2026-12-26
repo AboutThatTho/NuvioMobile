@@ -64,7 +64,7 @@
     <string name="library_servers_empty_message">"Pilih pustaka yang ditampilkan di Pengaturan, di bawah Konten &amp; Penemuan, lalu Server media."</string>
     <string name="library_server_load_failed">"Tidak dapat memuat %1$s"</string>
     <string name="plex_add_description">"Masuk dengan kode di plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Tautkan TV ini ke akun Plex Anda. Kata sandi Plex tidak pernah dimasukkan di sini."</string>
+    <string name="plex_sign_in_subtitle">"Tautkan perangkat ini ke akun Plex Anda. Kata sandi Plex tidak pernah dimasukkan di sini."</string>
     <string name="servers_code_starting">"Mengambil kode…"</string>
     <string name="plex_code_instructions">"Di ponsel atau komputer, buka %1$s, masuk ke Plex, lalu masukkan kode ini."</string>
     <string name="plex_code_waiting">"Menunggu kode dimasukkan…"</string>
@@ -82,7 +82,7 @@
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_offline">"Offline"</string>
     <string name="plex_reach_relay_detail">"Plex Relay membatasi kualitas video"</string>
-    <string name="plex_reach_offline_detail">"Tidak bisa dijangkau dari TV ini"</string>
+    <string name="plex_reach_offline_detail">"Tidak bisa dijangkau dari perangkat ini"</string>
     <string name="plex_users_title">"Pilih pengguna Plex Home"</string>
     <string name="plex_users_subtitle">"Siapa yang menonton di %1$s?"</string>
     <string name="plex_user_admin">"Admin"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"Masukkan alamat yang Anda pakai untuk membuka Silo di browser."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Mencari Silo…"</string>
-    <string name="silo_code_subtitle">"Setujui TV ini di %1$s dari ponsel atau komputer."</string>
+    <string name="silo_code_subtitle">"Setujui perangkat ini di %1$s dari ponsel atau komputer."</string>
     <string name="silo_code_instructions">"Pindai kode, atau buka alamat ini di perangkat yang sudah masuk lalu masukkan kodenya."</string>
     <string name="silo_code_denied">"Proses masuk ini ditolak."</string>
     <string name="silo_code_unavailable">"Server ini tidak menyediakan masuk dengan kode."</string>

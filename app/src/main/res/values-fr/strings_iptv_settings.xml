@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Le guide, sa rangée sur l’accueil et tout le reste de la TV en direct sont désactivés. Cela s’active et se désactive dans Paramètres → Barre latérale."</string>
     <string name="iptv_settings_turn_on">"Activer"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Restaurer la copie précédente ?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"La configuration de ce téléviseur est remplacée par la copie enregistrée avant la dernière sauvegarde."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"La configuration de cet appareil est remplacée par la copie enregistrée avant la dernière sauvegarde."</string>
     <string name="iptv_settings_restore">"Restaurer"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Supprimer la configuration enregistrée ?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"La copie enregistrée est supprimée et ce téléviseur arrête la synchronisation. Ce téléviseur garde sa propre configuration."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"La copie enregistrée est supprimée et cet appareil arrête la synchronisation. Cet appareil garde sa propre configuration."</string>
     <string name="iptv_settings_disconnect_google_drive">"Déconnecter Google Drive ?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Ce téléviseur arrête la synchronisation. Votre sauvegarde reste dans votre Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Cet appareil arrête la synchronisation. Votre sauvegarde reste dans votre Google Drive."</string>
     <string name="iptv_settings_disconnect">"Déconnecter"</string>
     <string name="iptv_settings_playlists_guides">"Playlists et guides"</string>
     <string name="iptv_settings_playlists">"Playlists"</string>
@@ -549,10 +549,10 @@
     <string name="iptv_settings_account_2">"Compte"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Le compte Google où votre configuration TV en direct est enregistrée"</string>
     <string name="iptv_settings_connected">"Connecté"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Arrêter la synchronisation sur ce téléviseur (votre sauvegarde reste dans Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Arrêter la synchronisation sur cet appareil (votre sauvegarde reste dans Drive)"</string>
     <string name="iptv_settings_setup_sync">"Synchronisation de la configuration"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vos playlists (identifiants compris), guides, favoris, choix Sports et Calendrier et paramètres TV en direct sont enregistrés et identiques sur chaque appareil où vous êtes connecté. Une fois activé, vous choisissez ce qui est inclus."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Enregistrer la configuration de ce téléviseur et garder tous les appareils identiques"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Enregistrer la configuration de cet appareil et garder tous les appareils identiques"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Garde vos playlists et paramètres identiques sur chaque appareil où vous êtes connecté."</string>
     <string name="iptv_settings_what_to_sync">"Éléments à synchroniser"</string>
     <string name="iptv_settings_sync_now">"Synchroniser maintenant"</string>
@@ -753,6 +753,7 @@
     <string name="iptv_side_menu_menu_features">"Barre latérale"</string>
     <string name="phone_same_menu">"Synchroniser la barre latérale avec la TV"</string>
     <string name="phone_same_menu_on">"Cet appareil et votre TV partagent les mêmes pages, le même ordre et la même page d'ouverture."</string>
+    <string name="phone_last_profile_sub">Passe le choix du profil et ouvre le dernier profil utilisé sur cet appareil. Votre TV garde son propre choix.</string>
     <string name="phone_same_menu_off">"Cet appareil a ses propres pages, leur ordre et sa page d'ouverture."</string>
     <string name="phone_own_menu_bar">"Les quatre premières pages forment la barre du bas."</string>
     <string name="phone_menu_about">"Les pages de l\'appli, leur ordre et la page sur laquelle elle s\'ouvre. Une page désactivée l\'est partout."</string>
@@ -986,7 +987,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Enregistrer ma configuration"</string>
     <string name="iptv_settings_setup_sync_not_now">"Pas maintenant"</string>
     <string name="iptv_settings_setup_sync_saved_title">"Vous avez une configuration Live TV enregistrée"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"Ce téléviseur a aussi sa propre configuration. Combiner garde les playlists et les guides des deux. Utiliser la configuration enregistrée remplace ce qui est sur ce téléviseur."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"Cet appareil a aussi sa propre configuration. Combiner garde les playlists et les guides des deux. Utiliser la configuration enregistrée remplace ce qui est sur cet appareil."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Combiner les deux"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Utiliser la configuration enregistrée"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1018,4 +1019,6 @@
     <string name="iptv_settings_sports_only">Hub Sports uniquement</string>
     <string name="iptv_settings_sports_only_value">Hub Sports uniquement : %1$s</string>
     <string name="iptv_settings_sports_only_help">Masquer ces chaînes de la TV en direct. Le Hub Sports peut toujours les trouver et les lire.</string>
+    <string name="iptv_settings_use_https">Utiliser HTTPS</string>
+    <string name="iptv_settings_use_https_sub">À activer si l’adresse de votre fournisseur commence par https://</string>
 </resources>

@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Použít kopii</string>
     <string name="sharing_managed_separately">Spravováno samostatně</string>
     <string name="sharing_use_for">Použít toto nastavení pro</string>
-    <string name="sharing_use_for_device_wide">Už je stejné pro všechny profily na této TV.</string>
+    <string name="sharing_use_for_device_wide">Už je stejné pro všechny profily na tomto zařízení.</string>
     <string name="sharing_use_for_note">Všechny profily sdílejí jednu hodnotu. Profil nastavený na Tento profil si ponechá vlastní.</string>
     <string name="sharing_all_profiles">Všechny profily</string>
     <string name="sharing_this_profile">Tento profil</string>
-    <string name="sharing_kept_on_device">Ponecháno na této TV</string>
+    <string name="sharing_kept_on_device">Ponecháno na tomto zařízení</string>
     <string name="sharing_sync_devices">Synchronizovat do dalších zařízení</string>
     <string name="sharing_sync_performance_note">Vypnuto, dokud to nezapnete: může ovlivnit rychlost, paměť, úložiště nebo to, co tato TV dokáže přehrát.</string>
     <string name="sharing_sync_note">Odešle toto nastavení stejnému profilu na vašich dalších TV a telefonech.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Najděte nastavení podle názvu.</string>
     <string name="sharing_search_hint">Název nastavení</string>
     <string name="sharing_search_confirm">Hledat</string>
-    <string name="sharing_device_only">Jen tato TV</string>
+    <string name="sharing_device_only">Jen toto zařízení</string>
     <string name="sharing_syncs">Synchronizuje se</string>
     <string name="sharing_no_sync">Nesynchronizuje se</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Nastavení</string>
     <string name="sharing_group_sync">Synchronizovat do vašich dalších zařízení</string>
     <string name="sharing_group_sync_off">Synchronizace nastavení je vypnutá. Zapněte ji v nastavení Live TV, aby se synchronizovalo mezi zařízeními.</string>
-    <string name="sharing_group_profiles">Profily na této TV</string>
+    <string name="sharing_group_profiles">Profily na tomto zařízení</string>
     <string name="sharing_group_settings">Všechna nastavení</string>
     <string name="sharing_part_open">Vybrat jednotlivá nastavení</string>
     <string name="sharing_part_whole">Synchronizovat vše z tohoto</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Účet nebo profil se během kopírování změnil.</string>
     <string name="sharing_err_busy">Nastavení se právě obnovuje nebo kopíruje. Zkuste to znovu.</string>
     <string name="sharing_err_try_again">Vaše volby se mezitím změnily. Zkuste to znovu.</string>
-    <string name="sharing_err_not_saved_device">Vaše volby se na této TV nepodařilo uložit.</string>
+    <string name="sharing_err_not_saved_device">Vaše volby se na tomto zařízení nepodařilo uložit.</string>
     <string name="sharing_selected_count">Vybráno: %1$d</string>
     <string name="sharing_parts_on">Zapnuto %1$d z %2$d</string>
     <string name="sharing_cat_profiles">Profily a rodičovská kontrola</string>
@@ -679,7 +679,7 @@
         <item quantity="many">%d nastavení</item>
         <item quantity="other">%d nastavení</item>
     </plurals>
-    <string name="sharing_page_subtitle">Profily na této televizi, synchronizace s ostatními zařízeními a zálohy na jednom místě.</string>
+    <string name="sharing_page_subtitle">Profily na tomto zařízení, synchronizace s ostatními zařízeními a zálohy na jednom místě.</string>
     <string name="sharing_section_profiles">Profily</string>
     <string name="sharing_section_profiles_summary">Spravujte profily a kopírujte mezi nimi nastavení</string>
     <string name="sharing_manage_profiles_summary">Přidávejte, upravujte, mažte a zamykejte profily.</string>
@@ -700,7 +700,7 @@
     <string name="sharing_err_dest_profile_removed">Cílový profil byl odebrán.</string>
     <string name="sharing_err_playback_backup_restore">Zálohu nastavení přehrávání se nepodařilo obnovit. Zkontrolujte její nastavení.</string>
     <string name="sharing_group_all">Všechna nastavení v této skupině</string>
-    <string name="sharing_group_all_note">Změní najednou všechna nastavení v této skupině. Nastavení, která zůstávají na této televizi, se nezmění.</string>
+    <string name="sharing_group_all_note">Změní najednou všechna nastavení v této skupině. Nastavení, která zůstávají na tomto zařízení, se nezmění.</string>
     <string name="sharing_value_mixed">Různé</string>
     <string name="sharing_sec_playlists">Playlisty</string>
     <string name="sharing_sec_backup_channels">Záložní kanály</string>

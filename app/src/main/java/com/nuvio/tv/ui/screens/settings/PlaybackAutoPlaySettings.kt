@@ -96,6 +96,14 @@ internal fun PlaybackStreamSelectionSection(
         onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } },
         expandSubtitleOnFocus = true
     )
+    // Needs Best Match's pick to know what to load.
+    if (settings.bestMatch) SettingsToggleRow(
+        title = stringResource(R.string.load_before_play_title),
+        subtitle = stringResource(R.string.load_before_play_sub),
+        checked = settings.loadBeforePlay,
+        onToggle = { onUpdate { setLoadBeforePlay(!settings.loadBeforePlay) } },
+        expandSubtitleOnFocus = true
+    )
 
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),

@@ -26,7 +26,7 @@
     <string name="sportsui_sx_check_preview_short">"Con vista previa"</string>
     <string name="sportsui_sx_turn_on">"Activar"</string>
     <string name="sportsui_sx_and_more">" y %1$d más"</string>
-    <string name="sportsui_sx_same_as_tv">"Igual que este televisor (%1$s)"</string>
+    <string name="sportsui_sx_same_as_tv">"Igual que este dispositivo (%1$s)"</string>
     <string name="sportsui_sx_forget_them">"Olvidarlas"</string>
     <string name="sportsui_sx_channel_gone">"El canal ya no está en tus playlists"</string>
     <string name="sportsui_sx_forget_all">"Olvidar todas las correcciones de canales"</string>

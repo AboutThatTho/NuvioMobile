@@ -48,12 +48,12 @@
     <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"The guide, its row on Home and everything else of Live TV\'s is off. It\'s switched on and off in Settings → Sidebar."</string>
     <string name="iptv_settings_turn_on">"Turn On"</string>
     <string name="iptv_settings_restore_the_earlier_copy">"Restore the earlier copy?"</string>
-    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"This TV\'s setup is replaced with the copy saved before the last save."</string>
+    <string name="iptv_settings_this_tv_s_setup_is_replaced_with_the">"This device\'s setup is replaced with the copy saved before the last save."</string>
     <string name="iptv_settings_restore">"Restore"</string>
     <string name="iptv_settings_delete_the_saved_setup">"Delete the saved setup?"</string>
-    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"The saved copy is deleted and this TV stops syncing. This TV keeps its own setup."</string>
+    <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"The saved copy is deleted and this device stops syncing. This device keeps its own setup."</string>
     <string name="iptv_settings_disconnect_google_drive">"Disconnect Google Drive?"</string>
-    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"This TV stops syncing. Your backup stays in your Google Drive."</string>
+    <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"This device stops syncing. Your backup stays in your Google Drive."</string>
     <string name="iptv_settings_disconnect">"Disconnect"</string>
     <string name="iptv_settings_playlists_guides">"Playlists &amp; Guides"</string>
     <string name="iptv_settings_playlists">"Playlists"</string>
@@ -548,10 +548,10 @@
     <string name="iptv_settings_account_2">"Account"</string>
     <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"The Google account your Nuvio setup is saved to"</string>
     <string name="iptv_settings_connected">"Connected"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stop syncing on this TV (your backup stays in Drive)"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stop syncing on this device (your backup stays in Drive)"</string>
     <string name="iptv_settings_setup_sync">"Setup Sync"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved and kept the same on every device you sign in on. Once it\'s on, you choose what\'s included."</string>
-    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Save this TV\'s setup and keep every device the same"</string>
+    <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Save this device\'s setup and keep every device the same"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Keeps your playlists and settings the same on every device you sign in on."</string>
     <string name="iptv_settings_what_to_sync">"What to sync"</string>
     <string name="iptv_settings_sync_now">"Sync Now"</string>
@@ -756,6 +756,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
     <string name="phone_same_menu">"Sync Sidebar With TV"</string>
     <string name="phone_same_menu_on">"This device and your TV share the same pages, order and opening page."</string>
+    <string name="phone_last_profile_sub">Skip Who\'s Watching and open the last profile used on this device. Your TV keeps its own choice.</string>
     <string name="phone_same_menu_off">"This device has its own pages, order and opening page."</string>
     <string name="phone_own_menu_bar">"The first four pages are the bar at the bottom."</string>
     <string name="phone_menu_about">"The pages in the app, their order, and the page it opens on. A page that's off is off everywhere."</string>
@@ -1008,7 +1009,7 @@
     <string name="iptv_settings_setup_sync_save_my_setup">"Save My Setup"</string>
     <string name="iptv_settings_setup_sync_not_now">"Not Now"</string>
     <string name="iptv_settings_setup_sync_saved_title">"You have a saved Live TV setup"</string>
-    <string name="iptv_settings_setup_sync_saved_body">"This TV has its own setup too. Combine keeps the playlists and guides from both. Use the saved setup replaces what is on this TV."</string>
+    <string name="iptv_settings_setup_sync_saved_body">"This device has its own setup too. Combine keeps the playlists and guides from both. Use the saved setup replaces what is on this device."</string>
     <string name="iptv_settings_setup_sync_combine_both">"Combine Both"</string>
     <string name="iptv_settings_setup_sync_use_saved">"Use the Saved Setup"</string>
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
@@ -1020,4 +1021,6 @@
     <string name="iptv_settings_sports_only">Sports Hub Only</string>
     <string name="iptv_settings_sports_only_value">Sports Hub Only: %1$s</string>
     <string name="iptv_settings_sports_only_help">Hide these channels from Live TV. Sports Hub can still find and play them.</string>
+    <string name="iptv_settings_use_https">Use HTTPS</string>
+    <string name="iptv_settings_use_https_sub">Turn on if your provider\'s address starts with https://</string>
 </resources>
