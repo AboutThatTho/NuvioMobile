@@ -57,6 +57,8 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         if (vr) openScreen()
         QuestVr.on = screen != null
         redirect = screen != null
+        // Added first, so everything else comes before it: Back with nowhere to go does nothing, instead of closing the theater.
+        if (screen != null) onBackPressedDispatcher.addCallback(object : androidx.activity.OnBackPressedCallback(true) { override fun handleOnBackPressed() = Unit })
         try {
             super.onCreate(savedInstanceState)
         } finally {
@@ -77,16 +79,34 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         val rooms = QuestRoom(this).also { room = it }
         tablets = QuestTablets(this, rooms)
         rooms.load()
+        followFile()
     }
 
-    /** A preview is driven from outside: `--es point "target,type,x,y"`, `--es press "hand,button"`, `--ei remote code`. */
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        if (!preview) return
-        intent.getStringExtra("point")?.split(',')?.let { pointer(it[0].toInt(), it[1].toInt(), it[2].toFloat(), it[3].toFloat()) }
-        intent.getStringExtra("press")?.split(',')?.let { button(it[0].toInt(), it[1].toInt(), true); button(it[0].toInt(), it[1].toInt(), false) }
-        intent.getIntExtra("remote", 0).takeIf { it != 0 }?.let(::key)
+    /**
+     * A preview is driven from outside, by lines in the file `do.txt` beside its picture: `tap target x y`,
+     * `hold target x y`, `move target x y`, `press hand button`, `stick hand x y`, `remote code`.
+     */
+    private fun followFile() {
+        if (!preview || isDestroyed) return
+        val file = java.io.File(getExternalFilesDir(null), "do.txt")
+        val lines = runCatching { if (file.exists()) file.readLines().also { file.delete() } else emptyList() }.getOrDefault(emptyList())
+        lines.map { it.trim().split(' ') }.filter { it.size > 1 }.forEach { w ->
+            val x = w.getOrNull(2)?.toFloatOrNull() ?: 0f
+            val y = w.getOrNull(3)?.toFloatOrNull() ?: 0f
+            val on = w[1].toInt()
+            when (w[0]) {
+                "tap" -> { pointer(on, HOVER, x, y); pointer(on, DOWN, x, y); handler.postDelayed({ pointer(on, UP, x, y) }, 60) }
+                "hold" -> { pointer(on, HOVER, x, y); pointer(on, DOWN, x, y); handler.postDelayed({ pointer(on, UP, x, y) }, 900) }
+                "move" -> pointer(on, HOVER, x, y)
+                "press" -> { button(on, x.toInt(), true); button(on, x.toInt(), false) }
+                "stick" -> { stick(on, x, y); handler.postDelayed({ stick(on, 0f, 0f) }, 60) }
+                "remote" -> key(on)
+            }
+        }
+        handler.postDelayed(::followFile, 100)
     }
+
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
 
     private fun openScreen() {
         runCatching {

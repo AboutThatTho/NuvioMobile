@@ -290,7 +290,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val ink = if (hot) INK else WHITE
         if (note == null) text(c, label, r.centerX(), r.centerY(), size, ink, true, Paint.Align.CENTER, r.width() - 16)
         else {
-            text(c, note, r.centerX(), r.top + r.height() * 0.32f, 21f, if (hot) INK else GREY, false, Paint.Align.CENTER, r.width() - 16)
+            text(c, note, r.centerX(), r.top + r.height() * 0.32f, 23f, if (hot) INK else GREY, false, Paint.Align.CENTER, r.width() - 16)
             text(c, label, r.centerX(), r.top + r.height() * 0.68f, size, ink, true, Paint.Align.CENTER, r.width() - 16)
         }
     }
@@ -490,7 +490,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.button(c, cell(1, 0), pick(R.string.quest_flat, R.string.quest_side_by_side, R.string.quest_top_bottom, R.string.quest_triple, at = room.format), note = s(R.string.quest_format)) { room.format = (room.format + 1) % 4 }
         t.button(c, cell(2, 0), pick(R.string.quest_off, R.string.quest_on, at = room.sharp), note = s(R.string.quest_sharpen)) { room.sharp = 1 - room.sharp }
         if (room.place.wings) t.button(c, cell(0, 1), pick(R.string.quest_sides_always, R.string.quest_sides_action, R.string.quest_off, at = room.sides), note = s(R.string.quest_side_screens)) { room.sides = (room.sides + 1) % 3 }
-        else fill(c, cell(0, 1), 20f, CARD).also { text(c, s(R.string.quest_sides_where), cell(0, 1).centerX(), cell(0, 1).centerY(), 22f, GREY, false, Paint.Align.CENTER, cell(0, 1).width() - 20) }
+        else fill(c, cell(0, 1), 20f, CARD).also { text(c, s(R.string.quest_sides_where), cell(0, 1).centerX(), cell(0, 1).centerY(), 23f, GREY, false, Paint.Align.CENTER, cell(0, 1).width() - 20) }
         t.button(c, cell(1, 1), pick(R.string.quest_rumble_4d, R.string.quest_rumble_all, R.string.quest_off, at = room.rumble), note = s(R.string.quest_rumble)) { room.rumble = (room.rumble + 1) % 3 }
         t.button(c, cell(2, 1), if (room.timing == 0) s(R.string.quest_timing_normal) else s(R.string.quest_timing_ms, room.timing * 40), note = s(R.string.quest_timing)) { room.timing = if (room.timing >= 6) -6 else room.timing + 1 }
         t.slider(c, RectF(44f, 400f, 1156f, 490f), s(R.string.quest_brightness), s(R.string.quest_percent, 25 + (room.dim * 7.5f).toInt()), room.dim / 10f) { room.dim = (it * 10 + 0.5f).toInt() }
