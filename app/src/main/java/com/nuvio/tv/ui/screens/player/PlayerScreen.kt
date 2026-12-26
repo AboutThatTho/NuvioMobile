@@ -1092,6 +1092,7 @@ fun PlayerScreen(
                 } else false
             }
     ) {
+        com.nuvio.tv.quest.QuestMediaKeys(viewModel)
         val postPlayRecommendationPlayerWidth by animateFloatAsState(
             targetValue = if (postPlayRecommendationState.isVisible) 0.32f else 1f,
             animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),

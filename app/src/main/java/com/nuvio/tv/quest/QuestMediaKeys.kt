@@ -1,0 +1,30 @@
+package com.nuvio.tv.quest
+
+import android.view.KeyEvent
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import com.nuvio.tv.ui.screens.player.PlayerEvent
+import com.nuvio.tv.ui.screens.player.PlayerScrubRates
+import com.nuvio.tv.ui.screens.player.PlayerViewModel
+import com.nuvio.tv.ui.screens.player.handleRemoteMediaKey
+
+/**
+ * Play, pause and skip from the controllers and the tablet go straight to the film. As keys they only reach the player
+ * while something in it has the focus, which nothing has when everything is pointed at.
+ */
+@Composable
+internal fun QuestMediaKeys(viewModel: PlayerViewModel) {
+    if (!QuestVr.on) return
+    DisposableEffect(viewModel) {
+        val keys: (KeyEvent) -> Boolean = { event ->
+            val skip = event.keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD || event.keyCode == KeyEvent.KEYCODE_MEDIA_REWIND
+            if (skip) {
+                val forward = event.keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD
+                if (event.action == KeyEvent.ACTION_DOWN) viewModel.onEvent(PlayerEvent.OnSeekBy(PlayerScrubRates.deltaMsForKeyRepeat(repeatCount = 0, forward = forward)))
+                true
+            } else viewModel.handleRemoteMediaKey(event, viewModel.uiState.value.showPauseOverlay)
+        }
+        QuestVr.playerKeys = keys
+        onDispose { if (QuestVr.playerKeys === keys) QuestVr.playerKeys = null }
+    }
+}

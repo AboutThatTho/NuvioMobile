@@ -9,8 +9,11 @@ V stremio://raw.githubusercontent.com/AboutThatTho/NuvioMobile/vr-preview-addon/
 V nuvio://movie/tt0099785; sleep 14
 do_ move 10 0.11 0.62; sleep 1; tap 10 0.11 0.62; shot 17-play 10
 shot 18-play-later 12
-do_ press 1 0; shot 19-A 3
+do_ press 1 0; shot 19-A 4
 shot 20-paused 4
-do_ press 1 0; shot 21-A-again 14
+do_ stick 1 1 0; shot 21-skipped 4
+do_ press 1 0; shot 21b-A-again 5
+tap 10 0.5 0.4; shot 21c-controls 2
+do_ press 1 3; shot 21d-tablets 3
 do_ tap 0 0.95 0.92; shot 22-hidden 4
 do_ press 1 1; shot 23-back 5

@@ -40,6 +40,9 @@ object QuestVr {
     var watching: Boolean = false
         private set
 
+    /** The film's own play, pause and skip ([QuestMediaKeys]); null when no film is open. */
+    var playerKeys: ((android.view.KeyEvent) -> Boolean)? = null
+
     fun open(item: DrawerItem) { select?.invoke(item) }
 
     internal fun publish(items: List<DrawerItem>, selectedRoute: String?, profile: String, watchingNow: Boolean, onSelect: (DrawerItem) -> Unit) {
