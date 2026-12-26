@@ -74,7 +74,7 @@ class QuestRoom(private val context: Context) {
     fun load() {
         push()
         work.execute {
-            listOf("texA" to 25, "texN" to 25, "cards" to 10).forEachIndexed { which, (name, layers) ->
+            listOf("texA" to 25, "texN" to 25, "cards" to 12).forEachIndexed { which, (name, layers) ->
                 runCatching {
                     val b = asset("$name.webp").let { BitmapFactory.decodeByteArray(it, 0, it.size) }
                     val out = ByteBuffer.allocate(b.width * b.height * 4)
