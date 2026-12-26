@@ -688,4 +688,6 @@
     <string name="home_problem_setup_off">"إيقاف تطبيق الإعداد من Google"</string>
     <string name="home_problem_setup_title">"قد تظهر شاشة سوداء بعد إعادة التشغيل"</string>
     <string name="home_problem_setup_body">"لانشر التلفزيون الأصلي متوقف، وحلّت شاشة الإعداد من Google محله على زر Home. أوقفها أيضًا ليفتح زر Home تطبيق Nuvio."</string>
+    <string name="button_mapper_previous_channel">"القناة السابقة"</string>
+    <string name="button_mapper_previous_channel_sub">"العودة إلى القناة التي شاهدتها قبلها. خارج البث المباشر، فتح آخر قناة شاهدتها"</string>
 </resources>

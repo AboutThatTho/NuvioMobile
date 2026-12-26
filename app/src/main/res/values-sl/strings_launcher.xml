@@ -682,4 +682,6 @@
     <string name="home_problem_setup_off">"Izklopi Googlovo aplikacijo za nastavitev"</string>
     <string name="home_problem_setup_title">"Po vnovičnem zagonu se lahko prikaže črn zaslon"</string>
     <string name="home_problem_setup_body">"Zaganjalnik televizorja je izklopljen, njegovo mesto na gumbu Domov pa je prevzel Googlov zaslon za nastavitev. Izklopite še tega in Domov bo odprl Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Prejšnji kanal"</string>
+    <string name="button_mapper_previous_channel_sub">"Vrne se na kanal, ki ste ga gledali prej. Zunaj TV v živo odpre nazadnje gledani kanal"</string>
 </resources>

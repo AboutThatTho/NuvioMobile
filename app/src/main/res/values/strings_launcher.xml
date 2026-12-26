@@ -812,4 +812,6 @@
     <string name="radio_favorite">Favorite</string>
     <string name="radio_favorited">Favorited</string>
     <string name="radio_stations">Radio Stations</string>
+    <string name="button_mapper_previous_channel">"Previous Channel"</string>
+    <string name="button_mapper_previous_channel_sub">"Switch back to the channel you watched before. Outside Live TV, open the last channel you watched"</string>
 </resources>

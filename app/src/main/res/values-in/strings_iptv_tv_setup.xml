@@ -72,4 +72,9 @@
     <string name="best_match_sub">"Mencari sumber begitu halaman judul terbuka dan memilih yang terbaik untuk perangkat ini, sehingga siap saat Anda menekan Putar. Pilihannya tampil di bawah judul dan sebagai Putar Terbaik di atas daftar sumber. Matikan jika ada addon yang menambah atau mengambil konten saat dicari."</string>
     <string name="load_before_play_title">Muat Sebelum Diputar</string>
     <string name="load_before_play_sub">Memuat beberapa detik pertama video yang dipilih saat halaman judulnya terbuka, agar lebih cepat mulai ketika Anda menekan Putar. Memakai sedikit data meski tidak diputar. Tidak pernah lewat data seluler.</string>
+    <string name="switch_sources_that_stop_title">"Ganti Sumber yang Terus Berhenti"</string>
+    <string name="switch_sources_that_stop_sub">"Jika sumber macet atau terus berhenti saat Anda menonton, Nuvio menguji sumber lain dan melanjutkan dengan yang lebih cepat dari posisi yang sama. Untuk sumber yang Anda pilih sendiri, Nuvio bertanya dulu."</string>
+    <string name="source_stops_title">"Sumber Ini Terus Berhenti"</string>
+    <string name="source_stops_body">"Pemuatannya kurang cepat. Sumber lain mungkin lebih lancar, dari posisi yang sama."</string>
+    <string name="source_stopped_switched">"Sumber sebelumnya terus berhenti. Memutar yang lain."</string>
 </resources>

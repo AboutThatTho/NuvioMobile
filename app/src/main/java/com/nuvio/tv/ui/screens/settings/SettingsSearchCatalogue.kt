@@ -446,6 +446,7 @@ internal fun settingsSearchCatalogue(
         playback(PlaybackSection.STREAM_SELECTION) {
             row(R.string.best_match_title, R.string.best_match_sub)
             row(R.string.load_before_play_title, R.string.load_before_play_sub)
+            row(R.string.switch_sources_that_stop_title, R.string.switch_sources_that_stop_sub)
             row(R.string.autoplay_stream_selection)
             row(R.string.autoplay_regex_title)
             row(R.string.autoplay_fallback_next_source)

@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Google\'ın Kurulum Uygulamasını Kapat"</string>
     <string name="home_problem_setup_title">"Yeniden Başlatınca Siyah Ekran Görünebilir"</string>
     <string name="home_problem_setup_body">"TV\'nin kendi launcher\'ı kapalı ve Home tuşunda onun yerini Google\'ın kurulum ekranı aldı. Onu da kapat, Home Nuvio\'yu açsın."</string>
+    <string name="button_mapper_previous_channel">"Önceki kanal"</string>
+    <string name="button_mapper_previous_channel_sub">"Önceden izlediğiniz kanala geri döner. Canlı TV dışında, son izlediğiniz kanalı açar"</string>
 </resources>

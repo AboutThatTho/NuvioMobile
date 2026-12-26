@@ -51,6 +51,9 @@ class LauncherHost(
     internal val pendingMappedRouteRequest = MutableStateFlow<String?>(null)
     internal val pendingMappedRouteNonce = MutableStateFlow(0)
 
+    /** Set when a mapped Previous Channel was pressed where no channel is on. */
+    internal val pendingLastChannel = MutableStateFlow(false)
+
     /**
      * Incremented on every HOME request (the Home key via the Home app role or the launcher's
      * accessibility service, or a plain HOME-category launch). Navigation observes it and returns to the
@@ -290,6 +293,10 @@ class LauncherHost(
                 true
             }
             ButtonAction.OpenTvGuide -> { openMappedRoute(Screen.LiveTv.route); true }
+            ButtonAction.PreviousChannel -> {
+                if (!PreviousChannelButton.press(activity)) pendingLastChannel.value = true
+                true
+            }
             ButtonAction.OpenLiveTv -> {
                 com.nuvio.tv.livetv.calendar.CalendarNav.openLiveTv()
                 true

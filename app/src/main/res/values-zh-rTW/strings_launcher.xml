@@ -673,4 +673,6 @@
     <string name="home_problem_setup_off">"關閉 Google 的設定應用程式"</string>
     <string name="home_problem_setup_title">"重新啟動後可能會出現黑畫面"</string>
     <string name="home_problem_setup_body">"電視內建的啟動器已關閉，Google 的設定畫面佔用了主畫面鍵。把它也關閉後，主畫面鍵就會開啟 Nuvio。"</string>
+    <string name="button_mapper_previous_channel">"上一個頻道"</string>
+    <string name="button_mapper_previous_channel_sub">"切回先前觀看的頻道。不在直播電視時，開啟上次觀看的頻道"</string>
 </resources>

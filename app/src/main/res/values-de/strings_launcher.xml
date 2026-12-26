@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Googles Einrichtungs-App ausschalten"</string>
     <string name="home_problem_setup_title">"Nach einem Neustart könnte der Bildschirm schwarz bleiben"</string>
     <string name="home_problem_setup_body">"Der eigene Launcher deines Fernsehers ist aus, und Googles Einrichtungsbildschirm hat seinen Platz auf der Home-Taste übernommen. Schalte auch ihn aus, dann öffnet Home Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Vorheriger Sender"</string>
+    <string name="button_mapper_previous_channel_sub">"Zurück zum Sender, den du davor gesehen hast. Außerhalb von Live-TV wird der zuletzt gesehene Sender geöffnet"</string>
 </resources>

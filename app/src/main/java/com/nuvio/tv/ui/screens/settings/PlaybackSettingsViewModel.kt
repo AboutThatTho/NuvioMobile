@@ -108,6 +108,7 @@ import com.nuvio.tv.data.local.setSkipIntroEnabled
 import com.nuvio.tv.data.local.setSkipSilence
 import com.nuvio.tv.data.local.setStillWatchingEnabled
 import com.nuvio.tv.data.local.setStillWatchingEpisodeThreshold
+import com.nuvio.tv.data.local.setSwitchSourcesThatStop
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackMaxSources
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackOnFailure
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackStartupTimeoutSeconds
@@ -746,6 +747,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setPreloadNextEpisodeSources(enabled: Boolean) {
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
+    }
+
+    suspend fun setSwitchSourcesThatStop(enabled: Boolean) {
+        playerSettingsDataStore.setSwitchSourcesThatStop(enabled)
     }
 
     suspend fun setLoadBeforePlay(enabled: Boolean) {

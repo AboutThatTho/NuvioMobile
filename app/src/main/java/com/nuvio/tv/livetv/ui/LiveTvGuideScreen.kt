@@ -1998,7 +1998,7 @@ private fun LiveTvGuideScreenBody(
                                         true
                                     }
                                     code == android.view.KeyEvent.KEYCODE_LAST_CHANNEL -> {
-                                        viewModel.previousChannel()?.let { playChannel(it) }
+                                        viewModel.previousChannel().let { if (it != null) playChannel(it) else com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.repository.text(R.string.iptv_pl_no_previous)) }
                                         true
                                     }
                                     else -> false

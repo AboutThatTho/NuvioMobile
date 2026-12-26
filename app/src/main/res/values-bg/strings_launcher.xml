@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Изключване на приложението за настройка на Google"</string>
     <string name="home_problem_setup_title">"След рестарт може да се появи черен екран"</string>
     <string name="home_problem_setup_body">"Стартерът на телевизора е изключен и екранът за настройка на Google е заел мястото му на бутона „Начало“. Изключете и него и „Начало“ ще отваря Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Предишен канал"</string>
+    <string name="button_mapper_previous_channel_sub">"Връща към канала, който гледахте преди това. Извън телевизията на живо отваря последния гледан канал"</string>
 </resources>

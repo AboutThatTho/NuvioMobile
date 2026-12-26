@@ -673,4 +673,6 @@
     <string name="home_problem_setup_off">"Googleのセットアップアプリをオフにする"</string>
     <string name="home_problem_setup_title">"再起動すると黒い画面になる可能性があります"</string>
     <string name="home_problem_setup_body">"テレビ標準のランチャーがオフになっていて、代わりにGoogleのセットアップ画面がHomeボタンに割り当てられています。それもオフにすると、HomeでNuvioが開きます。"</string>
+    <string name="button_mapper_previous_channel">"前のチャンネル"</string>
+    <string name="button_mapper_previous_channel_sub">"直前に見ていたチャンネルに戻ります。ライブTV以外では、最後に見たチャンネルを開きます"</string>
 </resources>

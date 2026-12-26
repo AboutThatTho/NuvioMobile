@@ -679,4 +679,6 @@
     <string name="home_problem_setup_off">"Oprește aplicația de configurare Google"</string>
     <string name="home_problem_setup_title">"O repornire ar putea afișa un ecran negru"</string>
     <string name="home_problem_setup_body">"Lansatorul TV-ului este oprit, iar ecranul de configurare Google i-a luat locul pe butonul Home. Oprește-l și pe acesta, iar Home va deschide Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Canalul anterior"</string>
+    <string name="button_mapper_previous_channel_sub">"Revine la canalul urmărit înainte. În afara secțiunii TV în direct, deschide ultimul canal urmărit"</string>
 </resources>

@@ -673,4 +673,6 @@
     <string name="home_problem_setup_off">"关闭 Google 的设置应用"</string>
     <string name="home_problem_setup_title">"重启后可能会出现黑屏"</string>
     <string name="home_problem_setup_body">"电视自带的启动器已关闭，Google 的设置界面占用了主页键。把它也关闭后，主页键就会打开 Nuvio。"</string>
+    <string name="button_mapper_previous_channel">"上一个频道"</string>
+    <string name="button_mapper_previous_channel_sub">"切回之前观看的频道。不在直播电视时，打开上次观看的频道"</string>
 </resources>

@@ -682,4 +682,6 @@
     <string name="home_problem_setup_off">"Vypnúť aplikáciu Google na nastavenie"</string>
     <string name="home_problem_setup_title">"Po reštarte sa môže objaviť čierna obrazovka"</string>
     <string name="home_problem_setup_body">"Spúšťač televízora je vypnutý a jeho miesto na tlačidle Home zabrala obrazovka nastavenia Google. Vypnite aj ju a Home bude otvárať Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Predchádzajúci kanál"</string>
+    <string name="button_mapper_previous_channel_sub">"Vráti sa na kanál, ktorý ste sledovali predtým. Mimo živej TV otvorí naposledy sledovaný kanál"</string>
 </resources>

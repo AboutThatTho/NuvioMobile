@@ -11,6 +11,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -18,11 +19,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherHost
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
+import com.nuvio.tv.core.launcher.PreviousChannelButton
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.rememberCloudSync
 import com.nuvio.tv.ui.components.brandGradientBackground
@@ -204,6 +207,14 @@ fun LauncherNavigationEffects(
                 restoreState = true
             }
         }
+    }
+    val lastChannel by host.pendingLastChannel.collectAsStateWithLifecycle()
+    val lastChannelScope = rememberCoroutineScope()
+    val lastChannelContext = LocalContext.current
+    LaunchedEffect(lastChannel, layoutChosen) {
+        if (!lastChannel || layoutChosen != true) return@LaunchedEffect
+        host.pendingLastChannel.value = false
+        lastChannelScope.launch { runCatching { PreviousChannelButton.openLastWatched(lastChannelContext, navController) } }
     }
     val pendingParty by host.pendingParty.collectAsStateWithLifecycle()
     LaunchedEffect(pendingParty, layoutChosen) {

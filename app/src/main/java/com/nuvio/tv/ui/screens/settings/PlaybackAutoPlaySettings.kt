@@ -128,6 +128,15 @@ internal fun PlaybackStreamSelectionSection(
         )
     }
 
+    SettingsToggleRow(
+        title = stringResource(R.string.switch_sources_that_stop_title),
+        subtitle = stringResource(R.string.switch_sources_that_stop_sub),
+        checked = settings.switchSourcesThatStop,
+        onToggle = { onUpdate { setSwitchSourcesThatStop(!settings.switchSourcesThatStop) } },
+        enabled = settings.playerPreference != PlayerPreference.EXTERNAL,
+        expandSubtitleOnFocus = true
+    )
+
     if (settings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL) {
         // Excludes the engine switch on error: both react to the same failure. Only the switch
         // that is off is locked, so both stay reachable if both ended up on.

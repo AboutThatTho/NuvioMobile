@@ -679,4 +679,6 @@
     <string name="home_problem_setup_off">"Desativar o app de configuração do Google"</string>
     <string name="home_problem_setup_title">"Reiniciar pode mostrar uma tela preta"</string>
     <string name="home_problem_setup_body">"O launcher da TV está desativado, e a tela de configuração do Google tomou o lugar dele no botão Home. Desative-a também, e o Home abrirá o Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Canal anterior"</string>
+    <string name="button_mapper_previous_channel_sub">"Volta ao canal que viu antes. Fora da TV em direto, abre o último canal que viu"</string>
 </resources>

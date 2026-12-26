@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Απενεργοποίηση της εφαρμογής ρύθμισης της Google"</string>
     <string name="home_problem_setup_title">"Μετά από επανεκκίνηση ίσως εμφανιστεί μαύρη οθόνη"</string>
     <string name="home_problem_setup_body">"Ο εκκινητής της τηλεόρασης είναι ανενεργός και η οθόνη ρύθμισης της Google πήρε τη θέση του στο κουμπί Home. Απενεργοποιήστε και αυτήν, και το Home θα ανοίγει το Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Προηγούμενο κανάλι"</string>
+    <string name="button_mapper_previous_channel_sub">"Επιστροφή στο κανάλι που βλέπατε πριν. Εκτός ζωντανής τηλεόρασης, ανοίγει το τελευταίο κανάλι που είδατε"</string>
 </resources>

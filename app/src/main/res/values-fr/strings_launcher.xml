@@ -679,4 +679,6 @@
     <string name="home_problem_setup_off">"Désactiver l\'application de configuration de Google"</string>
     <string name="home_problem_setup_title">"Un redémarrage pourrait afficher un écran noir"</string>
     <string name="home_problem_setup_body">"Le launcher d\'origine de votre TV est désactivé et l\'écran de configuration de Google a pris sa place sur le bouton Accueil. Désactivez-le aussi, et Accueil ouvrira Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Chaîne précédente"</string>
+    <string name="button_mapper_previous_channel_sub">"Revient à la chaîne regardée juste avant. En dehors de la TV en direct, ouvre la dernière chaîne regardée"</string>
 </resources>

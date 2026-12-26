@@ -1286,7 +1286,7 @@ fun LiveTvPlayerScreen(
                         viewModel.playback.togglePause(); true
                     }
                     code == AndroidKeyEvent.KEYCODE_LAST_CHANNEL -> {
-                        viewModel.previousChannel()?.let { viewModel.preview(it) }
+                        viewModel.previousChannel().let { if (it != null) viewModel.preview(it) else toast = playerText(R.string.iptv_pl_no_previous) }
                         true
                     }
                     code in AndroidKeyEvent.KEYCODE_0..AndroidKeyEvent.KEYCODE_9 -> {

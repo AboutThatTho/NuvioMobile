@@ -682,4 +682,6 @@
     <string name="home_problem_setup_off">"כיבוי אפליקציית ההגדרה של Google"</string>
     <string name="home_problem_setup_title">"אחרי הפעלה מחדש עלול להופיע מסך שחור"</string>
     <string name="home_problem_setup_body">"מסך הפתיחה של הטלוויזיה כבוי, ומסך ההגדרה של Google תפס את מקומו בלחצן Home. כבו גם אותו, ו-Home יפתח את Nuvio."</string>
+    <string name="button_mapper_previous_channel">"הערוץ הקודם"</string>
+    <string name="button_mapper_previous_channel_sub">"חזרה לערוץ שצפית בו קודם. מחוץ לשידור החי, פתיחת הערוץ האחרון שצפית בו"</string>
 </resources>

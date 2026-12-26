@@ -682,4 +682,6 @@
     <string name="home_problem_setup_off">"Wyłącz aplikację konfiguracyjną Google"</string>
     <string name="home_problem_setup_title">"Po ponownym uruchomieniu może pojawić się czarny ekran"</string>
     <string name="home_problem_setup_body">"Własny launcher telewizora jest wyłączony, a jego miejsce na przycisku Home zajął ekran konfiguracji Google. Wyłącz go także, a Home otworzy Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Poprzedni kanał"</string>
+    <string name="button_mapper_previous_channel_sub">"Wróć do kanału oglądanego wcześniej. Poza telewizją na żywo otwiera ostatnio oglądany kanał"</string>
 </resources>

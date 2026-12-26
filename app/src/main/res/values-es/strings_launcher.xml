@@ -679,4 +679,6 @@
     <string name="home_problem_setup_off">"Desactivar la app de configuración de Google"</string>
     <string name="home_problem_setup_title">"Al reiniciar podría aparecer una pantalla negra"</string>
     <string name="home_problem_setup_body">"El launcher propio de la TV está desactivado y la pantalla de configuración de Google ocupó su lugar en el botón Inicio. Desactívala también para que Inicio abra Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Canal anterior"</string>
+    <string name="button_mapper_previous_channel_sub">"Vuelve al canal que viste antes. Fuera de la TV en directo, abre el último canal que viste"</string>
 </resources>

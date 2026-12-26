@@ -149,6 +149,11 @@ sealed interface ButtonAction {
         override val category: ButtonActionCategory = ButtonActionCategory.LIVE_TV
     }
 
+    data object PreviousChannel : ButtonAction {
+        override val storageKey: String = "PREVIOUS_CHANNEL"
+        override val category: ButtonActionCategory = ButtonActionCategory.LIVE_TV
+    }
+
     // Media
     data object MediaPlayPause : ButtonAction {
         override val storageKey: String = "MEDIA_PLAY_PAUSE"
@@ -257,6 +262,7 @@ sealed interface ButtonAction {
                 OpenAppDrawer.storageKey -> OpenAppDrawer
                 OpenLiveTv.storageKey -> OpenLiveTv
                 OpenTvGuide.storageKey -> OpenTvGuide
+                PreviousChannel.storageKey -> PreviousChannel
                 MediaPlayPause.storageKey -> MediaPlayPause
                 MediaRewind.storageKey -> MediaRewind
                 MediaFastForward.storageKey -> MediaFastForward

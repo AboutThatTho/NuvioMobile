@@ -679,4 +679,6 @@
     <string name="home_problem_setup_off">"Isključi Google aplikaciju za podešavanje"</string>
     <string name="home_problem_setup_title">"Posle restarta može da se pojavi crni ekran"</string>
     <string name="home_problem_setup_body">"Launcher TV-a je isključen, a Google ekran za podešavanje zauzeo je njegovo mesto na tasteru Početna. Isključi i njega, pa će Početna otvarati Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Prethodni kanal"</string>
+    <string name="button_mapper_previous_channel_sub">"Vrati se na kanal koji ste gledali pre ovog. Van TV-a uživo otvara poslednji kanal koji ste gledali"</string>
 </resources>

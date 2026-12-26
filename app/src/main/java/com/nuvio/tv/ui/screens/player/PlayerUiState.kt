@@ -205,6 +205,8 @@ data class PlayerUiState(
     // Stream sources side panel (for switching streams during playback)
     /** The link that is playing stopped like a placeholder: the card offers the next best source. */
     val deadLinkCardVisible: Boolean = false,
+    /** The card is about a source that keeps stopping, not about a placeholder. */
+    val deadLinkCardStops: Boolean = false,
     val showSourcesPanel: Boolean = false,
     val isLoadingSourceStreams: Boolean = false,
     val sourceStreamsError: String? = null,

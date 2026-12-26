@@ -156,7 +156,8 @@ object StreamAutoPlaySelector {
                 !com.nuvio.tv.livetv.ondemand.OnDemandStreams.autoPlayAllowed &&
                 preferredBingeGroup?.trim() != com.nuvio.tv.livetv.ondemand.OnDemandStreams.BINGE_GROUP
         }
-        val candidateStreams = sourceScopedStreams.filter { stream ->
+        // Sources that were dead or kept stopping a moment ago wait their turn (Fork).
+        val candidateStreams = SourceHealth.rested(sourceScopedStreams.filter { stream ->
             if (stream.serverTarget != null) {
                 true
             } else if (isAddonStream(stream)) {
@@ -164,7 +165,7 @@ object StreamAutoPlaySelector {
             } else {
                 selectedPlugins.isEmpty() || stream.addonName in selectedPlugins
             }
-        }
+        })
         // Binge group matching takes priority over mode and source filters — even in MANUAL mode,
         // a persisted binge group should auto-play without showing the picker.
         // Search ALL streams, not just candidateStreams, since binge group reuse should

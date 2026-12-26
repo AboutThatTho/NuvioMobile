@@ -321,7 +321,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixStore.kt`: DiscoverMixStore, readDiscoverMixes(), encodeDiscoverMix(), decodeDiscoverMix(), discoverNoSourcesRead(), discoverNoSourcesAdd(), discoverHiddenSeasons(), discoverHideSeason()
 - `DiscoverStore.kt`: DiscoverStore, DiscoverOutItem
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), setForceOpticalPassthrough(), setSkipSilence(), +8
-- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +24
+- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +25
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
 - `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
 - `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
@@ -1630,6 +1630,10 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
 - `YouTubeSignInWaitTest.kt`: YouTubeSignInWaitTest
 
+## app/src/testFull/java/com/nuvio/tv/core/launcher
+
+- `LoopbackAdbSetupTest.kt`: LoopbackAdbSetupTest
+
 ## app/src/testFull/java/com/nuvio/tv/updater/ui
 
 - `UpdatedBannerTest.kt`: UpdatedBannerTest
@@ -2092,6 +2096,10 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
+## tv/core/launcher
+
+- `PreviousChannelButton.kt`: PreviousChannelButton
+
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -2147,16 +2155,19 @@ shared helpers: `docs/HELPERS.md`.
 - `LetterboxDetector.kt`: LetterboxDetector, LetterboxSampler, LetterboxTracker
 - `LetterboxRenderPolicy.kt`: PlayerWindowBackdrop
 - `LibassWorkerPolicy.kt`: LibassWorkerPolicy
+- `LinkSweep.kt`: LinkSweep
 - `LocalTrailerPlayerPool.kt`: LocalTrailerPlayerPool
 - `MatroskaAfrProbe.kt`: MatroskaAfrProbe
 - `MovieStartupTrace.kt`: MovieSourceFailure, MovieStartupStep, MovieStartupTrace
 - `MovieStartupWorkers.kt`: MovieStartupWorkers
 - `OpenSubtitlesHasher.kt`: OpenSubtitlesHasher
 - `PgsPassthroughSubtitleParserFactory.kt`: PgsPassthroughSubtitleParserFactory, isPgs(), decodeRawPgs()
+- `PlainWebLink.kt`: PlainWebLink
 - `PlaybackDeviceSupport.kt`: PlaybackDeviceSupport
 - `PlayerSessionTracker.kt`: PlayerSessionTracker
 - `QualityRules.kt`: LowQualityGroups, QualityRules, QualityRulesJson
 - `SessionPlaybackStateTiming.kt`: SessionPlaybackStateTiming
+- `SourceHealth.kt`: SourceHealth
 - `StalkerPlaybackBoundary.kt`: isStalkerPlaybackAddress(), STALKER_EXTERNAL_PLAYBACK_UNAVAILABLE, redactStalkerPlaybackDetails()
 - `StartupVideoCodec.kt`: StartupVideoCodec
 - `StreamAutoPlayPolicy.kt`: StreamAutoPlayPolicy
@@ -3697,7 +3708,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
-- `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), nextSourceFallbackCandidate(), sourceFallbackKey()
+- `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, startSmoothCheck(), isConnected(), switchFromStoppingCard(), trySwitchAfterBreakdown()
+- `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), untriedSources(), nextSourceFallbackCandidate(), sourceFallbackKey()
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
@@ -3739,7 +3751,9 @@ shared helpers: `docs/HELPERS.md`.
 - `SafeMediaSessionPlayer.kt`: SafeMediaSessionPlayer
 - `SkipIntroButton.kt`: SkipIntroButton()
 - `SkipIntroVisibilityRules.kt`: SKIP_INTRO_AUTO_HIDE_TIMEOUT_MS, findActiveSkipInterval(), nextActiveSkipInterval(), followingPostCreditsScene(), isSkipIntroButtonVisible(), isSkipIntroCanFocus(), skipIntroAutoHideRemainingMs()
+- `SmoothPlaybackWatch.kt`: SmoothPlaybackWatch
 - `SourceFallbackHandoff.kt`: SourceFallbackHandoff
+- `SourceSpeedTest.kt`: SourceSpeedTest
 - `StreamComponents.kt`: StreamItem(), focusChip(), AddonFilterChips()
 - `StreamInfoOverlay.kt`: StreamInfoOverlay(), formatResolution()
 - `StreamRedirectReporting.kt`: RedirectReportingDataSource, findRedirectTargetStream()

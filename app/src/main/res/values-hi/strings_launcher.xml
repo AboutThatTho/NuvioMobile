@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Google का सेटअप ऐप बंद करें"</string>
     <string name="home_problem_setup_title">"रीस्टार्ट करने पर काली स्क्रीन दिख सकती है"</string>
     <string name="home_problem_setup_body">"आपके टीवी का अपना लॉन्चर बंद है और होम बटन पर उसकी जगह Google की सेटअप स्क्रीन ने ले ली है। उसे भी बंद करें, फिर होम से Nuvio खुलेगा।"</string>
+    <string name="button_mapper_previous_channel">"पिछला चैनल"</string>
+    <string name="button_mapper_previous_channel_sub">"पहले देखे गए चैनल पर वापस जाएं। लाइव टीवी के बाहर, आखिरी देखा गया चैनल खोलें"</string>
 </resources>

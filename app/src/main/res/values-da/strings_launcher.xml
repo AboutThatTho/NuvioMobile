@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Slå Googles konfigurationsapp fra"</string>
     <string name="home_problem_setup_title">"En genstart kan give en sort skærm"</string>
     <string name="home_problem_setup_body">"Tv\'ets egen launcher er slået fra, og Googles konfigurationsskærm har overtaget dens plads på Hjem-knappen. Slå også den fra, så åbner Hjem Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Forrige kanal"</string>
+    <string name="button_mapper_previous_channel_sub">"Skift tilbage til den kanal, du så før. Uden for live-tv åbnes den kanal, du så sidst"</string>
 </resources>

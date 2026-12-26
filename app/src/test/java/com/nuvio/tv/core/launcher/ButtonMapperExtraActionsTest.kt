@@ -32,6 +32,7 @@ class ButtonMapperExtraActionsTest {
             ButtonAction.OpenNowPlaying,
             ButtonAction.BackgroundAudioPlayPause,
             ButtonAction.OpenRecentApps,
+            ButtonAction.PreviousChannel,
         )
         actions.forEach { assertEquals(it, ButtonAction.fromStorageKey(it.storageKey)) }
     }

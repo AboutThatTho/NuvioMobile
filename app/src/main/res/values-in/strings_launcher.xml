@@ -673,4 +673,6 @@
     <string name="home_problem_setup_off">"Matikan Aplikasi Penyiapan Google"</string>
     <string name="home_problem_setup_title">"Layar Hitam Bisa Muncul Setelah Dimulai Ulang"</string>
     <string name="home_problem_setup_body">"Launcher bawaan TV Anda mati, dan layar penyiapan Google mengambil tempatnya di tombol Beranda. Matikan itu juga, dan Beranda akan membuka Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Channel sebelumnya"</string>
+    <string name="button_mapper_previous_channel_sub">"Kembali ke channel yang Anda tonton sebelumnya. Di luar TV Langsung, buka channel terakhir yang Anda tonton"</string>
 </resources>

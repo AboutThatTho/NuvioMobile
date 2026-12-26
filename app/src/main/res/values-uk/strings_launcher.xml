@@ -682,4 +682,6 @@
     <string name="home_problem_setup_off">"Вимкнути програму налаштування Google"</string>
     <string name="home_problem_setup_title">"Після перезапуску може з\'явитися чорний екран"</string>
     <string name="home_problem_setup_body">"Лаунчер телевізора вимкнено, і його місце на кнопці «Додому» зайняв екран налаштування Google. Вимкніть і його, і «Додому» відкриватиме Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Попередній канал"</string>
+    <string name="button_mapper_previous_channel_sub">"Повернутися на канал, який ви дивилися перед цим. Поза прямим ефіром відкриває останній переглянутий канал"</string>
 </resources>

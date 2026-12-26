@@ -76,4 +76,9 @@
     <string name="best_match_sub">"Traži izvore čim se otvori stranica naslova i bira najbolji za ovaj uređaj, da bude spreman kad pritisneš Reproduciraj. Odabir je ispod naslova i kao Pusti najbolje na vrhu popisa izvora. Isključi ako neki dodatak pri pretraživanju dodaje ili preuzima sadržaj."</string>
     <string name="load_before_play_title">Učitaj prije reprodukcije</string>
     <string name="load_before_play_sub">Učitava prve sekunde odabranog videa dok je stranica naslova otvorena, pa počinje brže kad pritisneš Reproduciraj. Troši nešto podataka i ako ga ne pokreneš. Nikad na mobilnim podacima.</string>
+    <string name="switch_sources_that_stop_title">"Zamijeni izvore koji stalno zastaju"</string>
+    <string name="switch_sources_that_stop_sub">"Ako izvor stane ili stalno zastaje dok gledaš, Nuvio testira druge izvore i nastavlja bržim s istog mjesta. Ako si izvor sam odabrao, prvo pita."</string>
+    <string name="source_stops_title">"Ovaj izvor stalno zastaje"</string>
+    <string name="source_stops_body">"Ne učitava se dovoljno brzo. Drugi izvor mogao bi raditi bolje, s istog mjesta."</string>
+    <string name="source_stopped_switched">"Prethodni izvor stalno je zastajao. Reproducira se drugi."</string>
 </resources>

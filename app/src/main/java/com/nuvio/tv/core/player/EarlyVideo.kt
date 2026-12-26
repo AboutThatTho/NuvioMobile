@@ -10,6 +10,7 @@ import androidx.annotation.OptIn
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.MediaExtractorCompat
 import androidx.media3.extractor.DefaultExtractorsFactory
 import com.nuvio.tv.livetv.data.MemoryPressure
@@ -54,8 +55,11 @@ internal object EarlyVideo {
     private var dropping: Job? = null
     private var watching = false
 
-    /** Starts reading [url] from [startMs], in place of whatever was held. Does nothing where it shouldn't (see [amountFor]). */
-    fun load(context: Context, url: String, rawHeaders: Map<String, String>?, filename: String?, startMs: Long) {
+    /**
+     * Starts reading [url] from [startMs], in place of whatever was held. Does nothing where it shouldn't (see
+     * [amountFor]). [onDead] is called when the server says the video isn't there.
+     */
+    fun load(context: Context, url: String, rawHeaders: Map<String, String>?, filename: String?, startMs: Long, onDead: () -> Unit = {}) {
         val app = context.applicationContext
         val headers = PlayerMediaSourceFactory.sanitizeHeaders(rawHeaders)
         if (!suits(url, filename)) return drop()
@@ -69,16 +73,19 @@ internal object EarlyVideo {
                 held = video
                 watchMemory()
                 dropLater(KEEP_UNUSED_MS)
-                video.loading = scope.launch(Dispatchers.IO) { fill(video, amount) }
+                video.loading = scope.launch(Dispatchers.IO) { fill(video, amount, onDead) }
             }
         }
     }
 
-    private suspend fun fill(video: Held, amount: Amount) {
+    private suspend fun fill(video: Held, amount: Amount, onDead: () -> Unit) {
         val began = SystemClock.elapsedRealtime()
         val loadedMs = runCatching { runInterruptible { read(video, amount) } }
         Log.i(TAG, "read ${video.bytes.size() shr 10} KB, ${loadedMs.getOrNull() ?: "part"} ms of video from ${video.startMs} " +
             "in ${SystemClock.elapsedRealtime() - began} ms${loadedMs.exceptionOrNull()?.let { " (${it.javaClass.simpleName})" }.orEmpty()}")
+        val answer = generateSequence(loadedMs.exceptionOrNull()) { it.cause }.take(8)
+            .filterIsInstance<HttpDataSource.InvalidResponseCodeException>().firstOrNull()?.responseCode
+        if (answer != null && SourceHealth.isDeadAnswer(answer)) onDead()
     }
 
     /** The page is no longer in front: either Play was pressed, and the player takes it in a moment, or it isn't needed. */
@@ -150,6 +157,10 @@ internal object EarlyVideo {
             extractor.release()
         }
     }
+
+    /** Whether [load] would read this one now. */
+    fun wouldLoad(context: Context, url: String, filename: String?): Boolean =
+        suits(url, filename) && amountFor(context.applicationContext) != null
 
     /** A plain video file on the internet: not a playlist, and not this device's own Usenet or torrent server. */
     internal fun suits(url: String, filename: String?): Boolean {

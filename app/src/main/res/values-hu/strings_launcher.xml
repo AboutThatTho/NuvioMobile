@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"A Google beállítóalkalmazásának kikapcsolása"</string>
     <string name="home_problem_setup_title">"Újraindítás után fekete képernyő jelenhet meg"</string>
     <string name="home_problem_setup_body">"A TV saját indítója ki van kapcsolva, és a Home gombon a Google beállítóképernyője vette át a helyét. Kapcsold ki azt is, és a Home a Nuviót nyitja meg."</string>
+    <string name="button_mapper_previous_channel">"Előző csatorna"</string>
+    <string name="button_mapper_previous_channel_sub">"Vissza az előzőleg nézett csatornára. Az élő TV-n kívül az utoljára nézett csatornát nyitja meg"</string>
 </resources>

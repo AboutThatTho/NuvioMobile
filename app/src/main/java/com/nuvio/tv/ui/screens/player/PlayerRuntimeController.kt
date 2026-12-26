@@ -304,6 +304,8 @@ class PlayerRuntimeController(
     internal val sourceFallbackTriedKeys = sourcesTriedBeforePlayback?.keys.orEmpty().toMutableSet()
     internal var sourceFallbackJob: Job? = null
     internal var sourceStartupTimeoutJob: Job? = null
+    internal val smoothCheck = SmoothCheckState()
+    internal var switchSourcesThatStop: Boolean = false
 
     fun getCurrentStreamUrl(): String = currentStreamUrl
     fun getCurrentHeaders(): Map<String, String> = currentHeaders
@@ -940,6 +942,7 @@ class PlayerRuntimeController(
         observeDeviceLocalReleaseDecoderOnBackground()
         observePlayerStatsHud()
         observeStreamDelayTrackSelection()
+        startSmoothCheck()
     }
 
     // The stream delay hint can be scoped to a language: re-apply it whenever the selected tracks change.

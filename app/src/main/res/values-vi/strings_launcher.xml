@@ -673,4 +673,6 @@
     <string name="home_problem_setup_off">"Tắt ứng dụng thiết lập của Google"</string>
     <string name="home_problem_setup_title">"Khởi động lại có thể hiện màn hình đen"</string>
     <string name="home_problem_setup_body">"Trình khởi chạy của TV đã tắt và màn hình thiết lập của Google đã chiếm chỗ trên nút Home. Hãy tắt cả màn hình đó, nút Home sẽ mở Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Kênh trước"</string>
+    <string name="button_mapper_previous_channel_sub">"Quay lại kênh bạn đã xem trước đó. Ngoài Truyền hình trực tiếp, mở kênh bạn xem gần nhất"</string>
 </resources>

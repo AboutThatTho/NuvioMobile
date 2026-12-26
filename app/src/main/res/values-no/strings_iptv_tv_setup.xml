@@ -74,4 +74,9 @@
     <string name="best_match_sub">"Søker etter kilder så snart en tittels side åpnes, og velger den beste for denne enheten, slik at den er klar når du trykker på Spill av. Valget vises under tittelen og som Spill beste øverst i kildelisten. Slå dette av hvis et tillegg legger til eller henter innhold når det søkes i."</string>
     <string name="load_before_play_title">Last inn før avspilling</string>
     <string name="load_before_play_sub">Laster inn de første sekundene av den valgte videoen mens tittelsiden er åpen, så den starter raskere når du trykker på Spill av. Bruker litt data selv om du ikke spiller den av. Aldri på mobildata.</string>
+    <string name="switch_sources_that_stop_title">"Bytt kilder som stadig stopper"</string>
+    <string name="switch_sources_that_stop_sub">"Hvis en kilde henger seg opp eller stadig stopper mens du ser, tester Nuvio andre og fortsetter med en raskere fra samme sted. Har du valgt kilden selv, spør den først."</string>
+    <string name="source_stops_title">"Denne kilden stopper stadig"</string>
+    <string name="source_stops_body">"Den lastes ikke raskt nok. En annen kilde kan kanskje spille jevnere, fra samme sted."</string>
+    <string name="source_stopped_switched">"Den forrige kilden stoppet stadig. Spiller en annen."</string>
 </resources>

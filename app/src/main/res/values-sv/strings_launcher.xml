@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Stäng av Googles konfigurationsapp"</string>
     <string name="home_problem_setup_title">"En omstart kan ge svart skärm"</string>
     <string name="home_problem_setup_body">"TV:ns egen startapp är avstängd och Googles konfigurationsskärm har tagit dess plats på Home-knappen. Stäng av den också, så öppnar Home Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Föregående kanal"</string>
+    <string name="button_mapper_previous_channel_sub">"Växla tillbaka till kanalen du såg innan. Utanför live-tv öppnas den kanal du såg senast"</string>
 </resources>

@@ -676,4 +676,6 @@
     <string name="home_problem_setup_off">"Slå av Googles oppsettsapp"</string>
     <string name="home_problem_setup_title">"En omstart kan gi svart skjerm"</string>
     <string name="home_problem_setup_body">"TV-ens egen launcher er av, og Googles oppsettsskjerm har tatt over plassen på Hjem-knappen. Slå av den også, så åpner Hjem Nuvio."</string>
+    <string name="button_mapper_previous_channel">"Forrige kanal"</string>
+    <string name="button_mapper_previous_channel_sub">"Bytt tilbake til kanalen du så før. Utenfor direkte-TV åpnes kanalen du så sist"</string>
 </resources>
