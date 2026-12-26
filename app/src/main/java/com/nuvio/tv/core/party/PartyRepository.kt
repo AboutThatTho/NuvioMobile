@@ -73,6 +73,14 @@ class PartyRepository @Inject constructor(
     private val _events = MutableSharedFlow<PartyEvent>(extraBufferCapacity = 16)
     val events: SharedFlow<PartyEvent> = _events.asSharedFlow()
 
+    /** Where the friends in VR sit, and their reactions (`quest/QuestParty.kt`). */
+    private val _vr = MutableSharedFlow<JsonObject>(extraBufferCapacity = 16)
+    val vr: SharedFlow<JsonObject> = _vr.asSharedFlow()
+
+    fun sendVr(payload: JsonObject) {
+        scope.launch { runCatching { channel?.send("vr", payload) } }
+    }
+
     private val _notices = MutableSharedFlow<PartyNotice>(extraBufferCapacity = 8)
     val notices: SharedFlow<PartyNotice> = _notices.asSharedFlow()
 
@@ -379,6 +387,7 @@ class PartyRepository @Inject constructor(
                 val playback = payload["playback"]?.takeIf { it !is JsonNull }?.let { decode(it, PartyPlayback.serializer()) }
                 applyMedia(media, playback)
             }
+            "vr" -> _vr.tryEmit(payload)
             "stream" -> {
                 if (party.isHost || payload.string("member_id") != party.hostMemberId) return
                 _sharedStream.value = payload["stream"]

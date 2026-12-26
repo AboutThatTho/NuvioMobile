@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.openParty
 
 /** What the launcher's screens and the VR room know about each other. Everything here is used on the main thread. */
 object QuestVr {
@@ -42,6 +43,10 @@ object QuestVr {
 
     /** The film's own play, pause and skip ([QuestMediaKeys]); null when no film is open. */
     var playerKeys: ((android.view.KeyEvent) -> Boolean)? = null
+
+    /** Opens what the party watches, and starts a party for the film that is open (null: no film, or it can't have one). */
+    internal var watchParty: ((com.nuvio.tv.core.party.ActiveParty) -> Unit)? = null
+    var startParty: (() -> Unit)? = null
 
     /** The page that is open. */
     internal var route: String? = null
@@ -80,7 +85,7 @@ fun QuestScaffold(
 ) {
     val liveFull by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val watching = liveFull || currentRoute?.startsWith("player/") == true || currentRoute == Screen.LiveTvMultiview.route || currentRoute == Screen.SportsMultiview.route
-    SideEffect { QuestVr.route = currentRoute; QuestVr.publish(drawerItems, selectedDrawerRoute, profileName, watching, onSelect) }
+    SideEffect { QuestVr.watchParty = { navController.openParty(it) }; QuestVr.route = currentRoute; QuestVr.publish(drawerItems, selectedDrawerRoute, profileName, watching, onSelect) }
     Box(Modifier.fillMaxSize()) {
         com.nuvio.tv.mobile.AppPages(
             navController = navController,

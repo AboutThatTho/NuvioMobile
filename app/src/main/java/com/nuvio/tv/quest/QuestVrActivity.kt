@@ -18,6 +18,7 @@ import android.view.Surface
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import androidx.lifecycle.lifecycleScope
 import com.nuvio.tv.MainActivity
 
 /**
@@ -78,7 +79,10 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         QuestNative.start(this, if (preview) getExternalFilesDir(null)?.path else null)
         started = true
         val rooms = QuestRoom(this).also { room = it }
-        tablets = QuestTablets(this, rooms)
+        val friends = QuestParty(this, lifecycleScope, rooms, partyRepository)
+        rooms.onMoved = friends::moved
+        tablets = QuestTablets(this, rooms, friends)
+        friends.start(if (preview) intent?.getStringExtra("party") else null)
         rooms.load()
         followFile()
     }

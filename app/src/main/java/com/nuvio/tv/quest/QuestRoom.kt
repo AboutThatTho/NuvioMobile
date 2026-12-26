@@ -16,9 +16,12 @@ import org.json.JSONArray
 
 /** The places, the seat in each, and how the viewer likes the room. All of it is kept for next time. */
 class QuestRoom(private val context: Context) {
-    class Seat(val x: Float, val z: Float, val name: String)
+    class Seat(val x: Float, val z: Float, val name: String, val y: Float = 0f)
     class Place(val key: String, val name: String, val sound: String, val best: Int, val wings: Boolean, val theater: Boolean, val seats: List<Seat>) {
         var thumb: Bitmap? = null
+
+        /** Spots beside a seat that has no seats next to it: both sides of the truck bed. */
+        fun extra(seat: Int): List<Seat> = if (key == "drive" && seat == 0) listOf(Seat(0.68f, -0.02f, ""), Seat(-0.68f, -0.02f, "")) else emptyList()
     }
 
     private val prefs = context.getSharedPreferences("quest_vr", Context.MODE_PRIVATE)
@@ -42,10 +45,15 @@ class QuestRoom(private val context: Context) {
     var sharp by Kept("sharp", 1)
     var sound by Kept("sound", 1)
     var timing by Kept("timing", 0)
+    /** Friends' names: 0 always, 1 when looked at, 2 never. */
+    var names by Kept("names", 0)
     var lying = false
         private set
 
     var onChange: (() -> Unit)? = null
+
+    /** The viewer sits somewhere else now; true: in another place. */
+    var onMoved: ((Boolean) -> Unit)? = null
 
     private inner class Kept(private val key: String, private val normal: Int) {
         operator fun getValue(me: QuestRoom, p: kotlin.reflect.KProperty<*>): Int = prefs.getInt(key, normal)
@@ -62,7 +70,7 @@ class QuestRoom(private val context: Context) {
             val s = o.getJSONArray("seats")
             Place(
                 o.getString("key"), o.getString("name"), o.optString("amb"), o.getInt("best"), o.optBoolean("wing"), o.optBoolean("chair"),
-                List(s.length()) { k -> s.getJSONArray(k).let { Seat(it.getDouble(0).toFloat(), it.getDouble(2).toFloat(), it.getString(3)) } },
+                List(s.length()) { k -> s.getJSONArray(k).let { Seat(it.getDouble(0).toFloat(), it.getDouble(2).toFloat(), it.getString(3), it.getDouble(1).toFloat()) } },
             )
         }
     }
@@ -85,6 +93,7 @@ class QuestRoom(private val context: Context) {
             }
             runCatching { QuestNative.seats(asset("seats.nvr")) }.onFailure { Log.e("NuvioVR", "seats", it) }
             if (places.isNotEmpty()) send(index, seat)
+            android.os.Handler(context.mainLooper).post { onMoved?.invoke(true) }
             places.forEach { p -> p.thumb = runCatching { asset("th_${p.key}.jpg").let { BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull() }
             android.os.Handler(context.mainLooper).post { onChange?.invoke() }
         }
@@ -100,7 +109,7 @@ class QuestRoom(private val context: Context) {
         seat = savedSeat(i)
         prefs.edit().putString("place", place.key).apply()
         val s = seat
-        work.execute { if (i == index) send(i, s) }
+        work.execute { if (i == index) { send(i, s); android.os.Handler(context.mainLooper).post { if (i == index) onMoved?.invoke(true) } } }
         startSound()
         onChange?.invoke()
     }
@@ -112,6 +121,7 @@ class QuestRoom(private val context: Context) {
         seat = i
         prefs.edit().putInt("seat_${place.key}", i).apply()
         QuestNative.seat(i)
+        onMoved?.invoke(false)
         onChange?.invoke()
     }
 
@@ -146,6 +156,7 @@ class QuestRoom(private val context: Context) {
 
     fun push() {
         QuestBass.delayMs = 280L + timing * 40L
+        QuestNative.names(names)
         QuestNative.options(size, format, sides, rumble, lights == 1, 0.25f + dim * 0.075f, glow / 10f, warm / 10f, sharp == 1)
     }
 

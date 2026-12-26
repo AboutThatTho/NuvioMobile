@@ -48,6 +48,12 @@ object QuestNative {
     @JvmStatic external fun bass(l: Float, r: Float)
     @JvmStatic external fun recenter(lying: Boolean)
     @JvmStatic external fun tick(strong: Int)
+    /** Somebody from the party in a seat: [seat] -1 is a spot that isn't one; [pose] -1 lets the seat decide, 1 is on the floor. */
+    @JvmStatic external fun guest(slot: Int, on: Boolean, seat: Int, x: Float, y: Float, z: Float, r: Float, g: Float, b: Float, style: Int, pose: Int)
+    @JvmStatic external fun guestTag(slot: Int, picture: Bitmap)
+    @JvmStatic external fun guestWave(slot: Int, arm: Boolean)
+    @JvmStatic external fun guestBusy(slot: Int, on: Boolean)
+    @JvmStatic external fun names(mode: Int)
 
     @SuppressLint("NewApi") // A Quest is on Android 10 or later
     @JvmStatic fun onTexture(texture: Int, width: Int, height: Int) {

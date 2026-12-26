@@ -243,7 +243,7 @@ void Vr::preview(){
   const int W=1280,H=800;GLuint f,rb[2];glGenFramebuffers(1,&f);glGenRenderbuffers(2,rb);glBindRenderbuffer(GL_RENDERBUFFER,rb[0]);glRenderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,W,H);glBindRenderbuffer(GL_RENDERBUFFER,rb[1]);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W,H);
   glBindFramebuffer(GL_FRAMEBUFFER,f);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,rb[0]);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,rb[1]);glBindFramebuffer(GL_FRAMEBUFFER,0);
   s.Q=1;placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
-  int n=0;while(run){double t0=nowS();drain();s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
+  int n=0;while(run){double t0=nowS();drain();if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f,0,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
     if(t-shot>1.0&&s.room){shot=t;glBindFramebuffer(GL_FRAMEBUFFER,f);glViewport(0,0,W,H);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);s.view(mul(persp(fy,W/(float)H,.05f,250),rigidInv(cam)),{cam.m[12],cam.m[13],cam.m[14]},0,H/2/tanf(fy/2));
       glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";FILE*o=fopen(p.c_str(),"wb");LOGI("preview drew in %.2fs, file %d",nowS()-t,o!=nullptr);if(o){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
     std::this_thread::sleep_for(std::chrono::milliseconds(30));}
@@ -288,3 +288,10 @@ JN(void,sleepFade)(JNIEnv*,jclass,jfloat v){if(V)V->post([=]{V->s.sleep=v;});}
 JN(void,bass)(JNIEnv*,jclass,jfloat l,jfloat r){if(V){V->bassL=l;V->bassR=r;}}
 JN(void,recenter)(JNIEnv*,jclass,jboolean lie){if(V){V->wantLie=lie;V->wantCenter=true;}}
 JN(void,tick)(JNIEnv*,jclass,jint strong){if(V)V->wantTick=strong;}
+JN(void,guest)(JNIEnv*,jclass,jint i,jboolean on,jint seat,jfloat x,jfloat y,jfloat z,jfloat r,jfloat g,jfloat b,jint style,jint pose){if(V)V->post([=]{V->s.setGuest(i,on,seat,{x,y,z},{r,g,b},style,pose);});}
+JN(void,guestTag)(JNIEnv*e,jclass,jint i,jobject bmp){
+  if(!V)return;AndroidBitmapInfo in;void*p=nullptr;if(AndroidBitmap_getInfo(e,bmp,&in)<0||AndroidBitmap_lockPixels(e,bmp,&p)<0)return;auto b=std::make_shared<std::vector<uint8_t>>(in.width*in.height*4);
+  for(uint32_t y=0;y<in.height;y++)memcpy(&(*b)[y*in.width*4],(uint8_t*)p+y*in.stride,in.width*4);AndroidBitmap_unlockPixels(e,bmp);int W=in.width,H=in.height;V->post([=]{V->s.setTag(i,W,H,b->data());});}
+JN(void,guestWave)(JNIEnv*,jclass,jint i,jboolean arm){if(V)V->post([=]{V->s.wave(i,arm);});}
+JN(void,guestBusy)(JNIEnv*,jclass,jint i,jboolean on){if(V)V->post([=]{if(i>=0&&i<Scene::GUESTS)V->s.guest[i].browsing=on;});}
+JN(void,names)(JNIEnv*,jclass,jint m){if(V)V->post([=]{V->s.names=m;});}

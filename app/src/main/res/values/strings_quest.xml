@@ -48,7 +48,7 @@
     <string name="quest_timing_ms" translatable="false">%1$+d ms</string>
     <string name="quest_brightness" translatable="false">Screen brightness</string>
     <string name="quest_night" translatable="false">Night warmth</string>
-    <string name="quest_room_light" translatable="false">Room light</string>
+    <string name="quest_room_light" translatable="false">Theater brightness</string>
     <string name="quest_lie_down" translatable="false">Lie down</string>
     <string name="quest_sit_up" translatable="false">Sit up</string>
     <string name="quest_lie_note" translatable="false">Watch in bed</string>
@@ -74,4 +74,29 @@
     <string name="quest_key_delete" translatable="false">Delete</string>
     <string name="quest_key_close" translatable="false">Close</string>
     <string name="quest_key_done" translatable="false">Done</string>
+    <string name="quest_theater_dark" translatable="false">Pitch black</string>
+    <string name="quest_tab_party" translatable="false">Party</string>
+    <string name="quest_party_title" translatable="false">Watch with friends</string>
+    <string name="quest_party_sign_in" translatable="false">Sign in to your Nuvio account to join or start a watch party.</string>
+    <string name="quest_party_join" translatable="false">Join a watch party</string>
+    <string name="quest_party_join_note" translatable="false">Point at the letters of your friend\'s code.</string>
+    <string name="quest_party_join_now" translatable="false">Join</string>
+    <string name="quest_party_joining" translatable="false">Joining…</string>
+    <string name="quest_party_start" translatable="false">Start a party with this film</string>
+    <string name="quest_party_start_note" translatable="false">To start a party of your own, play a film first.</string>
+    <string name="quest_party_code" translatable="false">Party code</string>
+    <string name="quest_party_code_note" translatable="false">Friends enter it in Watch Party on any Nuvio app.</string>
+    <string name="quest_party_you" translatable="false">You</string>
+    <string name="quest_party_react" translatable="false">React</string>
+    <string name="quest_party_react_note" translatable="false">Friends in VR see these over your seat.</string>
+    <string name="quest_party_names" translatable="false">Names over seats</string>
+    <string name="quest_party_names_on" translatable="false">Always</string>
+    <string name="quest_party_names_look" translatable="false">When I look</string>
+    <string name="quest_party_watch" translatable="false">Watch with them</string>
+    <string name="quest_party_in_sync" translatable="false">Watching together</string>
+    <string name="quest_party_leave" translatable="false">Leave party</string>
+    <string name="quest_party_away" translatable="false">Away</string>
+    <string name="quest_party_browsing" translatable="false">Not in the film yet</string>
+    <string name="quest_party_loading" translatable="false">Loading</string>
+    <string name="quest_party_behind" translatable="false">%1$s behind</string>
 </resources>

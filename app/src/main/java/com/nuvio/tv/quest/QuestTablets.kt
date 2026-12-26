@@ -32,6 +32,9 @@ import androidx.compose.ui.graphics.vector.VectorGroup
 import androidx.compose.ui.graphics.vector.VectorPath
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
+import com.nuvio.tv.core.party.PARTY_CODE_ALPHABET
+import com.nuvio.tv.core.party.PARTY_CODE_LENGTH
+import com.nuvio.tv.core.party.formatPartyCode
 import com.nuvio.tv.ui.navigation.Screen
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -41,7 +44,7 @@ import kotlin.math.hypot
  * and a keyboard that comes up when a text box is being typed in ([KEYS]). Drawn by hand and pointed at with the
  * controllers. They put themselves away when a film has been playing for a while.
  */
-class QuestTablets(private val activity: QuestVrActivity, private val room: QuestRoom) {
+class QuestTablets(private val activity: QuestVrActivity, private val room: QuestRoom, private val party: QuestParty) {
     private class Spot(val at: RectF, val id: Int, val drag: ((Float) -> Unit)? = null, val press: (Float) -> Unit)
 
     private inner class Tablet(val index: Int, val w: Int, val h: Int, val meters: Float, val draw: (Canvas) -> Unit) {
@@ -67,7 +70,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
     }
 
-    private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort) }
+    private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party) }
 
     private val main: Tablet = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
     private val menu: Tablet = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
@@ -99,6 +102,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     init {
         QuestVr.onMenuChanged = { menu.stale = true; main.stale = true }
         room.onChange = { main.stale = true }
+        party.onChange = { main.stale = true }
     }
 
     // ---- being awake ----
@@ -400,6 +404,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             Page.SEAT -> seats(c)
             Page.PICTURE -> picture(c)
             Page.COMFORT -> comfort(c)
+            Page.PARTY -> party(c)
         }
         // Always there: what a remote is for
         val y = 772f
@@ -500,7 +505,74 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.button(c, cell(2, 1), if (room.timing == 0) s(R.string.quest_timing_normal) else s(R.string.quest_timing_ms, room.timing * 40), note = s(R.string.quest_timing)) { room.timing = if (room.timing >= 6) -6 else room.timing + 1 }
         t.slider(c, RectF(44f, 400f, 1156f, 490f), s(R.string.quest_brightness), s(R.string.quest_percent, 25 + (room.dim * 7.5f).toInt()), room.dim / 10f) { room.dim = (it * 10 + 0.5f).toInt() }
         t.slider(c, RectF(44f, 516f, 1156f, 606f), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = (it * 10 + 0.5f).toInt() }
-        t.slider(c, RectF(44f, 632f, 1156f, 722f), s(R.string.quest_room_light), s(R.string.quest_percent, room.glow * 10), room.glow / 10f) { room.glow = (it * 10 + 0.5f).toInt() }
+        t.slider(c, RectF(44f, 632f, 1156f, 722f), s(R.string.quest_room_light), if (room.glow == 0) s(R.string.quest_theater_dark) else s(R.string.quest_percent, room.glow * 10), room.glow / 20f) { room.glow = (it * 20 + 0.5f).toInt() }
+    }
+
+    // ---- the watch party ----
+
+    private var code = ""
+
+    private fun party(c: Canvas) {
+        val t = main
+        val p = party.party
+        when {
+            p != null || party.friends.isNotEmpty() -> together(c)
+            !party.canUse -> {
+                text(c, s(R.string.quest_party_title), 600f, 330f, 44f, WHITE, true, Paint.Align.CENTER)
+                text(c, s(R.string.quest_party_sign_in), 600f, 400f, 28f, GREY, false, Paint.Align.CENTER, 1100f)
+            }
+            else -> {
+                text(c, s(R.string.quest_party_join), 40f, 140f, 32f, WHITE, true)
+                text(c, party.note ?: s(R.string.quest_party_join_note), 40f, 186f, 25f, if (party.note != null) RED else GREY, width = 640f)
+                for (i in 0 until PARTY_CODE_LENGTH) {
+                    val r = RectF(720f + i * 74 + if (i > 2) 12 else 0, 112f, 720f + i * 74 + 64 + if (i > 2) 12 else 0, 202f)
+                    fill(c, r, 16f, if (i == code.length) LIFTED else CARD)
+                    code.getOrNull(i)?.let { text(c, it.toString(), r.centerX(), r.centerY(), 42f, WHITE, true, Paint.Align.CENTER) }
+                }
+                val w = (1144f - 7 * 10) / 8
+                PARTY_CODE_ALPHABET.forEachIndexed { i, ch ->
+                    val x = 28f + (i % 8) * (w + 10)
+                    val y = 226f + (i / 8) * 84
+                    t.button(c, RectF(x, y, x + w, y + 74), ch.toString(), size = 32f) { if (code.length < PARTY_CODE_LENGTH) { code += ch; party.note = null } }
+                }
+                t.button(c, RectF(28f, 576f, 398f, 656f), s(R.string.quest_key_delete)) { code = code.dropLast(1) }
+                val ready = code.length == PARTY_CODE_LENGTH && !party.busy
+                t.button(c, RectF(414f, 576f, 1172f, 656f), s(if (party.busy) R.string.quest_party_joining else R.string.quest_party_join_now), hot = ready) { if (ready) { party.join(code); code = "" } }
+                val start = QuestVr.startParty
+                if (start != null) t.button(c, RectF(28f, 672f, 1172f, 744f), s(R.string.quest_party_start), hot = true) { if (!party.busy) start() }
+                else text(c, s(R.string.quest_party_start_note), 600f, 708f, 25f, GREY, false, Paint.Align.CENTER, 1130f)
+            }
+        }
+    }
+
+    private fun together(c: Canvas) {
+        val t = main
+        val p = party.party
+        text(c, s(R.string.quest_party_code), 40f, 136f, 25f, GREY)
+        text(c, p?.let { formatPartyCode(it.code) } ?: "ABC 234", 40f, 186f, 56f, WHITE, true)
+        text(c, s(R.string.quest_party_code_note), 40f, 238f, 23f, GREY, width = 560f)
+        val shown = party.friends.take(6)
+        shown.forEachIndexed { i, f ->
+            val r = RectF(620f, 112f + i * 72, 1172f, 112f + i * 72 + 64)
+            fill(c, r, 32f, CARD)
+            party.drawFace(c, f, r.left + 32, r.centerY(), 26f)
+            val status = if (f.me) s(R.string.quest_party_you) else party.statusOf(f)
+            text(c, f.name, r.left + 72, r.centerY(), 28f, WHITE, true, width = if (status == null) 440f else 250f)
+            if (status != null) text(c, status, r.right - 24, r.centerY(), 23f, if (f.me) GREY else AMBER, false, Paint.Align.RIGHT, 220f)
+        }
+        text(c, s(R.string.quest_party_react), 40f, 306f, 25f, GREY)
+        QuestParty.EMOJI.entries.forEachIndexed { i, (key, emoji) ->
+            val r = RectF(28f + i * 114, 330f, 28f + i * 114 + 104, 434f)
+            val over = t.spot(r) { party.react(key) }
+            fill(c, r, 24f, if (over) LIFTED else KEY)
+            text(c, emoji, r.centerX(), r.centerY(), 54f, WHITE, false, Paint.Align.CENTER)
+        }
+        text(c, s(R.string.quest_party_react_note), 40f, 470f, 22f, GREY, width = 560f)
+        val y = 584f
+        t.button(c, RectF(28f, y, 398f, y + 150), pick(R.string.quest_party_names_on, R.string.quest_party_names_look, R.string.quest_off, at = room.names), note = s(R.string.quest_party_names), size = 28f) { room.names = (room.names + 1) % 3 }
+        val go = p != null && !p.isWatchingHere
+        t.button(c, RectF(414f, y, 786f, y + 150), s(if (go) R.string.quest_party_watch else R.string.quest_party_in_sync), hot = go, note = p?.media?.title?.ifEmpty { null }, size = 28f) { if (go) p?.let { QuestVr.watchParty?.invoke(it) } }
+        t.button(c, RectF(802f, y, 1172f, y + 150), s(R.string.quest_party_leave), size = 28f) { party.leave() }
     }
 
     private val sleepSteps = listOf(0, 15, 30, 45, 60, 90, 120)
