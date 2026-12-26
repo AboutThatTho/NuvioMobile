@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">שומר על הגדרת Nuvio זהה בכל המכשירים שלך. היא ננעלת במכשיר הזה לפני השמירה, ורק המכשירים שלך יכולים לפתוח אותה. אף אחד אחר לא יכול לקרוא אותה, גם לא אנחנו.</string>
+    <string name="setup_vault_about">שומר על הגדרת Nuvio זהה בכל המכשירים שלך. היא מוצפנת במכשיר הזה לפני השמירה, ורק המכשירים שלך יכולים לפתוח אותה. אף אחד אחר לא יכול לקרוא אותה, גם לא אנחנו.</string>
     <string name="setup_vault_needs_nuvio">קודם יש להתחבר ל-Nuvio. כך נמצאת ההגדרה השמורה שלך.</string>
     <string name="setup_vault_join_title">אישור המכשיר הזה</string>
     <string name="setup_vault_join_body">במכשיר שכבר מסתנכרן, יש לפתוח את הגדרות, אחר כך \"%1$s\", ולבחור \"%2$s\".</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">שמירת העותק הזה</string>
     <string name="setup_vault_delete_body">העותק השמור נמחק, והסנכרון כבה בכל המכשירים שלך. כל מכשיר שומר על ההגדרה שלו.</string>
     <string name="setup_vault_account">חשבון Nuvio שאיתו ההגדרה שלך נשמרת</string>
-    <string name="setup_vault_moved_title">ההגדרה שלך נעולה עכשיו</string>
-    <string name="setup_vault_moved_body">ההגדרה נשמרת במקום חדש, נעולה כך שרק המכשירים שלך יכולים לפתוח אותה. כדאי לשמור קוד שחזור למקרה שכולם יאבדו.</string>
-    <string name="setup_vault_let_in_title">אימות המכשיר הזה</string>
-    <string name="setup_vault_let_in_body">ההגדרה נשמרת עכשיו נעולה, כך שרק המכשירים שלך יכולים לפתוח אותה. יש לאמת את המכשיר הזה פעם אחת ממכשיר אחר שכבר מסתנכרן.</string>
+    <string name="setup_vault_moved_title">ההגדרה שלך מוצפנת עכשיו</string>
+    <string name="setup_vault_moved_body">ההגדרה נשמרת במקום חדש, מוצפנת כך שרק המכשירים שלך יכולים לפתוח אותה. כדאי לשמור קוד שחזור למקרה שכולם יאבדו.</string>
     <string name="setup_vault_devices">המכשירים שלך</string>
     <string name="setup_vault_devices_note">הצגת המכשירים שמסתנכרנים והסרת מכשיר שאבד</string>
     <string name="setup_vault_devices_body">המכשיר הזה הוא %1$s. יש לבחור מכשיר אחר כדי להסיר אותו.</string>

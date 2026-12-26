@@ -33,8 +33,6 @@
     <string name="setup_vault_account">Аккаунт Nuvio, с которым сохранены ваши настройки</string>
     <string name="setup_vault_moved_title">Ваши настройки теперь зашифрованы</string>
     <string name="setup_vault_moved_body">Настройки сохраняются в новом месте и зашифрованы так, что открыть их могут только ваши устройства. Сохраните код восстановления на случай потери всех устройств.</string>
-    <string name="setup_vault_let_in_title">Подтвердите это устройство</string>
-    <string name="setup_vault_let_in_body">Теперь настройки хранятся зашифрованными, и открыть их могут только ваши устройства. Подтвердите это устройство один раз с другого, которое уже синхронизируется.</string>
     <string name="setup_vault_devices">Ваши устройства</string>
     <string name="setup_vault_devices_note">Посмотрите, какие устройства синхронизируются, и удалите потерянное</string>
     <string name="setup_vault_devices_body">Это устройство: %1$s. Выберите другое, чтобы удалить его.</string>

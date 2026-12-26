@@ -33,8 +33,6 @@
     <string name="setup_vault_account">用於儲存您設定的 Nuvio 帳戶</string>
     <string name="setup_vault_moved_title">您的設定現已加密</string>
     <string name="setup_vault_moved_body">您的設定儲存在新的位置，並已加密，只有您自己的裝置能開啟。請保存復原碼，以防遺失所有裝置。</string>
-    <string name="setup_vault_let_in_title">確認此裝置</string>
-    <string name="setup_vault_let_in_body">您的設定現在以加密方式儲存，只有您自己的裝置能開啟。請從另一部已同步的裝置上確認此裝置一次。</string>
     <string name="setup_vault_devices">您的裝置</string>
     <string name="setup_vault_devices_note">查看哪些裝置在同步，並移除遺失的裝置</string>
     <string name="setup_vault_devices_body">此裝置是 %1$s。選擇其他裝置即可移除。</string>

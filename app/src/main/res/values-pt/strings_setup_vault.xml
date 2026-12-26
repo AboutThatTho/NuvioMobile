@@ -33,8 +33,6 @@
     <string name="setup_vault_account">A conta Nuvio com que a sua configuração é guardada</string>
     <string name="setup_vault_moved_title">A sua configuração está agora encriptada</string>
     <string name="setup_vault_moved_body">A configuração é guardada num novo local, encriptada para que só os seus dispositivos a possam abrir. Guarde um código de recuperação para o caso de os perder todos.</string>
-    <string name="setup_vault_let_in_title">Confirmar este dispositivo</string>
-    <string name="setup_vault_let_in_body">A configuração é agora guardada encriptada, por isso só os seus dispositivos a podem abrir. Confirme este dispositivo uma vez, a partir de outro que já sincronize.</string>
     <string name="setup_vault_devices">Os seus dispositivos</string>
     <string name="setup_vault_devices_note">Veja que dispositivos sincronizam e remova um que tenha perdido</string>
     <string name="setup_vault_devices_body">Este dispositivo é %1$s. Escolha outro para o remover.</string>

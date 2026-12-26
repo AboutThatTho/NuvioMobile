@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Keeps your Nuvio setup the same on all your devices. It is locked on this device before it is saved, and only your own devices can open it. Nobody else can read it, including us.</string>
+    <string name="setup_vault_about">Keeps your Nuvio setup the same on all your devices. It is encrypted on this device before it is saved, and only your own devices can open it. Nobody else can read it, including us.</string>
     <string name="setup_vault_needs_nuvio">Sign in to Nuvio first. Setup Sync finds your saved setup with it.</string>
     <string name="setup_vault_join_title">Approve This Device</string>
     <string name="setup_vault_join_body">On a device that already syncs, open Settings, then “%1$s”, and choose %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Keep This Copy</string>
     <string name="setup_vault_delete_body">The saved copy is deleted, and Setup Sync turns off on all your devices. Each device keeps its setup.</string>
     <string name="setup_vault_account">The Nuvio account your setup is saved with</string>
-    <string name="setup_vault_moved_title">Setup Sync Is Now Locked</string>
-    <string name="setup_vault_moved_body">Your setup is saved in a new place, locked so that only your own devices can open it. Save a recovery code in case you lose them all.</string>
-    <string name="setup_vault_let_in_title">Confirm This Device</string>
-    <string name="setup_vault_let_in_body">Setup Sync now keeps your setup locked, so only your own devices can open it. Confirm this device once, from another device that already syncs.</string>
+    <string name="setup_vault_moved_title">Setup Sync Is Now Encrypted</string>
+    <string name="setup_vault_moved_body">Your setup is saved in a new place, encrypted so that only your own devices can open it. Save a recovery code in case you lose them all.</string>
     <string name="setup_vault_devices">Your Devices</string>
     <string name="setup_vault_devices_note">See which devices sync, and remove one you lost</string>
     <string name="setup_vault_devices_body">This device is %1$s. Choose another one to remove it.</string>

@@ -33,8 +33,6 @@
     <string name="setup_vault_account">設定の保存に使っている Nuvio アカウント</string>
     <string name="setup_vault_moved_title">設定が暗号化されました</string>
     <string name="setup_vault_moved_body">設定は新しい場所に保存され、あなたのデバイスだけが開けるように暗号化されています。すべて失くしたときのために復元コードを保管してください。</string>
-    <string name="setup_vault_let_in_title">このデバイスを確認</string>
-    <string name="setup_vault_let_in_body">設定は暗号化して保存されるようになり、あなたのデバイスだけが開けます。すでに同期している別のデバイスから、このデバイスを一度だけ承認してください。</string>
     <string name="setup_vault_devices">あなたのデバイス</string>
     <string name="setup_vault_devices_note">同期しているデバイスを確認し、なくしたデバイスを削除します</string>
     <string name="setup_vault_devices_body">このデバイスは%1$sです。削除するには別のデバイスを選んでください。</string>

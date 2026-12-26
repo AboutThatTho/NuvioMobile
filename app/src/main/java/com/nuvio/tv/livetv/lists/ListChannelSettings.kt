@@ -2,7 +2,7 @@ package com.nuvio.tv.livetv.lists
 
 import android.content.Context
 
-/** The few switches list channels have. Kept on this device. */
+/** The few switches list channels have. */
 object ListChannelSettings {
     private const val FILE = "list_channel_settings"
     private const val KEY_TORBOX = "torbox_downloads"

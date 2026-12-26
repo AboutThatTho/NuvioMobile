@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Udržuje vaše nastavení Nuvio stejné na všech zařízeních. Před uložením se na tomto zařízení zamkne a otevřít ho mohou jen vaše zařízení. Nikdo jiný ho nepřečte, ani my.</string>
+    <string name="setup_vault_about">Udržuje vaše nastavení Nuvio stejné na všech zařízeních. Před uložením se na tomto zařízení zašifruje a otevřít ho mohou jen vaše zařízení. Nikdo jiný ho nepřečte, ani my.</string>
     <string name="setup_vault_needs_nuvio">Nejprve se přihlaste do Nuvio. Podle toho se najde vaše uložené nastavení.</string>
     <string name="setup_vault_join_title">Schválit toto zařízení</string>
     <string name="setup_vault_join_body">Na zařízení, které se už synchronizuje, otevřete Nastavení, pak „%1$s“ a zvolte %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Ponechat tuto kopii</string>
     <string name="setup_vault_delete_body">Uložená kopie se smaže a synchronizace se vypne na všech vašich zařízeních. Každé zařízení si své nastavení ponechá.</string>
     <string name="setup_vault_account">Účet Nuvio, se kterým je vaše nastavení uloženo</string>
-    <string name="setup_vault_moved_title">Vaše nastavení je teď zamčené</string>
-    <string name="setup_vault_moved_body">Nastavení se ukládá na nové místo, zamčené tak, že ho otevřou jen vaše zařízení. Uložte si kód pro obnovení pro případ, že o všechna přijdete.</string>
-    <string name="setup_vault_let_in_title">Potvrdit toto zařízení</string>
-    <string name="setup_vault_let_in_body">Nastavení se teď ukládá zamčené, takže ho otevřou jen vaše zařízení. Potvrďte toto zařízení jednou z jiného, které se už synchronizuje.</string>
+    <string name="setup_vault_moved_title">Vaše nastavení je teď zašifrované</string>
+    <string name="setup_vault_moved_body">Nastavení se ukládá na nové místo, zašifrované tak, že ho otevřou jen vaše zařízení. Uložte si kód pro obnovení pro případ, že o všechna přijdete.</string>
     <string name="setup_vault_devices">Vaše zařízení</string>
     <string name="setup_vault_devices_note">Podívejte se, která zařízení se synchronizují, a odeberte ztracené</string>
     <string name="setup_vault_devices_body">Toto zařízení je %1$s. Chcete-li odebrat jiné, vyberte ho.</string>

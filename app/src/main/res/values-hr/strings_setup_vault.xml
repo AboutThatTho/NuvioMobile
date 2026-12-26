@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Održava tvoje postavke Nuvija jednakima na svim uređajima. Zaključavaju se na ovom uređaju prije spremanja i mogu ih otvoriti samo tvoji uređaji. Nitko drugi ih ne može pročitati, pa ni mi.</string>
+    <string name="setup_vault_about">Održava tvoje postavke Nuvija jednakima na svim uređajima. Šifriraju se na ovom uređaju prije spremanja i mogu ih otvoriti samo tvoji uređaji. Nitko drugi ih ne može pročitati, pa ni mi.</string>
     <string name="setup_vault_needs_nuvio">Prvo se prijavi u Nuvio. Tako se pronalaze tvoje spremljene postavke.</string>
     <string name="setup_vault_join_title">Odobri ovaj uređaj</string>
     <string name="setup_vault_join_body">Na uređaju koji se već sinkronizira otvori Postavke, zatim „%1$s” i odaberi %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Zadrži ovu kopiju</string>
     <string name="setup_vault_delete_body">Spremljena kopija se briše, a sinkronizacija se isključuje na svim tvojim uređajima. Svaki uređaj zadržava svoje postavke.</string>
     <string name="setup_vault_account">Nuvio račun s kojim su spremljene tvoje postavke</string>
-    <string name="setup_vault_moved_title">Tvoje su postavke sada zaključane</string>
-    <string name="setup_vault_moved_body">Postavke se spremaju na novo mjesto, zaključane tako da ih mogu otvoriti samo tvoji uređaji. Spremi kod za oporavak za slučaj da ih sve izgubiš.</string>
-    <string name="setup_vault_let_in_title">Potvrdi ovaj uređaj</string>
-    <string name="setup_vault_let_in_body">Postavke se sada spremaju zaključane, pa ih mogu otvoriti samo tvoji uređaji. Potvrdi ovaj uređaj jednom, s drugog koji se već sinkronizira.</string>
+    <string name="setup_vault_moved_title">Tvoje su postavke sada šifrirane</string>
+    <string name="setup_vault_moved_body">Postavke se spremaju na novo mjesto, šifrirane tako da ih mogu otvoriti samo tvoji uređaji. Spremi kod za oporavak za slučaj da ih sve izgubiš.</string>
     <string name="setup_vault_devices">Tvoji uređaji</string>
     <string name="setup_vault_devices_note">Pogledaj koji se uređaji sinkroniziraju i ukloni izgubljeni</string>
     <string name="setup_vault_devices_body">Ovaj uređaj je %1$s. Odaberi drugi da ga ukloniš.</string>

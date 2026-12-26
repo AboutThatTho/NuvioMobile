@@ -33,8 +33,6 @@
     <string name="setup_vault_account">Het Nuvio-account waarmee je instellingen zijn opgeslagen</string>
     <string name="setup_vault_moved_title">Je instellingen zijn nu versleuteld</string>
     <string name="setup_vault_moved_body">Je instellingen staan op een nieuwe plek, versleuteld zodat alleen je eigen apparaten ze kunnen openen. Bewaar een herstelcode voor als je ze allemaal kwijtraakt.</string>
-    <string name="setup_vault_let_in_title">Dit apparaat bevestigen</string>
-    <string name="setup_vault_let_in_body">Je instellingen worden nu versleuteld opgeslagen, zodat alleen je eigen apparaten ze kunnen openen. Bevestig dit apparaat één keer vanaf een ander dat al synchroniseert.</string>
     <string name="setup_vault_devices">Je apparaten</string>
     <string name="setup_vault_devices_note">Bekijk welke apparaten synchroniseren en verwijder een kwijtgeraakt apparaat</string>
     <string name="setup_vault_devices_body">Dit apparaat is %1$s. Kies een ander om het te verwijderen.</string>

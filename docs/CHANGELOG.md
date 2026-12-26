@@ -2,11 +2,22 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.3
+
+Everything since 1.3.0-beta.2.
+
+- Setup Sync: on devices updated from an older version, launcher, nuTube and Music settings had been left out of sync without telling you. They now sync everywhere, hidden Quick Settings included; the first time, the saved setup's choices win.
+- Setup Sync also carries nuTube's SponsorBlock choices, "Are You Still Watching?" time, videos marked Not Interested and upright player, the order and hidden sports of the Sports row, Watch Stats on or off, TorBox for list channels, and a phone's choice of channel list or timeline.
+- Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
+- Setup Sync: changes made in a new profile are noticed right away.
+- Setup Sync: a device that has to be approved shows one dialog about it instead of two.
+- Setup Sync's texts say your setup is encrypted instead of locked, in every language.
+
 ## 1.3.0-beta.2
 
 Everything since 1.3.0-beta.1.
 
-- Setup Sync works again, on our own server (the one it used before no longer accepts this app: error 410). Your setup is locked on your device before it is saved, so only your own devices can open it, and nobody else, including us. If you synced before, it carries on by itself on your first device; approve the others once by comparing a number.
+- Setup Sync works again, on our own server (the one it used before no longer accepts this app: error 410). Your setup is encrypted on your device before it is saved, so only your own devices can open it, and nobody else, including us. If you synced before, it carries on by itself on your first device; approve the others once by comparing a number.
 - Setup Sync: save a recovery code in Settings › Account & Profiles › Sync to your other devices. It opens your saved setup if you lose all your devices, and nothing else can. The page warns you while you have none.
 - Setup Sync: Your Devices shows which devices sync and removes one you lost, so it can no longer open your saved setup.
 - Setup Sync: changes from your other devices also arrive soon after you come back to the app or wake the TV.

@@ -33,8 +33,6 @@
     <string name="setup_vault_account">A Nuvio-fiók, amellyel a beállításaid el vannak mentve</string>
     <string name="setup_vault_moved_title">A beállításaid mostantól titkosítva vannak</string>
     <string name="setup_vault_moved_body">A beállításaid új helyre kerülnek, titkosítva, hogy csak a saját eszközeid nyithassák meg. Ments el egy helyreállítási kódot arra az esetre, ha mindet elveszítenéd.</string>
-    <string name="setup_vault_let_in_title">Eszköz megerősítése</string>
-    <string name="setup_vault_let_in_body">A beállításaid mostantól titkosítva mentődnek, így csak a saját eszközeid nyithatják meg. Erősítsd meg ezt az eszközt egyszer egy másikról, amely már szinkronizál.</string>
     <string name="setup_vault_devices">Eszközeid</string>
     <string name="setup_vault_devices_note">Nézd meg, mely eszközök szinkronizálnak, és távolítsd el az elveszettet</string>
     <string name="setup_vault_devices_body">Ez az eszköz: %1$s. Válassz egy másikat az eltávolításhoz.</string>

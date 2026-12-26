@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.watchstats
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -32,11 +33,21 @@ class WatchStatsRepository @Inject constructor(
     private val _trackingEnabled = MutableStateFlow(settings.getBoolean(TRACKING_ENABLED, false))
     val trackingEnabled: StateFlow<Boolean> = _trackingEnabled.asStateFlow()
 
+    /** Settings Sync can switch it from another device. Held here, as the settings keep only a weak hold on it. */
+    private val switched = SharedPreferences.OnSharedPreferenceChangeListener { saved, key ->
+        if (key == TRACKING_ENABLED) synchronized(submissionLock) {
+            if (savedRevision == settingsRevision) _trackingEnabled.value = saved.getBoolean(TRACKING_ENABLED, false)
+        }
+    }
+
     private val submissionLock = Any()
     private var settingsRevision = 0L
+    /** The last [settingsRevision] written; behind it while a choice made here is still being saved. */
+    private var savedRevision = 0L
     private val commands = Channel<suspend () -> Unit>(Channel.UNLIMITED)
 
     init {
+        settings.registerOnSharedPreferenceChangeListener(switched)
         // Commands run in submission order, including a clear queued after an outstanding write.
         // This worker has no timer or polling and suspends whenever there is no command.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
@@ -55,6 +66,7 @@ class WatchStatsRepository @Inject constructor(
                         throw IOException("Could not save Watch Stats setting")
                     }
                     synchronized(submissionLock) {
+                        savedRevision = revision
                         if (revision == settingsRevision) _trackingEnabled.value = enabled
                     }
                 })

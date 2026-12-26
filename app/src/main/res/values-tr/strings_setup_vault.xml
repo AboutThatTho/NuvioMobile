@@ -33,8 +33,6 @@
     <string name="setup_vault_account">Kurulumunun kaydedildiği Nuvio hesabı</string>
     <string name="setup_vault_moved_title">Kurulumun artık şifreli</string>
     <string name="setup_vault_moved_body">Kurulumun yeni bir yere, yalnızca kendi cihazlarının açabileceği şekilde şifrelenerek kaydedilir. Hepsini kaybetme ihtimaline karşı bir kurtarma kodu sakla.</string>
-    <string name="setup_vault_let_in_title">Bu cihazı doğrula</string>
-    <string name="setup_vault_let_in_body">Kurulumun artık şifreli kaydediliyor, yalnızca kendi cihazların açabilir. Bu cihazı, zaten eşitlenen başka bir cihazdan bir kez onayla.</string>
     <string name="setup_vault_devices">Cihazların</string>
     <string name="setup_vault_devices_note">Hangi cihazların eşitlendiğini gör ve kaybettiğini kaldır</string>
     <string name="setup_vault_devices_body">Bu cihaz: %1$s. Kaldırmak için başka birini seç.</string>

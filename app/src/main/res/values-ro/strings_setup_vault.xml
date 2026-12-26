@@ -33,8 +33,6 @@
     <string name="setup_vault_account">Contul Nuvio cu care este salvată configurarea ta</string>
     <string name="setup_vault_moved_title">Configurarea ta este acum criptată</string>
     <string name="setup_vault_moved_body">Configurarea este salvată într-un loc nou, criptată astfel încât doar dispozitivele tale să o poată deschide. Păstrează un cod de recuperare în caz că le pierzi pe toate.</string>
-    <string name="setup_vault_let_in_title">Confirmă acest dispozitiv</string>
-    <string name="setup_vault_let_in_body">Configurarea este salvată acum criptată, așa că doar dispozitivele tale o pot deschide. Confirmă acest dispozitiv o singură dată, de pe altul care se sincronizează deja.</string>
     <string name="setup_vault_devices">Dispozitivele tale</string>
     <string name="setup_vault_devices_note">Vezi ce dispozitive se sincronizează și elimină unul pierdut</string>
     <string name="setup_vault_devices_body">Acest dispozitiv este %1$s. Alege altul pentru a-l elimina.</string>

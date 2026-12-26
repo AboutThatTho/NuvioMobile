@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Ohranja vašo nastavitev Nuvia enako v vseh napravah. V tej napravi se zaklene, preden se shrani, in odprejo jo lahko samo vaše naprave. Nihče drug je ne more prebrati, niti mi.</string>
+    <string name="setup_vault_about">Ohranja vašo nastavitev Nuvia enako v vseh napravah. V tej napravi se šifrira, preden se shrani, in odprejo jo lahko samo vaše naprave. Nihče drug je ne more prebrati, niti mi.</string>
     <string name="setup_vault_needs_nuvio">Najprej se prijavite v Nuvio. Tako se najde vaša shranjena nastavitev.</string>
     <string name="setup_vault_join_title">Odobri to napravo</string>
     <string name="setup_vault_join_body">V napravi, ki se že sinhronizira, odprite Nastavitve, nato »%1$s« in izberite %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Obdrži to kopijo</string>
     <string name="setup_vault_delete_body">Shranjena kopija se izbriše in sinhronizacija se izklopi v vseh vaših napravah. Vsaka naprava ohrani svojo nastavitev.</string>
     <string name="setup_vault_account">Račun Nuvio, s katerim je shranjena vaša nastavitev</string>
-    <string name="setup_vault_moved_title">Vaša nastavitev je zdaj zaklenjena</string>
-    <string name="setup_vault_moved_body">Nastavitev je shranjena na novem mestu, zaklenjena tako, da jo lahko odprejo samo vaše naprave. Shranite obnovitveno kodo, če bi izgubili vse.</string>
-    <string name="setup_vault_let_in_title">Potrdi to napravo</string>
-    <string name="setup_vault_let_in_body">Nastavitev se zdaj shranjuje zaklenjena, zato jo lahko odprejo samo vaše naprave. To napravo enkrat potrdite iz druge, ki se že sinhronizira.</string>
+    <string name="setup_vault_moved_title">Vaša nastavitev je zdaj šifrirana</string>
+    <string name="setup_vault_moved_body">Nastavitev je shranjena na novem mestu, šifrirana tako, da jo lahko odprejo samo vaše naprave. Shranite obnovitveno kodo, če bi izgubili vse.</string>
     <string name="setup_vault_devices">Vaše naprave</string>
     <string name="setup_vault_devices_note">Oglejte si, katere naprave se sinhronizirajo, in odstranite izgubljeno</string>
     <string name="setup_vault_devices_body">Ta naprava je %1$s. Izberite drugo, da jo odstranite.</string>

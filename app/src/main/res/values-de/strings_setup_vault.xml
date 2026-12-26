@@ -33,8 +33,6 @@
     <string name="setup_vault_account">Das Nuvio-Konto, mit dem deine Einrichtung gespeichert ist</string>
     <string name="setup_vault_moved_title">Deine Einrichtung ist jetzt verschlüsselt</string>
     <string name="setup_vault_moved_body">Deine Einrichtung wird an einem neuen Ort gespeichert, verschlüsselt, sodass nur deine eigenen Geräte sie öffnen können. Sichere einen Wiederherstellungscode, falls du alle verlierst.</string>
-    <string name="setup_vault_let_in_title">Dieses Gerät bestätigen</string>
-    <string name="setup_vault_let_in_body">Deine Einrichtung wird jetzt verschlüsselt gespeichert, sodass nur deine eigenen Geräte sie öffnen können. Bestätige dieses Gerät einmal von einem anderen, das schon synchronisiert.</string>
     <string name="setup_vault_devices">Deine Geräte</string>
     <string name="setup_vault_devices_note">Sieh, welche Geräte synchronisieren, und entferne ein verlorenes</string>
     <string name="setup_vault_devices_body">Dieses Gerät ist %1$s. Wähle ein anderes, um es zu entfernen.</string>

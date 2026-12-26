@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Holder din Nuvio-opsætning ens på alle dine enheder. Den låses på denne enhed, før den gemmes, og kun dine egne enheder kan åbne den. Ingen andre kan læse den, heller ikke os.</string>
+    <string name="setup_vault_about">Holder din Nuvio-opsætning ens på alle dine enheder. Den krypteres på denne enhed, før den gemmes, og kun dine egne enheder kan åbne den. Ingen andre kan læse den, heller ikke os.</string>
     <string name="setup_vault_needs_nuvio">Log først ind på Nuvio. Det er sådan, din gemte opsætning findes.</string>
     <string name="setup_vault_join_title">Godkend denne enhed</string>
     <string name="setup_vault_join_body">Åbn Indstillinger på en enhed, der allerede synkroniserer, derefter “%1$s”, og vælg %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Behold denne kopi</string>
     <string name="setup_vault_delete_body">Den gemte kopi slettes, og synkronisering slås fra på alle dine enheder. Hver enhed beholder sin opsætning.</string>
     <string name="setup_vault_account">Den Nuvio-konto, din opsætning er gemt med</string>
-    <string name="setup_vault_moved_title">Din opsætning er nu låst</string>
-    <string name="setup_vault_moved_body">Din opsætning gemmes et nyt sted, låst, så kun dine egne enheder kan åbne den. Gem en gendannelseskode, hvis du skulle miste dem alle.</string>
-    <string name="setup_vault_let_in_title">Bekræft denne enhed</string>
-    <string name="setup_vault_let_in_body">Din opsætning gemmes nu låst, så kun dine egne enheder kan åbne den. Bekræft denne enhed én gang fra en anden, der allerede synkroniserer.</string>
+    <string name="setup_vault_moved_title">Din opsætning er nu krypteret</string>
+    <string name="setup_vault_moved_body">Din opsætning gemmes et nyt sted, krypteret, så kun dine egne enheder kan åbne den. Gem en gendannelseskode, hvis du skulle miste dem alle.</string>
     <string name="setup_vault_devices">Dine enheder</string>
     <string name="setup_vault_devices_note">Se, hvilke enheder der synkroniserer, og fjern en, du har mistet</string>
     <string name="setup_vault_devices_body">Denne enhed er %1$s. Vælg en anden for at fjerne den.</string>

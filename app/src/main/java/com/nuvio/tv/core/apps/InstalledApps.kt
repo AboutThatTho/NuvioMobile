@@ -244,7 +244,7 @@ class InstalledAppsRepository @Inject constructor(
     /** Uses the icon pack [packageName] for every app; null goes back to each app's own icon. Per-app picks are kept. */
     fun setIconPack(packageName: String?) {
         val clean = packageName?.takeIf { it.isNotBlank() }
-        prefs.edit().apply { if (clean == null) remove(KEY_ICON_PACK) else putString(KEY_ICON_PACK, clean) }.apply()
+        prefs.edit().putString(KEY_ICON_PACK, clean.orEmpty()).apply() // Empty, not removed: Settings Sync would bring it back
         images.evictAll()
         savedPack.value = clean
     }

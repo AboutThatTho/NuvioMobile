@@ -57,6 +57,14 @@ class WatchStatsRepositoryTest {
         assertFalse(fixture.enabledOnDisk)
     }
 
+    @Test fun `switching it on another device takes effect without a restart`() {
+        val fixture = Fixture()
+        fixture.switchedElsewhere(true)
+        assertTrue(fixture.repository.trackingEnabled.value)
+        fixture.switchedElsewhere(false)
+        assertFalse(fixture.repository.trackingEnabled.value)
+    }
+
     @Test fun `clear removes pending earlier writes without clearing another profile`() = runBlocking {
         val repository = Fixture().repository
         val live = WatchActivity(1, WatchActivityKind.LIVE, "channel", "News")
@@ -115,6 +123,14 @@ class WatchStatsRepositoryTest {
             private set
 
         val repository: WatchStatsRepository
+        private val listeners = mutableListOf<SharedPreferences.OnSharedPreferenceChangeListener>()
+        private lateinit var saved: SharedPreferences
+
+        /** Setup Sync writes another device's choice into the settings. */
+        fun switchedElsewhere(on: Boolean) {
+            enabledOnDisk = on
+            listeners.forEach { it.onSharedPreferenceChanged(saved, "enabled") }
+        }
 
         init {
             var pendingEnabled = false
@@ -130,7 +146,9 @@ class WatchStatsRepositoryTest {
             val preferences = mockk<SharedPreferences> {
                 every { getBoolean("enabled", false) } answers { enabledOnDisk }
                 every { edit() } returns editor
+                every { registerOnSharedPreferenceChangeListener(capture(listeners)) } answers {}
             }
+            saved = preferences
             val context = mockk<Context> {
                 every { getSharedPreferences("watch_stats_settings", Context.MODE_PRIVATE) } returns preferences
             }

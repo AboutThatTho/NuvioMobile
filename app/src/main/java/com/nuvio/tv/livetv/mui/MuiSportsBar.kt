@@ -136,7 +136,7 @@ private const val UFC_NAME = "UFC" // theme-check: ok: a name, the same in every
 /** UFC's key among the hidden sports (the others are kept by their enum name). */
 private const val UFC_KEY = "@ufc"
 
-/** Which sports the second line shows and in what order, kept on this device, and the menus that change it. */
+/** Which sports the second line shows and in what order, and the menus that change it. */
 internal class SportsRowState(private val ctx: android.content.Context) {
     private val prefs get() = ctx.getSharedPreferences("mui_order", android.content.Context.MODE_PRIVATE)
     private fun read(key: String) = prefs.getString(key, "").orEmpty().split(',').filter { it.isNotBlank() }

@@ -44,9 +44,19 @@ internal object LauncherSettingsSync {
         Store("launcher_menu_logo"),
         Store("launcher_home_size"),
         Store("youtube_settings", local = setOf("last_tab")),
-        // These two combine item by item (NuTubeListMerge).
+        // These three combine item by item (NuTubeListMerge).
         Store("nutube_pinned_channels"),
         Store("nutube_hidden_rows"),
+        Store("nutube_not_interested"),
+        Store("nutube_sponsor_choices"),
+        Store("nutube_still_watching"),
+        // Only phones and tablets read these two; a TV just passes them on.
+        Store("nutube_upright"),
+        Store("mobile_live_tv"),
+        // The sports row's order and hidden sports.
+        Store("mui_order"),
+        Store("list_channel_settings", perProfile = true),
+        Store("watch_stats_settings"),
         Store("launcher_pip"),
         // Music's playback settings travel with their own switches (settings/sharing/MediaSharing).
         Store("nuvio_music_home_rows"),
@@ -58,6 +68,8 @@ internal object LauncherSettingsSync {
         Store("launcher_radio_pins"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
     )
+    /** The files that travel, by their first profile's name. */
+    internal val storeNames: Set<String> get() = byName.keys
     private val byName = stores.associateBy { it.name }
 
     fun isKey(key: String) = key.startsWith(PREFIX)
@@ -69,14 +81,15 @@ internal object LauncherSettingsSync {
         byName[m.groupValues[1]]?.takeIf { it.perProfile && m.groupValues[2].toInt() in 2..ProfileManager.MAX_PROFILES }
     }
 
+    /** Every file that travels, whether or not this TV has it yet. */
+    private val allFiles = stores.flatMap { store ->
+        listOf(store.name) + if (store.perProfile) (2..ProfileManager.MAX_PROFILES).map { "${store.name}_p$it" } else emptyList()
+    }
+
     /** The files present on this TV (a profile's copy exists once that profile changed something). */
     private fun files(context: Context): List<String> {
         val dir = File(context.applicationInfo.dataDir, "shared_prefs")
-        return stores.flatMap { store ->
-            if (!store.perProfile) listOf(store.name)
-            else listOf(store.name) + (2..ProfileManager.MAX_PROFILES).map { "${store.name}_p$it" }
-                .filter { File(dir, "$it.xml").exists() }
-        }
+        return allFiles.filter { it in byName || File(dir, "$it.xml").exists() }
     }
 
     private fun prefs(context: Context, file: String) = context.applicationContext.getSharedPreferences(file, Context.MODE_PRIVATE)
@@ -101,9 +114,9 @@ internal object LauncherSettingsSync {
         }
     }
 
-    /** Tells [onChange] when a setting that travels changes here. */
+    /** Tells [onChange] when a setting that travels changes here, also in a file that is made only later. */
     fun observeChanges(context: Context, onChange: () -> Unit): AutoCloseable {
-        val registrations = files(context).mapNotNull { file ->
+        val registrations = allFiles.mapNotNull { file ->
             val store = storeOf(file) ?: return@mapNotNull null
             val prefs = prefs(context, file)
             val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -194,6 +207,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
         com.nuvio.tv.ui.screens.home.HomeTopBarOrder.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeWeather.reload()
         com.nuvio.tv.ui.screens.home.HomeQuickTiles.reload(context)
         com.nuvio.tv.ui.screens.home.HomeGearPins.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
@@ -205,6 +219,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.youtube.YouTubeSettings.reload()
         com.nuvio.tv.youtube.NuTubePinnedChannels.reload()
         com.nuvio.tv.youtube.NuTubeHiddenRows.reload()
+        com.nuvio.tv.youtube.YouTubeNotInterested.reload()
         com.nuvio.tv.music.MusicHomeRows.reload()
         com.nuvio.tv.music.MusicHomePins.reload()
         com.nuvio.tv.radio.RadioLibrary.reload()

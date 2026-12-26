@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Išlaiko vienodus „Nuvio“ nustatymus visuose jūsų įrenginiuose. Prieš išsaugant jie užrakinami šiame įrenginyje, ir atidaryti juos gali tik jūsų įrenginiai. Niekas kitas negali jų perskaityti, net mes.</string>
+    <string name="setup_vault_about">Išlaiko vienodus „Nuvio“ nustatymus visuose jūsų įrenginiuose. Prieš išsaugant jie užšifruojami šiame įrenginyje, ir atidaryti juos gali tik jūsų įrenginiai. Niekas kitas negali jų perskaityti, net mes.</string>
     <string name="setup_vault_needs_nuvio">Pirmiausia prisijunkite prie „Nuvio“. Taip randami jūsų išsaugoti nustatymai.</string>
     <string name="setup_vault_join_title">Patvirtinti šį įrenginį</string>
     <string name="setup_vault_join_body">Jau sinchronizuojamame įrenginyje atidarykite Nustatymai, tada „%1$s“ ir pasirinkite %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Palikti šią kopiją</string>
     <string name="setup_vault_delete_body">Išsaugota kopija ištrinama, o sinchronizavimas išjungiamas visuose jūsų įrenginiuose. Kiekvienas įrenginys pasilieka savo nustatymus.</string>
     <string name="setup_vault_account">„Nuvio“ paskyra, su kuria išsaugoti jūsų nustatymai</string>
-    <string name="setup_vault_moved_title">Jūsų nustatymai dabar užrakinti</string>
-    <string name="setup_vault_moved_body">Nustatymai saugomi naujoje vietoje, užrakinti taip, kad juos atidarytų tik jūsų įrenginiai. Išsisaugokite atkūrimo kodą, jei prarastumėte visus.</string>
-    <string name="setup_vault_let_in_title">Patvirtinti šį įrenginį</string>
-    <string name="setup_vault_let_in_body">Nustatymai dabar saugomi užrakinti, todėl juos gali atidaryti tik jūsų įrenginiai. Patvirtinkite šį įrenginį vieną kartą iš kito, kuris jau sinchronizuojamas.</string>
+    <string name="setup_vault_moved_title">Jūsų nustatymai dabar užšifruoti</string>
+    <string name="setup_vault_moved_body">Nustatymai saugomi naujoje vietoje, užšifruoti taip, kad juos atidarytų tik jūsų įrenginiai. Išsisaugokite atkūrimo kodą, jei prarastumėte visus.</string>
     <string name="setup_vault_devices">Jūsų įrenginiai</string>
     <string name="setup_vault_devices_note">Pažiūrėkite, kurie įrenginiai sinchronizuojami, ir pašalinkite pamestą</string>
     <string name="setup_vault_devices_body">Šis įrenginys yra %1$s. Pasirinkite kitą, kad jį pašalintumėte.</string>

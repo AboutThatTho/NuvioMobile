@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">आपके सभी डिवाइस पर Nuvio सेटअप एक जैसा रखता है। सेव होने से पहले यह इसी डिवाइस पर लॉक होता है और इसे सिर्फ़ आपके डिवाइस खोल सकते हैं। कोई और इसे नहीं पढ़ सकता, हम भी नहीं।</string>
+    <string name="setup_vault_about">आपके सभी डिवाइस पर Nuvio सेटअप एक जैसा रखता है। सेव होने से पहले यह इसी डिवाइस पर एन्क्रिप्ट होता है और इसे सिर्फ़ आपके डिवाइस खोल सकते हैं। कोई और इसे नहीं पढ़ सकता, हम भी नहीं।</string>
     <string name="setup_vault_needs_nuvio">पहले Nuvio में साइन इन करें। इसी से आपका सहेजा गया सेटअप मिलता है।</string>
     <string name="setup_vault_join_title">इस डिवाइस को मंज़ूरी दें</string>
     <string name="setup_vault_join_body">पहले से सिंक हो रहे डिवाइस पर सेटिंग्स खोलें, फिर “%1$s”, और “%2$s” चुनें।</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">यह कॉपी रखें</string>
     <string name="setup_vault_delete_body">सहेजी गई कॉपी मिटा दी जाती है और आपके सभी डिवाइस पर सिंक बंद हो जाता है। हर डिवाइस का सेटअप बना रहता है।</string>
     <string name="setup_vault_account">वह Nuvio अकाउंट जिससे आपका सेटअप सहेजा जाता है</string>
-    <string name="setup_vault_moved_title">आपका सेटअप अब लॉक है</string>
-    <string name="setup_vault_moved_body">आपका सेटअप नई जगह सहेजा जाता है और लॉक रहता है, ताकि इसे सिर्फ़ आपके डिवाइस खोल सकें। सभी खो जाने की स्थिति के लिए रिकवरी कोड सहेज लें।</string>
-    <string name="setup_vault_let_in_title">इस डिवाइस की पुष्टि करें</string>
-    <string name="setup_vault_let_in_body">आपका सेटअप अब लॉक करके सहेजा जाता है, इसलिए इसे सिर्फ़ आपके डिवाइस खोल सकते हैं। पहले से सिंक हो रहे किसी दूसरे डिवाइस से इसकी एक बार पुष्टि करें।</string>
+    <string name="setup_vault_moved_title">आपका सेटअप अब एन्क्रिप्टेड है</string>
+    <string name="setup_vault_moved_body">आपका सेटअप नई जगह सहेजा जाता है और एन्क्रिप्टेड रहता है, ताकि इसे सिर्फ़ आपके डिवाइस खोल सकें। सभी खो जाने की स्थिति के लिए रिकवरी कोड सहेज लें।</string>
     <string name="setup_vault_devices">आपके डिवाइस</string>
     <string name="setup_vault_devices_note">देखें कौन से डिवाइस सिंक होते हैं और खोया हुआ डिवाइस हटाएं</string>
     <string name="setup_vault_devices_body">यह डिवाइस %1$s है। हटाने के लिए कोई दूसरा चुनें।</string>

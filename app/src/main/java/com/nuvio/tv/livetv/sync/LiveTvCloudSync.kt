@@ -54,9 +54,7 @@ enum class CloudPrompt {
     /** This account already has a saved setup, and this TV has a different one. */
     Choose,
     /** Synced before our server did, and carried over by itself: says so once, and offers the recovery code. */
-    Moved,
-    /** Synced before our server did, but another device was first: this one has to be let in. */
-    LetIn
+    Moved
 }
 
 enum class CloudChoice { UseSaved, Combine, Later }
@@ -64,7 +62,7 @@ enum class CloudChoice { UseSaved, Combine, Later }
 /**
  * Setup Sync: keeps the Nuvio setup the same on every device connected to the same account.
  *
- * The one saved copy is on our own server, locked so that only the person's devices can open it ([SetupVault]). A
+ * The one saved copy is on our own server, encrypted so that only the person's devices can open it ([SetupVault]). A
  * build without that server keeps it as a file in their own Google Drive ([LiveTvDriveSync]).
  *
  * Two copies are combined setting by setting against what both sides agreed on last time, playlists and guides
@@ -180,7 +178,11 @@ class LiveTvCloudSync @Inject constructor(
             val first = vault.startQuietly(owner)
             if (first == true) return carriedOver()
             store.edit().remove(KEY_TELL_MOVED).apply()
-            if (first == false) _state.value = _state.value.copy(prompt = CloudPrompt.LetIn)
+            // Another of their devices was first: this one asks to be let in, which shows the one dialog about it.
+            if (first == false) {
+                carriedOver()
+                connect()
+            }
         }.onFailure {
             store.edit().remove(KEY_TELL_MOVED).apply()
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Setup Sync: couldn't carry on from the earlier version yet")
@@ -189,13 +191,6 @@ class LiveTvCloudSync @Inject constructor(
 
     /** From now on the choices made for our server count, not the ones from before. */
     private fun carriedOver() = store.edit().apply { syncedBefore().forEach { remove(KEY_ENABLED + it) } }.apply()
-
-    /** The answer to [CloudPrompt.LetIn]. */
-    fun answerLetIn(yes: Boolean) {
-        _state.value = _state.value.copy(prompt = null)
-        carriedOver()
-        if (yes) connect()
-    }
 
     /** [CloudPrompt.Moved] was read. With [turnOff] the new copy is deleted again; this device keeps its setup. */
     fun answerMoved(turnOff: Boolean) {

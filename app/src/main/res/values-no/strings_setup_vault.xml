@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Holder Nuvio-oppsettet ditt likt på alle enhetene dine. Det låses på denne enheten før det lagres, og bare dine egne enheter kan åpne det. Ingen andre kan lese det, heller ikke vi.</string>
+    <string name="setup_vault_about">Holder Nuvio-oppsettet ditt likt på alle enhetene dine. Det krypteres på denne enheten før det lagres, og bare dine egne enheter kan åpne det. Ingen andre kan lese det, heller ikke vi.</string>
     <string name="setup_vault_needs_nuvio">Logg inn på Nuvio først. Det er slik det lagrede oppsettet ditt blir funnet.</string>
     <string name="setup_vault_join_title">Godkjenn denne enheten</string>
     <string name="setup_vault_join_body">Åpne Innstillinger på en enhet som allerede synkroniserer, deretter «%1$s», og velg %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Behold denne kopien</string>
     <string name="setup_vault_delete_body">Den lagrede kopien slettes, og synkronisering slås av på alle enhetene dine. Hver enhet beholder oppsettet sitt.</string>
     <string name="setup_vault_account">Nuvio-kontoen oppsettet ditt er lagret med</string>
-    <string name="setup_vault_moved_title">Oppsettet ditt er nå låst</string>
-    <string name="setup_vault_moved_body">Oppsettet lagres på et nytt sted, låst slik at bare dine egne enheter kan åpne det. Ta vare på en gjenopprettingskode i tilfelle du mister alle.</string>
-    <string name="setup_vault_let_in_title">Bekreft denne enheten</string>
-    <string name="setup_vault_let_in_body">Oppsettet lagres nå låst, slik at bare dine egne enheter kan åpne det. Bekreft denne enheten én gang fra en annen som allerede synkroniserer.</string>
+    <string name="setup_vault_moved_title">Oppsettet ditt er nå kryptert</string>
+    <string name="setup_vault_moved_body">Oppsettet lagres på et nytt sted, kryptert slik at bare dine egne enheter kan åpne det. Ta vare på en gjenopprettingskode i tilfelle du mister alle.</string>
     <string name="setup_vault_devices">Enhetene dine</string>
     <string name="setup_vault_devices_note">Se hvilke enheter som synkroniserer, og fjern en du har mistet</string>
     <string name="setup_vault_devices_body">Denne enheten er %1$s. Velg en annen for å fjerne den.</string>

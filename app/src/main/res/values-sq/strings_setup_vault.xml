@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Mban konfigurimin tënd të Nuvio njësoj në të gjitha pajisjet. Kyçet në këtë pajisje para se të ruhet dhe vetëm pajisjet e tua mund ta hapin. Askush tjetër nuk mund ta lexojë, as ne.</string>
+    <string name="setup_vault_about">Mban konfigurimin tënd të Nuvio njësoj në të gjitha pajisjet. Enkriptohet në këtë pajisje para se të ruhet dhe vetëm pajisjet e tua mund ta hapin. Askush tjetër nuk mund ta lexojë, as ne.</string>
     <string name="setup_vault_needs_nuvio">Hyr së pari në Nuvio. Kështu gjendet konfigurimi yt i ruajtur.</string>
     <string name="setup_vault_join_title">Mirato këtë pajisje</string>
     <string name="setup_vault_join_body">Në një pajisje që sinkronizohet tashmë, hap Cilësimet, pastaj “%1$s” dhe zgjidh %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Mbaje këtë kopje</string>
     <string name="setup_vault_delete_body">Kopja e ruajtur fshihet dhe sinkronizimi çaktivizohet në të gjitha pajisjet e tua. Çdo pajisje e mban konfigurimin e vet.</string>
     <string name="setup_vault_account">Llogaria Nuvio me të cilën ruhet konfigurimi yt</string>
-    <string name="setup_vault_moved_title">Konfigurimi yt tani është i kyçur</string>
-    <string name="setup_vault_moved_body">Konfigurimi ruhet në një vend të ri, i kyçur që ta hapin vetëm pajisjet e tua. Ruaj një kod rikuperimi në rast se i humb të gjitha.</string>
-    <string name="setup_vault_let_in_title">Konfirmo këtë pajisje</string>
-    <string name="setup_vault_let_in_body">Konfigurimi tani ruhet i kyçur, kështu që vetëm pajisjet e tua mund ta hapin. Konfirmo këtë pajisje një herë, nga një tjetër që sinkronizohet tashmë.</string>
+    <string name="setup_vault_moved_title">Konfigurimi yt tani është i enkriptuar</string>
+    <string name="setup_vault_moved_body">Konfigurimi ruhet në një vend të ri, i enkriptuar që ta hapin vetëm pajisjet e tua. Ruaj një kod rikuperimi në rast se i humb të gjitha.</string>
     <string name="setup_vault_devices">Pajisjet e tua</string>
     <string name="setup_vault_devices_note">Shiko cilat pajisje sinkronizohen dhe hiq një që ke humbur</string>
     <string name="setup_vault_devices_body">Kjo pajisje është %1$s. Zgjidh një tjetër për ta hequr.</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">আপনার সব ডিভাইসে Nuvio সেটআপ একই রাখে। সেভ হওয়ার আগে এটি এই ডিভাইসেই লক করা হয় এবং শুধু আপনার ডিভাইসগুলোই এটি খুলতে পারে। আর কেউ এটি পড়তে পারে না, আমরাও না।</string>
+    <string name="setup_vault_about">আপনার সব ডিভাইসে Nuvio সেটআপ একই রাখে। সেভ হওয়ার আগে এটি এই ডিভাইসেই এনক্রিপ্ট করা হয় এবং শুধু আপনার ডিভাইসগুলোই এটি খুলতে পারে। আর কেউ এটি পড়তে পারে না, আমরাও না।</string>
     <string name="setup_vault_needs_nuvio">আগে Nuvio-তে সাইন ইন করুন। এভাবেই আপনার সেভ করা সেটআপ খুঁজে পাওয়া যায়।</string>
     <string name="setup_vault_join_title">এই ডিভাইস অনুমোদন করুন</string>
     <string name="setup_vault_join_body">আগে থেকেই সিঙ্ক হচ্ছে এমন ডিভাইসে সেটিংস খুলুন, তারপর “%1$s”, এবং “%2$s” বেছে নিন।</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">এই কপি রাখুন</string>
     <string name="setup_vault_delete_body">সেভ করা কপি মুছে যায় এবং আপনার সব ডিভাইসে সিঙ্ক বন্ধ হয়। প্রতিটি ডিভাইসের সেটআপ থেকে যায়।</string>
     <string name="setup_vault_account">যে Nuvio অ্যাকাউন্টে আপনার সেটআপ সেভ হয়</string>
-    <string name="setup_vault_moved_title">আপনার সেটআপ এখন লক করা</string>
-    <string name="setup_vault_moved_body">আপনার সেটআপ নতুন জায়গায় লক করে সেভ করা হয়, যাতে শুধু আপনার ডিভাইসগুলোই খুলতে পারে। সব হারালে কাজে লাগবে, তাই একটি রিকভারি কোড রাখুন।</string>
-    <string name="setup_vault_let_in_title">এই ডিভাইস নিশ্চিত করুন</string>
-    <string name="setup_vault_let_in_body">আপনার সেটআপ এখন লক করে সেভ হয়, তাই শুধু আপনার ডিভাইসগুলোই খুলতে পারে। আগে থেকেই সিঙ্ক হচ্ছে এমন অন্য ডিভাইস থেকে এটি একবার নিশ্চিত করুন।</string>
+    <string name="setup_vault_moved_title">আপনার সেটআপ এখন এনক্রিপ্ট করা</string>
+    <string name="setup_vault_moved_body">আপনার সেটআপ নতুন জায়গায় এনক্রিপ্ট করে সেভ করা হয়, যাতে শুধু আপনার ডিভাইসগুলোই খুলতে পারে। সব হারালে কাজে লাগবে, তাই একটি রিকভারি কোড রাখুন।</string>
     <string name="setup_vault_devices">আপনার ডিভাইস</string>
     <string name="setup_vault_devices_note">কোন কোন ডিভাইস সিঙ্ক হয় দেখুন এবং হারানো ডিভাইস সরান</string>
     <string name="setup_vault_devices_body">এই ডিভাইসটি %1$s। সরাতে অন্য একটি বেছে নিন।</string>

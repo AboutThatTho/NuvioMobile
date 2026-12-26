@@ -33,8 +33,6 @@
     <string name="setup_vault_account">Le compte Nuvio avec lequel votre configuration est enregistrée</string>
     <string name="setup_vault_moved_title">Votre configuration est maintenant chiffrée</string>
     <string name="setup_vault_moved_body">Votre configuration est enregistrée à un nouvel endroit, chiffrée pour que seuls vos appareils puissent l’ouvrir. Gardez un code de récupération au cas où vous les perdriez tous.</string>
-    <string name="setup_vault_let_in_title">Confirmer cet appareil</string>
-    <string name="setup_vault_let_in_body">Votre configuration est maintenant enregistrée chiffrée : seuls vos appareils peuvent l’ouvrir. Confirmez cet appareil une fois, depuis un autre appareil déjà synchronisé.</string>
     <string name="setup_vault_devices">Vos appareils</string>
     <string name="setup_vault_devices_note">Voyez quels appareils se synchronisent et retirez un appareil perdu</string>
     <string name="setup_vault_devices_body">Cet appareil est %1$s. Choisissez-en un autre pour le retirer.</string>

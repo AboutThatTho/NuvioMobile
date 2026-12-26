@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Menjaga penyiapan Nuvio tetap sama di semua perangkat Anda. Penyiapan dikunci di perangkat ini sebelum disimpan, dan hanya perangkat Anda yang dapat membukanya. Tidak ada orang lain yang dapat membacanya, termasuk kami.</string>
+    <string name="setup_vault_about">Menjaga penyiapan Nuvio tetap sama di semua perangkat Anda. Penyiapan dienkripsi di perangkat ini sebelum disimpan, dan hanya perangkat Anda yang dapat membukanya. Tidak ada orang lain yang dapat membacanya, termasuk kami.</string>
     <string name="setup_vault_needs_nuvio">Masuk ke Nuvio dulu. Dengan itu penyiapan tersimpan Anda ditemukan.</string>
     <string name="setup_vault_join_title">Setujui Perangkat Ini</string>
     <string name="setup_vault_join_body">Di perangkat yang sudah disinkronkan, buka Pengaturan, lalu “%1$s”, dan pilih %2$s.</string>
@@ -31,10 +31,8 @@
     <string name="setup_vault_keep">Pertahankan Salinan Ini</string>
     <string name="setup_vault_delete_body">Salinan tersimpan dihapus, dan sinkronisasi dimatikan di semua perangkat Anda. Setiap perangkat tetap memakai penyiapannya.</string>
     <string name="setup_vault_account">Akun Nuvio tempat penyiapan Anda disimpan</string>
-    <string name="setup_vault_moved_title">Penyiapan Anda Kini Terkunci</string>
-    <string name="setup_vault_moved_body">Penyiapan disimpan di tempat baru, terkunci sehingga hanya perangkat Anda yang dapat membukanya. Simpan kode pemulihan untuk berjaga-jaga jika semuanya hilang.</string>
-    <string name="setup_vault_let_in_title">Konfirmasi Perangkat Ini</string>
-    <string name="setup_vault_let_in_body">Penyiapan kini disimpan terkunci, jadi hanya perangkat Anda yang dapat membukanya. Konfirmasi perangkat ini sekali dari perangkat lain yang sudah disinkronkan.</string>
+    <string name="setup_vault_moved_title">Penyiapan Anda Kini Terenkripsi</string>
+    <string name="setup_vault_moved_body">Penyiapan disimpan di tempat baru, terenkripsi sehingga hanya perangkat Anda yang dapat membukanya. Simpan kode pemulihan untuk berjaga-jaga jika semuanya hilang.</string>
     <string name="setup_vault_devices">Perangkat Anda</string>
     <string name="setup_vault_devices_note">Lihat perangkat mana yang disinkronkan, dan hapus perangkat yang hilang</string>
     <string name="setup_vault_devices_body">Perangkat ini adalah %1$s. Pilih perangkat lain untuk menghapusnya.</string>
