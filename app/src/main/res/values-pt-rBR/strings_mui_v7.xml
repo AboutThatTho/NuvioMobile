@@ -71,4 +71,7 @@
     <string name="mui7_updating">Atualizando playlists e guia…</string>
     <string name="mui7_vis_ch_hint">Escolha quais canais desta categoria aparecem</string>
     <string name="mui7_watch_full">Assistir em tela cheia</string>
+    <string name="mui7_archive">Reproduzir do arquivo</string>
+    <string name="mui7_reminder_dismiss">Dispensar</string>
+    <string name="mui7_reminder_watch">Assistir</string>
 </resources>
