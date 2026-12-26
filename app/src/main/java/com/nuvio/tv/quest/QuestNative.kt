@@ -17,7 +17,8 @@ object QuestNative {
 
     /** The screen's picture, filled by Android from the launcher's window. */
     @Volatile var picture: SurfaceTexture? = null
-    @Volatile private var fresh = false
+    private val waiting = java.util.concurrent.atomic.AtomicInteger()
+    private var quiet = 0
     @Volatile private var attached = false
     var listener: Listener? = null
 
@@ -30,7 +31,7 @@ object QuestNative {
 
     fun load(): Boolean = runCatching { System.loadLibrary("nuviovr") }.onFailure { Log.e("NuvioVR", "no VR library", it) }.isSuccess
 
-    fun frameArrived() { fresh = true }
+    fun frameArrived() { waiting.incrementAndGet() }
 
     /** [preview]: a folder to draw into when there is no headset (see `preview` in xr.cpp); null: a headset is needed. */
     @JvmStatic external fun start(activity: Activity, preview: String?)
@@ -56,10 +57,16 @@ object QuestNative {
     /** Called before every frame: true when the launcher drew something new, with how to read it in [matrix]. */
     @JvmStatic fun nextFrame(matrix: FloatArray): Boolean {
         QuestBass.publish()
-        if (!fresh || !attached) return false
+        if (!attached) return false
         val p = picture ?: return false
-        fresh = false
-        p.updateTexImage()
+        // Every picture has to be collected: Android stops sending them once two are left waiting. Now and then it looks
+        // without being told, so a missed call can't freeze the screen either.
+        val n = waiting.getAndSet(0)
+        if (n == 0 && ++quiet < 20) return false
+        quiet = 0
+        val before = p.timestamp
+        repeat(n.coerceIn(1, 4)) { p.updateTexImage() }
+        if (p.timestamp == before) return false
         p.getTransformMatrix(matrix)
         return true
     }
