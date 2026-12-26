@@ -696,7 +696,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         if (message != null && !symbols) { // The message takes the place of the numbers
             fill(c, RectF(28f, 24f, 1372f, 24f + kh), 20f, CARD)
             paint.typeface = medium; paint.textSize = 36f
-            var end = message
+            var end: String = message
             while (paint.measureText(end) > 1270f) end = end.drop(1)
             text(c, message.ifEmpty { s(R.string.quest_party_say_hint) }.let { if (message.isEmpty()) it else "$end|" }, 60f, 24f + kh / 2, 36f, if (message.isEmpty()) GREY else WHITE, true)
         }
