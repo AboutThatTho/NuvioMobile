@@ -268,4 +268,14 @@ class LiveTvSetupChangesTest {
             assertEquals(vpnSetup, snapshots.next().getJSONObject(VpnBackup.KEY).getString("v"))
         }
     }
+
+    @Test fun `a synced Hold Left for Groups reaches a guide that is already open`() = runBlocking {
+        val open = Channel<Boolean>(Channel.UNLIMITED)
+        val guide = launch(Dispatchers.Default) { preferences.settings.collect { open.send(it.groupsOnHoldLeft) } }
+        withTimeout(BUSY_MACHINE_MS) { assertFalse(open.receive()) }
+        preferences.importFromSync(exportWhenSettled().put("groups_on_hold_left", JSONObject().put("t", "b").put("v", true)))
+        withTimeout(BUSY_MACHINE_MS) { while (!open.receive()) Unit }
+        assertTrue(preferences.currentSettings().groupsOnHoldLeft)
+        guide.cancelAndJoin()
+    }
 }

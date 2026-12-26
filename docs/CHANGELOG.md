@@ -9,6 +9,8 @@ Everything since 1.3.0-beta.2.
 - Home: with Full Hero Carousel on, a highlighted title's trailer plays in the picture above the rows again. It had gone black there.
 - Home: moving between the Full Hero Carousel and the rows, the edges of the picture above the rows no longer show for a moment.
 - Music: skipping ahead in a song keeps playing. When YouTube refuses the rest of a song, the app now gets it another way instead of asking the same way again and stopping with "Could not connect to server".
+- TV guide: closing the side menu goes back to the group you were on, instead of jumping to the Guide button at the top.
+- TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
 
 ## 1.3.0-beta.2
 
