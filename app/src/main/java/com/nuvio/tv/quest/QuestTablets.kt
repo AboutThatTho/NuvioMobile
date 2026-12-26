@@ -34,6 +34,7 @@ import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.navigation.Screen
 import kotlin.math.abs
+import kotlin.math.hypot
 
 /**
  * The tablets floating by the viewer: the controls in front ([MAIN]), the launcher's side menu to their left ([MENU]),
@@ -50,6 +51,10 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         var held: Spot? = null
         var shown = false
         var stale = true
+
+        /** What is pointed at; a point in the gap between two keys counts for the nearer one. */
+        fun spotAt(x: Float, y: Float): Spot? = spots.lastOrNull { it.at.contains(x, y) }
+            ?: spots.map { it to hypot(x - x.coerceIn(it.at.left, it.at.right), y - y.coerceIn(it.at.top, it.at.bottom)) }.filter { it.second < 14f }.minByOrNull { it.second }?.first
 
         fun redraw() {
             stale = false
@@ -200,13 +205,13 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val py = y * t.h
         when (type) {
             QuestVrActivity.HOVER -> {
-                val on = t.spots.lastOrNull { it.at.contains(px, py) }?.id ?: -1
+                val on = t.spotAt(px, py)?.id ?: -1
                 if (on != t.hover) { t.hover = on; t.stale = true; if (on >= 0) QuestNative.tick(0) }
             }
             QuestVrActivity.LEAVE -> { t.hover = -1; t.stale = true; t.held = null }
             QuestVrActivity.DOWN -> {
                 if (wakeOnly()) return
-                val spot = t.spots.lastOrNull { it.at.contains(px, py) } ?: return
+                val spot = t.spotAt(px, py) ?: return
                 t.held = spot
                 QuestNative.tick(1)
                 val f = ((px - spot.at.left) / spot.at.width()).coerceIn(0f, 1f)
