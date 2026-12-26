@@ -1,0 +1,22 @@
+  Window #0 Window{2cea4d8 u0 pip-dismiss-overlay}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{b75ae96 710:u0a10157} mClient=android.os.BinderProxy@e2bf09f
+  Window #1 Window{e64cba0 u0 NavigationBar0}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{b75ae96 710:u0a10157} mClient=android.os.BinderProxy@1a653d2
+  Window #2 Window{ca76491 u0 NotificationShade}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{b75ae96 710:u0a10157} mClient=android.os.BinderProxy@dc8b2a
+  Window #3 Window{75582 u0 StatusBar}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{b75ae96 710:u0a10157} mClient=android.os.BinderProxy@205be64
+  Window #4 Window{b57f99c u0 AssistPreviewPanel}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{b75ae96 710:u0a10157} mClient=android.os.BinderProxy@bdbfa6e
+  Window #5 Window{f57dc56 u0 InputMethod}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{920318a 1583:u0a10132} mClient=android.os.BinderProxy@f8a8671
+  Window #6 Window{a60bce5 u0 com.nuvio.vr/com.nuvio.tv.quest.QuestVrActivity}:
+    mDisplayId=0 rootTaskId=10 mSession=Session{7b80db9 6295:u0a10167} mClient=android.os.BinderProxy@98563dc
+  Window #7 Window{543ca2b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{f7fe9e0 2049:u0a10123} mClient=android.os.BinderProxy@ddee27a
+  Window #8 Window{b02e377 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{ea42438 898:u0a10153} mClient=android.os.BinderProxy@e68a176
+  Window #9 Window{fda27e3 u0 com.android.systemui.ImageWallpaper}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{b75ae96 710:u0a10157} mClient=android.os.BinderProxy@d31c412
+  Window #10 Window{f80baf1 u0 Sys2030:com.nuvio.vr/com.nuvio.tv.quest.QuestVrActivity}:
+    mDisplayId=2 mSession=Session{7b80db9 6295:u0a10167} mClient=android.os.BinderProxy@98eb7ac
