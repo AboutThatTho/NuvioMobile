@@ -13,6 +13,7 @@ import androidx.media3.common.MimeTypes
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData
+import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import com.nuvio.tv.youtube.PlaybackFormats
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import com.nuvio.tv.youtube.YouTubeMpdServer
@@ -98,8 +99,13 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         return resolveYouTube(videoId, refresh = false)
     }
 
+    /**
+     * New links for a track whose links YouTube refused, from another client: the same one's would be refused again,
+     * at the same place. Links that are only old say nothing about their client.
+     */
     internal fun refreshPlayback(stream: ResolvedMusicStream): ResolvedMusicStream? {
         if (!stream.refreshable || !library.job.isActive) return null
+        if (stream.isFresh) NuTubeStreamRefresh.refuseClientOf(stream.videoId)
         cache.remove(stream.videoId, stream)
         return resolveYouTube(stream.videoId, refresh = true).takeIf { it.refreshable }
     }
@@ -114,11 +120,15 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         runCatching { manager.resetPlaybackClient() }
         var info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         var attempts = 0
-        while (!playable(info) && attempts++ < MAX_CLIENT_SWITCHES) {
+        // The start of a song from a refused client is still better than no song.
+        var lastResort: MediaItemFormatInfo? = null
+        while ((!playable(info) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
+            if (playable(info)) lastResort = lastResort ?: info
             Log.i(TAG, "client ${info.clientInfo?.clientName} gave no playable formats for $videoId; switching")
             runCatching { manager.switchNextClientNow() }
             info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         }
+        if (!playable(info) && info.hlsManifestUrl.isNullOrBlank()) lastResort?.let { info = it }
         if (info.isUnplayable) {
             error(friendlyReason(info.playabilityReason))
         }
@@ -148,9 +158,11 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
             "resolved $videoId client=${info.clientInfo?.clientName} " +
                 "dash=${info.containsDashFormats()} hls=${info.containsHlsUrl()}"
         )
+        NuTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
         // The temporary media cache keys generated MPDs by URI, even when their signed
-        // segment URLs have changed. The in-memory server reads only the path.
-        val address = if (refresh && localDashUrl != null) "$url?refresh=${SystemClock.elapsedRealtime()}" else url
+        // segment URLs have changed: every lookup gets its own address, or a song played again later
+        // would get its old, expired links back. The in-memory server reads only the path.
+        val address = if (localDashUrl != null) "$url?lookup=${SystemClock.elapsedRealtime()}" else url
         val resolved = ResolvedMusicStream(videoId, address, headers, mimeType, refreshable = !info.isLive)
         if (cache.size >= 64) cache.clear()
         cache[videoId] = resolved
@@ -228,6 +240,10 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         cache[videoId] = resolved
         return resolved
     }
+
+    /** YouTube refused this client's links earlier in the session, here or in nuTube. */
+    private fun refused(info: MediaItemFormatInfo): Boolean =
+        !info.isLive && NuTubeStreamRefresh.isRefused(info.clientInfo?.clientName)
 
     private fun playable(info: MediaItemFormatInfo): Boolean {
         if (info.isUnplayable) return false

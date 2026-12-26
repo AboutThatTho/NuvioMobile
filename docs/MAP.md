@@ -1463,6 +1463,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
+- `HeroLandingPictureTest.kt`: HeroLandingPictureTest
 - `HeroLandingTest.kt`: HeroLandingTest
 - `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
@@ -1806,6 +1807,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
+- `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
