@@ -17,6 +17,7 @@ import java.io.File
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,6 +29,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val TAG = "UpdateInstall"
+private const val NOTES_TRIES = 4
+private const val NOTES_RETRY_MS = 4_000L
 
 data class UpdateUiState(
     val isChecking: Boolean = false,
@@ -104,7 +107,8 @@ class UpdateViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     isChecking = true,
-                    showBanner = false,
+                    // The "updated" banner stays up through the check at launch.
+                    showBanner = it.installedUpdate != null && it.update == null && it.showBanner,
                     showUnknownSourcesDialog = false,
                     errorMessage = null,
                     feedbackMessage = null
@@ -123,7 +127,7 @@ class UpdateViewModel @Inject constructor(
                     val downloadedFile = if (remoteNewer) downloadStore.downloadedFileFor(update) else null
                     // The release just installed carries the notes the "updated" banner can show.
                     val installedUpdate = _uiState.value.installedUpdate?.let { installed ->
-                        if (installed.tag == update.tag) update else installed
+                        if (installed.tag == update.tag && update.notes.isNotBlank()) update else installed
                     }
                     if (remoteNewer && !update.returnsToStable && downloadedFile == null && update.tag != dismissedTag && !BuildConfig.IS_DEBUG_BUILD) {
                         UpdateJobService.scheduleCheckNow(context, manual = force)
@@ -417,6 +421,20 @@ class UpdateViewModel @Inject constructor(
             assetSizeBytes = null
         )
         _uiState.update { it.copy(installedUpdate = installed, showBanner = true) }
+        loadInstalledNotes(tag)
+    }
+
+    // The check for a newer release only knows the newest one's notes, and may be off. Tried again a few times, as the
+    // network can still be coming back when the app opens.
+    private fun loadInstalledNotes(tag: String) = viewModelScope.launch {
+        repeat(NOTES_TRIES) { attempt ->
+            if (attempt > 0) delay(NOTES_RETRY_MS)
+            if (_uiState.value.installedUpdate?.notes?.isBlank() != true) return@launch
+            val notes = updateRepository.releaseNotes(tag) ?: return@repeat
+            _uiState.update { state ->
+                state.copy(installedUpdate = state.installedUpdate?.let { if (it.notes.isBlank()) it.copy(notes = notes) else it })
+            }
+        }
     }
 
     fun setAutoInstallNoticeEnabled(enabled: Boolean) {

@@ -220,7 +220,6 @@
     <string name="launcher_settings_weather_city_hint">"Введіть місто й натисніть «Готово» (порожньо — автоматично)"</string>
     <string name="launcher_settings_weather_city_not_found">"Не вдалося знайти це місто"</string>
     <string name="update_banner_updated_to">"Оновлено до %1$s"</string>
-    <string name="update_banner_see_notes">"Відкрийте примітки до випуску, щоб побачити новинки."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Цей застосунок — форк Nuvio + IPTV від homelessbrian (GPL-3.0): телегід Live TV, центр Спорту та служби синхронізації й спортивних даних — усе звідти. Не пов\'язано з Nuvio + IPTV і не схвалено ним."</string>
     <string name="apps_row_wallpaper_title">"Фон рядка застосунків"</string>

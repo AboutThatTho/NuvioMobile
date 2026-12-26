@@ -34,7 +34,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## full/tv/updater/ui
 
-- `LauncherUpdateBanner.kt`: LauncherUpdateBanner(), LauncherUpdateBannerHost(), readableNotes()
+- `LauncherUpdateBanner.kt`: LauncherUpdateBanner(), UpdateBar(), LauncherUpdateBannerHost(), readableNotes()
 
 ## app/src/main/java/com/k2fsa/sherpa/onnx
 
@@ -1329,6 +1329,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/mui
 
 - `GuideHoldLeftTest.kt`: GuideHoldLeftTest
+- `GuideSideMenuTest.kt`: GuideSideMenuTest
 - `MuiGamePageScrollTest.kt`: MuiGamePageScrollTest
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
@@ -1897,6 +1898,7 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBanner.kt`: UpdateBanner()
 - `UpdateBannerHost.kt`: UpdateBannerHost()
 - `UpdateDialogs.kt`: UpdateReleaseNotesDialog(), UpdateOptimizedInstallDialog(), UpdateUnknownSourcesDialog()
+- `UpdatedBanner.kt`: UpdatedBanner()
 
 ## app/src/main/java/androidx/media3/decoder/ffmpeg
 

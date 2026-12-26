@@ -218,7 +218,6 @@
     <string name="launcher_settings_weather_city_hint">"Въведете град и натиснете „Готово“ (оставете празно за автоматично)"</string>
     <string name="launcher_settings_weather_city_not_found">"Този град не беше намерен"</string>
     <string name="update_banner_updated_to">"Актуализирано до %1$s"</string>
-    <string name="update_banner_see_notes">"Отворете бележките за версията, за да видите новостите."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Това приложение е разклонение на Nuvio + IPTV от homelessbrian (GPL-3.0): програмният водач на Live TV, спортният център и услугите за синхронизация и спортни данни идват оттам. Без връзка с Nuvio + IPTV и без одобрение от него."</string>
     <string name="apps_row_wallpaper_title">"Фон на реда с приложения"</string>

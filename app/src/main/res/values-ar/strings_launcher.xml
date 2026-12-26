@@ -225,7 +225,6 @@
     <string name="launcher_settings_weather_city_hint">"اكتب اسم مدينة ثم اضغط تم (اتركه فارغًا للتلقائي)"</string>
     <string name="launcher_settings_weather_city_not_found">"تعذّر العثور على هذه المدينة"</string>
     <string name="update_banner_updated_to">"تم التحديث إلى %1$s"</string>
-    <string name="update_banner_see_notes">"افتح ملاحظات الإصدار لمعرفة الجديد."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"هذا التطبيق مشتق من Nuvio + IPTV من تطوير homelessbrian ‏(GPL-3.0): فدليل Live TV ومركز الرياضة وخدمات المزامنة وبيانات الرياضة كلها منه. لا تربطنا به أي علاقة رسمية ولا يحظى باعتماد Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"خلفية صف التطبيقات"</string>

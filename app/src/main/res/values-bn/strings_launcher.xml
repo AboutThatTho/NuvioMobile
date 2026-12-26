@@ -219,7 +219,6 @@
     <string name="launcher_settings_weather_city_hint">"শহরের নাম লিখে সম্পন্ন চাপুন (স্বয়ংক্রিয়ের জন্য খালি রাখুন)"</string>
     <string name="launcher_settings_weather_city_not_found">"সেই শহর পাওয়া যায়নি"</string>
     <string name="update_banner_updated_to">"%1$s-এ আপডেট হয়েছে"</string>
-    <string name="update_banner_see_notes">"নতুন কী আছে দেখতে রিলিজ নোট খুলুন।"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"এই অ্যাপ homelessbrian-এর Nuvio + IPTV (GPL-3.0)-এর একটি ফর্ক: Live TV গাইড, স্পোর্টস হাব এবং সিঙ্ক ও স্পোর্টস ডেটা সেবা সবই সেখান থেকে এসেছে। Nuvio + IPTV-এর সঙ্গে কোনো সম্পর্ক বা অনুমোদন নেই।"</string>
     <string name="apps_row_wallpaper_title">"অ্যাপ সারির ব্যাকগ্রাউন্ড"</string>

@@ -219,7 +219,6 @@
     <string name="launcher_settings_weather_city_hint">"都市を入力して完了を押す(空欄で自動)"</string>
     <string name="launcher_settings_weather_city_not_found">"その都市が見つかりませんでした"</string>
     <string name="update_banner_updated_to">"%1$sに更新しました"</string>
-    <string name="update_banner_see_notes">"新機能は「リリースノート」で確認できます。"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"このアプリはhomelessbrianによるNuvio + IPTV(GPL-3.0)のフォークです。Live TVの番組表、スポーツハブ、同期とスポーツデータのサービスはそこに由来します。Nuvio + IPTVとは提携しておらず、承認も受けていません。"</string>
     <string name="apps_row_wallpaper_title">"アプリ行の背景"</string>

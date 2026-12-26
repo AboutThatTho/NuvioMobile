@@ -221,7 +221,6 @@
     <string name="launcher_settings_weather_city_hint">"Zadejte město a stiskněte Hotovo (prázdné = automaticky)"</string>
     <string name="launcher_settings_weather_city_not_found">"Toto město se nepodařilo najít"</string>
     <string name="update_banner_updated_to">"Aktualizováno na %1$s"</string>
-    <string name="update_banner_see_notes">"Co je nového, najdete v poznámkách k vydání."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Tato aplikace je fork Nuvio + IPTV od homelessbrian (GPL-3.0): průvodce Live TV, centrum Sportu i služby pro synchronizaci a sportovní data pocházejí odtud. Bez spojení s Nuvio + IPTV a bez jeho podpory."</string>
     <string name="apps_row_wallpaper_title">"Pozadí řádku aplikací"</string>

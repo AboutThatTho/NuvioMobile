@@ -223,7 +223,6 @@
     <string name="launcher_settings_weather_city_hint">"הקלידו עיר ולחצו סיום (השאירו ריק לאוטומטי)"</string>
     <string name="launcher_settings_weather_city_not_found">"העיר הזו לא נמצאה"</string>
     <string name="update_banner_updated_to">"עודכן ל-%1$s"</string>
-    <string name="update_banner_see_notes">"פתחו את הערות הגרסה כדי לראות מה חדש."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"האפליקציה היא פיצול של Nuvio + IPTV של homelessbrian ‏(GPL-3.0): מדריך Live TV, מרכז הספורט ושירותי הסנכרון ונתוני הספורט מגיעים משם. ללא קשר ל-Nuvio + IPTV וללא אישור מטעמו."</string>
     <string name="apps_row_wallpaper_title">"רקע שורת האפליקציות"</string>

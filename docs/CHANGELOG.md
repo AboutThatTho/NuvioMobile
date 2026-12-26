@@ -11,6 +11,7 @@ Everything since 1.3.0-beta.2.
 - Music: skipping ahead in a song keeps playing. When YouTube refuses the rest of a song, the app now gets it another way instead of asking the same way again and stopping with "Could not connect to server".
 - TV guide: closing the side menu goes back to the group you were on, instead of jumping to the Guide button at the top.
 - TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
+- After an automatic update, "Updated to" is a banner across the top of the page instead of a pop-up, and its Release Notes button is always there and opens them.
 
 ## 1.3.0-beta.2
 

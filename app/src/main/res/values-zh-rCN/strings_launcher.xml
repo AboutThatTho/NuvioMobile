@@ -220,7 +220,6 @@
     <string name="launcher_settings_weather_city_hint">"输入城市，然后按“完成”（留空表示自动）"</string>
     <string name="launcher_settings_weather_city_not_found">"找不到该城市"</string>
     <string name="update_banner_updated_to">"已更新到 %1$s"</string>
-    <string name="update_banner_see_notes">"打开版本说明查看新内容。"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"此应用是 homelessbrian 的 Nuvio + IPTV（GPL-3.0）的分支：Live TV 指南、体育中心以及同步和体育数据服务均来自它。与 Nuvio + IPTV 无关联，也未获其认可。"</string>
     <string name="apps_row_wallpaper_title">"应用行背景"</string>

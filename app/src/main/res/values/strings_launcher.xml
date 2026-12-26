@@ -401,7 +401,6 @@
     <string name="quick_settings_library">Library</string>
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="update_banner_updated_to">Updated to %1$s</string>
-    <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">Nuvio + IPTV</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">This app is a fork of Nuvio + IPTV by homelessbrian (GPL-3.0): the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio + IPTV.</string>
     <string name="apps_row_wallpaper_title">Apps Row Background</string>

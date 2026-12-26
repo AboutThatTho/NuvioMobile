@@ -219,7 +219,6 @@
     <string name="launcher_settings_weather_city_hint">"Scrie un oraș, apoi apasă Gata (lasă gol pentru automat)"</string>
     <string name="launcher_settings_weather_city_not_found">"Orașul nu a fost găsit"</string>
     <string name="update_banner_updated_to">"Actualizat la %1$s"</string>
-    <string name="update_banner_see_notes">"Deschide Note de lansare ca să vezi noutățile."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Aplicația este un fork al Nuvio + IPTV de homelessbrian (GPL-3.0): de acolo vin ghidul Live TV, centrul Sport și serviciile de sincronizare și date sportive. Fără legătură cu Nuvio + IPTV și fără aprobarea sa."</string>
     <string name="apps_row_wallpaper_title">"Fundalul rândului de aplicații"</string>

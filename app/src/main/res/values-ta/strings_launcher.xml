@@ -220,7 +220,6 @@
     <string name="launcher_settings_weather_city_hint">"நகரை உள்ளிட்டு \"முடிந்தது\" அழுத்தவும் (தானியங்கிக்குக் காலியாக விடவும்)"</string>
     <string name="launcher_settings_weather_city_not_found">"அந்த நகரம் கிடைக்கவில்லை"</string>
     <string name="update_banner_updated_to">"%1$s-க்குப் புதுப்பிக்கப்பட்டது"</string>
-    <string name="update_banner_see_notes">"புதியவற்றைக் காண வெளியீட்டுக் குறிப்புகளைத் திறக்கவும்."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"இந்த ஆப் homelessbrian-இன் Nuvio + IPTV (GPL-3.0) இன் ஃபோர்க்: Live TV வழிகாட்டி, விளையாட்டு மையம், ஒத்திசைவு மற்றும் விளையாட்டுத் தரவுச் சேவைகள் அனைத்தும் அதிலிருந்து வந்தவை. Nuvio + IPTV உடன் தொடர்போ அதன் ஒப்புதலோ இல்லை."</string>
     <string name="apps_row_wallpaper_title">"ஆப்ஸ் வரிசையின் பின்னணி"</string>

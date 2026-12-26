@@ -224,7 +224,6 @@
     <string name="launcher_settings_weather_city_hint">"Typ een stad en druk op Gereed (laat leeg voor automatisch)"</string>
     <string name="launcher_settings_weather_city_not_found">"Kan die stad niet vinden"</string>
     <string name="update_banner_updated_to">"Bijgewerkt naar %1$s"</string>
-    <string name="update_banner_see_notes">"Open de release-opmerkingen om te zien wat er nieuw is."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Deze app is een fork van Nuvio + IPTV van homelessbrian (GPL-3.0): de live-tv-gids, het sportgedeelte en de diensten voor synchronisatie en sportgegevens komen daarvandaan. Niet verbonden met of goedgekeurd door Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Achtergrond van de Apps-rij"</string>
