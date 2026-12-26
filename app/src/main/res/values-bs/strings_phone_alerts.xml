@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">O čemu vas ovaj uređaj obavještava dok je Nuvio zatvoren.</string>
     <string name="alerts_allow">Dozvoli obavijesti</string>
-    <string name="alerts_allow_sub">Nuvio traži novosti svakih nekoliko sati. Ovi izbori ostaju na ovom uređaju.</string>
+    <string name="alerts_allow_sub">Nuvio traži novosti svakih nekoliko sati. Ovaj prekidač važi samo za ovaj uređaj.</string>
     <string name="alerts_blocked">Android blokira obavijesti aplikacije Nuvio</string>
     <string name="alerts_blocked_sub">Otvorite postavke Androida i dozvolite ih tamo.</string>
     <string name="alerts_about">O čemu da vas obavijesti</string>

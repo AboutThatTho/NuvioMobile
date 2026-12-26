@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Nuvio kapalıyken bu cihazın sana haber verdikleri.</string>
     <string name="alerts_allow">Bildirimlere İzin Ver</string>
-    <string name="alerts_allow_sub">Nuvio birkaç saatte bir yenilikleri arar. Bu seçimler bu cihazda kalır.</string>
+    <string name="alerts_allow_sub">Nuvio birkaç saatte bir yenilikleri arar. Bu anahtar yalnızca bu cihaz içindir.</string>
     <string name="alerts_blocked">Android, Nuvio bildirimlerini engelliyor</string>
     <string name="alerts_blocked_sub">Android ayarlarını aç ve oradan izin ver.</string>
     <string name="alerts_about">Neler haber verilsin</string>

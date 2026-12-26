@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Amiről ez az eszköz értesít, amíg a Nuvio be van zárva.</string>
     <string name="alerts_allow">Értesítések engedélyezése</string>
-    <string name="alerts_allow_sub">A Nuvio néhány óránként keres újdonságokat. Ezek a beállítások ezen az eszközön maradnak.</string>
+    <string name="alerts_allow_sub">A Nuvio néhány óránként keres újdonságokat. Ez a kapcsoló csak erre az eszközre vonatkozik.</string>
     <string name="alerts_blocked">Az Android letiltja a Nuvio értesítéseit</string>
     <string name="alerts_blocked_sub">Nyisd meg az Android beállításait, és ott engedélyezd őket.</string>
     <string name="alerts_about">Miről értesítsen</string>

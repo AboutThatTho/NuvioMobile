@@ -16,6 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /** Notifications on a phone: the saved choices, what is due when, and what counts as news. */
@@ -43,9 +44,13 @@ class PhoneAlertsTest {
         val chosen = AlertSettings(
             on = true, since = 5, kinds = setOf(AlertKind.SCORES, AlertKind.VIDEOS), quiet = true, quietFrom = 23, quietTo = 6, channels = mapOf("UC1" to "One")
         )
-        assertEquals(chosen, AlertSettings.fromJson(chosen.toJson()))
-        assertEquals(AlertSettings(), AlertSettings.fromJson("not json"))
-        assertEquals(AlertSettings(), AlertSettings.fromJson(null))
+        val context = RuntimeEnvironment.getApplication()
+        AlertStore.update(context) { chosen }
+        assertFalse(AlertStore.reload(context))
+        assertEquals(chosen, AlertStore.now(context))
+        context.getSharedPreferences(AlertStore.CHOICES, 0).edit().clear().putString("channels", "not json").commit()
+        assertTrue(AlertStore.reload(context))
+        assertEquals(AlertSettings(on = true, since = 5), AlertStore.now(context))
     }
 
     @Test fun quietHoursGoPastMidnight() {

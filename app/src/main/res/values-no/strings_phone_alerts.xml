@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Det denne enheten forteller deg mens Nuvio er lukket.</string>
     <string name="alerts_allow">Tillat varsler</string>
-    <string name="alerts_allow_sub">Nuvio ser etter nytt med noen timers mellomrom. Valgene blir på denne enheten.</string>
+    <string name="alerts_allow_sub">Nuvio ser etter nytt med noen timers mellomrom. Denne bryteren gjelder bare denne enheten.</string>
     <string name="alerts_blocked">Android blokkerer varslene fra Nuvio</string>
     <string name="alerts_blocked_sub">Åpne innstillingene i Android og tillat dem der.</string>
     <string name="alerts_about">Hva du får beskjed om</string>

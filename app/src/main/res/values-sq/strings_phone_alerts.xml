@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Për çfarë ju njofton kjo pajisje kur Nuvio është i mbyllur.</string>
     <string name="alerts_allow">Lejo njoftimet</string>
-    <string name="alerts_allow_sub">Nuvio kërkon të reja çdo disa orë. Këto zgjedhje mbeten në këtë pajisje.</string>
+    <string name="alerts_allow_sub">Nuvio kërkon të reja çdo disa orë. Ky çelës vlen vetëm për këtë pajisje.</string>
     <string name="alerts_blocked">Android po bllokon njoftimet e Nuvio</string>
     <string name="alerts_blocked_sub">Hapni cilësimet e Android dhe lejojini atje.</string>
     <string name="alerts_about">Për çfarë t\'ju njoftojë</string>

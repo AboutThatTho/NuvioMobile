@@ -1,6 +1,9 @@
 package com.nuvio.tv.livetv.sync
 
 import android.content.Context
+import com.nuvio.tv.alerts.AlertKind
+import com.nuvio.tv.alerts.AlertSettings
+import com.nuvio.tv.alerts.AlertStore
 import com.nuvio.tv.launcher.LauncherMenuNames
 import com.nuvio.tv.ui.screens.home.HomeQuickTile
 import com.nuvio.tv.ui.screens.home.HomeQuickTiles
@@ -55,6 +58,24 @@ class LauncherSettingsSyncTest {
         assertFalse(NuTubeSponsorChoices.offerHighlight(context))
         assertEquals(4, prefs("nutube_still_watching").getInt("ask_after_hours", 0))
         assertTrue(YouTubeNotInterested.contains(context, "video1") && YouTubeNotInterested.contains(context, "video2"))
+    }
+
+    @Test fun `what to be notified about reaches another phone, but not whether it notifies`() {
+        AlertStore.update(context) { it.copy(on = true, since = 5, kinds = it.kinds + AlertKind.SCORES - AlertKind.VIDEOS, quiet = true, quietFrom = 23, channels = mapOf("UC1" to "One")) }
+        val saved = copy()
+
+        emptyDevice()
+        prefs("phone_alerts").edit().clear().commit()
+        AlertStore.reload(context)
+        assertEquals(AlertSettings(), AlertStore.now(context))
+        AlertStore.update(context) { it.copy(quietTo = 6) }
+        restore(merge(null, copy(), saved))
+        assertEquals(
+            AlertSettings(
+                kinds = AlertSettings().kinds + AlertKind.SCORES - AlertKind.VIDEOS, quiet = true, quietFrom = 23, quietTo = 6, channels = mapOf("UC1" to "One")
+            ),
+            AlertStore.now(context)
+        )
     }
 
     @Test fun `a name taken off in the side menu stays off`() {

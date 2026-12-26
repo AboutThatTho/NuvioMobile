@@ -50,9 +50,10 @@ internal object LauncherSettingsSync {
         Store("nutube_not_interested"),
         Store("nutube_sponsor_choices"),
         Store("nutube_still_watching"),
-        // Only phones and tablets read these three; a TV just passes them on.
+        // Only phones and tablets read these four; a TV just passes them on.
         Store("nutube_upright"),
         Store("nutube_phone_previews"),
+        Store(com.nuvio.tv.alerts.AlertStore.CHOICES),
         Store("mobile_live_tv"),
         // The sports row's order and hidden sports.
         Store("mui_order"),
@@ -222,6 +223,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.youtube.NuTubeHiddenRows.reload()
         com.nuvio.tv.youtube.YouTubeNotInterested.reload()
         com.nuvio.tv.mobile.NuTubePhonePreviews.reload()
+        if (com.nuvio.tv.alerts.AlertStore.reload(context)) com.nuvio.tv.alerts.PhoneAlerts.settingsChanged(context)
         com.nuvio.tv.music.MusicHomeRows.reload()
         com.nuvio.tv.music.MusicHomePins.reload()
         com.nuvio.tv.radio.RadioLibrary.reload()

@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Det, enheden fortæller dig, mens Nuvio er lukket.</string>
     <string name="alerts_allow">Tillad notifikationer</string>
-    <string name="alerts_allow_sub">Nuvio leder efter nyt med få timers mellemrum. Valgene bliver på denne enhed.</string>
+    <string name="alerts_allow_sub">Nuvio leder efter nyt med få timers mellemrum. Denne kontakt gælder kun for denne enhed.</string>
     <string name="alerts_blocked">Android blokerer Nuvios notifikationer</string>
     <string name="alerts_blocked_sub">Åbn Androids indstillinger, og tillad dem der.</string>
     <string name="alerts_about">Hvad du vil have besked om</string>

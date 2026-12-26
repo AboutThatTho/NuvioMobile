@@ -44,7 +44,7 @@ import kotlinx.coroutines.withContext
 
 private enum class NotificationsDialog { CHANNELS, FROM, TO }
 
-/** Settings › Notifications, on a phone or tablet only (alerts/PhoneAlerts.kt). The choices stay on the device. */
+/** Settings › Notifications, on a phone or tablet only (alerts/PhoneAlerts.kt). Only the first switch is the device's own. */
 @Composable
 internal fun NotificationsSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val context = LocalContext.current

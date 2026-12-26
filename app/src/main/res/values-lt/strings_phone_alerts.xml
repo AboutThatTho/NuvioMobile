@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Apie ką šis įrenginys praneša, kai „Nuvio“ uždaryta.</string>
     <string name="alerts_allow">Leisti pranešimus</string>
-    <string name="alerts_allow_sub">„Nuvio“ naujienų ieško kas kelias valandas. Šie pasirinkimai lieka šiame įrenginyje.</string>
+    <string name="alerts_allow_sub">„Nuvio“ naujienų ieško kas kelias valandas. Šis jungiklis galioja tik šiam įrenginiui.</string>
     <string name="alerts_blocked">„Android“ blokuoja „Nuvio“ pranešimus</string>
     <string name="alerts_blocked_sub">Atidarykite „Android“ nustatymus ir leiskite juos ten.</string>
     <string name="alerts_about">Apie ką pranešti</string>

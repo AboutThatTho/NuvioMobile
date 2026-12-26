@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">על מה המכשיר הזה מעדכן אותך כש-Nuvio סגור.</string>
     <string name="alerts_allow">אפשר התראות</string>
-    <string name="alerts_allow_sub">Nuvio מחפש חדשות כל כמה שעות. הבחירות האלה נשארות במכשיר הזה.</string>
+    <string name="alerts_allow_sub">Nuvio מחפש חדשות כל כמה שעות. המתג הזה חל רק על המכשיר הזה.</string>
     <string name="alerts_blocked">Android חוסם את ההתראות של Nuvio</string>
     <string name="alerts_blocked_sub">יש לפתוח את הגדרות Android ולאפשר אותן שם.</string>
     <string name="alerts_about">על מה לעדכן אותך</string>

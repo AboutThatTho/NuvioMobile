@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Nuvio 关闭时，此设备会告诉你的内容。</string>
     <string name="alerts_allow">允许通知</string>
-    <string name="alerts_allow_sub">Nuvio 每隔几小时查找一次新内容。这些选择只保存在此设备上。</string>
+    <string name="alerts_allow_sub">Nuvio 每隔几小时查找一次新内容。此开关仅适用于此设备。</string>
     <string name="alerts_blocked">Android 正在阻止 Nuvio 的通知</string>
     <string name="alerts_blocked_sub">打开 Android 设置并在其中允许通知。</string>
     <string name="alerts_about">通知内容</string>

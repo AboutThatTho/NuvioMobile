@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Despre ce vă anunță acest dispozitiv cât timp Nuvio este închis.</string>
     <string name="alerts_allow">Permiteți notificările</string>
-    <string name="alerts_allow_sub">Nuvio caută noutăți la câteva ore. Aceste alegeri rămân pe acest dispozitiv.</string>
+    <string name="alerts_allow_sub">Nuvio caută noutăți la câteva ore. Acest comutator este doar pentru acest dispozitiv.</string>
     <string name="alerts_blocked">Android blochează notificările Nuvio</string>
     <string name="alerts_blocked_sub">Deschideți setările Android și permiteți-le acolo.</string>
     <string name="alerts_about">Despre ce să vă anunțe</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Nuvio மூடியிருக்கும்போது இந்தச் சாதனம் உங்களுக்குத் தெரிவிப்பவை.</string>
     <string name="alerts_allow">அறிவிப்புகளை அனுமதி</string>
-    <string name="alerts_allow_sub">Nuvio சில மணிநேரத்திற்கு ஒருமுறை புதியவற்றைத் தேடும். இந்தத் தேர்வுகள் இந்தச் சாதனத்திலேயே இருக்கும்.</string>
+    <string name="alerts_allow_sub">Nuvio சில மணிநேரத்திற்கு ஒருமுறை புதியவற்றைத் தேடும். இந்த மாற்றி இந்தச் சாதனத்திற்கு மட்டுமே.</string>
     <string name="alerts_blocked">Nuvio அறிவிப்புகளை Android தடுக்கிறது</string>
     <string name="alerts_blocked_sub">Android அமைப்புகளைத் திறந்து அங்கே அனுமதிக்கவும்.</string>
     <string name="alerts_about">எதைப் பற்றித் தெரிவிக்க வேண்டும்</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Waarover dit apparaat je inlicht terwijl Nuvio gesloten is.</string>
     <string name="alerts_allow">Meldingen toestaan</string>
-    <string name="alerts_allow_sub">Nuvio zoekt om de paar uur naar nieuws. Deze keuzes blijven op dit apparaat.</string>
+    <string name="alerts_allow_sub">Nuvio zoekt om de paar uur naar nieuws. Deze schakelaar geldt alleen voor dit apparaat.</string>
     <string name="alerts_blocked">Android blokkeert de meldingen van Nuvio</string>
     <string name="alerts_blocked_sub">Open de instellingen van Android en sta ze daar toe.</string>
     <string name="alerts_about">Waarover je bericht krijgt</string>

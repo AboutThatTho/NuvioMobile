@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Nuvio বন্ধ থাকলে এই ডিভাইস আপনাকে যা জানায়।</string>
     <string name="alerts_allow">বিজ্ঞপ্তির অনুমতি দিন</string>
-    <string name="alerts_allow_sub">Nuvio কয়েক ঘণ্টা পরপর নতুন কিছু খোঁজে। এই পছন্দগুলো এই ডিভাইসেই থাকে।</string>
+    <string name="alerts_allow_sub">Nuvio কয়েক ঘণ্টা পরপর নতুন কিছু খোঁজে। এই সুইচটি শুধু এই ডিভাইসের জন্য।</string>
     <string name="alerts_blocked">Android, Nuvio-র বিজ্ঞপ্তি আটকাচ্ছে</string>
     <string name="alerts_blocked_sub">Android-এর সেটিংস খুলে সেখানে অনুমতি দিন।</string>
     <string name="alerts_about">কী কী জানাতে হবে</string>

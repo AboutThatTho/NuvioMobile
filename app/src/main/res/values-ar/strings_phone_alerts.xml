@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">ما يخبرك به هذا الجهاز عندما يكون Nuvio مغلقًا.</string>
     <string name="alerts_allow">السماح بالإشعارات</string>
-    <string name="alerts_allow_sub">يبحث Nuvio عن الجديد كل بضع ساعات. تبقى هذه الخيارات على هذا الجهاز.</string>
+    <string name="alerts_allow_sub">يبحث Nuvio عن الجديد كل بضع ساعات. هذا المفتاح لهذا الجهاز فقط.</string>
     <string name="alerts_blocked">يحظر Android إشعارات Nuvio</string>
     <string name="alerts_blocked_sub">افتح إعدادات Android واسمح بها هناك.</string>
     <string name="alerts_about">ما الذي تريد أن نخبرك به</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Hal yang diberitahukan perangkat ini saat Nuvio ditutup.</string>
     <string name="alerts_allow">Izinkan Notifikasi</string>
-    <string name="alerts_allow_sub">Nuvio mencari hal baru setiap beberapa jam. Pilihan ini tetap di perangkat ini.</string>
+    <string name="alerts_allow_sub">Nuvio mencari hal baru setiap beberapa jam. Sakelar ini hanya untuk perangkat ini.</string>
     <string name="alerts_blocked">Android memblokir notifikasi Nuvio</string>
     <string name="alerts_blocked_sub">Buka setelan Android dan izinkan di sana.</string>
     <string name="alerts_about">Yang perlu diberitahukan</string>

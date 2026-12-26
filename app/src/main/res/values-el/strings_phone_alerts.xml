@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Για τι σας ενημερώνει αυτή η συσκευή όσο το Nuvio είναι κλειστό.</string>
     <string name="alerts_allow">Να επιτρέπονται οι ειδοποιήσεις</string>
-    <string name="alerts_allow_sub">Το Nuvio ψάχνει για νέα κάθε λίγες ώρες. Αυτές οι επιλογές μένουν σε αυτή τη συσκευή.</string>
+    <string name="alerts_allow_sub">Το Nuvio ψάχνει για νέα κάθε λίγες ώρες. Αυτός ο διακόπτης ισχύει μόνο για αυτή τη συσκευή.</string>
     <string name="alerts_blocked">Το Android αποκλείει τις ειδοποιήσεις του Nuvio</string>
     <string name="alerts_blocked_sub">Ανοίξτε τις ρυθμίσεις του Android και επιτρέψτε τες εκεί.</string>
     <string name="alerts_about">Για τι να σας ενημερώνει</string>

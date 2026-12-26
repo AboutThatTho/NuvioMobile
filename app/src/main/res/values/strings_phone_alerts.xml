@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">What this device tells you about while Nuvio is closed.</string>
     <string name="alerts_allow">Allow Notifications</string>
-    <string name="alerts_allow_sub">Nuvio looks for news every few hours. These choices stay on this device.</string>
+    <string name="alerts_allow_sub">Nuvio looks for news every few hours. This switch is for this device only.</string>
     <string name="alerts_blocked">Android is blocking Nuvio\'s notifications</string>
     <string name="alerts_blocked_sub">Open Android\'s settings and allow them there.</string>
     <string name="alerts_about">What to tell you about</string>

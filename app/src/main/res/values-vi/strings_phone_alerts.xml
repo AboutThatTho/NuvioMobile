@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Những gì thiết bị này báo cho bạn khi Nuvio đang đóng.</string>
     <string name="alerts_allow">Cho phép thông báo</string>
-    <string name="alerts_allow_sub">Nuvio tìm nội dung mới vài giờ một lần. Các lựa chọn này chỉ nằm trên thiết bị này.</string>
+    <string name="alerts_allow_sub">Nuvio tìm nội dung mới vài giờ một lần. Công tắc này chỉ áp dụng cho thiết bị này.</string>
     <string name="alerts_blocked">Android đang chặn thông báo của Nuvio</string>
     <string name="alerts_blocked_sub">Mở cài đặt Android và cho phép tại đó.</string>
     <string name="alerts_about">Báo cho bạn về</string>

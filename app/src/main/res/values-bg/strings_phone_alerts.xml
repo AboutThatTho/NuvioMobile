@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">За какво ви известява това устройство, докато Nuvio е затворен.</string>
     <string name="alerts_allow">Разрешаване на известия</string>
-    <string name="alerts_allow_sub">Nuvio търси новини на всеки няколко часа. Тези настройки остават на това устройство.</string>
+    <string name="alerts_allow_sub">Nuvio търси новини на всеки няколко часа. Този превключвател важи само за това устройство.</string>
     <string name="alerts_blocked">Android блокира известията на Nuvio</string>
     <string name="alerts_blocked_sub">Отворете настройките на Android и ги разрешете там.</string>
     <string name="alerts_about">За какво да ви известява</string>

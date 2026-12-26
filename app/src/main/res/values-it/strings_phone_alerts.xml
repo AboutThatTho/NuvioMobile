@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Di cosa ti avvisa questo dispositivo mentre Nuvio è chiuso.</string>
     <string name="alerts_allow">Consenti notifiche</string>
-    <string name="alerts_allow_sub">Nuvio cerca novità ogni poche ore. Queste scelte restano su questo dispositivo.</string>
+    <string name="alerts_allow_sub">Nuvio cerca novità ogni poche ore. Questo interruttore vale solo per questo dispositivo.</string>
     <string name="alerts_blocked">Android sta bloccando le notifiche di Nuvio</string>
     <string name="alerts_blocked_sub">Apri le impostazioni di Android e consentile lì.</string>
     <string name="alerts_about">Di cosa avvisarti</string>

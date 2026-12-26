@@ -27,7 +27,7 @@ enum class AlertKind(
     RECORDINGS("recordings", R.string.alerts_recordings, R.string.alerts_recordings_sub, usual = true, urgent = false, shownInApp = true)
 }
 
-/** Settings › Notifications: this phone's own choices, never synced to another device. */
+/** Settings › Notifications. [on] and [since] are this device's own; the rest is the same on all the person's phones and tablets. */
 data class AlertSettings(
     val on: Boolean = false,
     /** When it was switched on: nothing older than that is news. */
@@ -51,43 +51,27 @@ data class AlertSettings(
     /** Whether a video by this channel is wanted. YouTube's lists don't always give the channel's id. */
     fun wantsChannel(id: String?, name: String?): Boolean =
         channels.isEmpty() || id in channels || (name != null && channels.values.any { it.equals(name, ignoreCase = true) })
-
-    fun toJson(): String = JSONObject()
-        .put("on", on).put("since", since)
-        .put("kinds", JSONObject().apply { AlertKind.entries.forEach { put(it.key, it in kinds) } })
-        .put("quiet", quiet).put("from", quietFrom).put("to", quietTo)
-        .put("channels", JSONObject().apply { channels.forEach { (id, name) -> put(id, name) } })
-        .toString()
-
-    companion object {
-        fun fromJson(raw: String?): AlertSettings = runCatching {
-            val o = JSONObject(raw.orEmpty().ifBlank { "{}" })
-            val usual = AlertSettings()
-            val kinds = o.optJSONObject("kinds")
-            val channels = o.optJSONObject("channels")
-            AlertSettings(
-                on = o.optBoolean("on"),
-                since = o.optLong("since"),
-                kinds = AlertKind.entries.filterTo(HashSet()) { kinds?.optBoolean(it.key, it.usual) ?: it.usual },
-                quiet = o.optBoolean("quiet"),
-                quietFrom = o.optInt("from", usual.quietFrom).coerceIn(0, 23),
-                quietTo = o.optInt("to", usual.quietTo).coerceIn(0, 23),
-                channels = channels?.keys()?.asSequence()?.associateWith { channels.optString(it) }.orEmpty()
-            )
-        }.getOrDefault(AlertSettings())
-    }
 }
 
-/** Where [AlertSettings] are kept. */
+/**
+ * Where [AlertSettings] are kept: whether this device tells anything in [prefs], and what to tell about in [choices],
+ * one key each, which Setup Sync carries to the person's other phones and tablets.
+ */
 object AlertStore {
-    private const val FILE = "phone_alerts"
-    private const val SETTINGS = "settings"
+    internal const val CHOICES = "phone_alert_choices"
+    private const val ON = "on"
+    private const val SINCE = "since"
+    private const val QUIET = "quiet"
+    private const val FROM = "quiet_from"
+    private const val TO = "quiet_to"
+    private const val CHANNELS = "channels"
     private val flow = MutableStateFlow<AlertSettings?>(null)
 
-    internal fun prefs(context: Context) = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    internal fun prefs(context: Context) = context.applicationContext.getSharedPreferences("phone_alerts", Context.MODE_PRIVATE)
+    private fun choices(context: Context) = context.applicationContext.getSharedPreferences(CHOICES, Context.MODE_PRIVATE)
 
     fun now(context: Context): AlertSettings = flow.value ?: synchronized(this) {
-        flow.value ?: AlertSettings.fromJson(prefs(context).getString(SETTINGS, null)).also { flow.value = it }
+        flow.value ?: read(context).also { flow.value = it }
     }
 
     fun settings(context: Context): StateFlow<AlertSettings?> {
@@ -96,9 +80,41 @@ object AlertStore {
     }
 
     fun update(context: Context, change: (AlertSettings) -> AlertSettings): AlertSettings = synchronized(this) {
-        change(now(context)).also {
-            prefs(context).edit().putString(SETTINGS, it.toJson()).apply()
-            flow.value = it
+        val before = now(context)
+        change(before).also { after ->
+            prefs(context).edit().putBoolean(ON, after.on).putLong(SINCE, after.since).apply()
+            val edit = choices(context).edit()
+            // Only what changed: a choice never made here doesn't replace another device's.
+            AlertKind.entries.forEach { if ((it in after.kinds) != (it in before.kinds)) edit.putBoolean(it.key, it in after.kinds) }
+            if (after.quiet != before.quiet) edit.putBoolean(QUIET, after.quiet)
+            if (after.quietFrom != before.quietFrom) edit.putInt(FROM, after.quietFrom)
+            if (after.quietTo != before.quietTo) edit.putInt(TO, after.quietTo)
+            if (after.channels != before.channels) edit.putString(CHANNELS, JSONObject(after.channels).toString())
+            edit.apply()
+            flow.value = after
         }
+    }
+
+    /** After Setup Sync wrote the choices. True when they are different now. */
+    fun reload(context: Context): Boolean = synchronized(this) {
+        val before = now(context)
+        read(context).also { flow.value = it } != before
+    }
+
+    private fun read(context: Context): AlertSettings {
+        val usual = AlertSettings()
+        val own = prefs(context)
+        val chosen = choices(context)
+        return AlertSettings(
+            on = own.getBoolean(ON, false),
+            since = own.getLong(SINCE, 0L),
+            kinds = AlertKind.entries.filterTo(HashSet()) { chosen.getBoolean(it.key, it.usual) },
+            quiet = chosen.getBoolean(QUIET, false),
+            quietFrom = chosen.getInt(FROM, usual.quietFrom).coerceIn(0, 23),
+            quietTo = chosen.getInt(TO, usual.quietTo).coerceIn(0, 23),
+            channels = runCatching {
+                JSONObject(chosen.getString(CHANNELS, null).orEmpty().ifBlank { "{}" }).let { o -> o.keys().asSequence().associateWith { o.optString(it) } }
+            }.getOrDefault(emptyMap())
+        )
     }
 }

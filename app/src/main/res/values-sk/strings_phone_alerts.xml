@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Na čo vás toto zariadenie upozorní, keď je Nuvio zatvorené.</string>
     <string name="alerts_allow">Povoliť upozornenia</string>
-    <string name="alerts_allow_sub">Nuvio hľadá novinky každých niekoľko hodín. Tieto voľby zostávajú v tomto zariadení.</string>
+    <string name="alerts_allow_sub">Nuvio hľadá novinky každých niekoľko hodín. Tento prepínač platí len pre toto zariadenie.</string>
     <string name="alerts_blocked">Android blokuje upozornenia aplikácie Nuvio</string>
     <string name="alerts_blocked_sub">Otvorte nastavenia Androidu a povoľte ich tam.</string>
     <string name="alerts_about">Na čo vás upozorniť</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="alerts_page_sub">Vad den här enheten berättar när Nuvio är stängt.</string>
     <string name="alerts_allow">Tillåt aviseringar</string>
-    <string name="alerts_allow_sub">Nuvio letar efter nytt med några timmars mellanrum. Valen stannar på den här enheten.</string>
+    <string name="alerts_allow_sub">Nuvio letar efter nytt med några timmars mellanrum. Reglaget gäller bara den här enheten.</string>
     <string name="alerts_blocked">Android blockerar aviseringar från Nuvio</string>
     <string name="alerts_blocked_sub">Öppna Androids inställningar och tillåt dem där.</string>
     <string name="alerts_about">Vad du vill få veta</string>
