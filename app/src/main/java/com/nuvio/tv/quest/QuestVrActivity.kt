@@ -278,6 +278,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         val now = SystemClock.uptimeMillis()
         val down = KeyEvent(now, now, KeyEvent.ACTION_DOWN, code, 0)
         val up = KeyEvent(now, now + 40, KeyEvent.ACTION_UP, code, 0)
+        if (code == KeyEvent.KEYCODE_BACK && QuestVr.backFromSearch()) return
         QuestVr.playerKeys?.let { if (it(down)) { it(up); return } }
         val dialog = QuestVr.dialogs.lastOrNull()
         runCatching {

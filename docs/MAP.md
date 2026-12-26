@@ -642,6 +642,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `QuestBass.kt`: QuestBass, QuestBassProcessor
 - `QuestDialog.kt`: HostDialog(), QuestDialog
+- `QuestMediaKeys.kt`: QuestMediaKeys()
 - `QuestNative.kt`: QuestNative
 - `QuestRoom.kt`: QuestRoom
 - `QuestTablets.kt`: QuestTablets

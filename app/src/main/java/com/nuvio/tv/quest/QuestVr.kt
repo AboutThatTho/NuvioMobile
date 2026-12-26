@@ -43,7 +43,17 @@ object QuestVr {
     /** The film's own play, pause and skip ([QuestMediaKeys]); null when no film is open. */
     var playerKeys: ((android.view.KeyEvent) -> Boolean)? = null
 
+    /** The page that is open. */
+    internal var route: String? = null
+
     fun open(item: DrawerItem) { select?.invoke(item) }
+
+    /** Search keeps Back to itself (it goes back to the text box, for a remote): here it leads Home, as on every menu page. */
+    fun backFromSearch(): Boolean {
+        if (route != Screen.Search.route || dialogs.isNotEmpty()) return false
+        open(menu.firstOrNull { it.route == Screen.Home.route } ?: return false)
+        return true
+    }
 
     internal fun publish(items: List<DrawerItem>, selectedRoute: String?, profile: String, watchingNow: Boolean, onSelect: (DrawerItem) -> Unit) {
         select = onSelect
@@ -70,7 +80,7 @@ fun QuestScaffold(
 ) {
     val liveFull by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val watching = liveFull || currentRoute?.startsWith("player/") == true || currentRoute == Screen.LiveTvMultiview.route || currentRoute == Screen.SportsMultiview.route
-    SideEffect { QuestVr.publish(drawerItems, selectedDrawerRoute, profileName, watching, onSelect) }
+    SideEffect { QuestVr.route = currentRoute; QuestVr.publish(drawerItems, selectedDrawerRoute, profileName, watching, onSelect) }
     Box(Modifier.fillMaxSize()) {
         com.nuvio.tv.mobile.AppPages(
             navController = navController,
