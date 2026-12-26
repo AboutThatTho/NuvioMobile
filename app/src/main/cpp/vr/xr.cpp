@@ -174,7 +174,7 @@ void Vr::placeTablets(){
   s.tab[0].m=trs(0,.74f,-.98f,0,-.62f);s.tab[1].m=trs(-.80f,.74f,-.80f,.62f,-.62f);s.tab[2].m=trs(0,.60f,-.72f,0,-.85f);s.tab[3].m=trs(0,1.02f,-1.15f,0,-.2f);
 }
 void Vr::picture(){
-  if(!mFrame)return;jboolean fresh=env->CallStaticBooleanMethod(cls,mFrame,jmat);if(env->ExceptionCheck()){env->ExceptionClear();return;}
+  if(!mFrame)return;jboolean fresh=env->CallStaticBooleanMethod(cls,mFrame,jmat);if(env->ExceptionCheck()){static int told=0;if(told++<5){LOGE("the launcher's picture couldn't be read");env->ExceptionDescribe();}env->ExceptionClear();return;}if(fresh&&!shots.empty()){static int n=0;if(++n<8||n%25==0)LOGI("picture %d arrived",n);}
   if(!fresh){if(hasPic)s.picturePrepared();return;}
   float m[16];env->GetFloatArrayRegion(jmat,0,16,m);glBindFramebuffer(GL_FRAMEBUFFER,picFbo);glViewport(0,0,s.picW,s.picH);glDisable(GL_DEPTH_TEST);glDisable(GL_BLEND);glDisable(GL_SCISSOR_TEST);glUseProgram(blitP);glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_EXTERNAL_OES,oes);glUniformMatrix4fv(blitM,1,0,m);glBindVertexArray(blitV);
   const GLenum at=GL_COLOR_ATTACHMENT0;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&at);glDrawArrays(GL_TRIANGLE_STRIP,0,4);glBindVertexArray(0);glBindFramebuffer(GL_FRAMEBUFFER,0);glBindTexture(GL_TEXTURE_2D,s.picT);glGenerateMipmap(GL_TEXTURE_2D);hasPic=true;s.picturePrepared();
