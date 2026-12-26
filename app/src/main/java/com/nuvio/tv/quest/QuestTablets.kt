@@ -64,9 +64,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort) }
 
-    private val main = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
-    private val menu = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
-    private val keys = Tablet(KEYS, 1400, 560, 1.0f, ::paintKeys)
+    private val main: Tablet = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
+    private val menu: Tablet = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
+    private val keys: Tablet = Tablet(KEYS, 1400, 560, 1.0f, ::paintKeys)
     private val all = listOf(main, menu, keys)
     private var page = Page.PLACES
     private var menuTop = 0
@@ -223,7 +223,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         lastTouch = now()
         if (wakeOnly()) return
         when (button) {
-            A -> if (QuestVr.watching) activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) else activity.key(KeyEvent.KEYCODE_DPAD_CENTER)
+            A -> if (QuestVr.watching) activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
             B -> if (typing) closeKeys() else activity.key(KeyEvent.KEYCODE_BACK)
             STICK -> room.recenter(room.lying)
             GRIP, MENU_BUTTON -> if (typing) closeKeys() else open = !open
@@ -336,14 +336,16 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         else -> Icons.Default.Menu
     }
 
-    private fun paintMenu(c: Canvas) = with(menu) {
+    private fun paintMenu(c: Canvas) {
+        val t = menu
+        val w = t.w
         val who = QuestVr.profileName
         text(c, who.ifEmpty { s(R.string.quest_menu_title) }, 40f, 62f, 34f, WHITE, true, width = w - 80f)
         val items = QuestVr.menu
         if (items.isEmpty()) {
             text(c, s(R.string.quest_menu_empty_1), 40f, 150f, 25f, GREY, width = w - 80f)
             text(c, s(R.string.quest_menu_empty_2), 40f, 186f, 25f, GREY, width = w - 80f)
-            return@with
+            return
         }
         val rowH = 84f
         val fits = 9
@@ -351,7 +353,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         items.drop(menuTop).take(fits).forEachIndexed { i, item ->
             val r = RectF(20f, 112f + i * rowH, w - 20f, 112f + i * rowH + rowH - 8)
             val on = item.route == QuestVr.selected
-            val over = spot(r) { QuestVr.open(item) }
+            val over = t.spot(r) { QuestVr.open(item) }
             if (on || over) fill(c, r, 20f, if (on) AMBER else LIFTED)
             icon(c, item.picture(), 66f, r.centerY(), 40f, if (on) INK else WHITE)
             text(c, item.label, 112f, r.centerY(), 29f, if (on) INK else WHITE, on, width = r.right - 130f)

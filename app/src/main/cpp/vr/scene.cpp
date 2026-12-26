@@ -187,7 +187,7 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   auto common=[&](const Prog&u){
     glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform3f(u["uH"],ho*b,ho*b,ho*b);glUniform3f(u["uV"],vk,vk,vk);glUniform3f(u["uSC"],0,sy,sz);
     glUniform3fv(u["uFog"],1,fog);glUniform1f(u["uFogD"],R.f("fogD"));glUniform1f(u["uHouse"],hl);glUniform1f(u["uFade"],b);glUniform1f(u["uGain"],T*1.5f);glUniform1f(u["uExp"],ch||real?eyeE:1);glUniform1f(u["uFine"],Q>0?1:0);glUniform1f(u["uFogH"],R.f("fogH"));glUniform1f(u["uEnvOn"],real?1:0);
-    if(real){float e[3][3];if(S)for(int c=0;c<3;c++){e[0][c]=S[c]*1.2f;e[1][c]=S[3+c]*1.3f+S[6+c]*.25f;e[2][c]=fog[c]*.18f;}
+    if(real){float e[3][3];if(S)for(int c=0;c<3;c++){e[0][c]=S[c]*1.2f;e[1][c]=S[3+c]*1.3f+S[6+c]*.25f;e[2][c]=fog[c]*.18f;if(R.f("sky",14)==2)for(int i=0;i<2;i++)e[i][c]*=.4f;}
       else{const float w[3][3]={{.2f,.135f,.07f},{.13f,.08f,.036f},{.07f,.032f,.012f}};for(int i=0;i<3;i++)for(int c=0;c<3;c++)e[i][c]=w[i][c]*(.25f+.75f*ho)+av[c]*.1f;}
       glUniform3fv(u["uEnvT"],1,e[0]);glUniform3fv(u["uEnvH"],1,e[1]);glUniform3fv(u["uEnvG"],1,e[2]);}
     glUniform4f(u["uScr"],0,sy,sz,sw);glUniform4f(u["uR"],W3?1/3.f:0,W3?1/3.f:picture3d&&mode==1?.5f:1,0,sw/sh);};
@@ -198,7 +198,7 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   if(R.leaf>=0){glEnable(GL_SAMPLE_ALPHA_TO_COVERAGE);glUseProgram(leafP.p);common(leafP);glUniform3fv(leafP["uG"],3,G);glUniform4fv(leafP["uMax"],1,mx);glUniform1f(leafP["uMaxP"],mx[4]);glBindVertexArray(R.vao);glDrawElements(GL_TRIANGLES,R.n-R.leaf,GL_UNSIGNED_INT,(void*)(intptr_t)(R.leaf*4));glDisable(GL_SAMPLE_ALPHA_TO_COVERAGE);}
   if(R.has("win")&&R.f("winKind")<.5f){const Prog&u=glassP;glUseProgram(u.p);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uW"],R.f("win",0),R.f("win",1),R.f("win",2));glUniform2f(u["uS"],R.f("win",3),R.f("win",4));glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform1f(u["uT"],T);glUniform1f(u["uFade"],b);glUniform1f(u["uExp"],eyeE);
     glUniform3f(u["uLit"],.2f*ho+av[0]*.12f,.12f*ho+av[1]*.12f,.05f*ho+av[2]*.12f);glBindVertexArray(stripV);glDrawArrays(GL_TRIANGLE_STRIP,0,66);}
-  if(sk){int kind=(int)R.f("sky",13);const Prog&u=kind>0&&sky2P.p?sky2P:skyP;glUseProgram(u.p);glDepthMask(GL_FALSE);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform3fv(u["uTop"],1,S);glUniform3fv(u["uHor"],1,S+3);glUniform3fv(u["uGlow"],1,S+6);V3 m=nrm({S[10],S[11],S[12]});glUniform3f(u["uMoon"],m.x,m.y,m.z);
+  if(sk){int kind=(int)R.f("sky",14);const Prog&u=kind>0&&sky2P.p?sky2P:skyP;glUseProgram(u.p);glDepthMask(GL_FALSE);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform3fv(u["uTop"],1,S);glUniform3fv(u["uHor"],1,S+3);glUniform3fv(u["uGlow"],1,S+6);V3 m=nrm({S[10],S[11],S[12]});glUniform3f(u["uMoon"],m.x,m.y,m.z);
     glUniform1f(u["uGA"],S[9]);glUniform1f(u["uCloud"],R.p.at("sky").size()>13?R.p.at("sky")[13]:.5f);glUniform1i(u["uKind"],kind);glUniform1f(u["uGain"],T);glUniform1f(u["uFade"],b);glUniform1f(u["uExp"],eyeE);float f=.45f+.55f*house;glUniform3f(u["uFog"],fog[0]*f,fog[1]*f,fog[2]*f);glUniform1f(u["uFogK"],R.f("fogH")>0?.9f:.35f);
     glBindVertexArray(domeV);glDrawElements(GL_TRIANGLES,domeN,GL_UNSIGNED_SHORT,nullptr);glDepthMask(GL_TRUE);}
   // screens
