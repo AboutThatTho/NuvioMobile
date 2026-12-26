@@ -443,7 +443,7 @@ val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrN
 android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String?)?.toInt()
     ?: ((android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber)
 // The launcher's own version, shown in the app. The Release workflow passes the version typed there, so keep the two the same.
-val launcherVersion = "1.3.0-beta.1"
+val launcherVersion = "1.3.0-beta.2"
 android.defaultConfig.versionName = (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() } ?: launcherVersion
 
 // Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Launcher Test") on their own update track.

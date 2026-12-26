@@ -68,6 +68,20 @@ jobs:
             exit 1
           fi
 
+      # The notes, guides and privacy page promise our own sync server. Without its address the app would quietly use Google Drive.
+      - name: Check that Setup Sync's live server answers our app
+        env:
+          URL: ${{ vars.SETUP_SYNC_URL }}
+          KEY: ${{ secrets.SETUP_SYNC_APP_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "SETUP_SYNC_URL (variable) or SETUP_SYNC_APP_KEY (secret) is missing. See backend/sync/README.md, First time." >&2; exit 1
+          fi
+          ask() { curl -sS --max-time 30 "$@" "$URL/v1/state"; }
+          without=$(ask); with=$(ask -H "x-app: $KEY")
+          [[ "$without" == *'"app"'* ]] || { echo "The server doesn't ask for our app's key: $without" >&2; exit 1; }
+          [[ "$with" == *'"unknown-device"'* ]] || { echo "The server doesn't accept our app's key: $with" >&2; exit 1; }
+
       # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
       - name: Set up the Android build
         uses: ./.github/actions/android-setup
