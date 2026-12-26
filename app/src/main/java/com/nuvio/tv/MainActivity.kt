@@ -1453,7 +1453,11 @@ open class MainActivity : ComponentActivity() {
                                     com.nuvio.tv.ui.screens.home.HomeProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, handleSwitchProfile)
                                 }
                             ) {
-                                if (com.nuvio.tv.mobile.rememberUprightLayout()) { // Phone: the pages go in a bottom bar (mobile/MobileScaffold.kt)
+                                if (com.nuvio.tv.quest.QuestVr.on) { // VR theater: the menu is on its own tablet (quest/QuestTablets.kt)
+                                    com.nuvio.tv.quest.QuestScaffold(
+                                        navController, startDestination, currentRoute, rootRoutes, drawerItems, selectedDrawerRoute, activeProfile?.name.orEmpty(),
+                                    ) { optimisticRoute = it.route; navigateToDrawerRoute(navController, currentRoute, it.route) }
+                                } else if (com.nuvio.tv.mobile.rememberUprightLayout()) { // Phone: the pages go in a bottom bar (mobile/MobileScaffold.kt)
                                     com.nuvio.tv.mobile.MobileScaffold(
                                         navController = navController,
                                         startDestination = startDestination,

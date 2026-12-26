@@ -1,0 +1,70 @@
+package com.nuvio.tv.quest
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.graphics.Bitmap
+import android.graphics.SurfaceTexture
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+
+/**
+ * The door to the headset code (`src/main/cpp/vr`): what the app tells it, and what it calls back. The callbacks come
+ * on the drawing thread; all but [nextFrame] and [onTexture] are passed on to the main thread.
+ */
+object QuestNative {
+    private val main = Handler(Looper.getMainLooper())
+
+    /** The screen's picture, filled by Android from the launcher's window. */
+    @Volatile var picture: SurfaceTexture? = null
+    @Volatile private var fresh = false
+    @Volatile private var attached = false
+    var listener: Listener? = null
+
+    interface Listener {
+        fun pointer(target: Int, type: Int, x: Float, y: Float)
+        fun button(hand: Int, button: Int, down: Boolean)
+        fun stick(hand: Int, x: Float, y: Float)
+        fun state(code: Int, text: String)
+    }
+
+    fun load(): Boolean = runCatching { System.loadLibrary("nuviovr") }.onFailure { Log.e("NuvioVR", "no VR library", it) }.isSuccess
+
+    fun frameArrived() { fresh = true }
+
+    @JvmStatic external fun start(activity: Activity)
+    @JvmStatic external fun stop()
+    @JvmStatic external fun texture(which: Int, layers: Int, size: Int, rgba: ByteArray)
+    @JvmStatic external fun seats(data: ByteArray)
+    @JvmStatic external fun room(data: ByteArray, seat: Int)
+    @JvmStatic external fun seat(index: Int)
+    @JvmStatic external fun tablet(index: Int, picture: Bitmap, widthMeters: Float)
+    @JvmStatic external fun showTablet(index: Int, on: Boolean)
+    @JvmStatic external fun options(size: Int, mode: Int, sides: Int, rumble: Int, autoLights: Boolean, dim: Float, room: Float, warm: Float, sharp: Boolean)
+    @JvmStatic external fun playing(on: Boolean, film: Boolean)
+    @JvmStatic external fun sleepFade(v: Float)
+    @JvmStatic external fun bass(l: Float, r: Float)
+    @JvmStatic external fun recenter(lying: Boolean)
+    @JvmStatic external fun tick(strong: Int)
+
+    @SuppressLint("NewApi") // A Quest is on Android 10 or later
+    @JvmStatic fun onTexture(texture: Int, width: Int, height: Int) {
+        runCatching { picture?.attachToGLContext(texture); attached = true }.onFailure { Log.e("NuvioVR", "picture", it) }
+    }
+
+    /** Called before every frame: true when the launcher drew something new, with how to read it in [matrix]. */
+    @JvmStatic fun nextFrame(matrix: FloatArray): Boolean {
+        QuestBass.publish()
+        if (!fresh || !attached) return false
+        val p = picture ?: return false
+        fresh = false
+        p.updateTexImage()
+        p.getTransformMatrix(matrix)
+        return true
+    }
+
+    @JvmStatic fun onPointer(target: Int, type: Int, x: Float, y: Float) { main.post { listener?.pointer(target, type, x, y) } }
+    @JvmStatic fun onButton(hand: Int, button: Int, down: Boolean) { main.post { listener?.button(hand, button, down) } }
+    @JvmStatic fun onStick(hand: Int, x: Float, y: Float) { main.post { listener?.stick(hand, x, y) } }
+    @JvmStatic fun onState(code: Int, text: String) { main.post { listener?.state(code, text) } }
+}

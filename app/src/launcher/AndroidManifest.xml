@@ -140,19 +140,6 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 
-        <activity android:name=".MainActivity">
-            <!-- Makes the app selectable as the device's Home app (same as FLauncher / ArcLauncher). -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <!-- The remote's Apps button, when Android sends it to the Home app. -->
-            <intent-filter>
-                <action android:name="android.intent.action.ALL_APPS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
+        <!-- Not a Home app: a Quest has its own, and Nuvio VR opens as a theater. -->
     </application>
 </manifest>

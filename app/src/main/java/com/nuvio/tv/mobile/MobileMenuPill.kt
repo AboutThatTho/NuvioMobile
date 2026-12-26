@@ -36,7 +36,7 @@ import kotlin.math.roundToInt
  * gives it, is gone. Upright there is the bottom bar.
  */
 @Composable
-internal fun rememberMenuPillAlways(): Boolean = rememberIsPhoneDevice() && !rememberUprightLayout()
+internal fun rememberMenuPillAlways(): Boolean = !com.nuvio.tv.quest.QuestVr.on && rememberIsPhoneDevice() && !rememberUprightLayout()
 
 /** Whether the menu's pill shows on this page at all ([mobilePage]): the one of the page before is still there while they swap. */
 internal val LocalPageHasPill = compositionLocalOf { true }

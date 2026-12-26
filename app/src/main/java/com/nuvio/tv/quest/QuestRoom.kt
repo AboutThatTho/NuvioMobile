@@ -1,0 +1,237 @@
+package com.nuvio.tv.quest
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
+import android.util.Log
+import java.nio.ByteBuffer
+import java.util.concurrent.Executors
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlin.random.Random
+import org.json.JSONArray
+
+/** The places, the seat in each, and how the viewer likes the room. All of it is kept for next time. */
+class QuestRoom(private val context: Context) {
+    class Seat(val x: Float, val z: Float, val name: String)
+    class Place(val key: String, val name: String, val sound: String, val best: Int, val wings: Boolean, val theater: Boolean, val seats: List<Seat>) {
+        var thumb: Bitmap? = null
+    }
+
+    private val prefs = context.getSharedPreferences("quest_vr", Context.MODE_PRIVATE)
+    private val work = Executors.newSingleThreadExecutor()
+    val places: List<Place> = runCatching { read() }.onFailure { Log.e("NuvioVR", "places", it) }.getOrDefault(emptyList())
+
+    var index = places.indexOfFirst { it.key == prefs.getString("place", "giant") }.coerceAtLeast(0)
+        private set
+    val place: Place get() = places[index]
+    var seat = savedSeat(index)
+        private set
+
+    var size by Kept("size", 1)
+    var format by Kept("format", 0)
+    var sides by Kept("sides", 1)
+    var rumble by Kept("rumble", 0)
+    var lights by Kept("lights", 1)
+    var dim by Kept("dim", 10)
+    var glow by Kept("glow", 10)
+    var warm by Kept("warm", 0)
+    var sharp by Kept("sharp", 1)
+    var sound by Kept("sound", 1)
+    var timing by Kept("timing", 0)
+    var lying = false
+        private set
+
+    var onChange: (() -> Unit)? = null
+
+    private inner class Kept(private val key: String, private val normal: Int) {
+        operator fun getValue(me: QuestRoom, p: kotlin.reflect.KProperty<*>): Int = prefs.getInt(key, normal)
+        operator fun setValue(me: QuestRoom, p: kotlin.reflect.KProperty<*>, v: Int) {
+            prefs.edit().putInt(key, v).apply()
+            push()
+        }
+    }
+
+    private fun read(): List<Place> {
+        val list = JSONArray(asset("rooms.json").decodeToString())
+        return List(list.length()) { i ->
+            val o = list.getJSONObject(i)
+            val s = o.getJSONArray("seats")
+            Place(
+                o.getString("key"), o.getString("name"), o.optString("amb"), o.getInt("best"), o.optBoolean("wing"), o.optBoolean("chair"),
+                List(s.length()) { k -> s.getJSONArray(k).let { Seat(it.getDouble(0).toFloat(), it.getDouble(2).toFloat(), it.getString(3)) } },
+            )
+        }
+    }
+
+    private fun asset(name: String): ByteArray = context.assets.open("vr/$name").use { it.readBytes() }
+    private fun savedSeat(i: Int): Int = places.getOrNull(i)?.let { prefs.getInt("seat_${it.key}", it.best).takeIf { s -> s in it.seats.indices } ?: it.best } ?: 0
+
+    /** The surfaces, the seats, the room to start in, then the small pictures for the tablet. */
+    fun load() {
+        push()
+        work.execute {
+            listOf("texA" to 25, "texN" to 25, "cards" to 10).forEachIndexed { which, (name, layers) ->
+                runCatching {
+                    val b = asset("$name.webp").let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+                    val out = ByteBuffer.allocate(b.width * b.height * 4)
+                    b.copyPixelsToBuffer(out)
+                    b.recycle()
+                    QuestNative.texture(which, layers, 512, out.array())
+                }.onFailure { Log.e("NuvioVR", name, it) }
+            }
+            runCatching { QuestNative.seats(asset("seats.nvr")) }.onFailure { Log.e("NuvioVR", "seats", it) }
+            if (places.isNotEmpty()) send(index, seat)
+            places.forEach { p -> p.thumb = runCatching { asset("th_${p.key}.jpg").let { BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull() }
+            android.os.Handler(context.mainLooper).post { onChange?.invoke() }
+        }
+    }
+
+    private fun send(i: Int, s: Int) {
+        runCatching { QuestNative.room(asset("${places[i].key}.nvr"), s) }.onFailure { Log.e("NuvioVR", "room", it) }
+    }
+
+    fun go(i: Int) {
+        if (i == index || i !in places.indices) return
+        index = i
+        seat = savedSeat(i)
+        prefs.edit().putString("place", place.key).apply()
+        val s = seat
+        work.execute { if (i == index) send(i, s) }
+        startSound()
+        onChange?.invoke()
+    }
+
+    fun surprise() = go((places.indices - index).random())
+
+    fun sit(i: Int) {
+        if (i == seat || i !in place.seats.indices) return
+        seat = i
+        prefs.edit().putInt("seat_${place.key}", i).apply()
+        QuestNative.seat(i)
+        onChange?.invoke()
+    }
+
+    /** The next seat that way: [dx] right, [dz] back. */
+    fun step(dx: Int, dz: Int) {
+        val here = place.seats[seat]
+        var best = -1
+        var least = Float.MAX_VALUE
+        place.seats.forEachIndexed { i, q ->
+            val x = q.x - here.x
+            val z = q.z - here.z
+            val along = x * dx + z * dz
+            if (along >= 0.2f) {
+                val d = along + (kotlin.math.abs(x * dz) + kotlin.math.abs(z * dx)) * 2.5f
+                if (d < least) { least = d; best = i }
+            }
+        }
+        if (best >= 0) sit(best)
+    }
+
+    fun row(back: Boolean): Int {
+        val z = place.seats.map { it.z }.let { if (back) it.max() else it.min() }
+        return place.seats.indices.minBy { kotlin.math.abs(place.seats[it].x) + kotlin.math.abs(place.seats[it].z - z) * 99 }
+    }
+
+    /** Puts the viewer in the seat again; [lie] tips the room back, to watch lying down. */
+    fun recenter(lie: Boolean) {
+        lying = lie
+        QuestNative.recenter(lie)
+        onChange?.invoke()
+    }
+
+    fun push() {
+        QuestBass.delayMs = 280L + timing * 40L
+        QuestNative.options(size, format, sides, rumble, lights == 1, 0.25f + dim * 0.075f, glow / 10f, warm / 10f, sharp == 1)
+    }
+
+    // ---- the room's own quiet sound ----
+
+    private var track: AudioTrack? = null
+    private var awake = false
+
+    fun resume() { awake = true; startSound() }
+    fun pause() { awake = false; stopSound() }
+    fun soundChanged() { startSound() }
+
+    private fun stopSound() {
+        val t = track ?: return
+        track = null
+        runCatching { t.stop(); t.release() }
+    }
+
+    private fun startSound() {
+        stopSound()
+        if (!awake || sound == 0 || places.isEmpty()) return
+        val kind = place.sound
+        Thread {
+            val samples = make(kind) ?: return@Thread
+            runCatching {
+                val t = AudioTrack.Builder()
+                    .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                    .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
+                    .setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(samples.size * 2).build()
+                t.write(samples, 0, samples.size)
+                t.setLoopPoints(0, samples.size / 2, -1)
+                android.os.Handler(context.mainLooper).post {
+                    if (awake && sound == 1 && place.sound == kind && track == null) { track = t; t.play() } else t.release()
+                }
+            }.onFailure { Log.w("NuvioVR", "room sound", it) }
+        }.start()
+    }
+
+    private fun make(kind: String): ShortArray? {
+        val n = RATE * 8
+        val left = FloatArray(n)
+        val right = FloatArray(n)
+        val r = Random(kind.hashCode())
+        fun noise(cut: Float, level: Float, low: Float = 0f, swell: Float = 0f) {
+            for (side in arrayOf(left, right)) {
+                var a = 0f; var b = 0f
+                val ka = (1 - kotlin.math.exp(-2 * PI * cut / RATE)).toFloat()
+                val kb = (1 - kotlin.math.exp(-2 * PI * low / RATE)).toFloat()
+                val fade = RATE // The end runs into the start
+                val raw = FloatArray(n + fade) { a += (r.nextFloat() * 2 - 1 - a) * ka; b += (a - b) * kb; if (low > 0) a - b else a }
+                for (i in 0 until n) {
+                    val v = if (i < fade) raw[i] * (i / fade.toFloat()) + raw[n + i] * (1 - i / fade.toFloat()) else raw[i]
+                    side[i] += v * level * (1 + swell * sin(2 * PI * i / n).toFloat())
+                }
+            }
+        }
+        fun chirps(hz: Float, every: Float, pan: Float, level: Float) {
+            var t = every * 0.3f
+            while (t < 7.6f) {
+                for (k in 0..2) {
+                    val at = ((t + k * 0.055f) * RATE).toInt()
+                    for (i in 0 until (RATE * 0.03f).toInt()) {
+                        if (at + i >= n) break
+                        val v = sin(2 * PI * hz * i / RATE).toFloat() * sin(PI * i / (RATE * 0.03)).toFloat() * level
+                        left[at + i] += v * (1 - pan); right[at + i] += v * (1 + pan)
+                    }
+                }
+                t += every
+            }
+        }
+        fun hum(hz: Double, level: Float) { for (i in 0 until n) { val v = sin(2 * PI * kotlin.math.round(hz * 8) / 8 * i / RATE).toFloat() * level; left[i] += v; right[i] += v } }
+        when (kind) {
+            "hush" -> noise(160f, 0.10f)
+            "rain" -> { noise(5000f, 0.035f, 900f); noise(420f, 0.10f, swell = 0.2f) }
+            "crickets" -> { noise(300f, 0.05f); chirps(4300f, 0.83f, -0.7f, 0.010f); chirps(4750f, 1.07f, 0.6f, 0.008f) }
+            "forest" -> { noise(500f, 0.07f, swell = 0.35f); chirps(3900f, 1.31f, 0.8f, 0.007f) }
+            "city" -> { noise(260f, 0.12f, swell = 0.25f); noise(1800f, 0.012f, 500f, 0.5f); hum(59.0, 0.006f) }
+            "cave" -> { noise(140f, 0.12f, swell = 0.3f); var t = 0.4f; while (t < 7.2f) { val at = (t * RATE).toInt(); val hz = 900 + r.nextInt(900); val p = r.nextFloat() * 1.6f - 0.8f
+                for (i in 0 until (RATE * 0.5f).toInt()) { if (at + i >= n) break; val v = (sin(2 * PI * hz * i / RATE) * kotlin.math.exp(-i / (RATE * 0.045))).toFloat() * 0.02f; left[at + i] += v * (1 - p); right[at + i] += v * (1 + p) }; t += 0.7f + r.nextFloat() * 1.5f } }
+            "space" -> { noise(110f, 0.16f); hum(48.0, 0.012f); hum(72.0, 0.006f) }
+            "sea" -> { noise(240f, 0.20f, swell = 0.6f); noise(900f, 0.02f, 200f, 0.6f) }
+            "breeze" -> { noise(420f, 0.07f, swell = 0.5f); chirps(3300f, 2.6f, 0.5f, 0.005f) }
+            else -> return null
+        }
+        return ShortArray(n * 2) { i -> ((if (i % 2 == 0) left else right)[i / 2] * 32767 * 0.6f).toInt().coerceIn(-32768, 32767).toShort() }
+    }
+
+    private companion object { const val RATE = 24_000 }
+}

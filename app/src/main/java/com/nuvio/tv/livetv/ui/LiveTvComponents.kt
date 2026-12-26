@@ -679,7 +679,7 @@ internal fun LiveDialog(
             content()
         }
     }
-    if (anchor == null) {
+    if (anchor == null || com.nuvio.tv.quest.QuestVr.on) {
         Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) { LiveInterfaceSize(body) }
     } else {
         val gap = with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.roundToPx() }

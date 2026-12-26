@@ -1,0 +1,278 @@
+// The headset side: OpenXR session, controllers, vibration, and the launcher's picture coming in as a texture.
+// Everything runs on one thread of its own; the app talks to it through QuestNative (Kotlin).
+#include <EGL/egl.h>
+#include <EGL/eglext.h>
+#include <GLES3/gl3.h>
+#include <GLES2/gl2ext.h>
+#include <jni.h>
+#ifdef __ANDROID__
+#include <android/bitmap.h>
+#include <android/log.h>
+#else
+#include "host_android.h"
+#endif
+#include <dlfcn.h>
+#include <time.h>
+#define XR_USE_PLATFORM_ANDROID 1
+#define XR_USE_GRAPHICS_API_OPENGL_ES 1
+#include "openxr/openxr.h"
+#include "openxr/openxr_platform.h"
+#include <atomic>
+#include <functional>
+#include <mutex>
+#include <thread>
+#include "scene.h"
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO,"NuvioVR",__VA_ARGS__)
+#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,"NuvioVR",__VA_ARGS__)
+
+#define XR_FNS(F) F(CreateInstance) F(DestroyInstance) F(GetInstanceProperties) F(PollEvent) F(GetSystem) F(GetSystemProperties) F(EnumerateViewConfigurationViews) F(CreateSession) F(DestroySession) F(BeginSession) F(EndSession) F(RequestExitSession) \
+ F(CreateReferenceSpace) F(LocateSpace) F(DestroySpace) F(CreateSwapchain) F(DestroySwapchain) F(EnumerateSwapchainFormats) F(EnumerateSwapchainImages) F(AcquireSwapchainImage) F(WaitSwapchainImage) F(ReleaseSwapchainImage) \
+ F(WaitFrame) F(BeginFrame) F(EndFrame) F(LocateViews) F(StringToPath) F(CreateActionSet) F(CreateAction) F(SuggestInteractionProfileBindings) F(AttachSessionActionSets) F(SyncActions) F(GetActionStateFloat) F(GetActionStateBoolean) F(GetActionStateVector2f) F(GetActionStatePose) F(CreateActionSpace) F(ApplyHapticFeedback) \
+ F(GetOpenGLESGraphicsRequirementsKHR)
+#define XR_OPT(F) F(PerfSettingsSetPerformanceLevelEXT) F(RequestDisplayRefreshRateFB) F(EnumerateDisplayRefreshRatesFB) F(CreateFoveationProfileFB) F(DestroyFoveationProfileFB) F(UpdateSwapchainFB) F(SetColorSpaceFB)
+struct Fns{
+#define D(n) PFN_xr##n n=nullptr;
+  XR_FNS(D) XR_OPT(D)
+#undef D
+};
+
+struct Eye{XrSwapchain sc=XR_NULL_HANDLE;std::vector<XrSwapchainImageOpenGLESKHR> img;GLuint fbo=0,depth=0;int w=0,h=0;};
+struct Hand{XrPath path=0;XrSpace space=XR_NULL_HANDLE;bool ok=false,trig=false;V3 o,d;XrVector2f stick{0,0};bool b[4]={};int target=-1;float u=0,v=0;double lastMove=-99;V3 lastD{0,0,-1};};
+
+struct Vr{
+  JavaVM*vm=nullptr;jobject activity=nullptr;jclass cls=nullptr;JNIEnv*env=nullptr;
+  jmethodID mSurface=nullptr,mFrame=nullptr,mPointer=nullptr,mButton=nullptr,mStick=nullptr,mState=nullptr;jfloatArray jmat=nullptr;
+  std::thread th;std::atomic<bool> run{false};std::mutex mx;std::vector<std::function<void()>> q;
+  std::atomic<float> bassL{0},bassR{0};std::atomic<int> wantTick{-1};std::atomic<bool> wantCenter{false},wantLie{false};
+  void*lib=nullptr;PFN_xrGetInstanceProcAddr gpa=nullptr;Fns x;XrInstance inst=XR_NULL_HANDLE;XrSystemId sys=0;XrSession ses=XR_NULL_HANDLE;XrSpace local=XR_NULL_HANDLE,head=XR_NULL_HANDLE;
+  XrSessionState state=XR_SESSION_STATE_UNKNOWN;bool running=false,focused=false;std::string device;
+  EGLDisplay dpy=EGL_NO_DISPLAY;EGLContext ctx=EGL_NO_CONTEXT;EGLSurface pb=EGL_NO_SURFACE;EGLConfig cfg=nullptr;
+  Eye eye[2];Hand hand[2];XrActionSet set=XR_NULL_HANDLE;XrAction aAim=0,aTrig=0,aGrip=0,aStick=0,aBtn=0,aBtn2=0,aClick=0,aMenu=0,aHap=0;
+  Scene s;M4 base;bool centered=false;int active=1;float rs=1;int bad=0,cnt=0;double lastT=0,lastHover=0,lastStick[2]={0,0},rumbleAt=0;int msaa=4;float lie=0;bool srgbCtl=false;
+  GLuint oes=0,picFbo=0,blitP=0,blitV=0;GLint blitM=-1;bool hasPic=false;
+  PFNGLFRAMEBUFFERTEXTURE2DMULTISAMPLEEXTPROC fbMs=nullptr;PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC rbMs=nullptr;
+  bool fov=false;
+  void post(std::function<void()> f){std::lock_guard<std::mutex> l(mx);q.push_back(std::move(f));}
+  void drain(){std::vector<std::function<void()>> v;{std::lock_guard<std::mutex> l(mx);v.swap(q);}for(auto&f:v)f();}
+  void say(int code,const char*t){jstring j=env->NewStringUTF(t);env->CallStaticVoidMethod(cls,mState,code,j);env->DeleteLocalRef(j);if(env->ExceptionCheck())env->ExceptionClear();}
+  bool ck(XrResult r,const char*what){if(XR_SUCCEEDED(r))return true;LOGE("%s failed: %d",what,(int)r);return false;}
+  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();void initActions();void events();void frame();void input(XrTime t);void rumble(double now);void center(const M4&h,bool lieDown);void placeTablets();void picture();void loop();void shutdown();void applyFoveation();
+};
+static Vr*V=nullptr;
+static double nowS(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
+
+bool Vr::openLoader(const char*name){
+  lib=dlopen(name,RTLD_NOW|RTLD_LOCAL);if(!lib){LOGE("no %s: %s",name,dlerror());return false;}
+  gpa=(PFN_xrGetInstanceProcAddr)dlsym(lib,"xrGetInstanceProcAddr");if(!gpa)return false;
+  PFN_xrInitializeLoaderKHR init=nullptr;if(XR_SUCCEEDED(gpa(XR_NULL_HANDLE,"xrInitializeLoaderKHR",(PFN_xrVoidFunction*)&init))&&init){XrLoaderInitInfoAndroidKHR i{XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR};i.applicationVM=vm;i.applicationContext=activity;ck(init((XrLoaderInitInfoBaseHeaderKHR*)&i),"xrInitializeLoader");}
+  if(createInstance()){LOGI("VR runtime opened with %s",name);return true;}
+  gpa=nullptr;return false; // the library stays loaded: closing a loader that has started threads isn't safe
+}
+bool Vr::createInstance(){
+  PFN_xrEnumerateInstanceExtensionProperties en=nullptr;gpa(XR_NULL_HANDLE,"xrEnumerateInstanceExtensionProperties",(PFN_xrVoidFunction*)&en);gpa(XR_NULL_HANDLE,"xrCreateInstance",(PFN_xrVoidFunction*)&x.CreateInstance);if(!en||!x.CreateInstance)return false;
+  uint32_t n=0;if(!ck(en(nullptr,0,&n,nullptr),"extensions"))return false;std::vector<XrExtensionProperties> ep(n,{XR_TYPE_EXTENSION_PROPERTIES});en(nullptr,n,&n,ep.data());
+  auto has=[&](const char*e){for(auto&p:ep)if(!strcmp(p.extensionName,e))return true;return false;};std::vector<const char*> ex{XR_KHR_ANDROID_CREATE_INSTANCE_EXTENSION_NAME,XR_KHR_OPENGL_ES_ENABLE_EXTENSION_NAME};
+  for(const char*e:{XR_EXT_PERFORMANCE_SETTINGS_EXTENSION_NAME,XR_FB_DISPLAY_REFRESH_RATE_EXTENSION_NAME,XR_FB_COLOR_SPACE_EXTENSION_NAME})if(has(e))ex.push_back(e);
+  fov=has(XR_FB_FOVEATION_EXTENSION_NAME)&&has(XR_FB_FOVEATION_CONFIGURATION_EXTENSION_NAME)&&has(XR_FB_SWAPCHAIN_UPDATE_STATE_EXTENSION_NAME);
+  if(fov){ex.push_back(XR_FB_FOVEATION_EXTENSION_NAME);ex.push_back(XR_FB_FOVEATION_CONFIGURATION_EXTENSION_NAME);ex.push_back(XR_FB_SWAPCHAIN_UPDATE_STATE_EXTENSION_NAME);}
+  XrInstanceCreateInfoAndroidKHR a{XR_TYPE_INSTANCE_CREATE_INFO_ANDROID_KHR};a.applicationVM=vm;a.applicationActivity=activity;XrInstanceCreateInfo ci{XR_TYPE_INSTANCE_CREATE_INFO};ci.next=&a;strcpy(ci.applicationInfo.applicationName,"Nuvio VR");strcpy(ci.applicationInfo.engineName,"Nuvio");ci.applicationInfo.apiVersion=XR_MAKE_VERSION(1,0,0);
+  ci.enabledExtensionCount=(uint32_t)ex.size();ci.enabledExtensionNames=ex.data();if(!ck(x.CreateInstance(&ci,&inst),"xrCreateInstance"))return false;
+  bool ok=true;
+#define G(n) if(XR_FAILED(gpa(inst,"xr" #n,(PFN_xrVoidFunction*)&x.n))){LOGE("missing xr" #n);ok=false;}
+#define O(n) if(XR_FAILED(gpa(inst,"xr" #n,(PFN_xrVoidFunction*)&x.n)))x.n=nullptr;
+  XR_FNS(G) XR_OPT(O)
+#undef G
+#undef O
+  return ok;
+}
+static const EGLint CTX[]={EGL_CONTEXT_CLIENT_VERSION,3,EGL_NONE};
+bool Vr::initGl(){
+  dpy=eglGetDisplay(EGL_DEFAULT_DISPLAY);eglInitialize(dpy,nullptr,nullptr);
+  // By hand: eglChooseConfig may add multisampling behind our back.
+  EGLConfig all[256];EGLint n=0;eglGetConfigs(dpy,all,256,&n);cfg=nullptr;const EGLint need[]={EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_DEPTH_SIZE,0,EGL_STENCIL_SIZE,0,EGL_SAMPLES,0};
+  for(int i=0;i<n&&!cfg;i++){EGLint v=0;eglGetConfigAttrib(dpy,all[i],EGL_RENDERABLE_TYPE,&v);if(!(v&EGL_OPENGL_ES3_BIT))continue;eglGetConfigAttrib(dpy,all[i],EGL_SURFACE_TYPE,&v);if(!(v&EGL_PBUFFER_BIT))continue;bool ok=true;for(int k=0;k<14;k+=2){eglGetConfigAttrib(dpy,all[i],need[k],&v);if(v!=need[k+1])ok=false;}if(ok)cfg=all[i];}
+  if(!cfg){LOGE("no EGL config");return false;}
+  ctx=eglCreateContext(dpy,cfg,EGL_NO_CONTEXT,CTX);const EGLint ps[]={EGL_WIDTH,16,EGL_HEIGHT,16,EGL_NONE};pb=eglCreatePbufferSurface(dpy,cfg,ps);if(ctx==EGL_NO_CONTEXT||!eglMakeCurrent(dpy,pb,pb,ctx)){LOGE("EGL %x",eglGetError());return false;}
+  const char*ex=(const char*)glGetString(GL_EXTENSIONS);if(!ex)ex="";srgbCtl=strstr(ex,"GL_EXT_sRGB_write_control")!=nullptr;
+  if(strstr(ex,"GL_EXT_multisampled_render_to_texture")){fbMs=(PFNGLFRAMEBUFFERTEXTURE2DMULTISAMPLEEXTPROC)eglGetProcAddress("glFramebufferTexture2DMultisampleEXT");rbMs=(PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC)eglGetProcAddress("glRenderbufferStorageMultisampleEXT");}
+  LOGI("GL %s, sRGB control %d, multisample %d",(const char*)glGetString(GL_RENDERER),srgbCtl,fbMs!=nullptr);
+  if(!s.init()){LOGE("scene: %s",s.error.c_str());return false;}
+  // The launcher's picture: an outside texture that Android fills, copied into the scene's own (with smaller copies of
+  // it, for the glow, the reflections and the light it throws).
+  auto sh=[&](GLenum k,const char*t){GLuint o=glCreateShader(k);glShaderSource(o,1,&t,nullptr);glCompileShader(o);GLint ok;glGetShaderiv(o,GL_COMPILE_STATUS,&ok);if(!ok){char b[512];glGetShaderInfoLog(o,512,nullptr,b);LOGE("blit: %s",b);}return o;};
+  blitP=glCreateProgram();glAttachShader(blitP,sh(GL_VERTEX_SHADER,"#version 300 es\nlayout(location=0) in vec2 aP;uniform mat4 uM;out vec2 vU;void main(){vec2 u=aP*.5+.5;vU=(uM*vec4(u.x,1.-u.y,0.,1.)).xy;gl_Position=vec4(aP,0.,1.);}"));
+  glAttachShader(blitP,sh(GL_FRAGMENT_SHADER,"#version 300 es\n#extension GL_OES_EGL_image_external_essl3 : require\nprecision highp float;in vec2 vU;out vec4 o;uniform samplerExternalOES uT;void main(){o=vec4(texture(uT,vU).rgb,1.);}"));glLinkProgram(blitP);blitM=glGetUniformLocation(blitP,"uM");
+  static const float q4[]={-1,-1,1,-1,-1,1,1,1};GLuint b;glGenVertexArrays(1,&blitV);glBindVertexArray(blitV);glGenBuffers(1,&b);glBindBuffer(GL_ARRAY_BUFFER,b);glBufferData(GL_ARRAY_BUFFER,sizeof q4,q4,GL_STATIC_DRAW);glEnableVertexAttribArray(0);glVertexAttribPointer(0,2,GL_FLOAT,GL_FALSE,0,nullptr);glBindVertexArray(0);
+  glGenTextures(1,&oes);glBindTexture(GL_TEXTURE_EXTERNAL_OES,oes);for(GLenum k:{GL_TEXTURE_MIN_FILTER,GL_TEXTURE_MAG_FILTER})glTexParameteri(GL_TEXTURE_EXTERNAL_OES,k,GL_LINEAR);for(GLenum k:{GL_TEXTURE_WRAP_S,GL_TEXTURE_WRAP_T})glTexParameteri(GL_TEXTURE_EXTERNAL_OES,k,GL_CLAMP_TO_EDGE);
+  glGenFramebuffers(1,&picFbo);glBindFramebuffer(GL_FRAMEBUFFER,picFbo);glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,s.picT,0);glBindFramebuffer(GL_FRAMEBUFFER,0);
+  env->CallStaticVoidMethod(cls,mSurface,(jint)oes,(jint)s.picW,(jint)s.picH);if(env->ExceptionCheck()){env->ExceptionDescribe();env->ExceptionClear();}
+  return true;
+}
+bool Vr::initSession(){
+  XrSystemGetInfo si{XR_TYPE_SYSTEM_GET_INFO};si.formFactor=XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY;if(!ck(x.GetSystem(inst,&si,&sys),"xrGetSystem"))return false;
+  XrSystemProperties sp{XR_TYPE_SYSTEM_PROPERTIES};if(XR_SUCCEEDED(x.GetSystemProperties(inst,sys,&sp)))device=sp.systemName;LOGI("headset: %s",device.c_str());
+  XrGraphicsRequirementsOpenGLESKHR gr{XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_ES_KHR};x.GetOpenGLESGraphicsRequirementsKHR(inst,sys,&gr);
+  XrGraphicsBindingOpenGLESAndroidKHR gb{XR_TYPE_GRAPHICS_BINDING_OPENGL_ES_ANDROID_KHR};gb.display=dpy;gb.config=cfg;gb.context=ctx;XrSessionCreateInfo ci{XR_TYPE_SESSION_CREATE_INFO};ci.next=&gb;ci.systemId=sys;if(!ck(x.CreateSession(inst,&ci,&ses),"xrCreateSession"))return false;
+  XrReferenceSpaceCreateInfo rc{XR_TYPE_REFERENCE_SPACE_CREATE_INFO};rc.poseInReferenceSpace.orientation.w=1;rc.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_LOCAL;if(!ck(x.CreateReferenceSpace(ses,&rc,&local),"local space"))return false;rc.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_VIEW;x.CreateReferenceSpace(ses,&rc,&head);
+  return initSwap();
+}
+bool Vr::initSwap(){
+  uint32_t n=0;XrViewConfigurationView vc[2]={{XR_TYPE_VIEW_CONFIGURATION_VIEW},{XR_TYPE_VIEW_CONFIGURATION_VIEW}};if(!ck(x.EnumerateViewConfigurationViews(inst,sys,XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO,2,&n,vc),"views"))return false;
+  std::vector<int64_t> f;x.EnumerateSwapchainFormats(ses,0,&n,nullptr);f.resize(n);x.EnumerateSwapchainFormats(ses,n,&n,f.data());int64_t fmt=GL_RGBA8;
+  // Our colours are already encoded for a screen: an sRGB image with the automatic encoding switched off keeps them as they are.
+  if(srgbCtl)for(int64_t v:f)if(v==GL_SRGB8_ALPHA8)fmt=v;
+  for(int i=0;i<2;i++){Eye&e=eye[i];e.w=vc[i].recommendedImageRectWidth;e.h=vc[i].recommendedImageRectHeight;
+    XrSwapchainCreateInfo c{XR_TYPE_SWAPCHAIN_CREATE_INFO};XrSwapchainCreateInfoFoveationFB fc{XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB};fc.flags=XR_SWAPCHAIN_CREATE_FOVEATION_SCALED_BIN_BIT_FB;
+    c.usageFlags=XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT|XR_SWAPCHAIN_USAGE_SAMPLED_BIT;c.format=fmt;c.sampleCount=1;c.width=e.w;c.height=e.h;c.faceCount=1;c.arraySize=1;c.mipCount=1;if(fov)c.next=&fc;
+    XrResult r=x.CreateSwapchain(ses,&c,&e.sc);if(XR_FAILED(r)&&fov){fov=false;c.next=nullptr;r=x.CreateSwapchain(ses,&c,&e.sc);}if(!ck(r,"swapchain"))return false;
+    x.EnumerateSwapchainImages(e.sc,0,&n,nullptr);e.img.assign(n,{XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR});x.EnumerateSwapchainImages(e.sc,n,&n,(XrSwapchainImageBaseHeader*)e.img.data());
+    glGenFramebuffers(1,&e.fbo);glGenRenderbuffers(1,&e.depth);glBindRenderbuffer(GL_RENDERBUFFER,e.depth);if(rbMs&&fbMs)rbMs(GL_RENDERBUFFER,msaa,GL_DEPTH_COMPONENT24,e.w,e.h);else glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,e.w,e.h);
+    glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,e.depth);glBindFramebuffer(GL_FRAMEBUFFER,0);}
+  LOGI("eye %dx%d, format %x, foveation %d",eye[0].w,eye[0].h,(int)fmt,fov);applyFoveation();return true;
+}
+void Vr::applyFoveation(){
+  if(!fov||!x.CreateFoveationProfileFB||!x.UpdateSwapchainFB)return;XrFoveationLevelProfileCreateInfoFB l{XR_TYPE_FOVEATION_LEVEL_PROFILE_CREATE_INFO_FB};l.level=s.Q>1?XR_FOVEATION_LEVEL_MEDIUM_FB:XR_FOVEATION_LEVEL_HIGH_FB;l.dynamic=XR_FOVEATION_DYNAMIC_DISABLED_FB;
+  XrFoveationProfileCreateInfoFB c{XR_TYPE_FOVEATION_PROFILE_CREATE_INFO_FB};c.next=&l;XrFoveationProfileFB p=XR_NULL_HANDLE;if(XR_FAILED(x.CreateFoveationProfileFB(ses,&c,&p)))return;
+  for(Eye&e:eye){XrSwapchainStateFoveationFB st{XR_TYPE_SWAPCHAIN_STATE_FOVEATION_FB};st.profile=p;x.UpdateSwapchainFB(e.sc,(XrSwapchainStateBaseHeaderFB*)&st);}x.DestroyFoveationProfileFB(p);
+}
+void Vr::initActions(){
+  XrActionSetCreateInfo ac{XR_TYPE_ACTION_SET_CREATE_INFO};strcpy(ac.actionSetName,"cinema");strcpy(ac.localizedActionSetName,"Cinema");ck(x.CreateActionSet(inst,&ac,&set),"action set");
+  x.StringToPath(inst,"/user/hand/left",&hand[0].path);x.StringToPath(inst,"/user/hand/right",&hand[1].path);XrPath sub[2]={hand[0].path,hand[1].path};
+  auto mk=[&](XrAction&a,const char*n,const char*l,XrActionType t){XrActionCreateInfo c{XR_TYPE_ACTION_CREATE_INFO};strcpy(c.actionName,n);strcpy(c.localizedActionName,l);c.actionType=t;c.countSubactionPaths=2;c.subactionPaths=sub;ck(x.CreateAction(set,&c,&a),n);};
+  mk(aAim,"aim","Point",XR_ACTION_TYPE_POSE_INPUT);mk(aTrig,"select","Select",XR_ACTION_TYPE_FLOAT_INPUT);mk(aGrip,"grip","Show or hide tablets",XR_ACTION_TYPE_FLOAT_INPUT);mk(aStick,"stick","Scroll and skip",XR_ACTION_TYPE_VECTOR2F_INPUT);
+  mk(aBtn,"lower","Play or pause",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aBtn2,"upper","Back",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aClick,"stickclick","Recenter",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aMenu,"menu","Tablets",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aHap,"rumble","Rumble",XR_ACTION_TYPE_VIBRATION_OUTPUT);
+  auto bind=[&](const char*prof,std::vector<std::pair<XrAction,const char*>> l){std::vector<XrActionSuggestedBinding> b;for(auto&p:l){XrPath q;x.StringToPath(inst,p.second,&q);b.push_back({p.first,q});}XrInteractionProfileSuggestedBinding s_{XR_TYPE_INTERACTION_PROFILE_SUGGESTED_BINDING};x.StringToPath(inst,prof,&s_.interactionProfile);s_.countSuggestedBindings=(uint32_t)b.size();s_.suggestedBindings=b.data();ck(x.SuggestInteractionProfileBindings(inst,&s_),prof);};
+  bind("/interaction_profiles/oculus/touch_controller",{{aAim,"/user/hand/left/input/aim/pose"},{aAim,"/user/hand/right/input/aim/pose"},{aTrig,"/user/hand/left/input/trigger/value"},{aTrig,"/user/hand/right/input/trigger/value"},{aGrip,"/user/hand/left/input/squeeze/value"},{aGrip,"/user/hand/right/input/squeeze/value"},
+    {aStick,"/user/hand/left/input/thumbstick"},{aStick,"/user/hand/right/input/thumbstick"},{aBtn,"/user/hand/left/input/x/click"},{aBtn,"/user/hand/right/input/a/click"},{aBtn2,"/user/hand/left/input/y/click"},{aBtn2,"/user/hand/right/input/b/click"},{aClick,"/user/hand/left/input/thumbstick/click"},{aClick,"/user/hand/right/input/thumbstick/click"},{aMenu,"/user/hand/left/input/menu/click"},{aHap,"/user/hand/left/output/haptic"},{aHap,"/user/hand/right/output/haptic"}});
+  bind("/interaction_profiles/khr/simple_controller",{{aAim,"/user/hand/left/input/aim/pose"},{aAim,"/user/hand/right/input/aim/pose"},{aTrig,"/user/hand/left/input/select/click"},{aTrig,"/user/hand/right/input/select/click"},{aMenu,"/user/hand/left/input/menu/click"},{aHap,"/user/hand/left/output/haptic"},{aHap,"/user/hand/right/output/haptic"}});
+  for(Hand&h:hand){XrActionSpaceCreateInfo c{XR_TYPE_ACTION_SPACE_CREATE_INFO};c.action=aAim;c.subactionPath=h.path;c.poseInActionSpace.orientation.w=1;x.CreateActionSpace(ses,&c,&h.space);}
+  XrSessionActionSetsAttachInfo at{XR_TYPE_SESSION_ACTION_SETS_ATTACH_INFO};at.countActionSets=1;at.actionSets=&set;ck(x.AttachSessionActionSets(ses,&at),"attach actions");
+}
+void Vr::events(){
+  XrEventDataBuffer e{XR_TYPE_EVENT_DATA_BUFFER};
+  while(x.PollEvent(inst,&e)==XR_SUCCESS){
+    if(e.type==XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED){auto*c=(XrEventDataSessionStateChanged*)&e;state=c->state;LOGI("session state %d",state);
+      if(state==XR_SESSION_STATE_READY){XrSessionBeginInfo b{XR_TYPE_SESSION_BEGIN_INFO};b.primaryViewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;running=ck(x.BeginSession(ses,&b),"xrBeginSession");
+        if(running&&x.PerfSettingsSetPerformanceLevelEXT){x.PerfSettingsSetPerformanceLevelEXT(ses,XR_PERF_SETTINGS_DOMAIN_CPU_EXT,XR_PERF_SETTINGS_LEVEL_SUSTAINED_HIGH_EXT);x.PerfSettingsSetPerformanceLevelEXT(ses,XR_PERF_SETTINGS_DOMAIN_GPU_EXT,XR_PERF_SETTINGS_LEVEL_SUSTAINED_HIGH_EXT);}
+        if(running)say(1,device.c_str());}
+      else if(state==XR_SESSION_STATE_STOPPING){running=false;x.EndSession(ses);}
+      else if(state==XR_SESSION_STATE_EXITING||state==XR_SESSION_STATE_LOSS_PENDING){run=false;say(2,"");}
+      bool f=state==XR_SESSION_STATE_FOCUSED;if(f!=focused){focused=f;say(3,f?"1":"0");}
+    }else if(e.type==XR_TYPE_EVENT_DATA_REFERENCE_SPACE_CHANGE_PENDING)centered=false;
+    else if(e.type==XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING){run=false;say(2,"");}
+    e={XR_TYPE_EVENT_DATA_BUFFER};
+  }
+}
+static M4 poseM(const XrPosef&p){return fromQuat(p.orientation.x,p.orientation.y,p.orientation.z,p.orientation.w,{p.position.x,p.position.y,p.position.z});}
+// Puts the viewer in the seat facing the screen; lying down, the whole room tips back so the screen is where they look.
+void Vr::center(const M4&h,bool lieDown){
+  V3 f=rot(h,{0,0,-1}),u=rot(h,{0,1,0});float pitch=asinf(std::max(-1.f,std::min(1.f,f.y)));V3 g=fabsf(f.y)>.75f?(f.y>0?u*-1:u):f;float yaw=atan2f(-g.x,-g.z);lie=lieDown?std::max(0.f,pitch-.04f):0;
+  M4 r=trs(h.m[12],h.m[13],h.m[14],yaw,lie),seat;seat.m[13]=1.2f;base=mul(seat,rigidInv(r));centered=true;placeTablets();
+}
+void Vr::placeTablets(){
+  s.tab[0].m=trs(0,.74f,-.98f,0,-.62f);s.tab[1].m=trs(-.80f,.74f,-.80f,.62f,-.62f);s.tab[2].m=trs(0,.60f,-.72f,0,-.85f);s.tab[3].m=trs(0,1.02f,-1.15f,0,-.2f);
+}
+void Vr::picture(){
+  if(!mFrame)return;jboolean fresh=env->CallStaticBooleanMethod(cls,mFrame,jmat);if(env->ExceptionCheck()){env->ExceptionClear();return;}
+  if(!fresh){if(hasPic)s.picturePrepared();return;}
+  float m[16];env->GetFloatArrayRegion(jmat,0,16,m);glBindFramebuffer(GL_FRAMEBUFFER,picFbo);glViewport(0,0,s.picW,s.picH);glDisable(GL_DEPTH_TEST);glDisable(GL_BLEND);glDisable(GL_SCISSOR_TEST);glUseProgram(blitP);glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_EXTERNAL_OES,oes);glUniformMatrix4fv(blitM,1,0,m);glBindVertexArray(blitV);
+  const GLenum at=GL_COLOR_ATTACHMENT0;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&at);glDrawArrays(GL_TRIANGLE_STRIP,0,4);glBindVertexArray(0);glBindFramebuffer(GL_FRAMEBUFFER,0);glBindTexture(GL_TEXTURE_2D,s.picT);glGenerateMipmap(GL_TEXTURE_2D);hasPic=true;s.picturePrepared();
+}
+void Vr::input(XrTime t){
+  s.rays.clear();if(state!=XR_SESSION_STATE_FOCUSED)return;XrActiveActionSet as{set,XR_NULL_PATH};XrActionsSyncInfo si{XR_TYPE_ACTIONS_SYNC_INFO};si.countActiveActionSets=1;si.activeActionSets=&as;x.SyncActions(ses,&si);double now=nowS();
+  auto fl=[&](XrAction a,Hand&h){XrActionStateGetInfo g{XR_TYPE_ACTION_STATE_GET_INFO};g.action=a;g.subactionPath=h.path;XrActionStateFloat v{XR_TYPE_ACTION_STATE_FLOAT};x.GetActionStateFloat(ses,&g,&v);return v.isActive?v.currentState:0.f;};
+  auto bo=[&](XrAction a,Hand&h){XrActionStateGetInfo g{XR_TYPE_ACTION_STATE_GET_INFO};g.action=a;g.subactionPath=h.path;XrActionStateBoolean v{XR_TYPE_ACTION_STATE_BOOLEAN};x.GetActionStateBoolean(ses,&g,&v);return v.isActive&&v.currentState;};
+  for(int i=0;i<2;i++){Hand&h=hand[i];XrSpaceLocation l{XR_TYPE_SPACE_LOCATION};h.ok=XR_SUCCEEDED(x.LocateSpace(h.space,local,t,&l))&&(l.locationFlags&XR_SPACE_LOCATION_ORIENTATION_VALID_BIT)&&(l.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT);
+    if(h.ok){M4 m=mul(base,poseM(l.pose));h.o={m.m[12],m.m[13],m.m[14]};h.d=rot(m,{0,0,-1});if(dot(h.d,h.lastD)<.99985f){h.lastMove=now;h.lastD=h.d;}}
+    float tv=fl(aTrig,h),gv=fl(aGrip,h);bool tr=h.trig?tv>.35f:tv>.6f;
+    // which thing it points at: tablets first, then the screen
+    int tg=-1;float bt=1e9f,u=0,v=0;if(h.ok){for(int k=0;k<4;k++){float a,b,c;if(Scene::hitTablet(s.tab[k],h.o,h.d,a,b,c)&&c<bt){tg=k;bt=c;u=a;v=b;}}if(tg<0){float a,b,c;if(s.hitScreen(h.o,h.d,a,b,c)){tg=10;bt=c;u=a;v=b;}}}
+    if(tr&&!h.trig&&active!=i){if(hand[active].trig&&hand[active].target>=0)env->CallStaticVoidMethod(cls,mPointer,hand[active].target,3,hand[active].u,hand[active].v);active=i;}
+    if(i==active){
+      if(h.trig&&tr&&h.target>=0){ // held: stays with what it pressed
+        if(tg==h.target){h.u=u;h.v=v;}if(now-lastHover>.02){lastHover=now;env->CallStaticVoidMethod(cls,mPointer,h.target,2,h.u,h.v);}}
+      else if(h.trig&&!tr){if(h.target>=0)env->CallStaticVoidMethod(cls,mPointer,h.target,3,h.u,h.v);h.target=tg;h.u=u;h.v=v;}
+      else{if(tg!=h.target&&h.target>=0)env->CallStaticVoidMethod(cls,mPointer,h.target,4,h.u,h.v);h.target=tg;h.u=u;h.v=v;
+        if(tr&&!h.trig)env->CallStaticVoidMethod(cls,mPointer,tg,1,u,v);else if(tg>=0&&now-lastHover>.03){lastHover=now;env->CallStaticVoidMethod(cls,mPointer,tg,0,u,v);}}
+    }else h.target=tg;
+    if(tr!=h.trig)h.lastMove=now;h.trig=tr;
+    bool nb[4]={bo(aBtn,h),bo(aBtn2,h),bo(aClick,h),h.b[3]?gv>.35f:gv>.65f};for(int k=0;k<4;k++)if(nb[k]!=h.b[k]){h.b[k]=nb[k];h.lastMove=now;env->CallStaticVoidMethod(cls,mButton,i,k,(jboolean)nb[k]);}
+    if(i==0){static bool pm=false;bool m=bo(aMenu,h);if(m!=pm){pm=m;env->CallStaticVoidMethod(cls,mButton,0,4,(jboolean)m);}}
+    XrActionStateGetInfo g{XR_TYPE_ACTION_STATE_GET_INFO};g.action=aStick;g.subactionPath=h.path;XrActionStateVector2f sv{XR_TYPE_ACTION_STATE_VECTOR2F};x.GetActionStateVector2f(ses,&g,&sv);XrVector2f p=sv.isActive?sv.currentState:XrVector2f{0,0};bool live=fabsf(p.x)>.12f||fabsf(p.y)>.12f,was=fabsf(h.stick.x)>.12f||fabsf(h.stick.y)>.12f;
+    if((live&&now-lastStick[i]>.016)||(was&&!live)){lastStick[i]=now;env->CallStaticVoidMethod(cls,mStick,i,live?p.x:0.f,live?p.y:0.f);}h.stick=p;
+    // The beam fades from view while a film plays and the controller rests.
+    if(h.ok&&(i==active)&&(now-h.lastMove<3.5||s.tab[0].show)){Ray r;r.o=h.o;r.d=h.d;r.t=tg>=0?bt:1.5f;r.hit=tg>=0;r.onScreen=tg==10;const M4&m=tg>=0&&tg<4?s.tab[tg].m:s.tab[0].m;if(tg>=0&&tg<4){r.nx={m.m[0],m.m[1],m.m[2]};r.ny={m.m[4],m.m[5],m.m[6]};}s.rays.push_back(r);}
+    if(env->ExceptionCheck())env->ExceptionClear();
+  }
+}
+void Vr::rumble(double now){
+  auto go=[&](int i,float a,int ms){XrHapticVibration v{XR_TYPE_HAPTIC_VIBRATION};v.amplitude=std::min(1.f,a);v.duration=(XrDuration)ms*1000000;v.frequency=XR_FREQUENCY_UNSPECIFIED;XrHapticActionInfo h{XR_TYPE_HAPTIC_ACTION_INFO};h.action=aHap;h.subactionPath=hand[i].path;x.ApplyHapticFeedback(ses,&h,(XrHapticBaseHeader*)&v);};
+  int k=wantTick.exchange(-1);if(k>=0){go(active,k?.55f:.18f,k?24:10);return;}
+  if(!s.rumbleOn()||s.fx.level<=0||now-rumbleAt<.045)return;rumbleAt=now;for(int i=0;i<2;i++){float side=i?1.f:-1.f;go(i,std::max(.05f,s.fx.level*(1+std::min(0.f,side*s.fx.pan*1.2f))),70);}
+}
+void Vr::frame(){
+  XrFrameWaitInfo wi{XR_TYPE_FRAME_WAIT_INFO};XrFrameState fs{XR_TYPE_FRAME_STATE};if(!ck(x.WaitFrame(ses,&wi,&fs),"wait"))return;XrFrameBeginInfo bi{XR_TYPE_FRAME_BEGIN_INFO};x.BeginFrame(ses,&bi);
+  double t=fs.predictedDisplayTime*1e-9,per=fs.predictedDisplayPeriod*1e-9;float dt=lastT>0?(float)std::min(.1,std::max(.001,t-lastT)):.014f;bool late=lastT>0&&t-lastT>per*1.5;lastT=t;
+  XrCompositionLayerProjectionView pv[2];XrCompositionLayerProjection lay{XR_TYPE_COMPOSITION_LAYER_PROJECTION};const XrCompositionLayerBaseHeader*ls[1]={(XrCompositionLayerBaseHeader*)&lay};bool drawn=false;
+  drain();s.bassL=bassL;s.bassR=bassR;picture();
+  if(fs.shouldRender){
+    XrViewState vs{XR_TYPE_VIEW_STATE};XrView v[2]={{XR_TYPE_VIEW},{XR_TYPE_VIEW}};uint32_t n=0;XrViewLocateInfo li{XR_TYPE_VIEW_LOCATE_INFO};li.viewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;li.displayTime=fs.predictedDisplayTime;li.space=local;
+    XrSpaceLocation hl{XR_TYPE_SPACE_LOCATION};x.LocateSpace(head,local,fs.predictedDisplayTime,&hl);bool hok=(hl.locationFlags&XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT)&&(hl.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT);
+    if(hok){bool w=wantCenter.exchange(false);if(!centered||w)center(poseM(hl.pose),wantLie);}
+    input(fs.predictedDisplayTime);rumble(nowS());s.step(dt);
+    if(ck(x.LocateViews(ses,&li,&vs,2,&n,v),"views")&&n==2){drawn=true;
+      for(int i=0;i<2;i++){Eye&e=eye[i];uint32_t k=0;x.AcquireSwapchainImage(e.sc,nullptr,&k);XrSwapchainImageWaitInfo ww{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};ww.timeout=XR_INFINITE_DURATION;x.WaitSwapchainImage(e.sc,&ww);
+        int w=(int)(e.w*rs)&~1,h=(int)(e.h*rs)&~1;glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);if(fbMs)fbMs(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,e.img[k].image,0,msaa);else glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,e.img[k].image,0);
+        if(srgbCtl)glDisable(GL_FRAMEBUFFER_SRGB_EXT);glViewport(0,0,w,h);glEnable(GL_SCISSOR_TEST);glScissor(0,0,w,h);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+        M4 em=mul(base,poseM(v[i].pose));auto&f=v[i].fov;M4 P=perspFov(f.angleLeft,f.angleRight,f.angleUp,f.angleDown,.05f,250);s.view(mul(P,rigidInv(em)),{em.m[12],em.m[13],em.m[14]},i,h*P.m[5]/2);
+        const GLenum dz=GL_DEPTH_ATTACHMENT;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&dz);glDisable(GL_SCISSOR_TEST);glBindFramebuffer(GL_FRAMEBUFFER,0);x.ReleaseSwapchainImage(e.sc,nullptr);
+        pv[i]={XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW};pv[i].pose=v[i].pose;pv[i].fov=v[i].fov;pv[i].subImage.swapchain=e.sc;pv[i].subImage.imageRect={{0,0},{w,h}};}
+      lay.space=local;lay.viewCount=2;lay.views=pv;}
+    // Too many late frames: a little less detail, then a little softer.
+    cnt++;if(late)bad++;if(cnt>=216){if(bad>60&&s.fade>.9f){if(rs>.86f)rs-=.08f;else if(s.Q>0){s.Q--;applyFoveation();}else if(rs>.7f)rs-=.05f;LOGI("late frames %d: scale %.2f detail %d",bad,rs,s.Q);}cnt=bad=0;}
+  }
+  XrFrameEndInfo ei{XR_TYPE_FRAME_END_INFO};ei.displayTime=fs.predictedDisplayTime;ei.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;ei.layerCount=drawn?1:0;ei.layers=drawn?ls:nullptr;ck(x.EndFrame(ses,&ei),"end");
+}
+void Vr::shutdown(){
+  if(ses){x.DestroySession(ses);ses=XR_NULL_HANDLE;}if(inst){x.DestroyInstance(inst);inst=XR_NULL_HANDLE;}
+  if(dpy!=EGL_NO_DISPLAY){eglMakeCurrent(dpy,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT);if(pb)eglDestroySurface(dpy,pb);if(ctx)eglDestroyContext(dpy,ctx);}
+}
+void Vr::loop(){
+  vm->AttachCurrentThread(
+#ifdef __ANDROID__
+    &env,nullptr);
+#else
+    (void**)&env,nullptr);
+#endif
+  jmat=(jfloatArray)env->NewGlobalRef(env->NewFloatArray(16));
+  bool ok=openLoader("libopenxr_loader_meta.so")||openLoader("libopenxr_loader.so");const char*why="VR didn't start: the headset's VR system wasn't found.";
+  if(ok){ok=initGl();why="VR didn't start: the graphics couldn't be set up.";}if(ok){ok=initSession();why="VR didn't start: the headset refused the session.";}
+  if(!ok){run=false;say(-1,why);}
+  else{initActions();say(4,"");s.Q=device.find("Quest 2")!=std::string::npos||device.find("Quest 3")!=std::string::npos||device.find("Pro")!=std::string::npos?2:1;applyFoveation();}
+  while(run){events();if(!run)break;if(running)frame();else{drain();std::this_thread::sleep_for(std::chrono::milliseconds(20));}}
+  shutdown();env->DeleteGlobalRef(jmat);vm->DetachCurrentThread();
+}
+
+// ---- what the app calls ----
+#define JN(r,n) extern "C" JNIEXPORT r JNICALL Java_com_nuvio_tv_quest_QuestNative_##n
+static std::vector<uint8_t> bytes(JNIEnv*e,jbyteArray a){jsize n=e->GetArrayLength(a);std::vector<uint8_t> v(n);e->GetByteArrayRegion(a,0,n,(jbyte*)v.data());return v;}
+JN(void,start)(JNIEnv*e,jclass c,jobject act){
+  if(V)return;V=new Vr;e->GetJavaVM(&V->vm);V->activity=e->NewGlobalRef(act);V->cls=(jclass)e->NewGlobalRef(c);
+  V->mSurface=e->GetStaticMethodID(c,"onTexture","(III)V");V->mFrame=e->GetStaticMethodID(c,"nextFrame","([F)Z");V->mPointer=e->GetStaticMethodID(c,"onPointer","(IIFF)V");V->mButton=e->GetStaticMethodID(c,"onButton","(IIZ)V");V->mStick=e->GetStaticMethodID(c,"onStick","(IFF)V");V->mState=e->GetStaticMethodID(c,"onState","(ILjava/lang/String;)V");
+  V->run=true;V->th=std::thread([]{V->loop();});
+}
+JN(void,stop)(JNIEnv*e,jclass){if(!V)return;V->run=false;if(V->th.joinable())V->th.join();e->DeleteGlobalRef(V->activity);e->DeleteGlobalRef(V->cls);delete V;V=nullptr;}
+JN(void,texture)(JNIEnv*e,jclass,jint which,jint layers,jint size,jbyteArray d){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{V->s.texArray(which,layers,size,b->data());});}
+JN(void,seats)(JNIEnv*e,jclass,jbyteArray d){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadSeats(b->data(),b->size()))LOGE("seat file");});}
+JN(void,room)(JNIEnv*e,jclass,jbyteArray d,jint seat){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadRoom(b->data(),b->size(),seat))LOGE("room file");V->cnt=V->bad=0;});}
+JN(void,seat)(JNIEnv*,jclass,jint i){if(V)V->post([=]{V->s.goSeat(i);});}
+JN(void,tablet)(JNIEnv*e,jclass,jint i,jobject bmp,jfloat w){
+  if(!V)return;AndroidBitmapInfo in;void*p=nullptr;if(AndroidBitmap_getInfo(e,bmp,&in)<0||AndroidBitmap_lockPixels(e,bmp,&p)<0)return;auto b=std::make_shared<std::vector<uint8_t>>(in.width*in.height*4);
+  for(uint32_t y=0;y<in.height;y++)memcpy(&(*b)[y*in.width*4],(uint8_t*)p+y*in.stride,in.width*4);AndroidBitmap_unlockPixels(e,bmp);int W=in.width,H=in.height;V->post([=]{V->s.setTablet(i,W,H,b->data(),true);V->s.tab[i].w=w;V->s.tab[i].h=w*H/W;});}
+JN(void,showTablet)(JNIEnv*,jclass,jint i,jboolean on){if(V)V->post([=]{V->s.tab[i].show=on;});}
+JN(void,options)(JNIEnv*,jclass,jint size,jint mode,jint sides,jint rumble,jboolean autoLights,jfloat dim,jfloat room,jfloat warm,jboolean sharp){if(V)V->post([=]{Scene&s=V->s;s.size=size;s.mode=mode;s.sides=sides;s.rumble=rumble;s.autoLights=autoLights;s.dim=dim;s.roomDim=room;s.warm=warm;s.sharp=sharp;});}
+JN(void,playing)(JNIEnv*,jclass,jboolean on,jboolean film){if(V)V->post([=]{V->s.playing=on;V->s.picture3d=film;});}
+JN(void,sleepFade)(JNIEnv*,jclass,jfloat v){if(V)V->post([=]{V->s.sleep=v;});}
+JN(void,bass)(JNIEnv*,jclass,jfloat l,jfloat r){if(V){V->bassL=l;V->bassR=r;}}
+JN(void,recenter)(JNIEnv*,jclass,jboolean lie){if(V){V->wantLie=lie;V->wantCenter=true;}}
+JN(void,tick)(JNIEnv*,jclass,jint strong){if(V)V->wantTick=strong;}

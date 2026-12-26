@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The VR theater's tablets (com.nuvio.tv.quest). -->
+<resources>
+    <string name="quest_tab_places" translatable="false">Places</string>
+    <string name="quest_tab_seat" translatable="false">Seat</string>
+    <string name="quest_tab_picture" translatable="false">Picture</string>
+    <string name="quest_tab_comfort" translatable="false">Comfort</string>
+    <string name="quest_battery" translatable="false">%1$d%%</string>
+    <string name="quest_percent" translatable="false">%1$d%%</string>
+    <string name="quest_menu_title" translatable="false">Nuvio</string>
+    <string name="quest_menu_empty_1" translatable="false">Your menu appears here once</string>
+    <string name="quest_menu_empty_2" translatable="false">you are signed in.</string>
+    <string name="quest_back" translatable="false">Back</string>
+    <string name="quest_volume_down" translatable="false">Vol −</string>
+    <string name="quest_volume_up" translatable="false">Vol +</string>
+    <string name="quest_skip_back" translatable="false">Rewind</string>
+    <string name="quest_skip_forward" translatable="false">Skip</string>
+    <string name="quest_play" translatable="false">Play</string>
+    <string name="quest_pause" translatable="false">Pause</string>
+    <string name="quest_hide" translatable="false">Hide</string>
+    <string name="quest_more_up" translatable="false">More above</string>
+    <string name="quest_more_down" translatable="false">More below</string>
+    <string name="quest_seat_now" translatable="false">You are in %1$s</string>
+    <string name="quest_best_seat" translatable="false">Best seat</string>
+    <string name="quest_front_row" translatable="false">Front row</string>
+    <string name="quest_back_row" translatable="false">Back row</string>
+    <string name="quest_on" translatable="false">On</string>
+    <string name="quest_off" translatable="false">Off</string>
+    <string name="quest_small" translatable="false">Small</string>
+    <string name="quest_medium" translatable="false">Medium</string>
+    <string name="quest_large" translatable="false">Large</string>
+    <string name="quest_screen_size" translatable="false">Screen size</string>
+    <string name="quest_flat" translatable="false">Normal</string>
+    <string name="quest_side_by_side" translatable="false">3D, side by side</string>
+    <string name="quest_top_bottom" translatable="false">3D, top and bottom</string>
+    <string name="quest_triple" translatable="false">Triple wide</string>
+    <string name="quest_format" translatable="false">Film format</string>
+    <string name="quest_sharpen" translatable="false">Sharpen</string>
+    <string name="quest_side_screens" translatable="false">Side screens</string>
+    <string name="quest_sides_always" translatable="false">Always on</string>
+    <string name="quest_sides_action" translatable="false">In action scenes</string>
+    <string name="quest_sides_where" translatable="false">Side screens: Triple screen only</string>
+    <string name="quest_rumble" translatable="false">Controller rumble</string>
+    <string name="quest_rumble_4d" translatable="false">In 4D Rumble</string>
+    <string name="quest_rumble_all" translatable="false">Everywhere</string>
+    <string name="quest_timing" translatable="false">Rumble timing</string>
+    <string name="quest_timing_normal" translatable="false">Normal</string>
+    <string name="quest_timing_ms" translatable="false">%1$+d ms</string>
+    <string name="quest_brightness" translatable="false">Screen brightness</string>
+    <string name="quest_night" translatable="false">Night warmth</string>
+    <string name="quest_room_light" translatable="false">Room light</string>
+    <string name="quest_lie_down" translatable="false">Lie down</string>
+    <string name="quest_sit_up" translatable="false">Sit up</string>
+    <string name="quest_lie_note" translatable="false">Watch in bed</string>
+    <string name="quest_lying_note" translatable="false">Lying down</string>
+    <string name="quest_lie_count" translatable="false">Lie back and look up: %1$d</string>
+    <string name="quest_recenter" translatable="false">Recenter</string>
+    <string name="quest_recenter_note" translatable="false">Face the screen</string>
+    <string name="quest_sleep" translatable="false">Sleep timer</string>
+    <string name="quest_minutes" translatable="false">%1$d min</string>
+    <string name="quest_lights" translatable="false">House lights</string>
+    <string name="quest_lights_auto" translatable="false">Dim for films</string>
+    <string name="quest_lights_on" translatable="false">Stay on</string>
+    <string name="quest_room_sound" translatable="false">Room sound</string>
+    <string name="quest_surprise" translatable="false">Surprise me</string>
+    <string name="quest_surprise_note" translatable="false">A different place</string>
+    <string name="quest_tip_1" translatable="false">Grip: tablets on or off.   A: play or pause.   B: back.   Press a stick: recenter.</string>
+    <string name="quest_tip_2" translatable="false">Left stick: change seat.   Right stick: scroll, or skip in a film.</string>
+    <string name="quest_tip_3" translatable="false">Hold the trigger on a title for its menu.</string>
+    <string name="quest_key_shift" translatable="false">Shift</string>
+    <string name="quest_key_symbols" translatable="false">#+=</string>
+    <string name="quest_key_letters" translatable="false">abc</string>
+    <string name="quest_key_space" translatable="false">Space</string>
+    <string name="quest_key_delete" translatable="false">Delete</string>
+    <string name="quest_key_close" translatable="false">Close</string>
+    <string name="quest_key_done" translatable="false">Done</string>
+</resources>

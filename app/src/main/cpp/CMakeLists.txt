@@ -96,3 +96,12 @@ add_library(nuviosportstext SHARED sports/sports_text.c)
 target_compile_features(nuviosportstext PRIVATE c_std_11)
 target_compile_options(nuviosportstext PRIVATE -O2 -Wall -Wextra)
 target_link_options(nuviosportstext PRIVATE "-Wl,-z,max-page-size=16384")
+
+# The VR theater (vr/README.md). Every Quest is arm64.
+if (ANDROID_ABI STREQUAL "arm64-v8a")
+    add_library(nuviovr SHARED vr/scene.cpp vr/xr.cpp)
+    target_compile_features(nuviovr PRIVATE cxx_std_17)
+    target_compile_options(nuviovr PRIVATE -O2 -Wall -Wno-misleading-indentation -Wno-parentheses)
+    target_link_options(nuviovr PRIVATE "-Wl,-z,max-page-size=16384")
+    target_link_libraries(nuviovr ${log-lib} android jnigraphics EGL GLESv3 dl)
+endif()

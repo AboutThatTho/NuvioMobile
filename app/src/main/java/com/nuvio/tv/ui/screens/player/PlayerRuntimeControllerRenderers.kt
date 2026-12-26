@@ -130,7 +130,7 @@ internal class SubtitleOffsetRenderersFactory(
         }
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-            .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor))
+            .setAudioProcessors(if (com.nuvio.tv.quest.QuestVr.on) arrayOf(gainAudioProcessor, nightModeAudioProcessor, com.nuvio.tv.quest.QuestBassProcessor()) else arrayOf(gainAudioProcessor, nightModeAudioProcessor))
         val baseAudioSink = builder.build()
         // Arc-style HBR output: TrueHD is packed as Dolby MAT (or IEC 61937 MAT bursts),
         // and DTS-HD is packaged into IEC 61937 bursts on a compatible HDMI route.

@@ -823,4 +823,4 @@ extra["dvrMpvVersion"] = dvrMpvVersion
 apply(from = rootProject.file("native/dvr/android.gradle.kts"))
 // Launcher layer: app id, update repo, default account server and extra dependencies (see docs/LAUNCHER_RULES.md).
 apply(from = "launcher.gradle")
-apply(from = "quest.gradle") // Nuvio Launcher Quest: app id
+apply(from = "quest.gradle") // Nuvio VR: app id

@@ -1,0 +1,636 @@
+package com.nuvio.tv.quest
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.os.BatteryManager
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.PlayCircleFilled
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.graphics.vector.VectorGroup
+import androidx.compose.ui.graphics.vector.VectorPath
+import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.navigation.Screen
+import kotlin.math.abs
+
+/**
+ * The tablets floating by the viewer: the controls in front ([MAIN]), the launcher's side menu to their left ([MENU]),
+ * and a keyboard that comes up when a text box is being typed in ([KEYS]). Drawn by hand and pointed at with the
+ * controllers. They put themselves away when a film has been playing for a while.
+ */
+class QuestTablets(private val activity: QuestVrActivity, private val room: QuestRoom) {
+    private class Spot(val at: RectF, val id: Int, val drag: ((Float) -> Unit)? = null, val press: (Float) -> Unit)
+
+    private inner class Tablet(val index: Int, val w: Int, val h: Int, val meters: Float, val draw: (Canvas) -> Unit) {
+        val bitmap: Bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val spots = ArrayList<Spot>()
+        var hover = -1
+        var held: Spot? = null
+        var shown = false
+        var stale = true
+
+        fun redraw() {
+            stale = false
+            spots.clear()
+            bitmap.eraseColor(0)
+            val c = Canvas(bitmap)
+            fill(c, RectF(0f, 0f, w.toFloat(), h.toFloat()), 40f, PANEL)
+            draw(c)
+            QuestNative.tablet(index, bitmap, meters)
+        }
+    }
+
+    private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort) }
+
+    private val main = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
+    private val menu = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
+    private val keys = Tablet(KEYS, 1400, 560, 1.0f, ::paintKeys)
+    private val all = listOf(main, menu, keys)
+    private var page = Page.PLACES
+    private var menuTop = 0
+    private var placeRow = 0
+    private val handler = Handler(Looper.getMainLooper())
+    private val audio = activity.getSystemService(AudioManager::class.java)
+    private var open = true
+    private var typing = false
+    private var lastTouch = now()
+    private var playing = false
+    private var battery = -1
+    private var charging = false
+    private var clock = ""
+    private var sleepAt = 0L
+    private var asleep = false
+    private var running = false
+
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val regular = Typeface.create("sans-serif", Typeface.NORMAL)
+    private val medium = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+    private fun now() = android.os.SystemClock.uptimeMillis()
+    private fun s(id: Int, vararg a: Any): String = activity.getString(id, *a)
+
+    init {
+        QuestVr.onMenuChanged = { menu.stale = true; main.stale = true }
+        room.onChange = { main.stale = true }
+    }
+
+    // ---- being awake ----
+
+    private val batteryNews = object : BroadcastReceiver() {
+        override fun onReceive(c: Context?, i: Intent?) {
+            i ?: return
+            val level = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) * 100 / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
+            charging = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+            if (level != battery) { battery = level; main.stale = true }
+        }
+    }
+
+    fun resume() {
+        if (running) return
+        running = true
+        runCatching { activity.registerReceiver(batteryNews, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) }
+        lastTouch = now()
+        all.forEach { it.stale = true }
+        handler.post(beat)
+    }
+
+    fun pause() {
+        if (!running) return
+        running = false
+        handler.removeCallbacks(beat)
+        runCatching { activity.unregisterReceiver(batteryNews) }
+    }
+
+    /** Ten times a second: notices what changed and draws only that. */
+    private val beat = object : Runnable {
+        private var n = 0
+        override fun run() {
+            if (!running) return
+            if (n++ % 5 == 0) look()
+            show(main, open && !typing)
+            show(menu, open && !typing)
+            show(keys, typing)
+            all.forEach { if (it.shown && it.stale) it.redraw() }
+            handler.postDelayed(this, 100)
+        }
+    }
+
+    private fun show(t: Tablet, on: Boolean) {
+        if (t.shown == on) return
+        t.shown = on
+        if (on) t.redraw() else { t.hover = -1; t.held = null }
+        QuestNative.showTablet(t.index, on)
+    }
+
+    private fun look() {
+        val time = android.text.format.DateFormat.getTimeFormat(activity).format(java.util.Date())
+        if (time != clock) { clock = time; main.stale = true }
+        val media = runCatching {
+            audio.activePlaybackConfigurations.any { it.audioAttributes.usage == AudioAttributes.USAGE_MEDIA || it.audioAttributes.contentType == AudioAttributes.CONTENT_TYPE_MOVIE }
+        }.getOrDefault(false)
+        val on = media && QuestVr.watching
+        if (on != playing) { playing = on; lastTouch = now(); main.stale = true }
+        QuestNative.playing(playing, QuestVr.watching)
+        if (open && playing && now() - lastTouch > 9_000) open = false
+        if (!open && !QuestVr.watching && !typing && !asleep) open = true
+        checkTyping()
+        sleepCheck()
+    }
+
+    private fun sleepCheck() {
+        if (sleepAt == 0L || asleep) return
+        val left = sleepAt - now()
+        if (left in 0..60_000) main.stale = true
+        when {
+            left > 30_000 -> Unit
+            left > 0 -> QuestNative.sleepFade((left / 30_000f).coerceIn(0f, 1f))
+            else -> {
+                asleep = true
+                sleepAt = 0
+                QuestNative.sleepFade(0f)
+                if (playing) activity.key(KeyEvent.KEYCODE_MEDIA_PAUSE)
+                open = false
+            }
+        }
+    }
+
+    /** Any press while the sleep timer is dimming the room, or after it has, only brings the room back. */
+    fun wakeOnly(): Boolean {
+        val dimming = sleepAt != 0L && sleepAt - now() < 30_000
+        if (!asleep && !dimming) return false
+        asleep = false
+        sleepAt = 0
+        QuestNative.sleepFade(1f)
+        main.stale = true
+        return true
+    }
+
+    fun touched() { lastTouch = now() }
+
+    fun pressedNothing() { if (!wakeOnly() && !typing) open = !open }
+
+    // ---- controllers ----
+
+    fun pointer(target: Int, type: Int, x: Float, y: Float) {
+        val t = all.firstOrNull { it.index == target } ?: return
+        lastTouch = now()
+        val px = x * t.w
+        val py = y * t.h
+        when (type) {
+            QuestVrActivity.HOVER -> {
+                val on = t.spots.lastOrNull { it.at.contains(px, py) }?.id ?: -1
+                if (on != t.hover) { t.hover = on; t.stale = true; if (on >= 0) QuestNative.tick(0) }
+            }
+            QuestVrActivity.LEAVE -> { t.hover = -1; t.stale = true; t.held = null }
+            QuestVrActivity.DOWN -> {
+                if (wakeOnly()) return
+                val spot = t.spots.lastOrNull { it.at.contains(px, py) } ?: return
+                t.held = spot
+                QuestNative.tick(1)
+                val f = ((px - spot.at.left) / spot.at.width()).coerceIn(0f, 1f)
+                if (spot.drag != null) spot.drag.invoke(f) else spot.press(f)
+                t.stale = true
+            }
+            QuestVrActivity.DRAG -> t.held?.let { spot -> spot.drag?.let { it(((px - spot.at.left) / spot.at.width()).coerceIn(0f, 1f)); t.stale = true } }
+            QuestVrActivity.UP -> t.held = null
+        }
+    }
+
+    fun button(hand: Int, button: Int, down: Boolean) {
+        if (!down) return
+        lastTouch = now()
+        if (wakeOnly()) return
+        when (button) {
+            A -> if (QuestVr.watching) activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) else activity.key(KeyEvent.KEYCODE_DPAD_CENTER)
+            B -> if (typing) closeKeys() else activity.key(KeyEvent.KEYCODE_BACK)
+            STICK -> room.recenter(room.lying)
+            GRIP, MENU_BUTTON -> if (typing) closeKeys() else open = !open
+        }
+    }
+
+    private val flicked = IntArray(4)
+    private var skippedAt = 0L
+
+    fun stick(hand: Int, x: Float, y: Float) {
+        if (x != 0f || y != 0f) lastTouch = now()
+        if (hand == 0) { // Left: change seat
+            flick(0, x)?.let { room.step(it, 0) }
+            flick(1, y)?.let { room.step(0, -it) }
+            return
+        }
+        if (QuestVr.watching && abs(x) > abs(y)) { // Right, in a film: skip
+            if (abs(x) > 0.7f && now() - skippedAt > 450) {
+                skippedAt = now()
+                activity.key(if (x > 0) KeyEvent.KEYCODE_MEDIA_FAST_FORWARD else KeyEvent.KEYCODE_MEDIA_REWIND)
+            }
+            return
+        }
+        if (activity.pointsAtScreen) activity.scroll(if (abs(x) > abs(y)) -x * 0.35f else 0f, if (abs(y) >= abs(x)) y * 0.35f else 0f)
+        else if (QuestVr.watching) flick(3, y)?.let { room.size = (room.size + it).coerceIn(0, 2); main.stale = true }
+        else flick(3, y)?.let { if (menu.hover >= 0) { menuTop = (menuTop - it * 3).coerceAtLeast(0); menu.stale = true } else { placeRow -= it; main.stale = true } }
+    }
+
+    /** One step per push of the stick. */
+    private fun flick(slot: Int, v: Float): Int? {
+        val d = if (v > 0.7f) 1 else if (v < -0.7f) -1 else if (abs(v) < 0.4f) 0 else return null
+        if (flicked[slot] == d) return null
+        flicked[slot] = d
+        return d.takeIf { it != 0 }
+    }
+
+    // ---- drawing helpers ----
+
+    private fun fill(c: Canvas, r: RectF, round: Float, color: Int) {
+        paint.style = Paint.Style.FILL
+        paint.color = color
+        c.drawRoundRect(r, round, round, paint)
+    }
+
+    private fun text(c: Canvas, t: String, x: Float, middle: Float, size: Float, color: Int, bold: Boolean = false, align: Paint.Align = Paint.Align.LEFT, width: Float = 0f) {
+        paint.style = Paint.Style.FILL
+        paint.color = color
+        paint.typeface = if (bold) medium else regular
+        paint.textSize = size
+        paint.textAlign = align
+        val shown = if (width > 0) android.text.TextUtils.ellipsize(t, android.text.TextPaint(paint), width, android.text.TextUtils.TruncateAt.END).toString() else t
+        c.drawText(shown, x, middle - (paint.ascent() + paint.descent()) / 2, paint)
+    }
+
+    private fun Tablet.spot(r: RectF, drag: ((Float) -> Unit)? = null, press: (Float) -> Unit = {}): Boolean {
+        val id = spots.size
+        spots += Spot(r, id, drag, press)
+        return hover == id
+    }
+
+    private fun Tablet.button(c: Canvas, r: RectF, label: String, hot: Boolean = false, note: String? = null, size: Float = 28f, press: () -> Unit) {
+        val over = spot(r) { press() }
+        fill(c, r, 20f, if (hot) (if (over) AMBER_LIT else AMBER) else if (over) LIFTED else KEY)
+        val ink = if (hot) INK else WHITE
+        if (note == null) text(c, label, r.centerX(), r.centerY(), size, ink, true, Paint.Align.CENTER, r.width() - 16)
+        else {
+            text(c, note, r.centerX(), r.top + r.height() * 0.32f, 21f, if (hot) INK else GREY, false, Paint.Align.CENTER, r.width() - 16)
+            text(c, label, r.centerX(), r.top + r.height() * 0.68f, size, ink, true, Paint.Align.CENTER, r.width() - 16)
+        }
+    }
+
+    private fun Tablet.slider(c: Canvas, r: RectF, label: String, shown: String, v: Float, set: (Float) -> Unit) {
+        text(c, label, r.left, r.top + 18, 25f, WHITE, true)
+        text(c, shown, r.right, r.top + 18, 25f, GREY, false, Paint.Align.RIGHT)
+        val y = r.top + 66
+        val over = spot(RectF(r.left, y - 28, r.right, y + 28), drag = set)
+        fill(c, RectF(r.left, y - 7, r.right, y + 7), 7f, TRACK)
+        val x = r.left + r.width() * v.coerceIn(0f, 1f)
+        fill(c, RectF(r.left, y - 7, x.coerceAtLeast(r.left + 14), y + 7), 7f, AMBER)
+        paint.color = if (over) AMBER_LIT else AMBER
+        c.drawCircle(x.coerceIn(r.left + 14, r.right - 14), y, if (over) 20f else 16f, paint)
+    }
+
+    private val icons = HashMap<ImageVector, Path>()
+
+    private fun icon(c: Canvas, v: ImageVector, x: Float, y: Float, size: Float, color: Int) {
+        val path = icons.getOrPut(v) {
+            Path().also { all ->
+                fun walk(g: VectorGroup) { for (n in g) when (n) { is VectorPath -> all.addPath(PathParser().addPathNodes(n.pathData).toPath().asAndroidPath()); is VectorGroup -> walk(n) } }
+                walk(v.root)
+            }
+        }
+        c.save()
+        c.translate(x - size / 2, y - size / 2)
+        c.scale(size / v.viewportWidth, size / v.viewportHeight)
+        paint.style = Paint.Style.FILL
+        paint.color = color
+        c.drawPath(path, paint)
+        c.restore()
+    }
+
+    // ---- the launcher's side menu ----
+
+    private fun DrawerItem.picture(): ImageVector = icon ?: when (route) {
+        Screen.Home.route -> Icons.Default.Home
+        Screen.Search.route -> Icons.Default.Search
+        Screen.Library.route -> Icons.Default.VideoLibrary
+        Screen.Settings.route -> Icons.Default.Settings
+        Screen.YouTube.route -> Icons.Default.PlayCircleFilled
+        else -> Icons.Default.Menu
+    }
+
+    private fun paintMenu(c: Canvas) = with(menu) {
+        val who = QuestVr.profileName
+        text(c, who.ifEmpty { s(R.string.quest_menu_title) }, 40f, 62f, 34f, WHITE, true, width = w - 80f)
+        val items = QuestVr.menu
+        if (items.isEmpty()) {
+            text(c, s(R.string.quest_menu_empty_1), 40f, 150f, 25f, GREY, width = w - 80f)
+            text(c, s(R.string.quest_menu_empty_2), 40f, 186f, 25f, GREY, width = w - 80f)
+            return@with
+        }
+        val rowH = 84f
+        val fits = 9
+        menuTop = menuTop.coerceIn(0, (items.size - fits).coerceAtLeast(0))
+        items.drop(menuTop).take(fits).forEachIndexed { i, item ->
+            val r = RectF(20f, 112f + i * rowH, w - 20f, 112f + i * rowH + rowH - 8)
+            val on = item.route == QuestVr.selected
+            val over = spot(r) { QuestVr.open(item) }
+            if (on || over) fill(c, r, 20f, if (on) AMBER else LIFTED)
+            icon(c, item.picture(), 66f, r.centerY(), 40f, if (on) INK else WHITE)
+            text(c, item.label, 112f, r.centerY(), 29f, if (on) INK else WHITE, on, width = r.right - 130f)
+            if (item.badge) { paint.color = RED; c.drawCircle(r.right - 26, r.centerY(), 8f, paint) }
+        }
+        if (items.size > fits) { // How far down the list it is
+            val h = fits * rowH
+            fill(c, RectF(w - 12f, 112f, w - 6f, 112f + h), 3f, TRACK)
+            val a = 112f + h * menuTop / items.size
+            fill(c, RectF(w - 12f, a, w - 6f, a + h * fits / items.size), 3f, GREY)
+        }
+    }
+
+    // ---- the controls ----
+
+    private fun paintMain(c: Canvas) {
+        val t = main
+        var x = 28f
+        Page.entries.forEach { p ->
+            val label = s(p.title)
+            paint.typeface = medium; paint.textSize = 28f
+            val wide = paint.measureText(label) + 56
+            val r = RectF(x, 24f, x + wide, 86f)
+            val over = t.spot(r) { page = p }
+            if (p == page) fill(c, r, 31f, AMBER) else if (over) fill(c, r, 31f, LIFTED)
+            text(c, label, r.centerX(), r.centerY(), 28f, if (p == page) INK else WHITE, true, Paint.Align.CENTER)
+            x += wide + 8
+        }
+        var right = 1164f
+        if (battery >= 0) {
+            val low = battery <= 20 && !charging
+            text(c, s(R.string.quest_battery, battery), right, 55f, 26f, if (low) RED else GREY, low, Paint.Align.RIGHT)
+            paint.textSize = 26f
+            right -= paint.measureText(s(R.string.quest_battery, battery)) + 28
+        }
+        text(c, clock, right, 55f, 26f, WHITE, true, Paint.Align.RIGHT)
+        when (page) {
+            Page.PLACES -> places(c)
+            Page.SEAT -> seats(c)
+            Page.PICTURE -> picture(c)
+            Page.COMFORT -> comfort(c)
+        }
+        // Always there: what a remote is for
+        val y = 772f
+        fill(c, RectF(28f, y - 16, 1172f, y - 14), 1f, TRACK)
+        val h = 96f
+        fun at(from: Float, wide: Float) = RectF(from, y, from + wide, y + h)
+        t.button(c, at(28f, 150f), s(R.string.quest_back)) { activity.key(KeyEvent.KEYCODE_BACK) }
+        t.button(c, at(202f, 134f), s(R.string.quest_volume_down)) { volume(-1) }
+        t.button(c, at(346f, 134f), s(R.string.quest_skip_back)) { activity.key(KeyEvent.KEYCODE_MEDIA_REWIND) }
+        t.button(c, at(490f, 220f), s(if (playing) R.string.quest_pause else R.string.quest_play), hot = true, size = 32f) { activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) }
+        t.button(c, at(720f, 134f), s(R.string.quest_skip_forward)) { activity.key(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) }
+        t.button(c, at(864f, 134f), s(R.string.quest_volume_up)) { volume(1) }
+        t.button(c, at(1022f, 150f), s(R.string.quest_hide)) { open = false }
+    }
+
+    private fun volume(d: Int) = audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, if (d > 0) AudioManager.ADJUST_RAISE else AudioManager.ADJUST_LOWER, 0)
+
+    private fun places(c: Canvas) {
+        val list = room.places
+        val rows = (list.size + 3) / 4
+        placeRow = placeRow.coerceIn(0, (rows - 3).coerceAtLeast(0))
+        val cw = 274f
+        val ch = 206f
+        val clip = RectF()
+        list.forEachIndexed { i, p ->
+            val row = i / 4 - placeRow
+            if (row !in 0..2) return@forEachIndexed
+            val r = RectF(28f + (i % 4) * (cw + 16), 108f + row * (ch + 12), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
+            val over = main.spot(r) { room.go(i) }
+            fill(c, r, 22f, if (over) LIFTED else CARD)
+            clip.set(r.left + 8, r.top + 8, r.right - 8, r.top + 148)
+            val b = p.thumb
+            if (b != null) {
+                c.save()
+                c.clipPath(Path().apply { addRoundRect(clip, 16f, 16f, Path.Direction.CW) })
+                c.drawBitmap(b, null, clip, paint.apply { color = WHITE })
+                c.restore()
+            } else fill(c, clip, 16f, PANEL)
+            text(c, p.name, r.left + 18, r.top + 177, 25f, WHITE, true, width = cw - 34)
+            if (i == room.index) {
+                paint.style = Paint.Style.STROKE; paint.strokeWidth = 5f; paint.color = AMBER
+                c.drawRoundRect(RectF(r).apply { inset(2.5f, 2.5f) }, 20f, 20f, paint)
+            }
+        }
+        if (rows > 3) {
+            fill(c, RectF(1186f, 108f, 1192f, 750f), 3f, TRACK)
+            val h = 642f
+            fill(c, RectF(1186f, 108f + h * placeRow / rows, 1192f, 108f + h * (placeRow + 3) / rows), 3f, GREY)
+            if (placeRow > 0) main.button(c, RectF(500f, 100f, 700f, 140f), s(R.string.quest_more_up), size = 22f) { placeRow-- }
+            if (placeRow < rows - 3) main.button(c, RectF(500f, 712f, 700f, 752f), s(R.string.quest_more_down), size = 22f) { placeRow++ }
+        }
+    }
+
+    private fun seats(c: Canvas) {
+        val p = room.place
+        val q = p.seats
+        val big = q.size > 10
+        val x0 = q.minOf { it.x }; val x1 = q.maxOf { it.x }; val z0 = q.minOf { it.z }; val z1 = q.maxOf { it.z }
+        fun px(s: QuestRoom.Seat) = if (x1 > x0) 120f + (s.x - x0) / (x1 - x0) * 960f else 600f
+        fun pz(s: QuestRoom.Seat) = 236f + (if (z1 > z0) (s.z - z0) / (z1 - z0) else 0.5f) * 370f
+        val firstSpot = main.spots.size
+        val over = q.getOrNull(main.hover - firstSpot)
+        text(c, p.name, 40f, 134f, 32f, WHITE, true)
+        text(c, over?.name ?: s(R.string.quest_seat_now, q[room.seat].name), 1160f, 134f, 28f, if (over != null) AMBER else GREY, false, Paint.Align.RIGHT)
+        paint.style = Paint.Style.STROKE; paint.strokeWidth = 8f; paint.strokeCap = Paint.Cap.ROUND; paint.color = 0xFFDFF1FF.toInt()
+        c.drawPath(Path().apply { moveTo(240f, 196f); quadTo(600f, 168f, 960f, 196f) }, paint)
+        q.forEachIndexed { i, seat ->
+            val cx = px(seat); val cy = pz(seat)
+            val r = if (big) RectF(cx - 17, cy - 19, cx + 17, cy + 19) else RectF(cx - 140, cy - 32, cx + 140, cy + 32)
+            val on = i == room.seat
+            val lit = main.spot(r) { room.sit(i) }
+            if (big) fill(c, RectF(cx - 12, cy - 11, cx + 12, cy + 11), 7f, if (on) AMBER else if (lit) WHITE else 0xFF5A5368.toInt())
+            else { fill(c, r, 18f, if (on) AMBER else if (lit) LIFTED else KEY); text(c, seat.name, cx, cy, 25f, if (on) INK else WHITE, true, Paint.Align.CENTER) }
+        }
+        val b = buildList {
+            add(R.string.quest_best_seat to p.best)
+            if (big) { add(R.string.quest_front_row to room.row(false)); add(R.string.quest_back_row to room.row(true)) }
+        }
+        val from = 600f - (b.size * 230f - 14) / 2
+        b.forEachIndexed { i, (label, to) -> main.button(c, RectF(from + i * 230, 660f, from + i * 230 + 216, 738f), s(label)) { room.sit(to) } }
+    }
+
+    private fun cell(col: Int, row: Int, cols: Int = 3, top: Float = 120f, h: Float = 112f): RectF {
+        val w = (1144f - (cols - 1) * 16) / cols
+        return RectF(28f + col * (w + 16), top + row * (h + 16), 28f + col * (w + 16) + w, top + row * (h + 16) + h)
+    }
+
+    private fun pick(vararg a: Int, at: Int) = s(a[at.coerceIn(a.indices)])
+
+    private fun picture(c: Canvas) {
+        val t = main
+        t.button(c, cell(0, 0), pick(R.string.quest_small, R.string.quest_medium, R.string.quest_large, at = room.size), note = s(R.string.quest_screen_size)) { room.size = (room.size + 1) % 3 }
+        t.button(c, cell(1, 0), pick(R.string.quest_flat, R.string.quest_side_by_side, R.string.quest_top_bottom, R.string.quest_triple, at = room.format), note = s(R.string.quest_format)) { room.format = (room.format + 1) % 4 }
+        t.button(c, cell(2, 0), pick(R.string.quest_off, R.string.quest_on, at = room.sharp), note = s(R.string.quest_sharpen)) { room.sharp = 1 - room.sharp }
+        if (room.place.wings) t.button(c, cell(0, 1), pick(R.string.quest_sides_always, R.string.quest_sides_action, R.string.quest_off, at = room.sides), note = s(R.string.quest_side_screens)) { room.sides = (room.sides + 1) % 3 }
+        else fill(c, cell(0, 1), 20f, CARD).also { text(c, s(R.string.quest_sides_where), cell(0, 1).centerX(), cell(0, 1).centerY(), 22f, GREY, false, Paint.Align.CENTER, cell(0, 1).width() - 20) }
+        t.button(c, cell(1, 1), pick(R.string.quest_rumble_4d, R.string.quest_rumble_all, R.string.quest_off, at = room.rumble), note = s(R.string.quest_rumble)) { room.rumble = (room.rumble + 1) % 3 }
+        t.button(c, cell(2, 1), if (room.timing == 0) s(R.string.quest_timing_normal) else s(R.string.quest_timing_ms, room.timing * 40), note = s(R.string.quest_timing)) { room.timing = if (room.timing >= 6) -6 else room.timing + 1 }
+        t.slider(c, RectF(44f, 400f, 1156f, 490f), s(R.string.quest_brightness), s(R.string.quest_percent, 25 + (room.dim * 7.5f).toInt()), room.dim / 10f) { room.dim = (it * 10 + 0.5f).toInt() }
+        t.slider(c, RectF(44f, 516f, 1156f, 606f), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = (it * 10 + 0.5f).toInt() }
+        t.slider(c, RectF(44f, 632f, 1156f, 722f), s(R.string.quest_room_light), s(R.string.quest_percent, room.glow * 10), room.glow / 10f) { room.glow = (it * 10 + 0.5f).toInt() }
+    }
+
+    private val sleepSteps = listOf(0, 15, 30, 45, 60, 90, 120)
+    private var sleepStep = 0
+
+    private fun comfort(c: Canvas) {
+        val t = main
+        val h = 190f
+        t.button(c, cell(0, 0, 3, 120f, h), s(if (room.lying) R.string.quest_sit_up else R.string.quest_lie_down), hot = room.lying, note = s(if (room.lying) R.string.quest_lying_note else R.string.quest_lie_note), size = 32f) { if (room.lying) room.recenter(false) else lieDownSoon() }
+        t.button(c, cell(1, 0, 3, 120f, h), s(R.string.quest_recenter), note = s(R.string.quest_recenter_note), size = 32f) { room.recenter(room.lying) }
+        val left = if (sleepAt == 0L) s(R.string.quest_off) else s(R.string.quest_minutes, ((sleepAt - now()) / 60_000 + 1).coerceAtLeast(1).toInt())
+        t.button(c, cell(2, 0, 3, 120f, h), left, hot = sleepAt != 0L, note = s(R.string.quest_sleep), size = 32f) {
+            sleepStep = if (sleepAt == 0L) 1 else (sleepStep + 1) % sleepSteps.size
+            sleepAt = if (sleepStep == 0) 0 else now() + sleepSteps[sleepStep] * 60_000L - 1
+        }
+        t.button(c, cell(0, 0, 3, 326f, h), pick(R.string.quest_lights_on, R.string.quest_lights_auto, at = room.lights), note = s(R.string.quest_lights), size = 32f) { room.lights = 1 - room.lights }
+        t.button(c, cell(1, 0, 3, 326f, h), pick(R.string.quest_off, R.string.quest_on, at = room.sound), note = s(R.string.quest_room_sound), size = 32f) { room.sound = 1 - room.sound; room.soundChanged() }
+        t.button(c, cell(2, 0, 3, 326f, h), s(R.string.quest_surprise), note = s(R.string.quest_surprise_note), size = 32f) { room.surprise() }
+        val tips = listOf(R.string.quest_tip_1, R.string.quest_tip_2, R.string.quest_tip_3)
+        tips.forEachIndexed { i, id -> text(c, s(id), 600f, 580f + i * 48, 25f, GREY, false, Paint.Align.CENTER, 1130f) }
+        if (counting > 0) { fill(c, RectF(300f, 250f, 900f, 420f), 30f, AMBER); text(c, s(R.string.quest_lie_count, counting), 600f, 335f, 38f, INK, true, Paint.Align.CENTER, 560f) }
+    }
+
+    private var counting = 0
+
+    /** A few seconds to lie back and look at the ceiling; then that is where the screen goes. */
+    private fun lieDownSoon() {
+        if (counting > 0) return
+        counting = 5
+        main.stale = true
+        handler.post(object : Runnable {
+            override fun run() {
+                if (counting <= 0) return
+                counting--
+                main.stale = true
+                if (counting == 0) { room.recenter(true); QuestNative.tick(1) } else handler.postDelayed(this, 1000)
+            }
+        })
+    }
+
+    // ---- typing ----
+
+    private var line: InputConnection? = null
+    private var lineFor: android.view.View? = null
+    private var shift = false
+    private var symbols = false
+    private var closedFor: android.view.View? = null
+
+    fun checkTyping() {
+        val box = runCatching { activity.editor() }.getOrNull()
+        if (box == null) closedFor = null
+        if (box != null && box === closedFor) return
+        val on = box != null
+        if (on == typing && box === lineFor) return
+        typing = on
+        lineFor = box
+        line = null
+        shift = false
+        symbols = false
+        keys.stale = true
+        lastTouch = now()
+    }
+
+    private fun closeKeys() {
+        closedFor = lineFor
+        typing = false
+        line = null
+        lineFor = null
+        open = true
+    }
+
+    private fun connection(): InputConnection? = line ?: lineFor?.let { v -> runCatching { v.onCreateInputConnection(EditorInfo()) }.getOrNull()?.also { line = it } }
+
+    private fun type(t: String) {
+        if (connection()?.commitText(t, 1) != true) { line = null; connection()?.commitText(t, 1) }
+        if (shift) shift = false
+    }
+
+    private fun erase() {
+        val c = connection() ?: return
+        val chosen = runCatching { c.getSelectedText(0) }.getOrNull()
+        if (!chosen.isNullOrEmpty()) c.commitText("", 1) else if (!c.deleteSurroundingText(1, 0)) line = null
+    }
+
+    private fun enter() {
+        val info = EditorInfo()
+        val c = lineFor?.let { v -> runCatching { v.onCreateInputConnection(info) }.getOrNull() } ?: return
+        line = c
+        val action = info.imeOptions and EditorInfo.IME_MASK_ACTION
+        c.performEditorAction(if (action == EditorInfo.IME_ACTION_NONE || action == EditorInfo.IME_ACTION_UNSPECIFIED) EditorInfo.IME_ACTION_DONE else action)
+        closeKeys()
+    }
+
+    private fun paintKeys(c: Canvas) {
+        val rows = if (symbols) SYMBOLS else LETTERS
+        val gap = 10f
+        val kw = (1400f - 56 - 10 * gap) / 11
+        val kh = 94f
+        rows.forEachIndexed { row, chars ->
+            val from = 28f + (11 - chars.length) * (kw + gap) / 2 * (if (row == 0) 0f else 1f)
+            chars.forEachIndexed { i, ch ->
+                val t = if (shift) ch.uppercase() else ch.toString()
+                keys.button(c, RectF(from + i * (kw + gap), 24f + row * (kh + gap), from + i * (kw + gap) + kw, 24f + row * (kh + gap) + kh), t, size = 38f) { type(t) }
+            }
+        }
+        val y = 24f + 4 * (kh + gap)
+        var x = 28f
+        fun key(wide: Float, label: String, hot: Boolean = false, press: () -> Unit) { keys.button(c, RectF(x, y, x + wide, y + kh), label, hot, size = 28f, press = press); x += wide + gap }
+        key(150f, s(R.string.quest_key_shift), shift) { shift = !shift }
+        key(150f, s(if (symbols) R.string.quest_key_letters else R.string.quest_key_symbols)) { symbols = !symbols }
+        key(430f, s(R.string.quest_key_space)) { type(" ") }
+        key(180f, s(R.string.quest_key_delete)) { erase() }
+        key(160f, s(R.string.quest_key_close)) { closeKeys() }
+        key(1400f - 28 - x, s(R.string.quest_key_done), true) { enter() }
+    }
+
+    private companion object {
+        const val MAIN = 0
+        const val MENU = 1
+        const val KEYS = 2
+        const val A = 0
+        const val B = 1
+        const val STICK = 2
+        const val GRIP = 3
+        const val MENU_BUTTON = 4
+        const val PANEL = 0xF217141D.toInt()
+        const val CARD = 0xFF26222E.toInt()
+        const val KEY = 0xFF2B2733.toInt()
+        const val LIFTED = 0xFF4A4359.toInt()
+        const val TRACK = 0xFF3A3545.toInt()
+        const val AMBER = 0xFFF0B45A.toInt()
+        const val AMBER_LIT = 0xFFFFCB7D.toInt()
+        const val INK = 0xFF1B1206.toInt()
+        const val WHITE = 0xFFF3EDE2.toInt()
+        const val GREY = 0xFFBDB3C8.toInt()
+        const val RED = 0xFFFF7A66.toInt()
+        val LETTERS = listOf("1234567890-", "qwertyuiop", "asdfghjkl@", "zxcvbnm._")
+        val SYMBOLS = listOf("1234567890+", "!?#$%&*()=", "/\\:;'\",~<>", "[]{}|^`-_")
+    }
+}

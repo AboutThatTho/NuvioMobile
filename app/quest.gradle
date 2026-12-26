@@ -1,12 +1,12 @@
-// Nuvio Launcher Quest: what differs from Nuvio Launcher, applied after launcher.gradle (so its values win).
+// Nuvio VR: what differs from Nuvio Launcher, applied after launcher.gradle (so its values win).
 // Its own app id, so it installs next to the other Nuvio apps. The version and the update repository come from the
-// build workflow (.github/workflows/launcher-quest.yml).
+// build workflow (.github/workflows/nuvio-vr.yml).
 
 androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
     def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
-    if (!isPlaystore) variant.applicationId.set("com.nuvio.launcher.quest")
+    if (!isPlaystore) variant.applicationId.set("com.nuvio.vr")
 }
 androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
     def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
-    if (!isPlaystore) variant.applicationId.set("com.nuvio.launcher.quest.debug")
+    if (!isPlaystore) variant.applicationId.set("com.nuvio.vr.debug")
 }
