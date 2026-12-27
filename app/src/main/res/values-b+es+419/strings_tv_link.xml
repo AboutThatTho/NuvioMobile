@@ -17,4 +17,6 @@
     <string name="tv_link_right">Derecha</string>
     <string name="tv_link_rewind">Retroceder</string>
     <string name="tv_link_forward">Adelantar</string>
+    <string name="tv_link_found_title">%1$s está cerca</string>
+    <string name="tv_link_found_text">Reproduce en ella desde aquí o usa este teléfono como su control remoto.</string>
 </resources>

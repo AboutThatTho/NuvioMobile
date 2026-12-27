@@ -17,4 +17,6 @@
     <string name="tv_link_right">Desno</string>
     <string name="tv_link_rewind">Premotaj unazad</string>
     <string name="tv_link_forward">Premotaj unapred</string>
+    <string name="tv_link_found_title">%1$s je u blizini</string>
+    <string name="tv_link_found_text">Puštajte na njemu odavde ili koristite ovaj telefon kao daljinski.</string>
 </resources>

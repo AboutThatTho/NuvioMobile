@@ -17,4 +17,6 @@
     <string name="tv_link_right">Destra</string>
     <string name="tv_link_rewind">Indietro veloce</string>
     <string name="tv_link_forward">Avanti veloce</string>
+    <string name="tv_link_found_title">%1$s è nelle vicinanze</string>
+    <string name="tv_link_found_text">Riproduci lì da qui, o usa questo telefono come telecomando.</string>
 </resources>
