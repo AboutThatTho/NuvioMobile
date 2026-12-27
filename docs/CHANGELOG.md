@@ -145,6 +145,7 @@ Everything since 1.3.0-beta.2.
 - First-time setup: movies and series from your playlists now start loading as soon as your saved setup arrives, like the channels, not only once Home is open. If Nuvio restarts during setup, loading goes on at once.
 - First-time setup: every page on the TV now looks like the first one, with a bold title, one short explanation, and buttons that each say what they do.
 - First-time setup: the logo slides up once after the first page and then stays put. Titles and buttons keep their places too, so only the words change from page to page.
+- Home: a highlighted title keeps its age rating and original language when rows reload, ratings refresh, or you come back from its page (#130, thanks to HeliumMarcos).
 
 ## 1.3.0-beta.2
 
