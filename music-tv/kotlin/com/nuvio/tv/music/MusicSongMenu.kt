@@ -32,13 +32,15 @@ import com.nuvio.tv.youtube.VideoFolderSetting
  */
 @Composable
 internal fun MusicSongMenu(
-    song: Song,
+    picked: Song,
     onPlay: () -> Unit,
     onClose: () -> Unit,
     /** From Home: opens the song in Music's Now Playing. */
     onOpenMusic: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
+    val found by MusicSpotify.found.collectAsState()
+    val song = found[picked.pendingSpotifyId] ?: picked
     val liked by MusicLibrary.liked.collectAsState()
     var picking by remember { mutableStateOf(false) }
     if (picking) {

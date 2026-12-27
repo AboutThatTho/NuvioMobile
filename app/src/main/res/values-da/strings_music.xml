@@ -272,7 +272,6 @@
     <string name="music_integrations_close">"Luk integrationer"</string>
     <string name="music_integrations_addons_help">"Tilføj addons i BitChord-stil for at søge i deres kataloger."</string>
     <string name="music_integrations_spotify_sign_in_help">"Du logger ind på Spotifys egen side. Nuvio ser aldrig din adgangskode."</string>
-    <string name="music_spotify_adding_liked">"Tilføjer dine sange, du synes om: %1$d af %2$d"</string>
     <string name="music_spotify_synced">"Playlister: %1$d · Sange, du synes om: %2$d"</string>
     <string name="music_spotify_both_ways">"Sange, du synes om eller fjerner i Nuvio, ændres også på Spotify, og omvendt."</string>
     <string name="music_integrations_link_navidrome">"Tilknyt Navidrome"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"Playlisten kunne ikke indlæses."</string>
     <string name="music_navidrome_connect_failed">"Kunne ikke oprette forbindelse."</string>
     <string name="music_youtube_music_busy">"YouTube Music har travlt; venter 20 sekunder."</string>
-    <string name="music_youtube_music_limited">"YouTube Music begrænser midlertidigt forespørgsler. Vent et par minutter, og synkroniser igen. De numre, der allerede er tilføjet, er sikre."</string>
     <string name="music_optional">"valgfrit"</string>
     <string name="music_err_addon_manifest">Addon\'ets manifest kunne ikke læses.</string>
     <string name="music_err_addon_url">Det er ikke en gyldig addon-URL.</string>

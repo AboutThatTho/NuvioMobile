@@ -271,7 +271,6 @@
     <string name="music_integrations_close">"Stäng integrationer"</string>
     <string name="music_integrations_addons_help">"Lägg till tillägg i BitChord-stil för att söka i deras kataloger."</string>
     <string name="music_integrations_spotify_sign_in_help">"Du loggar in på Spotifys egen sida. Nuvio ser aldrig ditt lösenord."</string>
-    <string name="music_spotify_adding_liked">"Lägger till dina gillade låtar: %1$d av %2$d"</string>
     <string name="music_spotify_synced">"Spellistor: %1$d · Gillade låtar: %2$d"</string>
     <string name="music_spotify_both_ways">"Låtar du gillar eller slutar gilla i Nuvio ändras också på Spotify, och tvärtom."</string>
     <string name="music_integrations_link_navidrome">"Koppla Navidrome"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"Det gick inte att läsa in spellistan."</string>
     <string name="music_navidrome_connect_failed">"Det gick inte att ansluta."</string>
     <string name="music_youtube_music_busy">"YouTube Music är upptaget; väntar 20 sekunder."</string>
-    <string name="music_youtube_music_limited">"YouTube Music begränsar tillfälligt förfrågningarna. Vänta några minuter och synka igen. Spåren som redan lagts till finns kvar."</string>
     <string name="music_optional">"valfritt"</string>
     <string name="music_err_addon_manifest">Det gick inte att läsa tilläggets manifest.</string>
     <string name="music_err_addon_url">Det där är ingen giltig URL till ett tillägg.</string>

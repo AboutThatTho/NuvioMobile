@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"Twoje playlisty i polubione utwory ze Spotify, bezpośrednio w Muzyce."</string>
     <string name="music_integrations_spotify_account">Twoje konto Spotify</string>
     <string name="music_integrations_spotify_sign_in_help">"Logujesz się na stronie Spotify. Nuvio nigdy nie widzi Twojego hasła."</string>
-    <string name="music_spotify_adding_liked">"Dodawanie polubionych utworów: %1$d z %2$d"</string>
     <string name="music_spotify_synced">"Playlisty: %1$d · Polubione utwory: %2$d"</string>
     <string name="music_spotify_both_ways">"Utwory, które polubisz lub przestaniesz lubić w Nuvio, zmieniają się też w Spotify, i odwrotnie."</string>
     <string name="music_integrations_relink">"Połącz ponownie"</string>
@@ -18,5 +17,4 @@
     <string name="music_spotify_waiting">"„Oczekiwanie na zalogowanie się do Spotify”."</string>
     <string name="music_spotify_reading_library">"Czytanie Twojej biblioteki Spotify…"</string>
     <string name="music_youtube_music_busy">"„YouTube Music jest zajęty; czekam 20 sekund”."</string>
-    <string name="music_youtube_music_limited">"„YouTube Music tymczasowo ogranicza żądania. Poczekaj kilka minut, a następnie zsynchronizuj ponownie. Dodane już utwory są bezpieczne”."</string>
 </resources>

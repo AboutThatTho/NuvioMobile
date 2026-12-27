@@ -271,7 +271,6 @@
     <string name="music_integrations_close">"इंटीग्रेशन बंद करें"</string>
     <string name="music_integrations_addons_help">"BitChord-शैली ऐड-ऑन जोड़ें ताकि उनके कैटलॉग खोज सकें।"</string>
     <string name="music_integrations_spotify_sign_in_help">"आप Spotify के अपने पेज पर साइन इन करते हैं। Nuvio आपका पासवर्ड कभी नहीं देखता।"</string>
-    <string name="music_spotify_adding_liked">"आपके पसंदीदा गाने जोड़े जा रहे हैं: %2$d में से %1$d"</string>
     <string name="music_spotify_synced">"प्लेलिस्ट: %1$d · पसंदीदा गाने: %2$d"</string>
     <string name="music_spotify_both_ways">"Nuvio में कोई गाना पसंद करने या पसंद हटाने पर वह Spotify में भी बदलता है, और इसका उल्टा भी।"</string>
     <string name="music_integrations_link_navidrome">"Navidrome लिंक करें"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"वह प्लेलिस्ट लोड नहीं हो सकी।"</string>
     <string name="music_navidrome_connect_failed">"कनेक्ट नहीं हो सका।"</string>
     <string name="music_youtube_music_busy">"YouTube Music व्यस्त है; 20 सेकंड रुक रहे हैं।"</string>
-    <string name="music_youtube_music_limited">"YouTube Music अभी अनुरोध सीमित कर रहा है। कुछ मिनट रुकें, फिर दोबारा सिंक करें। पहले जोड़े ट्रैक सुरक्षित हैं।"</string>
     <string name="music_optional">"वैकल्पिक"</string>
     <string name="music_err_addon_manifest">ऐड-ऑन का मेनिफ़ेस्ट पढ़ा नहीं जा सका।</string>
     <string name="music_err_addon_url">यह ऐड-ऑन का मान्य URL नहीं है।</string>

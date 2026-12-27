@@ -116,6 +116,8 @@ internal object MusicCurator {
         val artists: List<ArtistTaste>,
         val weightOf: Map<String, Double>,
         val heard: Set<String>,
+        /** [MusicMatchKeys] of the listener's Spotify songs without a YouTube Music id yet. */
+        val heardNames: Set<String>,
         val liked: Set<String>,
         /** The listener's own tracks per artist, strongest first. */
         val ownByArtist: Map<String, List<Song>>,
@@ -123,7 +125,10 @@ internal object MusicCurator {
         val seeds: List<Song>,
         val artistIds: Map<String, String>,
         val fingerprint: String
-    )
+    ) {
+        /** Played before, or among the listener's own songs. */
+        fun knows(song: Song) = song.videoId in heard || heardNames.isNotEmpty() && MusicMatchKeys.song(song.title, song.artist) in heardNames
+    }
 
     private data class ArtistOverview(
         val releases: List<MusicRelease>,
@@ -214,10 +219,11 @@ internal object MusicCurator {
             addAll(MusicListeningStore.heardIds())
             own.forEach { add(it.videoId) }
         }
+        val heardNames = own.filter { it.isUnmatchedSpotify }.mapTo(HashSet()) { MusicMatchKeys.song(it.title, it.artist) }
         val fingerprint = artists.take(6).joinToString("|") { it.key } +
-            "#" + seeds.take(4).joinToString("|") { it.videoId } +
+            "#" + seeds.take(4).joinToString("|") { MusicMatchKeys.song(it.title, it.artist) } + // A Spotify song's id changes once it was found
             "#" + liked.size + "#" + playlists.sumOf { it.songs.size }
-        return Taste(artists, weights, heard, likedIds, ownByArtist, seeds, artistIds, fingerprint)
+        return Taste(artists, weights, heard, heardNames, likedIds, ownByArtist, seeds, artistIds, fingerprint)
     }
 
     /** Local-only fingerprint check, used by the ViewModel before rebuilding. */
@@ -232,10 +238,11 @@ internal object MusicCurator {
     ).fingerprint
 
     private suspend fun radio(seed: Song): List<Song> = radioGate.withPermit {
-        YtMusicRepository.radio(seed.videoId)
+        val song = library.musicSpotify.matched(seed) ?: return@withPermit emptyList()
+        YtMusicRepository.radio(song.videoId)
             .getOrNull()
             .orEmpty()
-            .filter { it.videoId != seed.videoId && it.isUsable() }
+            .filter { it.videoId != song.videoId && it.isUsable() }
             .distinctBy { it.videoId }
     }
 
@@ -380,7 +387,7 @@ internal object MusicCurator {
         val freshQuick = pick(
             interleave(*quickSeeds.map { radioOf(it) }.toTypedArray()).shuffled(dayRandom),
             limit = 12, perArtist = 2, used = used
-        ) { it.videoId in taste.heard }
+        ) { taste.knows(it) }
         val familiarQuick = pick(
             taste.artists.take(8).flatMap { taste.ownByArtist[it.key].orEmpty().take(3) }
                 .shuffled(dayRandom),
@@ -401,7 +408,7 @@ internal object MusicCurator {
                 neighbours.flatMap { taste.ownByArtist[it].orEmpty().take(2) }.shuffled(dayRandom),
                 8, 2, used
             )
-            val fresh = pick(pool, 12, 2, used) { it.videoId in taste.heard }
+            val fresh = pick(pool, 12, 2, used) { taste.knows(it) }
             val tracks = interleave(own, fresh, neighbourOwn).take(30)
             if (tracks.size < 6) return@mapIndexedNotNull null
             val mixArtists = tracks.map {
@@ -449,7 +456,7 @@ internal object MusicCurator {
 
         // ---- Home: Because you listened to…
         val because = recentSeeds.mapNotNull { seed ->
-            val items = pick(radioOf(seed), 12, 2, used) { it.videoId in taste.heard }
+            val items = pick(radioOf(seed), 12, 2, used) { taste.knows(it) }
             if (items.size < 4) {
                 null
             } else {
@@ -466,7 +473,7 @@ internal object MusicCurator {
         val allRadio = radios.values.flatten()
         val consensus = allRadio.groupingBy(::artistKey).eachCount()
         val discoverPool = allRadio
-            .filter { it.videoId !in taste.heard && it.videoId !in taste.liked }
+            .filter { !taste.knows(it) && it.videoId !in taste.liked }
             .filter { (taste.weightOf[artistKey(it)] ?: 0.0) < 1.5 }
             .distinctBy { it.videoId }
             .shuffled(weekRandom)

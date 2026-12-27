@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"Integrációk bezárása"</string>
     <string name="music_integrations_addons_help">"Adj hozzá BitChord-típusú kiegészítőket a katalógusukban való kereséshez."</string>
     <string name="music_integrations_spotify_sign_in_help">"A Spotify saját oldalán jelentkezel be. A Nuvio sosem látja a jelszavad."</string>
-    <string name="music_spotify_adding_liked">"Kedvelt dalok hozzáadása: %1$d / %2$d"</string>
     <string name="music_spotify_synced">"Lejátszási listák: %1$d · Kedvelt dalok: %2$d"</string>
     <string name="music_spotify_both_ways">"Amit a Nuvióban kedvelsz vagy kiveszel a kedveltek közül, a Spotifyon is változik, és fordítva."</string>
     <string name="music_integrations_link_navidrome">"Navidrome összekapcsolása"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"A listát nem sikerült betölteni."</string>
     <string name="music_navidrome_connect_failed">"Nem sikerült csatlakozni."</string>
     <string name="music_youtube_music_busy">"A YouTube Music foglalt; 20 másodperc várakozás."</string>
-    <string name="music_youtube_music_limited">"A YouTube Music átmenetileg korlátozza a kéréseket. Várj pár percet, majd szinkronizálj újra. A már hozzáadott számok megmaradnak."</string>
     <string name="music_optional">"nem kötelező"</string>
     <string name="music_err_addon_manifest">A kiegészítő manifestjét nem sikerült beolvasni.</string>
     <string name="music_err_addon_url">Ez nem érvényes kiegészítő-URL.</string>

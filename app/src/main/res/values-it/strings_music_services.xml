@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"Le tue playlist e i brani che ti piacciono di Spotify, direttamente in Musica."</string>
     <string name="music_integrations_spotify_account">il tuo account Spotify</string>
     <string name="music_integrations_spotify_sign_in_help">"Accedi sulla pagina di Spotify. Nuvio non vede mai la tua password."</string>
-    <string name="music_spotify_adding_liked">"Aggiunta dei brani che ti piacciono: %1$d di %2$d"</string>
     <string name="music_spotify_synced">"Playlist: %1$d · Brani che ti piacciono: %2$d"</string>
     <string name="music_spotify_both_ways">"I brani a cui metti o togli il Mi piace in Nuvio cambiano anche su Spotify, e viceversa."</string>
     <string name="music_integrations_relink">"Ricollega"</string>
@@ -18,5 +17,4 @@
     <string name="music_spotify_waiting">"In attesa dell'accesso a Spotify."</string>
     <string name="music_spotify_reading_library">"Leggendo la tua libreria Spotify…"</string>
     <string name="music_youtube_music_busy">"YouTube Music è occupato; in attesa di 20 secondi."</string>
-    <string name="music_youtube_music_limited">"YouTube Music sta limitando temporaneamente le richieste. Attendi qualche minuto, quindi sincronizza nuovamente. I brani già aggiunti sono sicuri."</string>
 </resources>

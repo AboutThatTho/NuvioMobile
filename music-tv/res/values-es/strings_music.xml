@@ -436,7 +436,6 @@
     <string name="music_navidrome_playlist_failed">"No se pudo cargar esa lista de reproducción."</string>
     <string name="music_navidrome_connect_failed">"No se pudo conectar."</string>
     <string name="music_youtube_music_busy">"YouTube Music está ocupado; esperando 20 segundos."</string>
-    <string name="music_youtube_music_limited">"YouTube Music está limitando temporalmente las solicitudes. Espera unos minutos y vuelve a sincronizar. Las pistas ya añadidas están a salvo."</string>
     <string name="music_account_fallback">"Cuenta"</string>
     <string name="music_optional">"opcional"</string>
     <plurals name="music_share_track_count">

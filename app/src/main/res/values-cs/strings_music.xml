@@ -270,7 +270,6 @@
     <string name="music_integrations_close">"Zavřít integrace"</string>
     <string name="music_integrations_addons_help">"Přidejte doplňky typu BitChord a prohledávejte jejich katalogy."</string>
     <string name="music_integrations_spotify_sign_in_help">"Přihlásíš se na vlastní stránce Spotify. Nuvio tvoje heslo nikdy neuvidí."</string>
-    <string name="music_spotify_adding_liked">"Přidávání oblíbených skladeb: %1$d z %2$d"</string>
     <string name="music_spotify_synced">"Playlisty: %1$d · Oblíbené skladby: %2$d"</string>
     <string name="music_spotify_both_ways">"Skladby, které si v Nuviu oblíbíš nebo z oblíbených odebereš, se změní i ve Spotify, a naopak."</string>
     <string name="music_integrations_link_navidrome">"Propojit Navidrome"</string>
@@ -491,7 +490,6 @@
     <string name="music_navidrome_playlist_failed">"Playlist se nepodařilo načíst."</string>
     <string name="music_navidrome_connect_failed">"Nepodařilo se připojit."</string>
     <string name="music_youtube_music_busy">"YouTube Music je vytížený; čeká se 20 sekund."</string>
-    <string name="music_youtube_music_limited">"YouTube Music dočasně omezuje požadavky. Počkejte několik minut a synchronizujte znovu. Už přidané skladby jsou v bezpečí."</string>
     <string name="music_optional">"nepovinné"</string>
     <string name="music_err_addon_manifest">Manifest doplňku se nepodařilo přečíst.</string>
     <string name="music_err_addon_url">To není platná adresa URL doplňku.</string>

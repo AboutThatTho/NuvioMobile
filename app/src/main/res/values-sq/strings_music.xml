@@ -270,7 +270,6 @@
     <string name="music_integrations_close">"Mbyll integrimet"</string>
     <string name="music_integrations_addons_help">"Shto shtesa të tipit BitChord për të kërkuar në katalogët e tyre."</string>
     <string name="music_integrations_spotify_sign_in_help">"Hyn në faqen e vetë Spotify. Nuvio nuk e sheh kurrë fjalëkalimin tënd."</string>
-    <string name="music_spotify_adding_liked">"Po shtohen këngët e pëlqyera: %1$d nga %2$d"</string>
     <string name="music_spotify_synced">"Listat: %1$d · Këngët e pëlqyera: %2$d"</string>
     <string name="music_spotify_both_ways">"Këngët që pëlqen ose heq në Nuvio ndryshojnë edhe në Spotify, dhe anasjelltas."</string>
     <string name="music_integrations_link_navidrome">"Lidh Navidrome"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"Lista nuk u ngarkua dot."</string>
     <string name="music_navidrome_connect_failed">"Nuk u lidh dot."</string>
     <string name="music_youtube_music_busy">"YouTube Music është i zënë; po pritet 20 sekonda."</string>
-    <string name="music_youtube_music_limited">"YouTube Music po kufizon përkohësisht kërkesat. Prit disa minuta, pastaj sinkronizo përsëri. Këngët e shtuara tashmë janë të sigurta."</string>
     <string name="music_optional">"opsionale"</string>
     <string name="music_err_addon_manifest">Manifesti i shtesës nuk u lexua dot.</string>
     <string name="music_err_addon_url">Kjo nuk është një URL shtese e vlefshme.</string>

@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"Uždaryti integracijas"</string>
     <string name="music_integrations_addons_help">"Pridėkite BitChord tipo priedų, kad ieškotumėte jų kataloguose."</string>
     <string name="music_integrations_spotify_sign_in_help">"Prisijungi pačios „Spotify“ puslapyje. „Nuvio“ niekada nemato tavo slaptažodžio."</string>
-    <string name="music_spotify_adding_liked">"Pridedamos mėgstamos dainos: %1$d iš %2$d"</string>
     <string name="music_spotify_synced">"Grojaraščiai: %1$d · Mėgstamos dainos: %2$d"</string>
     <string name="music_spotify_both_ways">"Dainos, kurias „Nuvio“ pamėgsti ar pašalini iš mėgstamų, pasikeičia ir „Spotify“, ir atvirkščiai."</string>
     <string name="music_integrations_link_navidrome">"Susieti Navidrome"</string>
@@ -491,7 +490,6 @@
     <string name="music_navidrome_playlist_failed">"Nepavyko įkelti šio grojaraščio."</string>
     <string name="music_navidrome_connect_failed">"Nepavyko prisijungti."</string>
     <string name="music_youtube_music_busy">"„YouTube Music“ užimta; laukiama 20 sekundžių."</string>
-    <string name="music_youtube_music_limited">"„YouTube Music“ laikinai riboja užklausas. Palaukite kelias minutes ir sinchronizuokite dar kartą. Jau pridėti kūriniai nedings."</string>
     <string name="music_optional">"neprivaloma"</string>
     <string name="music_err_addon_manifest">Nepavyko perskaityti priedo manifesto.</string>
     <string name="music_err_addon_url">Tai netinkamas priedo URL.</string>

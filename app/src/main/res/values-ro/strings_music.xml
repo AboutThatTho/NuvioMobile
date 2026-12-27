@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"Închide integrările"</string>
     <string name="music_integrations_addons_help">"Adaugă add-on-uri de tip BitChord ca să cauți în cataloagele lor."</string>
     <string name="music_integrations_spotify_sign_in_help">"Te conectezi pe pagina Spotify. Nuvio nu îți vede niciodată parola."</string>
-    <string name="music_spotify_adding_liked">"Se adaugă melodiile apreciate: %1$d din %2$d"</string>
     <string name="music_spotify_synced">"Playlisturi: %1$d · Melodii apreciate: %2$d"</string>
     <string name="music_spotify_both_ways">"Melodiile pe care le apreciezi sau nu le mai apreciezi în Nuvio se schimbă și pe Spotify, și invers."</string>
     <string name="music_integrations_link_navidrome">"Asociază Navidrome"</string>
@@ -489,7 +488,6 @@
     <string name="music_navidrome_playlist_failed">"Playlistul nu a putut fi încărcat."</string>
     <string name="music_navidrome_connect_failed">"Conectarea nu a reușit."</string>
     <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
-    <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
     <string name="music_optional">"opțional"</string>
     <string name="music_err_addon_manifest">Manifestul add-on-ului nu a putut fi citit.</string>
     <string name="music_err_addon_url">Acesta nu este un URL de add-on valid.</string>

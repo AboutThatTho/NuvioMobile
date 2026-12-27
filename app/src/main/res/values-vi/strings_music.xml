@@ -272,7 +272,6 @@
     <string name="music_integrations_close">"Đóng phần tích hợp"</string>
     <string name="music_integrations_addons_help">"Thêm tiện ích kiểu BitChord để tìm trong danh mục của chúng."</string>
     <string name="music_integrations_spotify_sign_in_help">"Bạn đăng nhập trên trang của chính Spotify. Nuvio không bao giờ thấy mật khẩu của bạn."</string>
-    <string name="music_spotify_adding_liked">"Đang thêm bài hát đã thích: %1$d trong %2$d"</string>
     <string name="music_spotify_synced">"Playlist: %1$d · Bài hát đã thích: %2$d"</string>
     <string name="music_spotify_both_ways">"Bài hát bạn thích hoặc bỏ thích trong Nuvio cũng thay đổi trên Spotify, và ngược lại."</string>
     <string name="music_integrations_link_navidrome">"Liên kết Navidrome"</string>
@@ -485,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"Không tải được danh sách phát đó."</string>
     <string name="music_navidrome_connect_failed">"Không thể kết nối."</string>
     <string name="music_youtube_music_busy">"YouTube Music đang bận; chờ 20 giây."</string>
-    <string name="music_youtube_music_limited">"YouTube Music đang tạm giới hạn yêu cầu. Hãy đợi vài phút rồi đồng bộ lại. Các bài đã thêm vẫn an toàn."</string>
     <string name="music_optional">"không bắt buộc"</string>
     <string name="music_err_addon_manifest">Không đọc được tệp manifest của tiện ích.</string>
     <string name="music_err_addon_url">Đó không phải URL tiện ích hợp lệ.</string>

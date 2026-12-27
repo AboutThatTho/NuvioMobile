@@ -267,7 +267,6 @@
     <string name="music_integrations_close">"Tutup integrasi"</string>
     <string name="music_integrations_addons_help">"Tambahkan addon bergaya BitChord untuk mencari katalognya."</string>
     <string name="music_integrations_spotify_sign_in_help">"Kamu masuk di halaman Spotify sendiri. Nuvio tidak pernah melihat kata sandimu."</string>
-    <string name="music_spotify_adding_liked">"Menambahkan Lagu yang Disukai: %1$d dari %2$d"</string>
     <string name="music_spotify_synced">"Playlist: %1$d · Lagu yang Disukai: %2$d"</string>
     <string name="music_spotify_both_ways">"Lagu yang kamu sukai atau batal sukai di Nuvio juga berubah di Spotify, dan sebaliknya."</string>
     <string name="music_integrations_link_navidrome">"Tautkan Navidrome"</string>
@@ -485,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"Tidak dapat memuat playlist itu."</string>
     <string name="music_navidrome_connect_failed">"Tidak dapat terhubung."</string>
     <string name="music_youtube_music_busy">"YouTube Music sibuk; menunggu 20 detik."</string>
-    <string name="music_youtube_music_limited">"YouTube Music sementara membatasi permintaan. Tunggu beberapa menit lalu sinkronkan lagi. Lagu yang sudah ditambahkan aman."</string>
     <string name="music_optional">"opsional"</string>
     <string name="music_err_addon_manifest">Manifes addon tidak dapat dibaca.</string>
     <string name="music_err_addon_url">Itu bukan URL addon yang valid.</string>

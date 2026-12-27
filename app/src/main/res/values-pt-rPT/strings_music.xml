@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"Fechar integrações"</string>
     <string name="music_integrations_addons_help">"Adicione extensões do tipo BitChord para pesquisar os respetivos catálogos."</string>
     <string name="music_integrations_spotify_sign_in_help">"Inicias sessão na página do Spotify. O Nuvio nunca vê a tua palavra-passe."</string>
-    <string name="music_spotify_adding_liked">"A adicionar as tuas músicas de que gostas: %1$d de %2$d"</string>
     <string name="music_spotify_synced">"Playlists: %1$d · Músicas de que gostas: %2$d"</string>
     <string name="music_spotify_both_ways">"As músicas de que gostas ou deixas de gostar no Nuvio também mudam no Spotify, e vice-versa."</string>
     <string name="music_integrations_link_navidrome">"Ligar Navidrome"</string>
@@ -489,7 +488,6 @@
     <string name="music_navidrome_playlist_failed">"Não foi possível carregar essa playlist."</string>
     <string name="music_navidrome_connect_failed">"Não foi possível ligar."</string>
     <string name="music_youtube_music_busy">"O YouTube Music está ocupado; a aguardar 20 segundos."</string>
-    <string name="music_youtube_music_limited">"O YouTube Music está a limitar temporariamente os pedidos. Aguarde alguns minutos e sincronize novamente. As faixas já adicionadas estão seguras."</string>
     <string name="music_optional">"opcional"</string>
     <string name="music_err_addon_manifest">Não foi possível ler o manifesto da extensão.</string>
     <string name="music_err_addon_url">Esse não é um URL de extensão válido.</string>

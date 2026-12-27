@@ -59,8 +59,7 @@ internal fun MusicSpotifyCard() {
         val liked = spotify.liked
         when {
             spotify.error != null -> CardLine(spotify.error, MusicPalette.error)
-            spotify.loading && (liked == null || spotify.likedDone >= liked) -> CardLine(stringResource(R.string.music_spotify_reading_library), MusicPalette.accent)
-            spotify.loading -> CardLine(stringResource(R.string.music_spotify_adding_liked, spotify.likedDone, liked ?: 0), MusicPalette.accent)
+            spotify.loading -> CardLine(stringResource(R.string.music_spotify_reading_library), MusicPalette.accent)
             // Liked Songs is one of the pages, but no playlist.
             liked != null -> CardLine(stringResource(R.string.music_spotify_synced, spotify.playlists.size - 1, liked), MusicPalette.accent)
         }

@@ -272,7 +272,6 @@
     <string name="music_integrations_close">"Закрити інтеграції"</string>
     <string name="music_integrations_addons_help">"Додайте адони в стилі BitChord для пошуку в їхніх каталогах."</string>
     <string name="music_integrations_spotify_sign_in_help">"Ви входите на сторінці самого Spotify. Nuvio ніколи не бачить ваш пароль."</string>
-    <string name="music_spotify_adding_liked">"Додаються вподобані пісні: %1$d з %2$d"</string>
     <string name="music_spotify_synced">"Плейлисти: %1$d · Вподобані пісні: %2$d"</string>
     <string name="music_spotify_both_ways">"Пісні, які ви вподобаєте чи приберете в Nuvio, змінюються і в Spotify, і навпаки."</string>
     <string name="music_integrations_link_navidrome">"Під’єднати Navidrome"</string>
@@ -491,7 +490,6 @@
     <string name="music_navidrome_playlist_failed">"Не вдалося завантажити плейлист."</string>
     <string name="music_navidrome_connect_failed">"Не вдалося підключитися."</string>
     <string name="music_youtube_music_busy">"YouTube Music зайнятий; чекаємо 20 секунд."</string>
-    <string name="music_youtube_music_limited">"YouTube Music тимчасово обмежує запити. Зачекайте кілька хвилин і синхронізуйте знову. Додані треки збережені."</string>
     <string name="music_optional">"необов’язково"</string>
     <string name="music_err_addon_manifest">Не вдалося прочитати маніфест адона.</string>
     <string name="music_err_addon_url">Це недійсна URL-адреса адона.</string>

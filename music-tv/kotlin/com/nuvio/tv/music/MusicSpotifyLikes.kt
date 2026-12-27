@@ -1,27 +1,18 @@
 package com.nuvio.tv.music
 
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.model.durationMillis
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
-
-/** YouTube Music couldn't be asked, which is not the same as having no such song. */
-internal class SearchFailed : IllegalStateException()
+import kotlin.math.abs
 
 /** What the last sync left behind, so that the next one can tell what changed on which side. */
 @Serializable
 internal data class SpotifyLikesRecord(
-    /** Liked on both sides: the Spotify track's id and the song's video id. */
+    /** Liked on both sides: the Spotify track's id and the video id its song has here ([toPendingSong]'s until it was found). */
     val links: Map<String, String> = emptyMap(),
-    /** Tracks YouTube Music has no song for. */
-    val missing: Set<String> = emptySet(),
     /** Liked or unliked here, and Spotify wasn't told yet. */
     val waiting: List<Change> = emptyList(),
     /** When we liked a track on Spotify: its list may lag behind for a moment. */
@@ -33,9 +24,9 @@ internal data class SpotifyLikesRecord(
 }
 
 /**
- * Keeps Liked Songs the same here and on Spotify. Songs liked on Spotify are added here, in Spotify's order, and one unliked
- * there goes here too. From the sign-in on, a like or unlike here is passed on to Spotify; songs liked here before that are
- * not. Main thread.
+ * Keeps Liked Songs the same here and on Spotify. Songs liked on Spotify are added here, in Spotify's order and as Spotify
+ * names them (their YouTube Music songs are found when they play), and one unliked there goes here too. From the sign-in
+ * on, a like or unlike here is passed on to Spotify; songs liked here before that are not. Main thread.
  */
 internal class MusicSpotifyLikes(
     private val spotify: Remote,
@@ -54,13 +45,9 @@ internal class MusicSpotifyLikes(
         suspend fun setLiked(tracks: List<String>, liked: Boolean)
     }
 
-    /** Finds YouTube Music songs ([MusicSpotifyMatcher]). */
-    interface Finder {
-        val pauseMs: Long
+    /** The YouTube Music songs found before ([MusicSpotifyMatcher]), by Spotify id. */
+    fun interface Finder {
         suspend fun remembered(tracks: List<SpotifyTrack>): Map<String, Song>
-        /** Null when there is none; [SearchFailed] when it couldn't be looked for. */
-        suspend fun look(track: SpotifyTrack): Song?
-        suspend fun save()
     }
 
     /** Liked Songs here. */
@@ -71,12 +58,14 @@ internal class MusicSpotifyLikes(
     var record = record
         private set
     private val working = Mutex()
+    /** Songs found while a change of theirs may be on its way: from the pending video id. */
+    private val renamed = HashMap<String, Song>()
 
     /** Notes a like or unlike made here; [send] passes it on. */
     suspend fun changed(song: Song, liked: Boolean) {
         val (before, others) = record.waiting.partition { it.song.videoId == song.videoId }
         val undone = before.firstOrNull { liked && !it.liked } // Spotify never heard of the unlike.
-        val tracks = if (liked) emptyList() else tracksOf(song.videoId)
+        val tracks = if (liked) listOfNotNull(song.pendingSpotifyId) else tracksOf(song.videoId)
         val change = SpotifyLikesRecord.Change(song.toStored(), liked, tracks).takeIf { undone == null && (liked || tracks.isNotEmpty()) }
         record = record.copy(
             links = record.links - tracks.toSet() + undone?.tracks.orEmpty().associateWith { song.videoId },
@@ -85,19 +74,38 @@ internal class MusicSpotifyLikes(
         save(record)
     }
 
+    /** [track]'s YouTube Music song was found, and is in the library in its place now. */
+    suspend fun found(track: String, song: Song) {
+        val pending = pendingId(track)
+        renamed[pending] = song
+        val next = record.copy(
+            links = if (record.links[track] == pending) record.links + (track to song.videoId) else record.links,
+            waiting = record.waiting.map { it.now() }
+        )
+        if (next == record) return
+        record = next
+        save(record)
+    }
+
+    private fun SpotifyLikesRecord.Change.now() = renamed[song.videoId]?.let { copy(song = it.toStored()) } ?: this
+
     /** Tells Spotify what changed here. What fails is kept for the next time. */
     suspend fun send() = working.withLock { sendWaiting() }
 
     private suspend fun sendWaiting() {
         while (true) {
-            val change = record.waiting.firstOrNull() ?: return
-            val id = change.song.videoId
+            val sent = record.waiting.firstOrNull() ?: return
             val tracks = when {
-                change.tracks.isNotEmpty() -> change.tracks
-                tracksOf(id).isNotEmpty() -> emptyList()
-                else -> listOfNotNull(spotify.find(change.song.toSong()))
+                sent.tracks.isNotEmpty() -> sent.tracks
+                tracksOf(sent.song.videoId).isNotEmpty() -> emptyList()
+                else -> listOfNotNull(spotify.find(sent.song.toSong()))
             }
-            if (tracks.isNotEmpty()) spotify.setLiked(tracks, change.liked)
+            if (tracks.isNotEmpty()) spotify.setLiked(tracks, sent.liked)
+            val change = sent.now()
+            val id = change.song.videoId
+            // The song may be here already as Spotify named it: once is enough.
+            val twice = if (change.liked && change in record.waiting) tracks.mapNotNullTo(HashSet()) { record.links[it] } - id else emptySet()
+            if (twice.isNotEmpty()) library.change { liked -> liked.filterNot { it.videoId in twice && it.toSong().isUnmatchedSpotify } }
             record = when {
                 change in record.waiting -> record.copy(
                     waiting = record.waiting - change,
@@ -112,51 +120,16 @@ internal class MusicSpotifyLikes(
         }
     }
 
-    /** Brings both sides together. [again]: also looks for the songs that weren't found before. [onProgress]: how many of how many are done. */
-    suspend fun sync(again: Boolean, onProgress: (Int, Int) -> Unit) = working.withLock {
+    /** Brings both sides together; answers how many songs are liked on Spotify. */
+    suspend fun sync(): Int = working.withLock {
         sendWaiting()
-        if (again) record = record.copy(missing = emptySet())
         val tracks = spotify.liked()
-        val ids = tracks.mapTo(LinkedHashSet()) { it.id }
-        dropUnliked(ids)
+        dropUnliked(tracks.mapTo(HashSet()) { it.id })
+        val known = finder.remembered(tracks.filter { it.id !in record.links })
         val unliking = record.waiting.flatMapTo(HashSet()) { it.tracks }
-        val new = tracks.filter { it.id !in record.links && it.id !in record.missing && it.id !in unliking }.distinctBy { it.id }
-        val known = finder.remembered(new)
-        add(tracks, known)
-        val wanted = new.filter { it.id !in known }
-        var done = tracks.size - wanted.size
-        onProgress(done, tracks.size)
-
-        val found = LinkedHashMap<String, Song>()
-        var step = FIRST_STEP
-        var failures = 0
-        try {
-            for (group in wanted.chunked(MusicSpotifyMatcher.AT_ONCE)) {
-                val answers = coroutineScope { group.map { async { it to runCatchingSearch { finder.look(it) } } }.awaitAll() }
-                val answered = answers.mapNotNull { (track, answer) -> answer?.let { track to it.song } }
-                answered.forEach { (track, song) -> if (song != null) found[track.id] = song }
-                record = record.copy(missing = record.missing + answered.filter { it.second == null }.map { it.first.id })
-                done += group.size
-                onProgress(done, tracks.size)
-                // Nothing got an answer, time after time: YouTube wants a rest.
-                failures = if (answered.isEmpty()) failures + 1 else 0
-                if (failures >= GIVE_UP_AFTER) throw SearchFailed()
-                // Ever larger portions: every change to Liked Songs has Home and Discover work out their rows again.
-                if (found.size >= step) {
-                    add(tracks, found)
-                    found.clear()
-                    step *= 2
-                }
-                delay(finder.pauseMs)
-            }
-        } finally {
-            add(tracks, found)
-        }
+        add(tracks, tracks.filter { it.id !in record.links && it.id !in unliking }.distinctBy { it.id }, known)
+        tracks.size
     }
-
-    private class Answer(val song: Song?)
-
-    private suspend fun runCatchingSearch(look: suspend () -> Song?): Answer? = try { Answer(look()) } catch (_: SearchFailed) { null }
 
     /** Takes out what was liked on both sides and no longer is on Spotify, whose list is [ids]. */
     private suspend fun dropUnliked(ids: Set<String>) {
@@ -166,28 +139,40 @@ internal class MusicSpotifyLikes(
         val left = record.links - gone
         val songs = gone.mapNotNullTo(HashSet()) { record.links[it] } - left.values.toSet()
         if (songs.isNotEmpty()) library.change { liked -> liked.filterNot { it.videoId in songs } }
-        record = record.copy(links = left, missing = record.missing intersect ids, likedAt = recent)
+        record = record.copy(links = left, likedAt = recent)
         save(record)
     }
 
-    /** Puts [found] (by track) in Liked Songs, each where Spotify has it among [tracks]. Not cancelled halfway. */
-    private suspend fun add(tracks: List<SpotifyTrack>, found: Map<String, Song>) {
-        if (found.isNotEmpty()) {
-            val links = record.links + found.mapValues { it.value.videoId }
-            library.change { liked -> likedInOrder(liked, tracks.mapNotNull { links[it.id] }, found.values.map { it.toStored() }) }
-            record = record.copy(links = links)
+    /** Puts [new] in Liked Songs, each where Spotify has it among [tracks]: as the song found for it before, or as Spotify names it. */
+    private suspend fun add(tracks: List<SpotifyTrack>, new: List<SpotifyTrack>, known: Map<String, Song>) {
+        if (new.isEmpty()) return
+        val links = HashMap(record.links)
+        library.change { liked ->
+            // One liked here by hand is taken for Spotify's, not put beside it.
+            val linked = record.links.values.toHashSet()
+            val own = liked.filter { it.videoId !in linked }.associateByTo(HashMap()) { MusicMatchKeys.song(it.title, it.artist) }
+            val songs = new.map { track ->
+                val pending = track.toPendingSong()
+                val mine = if (own.isEmpty()) null else own[MusicMatchKeys.song(track.title, track.artist)]?.toSong()?.takeIf { sameLength(it, pending) }
+                val song = (known[track.id] ?: mine ?: pending).toStored()
+                links[track.id] = song.videoId
+                song
+            }
+            likedInOrder(liked, tracks.mapNotNull { links[it.id] }, songs)
         }
-        withContext(NonCancellable) {
-            save(record)
-            finder.save()
-        }
+        record = record.copy(links = links)
+        save(record)
+    }
+
+    private fun sameLength(a: Song, b: Song): Boolean {
+        val lengths = listOf(a.durationMillis(), b.durationMillis())
+        return 0L in lengths || abs(lengths[0] - lengths[1]) <= SAME_LENGTH_MS
     }
 
     private fun tracksOf(videoId: String) = record.links.filterValues { it == videoId }.keys.toList()
 
     private companion object {
-        const val FIRST_STEP = 20
-        const val GIVE_UP_AFTER = 3
+        const val SAME_LENGTH_MS = 5_000L
         const val LAG_MS = 10 * 60_000L
     }
 }

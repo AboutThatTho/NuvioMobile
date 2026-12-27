@@ -30,7 +30,9 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
   `MusicSpotifyLikes.kt` also keeps Liked Songs the same on both sides: Spotify's are added here, and a like or unlike here goes
   to Spotify (songs liked before the sign-in don't). It never unlikes after an incomplete or empty list. `spotifyweb/`
   is from BitChord Desktop Revived: an unseen WebView reads the web player's own token (never sign one ourselves, Spotify
-  refuses those). `MusicSpotifyMatcher` finds each song on YouTube Music and remembers it; until then a row's id is `sp:` or
-  `sp-miss:`, which nothing may play, like or download;
+  refuses those). The library shows straight from Spotify: a song's id is `sp:`
+  and its Spotify id until it is needed, and it is queued, liked and saved under that. Before asking YouTube about a song, call
+  `MusicSpotifyStore.matched`: it finds the YouTube Music song, remembers it and puts it in the library and the queue. The
+  player does so for the song that plays and the next one. Never do it for a whole list: YouTube refuses that many searches;
   Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.
   ListenBrainz (`MusicListenBrainz*.kt`): sent beside Last.fm by `MusicScrobbler.kt`, also to a server that speaks its language.

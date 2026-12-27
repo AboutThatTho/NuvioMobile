@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"Je Spotify-afspeellijsten en nummers die je leuk vindt, direct in Muziek."</string>
     <string name="music_integrations_spotify_account">je Spotify-account</string>
     <string name="music_integrations_spotify_sign_in_help">"Je logt in op de pagina van Spotify zelf. Nuvio ziet je wachtwoord nooit."</string>
-    <string name="music_spotify_adding_liked">"Je gelikete nummers worden toegevoegd: %1$d van %2$d"</string>
     <string name="music_spotify_synced">"Playlists: %1$d · Gelikete nummers: %2$d"</string>
     <string name="music_spotify_both_ways">"Nummers die je in Nuvio liket of niet meer liket, veranderen ook op Spotify, en andersom."</string>
     <string name="music_integrations_relink">"Opnieuw koppelen"</string>
@@ -18,5 +17,4 @@
     <string name="music_spotify_waiting">"Wachten op aanmelding bij Spotify."</string>
     <string name="music_spotify_reading_library">"Je Spotify-bibliotheek lezen…"</string>
     <string name="music_youtube_music_busy">"YouTube Music is bezet; wacht 20 seconden."</string>
-    <string name="music_youtube_music_limited">"YouTube Music beperkt tijdelijk de verzoeken. Wacht een paar minuten en synchroniseer opnieuw. De reeds toegevoegde nummers zijn veilig."</string>
 </resources>

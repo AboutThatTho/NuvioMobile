@@ -266,7 +266,6 @@
     <string name="music_integrations_close">"Затваряне на интеграциите"</string>
     <string name="music_integrations_addons_help">"Добавете добавки от типа на BitChord, за да търсите в каталозите им."</string>
     <string name="music_integrations_spotify_sign_in_help">"Влизаш през страницата на Spotify. Nuvio никога не вижда паролата ти."</string>
-    <string name="music_spotify_adding_liked">"Добавяне на харесаните песни: %1$d от %2$d"</string>
     <string name="music_spotify_synced">"Плейлисти: %1$d · Харесани песни: %2$d"</string>
     <string name="music_spotify_both_ways">"Песните, които харесаш или премахнеш от харесаните в Nuvio, се променят и в Spotify, и обратното."</string>
     <string name="music_integrations_link_navidrome">"Свързване на Navidrome"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"Плейлистът не можа да се зареди."</string>
     <string name="music_navidrome_connect_failed">"Неуспешно свързване."</string>
     <string name="music_youtube_music_busy">"YouTube Music е зает; изчакване 20 секунди."</string>
-    <string name="music_youtube_music_limited">"YouTube Music временно ограничава заявките. Изчакайте няколко минути и синхронизирайте отново. Вече добавените песни са запазени."</string>
     <string name="music_optional">"по избор"</string>
     <string name="music_err_addon_manifest">Манифестът на добавката не можа да бъде прочетен.</string>
     <string name="music_err_addon_url">Това не е валиден URL адрес на добавка.</string>

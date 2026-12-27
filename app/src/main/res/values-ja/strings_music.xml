@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"連携を閉じる"</string>
     <string name="music_integrations_addons_help">"BitChord形式のアドオンを追加して、そのカタログを検索します。"</string>
     <string name="music_integrations_spotify_sign_in_help">"Spotifyのページでサインインします。Nuvioがパスワードを見ることはありません。"</string>
-    <string name="music_spotify_adding_liked">"お気に入りの曲を追加中: %1$d / %2$d"</string>
     <string name="music_spotify_synced">"プレイリスト: %1$d · お気に入りの曲: %2$d"</string>
     <string name="music_spotify_both_ways">"Nuvioでお気に入りに追加または解除した曲はSpotifyにも反映され、その逆も同じです。"</string>
     <string name="music_integrations_link_navidrome">"Navidromeを連携"</string>
@@ -485,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"そのプレイリストを読み込めませんでした。"</string>
     <string name="music_navidrome_connect_failed">"接続できませんでした。"</string>
     <string name="music_youtube_music_busy">"YouTube Music が混雑しています。20秒待っています。"</string>
-    <string name="music_youtube_music_limited">"YouTube Music が一時的にリクエストを制限しています。数分待ってからもう一度同期してください。追加済みの曲は保持されます。"</string>
     <string name="music_optional">"任意"</string>
     <string name="music_err_addon_manifest">アドオンのマニフェストを読み込めませんでした。</string>
     <string name="music_err_addon_url">有効なアドオンのURLではありません。</string>

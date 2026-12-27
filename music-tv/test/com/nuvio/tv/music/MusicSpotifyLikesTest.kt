@@ -8,15 +8,13 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Liked Songs, kept the same here and on Spotify. Track "t1" is song "v1", and so on. */
+/** Liked Songs, kept the same here and on Spotify. Track "t1" is song "v1", and "sp:t1" until that is found. */
 class MusicSpotifyLikesTest {
     private var onSpotify = listOf<String>()
     private var here = listOf<StoredSong>()
     private var clock = 1_000_000L
     private var offline = false
-    private val noSong = HashSet<String>()
-    private var searchFails = false
-    private val searched = ArrayList<String>()
+    private val known = HashSet<String>()
     private var saved = SpotifyLikesRecord()
 
     private fun song(id: String) = Song(id, "Song $id", "Artist", "")
@@ -34,38 +32,89 @@ class MusicSpotifyLikesTest {
             onSpotify = if (liked) tracks + (onSpotify - tracks.toSet()) else onSpotify - tracks.toSet()
         }
     }
-    private val finder = object : MusicSpotifyLikes.Finder {
-        override val pauseMs = 0L
-        override suspend fun remembered(tracks: List<SpotifyTrack>) = emptyMap<String, Song>()
-        override suspend fun look(track: SpotifyTrack): Song? {
-            searched += track.id
-            if (searchFails) throw SearchFailed()
-            return if (track.id in noSong) null else song(track.id.replace('t', 'v'))
-        }
-        override suspend fun save() = Unit
-    }
+    private val finder = MusicSpotifyLikes.Finder { tracks -> tracks.filter { it.id in known }.associate { it.id to song(it.id.replace('t', 'v')) } }
     private val likes by lazy { MusicSpotifyLikes(remote, finder, { change -> here = change(here) }, saved, { clock }) { saved = it } }
-    private fun sync(again: Boolean = false) = runBlocking { likes.sync(again) { _, _ -> } }
+    private fun sync() = runBlocking { likes.sync() }
+    private fun found(track: String) = runBlocking {
+        val match = song(track.replace('t', 'v'))
+        here = here.map { if (it.videoId == "sp:$track") match.toStored() else it }
+        likes.found(track, match)
+    }
     private fun later() { clock += 60 * 60_000L }
 
     @Test
-    fun `Spotify's likes come in, in its order, and what was liked here stays`() {
-        onSpotify = (1..50).map { "t$it" }
+    fun `Spotify's likes come in at once, in its order, and what was liked here stays`() {
+        onSpotify = (1..500).map { "t$it" }
+        known += "t2"
         like("own")
-        var last = 0 to 0
-        runBlocking { likes.sync(false) { done, of -> last = done to of } }
-        assertEquals((1..50).map { "v$it" } + "own", ids)
-        assertEquals(50 to 50, last)
-        assertEquals("Songs liked before the sign-in stay off Spotify", 50, onSpotify.size)
-        onSpotify = listOf("t99") + onSpotify
-        searched.clear()
+        assertEquals(500, sync())
+        assertEquals(listOf("sp:t1", "v2", "sp:t3"), ids.take(3))
+        assertEquals("own", ids.last())
+        assertEquals("Songs liked before the sign-in stay off Spotify", 500, onSpotify.size)
+        onSpotify = listOf("t999") + onSpotify
         sync()
-        assertEquals("v99", ids.first())
-        assertEquals("Only the new one is looked for", listOf("t99"), searched)
+        assertEquals("sp:t999", ids.first())
+        assertEquals(502, ids.size)
+    }
+
+    @Test
+    fun `a song liked here by hand isn't put beside Spotify's`() {
+        here = listOf(song("mine").copy(title = "Song t1").toStored())
+        onSpotify = listOf("t1")
+        sync()
+        assertEquals(listOf("mine"), ids)
+        onSpotify = listOf("t5")
+        sync()
+        assertEquals(listOf("sp:t5"), ids)
+    }
+
+    @Test
+    fun `a song found when it played is still the same like`() {
+        onSpotify = listOf("t1", "t2", "t3")
+        sync()
+        found("t1")
+        found("t2")
+        sync()
+        assertEquals(listOf("v1", "v2", "sp:t3"), ids)
+        onSpotify = listOf("t2", "t3")
+        sync()
+        assertEquals(listOf("v2", "sp:t3"), ids)
+        here = here.drop(1)
+        runBlocking { likes.changed(song("v2"), false); likes.send() }
+        assertEquals(listOf("t3"), onSpotify)
+    }
+
+    @Test
+    fun `a Spotify song is liked and unliked without its YouTube Music one`() {
+        sync()
+        like("sp:t7")
+        runBlocking { likes.changed(song("sp:t7"), true) }
+        found("t7")
+        runBlocking { likes.send() }
+        assertEquals(listOf("t7"), onSpotify)
+        assertEquals("v7", saved.links["t7"])
+        onSpotify = listOf("t8") + onSpotify
+        sync()
+        here = here.drop(1)
+        runBlocking { likes.changed(song("sp:t8"), false); likes.send() }
+        assertEquals(listOf("t7"), onSpotify)
+        assertEquals(listOf("v7"), ids)
+    }
+
+    @Test
+    fun `liking a song that is here as Spotify's keeps it once`() {
+        onSpotify = listOf("t1")
+        sync()
+        like("v1")
+        runBlocking { likes.changed(song("v1"), true); likes.send() }
+        assertEquals(listOf("v1"), ids)
+        sync()
+        assertEquals(listOf("v1"), ids)
     }
 
     @Test
     fun `an unlike on Spotify is one here, and an empty or failed list is none`() {
+        known += listOf("t1", "t2")
         onSpotify = listOf("t1", "t2")
         like("own")
         sync()
@@ -83,6 +132,7 @@ class MusicSpotifyLikesTest {
 
     @Test
     fun `a like and an unlike here go to Spotify`() {
+        known += listOf("t1", "t2")
         onSpotify = listOf("t1")
         sync()
         like("v2")
@@ -97,6 +147,7 @@ class MusicSpotifyLikesTest {
 
     @Test
     fun `what is changed offline is passed on at the next sync, before anything is read`() {
+        known += listOf("t1", "t2")
         onSpotify = listOf("t1")
         sync()
         offline = true
@@ -114,6 +165,7 @@ class MusicSpotifyLikesTest {
 
     @Test
     fun `an unlike taken back before Spotify heard of it changes nothing there`() {
+        known += listOf("t1", "t2")
         onSpotify = listOf("t1")
         sync()
         runBlocking { likes.changed(song("v1"), false); likes.changed(song("v1"), true); likes.send() }
@@ -125,6 +177,7 @@ class MusicSpotifyLikesTest {
 
     @Test
     fun `a song just liked here stays while Spotify's list lags behind`() {
+        known += listOf("t1", "t2")
         onSpotify = listOf("t1")
         sync()
         like("v2")
@@ -135,29 +188,5 @@ class MusicSpotifyLikesTest {
         later()
         sync()
         assertEquals("Long after, it was unliked there", listOf("v1"), ids)
-    }
-
-    @Test
-    fun `a song YouTube Music doesn't have is looked for again only when asked`() {
-        onSpotify = listOf("t1", "t2")
-        noSong += "t1"
-        sync()
-        searched.clear()
-        sync()
-        assertTrue(searched.isEmpty())
-        noSong.clear()
-        sync(again = true)
-        assertEquals(listOf("v1", "v2"), ids)
-    }
-
-    @Test
-    fun `it gives up when YouTube Music answers nothing, and goes on the next time`() {
-        onSpotify = (1..100).map { "t$it" }
-        searchFails = true
-        assertThrows(SearchFailed::class.java) { sync() }
-        assertTrue("${searched.size} searches", searched.size < 50)
-        searchFails = false
-        sync()
-        assertEquals(100, here.size)
     }
 }

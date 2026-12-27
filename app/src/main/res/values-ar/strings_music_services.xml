@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"قوائم تشغيل Spotify والأغاني التي أعجبتك، مباشرةً في الموسيقى."</string>
     <string name="music_integrations_spotify_account">حساب Spotify الخاص بك</string>
     <string name="music_integrations_spotify_sign_in_help">"تسجّل الدخول في صفحة Spotify نفسها. لا يرى Nuvio كلمة مرورك أبدًا."</string>
-    <string name="music_spotify_adding_liked">"جارٍ إضافة أغانيك المفضلة: %1$d من %2$d"</string>
     <string name="music_spotify_synced">"قوائم التشغيل: %1$d · الأغاني المفضلة: %2$d"</string>
     <string name="music_spotify_both_ways">"الأغاني التي تعجبك أو تلغي إعجابك بها في Nuvio تتغيّر في Spotify أيضًا، والعكس صحيح."</string>
     <string name="music_integrations_relink">"إعادة الربط"</string>
@@ -18,5 +17,4 @@
     <string name="music_spotify_waiting">"في انتظار تسجيل الدخول إلى Spotify."</string>
     <string name="music_spotify_reading_library">"قراءة مكتبة Spotify الخاصة بك..."</string>
     <string name="music_youtube_music_busy">"YouTube Music مشغول؛ انتظر 20 ثانية."</string>
-    <string name="music_youtube_music_limited">"يقوم YouTube Music بتقييد الطلبات مؤقتًا. انتظر بضع دقائق، ثم قم بالمزامنة مرة أخرى. المقاطع الصوتية التي تمت إضافتها بالفعل آمنة."</string>
 </resources>

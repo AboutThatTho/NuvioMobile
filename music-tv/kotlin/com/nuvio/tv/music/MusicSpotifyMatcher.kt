@@ -17,19 +17,17 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 
+/** YouTube Music couldn't be asked, which is not the same as having no such song. [tooMuch]: it refuses, being asked too much. */
+internal class SearchFailed(val tooMuch: Boolean) : IllegalStateException()
+
 /**
- * Finds the YouTube Music song for a Spotify track, and remembers it, so a playlist opened again needs no searches.
- * Slows down when YouTube says it is asked too much.
+ * Finds the YouTube Music song for one Spotify track, and remembers it, so it is looked for only once. Never go through a
+ * whole list with it: YouTube Music refuses that many searches.
  */
-internal class MusicSpotifyMatcher(private val library: MusicRuntime, private val context: Context) : MusicSpotifyPage.Finder, MusicSpotifyLikes.Finder {
+internal class MusicSpotifyMatcher(private val library: MusicRuntime, private val context: Context) : MusicSpotifyLikes.Finder {
     private val json = Json { ignoreUnknownKeys = true }
     private val fileLock = Mutex()
     private var known: MutableMap<String, StoredSong>? = null
-    private var changed = false
-
-    /** Longer after YouTube pushed back, then shorter again. */
-    @Volatile override var pauseMs = SHORTEST_PAUSE_MS
-        private set
 
     override suspend fun remembered(tracks: List<SpotifyTrack>): Map<String, Song> = withContext(Dispatchers.IO) {
         fileLock.withLock { load().let { known -> tracks.mapNotNull { t -> known[t.id]?.let { t.id to it.toSong() } }.toMap() } }
@@ -40,10 +38,11 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         fileLock.withLock { load().entries.firstOrNull { it.value.videoId == videoId }?.key }
     }
 
-    override suspend fun find(track: SpotifyTrack): Song? = try { look(track) } catch (_: SearchFailed) { null }
+    /** Every song found so far, by Spotify id. */
+    suspend fun all(): Map<String, Song> = withContext(Dispatchers.IO) { fileLock.withLock { load().mapValues { it.value.toSong() } } }
 
     /** The song for [track], or null when YouTube Music has none; fails with [SearchFailed] when it couldn't be asked. */
-    override suspend fun look(track: SpotifyTrack): Song? {
+    suspend fun look(track: SpotifyTrack): Song? {
         val target = TrackMatcher.Target(track.title, track.artist, track.durationMs.takeIf { it > 0 }?.div(1000), track.album)
         val query = TrackMatcher.queries(target).firstOrNull()?.takeIf { it.isNotBlank() } ?: "${track.title} ${track.artist}".trim()
         val found = search(query)
@@ -56,37 +55,31 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
             albumName = track.album ?: match.albumName
         )
         if (track.id.isNotBlank()) withContext(Dispatchers.IO) {
-            fileLock.withLock { load()[track.id] = song.toStored(); changed = true }
+            fileLock.withLock {
+                val songs = load()
+                songs[track.id] = song.toStored()
+                if (!library.removed) runCatching { file().writeText(json.encodeToString<Map<String, StoredSong>>(songs)) }
+            }
         }
         return song
     }
 
     private suspend fun search(query: String): List<Song> {
         repeat(2) { attempt ->
-            val answer = withTimeoutOrNull(SEARCH_TIMEOUT_MS) { YtMusicRepository.search(query, SearchFilter.SONGS) } ?: throw SearchFailed()
+            val answer = withTimeoutOrNull(SEARCH_TIMEOUT_MS) { YtMusicRepository.search(query, SearchFilter.SONGS) } ?: throw SearchFailed(false)
             answer.getOrNull()?.let { rows ->
-                pauseMs = (pauseMs * 9 / 10).coerceAtLeast(SHORTEST_PAUSE_MS)
                 return rows.mapNotNull { (it as? SearchResult.TopTrack)?.song ?: (it as? SearchResult.Track)?.song }.filter { it.videoId.isNotBlank() }
             }
-            if (attempt > 0 || !isTooMuch(answer.exceptionOrNull())) throw SearchFailed()
-            pauseMs = (pauseMs * 2).coerceAtMost(LONGEST_PAUSE_MS)
+            val tooMuch = isTooMuch(answer.exceptionOrNull())
+            if (attempt > 0 || !tooMuch) throw SearchFailed(tooMuch)
             delay(TOO_MUCH_WAIT_MS)
         }
-        throw SearchFailed()
+        throw SearchFailed(true)
     }
 
     private fun isTooMuch(error: Throwable?): Boolean {
         val message = error?.message.orEmpty().lowercase()
         return listOf("403", "429", "automated queries", "unusual traffic", "too many requests", "rate limit", "<html").any { it in message }
-    }
-
-    override suspend fun save() = withContext(Dispatchers.IO) {
-        fileLock.withLock {
-            val songs = known
-            if (!changed || songs == null || library.removed) return@withLock
-            runCatching { file().writeText(json.encodeToString<Map<String, StoredSong>>(songs)) }
-            changed = false
-        }
     }
 
     private fun load(): MutableMap<String, StoredSong> = known ?: (
@@ -95,12 +88,8 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
 
     private fun file() = File(context.filesDir, library.name("music_spotify_songs.json"))
 
-    companion object {
-        /** How many searches run at once. */
-        const val AT_ONCE = 4
-        private const val SHORTEST_PAUSE_MS = 200L
-        private const val LONGEST_PAUSE_MS = 4_000L
-        private const val SEARCH_TIMEOUT_MS = 8_000L
-        private const val TOO_MUCH_WAIT_MS = 20_000L
+    private companion object {
+        const val SEARCH_TIMEOUT_MS = 8_000L
+        const val TOO_MUCH_WAIT_MS = 4_000L
     }
 }

@@ -468,7 +468,7 @@ internal fun MusicTrackRow(
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
     var menu by remember { mutableStateOf(false) }
-    val openMenu = { if (!song.isUnmatchedSpotify) menu = true }
+    val openMenu = { menu = true }
     val holdScope = androidx.compose.runtime.rememberCoroutineScope()
     val hold = remember { MusicHold() }
     Row(

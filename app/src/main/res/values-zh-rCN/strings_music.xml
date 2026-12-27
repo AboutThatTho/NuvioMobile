@@ -271,7 +271,6 @@
     <string name="music_integrations_close">"关闭集成"</string>
     <string name="music_integrations_addons_help">"添加 BitChord 类扩展以搜索其曲库。"</string>
     <string name="music_integrations_spotify_sign_in_help">"你在 Spotify 自己的页面上登录。Nuvio 绝不会看到你的密码。"</string>
-    <string name="music_spotify_adding_liked">"正在添加已点赞的歌曲：%1$d / %2$d"</string>
     <string name="music_spotify_synced">"歌单：%1$d · 已点赞的歌曲：%2$d"</string>
     <string name="music_spotify_both_ways">"你在 Nuvio 中点赞或取消点赞的歌曲也会在 Spotify 中更改，反之亦然。"</string>
     <string name="music_integrations_link_navidrome">"关联 Navidrome"</string>
@@ -485,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"无法加载该播放列表。"</string>
     <string name="music_navidrome_connect_failed">"无法连接。"</string>
     <string name="music_youtube_music_busy">"YouTube Music 繁忙；等待 20 秒。"</string>
-    <string name="music_youtube_music_limited">"YouTube Music 暂时限制了请求。请等几分钟后再次同步。已添加的曲目不受影响。"</string>
     <string name="music_optional">"可选"</string>
     <string name="music_err_addon_manifest">无法读取扩展的清单文件。</string>
     <string name="music_err_addon_url">这不是有效的扩展网址。</string>

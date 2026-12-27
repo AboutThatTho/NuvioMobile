@@ -274,7 +274,6 @@
     <string name="music_integrations_close">"Zatvori integracije"</string>
     <string name="music_integrations_addons_help">"Dodaj addone u stilu BitChorda za pretragu njihovih kataloga."</string>
     <string name="music_integrations_spotify_sign_in_help">"Prijavljuješ se na Spotifyjevoj stranici. Nuvio nikada ne vidi tvoju lozinku."</string>
-    <string name="music_spotify_adding_liked">"Dodavanje omiljenih pjesama: %1$d od %2$d"</string>
     <string name="music_spotify_synced">"Plejliste: %1$d · Omiljene pjesme: %2$d"</string>
     <string name="music_spotify_both_ways">"Pjesme koje u Nuviju označiš ili ukloniš iz omiljenih mijenjaju se i na Spotifyju, i obrnuto."</string>
     <string name="music_integrations_link_navidrome">"Poveži Navidrome"</string>
@@ -489,7 +488,6 @@
     <string name="music_navidrome_playlist_failed">"Tu plejlistu nije bilo moguće učitati."</string>
     <string name="music_navidrome_connect_failed">"Povezivanje nije uspjelo."</string>
     <string name="music_youtube_music_busy">"YouTube Music je zauzet; čeka se 20 sekundi."</string>
-    <string name="music_youtube_music_limited">"YouTube Music privremeno ograničava zahtjeve. Sačekaj nekoliko minuta pa ponovo sinhronizuj. Već dodane pjesme su sigurne."</string>
     <string name="music_optional">"opcionalno"</string>
     <string name="music_err_addon_manifest">Manifest dodatka nije bilo moguće pročitati.</string>
     <string name="music_err_addon_url">To nije ispravan URL dodatka.</string>

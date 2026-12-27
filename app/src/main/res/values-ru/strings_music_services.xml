@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"Ваши плейлисты и любимые треки Spotify прямо в «Музыке»."</string>
     <string name="music_integrations_spotify_account">ваш аккаунт Spotify</string>
     <string name="music_integrations_spotify_sign_in_help">"Вход выполняется на странице самого Spotify. Nuvio никогда не видит ваш пароль."</string>
-    <string name="music_spotify_adding_liked">"Добавляются любимые треки: %1$d из %2$d"</string>
     <string name="music_spotify_synced">"Плейлисты: %1$d · Любимые треки: %2$d"</string>
     <string name="music_spotify_both_ways">"Треки, которые вы добавляете в любимые или убираете в Nuvio, меняются и в Spotify, и наоборот."</string>
     <string name="music_integrations_relink">"Подключить заново"</string>
@@ -18,5 +17,4 @@
     <string name="music_spotify_waiting">"«Ожидание входа в Spotify»."</string>
     <string name="music_spotify_reading_library">"Чтение вашей библиотеки Spotify…"</string>
     <string name="music_youtube_music_busy">"«YouTube Music занят; ожидание 20 секунд»."</string>
-    <string name="music_youtube_music_limited">"«YouTube Music временно ограничивает запросы. Подождите несколько минут, затем повторите синхронизацию. Уже добавленные треки безопасны»."</string>
 </resources>

@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"Spotify çalma listeleriniz ve beğendiğiniz şarkılar doğrudan Müzik\'te."</string>
     <string name="music_integrations_spotify_account">Spotify hesabınız</string>
     <string name="music_integrations_spotify_sign_in_help">"Spotify'ın kendi sayfasında oturum açarsın. Nuvio şifreni asla görmez."</string>
-    <string name="music_spotify_adding_liked">"Beğenilen şarkılar ekleniyor: %1$d / %2$d"</string>
     <string name="music_spotify_synced">"Çalma listeleri: %1$d · Beğenilen şarkılar: %2$d"</string>
     <string name="music_spotify_both_ways">"Nuvio'da beğendiğin veya beğenmekten vazgeçtiğin şarkılar Spotify'da da değişir, tersi de geçerlidir."</string>
     <string name="music_integrations_relink">"Yeniden bağla"</string>
@@ -18,5 +17,4 @@
     <string name="music_spotify_waiting">"Spotify'da oturum açılması bekleniyor."</string>
     <string name="music_spotify_reading_library">"Spotify kitaplığınız okunuyor…"</string>
     <string name="music_youtube_music_busy">"YouTube Music meşgul; 20 saniye bekliyor."</string>
-    <string name="music_youtube_music_limited">"YouTube Music istekleri geçici olarak sınırlıyor. Birkaç dakika bekleyin, ardından tekrar senkronize edin. Halihazırda eklenmiş olan parçalar güvenlidir."</string>
 </resources>

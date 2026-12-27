@@ -5,7 +5,6 @@
     <string name="music_spotify_about">"Your Spotify playlists and Liked Songs, right in Music."</string>
     <string name="music_integrations_spotify_account">your Spotify account</string>
     <string name="music_integrations_spotify_sign_in_help">"You sign in on Spotify's own page. Nuvio never sees your password."</string>
-    <string name="music_spotify_adding_liked">"Adding your Liked Songs: %1$d of %2$d"</string>
     <string name="music_spotify_synced">"Playlists: %1$d · Liked Songs: %2$d"</string>
     <string name="music_spotify_both_ways">"Songs you like or unlike in Nuvio change on Spotify too, and the other way round."</string>
     <string name="music_integrations_relink">"Re-link"</string>
@@ -19,7 +18,6 @@
     <string name="music_spotify_waiting">"Waiting for Spotify sign-in."</string>
     <string name="music_spotify_reading_library">"Reading your Spotify library…"</string>
     <string name="music_youtube_music_busy">"YouTube Music is busy; waiting 20 seconds."</string>
-    <string name="music_youtube_music_limited">"YouTube Music is temporarily limiting requests. Wait a few minutes, then sync again. The tracks already added are safe."</string>
     <string name="music_gemini_title">"Gemini suggestions"</string>
     <string name="music_gemini_subtitle">"Use your own Gemini key for album and track suggestions. Gemini never chooses the playback source."</string>
     <string name="music_gemini_key">"Gemini API key"</string>

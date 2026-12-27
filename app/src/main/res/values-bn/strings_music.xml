@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"ইন্টিগ্রেশন বন্ধ করুন"</string>
     <string name="music_integrations_addons_help">"BitChord ধরনের অ্যাডন যোগ করে তাদের ক্যাটালগ সার্চ করুন।"</string>
     <string name="music_integrations_spotify_sign_in_help">"আপনি Spotify-এর নিজস্ব পৃষ্ঠায় সাইন ইন করেন। Nuvio কখনও আপনার পাসওয়ার্ড দেখে না।"</string>
-    <string name="music_spotify_adding_liked">"আপনার পছন্দের গান যোগ হচ্ছে: %2$d-এর মধ্যে %1$d"</string>
     <string name="music_spotify_synced">"প্লেলিস্ট: %1$d · পছন্দের গান: %2$d"</string>
     <string name="music_spotify_both_ways">"Nuvio-তে কোনো গান পছন্দ করলে বা পছন্দ তুলে নিলে Spotify-তেও বদলায়, উল্টোটাও হয়।"</string>
     <string name="music_integrations_link_navidrome">"Navidrome লিংক করুন"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"প্লেলিস্টটি লোড করা যায়নি।"</string>
     <string name="music_navidrome_connect_failed">"সংযোগ করা যায়নি।"</string>
     <string name="music_youtube_music_busy">"YouTube Music ব্যস্ত; 20 সেকেন্ড অপেক্ষা।"</string>
-    <string name="music_youtube_music_limited">"YouTube Music সাময়িকভাবে অনুরোধ সীমিত করছে। কয়েক মিনিট পর আবার সিঙ্ক করুন। যোগ করা ট্র্যাকগুলো নিরাপদ।"</string>
     <string name="music_optional">"ঐচ্ছিক"</string>
     <string name="music_err_addon_manifest">অ্যাডনের ম্যানিফেস্ট পড়া যায়নি।</string>
     <string name="music_err_addon_url">এটি অ্যাডনের বৈধ URL নয়।</string>

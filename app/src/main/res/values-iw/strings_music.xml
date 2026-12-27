@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"סגירת שילובים"</string>
     <string name="music_integrations_addons_help">"הוסיפו תוספים בסגנון BitChord כדי לחפש בקטלוגים שלהם."</string>
     <string name="music_integrations_spotify_sign_in_help">"ההתחברות היא בדף של Spotify עצמה. Nuvio אף פעם לא רואה את הסיסמה שלך."</string>
-    <string name="music_spotify_adding_liked">"מוסיפים את השירים שאהבת: %1$d מתוך %2$d"</string>
     <string name="music_spotify_synced">"פלייליסטים: %1$d · שירים שאהבתי: %2$d"</string>
     <string name="music_spotify_both_ways">"שירים שמסמנים כאהובים או מסירים ב-Nuvio משתנים גם ב-Spotify, ולהפך."</string>
     <string name="music_integrations_link_navidrome">"קישור Navidrome"</string>
@@ -491,7 +490,6 @@
     <string name="music_navidrome_playlist_failed">"לא ניתן היה לטעון את רשימת ההשמעה."</string>
     <string name="music_navidrome_connect_failed">"לא ניתן היה להתחבר."</string>
     <string name="music_youtube_music_busy">"YouTube Music עמוס; ממתין 20 שניות."</string>
-    <string name="music_youtube_music_limited">"YouTube Music מגביל זמנית את הבקשות. המתינו כמה דקות וסנכרנו שוב. הרצועות שכבר נוספו שמורות."</string>
     <string name="music_optional">"לא חובה"</string>
     <string name="music_err_addon_manifest">לא ניתן היה לקרוא את המניפסט של התוסף.</string>
     <string name="music_err_addon_url">זו אינה כתובת URL תקינה של תוסף.</string>

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.livetv.ondemand.VodDownloadsEntryPoint
 import com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint
 import com.nuvio.tv.ui.testing.TabletPill
@@ -44,7 +45,7 @@ import org.robolectric.shadows.ShadowLooper
 /** The app as far as the whole Music page asks it for something. */
 class MusicScreenTestApp : Application(), GeneratedComponentManager<Any> {
     private val component by lazy {
-        mockk<GeneratedComponent>(moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class), relaxed = true).also {
+        mockk<GeneratedComponent>(moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, CalendarEntryPoint::class), relaxed = true).also {
             val profiles = (it as LiveTvStartupEntryPoint).profileManager()
             every { profiles.activeProfileReady } returns MutableStateFlow(false)
             every { profiles.activeProfileId } returns MutableStateFlow(1)

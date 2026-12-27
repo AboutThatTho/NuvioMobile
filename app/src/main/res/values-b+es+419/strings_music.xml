@@ -435,7 +435,6 @@
     <string name="music_sources_skipped">"Esta fuente se omite en la búsqueda y la reproducción."</string>
     <string name="music_integrations_addons_help">"Agrega addons estilo BitChord para buscar en sus catálogos."</string>
     <string name="music_integrations_spotify_sign_in_help">"Inicias sesión en la página de Spotify. Nuvio nunca ve tu contraseña."</string>
-    <string name="music_spotify_adding_liked">"Agregando tus canciones que te gustan: %1$d de %2$d"</string>
     <string name="music_spotify_synced">"Playlists: %1$d · Canciones que te gustan: %2$d"</string>
     <string name="music_spotify_both_ways">"Las canciones a las que les das o quitas me gusta en Nuvio también cambian en Spotify, y viceversa."</string>
     <string name="music_integrations_lastfm_help">"Inicia sesión con tu cuenta de Last.fm para hacer scrobbling."</string>
@@ -490,7 +489,6 @@
     <string name="music_drive_no_refresh">"Google no devolvió un token de actualización. Intenta conectarlo de nuevo."</string>
     <string name="music_drive_removed">"Se quitó el acceso a Google Drive. Conéctalo de nuevo."</string>
     <string name="music_phone_lastfm_signed_in">"Sesión iniciada en Last.fm como %1$s. El scrobbling está activado."</string>
-    <string name="music_youtube_music_limited">"YouTube Music está limitando las solicitudes temporalmente. Espera unos minutos y sincroniza de nuevo. Las pistas ya agregadas están a salvo."</string>
     <string name="music_err_addon_manifest">No se pudo leer el manifiesto del addon.</string>
     <string name="music_err_addon_url">Esa no es una URL de addon válida.</string>
     <string name="music_err_addon_bitchord">Este addon exige la verificación de la app BitChord, que Nuvio no puede ofrecer.</string>

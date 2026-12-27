@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"ஒருங்கிணைப்புகளை மூடு"</string>
     <string name="music_integrations_addons_help">"அவற்றின் பட்டியல்களைத் தேட BitChord பாணி ஆடான்களைச் சேர்க்கவும்."</string>
     <string name="music_integrations_spotify_sign_in_help">"Spotify-இன் சொந்தப் பக்கத்தில் உள்நுழைகிறீர்கள். உங்கள் கடவுச்சொல்லை Nuvio ஒருபோதும் பார்க்காது."</string>
-    <string name="music_spotify_adding_liked">"விரும்பிய பாடல்கள் சேர்க்கப்படுகின்றன: %2$d இல் %1$d"</string>
     <string name="music_spotify_synced">"பிளேலிஸ்ட்கள்: %1$d · விரும்பிய பாடல்கள்: %2$d"</string>
     <string name="music_spotify_both_ways">"Nuvio-இல் நீங்கள் விரும்பும் அல்லது நீக்கும் பாடல்கள் Spotify-இலும் மாறும், அதேபோல் மறுபுறமும்."</string>
     <string name="music_integrations_link_navidrome">"Navidrome ஐ இணை"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"அந்தப் பிளேலிஸ்ட்டை ஏற்ற முடியவில்லை."</string>
     <string name="music_navidrome_connect_failed">"இணைக்க முடியவில்லை."</string>
     <string name="music_youtube_music_busy">"YouTube Music பரபரப்பாக உள்ளது; 20 வினாடி காத்திருக்கிறது."</string>
-    <string name="music_youtube_music_limited">"YouTube Music கோரிக்கைகளைத் தற்காலிகமாக வரம்பிடுகிறது. சில நிமிடங்கள் கழித்து மீண்டும் ஒத்திசைக்கவும். ஏற்கனவே சேர்த்த பாடல்கள் பாதுகாப்பாக உள்ளன."</string>
     <string name="music_optional">"விருப்பத்தேர்வு"</string>
     <string name="music_err_addon_manifest">ஆடானின் மேனிஃபெஸ்ட்டைப் படிக்க முடியவில்லை.</string>
     <string name="music_err_addon_url">இது சரியான ஆடான் URL அல்ல.</string>

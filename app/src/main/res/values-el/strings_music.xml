@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"Κλείσιμο ενσωματώσεων"</string>
     <string name="music_integrations_addons_help">"Προσθέστε πρόσθετα τύπου BitChord για αναζήτηση στους καταλόγους τους."</string>
     <string name="music_integrations_spotify_sign_in_help">"Συνδέεσαι στη σελίδα του ίδιου του Spotify. Το Nuvio δεν βλέπει ποτέ τον κωδικό σου."</string>
-    <string name="music_spotify_adding_liked">"Προσθήκη αγαπημένων τραγουδιών: %1$d από %2$d"</string>
     <string name="music_spotify_synced">"Λίστες: %1$d · Αγαπημένα τραγούδια: %2$d"</string>
     <string name="music_spotify_both_ways">"Όσα τραγούδια προσθέτεις ή αφαιρείς από τα αγαπημένα στο Nuvio αλλάζουν και στο Spotify, και αντίστροφα."</string>
     <string name="music_integrations_link_navidrome">"Σύνδεση Navidrome"</string>
@@ -487,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"Δεν ήταν δυνατή η φόρτωση της λίστας."</string>
     <string name="music_navidrome_connect_failed">"Δεν ήταν δυνατή η σύνδεση."</string>
     <string name="music_youtube_music_busy">"Το YouTube Music είναι απασχολημένο· αναμονή 20 δευτερολέπτων."</string>
-    <string name="music_youtube_music_limited">"Το YouTube Music περιορίζει προσωρινά τα αιτήματα. Περιμένετε μερικά λεπτά και συγχρονίστε ξανά. Όσα κομμάτια προστέθηκαν είναι ασφαλή."</string>
     <string name="music_optional">"προαιρετικό"</string>
     <string name="music_err_addon_manifest">Δεν ήταν δυνατή η ανάγνωση του manifest του πρόσθετου.</string>
     <string name="music_err_addon_url">Αυτό δεν είναι έγκυρο URL πρόσθετου.</string>

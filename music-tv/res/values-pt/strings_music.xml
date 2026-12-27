@@ -443,7 +443,6 @@
     <string name="music_navidrome_playlist_failed">"Não foi possível carregar essa playlist."</string>
     <string name="music_navidrome_connect_failed">"Não foi possível ligar."</string>
     <string name="music_youtube_music_busy">"O YouTube Music está ocupado; a aguardar 20 segundos."</string>
-    <string name="music_youtube_music_limited">"O YouTube Music está a limitar temporariamente os pedidos. Aguarde alguns minutos e sincronize novamente. As faixas já adicionadas estão seguras."</string>
     <string name="music_account_fallback">"Conta"</string>
     <string name="music_optional">"opcional"</string>
     <plurals name="music_share_track_count">

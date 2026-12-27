@@ -273,7 +273,6 @@
     <string name="music_integrations_close">"Zapri integracije"</string>
     <string name="music_integrations_addons_help">"Dodajte dodatke v slogu BitChord za iskanje po njihovih katalogih."</string>
     <string name="music_integrations_spotify_sign_in_help">"Prijaviš se na Spotifyjevi strani. Nuvio nikoli ne vidi tvojega gesla."</string>
-    <string name="music_spotify_adding_liked">"Dodajanje všečkanih skladb: %1$d od %2$d"</string>
     <string name="music_spotify_synced">"Seznami predvajanja: %1$d · Všečkane skladbe: %2$d"</string>
     <string name="music_spotify_both_ways">"Skladbe, ki jih v Nuviu všečkaš ali odstraniš, se spremenijo tudi v Spotifyju, in obratno."</string>
     <string name="music_integrations_link_navidrome">"Poveži Navidrome"</string>
@@ -491,7 +490,6 @@
     <string name="music_navidrome_playlist_failed">"Tega seznama ni bilo mogoče naložiti."</string>
     <string name="music_navidrome_connect_failed">"Povezava ni uspela."</string>
     <string name="music_youtube_music_busy">"YouTube Music je zaseden; čakamo 20 sekund."</string>
-    <string name="music_youtube_music_limited">"YouTube Music začasno omejuje zahteve. Počakajte nekaj minut in znova sinhronizirajte. Že dodane skladbe so varne."</string>
     <string name="music_optional">"izbirno"</string>
     <string name="music_err_addon_manifest">Manifesta dodatka ni bilo mogoče prebrati.</string>
     <string name="music_err_addon_url">To ni veljaven URL dodatka.</string>

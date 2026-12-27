@@ -232,8 +232,8 @@ class MusicPagesTest {
         check { MusicSpotifyCard() }
         compose.picture("spotify $name")
     }
-    @Test fun `the Spotify card, adding songs`() = syncing("adding", MusicSpotifyState(spotify, loading = true, liked = 1412, likedDone = 380))
-    @Test fun `the Spotify card, in sync`() = syncing("done", MusicSpotifyState(spotify, liked = 1412, likedDone = 1412))
+    @Test fun `the Spotify card, reading`() = syncing("reading", MusicSpotifyState(spotify, loading = true))
+    @Test fun `the Spotify card, in sync`() = syncing("done", MusicSpotifyState(spotify, liked = 1412))
     @Test fun `the Spotify card, failed`() = syncing("failed", MusicSpotifyState(spotify, error = "Spotify sign-in expired. Link your account again."))
 
     @Test fun `Integrations, with Spotify first`() {

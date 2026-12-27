@@ -142,6 +142,22 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         persist(KEY_LIKED, next)
     }
 
+    /** Puts [song] wherever a Spotify song stands under [pendingId]: its YouTube Music song was found. */
+    internal fun replace(pendingId: String, song: Song) {
+        val stored = song.toStored()
+        fun List<StoredSong>.changed() = when {
+            none { it.videoId == pendingId } -> this
+            any { it.videoId == stored.videoId } -> filterNot { it.videoId == pendingId }
+            else -> map { if (it.videoId == pendingId) stored else it }
+        }
+        changeLiked { it.changed() }
+        val lists = _playlists.value.map { list -> list.copy(songs = list.songs.changed()) }
+        if (lists != _playlists.value) {
+            _playlists.value = lists
+            persist(KEY_PLAYLISTS, lists)
+        }
+    }
+
     /** Moves [song] to the front of Recently Played, keeping one entry per video. */
     fun recordPlayed(song: Song) {
         if (song.videoId.isBlank()) return

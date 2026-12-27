@@ -27,6 +27,7 @@ import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.music.allLiked
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.music.MusicBackdrop
 import com.nuvio.tv.music.MusicCuratedMix
@@ -297,7 +298,7 @@ private class MusicRowReader(private val context: Context, private val music: Mu
         music.musicAccountRepository.init(context)
         if (!music.musicAccountRepository.isSignedIn()) return local
         val account = music.musicAccountRepository.library().getOrNull()?.liked.orEmpty()
-        return (local + account).distinctBy { it.videoId }
+        return allLiked(local, account)
     }
 
     private fun accountSongs(playlistId: String): List<Song> {

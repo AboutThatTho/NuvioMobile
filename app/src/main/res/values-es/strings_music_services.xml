@@ -4,7 +4,6 @@
     <string name="music_spotify_about">"Tus listas y canciones que te gustan de Spotify, directamente en Música."</string>
     <string name="music_integrations_spotify_account">tu cuenta de Spotify</string>
     <string name="music_integrations_spotify_sign_in_help">"Inicias sesión en la página de Spotify. Nuvio nunca ve tu contraseña."</string>
-    <string name="music_spotify_adding_liked">"Añadiendo tus canciones que te gustan: %1$d de %2$d"</string>
     <string name="music_spotify_synced">"Playlists: %1$d · Canciones que te gustan: %2$d"</string>
     <string name="music_spotify_both_ways">"Las canciones a las que das o quitas me gusta en Nuvio también cambian en Spotify, y viceversa."</string>
     <string name="music_integrations_relink">"Volver a vincular"</string>
