@@ -1436,6 +1436,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/ui
 
 - `GuidePhoneDragTest.kt`: GuidePhoneDragTest
+- `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
 - `PlainErrorTest.kt`: PlainErrorTest
 
 ## app/src/test/java/com/nuvio/tv/mobile
@@ -1455,6 +1456,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
+- `MobileTabSwipeQuickTest.kt`: MobileTabSwipeQuickTest
 - `MobileTabSwipeTest.kt`: MobileTabSwipeTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
