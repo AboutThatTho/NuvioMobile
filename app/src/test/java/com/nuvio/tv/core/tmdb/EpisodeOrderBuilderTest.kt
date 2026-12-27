@@ -48,7 +48,7 @@ class EpisodeOrderBuilderTest {
 
     @Test
     fun `an add-on that numbers episodes its own way is matched by title, then by date`() {
-        val videos = listOf(video(2, 1, "Pilot"), video(2, 2, "La Suite", "2020-01-09T02:00:00.000Z"), video(2, 3, "Finale"))
+        val videos = listOf(video(2, 1, "Pilot"), video(2, 2, "La Suite", "2020-01-09T12:00:00.000Z"), video(2, 3, "Finale"))
         val order = build(group("Season 1" to listOf(tmdb(1, 3, 0, "Finale"), tmdb(1, 1, 1, "Pilot"), tmdb(1, 2, 2, "The Sequel", "2020-01-09"))), videos)
         assertEquals(mapOf((2 to 3) to (1 to 1), (2 to 1) to (1 to 2), (2 to 2) to (1 to 3)), order?.numbers)
     }

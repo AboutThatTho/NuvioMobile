@@ -140,7 +140,7 @@ class LauncherSettingsSyncTest {
         "nuvio_radio_logos", "nuvio_radio_logos_2", "onetube_not_interested", "sports_game_history", "stream_throughput",
         "usenet_indexer_state", "usenet_source_stats", "usenet_startup_diagnostics", "usenet_unplayable_releases",
         "vod_adult_marks", "xtream_preferred_hosts", "youtube_progress", "youtube_progress_hidden",
-        // Beginnings of keys, not files
-        "day_", "device_", "file", "file_id", "seek_thumbs_", "subtitle_sync_", "token_", "tv_setting_v1_"
+        // Keys and beginnings of keys, not files
+        "audio_preference", "day_", "device_", "file", "file_id", "seek_thumbs_", "subtitle_sync_", "token_", "tv_setting_v1_"
     )
 }
