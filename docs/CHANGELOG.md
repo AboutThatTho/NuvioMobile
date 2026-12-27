@@ -13,6 +13,10 @@ Everything since 1.3.0-beta.2.
 - List channels follow Preferred Audio Language: dubbed and dual-audio sources come before subtitled-only ones. They also follow your Quality rules (#133).
 - List channels: a show's next episode plays from the same release as the last one when it can (#133).
 - List channels show the same programme at about the same point on every TV that uses Setup Sync with the same account (#133). A change on one TV can take up to 15 minutes to reach the others.
+- Live TV guide: holding OK on a show has only what is about that show, and Record opens one choice: this show, the series, or new episodes only.
+- Channel options: the rows stand under headings, and opened from a show it no longer repeats what that show's menu has.
+- Live TV menus: Record says Stop Recording or Cancel Recording when it would do that, and Remind Me shows a reminder that is already set.
+- Live TV: a listing with a season in its title, or a block of many hours, counts as a show and not as a movie, and a long live game is not called a movie either.
 - Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
 - Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
 - Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.

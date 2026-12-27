@@ -797,6 +797,7 @@ internal fun MuiLiveTvScreen(
                 onChannelMenu = { channelMenuShow = p; channelMenu = it },
                 onProgramInfo = { guideProgramInfo = ch to it },
                 onFixMatch = { guideFixMatch = ch to it },
+                onFindInNuvio = onFindInNuvio, onOpenNuvioTitle = onOpenNuvioTitle,
                 onClose = { guideShowMenu = null; restoreFocus(guideCellFocus) },
                 onHandOff = { guideShowMenu = null },
             )

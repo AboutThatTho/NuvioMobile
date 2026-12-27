@@ -282,6 +282,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SourceHealth.kt`: SourceHealth
 - `SourceWarmUp.kt`: SourceWarmUp
 - `StreamThroughputStore.kt`: StreamThroughputStore
+- `WatchQueue.kt`: QueuedTitle, WatchQueue
 - `WholeSeasonFiles.kt`: WholeSeasonFiles
 
 ## tv/core/player/dvmkv
@@ -432,7 +433,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), sameGuideLinks(), putAuto(), +4
 - `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
 - `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), tidy(), bindListing(), +3
-- `LiveTvPreferencesCalendar.kt`: mineOrShared(), editMine(), editCalendarFollows(), editCalendarHiddenShows(), editCalendarChannelPicks(), editTitleMatchFixes(), editRecordingWatched(), editCalendarPlans(), saveListChannelDefs(), writeSettings()
+- `LiveTvPreferencesCalendar.kt`: mineOrShared(), editMine(), editCalendarFollows(), editCalendarHiddenShows(), editCalendarChannelPicks(), editTitleMatchFixes(), editRecordingWatched(), editCalendarPlans(), saveListChannelDefs(), editListChannelSchedules(), +1
 - `LiveTvPreferencesChannelState.kt`: setChannelHidden(), updateHiddenGroups(), updateHiddenChannels(), clearHiddenChannels(), setPlaylistShownOn(), setGroupHidden(), setGroupFavorite(), clearHiddenGroups(), setFavoritesIn(), moveFavorite(), +7
 - `LiveTvPreferencesChannels.kt`: setChannelName(), catchupLinkForms(), setCatchupLinkForm(), forgetLearnedCatchupHls(), forgetLearnedCatchupHlsOnce(), setChannelLogo(), setChannelNumber(), setChannelNumbers(), setGroupName(), moveGroup(), +8
 - `LiveTvPreferencesExtras.kt`: editHomeRows(), setPictureShape(), clearEpgOverrides(), setGroupLocked(), addReminder(), removeReminder(), pruneReminders(), setChannelAudio(), setChannelCaptions(), setChannelQuality(), +24
@@ -465,9 +466,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/lists
 
-- `ListChannelModels.kt`: LIST_CHANNEL_SCHEME, LIST_CHANNELS_SOURCE_ID, LIST_CHANNELS_GROUP, LIST_CHANNEL_NUMBER_BASE, listChannelUrl(), isListChannelUrl(), listChannelIdOf(), listChannelGuideKey(), ListRef, ListChannel, +3
+- `ListChannelAudio.kt`: ListChannelAudio
+- `ListChannelLinks.kt`: ChannelLink, ListChannelLinks
+- `ListChannelModels.kt`: LIST_CHANNEL_SCHEME, LIST_CHANNELS_SOURCE_ID, LIST_CHANNELS_GROUP, LIST_CHANNEL_NUMBER_BASE, listChannelUrl(), isListChannelUrl(), listChannelIdOf(), listChannelGuideKey(), ListRef, ListChannel, +5
 - `ListChannelSettings.kt`: ListChannelSettings
+- `ListChannelSharing.kt`: SharedSchedule, ListChannelSharing
 - `ListChannelSourcePage.kt`: ListChannelSourcePage
+- `ListChannelTimeline.kt`: ListChannelTimeline
 - `ListChannels.kt`: ListChannelsEntryPoint, ListChannelUnavailableException, ListItem, ListChannels
 - `ListChannelsHooks.kt`: attachListChannelsToProfile()
 
@@ -483,6 +488,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
 - `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, NuvioSize(), MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), +2
+- `MuiShowMenu.kt`: ShowRecording, showRecording(), toggleShowRecording(), isReminded(), isNamed(), recordItems(), MuiRecordMenu(), MuiGuideShowMenu()
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
 - `MuiSportsTables.kt`: MuiTables()
@@ -516,6 +522,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/player
 
+- `ListChannelPlayback.kt`: ListChannelWatch, playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), switchListLink(), retryListChannel(), isDeadLink(), openSource(), reopenSource()
 - `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
 - `LiveTvPlaybackListener.kt`: playerListener()
 - `LiveTvPlaybackPane.kt`: continueFromPane()
@@ -525,7 +532,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
 - `LiveTvPlaybackStall.kt`: startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
 - `LiveTvPlaybackTracks.kt`: seekBy(), seekToMs(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), +9
-- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
+- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), archiveOffsetMs(), seekArchiveTo(), describe()
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
 - `LiveWatching.kt`: LiveWatching
 
@@ -728,6 +735,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
+- `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
 ## tv/ui/components/posteroptions
 
@@ -749,6 +757,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioNavStreamRoute.kt`: streamDestination()
 - `PageBesideMenu.kt`: PAGE_START_MARGIN, HOME_MARGIN, insetForMargin(), PageBesideMenu()
 - `PartyNavigation.kt`: openPartyMedia(), openParty()
+- `WatchQueueNav.kt`: playQueued()
 
 ## tv/ui/screens/account
 
@@ -878,6 +887,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), resolveNextUpVideoFromMeta(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
 - `HomeViewModelYouTubeContinueWatching.kt`: observeYouTubeContinueWatching()
 - `HomeVpnChip.kt`: rememberVpnActive(), rememberVpnConfigured(), HomeVpnChip(), HomeVpnBadge()
+- `HomeWatchQueueRow.kt`: watchQueueRow(), observeWatchQueueRow()
 - `InfoBarCarryOver.kt`: InfoBarCarryOver
 - `LauncherClockVisibility.kt`: LauncherClockVisibility, rememberHiddenClockSpots()
 - `LauncherHomeOverlays.kt`: LauncherHomeOverlays()
@@ -1358,6 +1368,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EarlyVideoTest.kt`: EarlyVideoTest
 - `LinkSweepTest.kt`: LinkSweepTest
 - `PlainWebLinkTest.kt`: PlainWebLinkTest
+- `WatchQueueTest.kt`: WatchQueueTest
 - `WholeSeasonFilesTest.kt`: WholeSeasonFilesTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
@@ -1424,6 +1435,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/data
 
 - `LiveTvPrivatePlaylistsTest.kt`: LiveTvPrivatePlaylistsTest
+- `ShowOrFilmTest.kt`: ShowOrFilmTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/home
 
@@ -1435,7 +1447,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/lists
 
+- `ListChannelAudioTest.kt`: ListChannelAudioTest
+- `ListChannelLinksTest.kt`: ListChannelLinksTest
 - `ListChannelModelsTest.kt`: ListChannelModelsTest
+- `ListChannelSharingTest.kt`: ListChannelSharingTest
+- `ListChannelTimelineTest.kt`: ListChannelTimelineTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/mui
 
@@ -1446,6 +1462,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
 - `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
+- `ShowRecordingTest.kt`: ShowRecordingTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
@@ -1550,6 +1567,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OpenLinkTest.kt`: OpenLinkTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
+- `WatchQueuePagesTest.kt`: WatchQueuePagesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/discover
 
@@ -1616,6 +1634,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
+- `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
@@ -2261,7 +2280,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TrailerPlayerPool.kt`: TrailerPlayerPool, TrailerHandoff
 - `TrailerVideoPolicy.kt`: TrailerVideoPolicy
 - `UsenetPlaybackFailure.kt`: usenetFailureKind(), usenetFailureExplanation(), isPermanentUsenetHttpFailure()
-- `WatchQueue.kt`: QueuedTitle, WatchQueue
 - `ZidooPlayerMonitor.kt`: ZidooPlayerMonitor
 
 ## tv/core/player/dvmkv
@@ -3037,7 +3055,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiFootballMenu.kt`: FootballMenu
 - `MuiGamePage.kt`: MuiGamePage(), GamePageColumn(), rememberGamePageTop(), SectionHead(), ReadBlock(), playingKeyForPage(), gamePageFocus(), GameChannelHeader()
 - `MuiGamePanel.kt`: MuiGamePanelCard()
-- `MuiGuide.kt`: MuiGuide(), MuiGuideShowMenu(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), canStepLeft(), GuideLeftRepeats, +5
+- `MuiGuide.kt`: MuiGuide(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), canStepLeft(), GuideLeftRepeats, GuideRowSteps, +4
 - `MuiGuideDisplay.kt`: MuiDisplayTab, MuiGuideDisplayPanel()
 - `MuiHighlights.kt`: HighlightsRow()
 - `MuiKit.kt`: MuiThemeColors, Mui, MuiScale(), MUI_DESIGN_WIDTH, LocalMuiK, LocalMuiScaled, MuiTopClock(), muiScreenBackground(), muiCard(), MuiMargin, +56
@@ -3498,7 +3516,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingAddonConsentDialog.kt`: TrackingAddonConsentDialog()
 - `TrailerPlayer.kt`: TrailerPlayer()
 - `TvReorderList.kt`: TvReorderList(), TvReorderRowCache, shouldSuppressSameRowBringIntoView(), computeAnchoredHeaderScrollPx(), computeCancelScrollTargetPx(), computeSlotTops(), visibleSlotRangeFromTops(), tvReorderDisabledFocusBorder()
-- `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 - `WatchedMarker.kt`: WatchedMarker()
 
 ## tv/ui/components/posteroptions
@@ -3522,7 +3539,6 @@ shared helpers: `docs/HELPERS.md`.
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
 - `SourceSelectionRestorePolicy.kt`: SOURCE_SELECTION_RESTORE_STATE_KEY, shouldArmSourceSelectionRestore(), sourceSelectionRestoreTarget()
-- `WatchQueueNav.kt`: playQueued()
 
 ## tv/ui/screens
 
@@ -3657,7 +3673,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelLiveTv.kt`
 - `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged(), batchFetchRatingsForRowAndNext(), batchFetchRatingsForItems()
 - `HomeViewModelPresentationPipeline.kt`: observeLayoutPreferencesPipeline(), observeModernHomePresentationPipeline(), observeExternalMetaPrefetchPreferencePipeline(), requestTrailerPreviewPipeline(), findVodCard(), onItemFocusPipeline(), preloadAdjacentItemPipeline(), updateCatalogItemsMdbListRatingsBatch(), updateCatalogItemImdbRating(), enrichHeroItemsPipeline(), +2
-- `HomeWatchQueueRow.kt`: watchQueueRow(), observeWatchQueueRow()
 - `ModernHomeContent.kt`: ModernHomeContent()
 - `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HeroImdbMeta(), +1
 - `ModernHomeModels.kt`: YEAR_REGEX, MODERN_HERO_TEXT_WIDTH_FRACTION, MODERN_HERO_MEDIA_WIDTH_FRACTION, MODERN_TRAILER_OVERSCAN_ZOOM, MODERN_HERO_FOCUS_DEBOUNCE_MS, MODERN_ROW_TITLE_GAP, MODERN_CONTINUE_WATCHING_ROW_KEY, MODERN_YOUTUBE_ROW_KEY, MODERN_UPCOMING_ROW_KEY, MODERN_LANDSCAPE_LOGO_GRADIENT, +35

@@ -17,6 +17,7 @@ import com.nuvio.tv.livetv.ui.canWatchFromStart
 import com.nuvio.tv.livetv.ui.commitEpgChanges
 import com.nuvio.tv.livetv.ui.ensureEpgLists
 import com.nuvio.tv.livetv.ui.findInNuvio
+import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.fullEpgScan
 import com.nuvio.tv.livetv.ui.guideIsPartial
 import com.nuvio.tv.livetv.ui.hasPickedLogo
@@ -64,19 +65,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SortByAlpha
 import androidx.compose.material.icons.filled.VerticalAlignBottom
 import androidx.compose.material.icons.filled.VerticalAlignTop
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Subscriptions
-import androidx.compose.material.icons.filled.FiberNew
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.filled.FolderOff
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -87,17 +81,12 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -175,7 +164,7 @@ internal fun MuiReorderMenu(
 
 // ------------------------------------------------------------------ channel options
 
-private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH }
+private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH }
 
 /**
  * Channel options (long press OK on a channel, or the Options button): favorite, record, rename,
@@ -196,7 +185,7 @@ internal fun MuiChannelOptions(
     onFindInNuvio: (String) -> Unit = {},
     onOpenNuvioTitle: (com.nuvio.tv.livetv.ui.NuvioTitle) -> Unit = {},
     use24h: Boolean = true,
-    /** Opened from a show in the guide: Program info, Find, Fix match and the series items are about that show. */
+    /** Opened from a show's own menu in the guide, which has everything about the show: this one is then only about the channel. */
     pickedShow: com.nuvio.tv.livetv.model.EpgProgram? = null,
     /** A station with several copies (Group duplicate channels): how many, and the picker for them. */
     streamCount: Int = 0,
@@ -224,7 +213,6 @@ internal fun MuiChannelOptions(
     val upcoming = menuPrograms.firstOrNull { it.startMs > nowMs }
     when (sheet) {
         ChannelSheet.MENU -> {
-            val reminded = upcoming != null && vm.userState.value.reminders.any { it.channelKey == channel.key && it.startMs == upcoming.startMs }
             val index = channels.indexOfFirst { it.key == channel.key }
             // After a move the list has the new order: show the channel as it is now (its number), not as it was.
             val current = channels.getOrNull(index) ?: channel
@@ -252,10 +240,12 @@ internal fun MuiChannelOptions(
                 if (top) keys.add(0, k) else keys.add(k)
                 vm.saveOrder(groupId, keys)
             }
-            // The Calendar's bell for the show this menu is about: follow the show, or put this movie on the Calendar.
-            val bellShow = (pickedShow ?: vm.currentProgram(channel.key, nowMs) ?: upcoming)
-                ?.takeIf { it.channelNameSchedule == null && !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(it.title) }
-            val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(bellShow, channel)
+            // The show on now, or the next one. The Calendar's bell follows it, or puts this movie on the Calendar.
+            val show = if (pickedShow != null) null else (vm.currentProgram(channel.key, nowMs)?.takeIf { it.isNamed() } ?: upcoming?.takeIf { it.isNamed() })
+            val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(show, channel)
+            // On another show than the one on now, watching and recording the channel are still offered here.
+            val aboutNow = pickedShow?.isLive(nowMs) != true
+            val recordingNow = vm.recorder.activeFor(channel.key) != null
             val removedRecent = stringResource(R.string.iptv_guide_removed_recent)
             MuiMenu(
                 title = channel.name,
@@ -264,64 +254,52 @@ internal fun MuiChannelOptions(
                 items = buildList {
                     val menuContext = androidx.compose.ui.platform.LocalContext.current
                     add(MuiItem(stringResource(if (isFavorite) R.string.livetv_backups_remove_favorite else R.string.livetv_backups_add_favorite), icon = Icons.Filled.Star) { vm.toggleFavorite(channel); onClose() })
-                    if (upcoming != null) {
-                        add(MuiItem(stringResource(if (reminded) R.string.iptv_guide_cancel_reminder else R.string.iptv_guide_remind_me), hint = upcoming.title,
-                            icon = if (reminded) Icons.Filled.NotificationsActive else Icons.Filled.Notifications) {
-                            vm.toggleReminder(channel, upcoming); onClose()
-                        })
-                    }
-                    if (com.nuvio.tv.mobile.rememberMultiviewOffered()) add(MuiItem(stringResource(R.string.mui_add_to_multiview), icon = Icons.Filled.GridView) {
-                        com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, channel.key); onClose()
-                    })
-                    add(MuiItem(stringResource(R.string.mui_record), icon = Icons.Filled.FiberManualRecord) { vm.toggleRecording(channel) { LiveTvNotice.show(it) }; onClose() })
-                    add(MuiItem(stringResource(R.string.livetv_backups_schedule_recording), hint = stringResource(R.string.mui_schedule_hint), icon = Icons.Filled.Schedule) { sheet = ChannelSheet.SCHEDULE })
-                    if (vm.canWatchFromStart(channel)) {
-                        add(MuiItem(stringResource(vm.restartLabel(channel)), icon = Icons.Filled.Replay) {
+                    // ---- watching
+                    if (aboutNow) add(MuiItem(stringResource(R.string.mui7_watch_full)) { onClose(); onWatch(channel) })
+                    if (aboutNow && vm.canWatchFromStart(channel)) {
+                        add(MuiItem(stringResource(vm.restartLabel(channel))) {
                             if (vm.watchFromStart(channel)) { onClose(); onWatchFull() } else LiveTvNotice.show(cantReplay)
                         })
                     }
-                    // ---- watching
-                    add(MuiItem(stringResource(R.string.mui7_watch_full), icon = Icons.Filled.Fullscreen) { onClose(); onWatch(channel) })
+                    if (com.nuvio.tv.mobile.rememberMultiviewOffered()) add(MuiItem(stringResource(R.string.mui_add_to_multiview)) {
+                        com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, channel.key); onClose()
+                    })
                     if (streamCount > 1) {
                         add(MuiItem(
                             stringResource(R.string.iptv_choose_stream),
                             hint = androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_grouped_stream_count, streamCount, streamCount),
-                            icon = Icons.Filled.Tv,
                         ) { onChooseStream() })
                     }
                     if (channel.catchup != null) {
-                        add(MuiItem(stringResource(R.string.mui7_archive_title), hint = stringResource(R.string.mui7_archive_hint), icon = Icons.Filled.History) { sheet = ChannelSheet.ARCHIVE })
+                        add(MuiItem(stringResource(R.string.mui7_archive_title), hint = stringResource(R.string.mui7_archive_hint)) { sheet = ChannelSheet.ARCHIVE })
                     }
+                    // Recording what is on: here only when no show below offers it.
+                    if (aboutNow && show?.isLive(nowMs) != true) {
+                        add(MuiItem(stringResource(if (recordingNow) R.string.livetv_backups_stop_recording else R.string.mui_record)) { vm.toggleRecording(channel) { LiveTvNotice.show(it) }; onClose() })
+                    }
+                    add(MuiItem(stringResource(R.string.livetv_backups_schedule_recording), hint = stringResource(R.string.mui_schedule_hint)) { sheet = ChannelSheet.SCHEDULE })
                     // ---- the show on now (or the next one)
-                    val show = pickedShow?.takeIf { !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(it.title) }
-                        ?: vm.currentProgram(channel.key, nowMs)?.takeIf { !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(it.title) } ?: upcoming
-                    add(MuiItem(stringResource(R.string.mui7_program_info), hint = show?.title, icon = Icons.Filled.Info) { sheet = ChannelSheet.INFO })
                     if (show != null) {
-                        add(MuiItem(stringResource(R.string.mui7_find_nuvio), hint = show.title, icon = Icons.Filled.Search) {
+                        add(MuiItem(com.nuvio.tv.livetv.ui.titleMarks(show.title).title, header = true))
+                        addAll(recordItems(vm, channel, show, nowMs, onChoose = { sheet = ChannelSheet.RECORD }, onDone = onClose))
+                        bell?.let { b -> add(MuiItem(b.label, hint = b.value, selected = b.on) { b.toggle(); onClose() }) }
+                        add(MuiItem(stringResource(R.string.mui7_program_info)) { sheet = ChannelSheet.INFO })
+                        add(MuiItem(stringResource(R.string.mui7_find_nuvio)) {
                             onClose()
                             vm.findInNuvio(show, channel, onTitle = onOpenNuvioTitle, onSearch = onFindInNuvio)
                         })
                         // Wrong poster, or Find & stream opens a different title with the same name.
-                        if (vm.canFixMatch(show, channel)) add(MuiItem(stringResource(R.string.iptv_od_fix_match), hint = show.title, icon = Icons.Filled.Image) {
-                            fixShow = show; sheet = ChannelSheet.FIX_MATCH
-                        })
-                        bell?.let { b ->
-                            add(MuiItem(b.label, hint = b.value, selected = b.on, icon = if (b.on) Icons.Filled.NotificationsActive else Icons.Filled.Notifications) { b.toggle(); onClose() })
+                        if (vm.canFixMatch(show, channel)) add(MuiItem(stringResource(R.string.iptv_od_fix_match)) { fixShow = show; sheet = ChannelSheet.FIX_MATCH })
+                    }
+                    if (upcoming != null && pickedShow == null) {
+                        if (show != upcoming) {
+                            add(MuiItem("${com.nuvio.tv.livetv.ui.titleMarks(upcoming.title).title} · ${formatClock(upcoming.startMs, use24h)}", header = true))
+                            add(MuiItem(stringResource(vm.showRecording(channel, upcoming, nowMs).label)) { vm.toggleShowRecording(channel, upcoming, nowMs); onClose() })
                         }
-                        val series = vm.isSeries(channel, show)
-                        add(MuiItem(stringResource(if (series) R.string.mui7_stop_series else R.string.mui7_record_series), hint = show.title, icon = Icons.Filled.Subscriptions) {
-                            LiveTvNotice.show(vm.toggleSeries(channel, show)); onClose()
-                        })
-                        if (!series) add(MuiItem(stringResource(R.string.mui7_record_new_only), hint = show.title, icon = Icons.Filled.FiberNew) {
-                            LiveTvNotice.show(vm.toggleSeries(channel, show, newOnly = true)); onClose()
-                        })
+                        add(MuiItem(stringResource(if (vm.isReminded(channel, upcoming)) R.string.iptv_guide_cancel_reminder else R.string.iptv_guide_remind_me)) { vm.toggleReminder(channel, upcoming); onClose() })
                     }
-                    if (upcoming != null) {
-                        add(MuiItem(stringResource(R.string.mui7_schedule_next), hint = upcoming.title, icon = Icons.Filled.Schedule) {
-                            vm.toggleScheduled(channel, upcoming); onClose()
-                        })
-                    }
-                    // ---- groups
+                    // ---- groups and order
+                    add(MuiItem(stringResource(R.string.iptv_gx_h_favorites_groups), header = true))
                     if (groupId == com.nuvio.tv.livetv.model.ChannelGroup.RECENT) {
                         add(MuiItem(stringResource(R.string.iptv_guide_remove_from_recent), icon = Icons.Filled.RemoveCircleOutline) {
                             vm.removeFromRecent(channel.key); LiveTvNotice.show(removedRecent); onClose()
@@ -335,11 +313,6 @@ internal fun MuiChannelOptions(
                     if (groupId.isNotEmpty() && vm.isCopyIn(groupId, channel)) {
                         add(MuiItem(stringResource(R.string.mui7_remove_copy), icon = Icons.Filled.RemoveCircleOutline) { vm.removeCopy(groupId, channel); onClose() })
                     }
-                    add(MuiItem(stringResource(R.string.mui_hide_channel), icon = Icons.Filled.VisibilityOff) { vm.hideChannel(channel); onClose() })
-                    if (groupId.isNotEmpty() && groupId != com.nuvio.tv.livetv.model.ChannelGroup.SEARCH && groupId != com.nuvio.tv.livetv.model.ChannelGroup.RECENT) {
-                        add(MuiItem(String.format(stringResource(R.string.mui7_hide_group), channel.group), icon = Icons.Filled.FolderOff) { vm.hideGroup(groupId); onClose() })
-                        add(MuiItem(stringResource(R.string.mui7_manage_visibility), hint = stringResource(R.string.mui7_vis_ch_hint), icon = Icons.Filled.Visibility) { sheet = ChannelSheet.VISIBILITY })
-                    }
                     // Both stay in the list (so the cursor never jumps); at an end the move just does nothing.
                     if (canMove) add(MuiItem(stringResource(R.string.mui_move_channel_up), hint = if (index > 0) stringResource(R.string.mui7_position_of, index + 1, channels.size) else stringResource(R.string.mui7_already_first), icon = Icons.Filled.ArrowUpward) { move(-1) })
                     if (canMove) add(MuiItem(stringResource(R.string.mui_move_channel_down), hint = if (index < channels.size - 1) stringResource(R.string.mui7_position_of, index + 1, channels.size) else stringResource(R.string.mui7_already_last), icon = Icons.Filled.ArrowDownward) { move(1) })
@@ -348,12 +321,20 @@ internal fun MuiChannelOptions(
                     if (groupId == com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES || groupId.startsWith(com.nuvio.tv.livetv.model.ChannelGroup.CUSTOM_PREFIX)) {
                         add(MuiItem(stringResource(R.string.iptv_guide_sort_a_z), icon = Icons.Filled.SortByAlpha) { vm.sortListByName(groupId); onClose() })
                     }
+                    add(MuiItem(stringResource(R.string.iptv_gx_h_edit_channel), header = true))
                     add(MuiItem(stringResource(R.string.mui_rename), icon = Icons.Filled.Edit) { sheet = ChannelSheet.RENAME })
                     add(MuiItem(stringResource(R.string.mui_assign_epg), hint = stringResource(R.string.mui_pick_the_guide_for_this_channel), icon = Icons.Filled.DateRange) { sheet = ChannelSheet.EPG })
                     add(MuiItem(stringResource(R.string.mui_change_logo), icon = Icons.Filled.Image) { sheet = ChannelSheet.LOGO })
                     add(MuiItem(stringResource(R.string.mui_change_channel_number), icon = Icons.Filled.Tag) { sheet = ChannelSheet.NUMBER })
                     add(MuiItem(stringResource(R.string.mui_reset_epg), hint = stringResource(R.string.mui_back_to_the_automatic_match), icon = Icons.Filled.Refresh) { vm.resetChannelEpg(channel); vm.commitEpgChanges(); onClose() })
+                    add(MuiItem(stringResource(R.string.iptv_gx_h_hide_arrange), header = true))
+                    add(MuiItem(stringResource(R.string.mui_hide_channel), icon = Icons.Filled.VisibilityOff) { vm.hideChannel(channel); onClose() })
+                    if (groupId.isNotEmpty() && groupId != com.nuvio.tv.livetv.model.ChannelGroup.SEARCH && groupId != com.nuvio.tv.livetv.model.ChannelGroup.RECENT) {
+                        add(MuiItem(String.format(stringResource(R.string.mui7_hide_group), channel.group), icon = Icons.Filled.FolderOff) { vm.hideGroup(groupId); onClose() })
+                        add(MuiItem(stringResource(R.string.mui7_manage_visibility), hint = stringResource(R.string.mui7_vis_ch_hint), icon = Icons.Filled.Visibility) { sheet = ChannelSheet.VISIBILITY })
+                    }
                     // ---- playlists and settings
+                    add(MuiItem(stringResource(R.string.home_rows_type_live), header = true))
                     val updating = stringResource(R.string.mui7_updating)
                     add(MuiItem(stringResource(R.string.mui7_update_all), icon = Icons.Filled.Sync) { vm.refresh(); LiveTvNotice.show(updating); onClose() })
                     add(MuiItem(stringResource(R.string.mui7_live_settings), icon = Icons.Filled.Settings) { onClose(); onOpenSettings() })
@@ -379,13 +360,14 @@ internal fun MuiChannelOptions(
             onFindTitle = { t -> onClose(); onOpenNuvioTitle(t) }, onFindSearch = { q -> onClose(); onFindInNuvio(q) })
         ChannelSheet.INFO -> MuiProgramInfoDialog(
             vm, channel,
-            pickedShow?.takeIf { !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(it.title) }
-                ?: vm.currentProgram(channel.key, vm.now.value)?.takeIf { !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(it.title) }
-                ?: upcoming,
+            vm.currentProgram(channel.key, vm.now.value)?.takeIf { it.isNamed() } ?: upcoming,
             onWatch = { onWatch(channel) }, onWatchFull = onWatchFull,
             onFindInNuvio = { p -> vm.findInNuvio(p, channel, onTitle = onOpenNuvioTitle, onSearch = onFindInNuvio) },
             onBack = { sheet = ChannelSheet.MENU }, onCloseAll = onClose,
         )
+        ChannelSheet.RECORD -> (vm.currentProgram(channel.key, nowMs)?.takeIf { it.isNamed() } ?: upcoming)?.let { show ->
+            MuiRecordMenu(vm, channel, show, nowMs, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
+        }
         ChannelSheet.SCHEDULE -> MuiScheduleRecording(vm, channel, onClose = { sheet = ChannelSheet.MENU })
         ChannelSheet.COPY -> MuiCopyOne(vm, channel, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.COPY_SEVERAL -> MuiCopySeveral(vm, channel, channels, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)

@@ -106,7 +106,7 @@ internal fun MuiProgramInfoDialog(
             MuiText(people.take(8).joinToString(", "), size = 14, color = Mui.Dim, modifier = Modifier.padding(top = 8.dp), maxLines = 2)
         }
         Spacer(Modifier.height(18.dp))
-        val reminded = upcoming && vm.userState.value.reminders.any { it.channelKey == channel.key && it.startMs == program.startMs }
+        val reminded = upcoming && vm.isReminded(channel, program)
         val series = vm.isSeries(channel, program)
         val cantReplay = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mui_guide_replay_unavailable)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -127,8 +127,8 @@ internal fun MuiProgramInfoDialog(
                     onClick = { vm.toggleReminder(channel, program); onBack() })
             }
             if (!past) {
-                MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_record), selected = false, off = Mui.Raised, vector = Icons.Filled.FiberManualRecord,
-                    onClick = { vm.toggleRecording(channel) { LiveTvNotice.show(it) }; onCloseAll() })
+                MuiPill(androidx.compose.ui.res.stringResource(vm.showRecording(channel, program, vm.now.value).label), selected = false, off = Mui.Raised, vector = Icons.Filled.FiberManualRecord,
+                    onClick = { vm.toggleShowRecording(channel, program, vm.now.value); onCloseAll() })
                 MuiPill(androidx.compose.ui.res.stringResource(if (series) com.nuvio.tv.R.string.livetv_backups_stop_recording_series else com.nuvio.tv.R.string.livetv_backups_record_series), selected = false, off = Mui.Raised, vector = Icons.Filled.Subscriptions,
                     onClick = { LiveTvNotice.show(vm.toggleSeries(channel, program)); onCloseAll() })
                 if (!series) MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_record_new_episodes), selected = false, off = Mui.Raised, vector = Icons.Filled.Subscriptions,

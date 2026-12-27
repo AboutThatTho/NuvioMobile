@@ -62,7 +62,6 @@ import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.History
@@ -70,13 +69,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.FiberNew
-import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Tv
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -1248,89 +1241,6 @@ internal fun MuiGuide(
 
     }
 
-}
-
-/**
- * A show's menu in the guide (hold OK, or OK on a show that isn't on now and can't be replayed). Drawn by the Live TV
- * screen over everything (drawn inside the guide it had no room and was invisible, while still holding the remote).
- */
-@Composable
-internal fun MuiGuideShowMenu(
-    vm: LiveTvViewModel,
-    ch: LiveChannel,
-    p: EpgProgram?,
-    now: Long,
-    use24h: Boolean,
-    onWatch: (LiveChannel) -> Unit,
-    onWatchArchive: () -> Unit,
-    onChannelMenu: (LiveChannel) -> Unit,
-    onProgramInfo: (EpgProgram) -> Unit,
-    onFixMatch: (EpgProgram) -> Unit,
-    onClose: () -> Unit,
-    /** Closes this menu because another pop-up is opening in its place: that pop-up takes the highlight, not the guide behind. */
-    onHandOff: () -> Unit = onClose,
-) {
-    val replayUnavailable = stringResource(R.string.mui_guide_replay_unavailable)
-    fun replayable(ch: LiveChannel, p: EpgProgram) =
-        p.stopMs <= now && ch.catchup != null && com.nuvio.tv.livetv.data.CatchupUrlBuilder.isAvailable(ch, p, now)
-    // A block made from the channel's name has no real listing behind it: no replay, recording or reminder.
-    val real = p?.channelNameSchedule == null
-    // The Calendar's bell: follow this show, or put this movie's airing on the Calendar.
-    val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(
-        p?.takeIf { real && !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(it.title) }, ch,
-    )
-    val dayLabels = com.nuvio.tv.livetv.ui.rememberGuideDayLabels()
-    MuiMenu(
-        title = p?.let { com.nuvio.tv.livetv.ui.titleMarks(if (vm.guidePresentation.value.let { pr -> ch.key in pr.eventLabels || com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key) in pr.eventLabels }) it.preferredEnglishEventTitle() ?: it.title else it.title).title } ?: ch.name,
-        // The day in front of the time for a show on another day ("Tue 8:00 PM – 9:00 PM"), as in the classic guide.
-        subtitle = p?.let { "${ch.name} · ${dayLabels.dayClock(it.startMs, now, use24h)} – ${formatClock(it.stopMs, use24h)}" } ?: ch.name,
-        onClose = onClose,
-        items = buildList {
-            if (p == null || p.isLive(now)) add(MuiItem(stringResource(R.string.mui_watch_now), icon = Icons.Filled.Tv) { onClose(); onWatch(ch) })
-            if (p != null && real && vm.canWatchFromStart(ch) && p.startMs < now) {
-                add(MuiItem(stringResource(R.string.mui_watch_from_the_start), icon = Icons.Filled.Replay) {
-                    onClose()
-                    val ok = if (p.isLive(now)) vm.watchFromStart(ch) else vm.playCatchup(ch, p)
-                    if (ok) onWatchArchive() else LiveTvNotice.show(replayUnavailable)
-                })
-            } else if (p != null && real && p.stopMs <= now && replayable(ch, p)) {
-                add(MuiItem(stringResource(R.string.mui_watch_from_the_start), icon = Icons.Filled.Replay) {
-                    onClose()
-                    if (vm.playCatchup(ch, p)) onWatchArchive() else LiveTvNotice.show(replayUnavailable)
-                })
-            }
-            if (p != null) {
-                add(MuiItem(stringResource(R.string.iptv_guide_program_info)) { onHandOff(); onProgramInfo(p) })
-                if (real && vm.canFixMatch(p, ch)) {
-                    add(MuiItem(stringResource(R.string.iptv_od_fix_match)) { onHandOff(); onFixMatch(p) })
-                }
-                val record = if (vm.scheduler.isScheduled(ch.key, p)) R.string.livetv_backups_cancel_recording else R.string.mui_record
-                if (real && p.stopMs > now) add(MuiItem(stringResource(record), icon = Icons.Filled.FiberManualRecord) {
-                    onClose(); vm.toggleScheduled(ch, p)
-                })
-                // Record this show's series (the show you are on, not the one playing now).
-                if (real && !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(p.title)) {
-                    val series = vm.isSeries(ch, p)
-                    add(MuiItem(stringResource(if (series) R.string.mui7_stop_series else R.string.mui7_record_series), icon = androidx.compose.material.icons.Icons.Filled.Subscriptions) {
-                        onClose(); LiveTvNotice.show(vm.toggleSeries(ch, p))
-                    })
-                    if (!series) add(MuiItem(stringResource(R.string.mui7_record_new_only), icon = androidx.compose.material.icons.Icons.Filled.FiberNew) {
-                        onClose(); LiveTvNotice.show(vm.toggleSeries(ch, p, newOnly = true))
-                    })
-                }
-                val base = com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)
-                val reminded = vm.userState.value.reminders.any { it.channelKey == base && it.startMs == p.startMs }
-                val reminder = if (reminded) R.string.iptv_guide_cancel_reminder else R.string.mui_remind_me
-                if (real && p.startMs > now) add(MuiItem(stringResource(reminder), icon = Icons.Filled.Notifications) {
-                    onClose(); vm.toggleReminder(ch, p)
-                })
-                bell?.let { b ->
-                    add(MuiItem(b.label, hint = b.value, selected = b.on, icon = Icons.Filled.Event) { onClose(); b.toggle() })
-                }
-            }
-            add(MuiItem(stringResource(R.string.mui_channel_options), icon = Icons.Filled.MoreHoriz) { onHandOff(); onChannelMenu(ch) })
-        },
-    )
 }
 
 @Composable
