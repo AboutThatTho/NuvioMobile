@@ -12,6 +12,7 @@ import com.nuvio.tv.data.mediaserver.serverFailure
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.EpisodeScheduleResult
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.AddonResource
 import com.nuvio.tv.domain.model.enabledAddons
@@ -166,7 +167,7 @@ class MetaRepositoryImpl @Inject constructor(
             val probeKey = addonMetaCacheKey(addonBaseUrl, probeType, id)
             metaCache[probeKey]?.let { cached ->
                 if (!cached.isExpired()) {
-                    emit(NetworkResult.Success(cached.meta))
+                    emit(NetworkResult.Success(EpisodeOrders.fill(cached.meta)))
                     return@flow
                 }
                 metaCache.remove(probeKey)
@@ -231,7 +232,7 @@ class MetaRepositoryImpl @Inject constructor(
 
         val meta = deferred.await()
         if (meta != null) {
-            emit(NetworkResult.Success(meta))
+            emit(NetworkResult.Success(EpisodeOrders.fill(meta)))
         } else {
             emit(NetworkResult.Error(context.getString(R.string.error_meta_not_found)))
         }
@@ -249,7 +250,7 @@ class MetaRepositoryImpl @Inject constructor(
         val cacheKey = metaLookupCacheKey(type, id)
         addonMetaCache[cacheKey]?.let { cached ->
             if (!cached.isExpired()) {
-                emit(NetworkResult.Success(cached.meta))
+                emit(NetworkResult.Success(EpisodeOrders.fill(cached.meta)))
                 return@flow
             }
             addonMetaCache.remove(cacheKey)
@@ -274,7 +275,7 @@ class MetaRepositoryImpl @Inject constructor(
         inFlightAddonMeta[cacheKey]?.let { existingDeferred ->
             when (val lookupResult = existingDeferred.await()) {
                 is MetaLookupResult.Found -> {
-                    emit(NetworkResult.Success(lookupResult.meta))
+                    emit(NetworkResult.Success(EpisodeOrders.fill(lookupResult.meta)))
                     return@flow
                 }
                 is MetaLookupResult.SourceSufficient -> {
@@ -309,7 +310,7 @@ class MetaRepositoryImpl @Inject constructor(
                             val cached = CachedMeta(meta, System.currentTimeMillis() + ttlMs)
                             addonMetaCache[cacheKey] = cached
                             metaCache[addonMetaCacheKey(addon.baseUrl, requestedType, id)] = cached
-                            emit(NetworkResult.Success(meta))
+                            emit(NetworkResult.Success(EpisodeOrders.fill(meta)))
                             return@flow
                         } else {
                             attemptedFailures += buildMissingMetaFailure(addon)
@@ -459,7 +460,7 @@ class MetaRepositoryImpl @Inject constructor(
 
         when (val lookupResult = deferred.await()) {
             is MetaLookupResult.Found -> {
-                emit(NetworkResult.Success(lookupResult.meta))
+                emit(NetworkResult.Success(EpisodeOrders.fill(lookupResult.meta)))
             }
             is MetaLookupResult.SourceSufficient -> {
                 emit(NetworkResult.Error("Source addon sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
@@ -497,7 +498,7 @@ class MetaRepositoryImpl @Inject constructor(
         val cacheKey = metaLookupCacheKey(type, id)
         primaryAddonMetaCache[cacheKey]?.let { cached ->
             if (!cached.isExpired()) {
-                emit(NetworkResult.Success(cached.meta))
+                emit(NetworkResult.Success(EpisodeOrders.fill(cached.meta)))
                 return@flow
             }
             primaryAddonMetaCache.remove(cacheKey)
@@ -554,7 +555,7 @@ class MetaRepositoryImpl @Inject constructor(
 
         val meta = deferred.await()
         if (meta != null) {
-            emit(NetworkResult.Success(meta))
+            emit(NetworkResult.Success(EpisodeOrders.fill(meta)))
         } else {
             emit(NetworkResult.Error(buildAggregateFailureMessage(
                 type = requestedType,
@@ -861,7 +862,7 @@ class MetaRepositoryImpl @Inject constructor(
     private fun serverMeta(ref: ServerItemRef): Flow<NetworkResult<Meta>> = flow {
         val key = ref.encode()
         serverMetaCache[key]?.takeIf { !it.isExpired() }?.let { cached ->
-            emit(NetworkResult.Success(cached.meta))
+            emit(NetworkResult.Success(EpisodeOrders.fill(cached.meta)))
             return@flow
         }
         emit(NetworkResult.Loading)
@@ -874,13 +875,13 @@ class MetaRepositoryImpl @Inject constructor(
             return@flow
         }
         serverMetaCache[key] = CachedMeta(meta, System.currentTimeMillis() + SERVER_META_TTL_MS)
-        emit(NetworkResult.Success(meta))
+        emit(NetworkResult.Success(EpisodeOrders.fill(meta)))
     }
 
     override fun getCachedMeta(type: String, id: String): Meta? {
-        if (ServerItemRef.isServerId(id)) return serverMetaCache[id]?.takeIf { !it.isExpired() }?.meta
+        if (ServerItemRef.isServerId(id)) return serverMetaCache[id]?.takeIf { !it.isExpired() }?.meta?.let(EpisodeOrders::fill)
         val cacheKey = metaLookupCacheKey(type, id)
-        return addonMetaCache[cacheKey]?.takeIf { !it.isExpired() }?.meta
+        return addonMetaCache[cacheKey]?.takeIf { !it.isExpired() }?.meta?.let(EpisodeOrders::fill)
     }
 }
 

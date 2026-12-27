@@ -377,6 +377,8 @@ data class PlayerSettings(
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
     // Fork: on, so a source that fails makes way for the next. Upstream has it off.
     val streamAutoPlayFallbackOnFailure: Boolean = true,
+    /** Shows with more than one episode order offer them on their page. */
+    val playbackOrders: Boolean = true,
     /** A source that keeps stopping while it plays makes way for a smoother one. */
     val switchSourcesThatStop: Boolean = true,
     val streamAutoPlayFallbackMaxSources: Int = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES,

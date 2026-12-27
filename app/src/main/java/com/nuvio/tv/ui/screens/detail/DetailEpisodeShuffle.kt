@@ -4,12 +4,15 @@ import android.content.Context
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.EpisodeShuffleProfile
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.ShuffleSurface
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 
 internal fun applyDetailShuffle(
     state: MetaDetailsUiState,
@@ -36,7 +39,9 @@ internal fun applyDetailShuffle(
         return result.copy(nextToWatch = NextToWatch(
             watchProgress = resume, isResume = true, nextVideoId = resume.videoId,
             nextSeason = resume.season, nextEpisode = resume.episode,
-            displayText = context.getString(R.string.detail_btn_resume_episode, resume.season, resume.episode)
+            displayText = EpisodeOrders.shown(meta.id, resume.season, resume.episode).let { (season, episode) ->
+                context.getString(R.string.detail_btn_resume_episode, season, episode)
+            }
         ))
     }
     fun select(includeWatched: Boolean) = shuffle.select(
@@ -49,7 +54,7 @@ internal fun applyDetailShuffle(
         nextToWatch = NextToWatch(
             watchProgress = null, isResume = false, nextVideoId = selected.id,
             nextSeason = selected.season, nextEpisode = selected.episode,
-            displayText = context.getString(R.string.detail_btn_play_episode, selected.season, selected.episode)
+            displayText = context.getString(R.string.detail_btn_play_episode, selected.listSeason, selected.listEpisode)
         )
     )
 }

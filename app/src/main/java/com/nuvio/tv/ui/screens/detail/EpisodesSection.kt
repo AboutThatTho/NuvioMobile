@@ -31,6 +31,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
+import com.nuvio.tv.domain.model.listEpisode
 
 private const val EPISODE_CARD_CONTENT_TYPE = "episode_card"
 internal const val EPISODE_SCROLL_REPEAT_THROTTLE_MS = 80L
@@ -288,10 +289,9 @@ fun EpisodesRow(
             }
         } ?: false
         val isPending = episodeWatchedPendingKeys.contains(episodePendingKey(selectedEpisode))
-        val firstEpisodeInSeason = dedupedEpisodes.minByOrNull { it.episode ?: Int.MAX_VALUE }
+        val firstEpisodeInSeason = dedupedEpisodes.minByOrNull { it.listEpisode ?: Int.MAX_VALUE }
         val hasPreviousEpisodes = selectedEpisode.episode != null &&
-            firstEpisodeInSeason?.episode != null &&
-            selectedEpisode.episode > firstEpisodeInSeason.episode
+            (firstEpisodeInSeason?.listEpisode ?: Int.MAX_VALUE) < (selectedEpisode.listEpisode ?: 0)
 
         EpisodeOptionsOverlay(
             episode = selectedEpisode,

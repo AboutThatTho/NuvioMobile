@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Ordinea redării"</string>
+    <string name="playback_order_short">"Ordine"</string>
+    <string name="playback_order_setting_sub">"Când un serial are mai multe ordini ale episoadelor, cum ar fi cea de pe DVD sau a poveștii, butonul Redare aleatorie devine Ordinea redării, unde alegi una."</string>
+    <string name="playback_order_original">"Ordinea originală"</string>
+    <string name="playback_order_air_date">"Data difuzării originale"</string>
+    <string name="playback_order_absolute">"Ordinea absolută"</string>
+    <string name="playback_order_dvd">"Ordinea DVD"</string>
+    <string name="playback_order_digital">"Ordinea digitală"</string>
+    <string name="playback_order_story">"Ordinea poveștii"</string>
+    <string name="playback_order_production">"Ordinea producției"</string>
+    <string name="playback_order_tv">"Ordinea TV"</string>
+</resources>

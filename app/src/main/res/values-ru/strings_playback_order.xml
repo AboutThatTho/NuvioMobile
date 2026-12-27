@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Порядок воспроизведения"</string>
+    <string name="playback_order_short">"Порядок"</string>
+    <string name="playback_order_setting_sub">"Если у сериала несколько порядков серий, например по DVD или по сюжету, кнопка «Вперемешку» становится кнопкой «Порядок воспроизведения», где можно выбрать один из них."</string>
+    <string name="playback_order_original">"Исходный порядок"</string>
+    <string name="playback_order_air_date">"По дате первого показа"</string>
+    <string name="playback_order_absolute">"Сквозной порядок"</string>
+    <string name="playback_order_dvd">"Порядок DVD"</string>
+    <string name="playback_order_digital">"Цифровой порядок"</string>
+    <string name="playback_order_story">"По сюжету"</string>
+    <string name="playback_order_production">"По производству"</string>
+    <string name="playback_order_tv">"Телевизионный порядок"</string>
+</resources>

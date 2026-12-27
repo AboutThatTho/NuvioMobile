@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"ترتيب التشغيل"</string>
+    <string name="playback_order_short">"الترتيب"</string>
+    <string name="playback_order_setting_sub">"عندما يكون للمسلسل أكثر من ترتيب للحلقات، مثل ترتيب DVD أو ترتيب القصة، يتحول زر «تشغيل عشوائي» إلى «ترتيب التشغيل» لتختار منه."</string>
+    <string name="playback_order_original">"الترتيب الأصلي"</string>
+    <string name="playback_order_air_date">"تاريخ العرض الأصلي"</string>
+    <string name="playback_order_absolute">"الترتيب المطلق"</string>
+    <string name="playback_order_dvd">"ترتيب DVD"</string>
+    <string name="playback_order_digital">"الترتيب الرقمي"</string>
+    <string name="playback_order_story">"ترتيب القصة"</string>
+    <string name="playback_order_production">"ترتيب الإنتاج"</string>
+    <string name="playback_order_tv">"ترتيب التلفزيون"</string>
+</resources>

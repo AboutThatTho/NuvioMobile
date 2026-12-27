@@ -24,6 +24,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -39,8 +41,8 @@ internal fun EpisodeDownloadChooser(onDismiss: () -> Unit, onDownload: (Meta, Vi
         meta?.videos.orEmpty()
             .filter { it.season != null && it.episode != null && it.available != false && isEpisodeReleaseAired(it.released) != false }
             .distinctBy { it.id }
-            .sortedWith(compareBy({ it.season }, { it.episode }))
-            .groupBy { requireNotNull(it.season) }
+            .sortedWith(compareBy({ it.listSeason }, { it.listEpisode }))
+            .groupBy { requireNotNull(it.listSeason) }
     }
     var selectedSeason by rememberSaveable(meta?.id) { mutableStateOf<Int?>(null) }
     var pickedEpisode by rememberSaveable(meta?.id) { mutableStateOf<String?>(null) }
@@ -87,7 +89,7 @@ internal fun EpisodeDownloadChooser(onDismiss: () -> Unit, onDownload: (Meta, Vi
                         }
                     } else {
                         items(episodes, key = { it.id }) { video ->
-                            val number = stringResource(R.string.season_episode_format, season, requireNotNull(video.episode))
+                            val number = stringResource(R.string.season_episode_format, season, requireNotNull(video.listEpisode))
                             SettingsActionRow(title = video.title.ifBlank { number }, subtitle = number.takeIf { video.title.isNotBlank() },
                                 modifier = if (video == episodes[start]) Modifier.focusRequester(focus) else Modifier,
                                 onClick = {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Vrstni red predvajanja"</string>
+    <string name="playback_order_short">"Vrstni red"</string>
+    <string name="playback_order_setting_sub">"Ko ima serija več vrstnih redov epizod, na primer po DVD-ju ali zgodbi, njen gumb Naključno postane Vrstni red predvajanja, kjer izberete enega."</string>
+    <string name="playback_order_original">"Izvirni vrstni red"</string>
+    <string name="playback_order_air_date">"Izvirni datum predvajanja"</string>
+    <string name="playback_order_absolute">"Absolutni vrstni red"</string>
+    <string name="playback_order_dvd">"Vrstni red DVD"</string>
+    <string name="playback_order_digital">"Digitalni vrstni red"</string>
+    <string name="playback_order_story">"Vrstni red zgodbe"</string>
+    <string name="playback_order_production">"Vrstni red produkcije"</string>
+    <string name="playback_order_tv">"Vrstni red TV"</string>
+</resources>

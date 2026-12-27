@@ -371,6 +371,7 @@ class PlayerRuntimeController(
             backdrop = backdrop,
             logo = logo,
             showLoadingOverlay = true,
+            contentId = contentId,
             currentSeason = currentSeason,
             currentEpisode = currentEpisode,
             currentVideoId = currentVideoId,

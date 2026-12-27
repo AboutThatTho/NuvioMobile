@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Urutan Pemutaran"</string>
+    <string name="playback_order_short">"Urutan"</string>
+    <string name="playback_order_setting_sub">"Jika sebuah serial punya lebih dari satu urutan episode, seperti urutan DVD atau cerita, tombol Acak menjadi Urutan Pemutaran untuk memilih salah satunya."</string>
+    <string name="playback_order_original">"Urutan Asli"</string>
+    <string name="playback_order_air_date">"Tanggal Tayang Asli"</string>
+    <string name="playback_order_absolute">"Urutan Absolut"</string>
+    <string name="playback_order_dvd">"Urutan DVD"</string>
+    <string name="playback_order_digital">"Urutan Digital"</string>
+    <string name="playback_order_story">"Urutan Cerita"</string>
+    <string name="playback_order_production">"Urutan Produksi"</string>
+    <string name="playback_order_tv">"Urutan TV"</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Ordine di riproduzione"</string>
+    <string name="playback_order_short">"Ordine"</string>
+    <string name="playback_order_setting_sub">"Quando una serie ha più di un ordine degli episodi, come quello del DVD o della storia, il suo pulsante Riproduzione casuale diventa Ordine di riproduzione per sceglierne uno."</string>
+    <string name="playback_order_original">"Ordine originale"</string>
+    <string name="playback_order_air_date">"Data di trasmissione originale"</string>
+    <string name="playback_order_absolute">"Ordine assoluto"</string>
+    <string name="playback_order_dvd">"Ordine del DVD"</string>
+    <string name="playback_order_digital">"Ordine digitale"</string>
+    <string name="playback_order_story">"Ordine della storia"</string>
+    <string name="playback_order_production">"Ordine di produzione"</string>
+    <string name="playback_order_tv">"Ordine TV"</string>
+</resources>

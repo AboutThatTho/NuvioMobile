@@ -6,6 +6,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listSeason
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -283,7 +284,7 @@ internal fun MetaDetailsViewModel.resolveCommentsEpisodeTarget(
         }
         ?.let { return it }
 
-    return allEpisodes.firstOrNull { it.season == preferredSeason }
+    return allEpisodes.firstOrNull { it.listSeason == preferredSeason }
         ?: allEpisodes.firstOrNull { (it.season ?: 0) > 0 }
         ?: allEpisodes.first()
 }

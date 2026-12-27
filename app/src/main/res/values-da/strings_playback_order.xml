@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Afspilningsrækkefølge"</string>
+    <string name="playback_order_short">"Rækkefølge"</string>
+    <string name="playback_order_setting_sub">"Når en serie har mere end én rækkefølge, f.eks. efter dvd eller historie, bliver knappen Bland til Afspilningsrækkefølge, hvor du vælger en."</string>
+    <string name="playback_order_original">"Oprindelig rækkefølge"</string>
+    <string name="playback_order_air_date">"Oprindelig sendedato"</string>
+    <string name="playback_order_absolute">"Absolut rækkefølge"</string>
+    <string name="playback_order_dvd">"Dvd-rækkefølge"</string>
+    <string name="playback_order_digital">"Digital rækkefølge"</string>
+    <string name="playback_order_story">"Historiens rækkefølge"</string>
+    <string name="playback_order_production">"Produktionsrækkefølge"</string>
+    <string name="playback_order_tv">"Tv-rækkefølge"</string>
+</resources>

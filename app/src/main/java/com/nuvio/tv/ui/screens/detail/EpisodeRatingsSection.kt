@@ -50,6 +50,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -68,7 +70,7 @@ fun EpisodeRatingsSection(
 ) {
     val seasonNumbers = remember(episodes) {
         episodes
-            .mapNotNull { it.season }
+            .mapNotNull { it.listSeason }
             .filter { it > 0 } // Never show specials season (S0)
             .distinct()
             .sorted()
@@ -95,9 +97,9 @@ fun EpisodeRatingsSection(
 
     val episodesForSeason = remember(episodes, selectedSeason) {
         episodes
-            .filter { it.season == selectedSeason && it.episode != null }
+            .filter { it.listSeason == selectedSeason && it.episode != null }
             .distinctBy { it.season to it.episode }
-            .sortedBy { it.episode }
+            .sortedBy { it.listEpisode }
     }
     val defaultChipColor = NuvioTheme.colors.BackgroundCard
     val defaultChipTextColor = NuvioTheme.colors.TextSecondary
@@ -111,8 +113,8 @@ fun EpisodeRatingsSection(
             val chipTextColor = rating?.let(::ratingTextColor) ?: defaultChipTextColor
             EpisodeRatingChipUi(
                 id = episode.id,
-                seasonNumber = season,
-                episodeNumber = episodeNumber,
+                seasonNumber = episode.listSeason ?: season,
+                episodeNumber = episode.listEpisode ?: episodeNumber,
                 ratingText = ratingText,
                 chipColor = chipColor,
                 chipTextColor = chipTextColor

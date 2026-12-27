@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.domain.model.countryToLanguageCode
 import kotlinx.coroutines.Dispatchers
@@ -40,9 +42,31 @@ internal fun shouldTreatAsActiveInProgressForNextUpSuppression(
     if (!nextUpFromFurthestEpisode) return newerSeeds.isEmpty()
     val progressSeason = progress.season ?: return true
     val progressEpisode = progress.episode ?: return true
-    return newerSeeds.none { seed ->
-        seed.season > progressSeason ||
-            (seed.season == progressSeason && seed.episode >= progressEpisode)
+    val at = placeInOrder(progress.contentId, progressSeason, progressEpisode)
+    return newerSeeds.none { seed -> placeInOrder(progress.contentId, seed.season, seed.episode) >= at }
+}
+
+/** How far into its show an episode comes, in the playback order chosen for the show. */
+internal fun placeInOrder(contentId: String, season: Int?, episode: Int?): Long =
+    EpisodeOrders.shown(contentId, season, episode).let { (s, e) -> (s ?: -1) * 1_000_000L + (e ?: -1) }
+
+/**
+ * Next Up's starting points with the furthest episode taken in the playback order chosen for a show.
+ * The trackers and the watched list pick it by the episodes' own numbers.
+ */
+internal fun seedsInChosenOrder(seeds: List<WatchProgress>, watched: List<WatchedItem>, fromFurthest: Boolean): List<WatchProgress> {
+    if (!fromFurthest || seeds.none { EpisodeOrders.of(it.contentId) != null }) return seeds
+    val byShow = watched.filter { it.season != null && it.episode != null }.groupBy { it.contentId }
+    return seeds.map { seed ->
+        if (EpisodeOrders.of(seed.contentId) == null) return@map seed
+        val furthest = byShow[seed.contentId].orEmpty()
+            .filter { EpisodeOrders.shown(it.contentId, it.season, it.episode).first != 0 }
+            .maxByOrNull { placeInOrder(it.contentId, it.season, it.episode) } ?: return@map seed
+        if (placeInOrder(seed.contentId, seed.season, seed.episode) >= placeInOrder(furthest.contentId, furthest.season, furthest.episode)) return@map seed
+        seed.copy(
+            videoId = seed.contentId, season = furthest.season, episode = furthest.episode, episodeTitle = null,
+            position = 1L, duration = 1L, lastWatched = furthest.watchedAt, progressPercent = 100f, traktEpisodeId = null
+        )
     }
 }
 
@@ -100,8 +124,7 @@ internal fun choosePreferredNextUpSeed(items: List<WatchProgress>, nextUpFromFur
         .maxWithOrNull(
             if (nextUpFromFurthestEpisode) {
                 compareBy<WatchProgress>(
-                    { it.season ?: -1 },
-                    { it.episode ?: -1 },
+                    { placeInOrder(it.contentId, it.season, it.episode) },
                     { it.lastWatched }
                 )
             } else {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"চালানোর ক্রম"</string>
+    <string name="playback_order_short">"ক্রম"</string>
+    <string name="playback_order_setting_sub">"কোনো শো-এর পর্বের একাধিক ক্রম থাকলে, যেমন DVD বা গল্পের ক্রম, এর এলোমেলো বোতামটি চালানোর ক্রম হয়ে যায়, সেখানে একটি বেছে নিন।"</string>
+    <string name="playback_order_original">"মূল ক্রম"</string>
+    <string name="playback_order_air_date">"প্রথম সম্প্রচারের তারিখ"</string>
+    <string name="playback_order_absolute">"পরম ক্রম"</string>
+    <string name="playback_order_dvd">"DVD ক্রম"</string>
+    <string name="playback_order_digital">"ডিজিটাল ক্রম"</string>
+    <string name="playback_order_story">"গল্পের ক্রম"</string>
+    <string name="playback_order_production">"নির্মাণের ক্রম"</string>
+    <string name="playback_order_tv">"টিভি ক্রম"</string>
+</resources>

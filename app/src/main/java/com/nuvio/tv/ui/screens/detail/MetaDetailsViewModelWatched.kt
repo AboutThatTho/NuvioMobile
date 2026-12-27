@@ -11,6 +11,8 @@ import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -272,7 +274,7 @@ internal fun MetaDetailsViewModel.markSeasonWatched(season: Int) {
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             _uiState.value.episodesForSeason.filter { it.season == season && it.episode != null }
         } else {
-            meta.videos.filter { it.season == season && it.episode != null }
+            meta.videos.filter { it.listSeason == season && it.season != null && it.episode != null }
         }
         val unwatched = episodes.filter { video ->
             val s = video.season!!
@@ -316,7 +318,7 @@ internal fun MetaDetailsViewModel.markSeasonUnwatched(season: Int) {
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             _uiState.value.episodesForSeason.filter { it.season == season && it.episode != null }
         } else {
-            meta.videos.filter { it.season == season && it.episode != null }
+            meta.videos.filter { it.listSeason == season && it.season != null && it.episode != null }
         }
         val watched = episodes.filter { video ->
             val s = video.season!!
@@ -368,7 +370,8 @@ internal fun MetaDetailsViewModel.markPreviousEpisodesWatched(video: Video) {
             }
         } else {
             meta.videos.filter { v ->
-                v.season == targetSeason && v.episode != null && v.episode < targetEpisode
+                v.listSeason == video.listSeason && v.season != null && v.episode != null &&
+                    (v.listEpisode ?: 0) < (video.listEpisode ?: targetEpisode)
             }
         }
         val unwatched = previous.filter { v ->
@@ -414,7 +417,7 @@ internal fun MetaDetailsViewModel.markPreviousSeasonsWatched(targetSeason: Int) 
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             _uiState.value.episodesForSeason.filter { it.season != null && it.season < targetSeason && it.season > 0 && it.episode != null }
         } else {
-            meta.videos.filter { it.season != null && it.season < targetSeason && it.season > 0 && it.episode != null }
+            meta.videos.filter { it.season != null && it.listSeason in 1 until targetSeason && it.episode != null }
         }
         val unwatched = episodes.filter { video ->
             val s = video.season!!

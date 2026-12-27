@@ -8,6 +8,8 @@ import com.nuvio.tv.data.repository.segmentCategory
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.data.local.AudioLanguageOption
@@ -294,7 +296,9 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
             null
         } else {
             context.getString(com.nuvio.tv.R.string.next_episode_not_aired_yet)
-        }
+        },
+        listSeason = resolvedNext.listSeason ?: return,
+        listEpisode = resolvedNext.listEpisode ?: return
     )
     applyRecomputedNextEpisode(nextInfo, resetVisibility)
 }

@@ -6,6 +6,8 @@ import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -34,12 +36,12 @@ internal fun MetaDetailsViewModel.getEpisodesForSeason(meta: Meta, season: Int):
         // rows and group videos without a season under specials (season 0).
         return videos
             .filter { it.season != null || it.episode != null }
-            .filter { (it.season ?: 0) == season }
+            .filter { (it.listSeason ?: 0) == season }
             .map { if (it.season == null) it.copy(season = 0) else it }
-            .sortedBy { it.episode }
+            .sortedBy { it.listEpisode }
     }
-    val filtered = videos.filter { it.season == season }
-    if (filtered.isNotEmpty()) return filtered.sortedBy { it.episode }
+    val filtered = videos.filter { it.listSeason == season }
+    if (filtered.isNotEmpty()) return filtered.sortedBy { it.listEpisode }
     // Fallback: if no videos match the season (e.g. "other" type with
     // null seasons), return all videos with synthetic season/episode
     // numbers so the episode UI can track watched state.
@@ -165,7 +167,7 @@ internal suspend fun MetaDetailsViewModel.computeNextToWatch(
     val allEpisodes = meta.videos
         .filter { it.season != null && it.episode != null }
         .filter { it.available != false }
-        .sortedWith(compareBy({ it.season }, { it.episode }))
+        .sortedWith(compareBy({ it.listSeason }, { it.listEpisode }))
 
     if (allEpisodes.isEmpty()) {
         return NextToWatch(
@@ -178,8 +180,12 @@ internal suspend fun MetaDetailsViewModel.computeNextToWatch(
         )
     }
 
-    val nonSpecialEpisodes = allEpisodes.filter { (it.season ?: 0) > 0 }
+    val nonSpecialEpisodes = allEpisodes.filter { (it.listSeason ?: 0) > 0 }
     val episodePool = if (nonSpecialEpisodes.isNotEmpty()) nonSpecialEpisodes else allEpisodes
+
+    // Where the show's playback order lists an episode, which is what "after" and "furthest" go by.
+    val places = allEpisodes.associate { (it.season to it.episode) to ((it.listSeason ?: 0) to (it.listEpisode ?: 0)) }
+    fun place(season: Int?, episode: Int?) = places[season to episode] ?: ((season ?: 0) to (episode ?: 0))
 
     // A rewatch run the user is following decides where Play goes while the canonical watch has
     // not moved past the run's next step. A local mark of that step is part of the run and moves
@@ -196,10 +202,10 @@ internal suspend fun MetaDetailsViewModel.computeNextToWatch(
         )
         val latestMark = latestCompletedCanonicalMark(progressMap)
         val action = rewatchRun.playActionFor(
-            expectedNextSeason = expectedNext?.season,
-            expectedNextEpisode = expectedNext?.episode,
-            latestMarkSeason = latestMark?.first,
-            latestMarkEpisode = latestMark?.second,
+            expectedNextSeason = expectedNext?.listSeason,
+            expectedNextEpisode = expectedNext?.listEpisode,
+            latestMarkSeason = latestMark?.let { place(it.first, it.second).first },
+            latestMarkEpisode = latestMark?.let { place(it.first, it.second).second },
             latestMarkedAtEpochMs = latestMark?.third ?: 0L,
         )
         val runEpisode = when (action) {
@@ -229,14 +235,14 @@ internal suspend fun MetaDetailsViewModel.computeNextToWatch(
                 displayText = if (runProgress != null) {
                     localizedContext.getString(
                         R.string.detail_btn_resume_episode,
-                        runEpisode.season,
-                        runEpisode.episode
+                        runEpisode.listSeason,
+                        runEpisode.listEpisode
                     )
                 } else {
                     localizedContext.getString(
                         R.string.detail_btn_next_episode,
-                        runEpisode.season,
-                        runEpisode.episode
+                        runEpisode.listSeason,
+                        runEpisode.listEpisode
                     )
                 }
             )
@@ -250,15 +256,18 @@ internal suspend fun MetaDetailsViewModel.computeNextToWatch(
         val furthestFromProgress = progressMap.values
             .filter { it.isCompleted() || shouldResumeProgress(it) }
             .maxWithOrNull(
-                compareBy<WatchProgress> { it.season ?: 0 }
-                    .thenBy { it.episode ?: 0 }
+                compareBy<WatchProgress> { place(it.season, it.episode).first }
+                    .thenBy { place(it.season, it.episode).second }
             )
         val furthestFromWatched = watchedEpisodes
-            .maxWithOrNull(compareBy<Pair<Int, Int>> { it.first }.thenBy { it.second })
+            .maxWithOrNull(compareBy<Pair<Int, Int>> { place(it.first, it.second).first }.thenBy { place(it.first, it.second).second })
             ?.let { (s, e) ->
                 // Only use watchedEpisodes entry if it's further than progressMap
-                val progressFurthest = furthestFromProgress?.let { (it.season ?: 0) to (it.episode ?: 0) }
-                if (progressFurthest == null || s > progressFurthest.first || (s == progressFurthest.first && e > progressFurthest.second)) {
+                val progressFurthest = furthestFromProgress?.let { place(it.season, it.episode) }
+                val watchedPlace = place(s, e)
+                if (progressFurthest == null || watchedPlace.first > progressFurthest.first ||
+                    (watchedPlace.first == progressFurthest.first && watchedPlace.second > progressFurthest.second)
+                ) {
                     episodePool.firstOrNull { it.season == s && it.episode == e }?.let { video ->
                         WatchProgress(
                             contentId = _effectiveContentId.value,
@@ -369,7 +378,11 @@ internal fun MetaDetailsViewModel.buildNextToWatchFromLatestProgress(
                 nextVideoId = matchedEpisode?.id ?: anchoredProgress.videoId,
                 nextSeason = season,
                 nextEpisode = episode,
-                displayText = localizedContext.getString(R.string.detail_btn_resume_episode, season, episode)
+                displayText = localizedContext.getString(
+                    R.string.detail_btn_resume_episode,
+                    matchedEpisode?.listSeason ?: season,
+                    matchedEpisode?.listEpisode ?: episode
+                )
             )
         }
 
@@ -384,7 +397,7 @@ internal fun MetaDetailsViewModel.buildNextToWatchFromLatestProgress(
                         nextVideoId = next.id,
                         nextSeason = next.season,
                         nextEpisode = next.episode,
-                        displayText = localizedContext.getString(R.string.detail_btn_next_episode, next.season, next.episode)
+                        displayText = localizedContext.getString(R.string.detail_btn_next_episode, next.listSeason, next.listEpisode)
                     )
                 }
             } else {
@@ -404,7 +417,7 @@ internal fun MetaDetailsViewModel.buildNextToWatchFromLatestProgress(
                         nextVideoId = nextUnwatched.id,
                         nextSeason = nextUnwatched.season,
                         nextEpisode = nextUnwatched.episode,
-                        displayText = localizedContext.getString(R.string.detail_btn_next_episode, nextUnwatched.season, nextUnwatched.episode)
+                        displayText = localizedContext.getString(R.string.detail_btn_next_episode, nextUnwatched.listSeason, nextUnwatched.listEpisode)
                     )
                 }
             }
@@ -452,20 +465,20 @@ internal fun MetaDetailsViewModel.buildNextToWatchFromLatestProgress(
                 nextVideoId = resumeEpisode.id,
                 nextSeason = resumeEpisode.season,
                 nextEpisode = resumeEpisode.episode,
-                displayText = localizedContext.getString(R.string.detail_btn_resume_episode, resumeEpisode.season, resumeEpisode.episode)
+                displayText = localizedContext.getString(R.string.detail_btn_resume_episode, resumeEpisode.listSeason, resumeEpisode.listEpisode)
             )
         }
         nextUnwatchedEpisode != null -> {
             val hasWatchedSomething = fallbackProgressMap.isNotEmpty()
             val preferredEpisode = if (hasWatchedSomething) nextUnwatchedEpisode else (defaultEpisode ?: nextUnwatchedEpisode)
-            val s = preferredEpisode.season
-            val e = preferredEpisode.episode
+            val s = preferredEpisode.listSeason
+            val e = preferredEpisode.listEpisode
             NextToWatch(
                 watchProgress = null,
                 isResume = false,
                 nextVideoId = preferredEpisode.id,
-                nextSeason = s,
-                nextEpisode = e,
+                nextSeason = preferredEpisode.season,
+                nextEpisode = preferredEpisode.episode,
                 displayText = if (hasWatchedSomething) {
                     localizedContext.getString(R.string.detail_btn_next_episode, s, e)
                 } else {
@@ -482,7 +495,7 @@ internal fun MetaDetailsViewModel.buildNextToWatchFromLatestProgress(
                 nextSeason = firstEpisode?.season,
                 nextEpisode = firstEpisode?.episode,
                 displayText = if (firstEpisode != null) {
-                    localizedContext.getString(R.string.detail_btn_play_episode, firstEpisode.season, firstEpisode.episode)
+                    localizedContext.getString(R.string.detail_btn_play_episode, firstEpisode.listSeason, firstEpisode.listEpisode)
                 } else {
                     localizedContext.getString(R.string.detail_btn_play)
                 }

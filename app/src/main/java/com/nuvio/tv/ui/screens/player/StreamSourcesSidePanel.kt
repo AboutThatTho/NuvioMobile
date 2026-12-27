@@ -317,11 +317,12 @@ internal fun StreamSourcesSidePanel(
 
             // Current content info
             val context = LocalContext.current
-            val seasonEpisodeCode = if (uiState.currentSeason != null && uiState.currentEpisode != null) {
+            val (shownSeason, shownEpisode) = uiState.shownEpisode
+            val seasonEpisodeCode = if (shownSeason != null && shownEpisode != null) {
                 stringResource(
                     R.string.season_episode_format,
-                    uiState.currentSeason,
-                    uiState.currentEpisode
+                    shownSeason,
+                    shownEpisode
                 )
             } else {
                 null

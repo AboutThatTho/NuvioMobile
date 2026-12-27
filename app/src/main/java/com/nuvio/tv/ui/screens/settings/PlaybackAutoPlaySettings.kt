@@ -381,6 +381,13 @@ internal fun PlaybackUpNextSection(
             onValueChange = { percent -> onUpdate { setPostPlayMovieThresholdPercent(percent) } }
         )
     }
+
+    SettingsToggleRow(
+        title = stringResource(R.string.playback_order_title),
+        subtitle = stringResource(R.string.playback_order_setting_sub),
+        checked = settings.playbackOrders,
+        onToggle = { onUpdate { setPlaybackOrders(!settings.playbackOrders) } }
+    )
 }
 
 @Composable

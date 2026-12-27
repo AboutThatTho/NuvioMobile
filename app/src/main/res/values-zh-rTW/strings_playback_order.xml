@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"播放順序"</string>
+    <string name="playback_order_short">"順序"</string>
+    <string name="playback_order_setting_sub">"當影集有多種集數順序（如 DVD 順序或劇情順序）時，「隨機播放」按鈕會變為「播放順序」，供您選擇。"</string>
+    <string name="playback_order_original">"原始順序"</string>
+    <string name="playback_order_air_date">"首播日期"</string>
+    <string name="playback_order_absolute">"絕對順序"</string>
+    <string name="playback_order_dvd">"DVD 順序"</string>
+    <string name="playback_order_digital">"數位版順序"</string>
+    <string name="playback_order_story">"劇情順序"</string>
+    <string name="playback_order_production">"製作順序"</string>
+    <string name="playback_order_tv">"電視順序"</string>
+</resources>

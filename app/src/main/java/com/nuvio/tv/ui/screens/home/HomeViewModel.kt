@@ -29,6 +29,7 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.MetaPreview
@@ -58,6 +59,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -802,10 +804,10 @@ class HomeViewModel @Inject constructor(
                     }
                 }
         }
-        // When "next up from furthest episode" changes, clear CW caches and retrigger pipeline
+        // When "next up from furthest episode" or a show's playback order changes, clear CW caches and retrigger pipeline
         viewModelScope.launch {
             var initial = true
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode
+            combine(layoutPreferenceDataStore.nextUpFromFurthestEpisode, EpisodeOrders.active, ::Pair).distinctUntilChanged()
                 .collect {
                     if (initial) {
                         initial = false

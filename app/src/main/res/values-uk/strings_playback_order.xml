@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Порядок відтворення"</string>
+    <string name="playback_order_short">"Порядок"</string>
+    <string name="playback_order_setting_sub">"Якщо серіал має кілька порядків серій, наприклад за DVD або за сюжетом, його кнопка «Перемішати» стає кнопкою «Порядок відтворення», де можна вибрати один із них."</string>
+    <string name="playback_order_original">"Початковий порядок"</string>
+    <string name="playback_order_air_date">"За датою першого показу"</string>
+    <string name="playback_order_absolute">"Наскрізний порядок"</string>
+    <string name="playback_order_dvd">"Порядок DVD"</string>
+    <string name="playback_order_digital">"Цифровий порядок"</string>
+    <string name="playback_order_story">"За сюжетом"</string>
+    <string name="playback_order_production">"За виробництвом"</string>
+    <string name="playback_order_tv">"Телевізійний порядок"</string>
+</resources>

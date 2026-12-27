@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Playback Order: the orders a show can be watched in, on its page and in Settings › Playback. -->
+<resources>
+    <string name="playback_order_title">Playback Order</string>
+    <!-- Under the button on a phone, where there is little room. -->
+    <string name="playback_order_short">Order</string>
+    <string name="playback_order_setting_sub">When a show has more than one episode order, such as DVD or story order, its Shuffle button becomes Playback Order, where you pick one.</string>
+    <string name="playback_order_original">Original Order</string>
+    <string name="playback_order_air_date">Original Air Date</string>
+    <string name="playback_order_absolute">Absolute Order</string>
+    <string name="playback_order_dvd">DVD Order</string>
+    <string name="playback_order_digital">Digital Order</string>
+    <string name="playback_order_story">Story Order</string>
+    <string name="playback_order_production">Production Order</string>
+    <string name="playback_order_tv">TV Order</string>
+</resources>

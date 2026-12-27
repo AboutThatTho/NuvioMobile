@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Ред на възпроизвеждане"</string>
+    <string name="playback_order_short">"Ред"</string>
+    <string name="playback_order_setting_sub">"Когато сериал има повече от един ред на епизодите, например по DVD или по историята, бутонът „Разбъркване“ става „Ред на възпроизвеждане“ и избирате един."</string>
+    <string name="playback_order_original">"Оригинален ред"</string>
+    <string name="playback_order_air_date">"Дата на първо излъчване"</string>
+    <string name="playback_order_absolute">"Абсолютен ред"</string>
+    <string name="playback_order_dvd">"Ред по DVD"</string>
+    <string name="playback_order_digital">"Дигитален ред"</string>
+    <string name="playback_order_story">"Ред по историята"</string>
+    <string name="playback_order_production">"Ред по продукция"</string>
+    <string name="playback_order_tv">"Телевизионен ред"</string>
+</resources>

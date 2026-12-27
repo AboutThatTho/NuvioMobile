@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"चलाने का क्रम"</string>
+    <string name="playback_order_short">"क्रम"</string>
+    <string name="playback_order_setting_sub">"जब किसी शो के एपिसोड के एक से ज़्यादा क्रम हों, जैसे DVD या कहानी का क्रम, तो उसका शफ़ल बटन चलाने का क्रम बन जाता है, जहाँ आप एक चुनते हैं।"</string>
+    <string name="playback_order_original">"मूल क्रम"</string>
+    <string name="playback_order_air_date">"मूल प्रसारण तिथि"</string>
+    <string name="playback_order_absolute">"निरपेक्ष क्रम"</string>
+    <string name="playback_order_dvd">"DVD क्रम"</string>
+    <string name="playback_order_digital">"डिजिटल क्रम"</string>
+    <string name="playback_order_story">"कहानी का क्रम"</string>
+    <string name="playback_order_production">"निर्माण क्रम"</string>
+    <string name="playback_order_tv">"टीवी क्रम"</string>
+</resources>

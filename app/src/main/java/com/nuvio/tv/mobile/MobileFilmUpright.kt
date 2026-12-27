@@ -46,6 +46,7 @@ import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.player.PostPlayMode
+import com.nuvio.tv.ui.screens.player.shownEpisode
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeUpright
 
@@ -98,7 +99,7 @@ internal fun MobileFilmPage(player: PlayerViewModel) {
         Column(Modifier.padding(horizontal = edge), Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             val series = state.currentSeason != null && state.currentEpisode != null
             Text(if (series) state.contentName ?: state.title else state.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
-            val line = if (series) listOfNotNull("S${state.currentSeason} E${state.currentEpisode}", state.currentEpisodeTitle) else listOfNotNull(state.releaseYear) // theme-check: ok: a number
+            val line = if (series) listOfNotNull(state.shownEpisode.let { (season, episode) -> "S$season E$episode" }, state.currentEpisodeTitle) else listOfNotNull(state.releaseYear) // theme-check: ok: a number
             if (line.isNotEmpty()) Text(line.joinToString("  ·  "), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
         }
         val buttons = rememberScrollState()

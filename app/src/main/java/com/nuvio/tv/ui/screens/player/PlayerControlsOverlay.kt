@@ -337,11 +337,12 @@ internal fun PlayerControlsOverlay(
                         }
                     }
 
-                    if (uiState.currentSeason != null && uiState.currentEpisode != null) {
+                    val (shownSeason, shownEpisode) = uiState.shownEpisode
+                    if (shownSeason != null && shownEpisode != null) {
                         val seasonEpisodeCode = stringResource(
                             R.string.season_episode_format,
-                            uiState.currentSeason,
-                            uiState.currentEpisode
+                            shownSeason,
+                            shownEpisode
                         )
                         val appContext = LocalContext.current
                         val localizedEpisodeTitle = uiState.currentEpisodeTitle

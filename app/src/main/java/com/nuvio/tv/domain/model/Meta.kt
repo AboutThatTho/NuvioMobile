@@ -238,7 +238,10 @@ data class Video(
      */
     val imdbId: String? = null,
     val imdbSeason: Int? = null,
-    val imdbEpisode: Int? = null
+    val imdbEpisode: Int? = null,
+    /** Where the playback order chosen for the show lists this episode ([EpisodeOrders]); null without one. */
+    val orderSeason: Int? = null,
+    val orderEpisode: Int? = null
 )
 
 @Immutable

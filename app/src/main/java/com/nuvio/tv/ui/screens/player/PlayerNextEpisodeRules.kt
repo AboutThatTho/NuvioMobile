@@ -5,6 +5,8 @@ import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
 import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import java.time.Clock
 import java.time.LocalDate
 
@@ -26,7 +28,7 @@ object PlayerNextEpisodeRules {
 
         val sortedEpisodes = videos
             .filter { it.season != null && it.episode != null }
-            .sortedWith(compareBy<Video> { it.season ?: Int.MAX_VALUE }.thenBy { it.episode ?: Int.MAX_VALUE })
+            .sortedWith(compareBy<Video> { it.listSeason ?: Int.MAX_VALUE }.thenBy { it.listEpisode ?: Int.MAX_VALUE })
 
         val currentIndex = sortedEpisodes.indexOfFirst {
             it.season == currentSeason && it.episode == currentEpisode
