@@ -600,6 +600,15 @@ private fun AlbumDetailContent(
     onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
+    val upright = rememberIsMobileView()
+    val buttons: @Composable () -> Unit = {
+        MusicButton(
+            icon = Icons.Default.PlayArrow,
+            label = stringResource(R.string.music_play_album),
+            onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
+        )
+        if (detail.songs.size > 1) MusicShuffleButton { onPlay(detail.songs.shuffled(), 0) }
+    }
     Column(modifier) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
@@ -633,11 +642,11 @@ private fun AlbumDetailContent(
                 fontSize = MusicType.Tiny
             )
         }
-        MusicButton(
-            icon = Icons.Default.PlayArrow,
-            label = stringResource(R.string.music_play_album),
-            onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
-        )
+        if (!upright) buttons()
+    }
+    if (upright) {
+        Spacer(Modifier.height(10.dp))
+        MusicActions(buttons)
     }
     Spacer(Modifier.height(10.dp))
     NavidromeSongList(
@@ -671,6 +680,7 @@ private fun PlaylistDetailContent(
             label = stringResource(R.string.music_play),
             onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
         )
+        if (detail.songs.size > 1) MusicShuffleButton { onPlay(detail.songs.shuffled(), 0) }
         MusicButton(
             icon = Icons.Default.Save,
             label = stringResource(R.string.music_save_to_library),

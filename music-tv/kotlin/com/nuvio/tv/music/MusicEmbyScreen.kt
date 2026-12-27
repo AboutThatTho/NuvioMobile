@@ -122,8 +122,9 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
                 backFocus = backFocus,
                 actions = {
                     when {
-                        album != null -> if (songs.isNotEmpty()) {
+                        album != null -> if (songs.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                             MusicButton(stringResource(R.string.music_play_album), { onPlay(songs, 0) }, icon = Icons.Default.PlayArrow)
+                            if (songs.size > 1) MusicShuffleButton { onPlay(songs.shuffled(), 0) }
                         }
                         !config.configured -> MusicButton(stringResource(R.string.music_mx_connect), { showSetup = true }, icon = Icons.Default.Settings)
                         else -> Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {

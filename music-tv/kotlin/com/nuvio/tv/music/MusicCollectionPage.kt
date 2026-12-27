@@ -260,8 +260,13 @@ internal fun MusicPlayButtons(playFocus: FocusRequester, modifier: Modifier = Mo
         modifier = Modifier.focusRequester(playFocus).then(modifier),
         onClick = onPlay
     )
-    MusicRoundButton(Icons.Default.Shuffle, stringResource(R.string.music_p2_shuffle), named = true, modifier = modifier, onClick = onShuffle)
+    MusicShuffleButton(modifier, onShuffle)
 }
+
+/** Plays a whole list in a random order, first song included. */
+@Composable
+internal fun MusicShuffleButton(modifier: Modifier = Modifier, onShuffle: () -> Unit) =
+    MusicRoundButton(Icons.Default.Shuffle, stringResource(R.string.music_p2_shuffle), named = true, modifier = modifier, onClick = onShuffle)
 
 /** Downloads all of [songs] that aren't yet, with a ring for how far it is. Nothing when none can be. */
 @Composable

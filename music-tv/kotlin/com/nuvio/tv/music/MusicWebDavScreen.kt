@@ -186,6 +186,10 @@ internal fun MusicWebDavScreen(
                         val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
                         if (audio.isNotEmpty()) onPlay(audio.map(::webDavSong), 0)
                     },
+                    onShuffle = {
+                        val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
+                        if (audio.isNotEmpty()) onPlay(audio.map(::webDavSong).shuffled(), 0)
+                    },
                     onRetry = { reload++ }
                 )
             }
@@ -329,6 +333,7 @@ private fun WebDavBrowser(
     onFolder: (WebDavEntry) -> Unit,
     onFile: (WebDavEntry) -> Unit,
     onPlayAll: () -> Unit,
+    onShuffle: () -> Unit,
     onRetry: () -> Unit
 ) {
     val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
@@ -369,6 +374,7 @@ private fun WebDavBrowser(
                 label = stringResource(R.string.music_play_folder),
                 onClick = onPlayAll
             )
+            if (audio.size > 1) MusicShuffleButton(onShuffle = onShuffle)
         }
     }
     Spacer(Modifier.height(12.dp))
