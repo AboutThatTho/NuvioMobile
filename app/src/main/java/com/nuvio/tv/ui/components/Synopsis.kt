@@ -61,7 +61,9 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.MobileSynopsisPage
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -186,12 +188,15 @@ fun SynopsisDescription(
     }
 }
 
+/** The whole of a description, over the page. [picture] is shown at its top on an upright phone, which has a page of its own for it. */
 @Composable
 fun SynopsisOverlay(
     title: String,
     description: String,
+    picture: String? = null,
     onDismiss: () -> Unit
 ) {
+    if (rememberIsMobileView()) return MobileSynopsisPage(title, description, picture, onDismiss)
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
     val contentFocusRequester = remember { FocusRequester() }

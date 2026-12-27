@@ -653,6 +653,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
+- `MobileSynopsisPage.kt`: MobileSynopsisPage()
 - `MobileTabSwipe.kt`: tabStep(), TabPull, mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
 - `MobileTopLine.kt`: MobileTopLine()

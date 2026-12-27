@@ -57,6 +57,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.rememberIsCompact
@@ -145,13 +146,15 @@ internal fun MusicCollectionHeader(
     backFocus: FocusRequester,
     modifier: Modifier = Modifier,
     cover: (@Composable (Dp) -> Unit)? = null,
+    /** What a phone shows over the whole [description]: the artist's photo or the cover. */
+    picture: String? = null,
     actions: @Composable () -> Unit
 ) {
     val upright = rememberIsMobileView()
     val art = if (rememberIsCompact()) 150.dp else 220.dp
     var reading by remember(title) { mutableStateOf(false) }
-    if (reading) MusicNuvioSize { SynopsisOverlay(title, description, onDismiss = { reading = false }) }
-    val picture: @Composable () -> Unit = {
+    if (reading) MusicNuvioSize { SynopsisOverlay(title, description, picture?.artworkAt(1080), onDismiss = { reading = false }) }
+    val coverArt: @Composable () -> Unit = {
         if (cover != null) Box(
             Modifier.size(art).drawBehind {
                 if (glow != null) drawCircle(
@@ -200,10 +203,10 @@ internal fun MusicCollectionHeader(
         // An artist's name stands under the face, a fifth of the way down the page.
         Spacer(Modifier.height(if (cover == null) (LocalConfiguration.current.screenHeightDp * 0.2f).dp else 14.dp))
         if (upright || cover == null) Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            picture()
+            coverArt()
             words(Modifier.fillMaxWidth(if (upright) 1f else 0.52f))
         } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(30.dp)) {
-            picture()
+            coverArt()
             words(Modifier.weight(1f))
         }
         Spacer(Modifier.height(16.dp))

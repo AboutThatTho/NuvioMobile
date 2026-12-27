@@ -91,6 +91,9 @@ Everything since 1.3.0-beta.2.
 - TV guide: closing the side menu goes back to the group you were on, instead of jumping to the Guide button at the top.
 - TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
 - After an automatic update, "Updated to" is a banner across the top of the page instead of a pop-up, and its Release Notes button is always there and opens them.
+- Music on an upright phone: Play and the other buttons on an artist, album or playlist page are on one line.
+- Music on an upright phone: an artist's or album's description opens over the whole screen, under their picture, and uses the full width. Other descriptions on phones use the full width too.
+- Music on an upright phone: Home's picture fills the top of the screen and fades out behind the song's name.
 
 ## 1.3.0-beta.2
 

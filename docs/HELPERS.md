@@ -368,7 +368,7 @@ to change a line, change the KDoc.
   - `StreamImportedBadgeChip()`
 - `Synopsis.kt`
   - `SynopsisDescription()`
-  - `SynopsisOverlay()`
+  - `SynopsisOverlay()`: The whole of a description, over the page.
 - `ThemeGlow.kt`
   - `dimGlow()`: Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b].
   - `ProfileGlowBackground()`: The profile picker's background: the Apps-row glow in [color] (a profile's colour), fading between colours.

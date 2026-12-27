@@ -134,6 +134,7 @@ internal fun MusicDetailScreen(
                 line = listOfNotNull(state.subtitle.withoutMusicServiceBrand().takeIf { it.isNotBlank() && !artist }, tracks.takeIf { !artist })
                     .joinToString(" · "),
                 description = if (artist || state.type == BrowseType.ALBUM) state.description else "",
+                picture = state.thumbnailUrl,
                 glow = tint,
                 onBack = onBack,
                 backFocus = backFocus,
