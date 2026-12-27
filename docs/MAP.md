@@ -1160,7 +1160,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
 - `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
-- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle()
+- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
@@ -1195,7 +1195,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
-- `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
+- `YouTubePlayerPanel.kt`: focusBorder(), PANEL_WIDTH, YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress

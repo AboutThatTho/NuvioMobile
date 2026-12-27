@@ -413,8 +413,14 @@ internal fun NavGraphBuilder.playerDestination(
         val chatUnder = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatSheetOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatWriting = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-        androidx.lifecycle.compose.LifecycleStartEffect(ytState.info?.liveChatKey, chatOn.value || chatUnder.value) {
-            if (chatOn.value || chatUnder.value) ytPlayerVm.startChat()
+        // By touch the chat opens beside or under the video, with a box to write in; a TV has it over the video.
+        val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val openChat = {
+            chatSheetOn.value = true
+            upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
+        }
+        androidx.lifecycle.compose.LifecycleStartEffect(ytState.info?.liveChatKey, chatOn.value || chatUnder.value || chatSheetOn.value) {
+            if (chatOn.value || chatUnder.value || chatSheetOn.value) ytPlayerVm.startChat()
             onStopOrDispose { ytPlayerVm.stopChat() }
         }
         // nuTube carries on when you leave a video with Background Audio or Picture-in-Picture.
@@ -496,9 +502,11 @@ internal fun NavGraphBuilder.playerDestination(
                 )
             }) else null,
             onYouTubeChat = if (ytState.info?.liveChatKey != null) ({
-                // The chat and its menu together, so changes are visible; Hide is in the menu.
-                chatOn.value = true
-                chatSettingsOn.value = true
+                if (touch) openChat() else {
+                    // The chat and its menu together, so changes are visible; Hide is in the menu.
+                    chatOn.value = true
+                    chatSettingsOn.value = true
+                }
             }) else null,
             // The YouTube page has to be underneath for the panel and buttons to work.
             showYouTubeButton = upNextVideoId != null && youtubeVm != null,
@@ -516,7 +524,8 @@ internal fun NavGraphBuilder.playerDestination(
             onYouTubeSubscribe = if (upNextVideoId != null) ({ ytPlayerVm.toggleSubscribe() }) else null,
             onYouTubeLike = if (upNextVideoId != null) ({ ytPlayerVm.toggleLike() }) else null,
             onYouTubeDislike = if (upNextVideoId != null) ({ ytPlayerVm.toggleDislike() }) else null,
-            onYouTubeComments = if (upNextVideoId != null) ({
+            // A live stream has its chat instead.
+            onYouTubeComments = if (upNextVideoId != null && ytState.info?.liveChatKey == null) ({
                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
             }) else null,
             onYouTubeSavePlaylist = if (upNextVideoId != null) ({
@@ -555,10 +564,7 @@ internal fun NavGraphBuilder.playerDestination(
                             onLike = ytPlayerVm::toggleLike,
                             onDislike = ytPlayerVm::toggleDislike,
                             onComments = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments) },
-                            onChat = {
-                                chatSheetOn.value = true
-                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
-                            },
+                            onChat = openChat,
                             onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
                             onDownload = if (ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
                             onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
@@ -600,7 +606,8 @@ internal fun NavGraphBuilder.playerDestination(
                     )
                     if (ytState.info?.isLive == true && (playerUi.showControls || !playerUi.isPlaying)) {
                         com.nuvio.tv.youtube.YouTubeLiveBadge(
-                            androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.TopStart)
+                            androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.TopStart),
+                            besideBack = touch
                         )
                     }
                     SponsorSkipCard()
@@ -610,9 +617,7 @@ internal fun NavGraphBuilder.playerDestination(
                             onStop = { stillWatching.value = null; navController.popBackStack() }
                         )
                     }
-                    // An upright phone has the chat under the video instead.
-                    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-                    if (chatOn.value && !upright) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
+                    if (chatOn.value) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
                     if (chatSettingsOn.value) {
                         com.nuvio.tv.youtube.YouTubeChatSettingsPanel(
                             appearance = chatAppearance.value,
@@ -650,8 +655,6 @@ internal fun NavGraphBuilder.playerDestination(
                     // Closed by whatever closed the panel it stands in for.
                     androidx.compose.runtime.LaunchedEffect(playerUi.showYouTubePanel) { if (!playerUi.showYouTubePanel) chatSheetOn.value = false }
                     if (playerUi.showYouTubePanel && chatSheetOn.value) {
-                        // Turned sideways, the video has the whole screen again.
-                        androidx.compose.runtime.LaunchedEffect(upright) { if (!upright) closePanel() }
                         val chat by ytPlayerVm.chat.collectAsState()
                         NuTubeChatSheet(chat, ytState.posting, { words, done -> ytPlayerVm.sendChat(words, done) }, closePanel)
                     } else if (playerUi.showYouTubePanel) {

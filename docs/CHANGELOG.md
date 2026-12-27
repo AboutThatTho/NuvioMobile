@@ -109,6 +109,10 @@ Everything since 1.3.0-beta.2.
 - nuTube on a phone: the Comments button under a video is gone; tap the comments card to open them all, also while it is still loading.
 - nuTube on an upright phone: a live stream shows its live chat under the video. Tap it to read along, scroll back and write a message.
 - nuTube on a TV: write in a live stream's chat from the chat button. It opens a menu with Write a Message, how the chat looks, and Hide Live Chat.
+- nuTube on a tablet or phone held sideways: a live stream's chat opens beside the video, with a box to write in, and the video shrinks to stay whole. Comments, playlists and the description also stand beside the whole video now.
+- nuTube: a live stream shows its chat instead of an empty Comments page.
+- nuTube on a tablet: the chat no longer closes at once on a stream you opened sideways and then turned upright.
+- nuTube on a phone or tablet: the LIVE badge is beside the back arrow, not under it.
 - nuTube: live chat no longer repeats old messages after the connection drops for a moment.
 - Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
 - Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
