@@ -68,8 +68,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tvlink.KeyPhase
 import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvKey
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.ui.components.NuvioOverlayButton
@@ -255,8 +257,34 @@ private fun TvRemote(name: String, state: PhoneTvState, send: (PhoneSays) -> Uni
             }
             HeldButton(Icons.Default.Home, stringResource(R.string.nav_home), onPress = press(TvKey.HOME))
         }
+        if (now.queue.isNotEmpty()) TvQueue(now.queue, send)
         MobileSheetRow(stringResource(R.string.music_mx_disconnect), onClick = onDisconnect) { Icon(Icons.Default.Close, null, tint = NuvioTheme.colors.TextSecondary) }
     }
+}
+
+/** The TV's queue of films and shows: its next title, and opened, all of them, to play now or take off. */
+@Composable
+private fun TvQueue(queue: List<QueuedTitle>, send: (PhoneSays) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    MobileSheetRow(queue.first().label(), above = stringResource(R.string.iptv_od_queue), onClick = { open = !open }) {
+        Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, null, tint = NuvioTheme.colors.TextSecondary)
+    }
+    if (open) queue.forEach { title ->
+        Row(Modifier.fillMaxWidth().padding(end = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                MobileSheetRow(title.label(), onClick = { send(PhoneSays.Play(PlayOnTvRequest(PlayOnTvRequest.Kind.QUEUED, title.key))) }) {
+                    Icon(Icons.Default.PlayArrow, null, tint = NuvioTheme.colors.TextSecondary)
+                }
+            }
+            TapButton(Icons.Default.Close, stringResource(R.string.nutube_queue_remove)) { send(PhoneSays.Queue(title, add = false)) }
+        }
+    }
+}
+
+@Composable
+private fun QueuedTitle.label(): String {
+    val (season, episode) = shownEpisode
+    return if (episode == null) name else "$name  •  ${stringResource(R.string.season_episode_format, season ?: 0, episode)}"
 }
 
 /** How far the video is, counted on between the TV's messages. */

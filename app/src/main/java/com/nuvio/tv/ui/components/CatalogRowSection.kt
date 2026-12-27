@@ -304,7 +304,7 @@ fun CatalogRowSection(
                     com.nuvio.tv.livetv.home.LiveTvHomeHint()
                 }
                 if (showAddonName) {
-                    val addonText = if (catalogTitle.isBlank()) " " else stringResource(R.string.catalog_from_addon, catalogRow.addonName)
+                    val addonText = if (catalogTitle.isBlank() || catalogRow.addonName.isBlank()) " " else stringResource(R.string.catalog_from_addon, catalogRow.addonName)
                     Text(
                         text = addonText,
                         style = MaterialTheme.typography.labelMedium.copy(

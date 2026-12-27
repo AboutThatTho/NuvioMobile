@@ -1766,6 +1766,7 @@ internal fun MetaDetailsContent(
                         ) {
                             EpisodesRow(
                                 episodes = rowEpisodes,
+                                queuedEpisode = { com.nuvio.tv.core.player.QueuedTitle.of(meta, it) },
                                 episodeProgressMap = episodeProgressMap,
                                 episodeRatings = visibleEpisodeImdbRatings,
                                 watchedEpisodes = watchedEpisodes,

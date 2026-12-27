@@ -822,6 +822,11 @@ internal fun NavGraphBuilder.playerDestination(
             },
             onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                 val args = backStackEntry.arguments
+                if (exitReason == null || exitReason == PlayerExitReason.DiscoverMixNext) upNextPlayerVm.takeQueuedNext()?.let { next ->
+                    discoverMixNav.backPressed(args?.getString("contentId"), watched = true) // The Mix under it, if any, waits
+                    navController.playQueued(next, closing = postPlayRecommendationPopUpRoute(navController.previousBackStackEntry?.destination?.route))
+                    return@PlayerScreen
+                }
                 if (discoverMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
                 // A video that ends by itself carries on with the next one, if autoplay is on.
                 val endedYouTubeId = args?.getString("contentId")

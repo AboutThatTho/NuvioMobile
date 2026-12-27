@@ -2,13 +2,18 @@ package com.nuvio.tv.ui.screens.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.core.tvlink.WatchedOnTv
 
-/** Lets a phone that is this TV's remote see what the player plays, pause it and skip in it ([TvLinkHost]). */
+/** Lets a phone that is this TV's remote see what the player plays, pause it and skip in it ([TvLinkHost]); what plays leaves the queue. */
 @Composable
 internal fun TvLinkPlayerHook(viewModel: PlayerViewModel) {
+    val ui by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel, ui.currentVideoId) { viewModel.leftQueue() }
     DisposableEffect(viewModel) {
         val watched = object : WatchedOnTv {
             override fun state(): TvState {

@@ -8,6 +8,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
@@ -75,6 +76,9 @@ fun ContinueWatchingOptionsDialog(
             stringResource(R.string.cw_action_remove), onClick = onRemove,
             modifier = if (!showDetails && !startVisible) Modifier.focusRequester(first) else Modifier
         )
-        if (showDetails) remember(item) { discoverMixPreview(item) }?.let { DiscoverAddToMixLine(it, onDone = onDismiss) }
+        if (showDetails) remember(item) { discoverMixPreview(item) }?.let {
+            WatchQueueLine(remember(it) { QueuedTitle.of(it) }, onDone = onDismiss)
+            DiscoverAddToMixLine(it, onDone = onDismiss)
+        }
     }
 }
