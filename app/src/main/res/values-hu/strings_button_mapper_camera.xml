@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Kamera megjelenítése vagy elrejtése</string>
+    <string name="button_mapper_camera_subtitle">Kis ablakban megnyitja a kamerát, a következő gombnyomás bezárja</string>
+    <string name="button_mapper_camera_none">Előbb adj hozzá egy kamerát: Gyorsbeállítások, majd Kamerák.</string>
+</resources>

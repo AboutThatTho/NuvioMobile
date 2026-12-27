@@ -42,6 +42,7 @@ internal object ButtonMapperExtraActions {
         return when (value) {
             ButtonAction.OpenQuickSettings.storageKey -> ButtonAction.OpenQuickSettings
             ButtonAction.OpenGoogleHome.storageKey -> ButtonAction.OpenGoogleHome
+            ButtonAction.ToggleCamera.storageKey -> ButtonAction.ToggleCamera
             ButtonAction.OpenNowPlaying.storageKey -> ButtonAction.OpenNowPlaying
             ButtonAction.BackgroundAudioPlayPause.storageKey -> ButtonAction.BackgroundAudioPlayPause
             ButtonAction.OpenRecentApps.storageKey -> ButtonAction.OpenRecentApps

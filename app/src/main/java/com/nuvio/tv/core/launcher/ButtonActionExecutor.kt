@@ -153,6 +153,8 @@ class AndroidButtonActionPlatformBridge(
     override fun startNuvioWithAction(action: ButtonAction): Boolean = runCatching {
         // The gear panel opens over the app in front instead of bringing Nuvio up.
         if (action == ButtonAction.OpenQuickSettings) return com.nuvio.tv.ui.screens.home.GearPanelActivity.open(context)
+        // A camera left open can't be seen from another app: this press shows it again instead of closing it.
+        if (action == ButtonAction.ToggleCamera) com.nuvio.tv.cameras.CameraView.close()
         val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -266,6 +268,7 @@ class ButtonActionExecutor(
             ButtonAction.OpenTvGuide,
             ButtonAction.PreviousChannel,
             is ButtonAction.OpenPage,
+            ButtonAction.ToggleCamera,
             ButtonAction.OpenQuickSettings -> executeNuvioDestinationAction(action, fromLaunchIntent)
 
             ButtonAction.OpenGoogleHome -> {

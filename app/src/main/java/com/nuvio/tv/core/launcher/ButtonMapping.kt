@@ -221,6 +221,11 @@ sealed interface ButtonAction {
         override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
     }
 
+    data object ToggleCamera : ButtonAction {
+        override val storageKey: String = "TOGGLE_CAMERA"
+        override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
+    }
+
     data object OpenNowPlaying : ButtonAction {
         override val storageKey: String = "OPEN_NOW_PLAYING"
         override val category: ButtonActionCategory = ButtonActionCategory.MEDIA

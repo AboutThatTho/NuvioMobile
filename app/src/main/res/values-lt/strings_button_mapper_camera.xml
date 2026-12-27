@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Rodyti arba slėpti kamerą</string>
+    <string name="button_mapper_camera_subtitle">Atidaro kamerą mažame lange, o paspaudus dar kartą uždaro</string>
+    <string name="button_mapper_camera_none">Pirmiausia pridėkite kamerą: Spartieji nustatymai, tada Kameros.</string>
+</resources>

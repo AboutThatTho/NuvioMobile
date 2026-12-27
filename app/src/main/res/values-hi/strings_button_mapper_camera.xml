@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">कैमरा दिखाएँ या छिपाएँ</string>
+    <string name="button_mapper_camera_subtitle">कैमरा छोटी विंडो में खोलता है और अगली बार दबाने पर बंद करता है</string>
+    <string name="button_mapper_camera_none">पहले एक कैमरा जोड़ें: क्विक सेटिंग्स, फिर कैमरे।</string>
+</resources>

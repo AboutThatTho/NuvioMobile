@@ -312,6 +312,10 @@ class LauncherHost(
                 pendingGearPanel.value = true
                 true
             }
+            ButtonAction.ToggleCamera -> {
+                com.nuvio.tv.cameras.CameraButton.press(activity)
+                true
+            }
             ButtonAction.OpenNowPlaying -> {
                 ButtonMapperExtraActions.openInAppNowPlaying()
                 true

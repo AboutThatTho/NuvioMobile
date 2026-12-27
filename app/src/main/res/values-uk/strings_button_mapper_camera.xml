@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Показати або сховати камеру</string>
+    <string name="button_mapper_camera_subtitle">Відкриває камеру в маленькому вікні, а наступне натискання закриває її</string>
+    <string name="button_mapper_camera_none">Спочатку додайте камеру: Швидкі налаштування, потім Камери.</string>
+</resources>

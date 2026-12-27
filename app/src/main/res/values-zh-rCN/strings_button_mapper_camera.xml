@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">显示或隐藏摄像头</string>
+    <string name="button_mapper_camera_subtitle">在小窗口中打开摄像头，再按一次关闭</string>
+    <string name="button_mapper_camera_none">请先添加摄像头：快速设置 → 摄像头</string>
+</resources>

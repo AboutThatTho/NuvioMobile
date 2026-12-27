@@ -49,6 +49,7 @@ internal fun formatButtonActionLabel(
     is ButtonAction.OpenPage,
     ButtonAction.OpenQuickSettings,
     ButtonAction.OpenGoogleHome,
+    ButtonAction.ToggleCamera,
     ButtonAction.OpenNowPlaying,
     ButtonAction.BackgroundAudioPlayPause,
     ButtonAction.OpenRecentApps -> extraButtonActionLabel(action).orEmpty()

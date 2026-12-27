@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Tampilkan atau Sembunyikan Kamera</string>
+    <string name="button_mapper_camera_subtitle">Membuka kamera di jendela kecil, dan menutupnya saat ditekan lagi</string>
+    <string name="button_mapper_camera_none">Tambahkan kamera dulu: Setelan Cepat, lalu Kamera.</string>
+</resources>

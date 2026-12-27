@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Pokaż lub ukryj kamerę</string>
+    <string name="button_mapper_camera_subtitle">Otwiera kamerę w małym oknie, a kolejne naciśnięcie ją zamyka</string>
+    <string name="button_mapper_camera_none">Najpierw dodaj kamerę: Szybkie ustawienia, potem Kamery.</string>
+</resources>

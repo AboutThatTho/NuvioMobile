@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Shfaq ose fshih kamerën</string>
+    <string name="button_mapper_camera_subtitle">Hap kamerën në një dritare të vogël dhe e mbyll me shtypjen tjetër</string>
+    <string name="button_mapper_camera_none">Shto më parë një kamerë: Cilësimet e shpejta, pastaj Kamerat.</string>
+</resources>

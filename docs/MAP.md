@@ -67,6 +67,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/cameras
 
+- `CameraButton.kt`: CameraButton
 - `CameraPhoneServer.kt`: CameraPhoneServer, checkHomeAssistant()
 - `CameraPlayer.kt`: CameraPlayer
 - `CameraView.kt`: CameraView, rememberCameraPlayer(), CameraPicture(), CameraFullScreen()
@@ -1268,6 +1269,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/cameras
 
+- `CameraButtonTest.kt`: CameraButtonTest
 - `CameraPhoneServerTest.kt`: CameraPhoneServerTest
 - `CamerasTest.kt`: CamerasTest
 
@@ -1950,6 +1952,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
+- `MusicLyricsChoices.kt`: MusicLyricsChoices
 - `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel()
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
@@ -2011,6 +2014,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
+- `MusicLyricsSourceTest.kt`: MusicLyricsSourceTest
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest

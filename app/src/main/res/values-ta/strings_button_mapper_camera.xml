@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">கேமராவைக் காட்டு அல்லது மறை</string>
+    <string name="button_mapper_camera_subtitle">கேமராவைச் சிறிய சாளரத்தில் திறக்கும், மீண்டும் அழுத்தினால் மூடும்</string>
+    <string name="button_mapper_camera_none">முதலில் ஒரு கேமராவைச் சேர்க்கவும்: விரைவு அமைப்புகள், பிறகு கேமராக்கள்.</string>
+</resources>

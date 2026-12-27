@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Prikaži ili sakrij kameru</string>
+    <string name="button_mapper_camera_subtitle">Otvara kameru u malom prozoru, a sledeći pritisak je zatvara</string>
+    <string name="button_mapper_camera_none">Prvo dodaj kameru: Brza podešavanja, pa Kamere.</string>
+</resources>

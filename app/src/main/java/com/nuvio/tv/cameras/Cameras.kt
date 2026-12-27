@@ -29,6 +29,7 @@ data class HomeAssistantLogin(val address: String, val token: String)
 object Cameras {
     private const val PREFS = "launcher_cameras"
     private const val KEY_CAMERAS = "cameras"
+    private const val KEY_LAST = "last_watched"
     private const val KEY_ADDRESS = "ha_address"
     private const val KEY_TOKEN = "ha_token"
     private val json = Json { ignoreUnknownKeys = true }
@@ -53,6 +54,15 @@ object Cameras {
     @Synchronized
     fun rename(context: Context, camera: Camera, name: String) =
         save(context, _saved.value.map { if (it.link == camera.link) it.copy(name = name) else it })
+
+    /** The camera watched last, for the remote's camera button; the first one when that is gone. */
+    fun last(context: Context): Camera? {
+        load(context)
+        val link = prefs(context).getString(KEY_LAST, null)
+        return _saved.value.firstOrNull { it.link == link } ?: _saved.value.firstOrNull()
+    }
+
+    fun watched(context: Context, camera: Camera) = prefs(context).edit().putString(KEY_LAST, camera.link).apply()
 
     private fun save(context: Context, cameras: List<Camera>) {
         prefs(context).edit().putString(KEY_CAMERAS, json.encodeToString(cameras)).apply()

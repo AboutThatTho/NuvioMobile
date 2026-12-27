@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">カメラを表示または非表示</string>
+    <string name="button_mapper_camera_subtitle">カメラを小さなウィンドウで開き、もう一度押すと閉じます</string>
+    <string name="button_mapper_camera_none">先にカメラを追加してください：クイック設定 → カメラ</string>
+</resources>

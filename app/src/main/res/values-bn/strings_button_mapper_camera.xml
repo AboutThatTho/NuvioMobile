@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">ক্যামেরা দেখান বা লুকান</string>
+    <string name="button_mapper_camera_subtitle">ছোট উইন্ডোতে ক্যামেরা খোলে, আবার চাপলে বন্ধ হয়</string>
+    <string name="button_mapper_camera_none">আগে একটি ক্যামেরা যোগ করুন: দ্রুত সেটিংস, তারপর ক্যামেরা।</string>
+</resources>

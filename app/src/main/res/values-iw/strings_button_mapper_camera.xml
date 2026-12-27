@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">הצגה או הסתרה של המצלמה</string>
+    <string name="button_mapper_camera_subtitle">פותח את המצלמה בחלון קטן וסוגר אותה בלחיצה הבאה</string>
+    <string name="button_mapper_camera_none">יש להוסיף קודם מצלמה: הגדרות מהירות ואז מצלמות.</string>
+</resources>
