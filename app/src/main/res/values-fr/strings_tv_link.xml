@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Autoriser %1$s à lire sur cette TV ?</string>
+    <string name="tv_link_ask_text">Il peut lancer des vidéos ici et servir de télécommande. Vérifiez qu\'il affiche aussi ce numéro.</string>
+    <string name="tv_link_allow">Autoriser</string>
+    <string name="tv_link_play_on_tv">Lire sur la TV</string>
+    <string name="tv_link_choose_allow">Choisissez Autoriser sur la TV. Elle affiche aussi ce numéro.</string>
+    <string name="tv_link_playing_on">Lecture sur %1$s</string>
+    <string name="tv_link_connected_to">Connecté à %1$s</string>
+    <string name="tv_link_denied">%1$s n\'a pas autorisé ce téléphone.</string>
+    <string name="tv_link_not_open">Ouvrez Nuvio Launcher sur %1$s, puis réessayez.</string>
+    <string name="tv_link_no_answer">%1$s ne répond pas.</string>
+    <string name="tv_link_other_app">Une autre application est ouverte sur la TV. Accueil ramène Nuvio.</string>
+    <string name="tv_link_up">Haut</string>
+    <string name="tv_link_down">Bas</string>
+    <string name="tv_link_left">Gauche</string>
+    <string name="tv_link_right">Droite</string>
+    <string name="tv_link_rewind">Retour rapide</string>
+    <string name="tv_link_forward">Avance rapide</string>
+</resources>

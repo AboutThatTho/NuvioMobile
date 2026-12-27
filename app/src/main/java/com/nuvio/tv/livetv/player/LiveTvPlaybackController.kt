@@ -724,6 +724,9 @@ class LiveTvPlaybackController @Inject constructor(
         sourceLater: Boolean = false,
         startFullscreen: Boolean = false,
     ) {
+        // A phone connected to a TV plays the channel picked there.
+        val picked = overrideUrl == null && catchupTitle == null && stalkerStream == null && !sourceLater && reconnectAttempt == 0 && !switchingToBackup && currentChannel?.key != channel.key
+        if (com.nuvio.tv.mobile.PlayOnTv.takesChannel(channel.key, channel.name, picked)) { if (currentChannel != null) stop(); return }
         // A list channel's link is not a stream: find what is on now, then play that (see playListChannel).
         val isListChannel = channel.url.startsWith(com.nuvio.tv.livetv.lists.LIST_CHANNEL_SCHEME)
         if (isListChannel && overrideUrl == null) { playListChannel(channel); return }

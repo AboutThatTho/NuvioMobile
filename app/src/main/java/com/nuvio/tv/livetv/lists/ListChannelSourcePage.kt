@@ -19,6 +19,7 @@ object ListChannelSourcePage {
     /** The channel the open source page is choosing for. */
     @Volatile
     private var choosingFor: String? = null
+    val choosing: Boolean get() = choosingFor != null
 
     /** A source picked for a channel: its link and headers, waiting for the channel to play it. */
     data class Pick(val channelUrl: String, val url: String, val headers: Map<String, String>)

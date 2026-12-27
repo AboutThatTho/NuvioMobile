@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Permiți ca %1$s să redea pe acest TV?</string>
+    <string name="tv_link_ask_text">Poate porni videoclipuri aici și poate fi telecomanda ta. Verifică dacă arată și el acest număr.</string>
+    <string name="tv_link_allow">Permite</string>
+    <string name="tv_link_play_on_tv">Redă pe TV</string>
+    <string name="tv_link_choose_allow">Alege Permite pe TV. Arată și el acest număr.</string>
+    <string name="tv_link_playing_on">Se redă pe %1$s</string>
+    <string name="tv_link_connected_to">Conectat la %1$s</string>
+    <string name="tv_link_denied">%1$s nu a permis acest telefon.</string>
+    <string name="tv_link_not_open">Deschide Nuvio Launcher pe %1$s, apoi încearcă din nou.</string>
+    <string name="tv_link_no_answer">%1$s nu răspunde.</string>
+    <string name="tv_link_other_app">Pe TV este deschisă altă aplicație. Acasă readuce Nuvio.</string>
+    <string name="tv_link_up">Sus</string>
+    <string name="tv_link_down">Jos</string>
+    <string name="tv_link_left">Stânga</string>
+    <string name="tv_link_right">Dreapta</string>
+    <string name="tv_link_rewind">Derulare înapoi</string>
+    <string name="tv_link_forward">Derulare înainte</string>
+</resources>

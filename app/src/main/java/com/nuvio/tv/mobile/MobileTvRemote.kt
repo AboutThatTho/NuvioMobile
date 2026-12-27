@@ -1,0 +1,327 @@
+package com.nuvio.tv.mobile
+
+import android.os.SystemClock
+import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.FastForward
+import androidx.compose.material.icons.filled.FastRewind
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.KeyPhase
+import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.TvKey
+import com.nuvio.tv.core.tvlink.TvState
+import com.nuvio.tv.ui.components.NuvioOverlayButton
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.screens.home.BAR_GAP
+import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+
+/** The phone's one page about TVs: picking one, then its remote. Opened by the TV buttons and the bar. */
+internal object PhoneTvPages {
+    var isOpen by mutableStateOf(false)
+        private set
+
+    /** With one TV around there is nothing to pick. */
+    fun open() {
+        val now = PhoneTvLink.state.value
+        if (now.tv == null) now.tvs.singleOrNull()?.let(PhoneTvLink::connect)
+        isOpen = true
+    }
+
+    fun close() {
+        isOpen = false
+        // Closed before the TV said yes: the phone stops waiting.
+        PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }
+    }
+}
+
+/** Whether there is a TV to play on, or one in use. */
+@Composable
+internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.let { it.tvs.isNotEmpty() || it.tv != null }
+
+@Composable
+internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.connected
+
+/** On a phone, for as long as the app shows: looks for TVs, and holds the page about them. */
+@Composable
+internal fun PhoneTvLinkEffect() {
+    val context = LocalContext.current
+    LifecycleStartEffect(Unit) {
+        PhoneTvLink.appOpened(context)
+        onStopOrDispose { PhoneTvLink.appClosed() }
+    }
+    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close) { close -> TvPages(state, close) }
+    // The TV went away while something else was open here.
+    val lost = state.problem?.takeIf { !PhoneTvPages.isOpen }?.let { problemText(it, state.tv?.name.orEmpty()) }
+    LaunchedEffect(lost) {
+        if (lost != null) {
+            Toast.makeText(context, lost, Toast.LENGTH_LONG).show()
+            PhoneTvLink.disconnect()
+        }
+    }
+}
+
+/** The TV button at the top of Home, only there while a TV is around. */
+@Composable
+internal fun MobileTvButton(modifier: Modifier = Modifier) {
+    if (!rememberTvNearby()) return
+    Box(
+        modifier.size(MOBILE_BACK_ROW).clip(CircleShape).background(NuvioTheme.colors.Background.copy(alpha = 0.45f)).clickable(role = Role.Button, onClick = PhoneTvPages::open),
+        contentAlignment = Alignment.Center,
+    ) { TvIcon(rememberTvConnected()) }
+}
+
+/** The same in Home's top bar, on a phone or tablet held sideways. */
+@Composable
+internal fun HomeTopBarTvButton() {
+    if (!rememberIsPhoneDevice() || !rememberTvNearby()) return
+    Box(Modifier.padding(end = BAR_GAP)) { NuvioOverlayButton(PhoneTvPages::open) { TvIcon(rememberTvConnected(), 18.dp) } }
+}
+
+@Composable
+private fun TvIcon(on: Boolean, size: Dp = 24.dp) =
+    Icon(Icons.Default.Tv, stringResource(R.string.tv_link_play_on_tv), Modifier.size(size), tint = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
+
+/** What the connected TV is playing, above the bottom bar. A tap opens the remote. */
+@Composable
+internal fun MobileOnTvBar() {
+    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    AnimatedVisibility(state.connected) { OnTvBar(state) }
+}
+
+@Composable
+internal fun OnTvBar(state: PhoneTvState) {
+    val now = state.now
+    Row(
+        Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).clickable(role = Role.Button, onClick = PhoneTvPages::open)
+            .heightIn(min = 56.dp).padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+    ) {
+        Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.Secondary)
+        Column(Modifier.weight(1f).padding(vertical = NuvioTheme.spacing.xs)) {
+            val on = stringResource(if (now.title.isEmpty()) R.string.tv_link_connected_to else R.string.tv_link_playing_on, state.tv?.name.orEmpty())
+            if (now.title.isNotEmpty()) Text(now.title, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(on, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (now.kind != TvState.Kind.NOTHING) PlayPause(now, 48.dp)
+    }
+}
+
+/** Picking a TV, waiting for its yes, then the remote. */
+@Composable
+internal fun ColumnScope.TvPages(state: PhoneTvState, close: (then: () -> Unit) -> Unit) {
+    val tv = state.tv
+    when {
+        state.connected && tv != null -> TvRemote(tv.name, state, PhoneTvLink::send) { close(PhoneTvLink::disconnect) }
+        tv != null && state.problem == null -> {
+            Heading(tv.name)
+            val code = state.code
+            if (code == null) Line(stringResource(R.string.music_mx_connecting)) else {
+                Line(stringResource(R.string.tv_link_choose_allow))
+                Text(code, Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.md), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center)
+            }
+        }
+        else -> {
+            Heading(stringResource(R.string.tv_link_play_on_tv))
+            if (state.problem != null && tv != null) Line(problemText(state.problem, tv.name))
+            // The one that didn't work stays to be tried again, also when it is no longer seen.
+            (state.tvs + listOfNotNull(tv)).distinctBy { it.id }.forEach { one ->
+                MobileSheetRow(one.name, onClick = { PhoneTvLink.connect(one) }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun problemText(problem: PhoneTvState.Problem, tv: String) = stringResource(
+    when (problem) {
+        PhoneTvState.Problem.DENIED -> R.string.tv_link_denied
+        PhoneTvState.Problem.NOT_OPEN -> R.string.tv_link_not_open
+        PhoneTvState.Problem.NO_ANSWER -> R.string.tv_link_no_answer
+    }, tv
+)
+
+@Composable
+private fun Heading(text: String) = Text(
+    text, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary,
+    textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis
+)
+
+@Composable
+private fun Line(text: String, maxLines: Int = 4) = Text(
+    text, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm), style = MaterialTheme.typography.bodyMedium,
+    color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center, maxLines = maxLines, overflow = TextOverflow.Ellipsis
+)
+
+/** The remote: the TV's own buttons, held as long as they are held here, and pause and skip for what plays. */
+@Composable
+private fun TvRemote(name: String, state: PhoneTvState, send: (PhoneSays) -> Unit, onDisconnect: () -> Unit) {
+    val now = state.now
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Heading(name)
+        Line(
+            when {
+                !now.inFront -> stringResource(R.string.tv_link_other_app)
+                now.detail.isNotEmpty() && now.title.isNotEmpty() -> "${now.detail}  •  ${now.title}"
+                else -> now.title
+            }, maxLines = if (now.inFront) 2 else 4
+        )
+        if (now.durationMs > 0L) Progress(state)
+        fun press(key: TvKey) = { phase: KeyPhase -> send(PhoneSays.Key(key, phase)) }
+        Box(Modifier.padding(vertical = NuvioTheme.spacing.md).size(232.dp).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f), CircleShape)) {
+            HeldButton(Icons.Default.KeyboardArrowUp, stringResource(R.string.tv_link_up), Modifier.align(Alignment.TopCenter), press(TvKey.UP))
+            HeldButton(Icons.Default.KeyboardArrowDown, stringResource(R.string.tv_link_down), Modifier.align(Alignment.BottomCenter), press(TvKey.DOWN))
+            // Left and right stay where they are on a remote, in every language.
+            @Suppress("DEPRECATION")
+            HeldButton(Icons.Default.KeyboardArrowLeft, stringResource(R.string.tv_link_left), Modifier.align(androidx.compose.ui.AbsoluteAlignment.CenterLeft), press(TvKey.LEFT))
+            @Suppress("DEPRECATION")
+            HeldButton(Icons.Default.KeyboardArrowRight, stringResource(R.string.tv_link_right), Modifier.align(androidx.compose.ui.AbsoluteAlignment.CenterRight), press(TvKey.RIGHT))
+            HeldButton(null, stringResource(R.string.tv_setup_badge_ok), Modifier.align(Alignment.Center).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.12f), CircleShape), press(TvKey.SELECT))
+        }
+        Row(Modifier.widthIn(max = 400.dp).fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+            HeldButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onPress = press(TvKey.BACK))
+            if (now.kind != TvState.Kind.NOTHING) {
+                val music = now.kind == TvState.Kind.MUSIC
+                if (now.canSkip) TapButton(if (music) Icons.Default.SkipPrevious else Icons.Default.FastRewind, stringResource(if (music) R.string.now_playing_previous else R.string.tv_link_rewind)) { send(PhoneSays.Skip(forward = false)) }
+                PlayPause(now, send = send)
+                if (now.canSkip) TapButton(if (music) Icons.Default.SkipNext else Icons.Default.FastForward, stringResource(if (music) R.string.now_playing_next else R.string.tv_link_forward)) { send(PhoneSays.Skip(forward = true)) }
+            }
+            HeldButton(Icons.Default.Home, stringResource(R.string.nav_home), onPress = press(TvKey.HOME))
+        }
+        MobileSheetRow(stringResource(R.string.music_mx_disconnect), onClick = onDisconnect) { Icon(Icons.Default.Close, null, tint = NuvioTheme.colors.TextSecondary) }
+    }
+}
+
+/** How far the video is, counted on between the TV's messages. */
+@Composable
+private fun Progress(state: PhoneTvState) {
+    val now = state.now
+    val at by produceState(now.positionMs, now, state.heardAt) {
+        while (true) {
+            value = now.positionMs + if (now.playing) SystemClock.elapsedRealtime() - state.heardAt else 0L
+            delay(1_000)
+        }
+    }
+    Box(Modifier.padding(horizontal = NuvioTheme.spacing.xl).fillMaxWidth().height(3.dp).clip(CircleShape).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.2f))) {
+        Box(Modifier.fillMaxWidth((at.toFloat() / now.durationMs).coerceIn(0f, 1f)).fillMaxHeight().background(NuvioTheme.colors.Secondary))
+    }
+}
+
+@Composable
+private fun PlayPause(now: TvState, size: Dp = BUTTON, send: (PhoneSays) -> Unit = { PhoneTvLink.send(it) }) =
+    TapButton(if (now.playing) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (now.playing) R.string.now_playing_pause else R.string.now_playing_play), size) { send(PhoneSays.Pause(now.playing)) }
+
+@Composable
+private fun TapButton(icon: ImageVector, label: String, size: Dp = BUTTON, onClick: () -> Unit) =
+    Box(Modifier.size(size).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) { Icon(icon, label, tint = NuvioTheme.colors.TextPrimary) }
+
+/** A button of the TV's remote: down as the finger lands and up as it lifts, repeating while it stays. No [icon]: its name shows. */
+@Composable
+private fun HeldButton(icon: ImageVector?, label: String, modifier: Modifier = Modifier, onPress: (KeyPhase) -> Unit) {
+    val press by rememberUpdatedState(onPress)
+    val haptics = LocalHapticFeedback.current
+    var down by remember { mutableStateOf(false) }
+    Box(
+        modifier.size(if (icon == null) 84.dp else BUTTON + 8.dp).clip(CircleShape).background(if (down) NuvioTheme.colors.TextPrimary.copy(alpha = 0.2f) else Color.Transparent)
+            .semantics {
+                role = Role.Button
+                contentDescription = label
+                onClick { press(KeyPhase.DOWN); press(KeyPhase.UP); true }
+            }
+            .pointerInput(Unit) {
+                detectTapGestures(onPress = {
+                    down = true
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    press(KeyPhase.DOWN)
+                    var lifted = false
+                    try {
+                        coroutineScope {
+                            val repeats = launch {
+                                delay(viewConfiguration.longPressTimeoutMillis)
+                                while (isActive) { press(KeyPhase.REPEAT); delay(REPEAT_MS) }
+                            }
+                            try { lifted = tryAwaitRelease() } finally { repeats.cancel() }
+                        }
+                    } finally {
+                        down = false
+                        press(if (lifted) KeyPhase.UP else KeyPhase.CANCEL)
+                    }
+                })
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (icon != null) Icon(icon, null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(28.dp))
+        else Text(label, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+    }
+}
+
+private val BUTTON = 52.dp
+/** Between repeats of a held button, as Android's own. */
+private const val REPEAT_MS = 125L

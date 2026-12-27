@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">السماح لـ %1$s بالتشغيل على هذا التلفاز؟</string>
+    <string name="tv_link_ask_text">يمكنه تشغيل مقاطع الفيديو هنا والعمل كجهاز تحكم. تأكد من أنه يعرض هذا الرقم أيضًا.</string>
+    <string name="tv_link_allow">سماح</string>
+    <string name="tv_link_play_on_tv">تشغيل على التلفاز</string>
+    <string name="tv_link_choose_allow">اختر \"سماح\" على التلفاز. يعرض هذا الرقم أيضًا.</string>
+    <string name="tv_link_playing_on">يعمل على %1$s</string>
+    <string name="tv_link_connected_to">متصل بـ %1$s</string>
+    <string name="tv_link_denied">لم يسمح %1$s لهذا الهاتف.</string>
+    <string name="tv_link_not_open">افتح Nuvio Launcher على %1$s ثم حاول مرة أخرى.</string>
+    <string name="tv_link_no_answer">%1$s لا يستجيب.</string>
+    <string name="tv_link_other_app">هناك تطبيق آخر مفتوح على التلفاز. زر الشاشة الرئيسية يعيد Nuvio.</string>
+    <string name="tv_link_up">أعلى</string>
+    <string name="tv_link_down">أسفل</string>
+    <string name="tv_link_left">يسار</string>
+    <string name="tv_link_right">يمين</string>
+    <string name="tv_link_rewind">إرجاع</string>
+    <string name="tv_link_forward">تقديم سريع</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Playing on the TV from a phone, and the phone as its remote (core/tvlink, mobile/MobileTvRemote.kt). %1$s is the phone's or the TV's name. -->
+    <string name="tv_link_ask_title">Let %1$s Play on This TV?</string>
+    <string name="tv_link_ask_text">It can start videos here and be your remote. Check that it shows this number too.</string>
+    <string name="tv_link_allow">Allow</string>
+    <string name="tv_link_play_on_tv">Play on TV</string>
+    <string name="tv_link_choose_allow">Choose Allow on the TV. It shows this number too.</string>
+    <string name="tv_link_playing_on">Playing on %1$s</string>
+    <string name="tv_link_connected_to">Connected to %1$s</string>
+    <string name="tv_link_denied">%1$s didn\'t allow this phone.</string>
+    <string name="tv_link_not_open">Open Nuvio Launcher on %1$s, then try again.</string>
+    <string name="tv_link_no_answer">%1$s isn\'t answering.</string>
+    <string name="tv_link_other_app">Another app is open on the TV. Home brings Nuvio back.</string>
+    <string name="tv_link_up">Up</string>
+    <string name="tv_link_down">Down</string>
+    <string name="tv_link_left">Left</string>
+    <string name="tv_link_right">Right</string>
+    <string name="tv_link_rewind">Rewind</string>
+    <string name="tv_link_forward">Fast Forward</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Dopustiti da %1$s reproducira na ovom TV-u?</string>
+    <string name="tv_link_ask_text">Može ovdje pokretati videozapise i biti vaš daljinski. Provjerite prikazuje li i on ovaj broj.</string>
+    <string name="tv_link_allow">Dopusti</string>
+    <string name="tv_link_play_on_tv">Reproduciraj na TV-u</string>
+    <string name="tv_link_choose_allow">Odaberite Dopusti na TV-u. I on prikazuje ovaj broj.</string>
+    <string name="tv_link_playing_on">Reproducira se na: %1$s</string>
+    <string name="tv_link_connected_to">Povezano s: %1$s</string>
+    <string name="tv_link_denied">%1$s nije dopustio ovaj telefon.</string>
+    <string name="tv_link_not_open">Otvorite Nuvio Launcher na uređaju %1$s pa pokušajte ponovno.</string>
+    <string name="tv_link_no_answer">%1$s ne odgovara.</string>
+    <string name="tv_link_other_app">Na TV-u je otvorena druga aplikacija. Početna vraća Nuvio.</string>
+    <string name="tv_link_up">Gore</string>
+    <string name="tv_link_down">Dolje</string>
+    <string name="tv_link_left">Lijevo</string>
+    <string name="tv_link_right">Desno</string>
+    <string name="tv_link_rewind">Premotaj natrag</string>
+    <string name="tv_link_forward">Premotaj naprijed</string>
+</resources>

@@ -62,6 +62,7 @@ interface SportsEntryPoint {
 
 /** Opens Live TV full screen on whatever it's now playing (or about to replay). */
 fun openLiveTvFullscreen(navController: NavController) {
+    if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return
     // The shared video view starts full screen on its first frame. Going through the player
     // alias as well would open this destination twice and briefly expose the guide.
     com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()

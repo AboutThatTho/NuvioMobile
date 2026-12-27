@@ -290,6 +290,7 @@ internal fun NavGraphBuilder.playerDestination(
             }
         )
     ) { backStackEntry ->
+        if (com.nuvio.tv.mobile.playsOnTv(navController, backStackEntry)) return@composable
         fun popBackToStream(): Boolean {
             val autoPlayNavigation = backStackEntry.arguments
                 ?.getString("autoPlayNav")
@@ -350,6 +351,7 @@ internal fun NavGraphBuilder.playerDestination(
         // The same view model the player screen uses, so the card can follow the playback position.
         val upNextPlayerVm: com.nuvio.tv.ui.screens.player.PlayerViewModel =
             androidx.hilt.navigation.compose.hiltViewModel()
+        com.nuvio.tv.ui.screens.player.TvLinkPlayerHook(upNextPlayerVm)
 
         val ytPlayerVm: com.nuvio.tv.youtube.YouTubePlayerViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 

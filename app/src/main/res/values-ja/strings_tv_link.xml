@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">%1$s にこのテレビでの再生を許可しますか？</string>
+    <string name="tv_link_ask_text">ここで動画を再生したり、リモコンとして使えます。スマホにも同じ番号が出ているか確認してください。</string>
+    <string name="tv_link_allow">許可</string>
+    <string name="tv_link_play_on_tv">テレビで再生</string>
+    <string name="tv_link_choose_allow">テレビで「許可」を選んでください。テレビにも同じ番号が出ています。</string>
+    <string name="tv_link_playing_on">%1$s で再生中</string>
+    <string name="tv_link_connected_to">%1$s に接続中</string>
+    <string name="tv_link_denied">%1$s はこのスマホを許可しませんでした。</string>
+    <string name="tv_link_not_open">%1$s で Nuvio Launcher を開いてから、もう一度お試しください。</string>
+    <string name="tv_link_no_answer">%1$s が応答しません。</string>
+    <string name="tv_link_other_app">テレビで別のアプリが開いています。ホームで Nuvio に戻ります。</string>
+    <string name="tv_link_up">上</string>
+    <string name="tv_link_down">下</string>
+    <string name="tv_link_left">左</string>
+    <string name="tv_link_right">右</string>
+    <string name="tv_link_rewind">巻き戻し</string>
+    <string name="tv_link_forward">早送り</string>
+</resources>

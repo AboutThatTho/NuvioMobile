@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">允許 %1$s 在這台電視上播放？</string>
+    <string name="tv_link_ask_text">它可以在這裡播放影片，也可以當作遙控器。請確認它也顯示這個數字。</string>
+    <string name="tv_link_allow">允許</string>
+    <string name="tv_link_play_on_tv">在電視上播放</string>
+    <string name="tv_link_choose_allow">請在電視上選擇「允許」。電視也顯示這個數字。</string>
+    <string name="tv_link_playing_on">正在 %1$s 上播放</string>
+    <string name="tv_link_connected_to">已連線到 %1$s</string>
+    <string name="tv_link_denied">%1$s 沒有允許這支手機。</string>
+    <string name="tv_link_not_open">請在 %1$s 上開啟 Nuvio Launcher，然後再試一次。</string>
+    <string name="tv_link_no_answer">%1$s 沒有回應。</string>
+    <string name="tv_link_other_app">電視上開啟了其他應用程式。按首頁可回到 Nuvio。</string>
+    <string name="tv_link_up">上</string>
+    <string name="tv_link_down">下</string>
+    <string name="tv_link_left">左</string>
+    <string name="tv_link_right">右</string>
+    <string name="tv_link_rewind">倒轉</string>
+    <string name="tv_link_forward">快轉</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Izinkan %1$s Memutar di TV Ini?</string>
+    <string name="tv_link_ask_text">Perangkat ini bisa memulai video di sini dan menjadi remote Anda. Pastikan angka ini juga muncul di sana.</string>
+    <string name="tv_link_allow">Izinkan</string>
+    <string name="tv_link_play_on_tv">Putar di TV</string>
+    <string name="tv_link_choose_allow">Pilih Izinkan di TV. Angka ini juga muncul di sana.</string>
+    <string name="tv_link_playing_on">Diputar di %1$s</string>
+    <string name="tv_link_connected_to">Terhubung ke %1$s</string>
+    <string name="tv_link_denied">%1$s tidak mengizinkan ponsel ini.</string>
+    <string name="tv_link_not_open">Buka Nuvio Launcher di %1$s, lalu coba lagi.</string>
+    <string name="tv_link_no_answer">%1$s tidak merespons.</string>
+    <string name="tv_link_other_app">Aplikasi lain sedang terbuka di TV. Beranda mengembalikan Nuvio.</string>
+    <string name="tv_link_up">Atas</string>
+    <string name="tv_link_down">Bawah</string>
+    <string name="tv_link_left">Kiri</string>
+    <string name="tv_link_right">Kanan</string>
+    <string name="tv_link_rewind">Putar Mundur</string>
+    <string name="tv_link_forward">Maju Cepat</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Leisti %1$s leisti vaizdą šiame televizoriuje?</string>
+    <string name="tv_link_ask_text">Jis galės čia paleisti vaizdo įrašus ir būti jūsų pulteliu. Patikrinkite, ar jis taip pat rodo šį skaičių.</string>
+    <string name="tv_link_allow">Leisti</string>
+    <string name="tv_link_play_on_tv">Leisti televizoriuje</string>
+    <string name="tv_link_choose_allow">Televizoriuje pasirinkite „Leisti“. Jis taip pat rodo šį skaičių.</string>
+    <string name="tv_link_playing_on">Leidžiama: %1$s</string>
+    <string name="tv_link_connected_to">Prisijungta prie: %1$s</string>
+    <string name="tv_link_denied">%1$s neleido šio telefono.</string>
+    <string name="tv_link_not_open">Atidarykite „Nuvio Launcher“ įrenginyje %1$s ir bandykite dar kartą.</string>
+    <string name="tv_link_no_answer">%1$s neatsako.</string>
+    <string name="tv_link_other_app">Televizoriuje atidaryta kita programa. Pradžia grąžina „Nuvio“.</string>
+    <string name="tv_link_up">Aukštyn</string>
+    <string name="tv_link_down">Žemyn</string>
+    <string name="tv_link_left">Kairėn</string>
+    <string name="tv_link_right">Dešinėn</string>
+    <string name="tv_link_rewind">Atsukti</string>
+    <string name="tv_link_forward">Persukti pirmyn</string>
+</resources>

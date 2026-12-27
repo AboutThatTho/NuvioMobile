@@ -278,7 +278,7 @@ private fun LiveTvGuideScreenBody(
     // Back did nothing until pressed several times).
     var fullscreenComing by remember { mutableStateOf(false) }
     fun goFullscreen() {
-        fullscreenShown = true
+        fullscreenShown = !com.nuvio.tv.mobile.PlayOnTv.hasChannel
     }
     fun openMultiview(channelKey: String?) {
         com.nuvio.tv.livetv.multiview.MultiviewQueue.preparePrimary(
@@ -3105,6 +3105,7 @@ object LiveTvFullscreen {
     val requests = kotlinx.coroutines.flow.MutableStateFlow(0)
     var pending by mutableStateOf(false)
     fun request() {
+        if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return
         pending = true
         requests.value++
     }
