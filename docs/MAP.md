@@ -1652,6 +1652,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
+- `SetupPageTest.kt`: SetupPageTest
 - `SetupPhoneAccountsTest.kt`: SetupPhoneAccountsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
