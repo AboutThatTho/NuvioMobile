@@ -45,4 +45,26 @@ class YouTubeAudioTracksTest {
         val bare = "<MPD><Period><AdaptationSet mimeType=\"video/mp4\"/></Period></MPD>".toByteArray()
         assertEquals(String(bare), String(YouTubeAudioTracks.tidy(bare)))
     }
+
+    @Test
+    fun `adds AudioChannelConfiguration for surround and stereo YouTube itags`() {
+        val manifest = ("<?xml version=\"1.0\"?><MPD><Period>" +
+            "<AdaptationSet id=\"1\" mimeType=\"audio/mp4\" lang=\"en-US (original)\">" +
+            "<Representation id=\"140\" codecs=\"mp4a.40.2\" audioSamplingRate=\"44100\" bandwidth=\"128000\"><BaseURL>http://a/140</BaseURL></Representation>" +
+            "<Representation id=\"328\" codecs=\"ec-3\" audioSamplingRate=\"44100\" bandwidth=\"384000\"><BaseURL>http://a/328</BaseURL></Representation>" +
+            "<Representation id=\"380-drc\" codecs=\"ac-3\" audioSamplingRate=\"44100\" bandwidth=\"384000\"><BaseURL>http://a/380</BaseURL></Representation>" +
+            "<Representation id=\"258\" codecs=\"mp4a.40.2\" audioSamplingRate=\"44100\" bandwidth=\"384000\"><BaseURL>http://a/258</BaseURL></Representation>" +
+            "</AdaptationSet></Period></MPD>").toByteArray()
+
+        val out = String(YouTubeAudioTracks.tidy(manifest))
+        assertEquals(6, YouTubeAudioTracks.inferredChannelsForRepresentationId("328"))
+        assertEquals(6, YouTubeAudioTracks.inferredChannelsForRepresentationId("380-drc"))
+        assertEquals(6, YouTubeAudioTracks.inferredChannelsForRepresentationId("258"))
+        assertEquals(2, YouTubeAudioTracks.inferredChannelsForRepresentationId("140"))
+        assertTrue(out, out.contains("urn:mpeg:dash:23003:3:audio_channel_configuration:2011"))
+        assertEquals(3, Regex("value=\"6\"").findAll(out).count())
+        assertEquals(1, Regex("value=\"2\"").findAll(out).count())
+        assertEquals(3, Regex("audioSamplingRate=\"48000\"").findAll(out).count())
+        assertEquals(1, Regex("audioSamplingRate=\"44100\"").findAll(out).count())
+    }
 }

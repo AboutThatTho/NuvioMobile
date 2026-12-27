@@ -84,6 +84,7 @@ internal fun YouTubeSettingsContent(
     var hideWatched by remember { mutableStateOf(YouTubeSettings.hideWatched(context)) }
     var hideUpcoming by remember { mutableStateOf(YouTubeSettings.hideUpcoming(context)) }
     var codec by remember { mutableStateOf(YouTubeSettings.codecPreference(context)) }
+    var audioPreference by remember { mutableStateOf(YouTubeSettings.audioPreference(context)) }
     var compatibility by remember { mutableStateOf(YouTubeSettings.compatibilityMode(context)) }
     var contentRegion by remember { mutableStateOf(YouTubeSettings.contentRegion(context)) }
     var showContentRegion by remember { mutableStateOf(false) }
@@ -244,6 +245,16 @@ internal fun YouTubeSettingsContent(
                             Toast.LENGTH_SHORT,
                         ).show()
                     }
+                }
+            )
+            SettingsActionRow(
+                title = stringResource(R.string.nutube_settings_audio_preference),
+                subtitle = YouTubeSettings.audioPreferenceDescription(context, audioPreference),
+                value = YouTubeSettings.audioPreferenceLabel(context, audioPreference),
+                onClick = {
+                    val choices = YouTubeSettings.audioPreferenceChoices
+                    audioPreference = choices[(choices.indexOf(audioPreference).coerceAtLeast(0) + 1) % choices.size]
+                    YouTubeSettings.setAudioPreference(context, audioPreference)
                 }
             )
             SettingsActionRow(

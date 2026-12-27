@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -827,7 +828,22 @@ public class YouTubeMPDBuilder implements MPDBuilder {
         Set<MediaFormat> mediaFormats = formatMap.get(language);
 
         if (mediaFormats == null) {
-            mediaFormats = new TreeSet<>(new MediaFormatComparator());
+            // Tie-break equal bitrates by itag/mimeType so TreeSet never drops distinct audio codecs
+            // (e.g. E-AC-3 itag 328, AC-3 itag 380, and AAC 5.1 itag 258 sharing 384 kbps).
+            Comparator<MediaFormat> base = new MediaFormatComparator();
+            mediaFormats = new TreeSet<>((left, right) -> {
+                int cmp = base.compare(left, right);
+                if (cmp != 0) return cmp;
+                String lTag = left.getITag() != null ? left.getITag() : "";
+                String rTag = right.getITag() != null ? right.getITag() : "";
+                cmp = lTag.compareTo(rTag);
+                if (cmp != 0) return cmp;
+                String lMime = left.getMimeType() != null ? left.getMimeType() : "";
+                String rMime = right.getMimeType() != null ? right.getMimeType() : "";
+                cmp = lMime.compareTo(rMime);
+                if (cmp != 0) return cmp;
+                return Boolean.compare(left.isDrc(), right.isDrc());
+            });
             formatMap.put(language, mediaFormats);
         }
 
