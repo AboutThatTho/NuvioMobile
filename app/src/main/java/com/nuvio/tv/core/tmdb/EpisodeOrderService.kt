@@ -1,16 +1,11 @@
 package com.nuvio.tv.core.tmdb
 
-import android.content.Context
 import android.util.Log
-import androidx.annotation.StringRes
 import com.nuvio.tv.BuildConfig
-import com.nuvio.tv.R
-import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbEpisodeGroupDetails
 import com.nuvio.tv.domain.model.EpisodeOrder
 import com.nuvio.tv.domain.model.Meta
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -22,7 +17,6 @@ import javax.inject.Singleton
 /** The other orders a show's episodes come in, from TMDB's episode groups. */
 @Singleton
 class EpisodeOrderService @Inject constructor(
-    @param:ApplicationContext private val context: Context,
     private val tmdbApi: TmdbApi,
     private val tmdbService: TmdbService
 ) {
@@ -34,10 +28,7 @@ class EpisodeOrderService @Inject constructor(
     suspend fun ordersFor(meta: Meta): List<EpisodeOrder>? {
         val tmdbId = tmdbService.ensureTmdbId(meta.id, "series", fallbackImdbId = meta.imdbId)?.toIntOrNull() ?: return null
         val groups = groupsOf(tmdbId) ?: return null
-        val names = context.withAppLocale()
-        return groups.mapNotNull { group -> buildEpisodeOrder(group, group.label(names), meta.videos) }
-            .distinctBy { it.numbers }
-            .withDistinctNames()
+        return groups.mapNotNull { buildEpisodeOrder(it, meta.videos) }.distinctBy { it.numbers }
     }
 
     private suspend fun groupsOf(tmdbId: Int): List<TmdbEpisodeGroupDetails>? {
@@ -60,32 +51,9 @@ class EpisodeOrderService @Inject constructor(
         }
     }
 
-    private fun TmdbEpisodeGroupDetails.label(names: Context): String =
-        name?.trim()?.takeIf { it.isNotEmpty() } ?: names.getString(typeName(type))
-
-    /** Two orders with one name can't be told apart in a menu, so the later ones get a number. */
-    private fun List<EpisodeOrder>.withDistinctNames(): List<EpisodeOrder> {
-        val seen = mutableMapOf<String, Int>()
-        return map { order ->
-            val count = seen.merge(order.name.lowercase(), 1, Int::plus) ?: 1
-            if (count == 1) order else order.copy(name = "${order.name} ($count)")
-        }
-    }
-
     private companion object {
         const val TAG = "EpisodeOrders"
         const val MAX_GROUPS = 8
         const val CACHE_MS = 24 * 60 * 60 * 1000L
-
-        @StringRes
-        fun typeName(type: Int?): Int = when (type) {
-            1 -> R.string.playback_order_air_date
-            2 -> R.string.playback_order_absolute
-            3 -> R.string.playback_order_dvd
-            4 -> R.string.playback_order_digital
-            5 -> R.string.playback_order_story
-            6 -> R.string.playback_order_production
-            else -> R.string.playback_order_tv
-        }
     }
 }

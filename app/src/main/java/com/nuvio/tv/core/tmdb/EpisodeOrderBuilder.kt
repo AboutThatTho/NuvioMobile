@@ -21,8 +21,9 @@ private class Known(val number: EpisodeNumber, val title: String, val date: Loca
  * TMDB's [group] as an order for the show's own [videos], or null when it is no use: it leaves out
  * more than a fifth of the show's regular episodes, or changes nothing about them.
  */
-internal fun buildEpisodeOrder(group: TmdbEpisodeGroupDetails, name: String, videos: List<Video>): EpisodeOrder? {
+internal fun buildEpisodeOrder(group: TmdbEpisodeGroupDetails, videos: List<Video>): EpisodeOrder? {
     val id = group.id ?: return null
+    val name = group.name?.trim().orEmpty()
     val known = videos.mapNotNull { v ->
         val number = (v.season ?: return@mapNotNull null) to (v.episode ?: return@mapNotNull null)
         Known(number, usefulTitle(v.title), parseEpisodeReleaseLocalDate(v.released))
@@ -34,7 +35,7 @@ internal fun buildEpisodeOrder(group: TmdbEpisodeGroupDetails, name: String, vid
     if (regular.count { it in found } < regular.size * MIN_COVERAGE) return null
     val numbers = EpisodeOrder(id, name, found).withEveryEpisode(videos)
     if (regular.all { numbers[it] == it }) return null
-    return EpisodeOrder(id, name, numbers)
+    return EpisodeOrder(id, name, numbers, group.type)
 }
 
 /** The group's episodes with the season and number each is shown with. */

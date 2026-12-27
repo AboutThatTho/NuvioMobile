@@ -68,7 +68,7 @@ class EpisodeOrderStore @Inject constructor(
 }
 
 internal fun EpisodeOrder.toJson(): String = JSONObject()
-    .put("id", id).put("name", name)
+    .put("id", id).put("name", name).putOpt("type", type)
     .put("numbers", JSONArray(numbers.flatMap { (own, shown) -> listOf(own.first, own.second, shown.first, shown.second) }))
     .toString()
 
@@ -77,5 +77,5 @@ internal fun String.toEpisodeOrder(): EpisodeOrder? = runCatching {
     val flat = json.getJSONArray("numbers")
     EpisodeOrder(json.getString("id"), json.getString("name"), (0 until flat.length() step 4).associate { i ->
         (flat.getInt(i) to flat.getInt(i + 1)) to (flat.getInt(i + 2) to flat.getInt(i + 3))
-    })
+    }, json.optInt("type").takeIf { it > 0 })
 }.onFailure { Log.w("EpisodeOrderStore", "Skipped an unreadable playback order", it) }.getOrNull()
