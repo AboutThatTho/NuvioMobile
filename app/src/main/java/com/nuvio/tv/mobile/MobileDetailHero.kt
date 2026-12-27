@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.FormatListNumbered
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.MDBListRatings
@@ -49,6 +51,7 @@ import com.nuvio.tv.livetv.calendar.CalendarNextLine
 import com.nuvio.tv.livetv.calendar.rememberCalendarBell
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
+import com.nuvio.tv.ui.components.rememberQueueAction
 import com.nuvio.tv.ui.discover.DiscoverRateRow
 import com.nuvio.tv.ui.screens.detail.PlaybackOrders
 import com.nuvio.tv.ui.screens.detail.SourceLine
@@ -170,6 +173,10 @@ internal fun mobileActions(
     ) else onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }
     rememberCalendarBell(meta)?.let { bell ->
         add(MobileAction(icon(if (bell.on) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone), stringResource(if (bell.on) R.string.iptv_calendar_menu_bell_off else R.string.detail_ring_bell_long), on = bell.on, onClick = bell.toggle))
+    }
+    remember(meta) { QueuedTitle.of(meta) }?.let { title ->
+        val (label, act) = rememberQueueAction(title)
+        add(MobileAction(icon(Icons.AutoMirrored.Filled.PlaylistAdd), label, onClick = act))
     }
     rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)?.let { rate ->
         // Always in the menu, where its three choices have room.

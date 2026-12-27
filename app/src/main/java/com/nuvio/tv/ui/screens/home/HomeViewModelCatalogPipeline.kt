@@ -1054,6 +1054,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         // never moved is marked too, so it isn't drawn at the top.
         HOME_PLACED_ROW_KEYS.filter { it in disabledHomeCatalogKeys && it !in orderedKeys }
             .forEach { add(HomeRow.Placed(it, hidden = true)) }
+        watchQueueRow(appContext, com.nuvio.tv.core.player.WatchQueue.items.value)?.let { add(HomeRow.Catalog(it)) }
         for (key in orderedKeys) {
             if (isHomePlacedRowKey(key)) { add(HomeRow.Placed(key, hidden = key in disabledHomeCatalogKeys)); continue }
             if (key in disabledHomeCatalogKeys) continue

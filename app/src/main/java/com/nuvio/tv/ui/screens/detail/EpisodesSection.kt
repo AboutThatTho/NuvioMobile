@@ -55,6 +55,8 @@ fun EpisodesRow(
     canPlayEpisode: (Video) -> Boolean = { true },
     onEpisodeManualPlayClick: (Video) -> Unit = onEpisodeClick,
     onDownload: ((Video) -> Unit)? = null,
+    /** One of [episodes] for the queue of films and shows; null when it can't hold it. */
+    queuedEpisode: (Video) -> com.nuvio.tv.core.player.QueuedTitle? = { null },
     onEpisodeStartFromBeginningClick: (Video) -> Unit = onEpisodeClick,
     onToggleEpisodeWatched: (Video) -> Unit,
     onMarkEpisodeRewatched: (Video) -> Unit = {},
@@ -326,6 +328,10 @@ fun EpisodesRow(
                         optionsEpisode = null
                         onDownload(selectedEpisode)
                     })
+                }
+                queuedEpisode(selectedEpisode)?.let { episode ->
+                    val (label, act) = com.nuvio.tv.ui.components.rememberQueueAction(episode)
+                    add(label to { optionsEpisode = null; act() })
                 }
                 liveTvLines.forEach { (label, action) -> add(label to { optionsEpisode = null; action() }) }
             },

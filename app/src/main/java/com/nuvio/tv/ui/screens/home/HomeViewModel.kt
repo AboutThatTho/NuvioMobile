@@ -500,6 +500,7 @@ class HomeViewModel @Inject constructor(
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
             observeBuiltInRowChangesPipeline()
+            observeWatchQueueRow()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()

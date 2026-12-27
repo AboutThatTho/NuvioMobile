@@ -6,21 +6,34 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.QueuedTitle
+import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.core.tvlink.TvState
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.MDBListRatings
+import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.ui.components.rememberQueueAction
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.screens.home.HeroPreview
@@ -87,6 +100,60 @@ class MobileTvRemoteTest {
     @Test @Config(qualifiers = "ru-w360dp-h640dp-port-xhdpi") fun `the remote in Russian`() = remote("russian", film.copy(inFront = false))
     @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `the remote on a tablet`() = remote("tablet")
     @Test fun `the remote with nothing playing`() = remote("nothing", TvState())
+
+    private val queue = listOf(
+        QueuedTitle("tt1", "movie", "The Lord of the Rings: The Return of the King"),
+        QueuedTitle("tt2", "series", "Breaking Bad", videoId = "tt2:1:2", season = 1, episode = 2),
+        QueuedTitle("tt3", "movie", "Heat")
+    )
+
+    private fun queue(name: String) {
+        remote("queue-$name", film.copy(queue = queue))
+        compose.onNodeWithText(queue[0].name).performClick()
+        settle()
+        touch.picture(compose, "tv-remote-queue-$name-open")
+        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
+        settle()
+        compose.onNodeWithText("Heat").assertIsDisplayed()
+        touch.picture(compose, "tv-remote-queue-$name-end")
+        assertEquals(3, compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_remove)).fetchSemanticsNodes().size)
+    }
+
+    private fun more(name: String) {
+        WatchQueue.forget(RuntimeEnvironment.getApplication(), 1)
+        compose.mainClock.autoAdvance = false
+        val title = QueuedTitle("tt1", "movie", "Heat")
+        compose.setContent {
+            NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                val (label, act) = rememberQueueAction(title)
+                val others = listOf(R.string.hero_add_to_library, R.string.hero_mark_watched, R.string.hero_play_trailer, R.string.home_action_download_movie)
+                    .map { MobileAction(rememberVectorPainter(Icons.Default.Home), text(it)) {} }
+                MobileDetailHero(
+                    Meta(
+                        "tt1", ContentType.MOVIE, name = "Heat", poster = null, posterShape = PosterShape.POSTER, background = null, logo = null, description = null, releaseInfo = null,
+                        imdbRating = null, genres = emptyList(), runtime = null, director = emptyList(), cast = emptyList(), videos = emptyList(), country = null, awards = null,
+                        language = null, links = emptyList()
+                    ),
+                    listOf("1995"), MDBListRatings(), emptyList(), others + MobileAction(rememberVectorPainter(Icons.AutoMirrored.Filled.PlaylistAdd), label, onClick = act), null, {}, {}
+                ) {}
+            } }
+        }
+        settle()
+        listOf(R.string.nutube_queue_add to 1, R.string.nutube_queue_remove to 0).forEach { (label, waiting) ->
+            compose.onNodeWithText(text(R.string.mobile_more), useUnmergedTree = true).performClick()
+            settle()
+            touch.picture(compose, "tv-queue-more-$name-$waiting")
+            compose.onNodeWithText(text(label)).assertIsDisplayed().performClick()
+            settle()
+            assertEquals(waiting, WatchQueue.items.value.size)
+        }
+    }
+
+    @Test fun `a title page's More with the queue`() = more("phone")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `a title page's More with the queue in German`() = more("german")
+
+    @Test fun `the remote with a queue`() = queue("phone")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the remote with a queue on a small phone`() = queue("small")
 
     @Test fun `the bar`() = show("bar", PhoneTvState(listOf(living), living, connected = true, now = film), sheet = false)
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the bar with nothing playing`() = show("bar-nothing", PhoneTvState(listOf(living), living, connected = true), sheet = false)

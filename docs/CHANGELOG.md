@@ -14,6 +14,8 @@ Everything since 1.3.0-beta.2.
 - Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV, nuTube, music and radio you play on the phone play on the TV.
 - Your phone is a remote for that TV: arrows, OK, Back, Home, pause and skip. A bar at the bottom of the phone shows what the TV plays; tap it for the remote.
 - The first time your phone finds a TV, a card on its Home says you can play on the TV or use the phone as its remote. It shows once.
+- Queue for movies and shows: hold OK on a title or an episode and choose Add to Queue. What you queued plays one after another, and a Queue row shows on Home until it is empty.
+- With your phone connected to the TV, Add to Queue on the phone adds to the TV's queue, and the remote lists what is next.
 - Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.
 - Fire TV setup: your phone shows the two questions the TV will ask and which buttons to press, and setup waits until you're back in Nuvio before it asks them.
 - Fire TV setup: you get 3 minutes for each question, and setup tries once more by itself if the TV drops the connection.
