@@ -11,6 +11,7 @@ import com.nuvio.tv.MainActivity
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.media.NowPlaying
+import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
@@ -138,7 +139,7 @@ internal object TvLinkHost : TvLinkOwner {
         scope.launch {
             phones += phone
             if (watching?.isActive != true) watching = scope.launch {
-                while (isActive) { state.value = look(); delay(1_000) }
+                while (isActive) { tell(); delay(1_000) }
             }
         }
     }
@@ -159,12 +160,17 @@ internal object TvLinkHost : TvLinkOwner {
                     wanted.value = Wanted(message.what)
                     if (!inFront()) bringUp()
                 }
+                is PhoneSays.Queue -> if (message.add) WatchQueue.add(message.title) else WatchQueue.remove(message.title)
                 is PhoneSays.Pause -> pause(message.paused)
                 is PhoneSays.Skip -> player?.skip(message.forward) ?: if (message.forward) NowPlaying.skipNext() else NowPlaying.skipPrevious()
                 else -> return@launch
             }
-            state.value = look()
+            tell()
         }
+    }
+
+    private fun tell() {
+        state.value = look().copy(queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null

@@ -227,6 +227,7 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
         recomputeMixNextEpisode(resetVisibility)
         return
     }
+    if (!resetVisibility && _uiState.value.run { nextEpisode?.mixName != null && postPlayMode != null }) return // The queue's card is up
     val normalizedType = contentType?.lowercase()
     if (normalizedType !in listOf("series", "tv", "other", "cloud")) {
         nextEpisodeVideo = null
@@ -409,10 +410,7 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
     if (!_uiState.value.error.isNullOrBlank()) return
     // The end of a disc extra is not the episode's.
     if (isPlayingDiscExtra()) return
-    if (isInMix()) {
-        evaluateMixNextCard(positionMs, effectiveDurationEarly)
-        return
-    }
+    if (evaluateMixNextCard(positionMs, effectiveDurationEarly)) return
 
     val state = _uiState.value
     if (state.nextEpisode == null || nextEpisodeVideo == null) {

@@ -42,13 +42,15 @@ object SavedHomeIds {
     const val NUTUBE_ADDON = "nuvio-nutube"
     const val MUSIC_ADDON = "nuvio-music"
     const val RADIO_ADDON = "nuvio-radio"
+    /** The queue of films and shows ([com.nuvio.tv.core.player.WatchQueue]); its cards are ordinary titles. */
+    const val QUEUE_ADDON = "nuvio-queue"
 
     /**
      * A Downloads, Recordings, nuTube or Music row: Home draws it as a catalog of films, but it isn't one, so its name
      * goes without the catalog's " - Movie" (it read "nuTube: Recommended - Movie").
      */
     fun isSavedRow(addonId: String): Boolean =
-        addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == NUTUBE_ADDON || addonId == MUSIC_ADDON || addonId == RADIO_ADDON
+        addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == NUTUBE_ADDON || addonId == MUSIC_ADDON || addonId == RADIO_ADDON || addonId == QUEUE_ADDON
     private const val DOWNLOAD = "nuviodl:"
     private const val DOWNLOAD_SHOW = "nuviodlshow:"
     private const val RECORDING = "nuviorec:"

@@ -18,10 +18,12 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink
+import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.playQueued
 import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
 import com.nuvio.tv.ui.screens.settings.SettingsDialogActionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -50,6 +52,11 @@ internal fun TvLinkEffect(navController: NavHostController) {
 private suspend fun open(context: android.content.Context, nav: NavHostController, what: PlayOnTvRequest) {
     when (what.kind) {
         PlayOnTvRequest.Kind.CHANNEL -> AreaLinks.open(context, nav, AreaLink.LiveTv("nuvio://livetv/channel/${Uri.encode(what.id)}?name=${Uri.encode(what.name)}"))
+        PlayOnTvRequest.Kind.QUEUED -> WatchQueue.take(what.id)?.let { title ->
+            AreaLinks.closeVideo(nav)
+            nav.popBackStack(Screen.Stream.route, inclusive = true)
+            nav.playQueued(title)
+        }
         PlayOnTvRequest.Kind.SONGS -> AreaLinks.playSongs(context, nav, what.songs.map { it.toSong() }, what.startAt)
         PlayOnTvRequest.Kind.NUTUBE -> AreaLinks.open(context, nav, AreaLink.NuTubeVideo(what.id))
         PlayOnTvRequest.Kind.TITLE -> {

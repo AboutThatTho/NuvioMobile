@@ -336,6 +336,9 @@ class PlayerViewModel @Inject constructor(
         controller.onEvent(event)
     }
 
+    internal fun takeQueuedNext() = controller.takeQueuedNext()
+    internal fun leftQueue() = controller.leftQueue()
+
     fun setRemotePaused(paused: Boolean) = controller.setRemotePaused(paused)
 
     fun cancelRemoteNativeGesture() = controller.cancelRemoteNativeGesture()

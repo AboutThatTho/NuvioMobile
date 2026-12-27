@@ -5,6 +5,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
+import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -27,6 +28,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("pause") data class Pause(val paused: Boolean) : PhoneSays
     /** Back or forward, by the TV's own step; in music the song before or after. */
     @Serializable @SerialName("skip") data class Skip(val forward: Boolean) : PhoneSays
+    /** Adds a film, show or episode to the TV's queue, or takes it off. */
+    @Serializable @SerialName("queue") data class Queue(val title: QueuedTitle, val add: Boolean) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -55,7 +58,7 @@ internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
 @Serializable
 internal data class PlayOnTvRequest(
     val kind: Kind,
-    /** A title's id, a channel's key or a nuTube video's id. */
+    /** A title's id, a channel's key, a nuTube video's id or the key of a title in the TV's queue. */
     val id: String = "",
     val name: String = "",
     val type: String = "",
@@ -78,7 +81,7 @@ internal data class PlayOnTvRequest(
     val songs: List<StoredSong> = emptyList(),
     val startAt: Int = 0,
 ) {
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS }
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED }
 }
 
 /** What the TV is doing, for the phone's bar and remote. */
@@ -95,6 +98,8 @@ internal data class TvState(
     val canSkip: Boolean = false,
     /** Nuvio is on the TV's screen; over another app the arrows can't reach it. */
     val inFront: Boolean = true,
+    /** The TV's queue of films and shows, without their pictures. */
+    val queue: List<QueuedTitle> = emptyList(),
 ) {
     @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
 }

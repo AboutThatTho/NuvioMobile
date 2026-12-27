@@ -60,6 +60,12 @@ fun LauncherNavEffects(navController: NavHostController) {
         }.collect { NowPlaying.onOwnPlayer(it) }
     }
 
+    // The queue of films and shows is the profile's own.
+    LaunchedEffect(Unit) {
+        EntryPointAccessors.fromApplication(context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java)
+            .profileManager().activeProfileId.collect { com.nuvio.tv.core.player.WatchQueue.use(context, it) }
+    }
+
     com.nuvio.tv.mobile.PhoneFilmWindow.NavEffect(navController)
     if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.mobile.PhoneTvLinkEffect() else TvLinkEffect(navController)
 
