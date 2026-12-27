@@ -1,6 +1,6 @@
 name: Nuvio VR preview
 
-# Opens the newest published Nuvio VR on an Android emulator, without a headset, walks through it with the pointer and
+# Opens the trial build of Nuvio VR on an Android emulator, without a headset, walks through it with the pointer and
 # keeps pictures of what one eye would see (src/main/cpp/vr/README.md).
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
             app/src/main/cpp/vr
             app/src/main/assets/vr
       - name: Newest build
-        run: gh release download nuvio-vr-latest -R "$GITHUB_REPOSITORY" -p NuvioVR.apk && ls -la
+        run: gh release download nuvio-vr-test -R "$GITHUB_REPOSITORY" -p NuvioVR.apk && ls -la
       - name: Put this commit's native code and rooms in it
         run: |
           B=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
