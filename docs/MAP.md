@@ -906,6 +906,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
 - `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `MpvWideFrameDirectFix.kt`: MpvWideFrameDirectFix
+- `NuTubeAudioTrackDefault.kt`: NuTubeAudioTrackDefault, applyNuTubeAudioPreferenceIfUnset()
 - `NuTubeFake403.kt`: NuTubeFake403
 - `ParallelConnectionMeter.kt`: ParallelConnectionMeter
 - `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
@@ -1187,6 +1188,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
+- `YouTubeAudioTracks.kt`: YouTubeAudioTracks
 - `YouTubeCardRefocus.kt`: refocusAfterRemoving(), refocusDone()
 - `YouTubeChatSettings.kt`: ChatAppearance, loadChatAppearance(), saveChatAppearance(), chatPositionLabel(), chatSizeLabel(), chatColorLabel(), YouTubeChatSettingsPanel()
 - `YouTubeCommentThreads.kt`: YtThread, changeComment(), threadId(), replyStart(), toggleThread(), loadMoreOfThread(), toggleCommentDislike(), postComment(), withMine()
@@ -1598,6 +1600,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
+- `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
@@ -1686,6 +1689,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
+- `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
@@ -4103,7 +4107,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SubscriptionsPage.java`
 - `VideoDataSource.kt`: videoDataSource(), VideoSource
 - `VideoNavigation.kt`: VideoNavigation, rememberVideoNavigation()
-- `YouTubeAudioTracks.kt`: YouTubeAudioTracks
 - `YouTubeAutoCaptions.kt`: YouTubeAutoCaptions
 - `YouTubeCaptionSegments.kt`: YouTubeCaptionSegments
 - `YouTubeCaptionTracks.kt`: YouTubeCaptionTracks

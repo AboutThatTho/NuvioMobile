@@ -402,6 +402,7 @@ class YouTubeViewModel @Inject constructor(
     val refocusKey = MutableStateFlow<String?>(null)
 
     internal val resolved = java.util.concurrent.ConcurrentHashMap<String, YtPlayable>()
+    internal var resolvedAudioPrefVersion: Int = YouTubeSettings.audioPreferenceVersion
     internal var prefetchJob: Job? = null
     internal var prefetchLookup: Deferred<Result<YtPlayable>>? = null
     internal var prefetchLookupId: String? = null
