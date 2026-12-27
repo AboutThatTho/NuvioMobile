@@ -1856,8 +1856,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPhonePage.kt`: musicPhonePage()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
 - `MusicSpotify.kt`: MusicSpotifyState, line, MusicSpotifyStore
-- `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), MusicSpotifyImportText(), CardLine()
-- `MusicSpotifyImport.kt`: SpotifyImportState, MusicSpotifyImportStore
+- `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
 - `MusicSpotifyMatcher.kt`: MusicSpotifyMatcher
 - `MusicSpotifyPage.kt`: SPOTIFY_PAGE_PREFIX, isUnmatchedSpotify, isMissingSpotify, toPendingSong(), MusicSpotifyPageState, MusicSpotifyPage
 - `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
@@ -1868,7 +1867,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
 
-- `SpotifyLibrary.kt`: SPOTIFY_LIKED, SpotifyPlaylist, SpotifyTrack, SpotifyPage, SpotifyLibrary, Query, queryIdsIn(), spotifyQuery(), allPages(), playlistVariables(), +3
+- `SpotifyLibrary.kt`: SPOTIFY_LIKED, SpotifyPlaylist, SpotifyTrack, SpotifyPage, SpotifyLibrary, Query, queryIdsIn(), spotifyQuery(), allPages(), playlistVariables(), +5
 - `SpotifyToken.kt`: SPOTIFY_WEB, SPOTIFY_USER_AGENT, SpotifyToken
 
 ## music-tv/kotlin/com/nuvio/tv/radio

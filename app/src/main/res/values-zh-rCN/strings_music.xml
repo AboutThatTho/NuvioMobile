@@ -40,10 +40,8 @@
     <string name="music_gemini_cancel">"取消"</string>
     <string name="music_gemini_playlists">"播放列表"</string>
     <string name="music_integrations_connected_to">"已连接到 %1$s"</string>
-    <string name="music_integrations_playlist_link">"播放列表链接"</string>
     <string name="music_integrations_username">"用户名"</string>
     <string name="music_integrations_password">"密码"</string>
-    <string name="music_integrations_importing">"导入中…"</string>
     <string name="music_server">"服务器"</string>
     <string name="music_refresh">"刷新"</string>
     <string name="music_party_unlock">"解锁"</string>
@@ -112,7 +110,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"音乐来源"</string>
-    <string name="music_integrations_spotify">"Spotify 播放列表"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"登录"</string>
     <string name="music_account_sign_out">"退出登录"</string>
@@ -271,15 +268,15 @@
     <string name="music_integrations_setup_webdav">"设置 WebDAV"</string>
     <string name="music_integrations_add_source">"添加来源"</string>
     <string name="music_integrations_lastfm_username">"Last.fm 用户名"</string>
-    <string name="music_integrations_or_import">"或导入公开播放列表"</string>
     <string name="music_integrations_close">"关闭集成"</string>
     <string name="music_integrations_addons_help">"添加 BitChord 类扩展以搜索其曲库。"</string>
-    <string name="music_integrations_spotify_sign_in_help">"电视会打开 Spotify 的官方登录页面。会话 Cookie 加密保存在此电视上。"</string>
+    <string name="music_integrations_spotify_sign_in_help">"你在 Spotify 自己的页面上登录。Nuvio 绝不会看到你的密码。"</string>
+    <string name="music_spotify_adding_liked">"正在添加已点赞的歌曲：%1$d / %2$d"</string>
+    <string name="music_spotify_synced">"歌单：%1$d · 已点赞的歌曲：%2$d"</string>
+    <string name="music_spotify_both_ways">"你在 Nuvio 中点赞或取消点赞的歌曲也会在 Spotify 中更改，反之亦然。"</string>
     <string name="music_integrations_link_navidrome">"关联 Navidrome"</string>
     <string name="music_integrations_lastfm_help">"登录 Last.fm 账户以记录播放（scrobble）。"</string>
     <string name="music_integrations_relink">"重新关联"</string>
-    <string name="music_integrations_import_playlist">"导入播放列表"</string>
-    <string name="music_integrations_paste_spotify_link">"请先粘贴 Spotify 播放列表链接。"</string>
     <string name="music_integrations_lastfm_password">"Last.fm 密码"</string>
     <string name="music_integrations_webdav_help">"从你自己的服务器串流音乐文件夹。"</string>
     <string name="music_integrations_import_failed">"无法导入该播放列表。"</string>
@@ -293,7 +290,7 @@
     <string name="music_integrations_open_navidrome">"打开 Navidrome"</string>
     <string name="music_integrations_open_webdav">"打开 WebDAV"</string>
     <string name="music_link_with_phone">"用手机关联"</string>
-    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、播放列表导入和自有服务器。"</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm、ListenBrainz、播放列表导入和自有服务器。"</string>
     <string name="music_settings_detail_radio">"队列结束时开始电台混音。"</string>
     <string name="music_settings_detail_skip_silence">"跳过曲目中较长的静音段落。"</string>
     <string name="music_account_scan_or_go">"用手机扫描二维码，或打开 %1$s 并输入："</string>
@@ -438,9 +435,6 @@
     <string name="music_integrations_signed_out">"已退出 Last.fm。"</string>
     <string name="music_integrations_signed_in_scrobbling">"已登录为 %1$s。Scrobble 已开启。"</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm 拒绝了登录。"</string>
-    <string name="music_integrations_reading_playlist">"正在读取播放列表…"</string>
-    <string name="music_integrations_matched_tracks">"已匹配 %1$d/%2$d 首曲目…"</string>
-    <string name="music_integrations_imported_tracks">"已将 %1$d/%2$d 首曲目导入“%3$s”。"</string>
     <string name="music_search_no_match">"没有与“%1$s”匹配的内容。请换个拼写。"</string>
     <string name="music_search_top_result">"最佳结果"</string>
     <string name="music_local_open_phone">"在手机上打开 %1$s"</string>

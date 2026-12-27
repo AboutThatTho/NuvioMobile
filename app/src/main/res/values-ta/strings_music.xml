@@ -41,7 +41,6 @@
     <string name="music_gemini_cancel">"ரத்து செய்"</string>
     <string name="music_gemini_playlists">"பிளேலிஸ்ட்கள்"</string>
     <string name="music_integrations_connected_to">"%1$s உடன் இணைக்கப்பட்டது"</string>
-    <string name="music_integrations_playlist_link">"பிளேலிஸ்ட் இணைப்பு"</string>
     <string name="music_integrations_username">"பயனர்பெயர்"</string>
     <string name="music_integrations_password">"கடவுச்சொல்"</string>
     <string name="music_refresh">"புதுப்பிப்பு"</string>
@@ -115,7 +114,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"இசை மூலங்கள்"</string>
-    <string name="music_integrations_spotify">"Spotify பிளேலிஸ்ட்கள்"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"உள்நுழை"</string>
     <string name="music_account_sign_out">"வெளியேறு"</string>
@@ -272,18 +270,17 @@
     <string name="music_integrations_setup_webdav">"WebDAV ஐ அமை"</string>
     <string name="music_integrations_add_source">"மூலத்தைச் சேர்"</string>
     <string name="music_integrations_lastfm_username">"Last.fm பயனர்பெயர்"</string>
-    <string name="music_integrations_or_import">"அல்லது பொது பிளேலிஸ்ட்டை இறக்குமதி செய்"</string>
     <string name="music_integrations_close">"ஒருங்கிணைப்புகளை மூடு"</string>
     <string name="music_integrations_addons_help">"அவற்றின் பட்டியல்களைத் தேட BitChord பாணி ஆடான்களைச் சேர்க்கவும்."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV Spotify இன் உண்மையான உள்நுழைவுப் பக்கத்தைத் திறக்கும். அமர்வு cookie இந்த TV இல் மறைகுறியாக்கப்பட்டே இருக்கும்."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Spotify-இன் சொந்தப் பக்கத்தில் உள்நுழைகிறீர்கள். உங்கள் கடவுச்சொல்லை Nuvio ஒருபோதும் பார்க்காது."</string>
+    <string name="music_spotify_adding_liked">"விரும்பிய பாடல்கள் சேர்க்கப்படுகின்றன: %2$d இல் %1$d"</string>
+    <string name="music_spotify_synced">"பிளேலிஸ்ட்கள்: %1$d · விரும்பிய பாடல்கள்: %2$d"</string>
+    <string name="music_spotify_both_ways">"Nuvio-இல் நீங்கள் விரும்பும் அல்லது நீக்கும் பாடல்கள் Spotify-இலும் மாறும், அதேபோல் மறுபுறமும்."</string>
     <string name="music_integrations_link_navidrome">"Navidrome ஐ இணை"</string>
     <string name="music_integrations_lastfm_help">"scrobble செய்ய Last.fm கணக்கால் உள்நுழையவும்."</string>
     <string name="music_integrations_relink">"மீண்டும் இணை"</string>
-    <string name="music_integrations_import_playlist">"பிளேலிஸ்ட் இறக்குமதி"</string>
-    <string name="music_integrations_paste_spotify_link">"முதலில் Spotify பிளேலிஸ்ட் இணைப்பை ஒட்டவும்."</string>
     <string name="music_integrations_lastfm_password">"Last.fm கடவுச்சொல்"</string>
     <string name="music_integrations_webdav_help">"உங்கள் சேவையகத்தின் இசைக் கோப்புறையை ஸ்ட்ரீம் செய்யவும்."</string>
-    <string name="music_integrations_importing">"இறக்குமதி செய்கிறது…"</string>
     <string name="music_integrations_import_failed">"பிளேலிஸ்ட்டை இறக்குமதி செய்ய முடியவில்லை."</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic இசைச் சேவையகத்தை இணைக்கவும்."</string>
     <string name="music_integrations_log_in">"உள்நுழை"</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome ஐத் திற"</string>
     <string name="music_integrations_open_webdav">"WebDAV ஐத் திற"</string>
     <string name="music_link_with_phone">"ஃபோனால் இணை"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, பிளேலிஸ்ட் இறக்குமதி, உங்கள் சேவையகம்."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, பிளேலிஸ்ட் இறக்குமதி, உங்கள் சேவையகம்."</string>
     <string name="music_settings_detail_radio">"வரிசை முடிந்ததும் ரேடியோ கலவை தொடங்கும்."</string>
     <string name="music_settings_detail_skip_silence">"பாடலுக்குள் உள்ள நீண்ட அமைதிப் பகுதிகளைத் தவிர்க்கும்."</string>
     <string name="music_account_scan_or_go">"ஃபோனால் குறியீட்டை ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று உள்ளிடவும்:"</string>
@@ -440,9 +437,6 @@
     <string name="music_integrations_signed_out">"Last.fm இல் இருந்து வெளியேறினீர்கள்."</string>
     <string name="music_integrations_signed_in_scrobbling">"%1$s ஆக உள்நுழைந்துள்ளீர்கள். Scrobbling ஆனில் உள்ளது."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm உள்நுழைவை நிராகரித்தது."</string>
-    <string name="music_integrations_reading_playlist">"பிளேலிஸ்ட்டைப் படிக்கிறது…"</string>
-    <string name="music_integrations_matched_tracks">"%2$d பாடல்களில் %1$d பொருந்தின…"</string>
-    <string name="music_integrations_imported_tracks">"%2$d பாடல்களில் %1$d “%3$s” இல் இறக்குமதியாகின."</string>
     <string name="music_search_no_match">"\"%1$s\" க்குப் பொருத்தம் இல்லை. வேறு எழுத்துக்கூட்டலை முயலவும்."</string>
     <string name="music_search_top_result">"முதன்மை முடிவு"</string>
     <string name="music_local_open_phone">"உங்கள் ஃபோனில் %1$s ஐத் திறக்கவும்"</string>

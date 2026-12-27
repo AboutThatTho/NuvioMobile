@@ -59,7 +59,6 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicSettings by lazy { MusicSettingsStore(profile, job) }
     val musicShareServerManager by lazy { MusicShareServerManagerStore(this) }
     val musicSpotify by lazy { MusicSpotifyStore(this) }
-    val musicSpotifyImport by lazy { MusicSpotifyImportStore(this) }
     val musicSpotifyWebSession by lazy { MusicSpotifyWebSessionStore(this) }
     val musicStreamResolver by lazy { MusicStreamResolverStore(this) }
     val musicWebDav by lazy { MusicWebDavStore(this) }
@@ -68,6 +67,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     // keystore must not take IPTV or the personal file picker down with it.
     fun prepare(app: Context) {
         MusicImport.run(app, this)
+        musicSpotify.app = app
         MusicHomeRows.init(app)
         MusicHomeRows.useProfile(profile)
         MusicHomePins.init(app)
@@ -143,7 +143,6 @@ internal val MusicSecurePreferences get() = library.musicSecurePreferences
 val MusicSettings get() = library.musicSettings
 val MusicShareServerManager get() = library.musicShareServerManager
 internal val MusicSpotify get() = library.musicSpotify
-val MusicSpotifyImport get() = library.musicSpotifyImport
 val MusicSpotifyWebSession get() = library.musicSpotifyWebSession
 val MusicStreamResolver get() = library.musicStreamResolver
 val MusicWebDav get() = library.musicWebDav

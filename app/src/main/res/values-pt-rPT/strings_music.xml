@@ -40,10 +40,8 @@
     <string name="music_gemini_cancel">"Cancelar"</string>
     <string name="music_gemini_playlists">"Playlists"</string>
     <string name="music_integrations_connected_to">"Ligado a %1$s"</string>
-    <string name="music_integrations_playlist_link">"Link da playlist"</string>
     <string name="music_integrations_username">"Nome de utilizador"</string>
     <string name="music_integrations_password">"Palavra-passe"</string>
-    <string name="music_integrations_importing">"A importar…"</string>
     <string name="music_server">"Servidor"</string>
     <string name="music_connecting">"A ligar…"</string>
     <string name="music_webdav_connect_button">"Ligar"</string>
@@ -115,7 +113,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Fontes de música"</string>
-    <string name="music_integrations_spotify">"Playlists do Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Iniciar sessão"</string>
     <string name="music_account_sign_out">"Terminar sessão"</string>
@@ -273,15 +270,15 @@
     <string name="music_integrations_setup_webdav">"Configurar WebDAV"</string>
     <string name="music_integrations_add_source">"Adicionar uma fonte"</string>
     <string name="music_integrations_lastfm_username">"Nome de utilizador Last.fm"</string>
-    <string name="music_integrations_or_import">"Ou importe uma playlist pública"</string>
     <string name="music_integrations_close">"Fechar integrações"</string>
     <string name="music_integrations_addons_help">"Adicione extensões do tipo BitChord para pesquisar os respetivos catálogos."</string>
-    <string name="music_integrations_spotify_sign_in_help">"A TV abre a página de início de sessão real do Spotify. O cookie de sessão fica encriptado nesta TV."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Inicias sessão na página do Spotify. O Nuvio nunca vê a tua palavra-passe."</string>
+    <string name="music_spotify_adding_liked">"A adicionar as tuas músicas de que gostas: %1$d de %2$d"</string>
+    <string name="music_spotify_synced">"Playlists: %1$d · Músicas de que gostas: %2$d"</string>
+    <string name="music_spotify_both_ways">"As músicas de que gostas ou deixas de gostar no Nuvio também mudam no Spotify, e vice-versa."</string>
     <string name="music_integrations_link_navidrome">"Ligar Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Inicie sessão com a sua conta Last.fm para fazer scrobble."</string>
     <string name="music_integrations_relink">"Voltar a ligar"</string>
-    <string name="music_integrations_import_playlist">"Importar playlist"</string>
-    <string name="music_integrations_paste_spotify_link">"Cole primeiro um link de playlist do Spotify."</string>
     <string name="music_integrations_lastfm_password">"Palavra-passe Last.fm"</string>
     <string name="music_integrations_webdav_help">"Transmita uma pasta de música do seu próprio servidor."</string>
     <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
     <string name="music_link_with_phone">"Ligar com o telemóvel"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importação de playlists e o seu próprio servidor."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, importação de playlists e o seu próprio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia uma mistura de rádio quando a fila termina."</string>
     <string name="music_settings_detail_skip_silence">"Salta passagens longas de silêncio numa faixa."</string>
     <string name="music_account_scan_or_go">"Leia o código com o telemóvel ou aceda a %1$s e introduza:"</string>
@@ -442,9 +439,6 @@
     <string name="music_integrations_signed_out">"Sessão no Last.fm terminada."</string>
     <string name="music_integrations_signed_in_scrobbling">"Sessão iniciada como %1$s. O scrobbling está ativado."</string>
     <string name="music_integrations_lastfm_rejected">"O Last.fm recusou o início de sessão."</string>
-    <string name="music_integrations_reading_playlist">"A ler a playlist…"</string>
-    <string name="music_integrations_matched_tracks">"%1$d de %2$d faixas correspondidas…"</string>
-    <string name="music_integrations_imported_tracks">"%1$d de %2$d faixas importadas para “%3$s”."</string>
     <string name="music_search_no_match">"Nada corresponde a \"%1$s\". Experimente outra grafia."</string>
     <string name="music_search_top_result">"MELHOR RESULTADO"</string>
     <string name="music_local_open_phone">"No telemóvel, abra %1$s"</string>

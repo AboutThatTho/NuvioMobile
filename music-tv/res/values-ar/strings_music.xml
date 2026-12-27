@@ -236,7 +236,7 @@
     <string name="music_integrations_open_navidrome">"فتح Navidrome"</string>
     <string name="music_integrations_open_webdav">"فتح WebDAV"</string>
     <string name="music_link_with_phone">"الربط بالهاتف"</string>
-    <string name="music_integrations_subtitle">"Last.fm وListenBrainz ومصادر الموسيقى وخادمك الخاص."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm وListenBrainz ومصادر الموسيقى وخادمك الخاص."</string>
     <string name="music_settings_detail_radio">"يبدأ مزيجًا إذاعيًا عند انتهاء قائمة الانتظار."</string>
     <string name="music_settings_detail_skip_silence">"يتخطى فترات الصمت الطويلة داخل المقطع."</string>
     <string name="music_account_scan_or_go">"امسح الرمز بهاتفك، أو انتقل إلى %1$s وأدخل:"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s من %3$s)…</string>
     <string name="music_mix_because">لأنك استمعت إلى %1$s</string>
     <string name="music_mix_daily">المزيج اليومي %1$s</string>
-    <string name="music_integrations_import_failed">"تعذّر استيراد قائمة التشغيل."</string>
     <string name="music_tab_discover">استكشاف</string>
     <string name="music_discover_learning">"اكتشف لا يزال يتعلم"</string>
     <string name="music_discover_subtitle">"موسيقى جديدة بالنسبة لك، منتقاة مما تحب"</string>

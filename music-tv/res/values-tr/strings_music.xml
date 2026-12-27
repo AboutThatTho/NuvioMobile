@@ -236,7 +236,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome’u aç"</string>
     <string name="music_integrations_open_webdav">"WebDAV’ı aç"</string>
     <string name="music_link_with_phone">"Telefonla bağla"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, müzik kaynakları ve kendi sunucunuz."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, müzik kaynakları ve kendi sunucunuz."</string>
     <string name="music_settings_detail_radio">"Sıra bittiğinde bir radyo karışımı başlatır."</string>
     <string name="music_settings_detail_skip_silence">"Bir parçadaki uzun sessiz bölümleri atlar."</string>
     <string name="music_account_scan_or_go">"Kodu telefonunuzla tarayın veya %1$s adresine gidip şunu girin:"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s/%3$s)…</string>
     <string name="music_mix_because">%1$s dinlediğiniz için</string>
     <string name="music_mix_daily">Günlük Mix %1$s</string>
-    <string name="music_integrations_import_failed">"Oynatma listesi içe aktarılamadı."</string>
     <string name="music_tab_discover">Keşfet</string>
     <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
     <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>

@@ -120,7 +120,6 @@ internal object KnownText {
         "Couldn't connect." to R.string.music_navidrome_connect_failed,
         "Couldn't start the radio." to R.string.music_player_radio_failed,
         "No radio tracks were found." to R.string.music_player_no_radio,
-        "The playlist couldn't be imported." to R.string.music_integrations_import_failed,
         "Discover Weekly" to R.string.music_discover_weekly,
         "Liked Songs" to R.string.music_p2_liked_songs,
         "Add a Gemini API key first." to R.string.music_gemini_add_first,

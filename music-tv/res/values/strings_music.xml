@@ -253,7 +253,7 @@
     <string name="music_integrations_open_navidrome">"Open Navidrome"</string>
     <string name="music_integrations_open_webdav">"Open WebDAV"</string>
     <string name="music_link_with_phone">"Link With Phone"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, music sources and your own server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, music sources and your own server."</string>
     <string name="music_settings_detail_radio">"Starts a radio mix when the queue ends."</string>
     <string name="music_settings_detail_skip_silence">"Skips long silent passages inside a track."</string>
     <string name="music_account_scan_or_go">"Scan the code with your phone, or go to %1$s and enter:"</string>
@@ -525,7 +525,6 @@
     <string name="music_settings_applied">"Applied to the music player."</string>
     <string name="music_downloads_channel_name">Music downloads</string>
     <string name="music_party_channel_name">Music party</string>
-    <string name="music_integrations_import_failed">"The playlist couldn't be imported."</string>
     <string name="music_home_because">"Because You Listened"</string>
     <string name="music_settings_home_rows_detail">"Left/Right moves a row; OK shows or hides it"</string>
     <string name="music_settings_row_position">"%1$d of %2$d"</string>

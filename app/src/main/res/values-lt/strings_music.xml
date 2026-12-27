@@ -39,10 +39,8 @@
     <string name="music_gemini_cancel">"Atšaukti"</string>
     <string name="music_gemini_playlists">"Grojaraščiai"</string>
     <string name="music_integrations_connected_to">"Prijungta prie %1$s"</string>
-    <string name="music_integrations_playlist_link">"Grojaraščio nuoroda"</string>
     <string name="music_integrations_username">"Naudotojo vardas"</string>
     <string name="music_integrations_password">"Slaptažodis"</string>
-    <string name="music_integrations_importing">"Importuojama…"</string>
     <string name="music_server">"Serveris"</string>
     <string name="music_connecting">"Jungiamasi…"</string>
     <string name="music_webdav_connect_button">"Prisijungti"</string>
@@ -113,7 +111,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Muzikos šaltiniai"</string>
-    <string name="music_integrations_spotify">"Spotify grojaraščiai"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Prisijungti"</string>
     <string name="music_account_sign_out">"Atsijungti"</string>
@@ -273,15 +270,15 @@
     <string name="music_integrations_setup_webdav">"Nustatyti WebDAV"</string>
     <string name="music_integrations_add_source">"Pridėti šaltinį"</string>
     <string name="music_integrations_lastfm_username">"Last.fm naudotojo vardas"</string>
-    <string name="music_integrations_or_import">"Arba importuokite viešą grojaraštį"</string>
     <string name="music_integrations_close">"Uždaryti integracijas"</string>
     <string name="music_integrations_addons_help">"Pridėkite BitChord tipo priedų, kad ieškotumėte jų kataloguose."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Televizorius atveria tikrą Spotify prisijungimo puslapį. Seanso slapukas lieka užšifruotas šiame televizoriuje."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Prisijungi pačios „Spotify“ puslapyje. „Nuvio“ niekada nemato tavo slaptažodžio."</string>
+    <string name="music_spotify_adding_liked">"Pridedamos mėgstamos dainos: %1$d iš %2$d"</string>
+    <string name="music_spotify_synced">"Grojaraščiai: %1$d · Mėgstamos dainos: %2$d"</string>
+    <string name="music_spotify_both_ways">"Dainos, kurias „Nuvio“ pamėgsti ar pašalini iš mėgstamų, pasikeičia ir „Spotify“, ir atvirkščiai."</string>
     <string name="music_integrations_link_navidrome">"Susieti Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Prisijunkite su Last.fm paskyra, kad būtų registruojama klausymo istorija."</string>
     <string name="music_integrations_relink">"Susieti iš naujo"</string>
-    <string name="music_integrations_import_playlist">"Importuoti grojaraštį"</string>
-    <string name="music_integrations_paste_spotify_link">"Pirmiausia įklijuokite Spotify grojaraščio nuorodą."</string>
     <string name="music_integrations_lastfm_password">"Last.fm slaptažodis"</string>
     <string name="music_integrations_webdav_help">"Transliuokite muzikos aplanką iš savo serverio."</string>
     <string name="music_integrations_import_failed">"Grojaraščio importuoti nepavyko."</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Atidaryti Navidrome"</string>
     <string name="music_integrations_open_webdav">"Atidaryti WebDAV"</string>
     <string name="music_link_with_phone">"Susieti su telefonu"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, grojaraščių importas ir savas serveris."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, grojaraščių importas ir savas serveris."</string>
     <string name="music_settings_detail_radio">"Eilei pasibaigus paleidžia radijo rinkinį."</string>
     <string name="music_settings_detail_skip_silence">"Praleidžia ilgas tylos atkarpas kūrinyje."</string>
     <string name="music_account_scan_or_go">"Nuskaitykite kodą telefonu arba eikite į %1$s ir įveskite:"</string>
@@ -444,9 +441,6 @@
     <string name="music_integrations_signed_out">"Atsijungta nuo Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Prisijungta kaip %1$s. Klausymo registravimas įjungtas."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm atmetė prisijungimą."</string>
-    <string name="music_integrations_reading_playlist">"Skaitomas grojaraštis…"</string>
-    <string name="music_integrations_matched_tracks">"Sugretinta %1$d iš %2$d kūrinių…"</string>
-    <string name="music_integrations_imported_tracks">"Importuota %1$d iš %2$d kūrinių į „%3$s“."</string>
     <string name="music_search_no_match">"Pagal „%1$s“ nieko nerasta. Pabandykite kitaip parašyti."</string>
     <string name="music_search_top_result">"GERIAUSIAS REZULTATAS"</string>
     <string name="music_local_open_phone">"Telefone atidarykite %1$s"</string>

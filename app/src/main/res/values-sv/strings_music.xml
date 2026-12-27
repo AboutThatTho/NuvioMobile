@@ -38,10 +38,8 @@
     <string name="music_gemini_cancel">"Avbryt"</string>
     <string name="music_gemini_playlists">"Spellistor"</string>
     <string name="music_integrations_connected_to">"Ansluten till %1$s"</string>
-    <string name="music_integrations_playlist_link">"Spellistelänk"</string>
     <string name="music_integrations_username">"Användarnamn"</string>
     <string name="music_integrations_password">"Lösenord"</string>
-    <string name="music_integrations_importing">"Importerar…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Ansluter…"</string>
     <string name="music_webdav_connect_button">"Anslut"</string>
@@ -110,7 +108,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Musikkällor"</string>
-    <string name="music_integrations_spotify">"Spotify-spellistor"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Logga in"</string>
     <string name="music_account_sign_out">"Logga ut"</string>
@@ -271,15 +268,15 @@
     <string name="music_integrations_setup_webdav">"Konfigurera WebDAV"</string>
     <string name="music_integrations_add_source">"Lägg till en källa"</string>
     <string name="music_integrations_lastfm_username">"Last.fm-användarnamn"</string>
-    <string name="music_integrations_or_import">"Eller importera en offentlig spellista"</string>
     <string name="music_integrations_close">"Stäng integrationer"</string>
     <string name="music_integrations_addons_help">"Lägg till tillägg i BitChord-stil för att söka i deras kataloger."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV:n öppnar Spotifys riktiga inloggningssida. Sessionskakan sparas krypterad på den här TV:n."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Du loggar in på Spotifys egen sida. Nuvio ser aldrig ditt lösenord."</string>
+    <string name="music_spotify_adding_liked">"Lägger till dina gillade låtar: %1$d av %2$d"</string>
+    <string name="music_spotify_synced">"Spellistor: %1$d · Gillade låtar: %2$d"</string>
+    <string name="music_spotify_both_ways">"Låtar du gillar eller slutar gilla i Nuvio ändras också på Spotify, och tvärtom."</string>
     <string name="music_integrations_link_navidrome">"Koppla Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Logga in med ditt Last.fm-konto för att scrobbla."</string>
     <string name="music_integrations_relink">"Koppla om"</string>
-    <string name="music_integrations_import_playlist">"Importera spellista"</string>
-    <string name="music_integrations_paste_spotify_link">"Klistra in en länk till en Spotify-spellista först."</string>
     <string name="music_integrations_lastfm_password">"Last.fm-lösenord"</string>
     <string name="music_integrations_webdav_help">"Strömma en musikmapp från din egen server."</string>
     <string name="music_integrations_import_failed">"Det gick inte att importera spellistan."</string>
@@ -293,7 +290,7 @@
     <string name="music_integrations_open_navidrome">"Öppna Navidrome"</string>
     <string name="music_integrations_open_webdav">"Öppna WebDAV"</string>
     <string name="music_link_with_phone">"Koppla med telefonen"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import av spellistor och din egen server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, import av spellistor och din egen server."</string>
     <string name="music_settings_detail_radio">"Startar en radiomix när kön tar slut."</string>
     <string name="music_settings_detail_skip_silence">"Hoppar över långa tysta partier i ett spår."</string>
     <string name="music_account_scan_or_go">"Skanna koden med telefonen, eller gå till %1$s och ange:"</string>
@@ -440,9 +437,6 @@
     <string name="music_integrations_signed_out">"Utloggad från Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Inloggad som %1$s. Scrobbling är på."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm nekade inloggningen."</string>
-    <string name="music_integrations_reading_playlist">"Läser spellistan…"</string>
-    <string name="music_integrations_matched_tracks">"Matchade %1$d av %2$d spår…"</string>
-    <string name="music_integrations_imported_tracks">"Importerade %1$d av %2$d spår till ”%3$s”."</string>
     <string name="music_search_no_match">"Inget matchade \"%1$s\". Prova en annan stavning."</string>
     <string name="music_search_top_result">"BÄSTA TRÄFFEN"</string>
     <string name="music_local_open_phone">"Öppna %1$s på telefonen"</string>

@@ -43,6 +43,9 @@ import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -215,8 +218,34 @@ class MusicPagesTest {
         if (cookie != null) MusicSpotifyWebSession.save(ApplicationProvider.getApplicationContext(), cookie)
     }
 
-    @Test fun `the Spotify card, signed out`() { spotifySession(null); check { MusicSpotifyCard {} } }
-    @Test fun `the Spotify card, linked`() { spotifySession("cookie"); MusicSpotifyWebSession.setName(long); check { MusicSpotifyCard {} } }
+    @Test fun `the Spotify card, signed out`() { spotifySession(null); check { MusicSpotifyCard() } }
+    @Test fun `the Spotify card, linked`() { spotifySession("cookie"); MusicSpotifyWebSession.setName(long); check { MusicSpotifyCard() } }
+
+    private fun syncing(name: String, state: MusicSpotifyState) {
+        spotifySession("cookie")
+        MusicSpotifyWebSession.setName(long)
+        val shown = MusicSpotifyStore::class.java.getDeclaredField("_state").apply { isAccessible = true }.get(MusicSpotify)
+        // Its own reading doesn't start: it takes this one to be going on.
+        MusicSpotifyStore::class.java.getDeclaredField("reading").apply { isAccessible = true }.set(MusicSpotify, kotlinx.coroutines.Job())
+        @Suppress("UNCHECKED_CAST")
+        (shown as kotlinx.coroutines.flow.MutableStateFlow<MusicSpotifyState>).value = state
+        check { MusicSpotifyCard() }
+        compose.picture("spotify $name")
+    }
+    @Test fun `the Spotify card, adding songs`() = syncing("adding", MusicSpotifyState(spotify, loading = true, liked = 1412, likedDone = 380))
+    @Test fun `the Spotify card, in sync`() = syncing("done", MusicSpotifyState(spotify, liked = 1412, likedDone = 1412))
+    @Test fun `the Spotify card, failed`() = syncing("failed", MusicSpotifyState(spotify, error = "Spotify sign-in expired. Link your account again."))
+
+    @Test fun `Integrations, with Spotify first`() {
+        // Android's key store isn't here.
+        mockkObject(MusicSecurePreferencesStore.Companion)
+        every { MusicSecurePreferencesStore.create(any(), any()) } answers { ApplicationProvider.getApplicationContext<Context>().getSharedPreferences(secondArg(), Context.MODE_PRIVATE) }
+        check { MusicIntegrationsScreen({}, {}, {}, {}, {}) }
+        compose.onAllNodes(hasClickAction() and hasText("Sign In to Spotify", ignoreCase = true))[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.picture("tv integrations")
+        unmockkAll()
+    }
 
     @Test fun `the ListenBrainz card`() {
         // Its own file needs Android's key store, which there is none of here.

@@ -89,6 +89,9 @@ Everything since 1.3.0-beta.2.
 - TV guide: closing the side menu goes back to the group you were on, instead of jumping to the Guide button at the top.
 - TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
 - After an automatic update, "Updated to" is a banner across the top of the page instead of a pop-up, and its Release Notes button is always there and opens them.
+- Music: signing in to Spotify brings in your playlists and Liked Songs by itself. From then on, songs you like or unlike in Nuvio change on Spotify too, and the other way round.
+- Music: Spotify is first on the Integrations page, and its card shows how the sync is going. Copying one playlist by its link is gone.
+- Music on an upright phone: Integrations, Music Sources, WebDAV, Navidrome and Emby no longer start with a large empty space at the top.
 
 ## 1.3.0-beta.2
 

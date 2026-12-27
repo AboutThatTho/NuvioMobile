@@ -36,7 +36,6 @@
     <string name="music_gemini_cancel">"Cancelar"</string>
     <string name="music_integrations_username">"Nombre de usuario"</string>
     <string name="music_integrations_password">"Contraseña"</string>
-    <string name="music_integrations_importing">"Importando…"</string>
     <string name="music_server">"Servidor"</string>
     <string name="music_connecting">"Conectando…"</string>
     <string name="music_webdav_connect_button">"Conectar"</string>
@@ -103,7 +102,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Fuentes de música"</string>
-    <string name="music_integrations_spotify">"Playlists de Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Iniciar sesión"</string>
     <string name="music_account_sign_out">"Cerrar sesión"</string>
@@ -239,13 +237,9 @@
     <string name="music_integrations_add_source">"Agregar una fuente"</string>
     <string name="music_integrations_lastfm_username">"Usuario de Last.fm"</string>
     <string name="music_integrations_connected_to">"Conectado a %1$s"</string>
-    <string name="music_integrations_or_import">"O importa una playlist pública"</string>
-    <string name="music_integrations_playlist_link">"Enlace de la playlist"</string>
     <string name="music_integrations_close">"Cerrar integraciones"</string>
     <string name="music_integrations_link_navidrome">"Conectar Navidrome"</string>
     <string name="music_integrations_relink">"Volver a vincular"</string>
-    <string name="music_integrations_import_playlist">"Importar playlist"</string>
-    <string name="music_integrations_paste_spotify_link">"Pega primero un enlace de playlist de Spotify."</string>
     <string name="music_integrations_lastfm_password">"Contraseña de Last.fm"</string>
     <string name="music_integrations_import_failed">"No se pudo importar la playlist."</string>
     <string name="music_integrations_navidrome_help">"Conecta un servidor de música Navidrome / Subsonic."</string>
@@ -366,9 +360,6 @@
     <string name="music_integrations_signed_out">"Se cerró la sesión de Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Sesión iniciada como %1$s. El scrobbling está activado."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm rechazó el inicio de sesión."</string>
-    <string name="music_integrations_reading_playlist">"Leyendo playlist…"</string>
-    <string name="music_integrations_matched_tracks">"%1$d de %2$d pistas encontradas…"</string>
-    <string name="music_integrations_imported_tracks">"Se importaron %1$d de %2$d pistas a “%3$s”."</string>
     <string name="music_search_top_result">"RESULTADO SUPERIOR"</string>
     <string name="music_search_show_all">"Mostrar todo"</string>
     <string name="music_local_open_phone">"En tu teléfono, abre %1$s"</string>
@@ -443,12 +434,15 @@
     <string name="music_sources_lossless_only">"Esta fuente solo se usa en una salida compatible con audio sin pérdidas."</string>
     <string name="music_sources_skipped">"Esta fuente se omite en la búsqueda y la reproducción."</string>
     <string name="music_integrations_addons_help">"Agrega addons estilo BitChord para buscar en sus catálogos."</string>
-    <string name="music_integrations_spotify_sign_in_help">"El televisor abre la página real de inicio de sesión de Spotify. La cookie de sesión queda cifrada en este televisor."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Inicias sesión en la página de Spotify. Nuvio nunca ve tu contraseña."</string>
+    <string name="music_spotify_adding_liked">"Agregando tus canciones que te gustan: %1$d de %2$d"</string>
+    <string name="music_spotify_synced">"Playlists: %1$d · Canciones que te gustan: %2$d"</string>
+    <string name="music_spotify_both_ways">"Las canciones a las que les das o quitas me gusta en Nuvio también cambian en Spotify, y viceversa."</string>
     <string name="music_integrations_lastfm_help">"Inicia sesión con tu cuenta de Last.fm para hacer scrobbling."</string>
     <string name="music_integrations_webdav_help">"Reproduce una carpeta de música desde tu propio servidor."</string>
     <string name="music_integrations_lastfm_privacy">"Tu contraseña se envía una vez a Last.fm y nunca se guarda. Solo la clave de sesión queda en este televisor."</string>
     <string name="music_integrations_lastfm_unavailable">"El inicio de sesión de Last.fm no está configurado en esta versión."</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importación de playlists y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, importación de playlists y tu propio servidor."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e ingresa:"</string>
     <string name="music_settings_unsupported">"No compatible con este dispositivo; se recuerda la elección."</string>
     <string name="music_account_follow_google">"Tus Me gusta, playlists e Inicio personalizado seguirán la misma cuenta de Google que usas para YouTube en este televisor."</string>

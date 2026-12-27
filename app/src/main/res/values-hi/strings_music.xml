@@ -38,7 +38,6 @@
     <string name="music_gemini_cancel">"रद्द करें"</string>
     <string name="music_gemini_playlists">"प्लेलिस्ट"</string>
     <string name="music_integrations_connected_to">"%1$s से कनेक्टेड"</string>
-    <string name="music_integrations_playlist_link">"प्लेलिस्ट लिंक"</string>
     <string name="music_integrations_username">"यूज़रनेम"</string>
     <string name="music_integrations_password">"पासवर्ड"</string>
     <string name="music_refresh">"रिफ्रेश"</string>
@@ -113,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"संगीत सोर्स"</string>
-    <string name="music_integrations_spotify">"Spotify प्लेलिस्ट"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"साइन इन"</string>
     <string name="music_account_sign_out">"साइन आउट"</string>
@@ -270,18 +268,17 @@
     <string name="music_integrations_setup_webdav">"WebDAV सेट करें"</string>
     <string name="music_integrations_add_source">"सोर्स जोड़ें"</string>
     <string name="music_integrations_lastfm_username">"Last.fm उपयोगकर्ता नाम"</string>
-    <string name="music_integrations_or_import">"या कोई सार्वजनिक प्लेलिस्ट इंपोर्ट करें"</string>
     <string name="music_integrations_close">"इंटीग्रेशन बंद करें"</string>
     <string name="music_integrations_addons_help">"BitChord-शैली ऐड-ऑन जोड़ें ताकि उनके कैटलॉग खोज सकें।"</string>
-    <string name="music_integrations_spotify_sign_in_help">"टीवी Spotify का असली साइन-इन पेज खोलता है। सत्र कुकी इस टीवी पर एन्क्रिप्टेड रहती है।"</string>
+    <string name="music_integrations_spotify_sign_in_help">"आप Spotify के अपने पेज पर साइन इन करते हैं। Nuvio आपका पासवर्ड कभी नहीं देखता।"</string>
+    <string name="music_spotify_adding_liked">"आपके पसंदीदा गाने जोड़े जा रहे हैं: %2$d में से %1$d"</string>
+    <string name="music_spotify_synced">"प्लेलिस्ट: %1$d · पसंदीदा गाने: %2$d"</string>
+    <string name="music_spotify_both_ways">"Nuvio में कोई गाना पसंद करने या पसंद हटाने पर वह Spotify में भी बदलता है, और इसका उल्टा भी।"</string>
     <string name="music_integrations_link_navidrome">"Navidrome लिंक करें"</string>
     <string name="music_integrations_lastfm_help">"स्क्रॉबल करने के लिए अपने Last.fm अकाउंट से लॉग इन करें।"</string>
     <string name="music_integrations_relink">"फिर लिंक करें"</string>
-    <string name="music_integrations_import_playlist">"प्लेलिस्ट इंपोर्ट करें"</string>
-    <string name="music_integrations_paste_spotify_link">"पहले Spotify प्लेलिस्ट लिंक पेस्ट करें।"</string>
     <string name="music_integrations_lastfm_password">"Last.fm पासवर्ड"</string>
     <string name="music_integrations_webdav_help">"अपने सर्वर के संगीत फ़ोल्डर से स्ट्रीम करें।"</string>
-    <string name="music_integrations_importing">"इंपोर्ट हो रहा है…"</string>
     <string name="music_integrations_import_failed">"प्लेलिस्ट इंपोर्ट नहीं हो सकी।"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic संगीत सर्वर लिंक करें।"</string>
     <string name="music_integrations_log_in">"लॉग इन"</string>
@@ -293,7 +290,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome खोलें"</string>
     <string name="music_integrations_open_webdav">"WebDAV खोलें"</string>
     <string name="music_link_with_phone">"फ़ोन से लिंक करें"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, प्लेलिस्ट इंपोर्ट और आपका अपना सर्वर।"</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, प्लेलिस्ट इंपोर्ट और आपका अपना सर्वर।"</string>
     <string name="music_settings_detail_radio">"कतार ख़त्म होने पर रेडियो मिक्स शुरू करता है।"</string>
     <string name="music_settings_detail_skip_silence">"ट्रैक के अंदर लंबे ख़ामोश हिस्से छोड़ता है।"</string>
     <string name="music_account_scan_or_go">"फ़ोन से कोड स्कैन करें, या %1$s पर जाकर डालें:"</string>
@@ -440,9 +437,6 @@
     <string name="music_integrations_signed_out">"Last.fm से साइन आउट हुआ।"</string>
     <string name="music_integrations_signed_in_scrobbling">"%1$s के रूप में साइन इन। स्क्रॉबलिंग चालू है।"</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm ने साइन-इन अस्वीकार किया।"</string>
-    <string name="music_integrations_reading_playlist">"प्लेलिस्ट पढ़ी जा रही है…"</string>
-    <string name="music_integrations_matched_tracks">"%2$d में से %1$d ट्रैक मिले…"</string>
-    <string name="music_integrations_imported_tracks">"%2$d में से %1$d ट्रैक “%3$s” में इंपोर्ट हुए।"</string>
     <string name="music_search_no_match">"\"%1$s\" से कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ।"</string>
     <string name="music_search_top_result">"शीर्ष नतीजा"</string>
     <string name="music_local_open_phone">"अपने फ़ोन पर %1$s खोलें"</string>

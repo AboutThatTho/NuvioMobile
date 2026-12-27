@@ -231,7 +231,7 @@
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
     <string name="music_link_with_phone">"Vincular con el teléfono"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, fuentes de música y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, fuentes de música y tu propio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia una mezcla de radio cuando termina la cola."</string>
     <string name="music_settings_detail_skip_silence">"Salta los pasajes largos de silencio dentro de una pista."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e introduce:"</string>
@@ -381,7 +381,6 @@
     <string name="music_integrations_lastfm_rejected">"Last.fm rechazó el inicio de sesión."</string>
     <string name="music_integrations_addons_connected">"Complementos conectados: %1$d"</string>
     <string name="music_integrations_addons_off">"Complementos desactivados: %1$d"</string>
-    <string name="music_integrations_matched_tracks">"%1$d de %2$d pistas encontradas…"</string>
     <string name="music_search_no_match">"Nada coincide con &quot;%1$s&quot;. Pruebe con otra ortografía."</string>
     <string name="music_search_top_result">"RESULTADO SUPERIOR"</string>
     <string name="music_search_show_all">"Mostrar todo"</string>
@@ -535,7 +534,6 @@
     <string name="music_settings_title">Ajustes</string>
     <string name="music_p2_playing_from_this_device">JUGAR DESDE ESTE DISPOSITIVO</string>
     <string name="music_settings_applied">"Aplicado al reproductor de música."</string>
-    <string name="music_integrations_import_failed">"No se pudo importar la lista."</string>
     <string name="music_tab_discover">Descubrir</string>
     <string name="music_discover_learning">"Descubrir aún está aprendiendo"</string>
     <string name="music_discover_subtitle">"Música nueva para ti, elegida a partir de lo que te encanta"</string>

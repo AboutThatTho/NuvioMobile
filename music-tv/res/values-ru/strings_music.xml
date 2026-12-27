@@ -236,7 +236,7 @@
     <string name="music_integrations_open_navidrome">"Открыть Navidrome"</string>
     <string name="music_integrations_open_webdav">"Открыть WebDAV"</string>
     <string name="music_link_with_phone">"Связать с телефоном"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, источники музыки и ваш сервер."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, источники музыки и ваш сервер."</string>
     <string name="music_settings_detail_radio">"Запускает радиомикс после окончания очереди."</string>
     <string name="music_settings_detail_skip_silence">"Пропускает длинные паузы внутри трека."</string>
     <string name="music_account_scan_or_go">"Отсканируйте код телефоном или перейдите на %1$s и введите:"</string>
@@ -536,7 +536,6 @@
     <string name="music_progress_count">%1$s (%2$s из %3$s)…</string>
     <string name="music_mix_because">Потому что вы слушали %1$s</string>
     <string name="music_mix_daily">Микс дня %1$s</string>
-    <string name="music_integrations_import_failed">"Не удалось импортировать плейлист."</string>
     <string name="music_tab_discover">Навигатор</string>
     <string name="music_discover_learning">"Discover все еще учится"</string>
     <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>

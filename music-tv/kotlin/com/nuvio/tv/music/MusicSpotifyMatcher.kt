@@ -21,7 +21,7 @@ import java.io.File
  * Finds the YouTube Music song for a Spotify track, and remembers it, so a playlist opened again needs no searches.
  * Slows down when YouTube says it is asked too much.
  */
-internal class MusicSpotifyMatcher(private val library: MusicRuntime, private val context: Context) : MusicSpotifyPage.Finder {
+internal class MusicSpotifyMatcher(private val library: MusicRuntime, private val context: Context) : MusicSpotifyPage.Finder, MusicSpotifyLikes.Finder {
     private val json = Json { ignoreUnknownKeys = true }
     private val fileLock = Mutex()
     private var known: MutableMap<String, StoredSong>? = null
@@ -35,10 +35,18 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         fileLock.withLock { load().let { known -> tracks.mapNotNull { t -> known[t.id]?.let { t.id to it.toSong() } }.toMap() } }
     }
 
-    override suspend fun find(track: SpotifyTrack): Song? {
+    /** The Spotify track [videoId] was found for, if any. */
+    suspend fun trackOf(videoId: String): String? = withContext(Dispatchers.IO) {
+        fileLock.withLock { load().entries.firstOrNull { it.value.videoId == videoId }?.key }
+    }
+
+    override suspend fun find(track: SpotifyTrack): Song? = try { look(track) } catch (_: SearchFailed) { null }
+
+    /** The song for [track], or null when YouTube Music has none; fails with [SearchFailed] when it couldn't be asked. */
+    override suspend fun look(track: SpotifyTrack): Song? {
         val target = TrackMatcher.Target(track.title, track.artist, track.durationMs.takeIf { it > 0 }?.div(1000), track.album)
         val query = TrackMatcher.queries(target).firstOrNull()?.takeIf { it.isNotBlank() } ?: "${track.title} ${track.artist}".trim()
-        val found = search(query) ?: return null
+        val found = search(query)
         val match = TrackMatcher.best(found, target) ?: found.firstOrNull { !it.isVideo } ?: found.firstOrNull() ?: return null
         // Spotify's names and cover stay, so a row doesn't change under you when its song is found.
         val song = match.copy(
@@ -53,18 +61,18 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         return song
     }
 
-    private suspend fun search(query: String): List<Song>? {
+    private suspend fun search(query: String): List<Song> {
         repeat(2) { attempt ->
-            val answer = withTimeoutOrNull(SEARCH_TIMEOUT_MS) { YtMusicRepository.search(query, SearchFilter.SONGS) } ?: return null
+            val answer = withTimeoutOrNull(SEARCH_TIMEOUT_MS) { YtMusicRepository.search(query, SearchFilter.SONGS) } ?: throw SearchFailed()
             answer.getOrNull()?.let { rows ->
                 pauseMs = (pauseMs * 9 / 10).coerceAtLeast(SHORTEST_PAUSE_MS)
                 return rows.mapNotNull { (it as? SearchResult.TopTrack)?.song ?: (it as? SearchResult.Track)?.song }.filter { it.videoId.isNotBlank() }
             }
-            if (attempt > 0 || !isTooMuch(answer.exceptionOrNull())) return null
+            if (attempt > 0 || !isTooMuch(answer.exceptionOrNull())) throw SearchFailed()
             pauseMs = (pauseMs * 2).coerceAtMost(LONGEST_PAUSE_MS)
             delay(TOO_MUCH_WAIT_MS)
         }
-        return null
+        throw SearchFailed()
     }
 
     private fun isTooMuch(error: Throwable?): Boolean {

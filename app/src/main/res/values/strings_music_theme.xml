@@ -55,7 +55,6 @@
     <string name="music_webdav_folder_error">Couldn\'t read that folder.</string>
 
     <!-- Example addresses shown in empty fields -->
-    <string name="music_example_spotify_playlist" translatable="false">https://open.spotify.com/playlist/…</string>
     <string name="music_example_navidrome" translatable="false">https://music.example.com</string>
     <string name="music_example_addon" translatable="false">https://example.com/addon/</string>
     <string name="music_example_webdav" translatable="false">https://example.com/music/</string>

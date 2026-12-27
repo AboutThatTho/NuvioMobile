@@ -135,7 +135,7 @@ object RadioSongLike {
             library.addToPlaylist(playlistId, match)
             return app.getString(R.string.radio_playlist_done, name, library.playlists.value.firstOrNull { it.id == playlistId }?.name.orEmpty())
         }
-        if (!library.isLiked(match.videoId) && library.toggleLike(match)) music.musicAccountRepository.syncLike(match, true)
+        if (!library.isLiked(match.videoId) && library.toggleLike(match)) MusicLikes.onAccounts(music, match, true)
         return app.getString(R.string.radio_like_done, name)
     }
 

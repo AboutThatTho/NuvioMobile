@@ -414,7 +414,9 @@ fun MusicScreen(
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
         Column(Modifier.fillMaxSize()) {
-            MusicTopNavigation(
+            // Upright, these pages have only their own name and Back at the top.
+            val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
+            if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
                 playback = playback,

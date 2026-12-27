@@ -236,7 +236,7 @@
     <string name="music_integrations_open_navidrome">"Apri Navidrome"</string>
     <string name="music_integrations_open_webdav">"Apri WebDAV"</string>
     <string name="music_link_with_phone">"Collega con il telefono"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, sorgenti musicali e il tuo server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, sorgenti musicali e il tuo server."</string>
     <string name="music_settings_detail_radio">"Avvia un mix radio quando la coda termina."</string>
     <string name="music_settings_detail_skip_silence">"Salta i lunghi passaggi silenziosi di un brano."</string>
     <string name="music_account_scan_or_go">"Scansiona il codice con il telefono o vai su %1$s e inserisci:"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s di %3$s)…</string>
     <string name="music_mix_because">Perché hai ascoltato %1$s</string>
     <string name="music_mix_daily">Mix giornaliero %1$s</string>
-    <string name="music_integrations_import_failed">"Impossibile importare la playlist."</string>
     <string name="music_tab_discover">Scopri</string>
     <string name="music_discover_learning">"Discover sta ancora imparando"</string>
     <string name="music_discover_subtitle">"Musica nuova per te, scelta da ciò che ami"</string>

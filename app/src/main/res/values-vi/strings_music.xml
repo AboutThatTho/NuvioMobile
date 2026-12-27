@@ -40,10 +40,8 @@
     <string name="music_gemini_cancel">"Hủy"</string>
     <string name="music_gemini_playlists">"Danh sách phát"</string>
     <string name="music_integrations_connected_to">"Đã kết nối với %1$s"</string>
-    <string name="music_integrations_playlist_link">"Liên kết danh sách phát"</string>
     <string name="music_integrations_username">"Tên người dùng"</string>
     <string name="music_integrations_password">"Mật khẩu"</string>
-    <string name="music_integrations_importing">"Đang nhập…"</string>
     <string name="music_server">"Máy chủ"</string>
     <string name="music_connecting">"Đang kết nối…"</string>
     <string name="music_webdav_connect_button">"Kết nối"</string>
@@ -113,7 +111,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Nguồn nhạc"</string>
-    <string name="music_integrations_spotify">"Danh sách phát Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Đăng nhập"</string>
     <string name="music_account_sign_out">"Đăng xuất"</string>
@@ -272,15 +269,15 @@
     <string name="music_integrations_setup_webdav">"Thiết lập WebDAV"</string>
     <string name="music_integrations_add_source">"Thêm nguồn"</string>
     <string name="music_integrations_lastfm_username">"Tên người dùng Last.fm"</string>
-    <string name="music_integrations_or_import">"Hoặc nhập danh sách phát công khai"</string>
     <string name="music_integrations_close">"Đóng phần tích hợp"</string>
     <string name="music_integrations_addons_help">"Thêm tiện ích kiểu BitChord để tìm trong danh mục của chúng."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV sẽ mở trang đăng nhập chính thức của Spotify. Cookie phiên được lưu mã hóa trên TV này."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Bạn đăng nhập trên trang của chính Spotify. Nuvio không bao giờ thấy mật khẩu của bạn."</string>
+    <string name="music_spotify_adding_liked">"Đang thêm bài hát đã thích: %1$d trong %2$d"</string>
+    <string name="music_spotify_synced">"Playlist: %1$d · Bài hát đã thích: %2$d"</string>
+    <string name="music_spotify_both_ways">"Bài hát bạn thích hoặc bỏ thích trong Nuvio cũng thay đổi trên Spotify, và ngược lại."</string>
     <string name="music_integrations_link_navidrome">"Liên kết Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Đăng nhập tài khoản Last.fm để scrobble."</string>
     <string name="music_integrations_relink">"Liên kết lại"</string>
-    <string name="music_integrations_import_playlist">"Nhập danh sách phát"</string>
-    <string name="music_integrations_paste_spotify_link">"Hãy dán liên kết danh sách phát Spotify trước."</string>
     <string name="music_integrations_lastfm_password">"Mật khẩu Last.fm"</string>
     <string name="music_integrations_webdav_help">"Phát thư mục nhạc từ máy chủ riêng của bạn."</string>
     <string name="music_integrations_import_failed">"Không thể nhập danh sách phát."</string>
@@ -294,7 +291,7 @@
     <string name="music_integrations_open_navidrome">"Mở Navidrome"</string>
     <string name="music_integrations_open_webdav">"Mở WebDAV"</string>
     <string name="music_link_with_phone">"Liên kết bằng điện thoại"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, nhập danh sách phát và máy chủ riêng."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, nhập danh sách phát và máy chủ riêng."</string>
     <string name="music_settings_detail_radio">"Bắt đầu radio tổng hợp khi hết hàng chờ."</string>
     <string name="music_settings_detail_skip_silence">"Bỏ qua các đoạn im lặng dài trong bài."</string>
     <string name="music_account_scan_or_go">"Quét mã bằng điện thoại, hoặc truy cập %1$s rồi nhập:"</string>
@@ -438,9 +435,6 @@
     <string name="music_integrations_signed_out">"Đã đăng xuất khỏi Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Đã đăng nhập bằng %1$s. Scrobble đang bật."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm từ chối đăng nhập."</string>
-    <string name="music_integrations_reading_playlist">"Đang đọc danh sách phát…"</string>
-    <string name="music_integrations_matched_tracks">"Đã khớp %1$d/%2$d bài…"</string>
-    <string name="music_integrations_imported_tracks">"Đã nhập %1$d/%2$d bài vào “%3$s”."</string>
     <string name="music_search_no_match">"Không có gì khớp với \"%1$s\". Thử cách viết khác."</string>
     <string name="music_search_top_result">"KẾT QUẢ HÀNG ĐẦU"</string>
     <string name="music_local_open_phone">"Trên điện thoại, mở %1$s"</string>

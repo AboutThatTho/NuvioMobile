@@ -40,10 +40,8 @@
     <string name="music_gemini_cancel">"Zrušiť"</string>
     <string name="music_gemini_playlists">"Playlisty"</string>
     <string name="music_integrations_connected_to">"Pripojené k %1$s"</string>
-    <string name="music_integrations_playlist_link">"Odkaz na playlist"</string>
     <string name="music_integrations_username">"Používateľské meno"</string>
     <string name="music_integrations_password">"Heslo"</string>
-    <string name="music_integrations_importing">"Importuje sa…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Pripája sa…"</string>
     <string name="music_webdav_connect_button">"Pripojiť"</string>
@@ -114,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Zdroje hudby"</string>
-    <string name="music_integrations_spotify">"Spotify playlisty"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Prihlásiť sa"</string>
     <string name="music_account_sign_out">"Odhlásiť sa"</string>
@@ -273,15 +270,15 @@
     <string name="music_integrations_setup_webdav">"Nastaviť WebDAV"</string>
     <string name="music_integrations_add_source">"Pridať zdroj"</string>
     <string name="music_integrations_lastfm_username">"Používateľské meno Last.fm"</string>
-    <string name="music_integrations_or_import">"Alebo importujte verejný playlist"</string>
     <string name="music_integrations_close">"Zavrieť integrácie"</string>
     <string name="music_integrations_addons_help">"Pridajte doplnky typu BitChord a prehľadávajte ich katalógy."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV otvorí skutočnú prihlasovaciu stránku Spotify. Cookie relácie zostáva na tomto televízore zašifrovaný."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Prihlásiš sa na vlastnej stránke Spotify. Nuvio tvoje heslo nikdy neuvidí."</string>
+    <string name="music_spotify_adding_liked">"Pridávajú sa obľúbené skladby: %1$d z %2$d"</string>
+    <string name="music_spotify_synced">"Playlisty: %1$d · Obľúbené skladby: %2$d"</string>
+    <string name="music_spotify_both_ways">"Skladby, ktoré si v Nuviu obľúbiš alebo z obľúbených odoberieš, sa zmenia aj v Spotify, a naopak."</string>
     <string name="music_integrations_link_navidrome">"Prepojiť Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Prihláste sa účtom Last.fm a zapnite scrobbling."</string>
     <string name="music_integrations_relink">"Prepojiť znova"</string>
-    <string name="music_integrations_import_playlist">"Importovať playlist"</string>
-    <string name="music_integrations_paste_spotify_link">"Najprv vložte odkaz na Spotify playlist."</string>
     <string name="music_integrations_lastfm_password">"Heslo Last.fm"</string>
     <string name="music_integrations_webdav_help">"Streamujte priečinok s hudbou z vlastného servera."</string>
     <string name="music_integrations_import_failed">"Playlist sa nepodarilo importovať."</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Otvoriť Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otvoriť WebDAV"</string>
     <string name="music_link_with_phone">"Prepojiť cez telefón"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import playlistov a vlastný server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, import playlistov a vlastný server."</string>
     <string name="music_settings_detail_radio">"Po skončení poradia spustí rádiový mix."</string>
     <string name="music_settings_detail_skip_silence">"Preskakuje dlhé tiché pasáže v skladbe."</string>
     <string name="music_account_scan_or_go">"Naskenujte kód telefónom alebo otvorte %1$s a zadajte:"</string>
@@ -444,9 +441,6 @@
     <string name="music_integrations_signed_out">"Odhlásené z Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Prihlásený ako %1$s. Scrobbling je zapnutý."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm odmietol prihlásenie."</string>
-    <string name="music_integrations_reading_playlist">"Číta sa playlist…"</string>
-    <string name="music_integrations_matched_tracks">"Spárované skladby: %1$d z %2$d…"</string>
-    <string name="music_integrations_imported_tracks">"Importované skladby: %1$d z %2$d do „%3$s“."</string>
     <string name="music_search_no_match">"Pre „%1$s“ sa nič nenašlo. Skúste iný pravopis."</string>
     <string name="music_search_top_result">"NAJLEPŠÍ VÝSLEDOK"</string>
     <string name="music_local_open_phone">"V telefóne otvorte %1$s"</string>

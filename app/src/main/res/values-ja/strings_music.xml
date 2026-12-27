@@ -40,10 +40,8 @@
     <string name="music_gemini_cancel">"キャンセル"</string>
     <string name="music_gemini_playlists">"プレイリスト"</string>
     <string name="music_integrations_connected_to">"%1$s に接続済み"</string>
-    <string name="music_integrations_playlist_link">"プレイリストのリンク"</string>
     <string name="music_integrations_username">"ユーザー名"</string>
     <string name="music_integrations_password">"パスワード"</string>
-    <string name="music_integrations_importing">"インポート中…"</string>
     <string name="music_server">"サーバー"</string>
     <string name="music_connecting">"接続しています…"</string>
     <string name="music_webdav_connect_button">"接続"</string>
@@ -114,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"音楽ソース"</string>
-    <string name="music_integrations_spotify">"Spotify プレイリスト"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"サインイン"</string>
     <string name="music_account_sign_out">"サインアウト"</string>
@@ -273,15 +270,15 @@
     <string name="music_integrations_setup_webdav">"WebDAVを設定"</string>
     <string name="music_integrations_add_source">"ソースを追加"</string>
     <string name="music_integrations_lastfm_username">"Last.fm ユーザー名"</string>
-    <string name="music_integrations_or_import">"または公開プレイリストをインポート"</string>
     <string name="music_integrations_close">"連携を閉じる"</string>
     <string name="music_integrations_addons_help">"BitChord形式のアドオンを追加して、そのカタログを検索します。"</string>
-    <string name="music_integrations_spotify_sign_in_help">"TVで Spotify の公式サインインページが開きます。セッションCookieは暗号化されてこのTVに保存されます。"</string>
+    <string name="music_integrations_spotify_sign_in_help">"Spotifyのページでサインインします。Nuvioがパスワードを見ることはありません。"</string>
+    <string name="music_spotify_adding_liked">"お気に入りの曲を追加中: %1$d / %2$d"</string>
+    <string name="music_spotify_synced">"プレイリスト: %1$d · お気に入りの曲: %2$d"</string>
+    <string name="music_spotify_both_ways">"Nuvioでお気に入りに追加または解除した曲はSpotifyにも反映され、その逆も同じです。"</string>
     <string name="music_integrations_link_navidrome">"Navidromeを連携"</string>
     <string name="music_integrations_lastfm_help">"Last.fmアカウントでログインすると scrobble できます。"</string>
     <string name="music_integrations_relink">"再連携"</string>
-    <string name="music_integrations_import_playlist">"プレイリストをインポート"</string>
-    <string name="music_integrations_paste_spotify_link">"先に Spotify プレイリストのリンクを貼り付けてください。"</string>
     <string name="music_integrations_lastfm_password">"Last.fm パスワード"</string>
     <string name="music_integrations_webdav_help">"自分のサーバーの音楽フォルダから再生します。"</string>
     <string name="music_integrations_import_failed">"プレイリストをインポートできませんでした。"</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Navidromeを開く"</string>
     <string name="music_integrations_open_webdav">"WebDAVを開く"</string>
     <string name="music_link_with_phone">"スマホで連携"</string>
-    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、プレイリストのインポート、自分のサーバー。"</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm、ListenBrainz、プレイリストのインポート、自分のサーバー。"</string>
     <string name="music_settings_detail_radio">"キューが終わるとラジオミックスを始めます。"</string>
     <string name="music_settings_detail_skip_silence">"曲中の長い無音部分をスキップします。"</string>
     <string name="music_account_scan_or_go">"スマートフォンでコードを読み取るか、%1$s を開いて次を入力してください:"</string>
@@ -438,9 +435,6 @@
     <string name="music_integrations_signed_out">"Last.fm からサインアウトしました。"</string>
     <string name="music_integrations_signed_in_scrobbling">"%1$sとしてサインインしました。scrobble はオンです。"</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm がサインインを拒否しました。"</string>
-    <string name="music_integrations_reading_playlist">"プレイリストを読み込み中…"</string>
-    <string name="music_integrations_matched_tracks">"%2$d曲中%1$d曲が一致…"</string>
-    <string name="music_integrations_imported_tracks">"%2$d曲中%1$d曲を「%3$s」にインポートしました。"</string>
     <string name="music_search_no_match">"「%1$s」に一致するものはありません。別の表記でお試しください。"</string>
     <string name="music_search_top_result">"トップの結果"</string>
     <string name="music_local_open_phone">"スマートフォンで %1$s を開いてください"</string>

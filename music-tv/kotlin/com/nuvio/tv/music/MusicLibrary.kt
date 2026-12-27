@@ -134,6 +134,14 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         return existing == null
     }
 
+    /** Changes Liked Songs in one go, for a sync. */
+    fun changeLiked(change: (List<StoredSong>) -> List<StoredSong>) {
+        val next = change(_liked.value)
+        if (next == _liked.value) return
+        _liked.value = next
+        persist(KEY_LIKED, next)
+    }
+
     /** Moves [song] to the front of Recently Played, keeping one entry per video. */
     fun recordPlayed(song: Song) {
         if (song.videoId.isBlank()) return

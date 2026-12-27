@@ -231,7 +231,7 @@
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
     <string name="music_link_with_phone">"Ligar ao telefone"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, fontes de música e o seu próprio servidor."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, fontes de música e o seu próprio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia uma mistura de rádio quando a fila termina."</string>
     <string name="music_settings_detail_skip_silence">"Salta passagens longas de silêncio numa faixa."</string>
     <string name="music_account_scan_or_go">"Digitalize o código com o telefone ou vá a %1$s e introduza:"</string>
@@ -386,9 +386,6 @@
     <string name="music_integrations_lastfm_rejected">"O Last.fm recusou o início de sessão."</string>
     <string name="music_integrations_addons_connected">"Extensões ligadas: %1$d"</string>
     <string name="music_integrations_addons_off">"Extensões desligadas: %1$d"</string>
-    <string name="music_integrations_reading_playlist">"A ler a playlist…"</string>
-    <string name="music_integrations_matched_tracks">"%1$d de %2$d faixas correspondidas…"</string>
-    <string name="music_integrations_imported_tracks">"%1$d de %2$d faixas importadas para “%3$s”."</string>
     <string name="music_search_no_match">"Nada corresponde a \"%1$s\". Experimente outra grafia."</string>
     <string name="music_search_top_result">"MELHOR RESULTADO"</string>
     <string name="music_search_show_all">"Mostrar tudo"</string>
@@ -544,7 +541,6 @@
     <string name="music_settings_title">Definições</string>
     <string name="music_p2_playing_from_this_device">JOGANDO COM ESTE DISPOSITIVO</string>
     <string name="music_settings_applied">"Aplicado ao leitor de música."</string>
-    <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
     <string name="music_tab_discover">Descobrir</string>
     <string name="music_discover_learning">"Descobrir ainda está a aprender"</string>
     <string name="music_discover_subtitle">"Música nova para si, escolhida a partir do que adora"</string>

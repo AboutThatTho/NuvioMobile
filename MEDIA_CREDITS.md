@@ -53,7 +53,8 @@ font files by the Schibsted-Grotesk Project Authors retain their
 
 The Spotify sign-in, account reading and song matching (`spotifyweb/` and `MusicSpotify*.kt` under `music-tv`) are
 adapted from [BitChord Desktop Revived at 8b56ddd](https://github.com/Bntagaaa/BitChord-Desktop-Revived/tree/8b56ddd06490cbd67e2c6fb2ca84705a8254a2d7)
-by Bntagaaa and contributors, under the GNU GPL v3. The pages, storage and Android TV sign-in are ours.
+by Bntagaaa and contributors, under the GNU GPL v3. The queries that search Spotify and change its Liked Songs are
+from [Spotifly](https://github.com/ralph/Spotifly), under the MIT license. The pages, storage and Android TV sign-in are ours.
 
 ## NuTube and shared playback engine
 

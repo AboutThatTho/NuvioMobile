@@ -15,7 +15,13 @@ internal object MusicLikes {
         val likedNow = music.musicLibrary.toggleLike(song)
         when {
             song.videoId.startsWith("navidrome:") -> scope.launch { music.musicNavidrome.setStarred(song, likedNow) }
-            song.localUri.isNullOrBlank() -> music.musicAccountRepository.syncLike(song, likedNow)
+            song.localUri.isNullOrBlank() -> onAccounts(music, song, likedNow)
         }
+    }
+
+    /** Tells the YouTube and Spotify accounts that [song] was liked here, or no longer is. */
+    fun onAccounts(music: MusicRuntime, song: Song, liked: Boolean) {
+        music.musicAccountRepository.syncLike(song, liked)
+        music.musicSpotify.likeChanged(song, liked)
     }
 }

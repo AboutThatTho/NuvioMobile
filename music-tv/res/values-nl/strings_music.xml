@@ -236,7 +236,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome openen"</string>
     <string name="music_integrations_open_webdav">"WebDAV openen"</string>
     <string name="music_link_with_phone">"Koppelen met telefoon"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, muziekbronnen en je eigen server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, muziekbronnen en je eigen server."</string>
     <string name="music_settings_detail_radio">"Start een radiomix wanneer de wachtrij eindigt."</string>
     <string name="music_settings_detail_skip_silence">"Slaat lange stille stukken in een nummer over."</string>
     <string name="music_account_scan_or_go">"Scan de code met je telefoon of ga naar %1$s en voer in:"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s van %3$s)…</string>
     <string name="music_mix_because">Omdat je %1$s hebt geluisterd</string>
     <string name="music_mix_daily">Daily Mix %1$s</string>
-    <string name="music_integrations_import_failed">"De afspeellijst kon niet worden geïmporteerd."</string>
     <string name="music_tab_discover">Ontdekken</string>
     <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
     <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>

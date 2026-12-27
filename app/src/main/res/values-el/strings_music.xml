@@ -40,10 +40,8 @@
     <string name="music_gemini_cancel">"Ακύρωση"</string>
     <string name="music_gemini_playlists">"Λίστες αναπαραγωγής"</string>
     <string name="music_integrations_connected_to">"Συνδέθηκε σε %1$s"</string>
-    <string name="music_integrations_playlist_link">"Σύνδεσμος λίστας αναπαραγωγής"</string>
     <string name="music_integrations_username">"Όνομα χρήστη"</string>
     <string name="music_integrations_password">"Κωδικός πρόσβασης"</string>
-    <string name="music_integrations_importing">"Εισαγωγή…"</string>
     <string name="music_server">"Διακομιστής"</string>
     <string name="music_connecting">"Σύνδεση…"</string>
     <string name="music_webdav_connect_button">"Σύνδεση"</string>
@@ -114,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Πηγές μουσικής"</string>
-    <string name="music_integrations_spotify">"Λίστες Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Σύνδεση"</string>
     <string name="music_account_sign_out">"Αποσύνδεση"</string>
@@ -273,15 +270,15 @@
     <string name="music_integrations_setup_webdav">"Ρύθμιση WebDAV"</string>
     <string name="music_integrations_add_source">"Προσθήκη πηγής"</string>
     <string name="music_integrations_lastfm_username">"Όνομα χρήστη Last.fm"</string>
-    <string name="music_integrations_or_import">"Ή εισαγάγετε δημόσια λίστα"</string>
     <string name="music_integrations_close">"Κλείσιμο ενσωματώσεων"</string>
     <string name="music_integrations_addons_help">"Προσθέστε πρόσθετα τύπου BitChord για αναζήτηση στους καταλόγους τους."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Η TV ανοίγει την επίσημη σελίδα σύνδεσης του Spotify. Το cookie συνεδρίας μένει κρυπτογραφημένο σε αυτή την TV."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Συνδέεσαι στη σελίδα του ίδιου του Spotify. Το Nuvio δεν βλέπει ποτέ τον κωδικό σου."</string>
+    <string name="music_spotify_adding_liked">"Προσθήκη αγαπημένων τραγουδιών: %1$d από %2$d"</string>
+    <string name="music_spotify_synced">"Λίστες: %1$d · Αγαπημένα τραγούδια: %2$d"</string>
+    <string name="music_spotify_both_ways">"Όσα τραγούδια προσθέτεις ή αφαιρείς από τα αγαπημένα στο Nuvio αλλάζουν και στο Spotify, και αντίστροφα."</string>
     <string name="music_integrations_link_navidrome">"Σύνδεση Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Συνδεθείτε με τον λογαριασμό σας Last.fm για scrobbling."</string>
     <string name="music_integrations_relink">"Επανασύνδεση"</string>
-    <string name="music_integrations_import_playlist">"Εισαγωγή λίστας"</string>
-    <string name="music_integrations_paste_spotify_link">"Επικολλήστε πρώτα έναν σύνδεσμο λίστας Spotify."</string>
     <string name="music_integrations_lastfm_password">"Κωδικός πρόσβασης Last.fm"</string>
     <string name="music_integrations_webdav_help">"Αναπαραγωγή φακέλου μουσικής από τον δικό σας διακομιστή."</string>
     <string name="music_integrations_import_failed">"Δεν ήταν δυνατή η εισαγωγή της λίστας."</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Άνοιγμα Navidrome"</string>
     <string name="music_integrations_open_webdav">"Άνοιγμα WebDAV"</string>
     <string name="music_link_with_phone">"Σύνδεση με τηλέφωνο"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, εισαγωγή λιστών και δικός σας διακομιστής."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, εισαγωγή λιστών και δικός σας διακομιστής."</string>
     <string name="music_settings_detail_radio">"Ξεκινά μείξη ραδιοφώνου όταν τελειώσει η ουρά."</string>
     <string name="music_settings_detail_skip_silence">"Παραλείπει μεγάλα σιωπηλά τμήματα μέσα σε ένα κομμάτι."</string>
     <string name="music_account_scan_or_go">"Σαρώστε τον κωδικό με το τηλέφωνο ή μεταβείτε στο %1$s και εισαγάγετε:"</string>
@@ -440,9 +437,6 @@
     <string name="music_integrations_signed_out">"Αποσυνδεθήκατε από το Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Συνδεθήκατε ως %1$s. Το scrobbling είναι ενεργό."</string>
     <string name="music_integrations_lastfm_rejected">"Το Last.fm απέρριψε τη σύνδεση."</string>
-    <string name="music_integrations_reading_playlist">"Ανάγνωση λίστας…"</string>
-    <string name="music_integrations_matched_tracks">"Αντιστοιχίστηκαν %1$d από %2$d κομμάτια…"</string>
-    <string name="music_integrations_imported_tracks">"Εισήχθησαν %1$d από %2$d κομμάτια στη λίστα «%3$s»."</string>
     <string name="music_search_no_match">"Δεν βρέθηκε τίποτα για \"%1$s\". Δοκιμάστε άλλη ορθογραφία."</string>
     <string name="music_search_top_result">"ΚΟΡΥΦΑΙΟ ΑΠΟΤΕΛΕΣΜΑ"</string>
     <string name="music_local_open_phone">"Στο τηλέφωνό σας, ανοίξτε %1$s"</string>

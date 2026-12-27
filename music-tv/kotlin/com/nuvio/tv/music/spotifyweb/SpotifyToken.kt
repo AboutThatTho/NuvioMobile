@@ -16,6 +16,8 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import com.music.bitchord.data.Http
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -104,6 +106,11 @@ internal class SpotifyToken(private val context: Context, private val cookie: ()
                 settings.blockNetworkImage = true
                 cookies.setAcceptThirdPartyCookies(this, true)
                 addJavascriptInterface(TokenBridge(found), BRIDGE)
+                // Before the page's own scripts. Put in once the page is loading, it can be too late: a page the browser has
+                // kept asks for its token at once, and the sign-in then looks expired.
+                if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                    WebViewCompat.addDocumentStartJavaScript(this, HOOK, setOf(SPOTIFY_WEB))
+                }
                 webViewClient = object : WebViewClient() {
                     override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) = view.evaluateJavascript(HOOK, null)
                     override fun onPageFinished(view: WebView, url: String?) = view.evaluateJavascript(HOOK, null)

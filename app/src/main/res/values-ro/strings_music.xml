@@ -41,10 +41,8 @@
     <string name="music_gemini_cancel">"Anulează"</string>
     <string name="music_gemini_playlists">"Playlisturi"</string>
     <string name="music_integrations_connected_to">"Conectat la %1$s"</string>
-    <string name="music_integrations_playlist_link">"Link playlist"</string>
     <string name="music_integrations_username">"Nume utilizator"</string>
     <string name="music_integrations_password">"Parolă"</string>
-    <string name="music_integrations_importing">"Se importă…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Se conectează…"</string>
     <string name="music_webdav_connect_button">"Conectează-te"</string>
@@ -115,7 +113,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Surse de muzică"</string>
-    <string name="music_integrations_spotify">"Playlisturi Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Conectare"</string>
     <string name="music_account_sign_out">"Deconectare"</string>
@@ -273,15 +270,15 @@
     <string name="music_integrations_setup_webdav">"Configurează WebDAV"</string>
     <string name="music_integrations_add_source">"Adaugă o sursă"</string>
     <string name="music_integrations_lastfm_username">"Nume de utilizator Last.fm"</string>
-    <string name="music_integrations_or_import">"Sau importă un playlist public"</string>
     <string name="music_integrations_close">"Închide integrările"</string>
     <string name="music_integrations_addons_help">"Adaugă add-on-uri de tip BitChord ca să cauți în cataloagele lor."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Televizorul deschide pagina reală de conectare Spotify. Cookie-ul de sesiune rămâne criptat pe acest TV."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Te conectezi pe pagina Spotify. Nuvio nu îți vede niciodată parola."</string>
+    <string name="music_spotify_adding_liked">"Se adaugă melodiile apreciate: %1$d din %2$d"</string>
+    <string name="music_spotify_synced">"Playlisturi: %1$d · Melodii apreciate: %2$d"</string>
+    <string name="music_spotify_both_ways">"Melodiile pe care le apreciezi sau nu le mai apreciezi în Nuvio se schimbă și pe Spotify, și invers."</string>
     <string name="music_integrations_link_navidrome">"Asociază Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Conectează-te cu contul Last.fm pentru scrobbling."</string>
     <string name="music_integrations_relink">"Asociază din nou"</string>
-    <string name="music_integrations_import_playlist">"Importă playlistul"</string>
-    <string name="music_integrations_paste_spotify_link">"Lipește mai întâi un link de playlist Spotify."</string>
     <string name="music_integrations_lastfm_password">"Parola Last.fm"</string>
     <string name="music_integrations_webdav_help">"Redă în flux un folder de muzică de pe serverul tău."</string>
     <string name="music_integrations_import_failed">"Playlistul nu a putut fi importat."</string>
@@ -295,7 +292,7 @@
     <string name="music_integrations_open_navidrome">"Deschide Navidrome"</string>
     <string name="music_integrations_open_webdav">"Deschide WebDAV"</string>
     <string name="music_link_with_phone">"Asociază cu telefonul"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import de playlisturi și serverul tău."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, import de playlisturi și serverul tău."</string>
     <string name="music_settings_detail_radio">"Pornește un mix radio când se termină coada."</string>
     <string name="music_settings_detail_skip_silence">"Sare peste pasajele lungi de liniște dintr-o piesă."</string>
     <string name="music_account_scan_or_go">"Scanează codul cu telefonul sau accesează %1$s și introdu:"</string>
@@ -442,9 +439,6 @@
     <string name="music_integrations_signed_out">"Deconectat de la Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Conectat ca %1$s. Scrobbling este pornit."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm a respins conectarea."</string>
-    <string name="music_integrations_reading_playlist">"Se citește playlistul…"</string>
-    <string name="music_integrations_matched_tracks">"Potrivite %1$d din %2$d piese…"</string>
-    <string name="music_integrations_imported_tracks">"Importate %1$d din %2$d piese în „%3$s”."</string>
     <string name="music_search_no_match">"Nimic nu corespunde cu \"%1$s\". Încearcă altă scriere."</string>
     <string name="music_search_top_result">"PRIMUL REZULTAT"</string>
     <string name="music_local_open_phone">"Pe telefon, deschide %1$s"</string>

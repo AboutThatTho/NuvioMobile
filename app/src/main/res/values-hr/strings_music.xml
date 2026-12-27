@@ -39,10 +39,8 @@
     <string name="music_gemini_cancel">"Odustani"</string>
     <string name="music_gemini_playlists">"Popisi"</string>
     <string name="music_integrations_connected_to">"Povezano na %1$s"</string>
-    <string name="music_integrations_playlist_link">"Poveznica popisa"</string>
     <string name="music_integrations_username">"Korisničko ime"</string>
     <string name="music_integrations_password">"Lozinka"</string>
-    <string name="music_integrations_importing">"Uvoz…"</string>
     <string name="music_server">"Poslužitelj"</string>
     <string name="music_connecting">"Povezivanje…"</string>
     <string name="music_webdav_connect_button">"Poveži"</string>
@@ -113,7 +111,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Izvori glazbe"</string>
-    <string name="music_integrations_spotify">"Spotify popisi"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Prijavi se"</string>
     <string name="music_account_sign_out">"Odjavi se"</string>
@@ -272,15 +269,15 @@
     <string name="music_integrations_setup_webdav">"Postavi WebDAV"</string>
     <string name="music_integrations_add_source">"Dodaj izvor"</string>
     <string name="music_integrations_lastfm_username">"Korisničko ime za Last.fm"</string>
-    <string name="music_integrations_or_import">"Ili uvezi javni popis"</string>
     <string name="music_integrations_close">"Zatvori integracije"</string>
     <string name="music_integrations_addons_help">"Dodaj dodatke u stilu BitChorda za pretraživanje njihovih kataloga."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV otvara pravu Spotify stranicu za prijavu. Kolačić sesije ostaje šifriran na ovom televizoru."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Prijavljuješ se na Spotifyjevoj stranici. Nuvio nikada ne vidi tvoju lozinku."</string>
+    <string name="music_spotify_adding_liked">"Dodavanje omiljenih pjesama: %1$d od %2$d"</string>
+    <string name="music_spotify_synced">"Playliste: %1$d · Omiljene pjesme: %2$d"</string>
+    <string name="music_spotify_both_ways">"Pjesme koje u Nuviju označiš ili ukloniš iz omiljenih mijenjaju se i na Spotifyju, i obrnuto."</string>
     <string name="music_integrations_link_navidrome">"Poveži Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Prijavi se Last.fm računom za scrobbling."</string>
     <string name="music_integrations_relink">"Ponovno poveži"</string>
-    <string name="music_integrations_import_playlist">"Uvezi popis"</string>
-    <string name="music_integrations_paste_spotify_link">"Najprije zalijepi poveznicu Spotify popisa."</string>
     <string name="music_integrations_lastfm_password">"Lozinka za Last.fm"</string>
     <string name="music_integrations_webdav_help">"Streamaj glazbenu mapu s vlastitog poslužitelja."</string>
     <string name="music_integrations_import_failed">"Popis se nije mogao uvesti."</string>
@@ -294,7 +291,7 @@
     <string name="music_integrations_open_navidrome">"Otvori Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otvori WebDAV"</string>
     <string name="music_link_with_phone">"Poveži mobitelom"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, uvoz popisa i vlastiti poslužitelj."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, uvoz popisa i vlastiti poslužitelj."</string>
     <string name="music_settings_detail_radio">"Pokreće radijski miks kad red čekanja završi."</string>
     <string name="music_settings_detail_skip_silence">"Preskače duge tihe dijelove unutar pjesme."</string>
     <string name="music_account_scan_or_go">"Skeniraj kod mobitelom ili otvori %1$s i upiši:"</string>
@@ -441,9 +438,6 @@
     <string name="music_integrations_signed_out">"Odjavljen s Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Prijavljen kao %1$s. Scrobbling je uključen."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm odbio je prijavu."</string>
-    <string name="music_integrations_reading_playlist">"Čita se popis…"</string>
-    <string name="music_integrations_matched_tracks">"Upareno pjesama: %1$d od %2$d…"</string>
-    <string name="music_integrations_imported_tracks">"Uvezeno pjesama: %1$d od %2$d u „%3$s“."</string>
     <string name="music_search_no_match">"Ništa ne odgovara upitu „%1$s“. Pokušaj drukčije napisati."</string>
     <string name="music_search_top_result">"NAJBOLJI REZULTAT"</string>
     <string name="music_local_open_phone">"Na mobitelu otvori %1$s"</string>
