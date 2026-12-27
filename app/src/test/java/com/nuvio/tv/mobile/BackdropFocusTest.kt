@@ -111,9 +111,9 @@ class BackdropFocusTest {
     }
 
     /** The left edge of the frame, as a column, for a picture with this much detail in each of its columns. */
-    private fun frameStart(columns: FloatArray): Int {
-        val window = (0.42f * columns.size).roundToInt()
-        return ((columns.size - window) * (1f + BackdropFocusProfile(columns).horizontalBias(0.42f)) / 2f).roundToInt()
+    private fun frameStart(columns: FloatArray, visible: Float = 0.43f): Int {
+        val window = (visible * columns.size).roundToInt()
+        return ((columns.size - window) * (1f + BackdropFocusProfile(columns).horizontalBias(visible)) / 2f).roundToInt()
     }
 
     @Test
@@ -126,8 +126,17 @@ class BackdropFocusTest {
     }
 
     @Test
+    fun aNarrowFrameStaysWhereItIsForASmallGain() {
+        val columns = FloatArray(96) { x -> if (x in 48 until 60) 1.7f else if (x in 60 until 92) 2f else 0.2f }
+        columns[84] = 1.6f
+        columns[88] = 1.5f
+        columns[89] = 1.5f
+        assertEquals(56, frameStart(columns, visible = 0.38f)) // 48 cuts through 2.75 instead of 2.8
+    }
+
+    @Test
     fun aSubjectAtTheBorderIsNotCutToGetNearerTheMiddle() {
         val columns = FloatArray(96) { x -> if (x >= 60) 2f else 0.5f }
-        assertEquals(96 - 40, frameStart(columns))
+        assertEquals(96 - 41, frameStart(columns))
     }
 }

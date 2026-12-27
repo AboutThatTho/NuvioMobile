@@ -73,9 +73,11 @@ internal class BackdropFocusProfile(val columns: FloatArray, private val faces: 
         // Scaling the bias towards the center slides the crop edge into subjects standing near the
         // image border, so it only moves that way to one that is nearly as good and cuts through less.
         val towardsCenter = if (bestStart > centerStart) bestStart downTo centerStart else bestStart..centerStart
-        return towardsCenter
+        val calmest = towardsCenter
             .filter { start -> windowSum(start, window) >= bestSum * NearlyBestRatio }
             .minByOrNull { start -> cutDetail(start, window) } ?: bestStart
+        val narrow = window < columns.size * NarrowFraction
+        return if (narrow && cutDetail(calmest, window) > cutDetail(bestStart, window) * NarrowCutRatio) bestStart else calmest
     }
 
     private fun windowSum(start: Int, window: Int): Float {
@@ -98,6 +100,10 @@ internal class BackdropFocusProfile(val columns: FloatArray, private val faces: 
 
         /** Tried on 84 titles' pictures in Home's and the title page's frames: none worse. At 0.95 a face was cut off. */
         const val NearlyBestRatio = 0.97f
+
+        /** Discover's picture is narrower than those: there a small gain cut faces off, so it has to be a clear one. */
+        const val NarrowFraction = 0.42f
+        const val NarrowCutRatio = 0.85f
         const val BiasDeadZone = 0.12f
     }
 }
