@@ -138,7 +138,7 @@ private fun SignInCodePanel(
         Box(Modifier.fillMaxWidth(), Alignment.TopCenter) {
             MobileSignIn(
                 title = stringResource(R.string.music_p2_sign_in_to_youtube_music), site = "YouTube", link = account.activateLink,
-                code = account.code.orEmpty(), onReturn = onReturn, onCancel = onCancel
+                code = account.code.orEmpty(), approved = account.approved, onReturn = onReturn, onCancel = onCancel
             )
         }
         return
@@ -180,7 +180,7 @@ private fun SignInCodePanel(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = stringResource(R.string.music_account_waiting_approve),
+                text = stringResource(if (account.approved) R.string.qr_login_signing_in else R.string.music_account_waiting_approve),
                 color = MusicPalette.textMuted,
                 fontSize = MusicType.Body
             )

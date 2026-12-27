@@ -220,7 +220,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, timer, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, FOUND, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
@@ -1090,7 +1090,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
 - `SetupHelpDialog.kt`: SetupHelpDialog(), PROMO_PANEL, PROMO_EDGE
-- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), AccountOffer()
+- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), SavedSetupOffer(), AccountOffer()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
 - `SetupSuggestions.kt`: SetupSuggestions()
 - `SetupSyncPage.kt`: SetupSyncPage()
@@ -1160,7 +1160,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
 - `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
-- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle()
+- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
@@ -1183,6 +1183,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
+- `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
 - `YouTubeCardRefocus.kt`: refocusAfterRemoving(), refocusDone()
 - `YouTubeChatSettings.kt`: ChatAppearance, loadChatAppearance(), saveChatAppearance(), chatPositionLabel(), chatSizeLabel(), chatColorLabel(), YouTubeChatSettingsPanel()
@@ -1195,7 +1196,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
-- `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
+- `YouTubePlayerPanel.kt`: focusBorder(), PANEL_WIDTH, YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
@@ -3308,7 +3309,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DriveBackupRead.kt`: DriveBackupRead
 - `GuideBadgeSync.kt`: GuideBadgeSync
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
-- `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, CloudChoice, LiveTvCloudSync
+- `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, SavedSetup, CloudChoice, LiveTvCloudSync
 - `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
 - `SetupSyncProjection.kt`: SetupSyncProjection
@@ -4099,7 +4100,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SubscriptionsPage.java`
 - `VideoDataSource.kt`: videoDataSource(), VideoSource
 - `VideoNavigation.kt`: VideoNavigation, rememberVideoNavigation()
-- `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
 - `YouTubeAudioTracks.kt`: YouTubeAudioTracks
 - `YouTubeAutoCaptions.kt`: YouTubeAutoCaptions
 - `YouTubeCaptionSegments.kt`: YouTubeCaptionSegments

@@ -421,7 +421,6 @@
     <string name="setup_sync_title">Synchronizace nastavení</string>
     <string name="setup_sync_working">Přenášíme vaše nastavení na toto zařízení…</string>
     <string name="setup_sync_background">Pokračovat během synchronizace</string>
-    <string name="setup_sync_done">Vaše nastavení je tady</string>
     <string name="setup_sync_not_done">Nastavení zatím nesynchronizováno</string>
     <string name="setup_sync_not_done_body">Nepodařilo se ověřit, že nastavení dorazilo na toto zařízení. Zkontrolujte připojení zařízení k internetu a zkuste to znovu.</string>
     <string name="setup_sync_retry">Zkusit znovu</string>

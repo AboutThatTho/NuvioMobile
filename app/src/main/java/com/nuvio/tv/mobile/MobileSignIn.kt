@@ -36,10 +36,10 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * Phone sign-in with a code (nuTube and Music): [link] opens by itself with the [code] copied ([SignInPage]), and this
- * page waits under it. [onReturn] looks at once whether the sign-in was approved, when someone comes back by hand.
+ * page waits under it, or says it is signing in once [approved]. [onReturn] looks at once whether the sign-in was approved, when someone comes back by hand.
  */
 @Composable
-internal fun MobileSignIn(title: String, site: String, link: String?, code: String, onReturn: () -> Unit, onCancel: () -> Unit) {
+internal fun MobileSignIn(title: String, site: String, link: String?, code: String, approved: Boolean, onReturn: () -> Unit, onCancel: () -> Unit) {
     val context = LocalContext.current
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
     val open = { if (link != null) SignInPage.open(context, link, code) }
@@ -76,8 +76,9 @@ internal fun MobileSignIn(title: String, site: String, link: String?, code: Stri
         ) { Text(code, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center) }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             LoadingIndicator(Modifier.size(20.dp))
-            Text(stringResource(R.string.nutube_waiting_approval), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+            Text(stringResource(if (approved) R.string.qr_login_signing_in else R.string.nutube_waiting_approval), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
         }
+        if (approved) return@Column
         WideTouchButton(stringResource(R.string.button_mapper_open_page, site), primary = true, onClick = open)
         WideTouchButton(stringResource(R.string.action_cancel), onClick = onCancel)
     }

@@ -75,6 +75,7 @@ public class YouTubeAccountManager {
         return sInstance;
     }
 
+    /** Emits the code to enter, then {@link YouTubeSignInService#APPROVED} once it was; reading the accounts takes seconds more. */
     public Observable<String> signInObserve() {
         return RxHelper.createLong(emitter -> {
             UserCode userCodeResult = getAuthService().getUserCode();
@@ -97,6 +98,7 @@ public class YouTubeAccountManager {
                     return;
                 }
 
+                emitter.onNext(YouTubeSignInService.APPROVED);
                 boolean saved = persistRefreshToken(token.getRefreshToken());
 
                 if (emitter.isDisposed()) {

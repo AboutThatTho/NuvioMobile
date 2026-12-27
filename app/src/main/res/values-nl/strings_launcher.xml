@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Configuratie synchroniseren</string>
     <string name="setup_sync_working">Je configuratie naar dit apparaat halen…</string>
     <string name="setup_sync_background">Doorgaan tijdens het synchroniseren</string>
-    <string name="setup_sync_done">Je configuratie is er</string>
     <string name="setup_sync_not_done">Configuratie nog niet gesynchroniseerd</string>
     <string name="setup_sync_not_done_body">Kan niet bevestigen dat je configuratie op dit apparaat is aangekomen. Controleer de internetverbinding van het apparaat en probeer het opnieuw.</string>
     <string name="setup_sync_retry">Opnieuw proberen</string>

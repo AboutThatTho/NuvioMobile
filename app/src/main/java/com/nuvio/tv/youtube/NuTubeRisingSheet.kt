@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import android.content.res.Configuration
 import android.os.Build
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -39,11 +41,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -51,12 +55,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.findActivity
+import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.launch
@@ -74,7 +81,8 @@ internal class RisingSheet(
 
 /**
  * A sheet that rises from the bottom of an upright phone, as the YouTube app's comments do, and is pulled down to close.
- * It fills the room under an upright video; over a Short it leaves the top of it in sight.
+ * It fills the room under an upright video; over a Short it leaves the top of it in sight. Held sideways it slides in
+ * at the right instead, beside the video, which makes room for it ([nuTubeSideRoom]).
  */
 @Composable
 internal fun BoxScope.NuTubeRisingSheet(onClose: () -> Unit, content: @Composable RisingSheet.() -> Unit) {
@@ -92,7 +100,8 @@ internal fun BoxScope.NuTubeRisingSheet(onClose: () -> Unit, content: @Composabl
 
     BoxWithConstraints(Modifier.matchParentSize()) {
         val window = LocalWindowInfo.current.containerSize.height
-        val overAll = constraints.maxHeight > window * 0.85f
+        val beside = isSideways()
+        val overAll = !beside && constraints.maxHeight > window * 0.85f
         val sheetPx = constraints.maxHeight * if (overAll) OVER_SHORT else 1f
         if (overAll) Box(
             Modifier.fillMaxSize().graphicsLayer { alpha = 1f - down.value }.background(Color.Black.copy(alpha = 0.5f)) // theme-check: ok: dims the video behind
@@ -123,15 +132,22 @@ internal fun BoxScope.NuTubeRisingSheet(onClose: () -> Unit, content: @Composabl
             }
         }
         Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(if (overAll) maxHeight * OVER_SHORT else maxHeight)
-                .graphicsLayer { translationY = down.value * size.height; shape = SHEET_SHAPE; clip = true }
+            Modifier.align(if (beside) Alignment.CenterEnd else Alignment.BottomCenter)
+                .then(if (beside) Modifier.width(besideWidth()) else Modifier.fillMaxWidth())
+                .height(if (overAll) maxHeight * OVER_SHORT else maxHeight)
+                .graphicsLayer {
+                    if (beside) translationX = down.value * size.width else translationY = down.value * size.height
+                    shape = if (beside) RectangleShape else SHEET_SHAPE
+                    clip = true
+                }
                 .background(CommentsBackground)
                 // Touches between the lines stay here. Not a button: a screen reader would read all the lines as its name.
                 .pointerInput(Unit) { detectTapGestures { keyboard?.hide() } }
                 .imePadding().navigationBarsPadding()
         ) {
-            val handle = Modifier.draggable(rememberDraggableState(pull), Orientation.Vertical, onDragStopped = { letGo(it) })
-            RisingSheet(this, close, handle, Modifier.nestedScroll(pullWithList)).content()
+            // Sideways there is nothing to pull down: the X and Back close it.
+            val handle = if (beside) Modifier else Modifier.draggable(rememberDraggableState(pull), Orientation.Vertical, onDragStopped = { letGo(it) })
+            RisingSheet(this, close, handle, if (beside) Modifier else Modifier.nestedScroll(pullWithList)).content()
         }
     }
 }
@@ -139,7 +155,7 @@ internal fun BoxScope.NuTubeRisingSheet(onClose: () -> Unit, content: @Composabl
 /** The top of a sheet: the bar to pull it by, its [title] with [count] beside it, and the X. */
 @Composable
 internal fun SheetTitle(title: String, count: String?, onClose: () -> Unit, modifier: Modifier = Modifier) = Column(modifier.fillMaxWidth()) {
-    Box(
+    if (!isSideways()) Box(
         Modifier.align(Alignment.CenterHorizontally).padding(top = NuvioTheme.spacing.md).size(width = 36.dp, height = 4.dp)
             .background(NuvioTheme.colors.TextTertiary, CircleShape)
     )
@@ -153,6 +169,23 @@ internal fun SheetTitle(title: String, count: String?, onClose: () -> Unit, modi
             Icon(Icons.Default.Close, stringResource(R.string.action_close), tint = NuvioTheme.colors.TextPrimary)
         }
     }
+}
+
+/** How the screen is now. Not MobileMode's view, which a player keeps as it was when it opened. */
+@Composable
+private fun isSideways(): Boolean = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+/** The sheet's width beside a video: never more than half the screen. */
+@Composable
+private fun besideWidth(): Dp = minOf(440.dp, LocalConfiguration.current.screenWidthDp.dp / 2)
+
+/** On a phone or tablet held sideways: the room nuTube's open side panel takes, so the video stands whole beside it. */
+@Composable
+internal fun nuTubeSideRoom(state: PlayerUiState): Dp = when {
+    !state.showYouTubePanel || !rememberIsPhoneDevice() || !isSideways() -> 0.dp
+    state.youTubePanelStartWithComments -> besideWidth()
+    state.youTubePanelStartWithPlaylists || state.youTubePanelStartWithDescription -> PANEL_WIDTH
+    else -> 0.dp
 }
 
 /** The sheet makes room for the keyboard itself; Android would push the whole window up as well. */
