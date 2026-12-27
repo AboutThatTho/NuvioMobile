@@ -10,7 +10,6 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
@@ -166,6 +165,7 @@ import com.nuvio.tv.core.player.dismissAutoNextOverlay
 import com.nuvio.tv.core.player.onActivityResult
 import com.nuvio.tv.core.player.onExternalPlayerCoveredApp
 import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
@@ -392,11 +392,8 @@ open class MainActivity : ComponentActivity() {
         val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }
 
         if (!tag.isNullOrEmpty()) {
-            val locale = Locale.forLanguageTag(tag)
-            Locale.setDefault(locale)
-            val config = Configuration(newBase.resources.configuration)
-            config.setLocale(locale)
-            super.attachBaseContext(newBase.createConfigurationContext(config))
+            Locale.setDefault(Locale.forLanguageTag(tag))
+            super.attachBaseContext(newBase.withAppLocale())
         } else {
             // Cache not ready yet (very early cold start) — use system locale
             // The IO coroutine in Application.onCreate will finish before any activity
