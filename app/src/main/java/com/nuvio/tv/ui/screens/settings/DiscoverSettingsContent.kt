@@ -7,6 +7,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import com.nuvio.tv.domain.model.DiscoverProfile
@@ -41,10 +43,12 @@ import com.nuvio.tv.core.discover.ask.AskSpend
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.discover.DiscoverRateRow
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.discover.labelRes
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 private const val DISCOVER_ENTRY_FOCUS_FRAMES = 10
 
@@ -339,7 +343,9 @@ private fun DiscoverLeaveOutDialog(
 internal fun DiscoverThumbsPage(
     entries: List<DiscoverRatingEntry>,
     onRate: (DiscoverRatingEntry, DiscoverRating?) -> Unit,
-    titleModifier: Modifier = Modifier
+    titleModifier: Modifier = Modifier,
+    /** Adds Start Fresh beside the title. */
+    onStartFresh: (() -> Unit)? = null
 ) {
     var editing by remember { mutableStateOf<DiscoverRatingEntry?>(null) }
     val first = remember { FocusRequester() }
@@ -354,11 +360,14 @@ internal fun DiscoverThumbsPage(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        SettingsDetailHeader(
-            title = stringResource(R.string.discover_your_thumbs),
-            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub)),
-            modifier = titleModifier
-        )
+        Row(titleModifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            SettingsDetailHeader(
+                title = stringResource(R.string.discover_your_thumbs),
+                subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub)),
+                modifier = Modifier.weight(1f)
+            )
+            if (onStartFresh != null) NuvioActionButton(stringResource(R.string.discover_taste_start_fresh), onStartFresh)
+        }
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),

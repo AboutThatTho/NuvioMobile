@@ -84,7 +84,7 @@ internal fun NavGraphBuilder.mobilePage(
     val pillPage = rememberPillShows(route, entry)
     val beside = pillAlways && pillPage
     val backEnd = remember { mutableIntStateOf(0) }
-    val inLine = back && !beside && inner.beside && bar != null
+    val inLine = back && !beside && inner.beside
     val top = status + if (back && !beside && !inLine) MOBILE_BACK_ROW else 0.dp
     // Back from a page opened over another returns to that one; some menu pages opened the side menu instead.
     val menu = LocalOpenSidebar.current

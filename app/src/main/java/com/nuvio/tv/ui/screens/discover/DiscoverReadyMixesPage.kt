@@ -308,7 +308,7 @@ internal fun DiscoverReadyTabs(
         focus = focus,
         onFocused = { item -> DiscoverReadyTab.entries.firstOrNull { READY_TAB_PREFIX + it.name == item.key }?.let(onTab) },
         onClick = { if (it.key == READY_FOCUS_OWN) onOwn() else if (upright) choosing = true },
-        down = entry(READY_FOCUS_PLAY)
+        up = entry(READY_FOCUS_PLAY)
     )
     if (choosing) NuvioChoiceMenu(
         "", DiscoverReadyTab.entries.map { NuvioChoice(it, stringResource(it.labelRes)) }, state.tab, // The button in its top says it
@@ -328,7 +328,7 @@ internal fun DiscoverReadyTiles(
     key(state.tab) {
         val list = rememberLazyListState()
         val scope = rememberCoroutineScope()
-        DiscoverStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }, whole = list) {
+        DiscoverStrip(tileHeight, up = entry(discoverReadyTabKey(state)), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }, whole = list) {
             itemsIndexed(state.tiles, key = { _, tile -> tile.mix.id }) { index, tile ->
                 DiscoverWideTile(
                     picture = tile.art,
