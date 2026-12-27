@@ -2,6 +2,12 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.4
+
+Everything since 1.3.0-beta.3.
+
+- Settings › VPN: every setting, choice, button and pop-up title is in Title Case.
+
 ## 1.3.0-beta.3
 
 Everything since 1.3.0-beta.2.
