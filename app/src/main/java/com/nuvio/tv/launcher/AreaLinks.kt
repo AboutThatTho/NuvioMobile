@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavHostController
+import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink
 import com.nuvio.tv.core.deeplink.AreaLink.Area
@@ -28,8 +29,7 @@ internal object AreaLinks {
             LiveTvLauncherRows.open(context, nav, link.url)
             return
         }
-        // Closed, not kept underneath: a page opened again later must not come back with the old video.
-        while (nav.currentDestination?.route in players && nav.popBackStack()) Unit
+        closePlayers(nav)
         when (link) {
             is AreaLink.Search -> search(nav, link)
             is AreaLink.NuTubeVideo -> nuTube(nav, NuTubeLinks.Link.Video(link.id))
@@ -38,6 +38,11 @@ internal object AreaLinks {
             is AreaLink.MusicPlaylist, is AreaLink.MusicSong, is AreaLink.MusicPlay -> music(context, nav, link)
             is AreaLink.LiveTv -> Unit
         }
+    }
+
+    /** Closed, not kept underneath: a page opened again later must not come back with the old video. */
+    private fun closePlayers(nav: NavHostController) {
+        while (nav.currentDestination?.route in players && nav.popBackStack()) Unit
     }
 
     /** Closes an open film or nuTube video, which would play on unseen under the page a link opens. */
@@ -64,6 +69,14 @@ internal object AreaLinks {
     private fun nuTube(nav: NavHostController, link: NuTubeLinks.Link) {
         NuTubeLinks.pending.value = link
         nav.openMenuPage(Screen.YouTube.route)
+    }
+
+    /** Plays [songs] in Music, with Now Playing on screen. */
+    @OptIn(UnstableApi::class)
+    suspend fun playSongs(context: Context, nav: NavHostController, songs: List<Song>, start: Int) {
+        closePlayers(nav)
+        nav.openMenuPage(Screen.Music.route)
+        if (MusicLinks.playSongs(context, songs, start)) MusicLaunch.openNowPlaying()
     }
 
     @OptIn(UnstableApi::class)

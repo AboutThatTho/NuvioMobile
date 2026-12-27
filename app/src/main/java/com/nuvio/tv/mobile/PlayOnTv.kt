@@ -7,9 +7,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
+import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.livetv.lists.ListChannelSourcePage
 import com.nuvio.tv.livetv.ondemand.VodHomeIds
+import com.nuvio.tv.music.toStored
 import com.nuvio.tv.youtube.NuTubeHandoff
 import com.nuvio.tv.youtube.YouTubeProgress
 
@@ -25,6 +27,30 @@ internal object PlayOnTv {
         channelWentAt = if (went) SystemClock.elapsedRealtime() else 0L
         return went
     }
+
+    /** For songs about to start, a radio station's row among them: true when the TV plays them. */
+    fun takesSongs(songs: List<Song>, startIndex: Int): Boolean {
+        if (!PhoneTvLink.state.value.connected) return false
+        return requestOf(songs, startIndex)?.let(PhoneTvLink::play) == true
+    }
+
+    /**
+     * The [SONGS] around the one picked, as the TV is asked for them; null when the one picked is a file on this phone.
+     * A song downloaded here plays from where it came from; the phone's own files are left out.
+     */
+    internal fun requestOf(songs: List<Song>, startIndex: Int): PlayOnTvRequest? {
+        val picked = songs.getOrNull(startIndex)?.takeIf(::canGo) ?: return null
+        val from = (startIndex - SONGS_BEFORE).coerceAtLeast(0)
+        val near = songs.subList(from, (from + SONGS).coerceAtMost(songs.size))
+        return PlayOnTvRequest(
+            PlayOnTvRequest.Kind.SONGS, name = picked.title,
+            songs = near.filter(::canGo).map { song -> song.copy(localUri = song.localUri?.takeIf(::isOnline), localPath = null).toStored() },
+            startAt = near.take(startIndex - from).count(::canGo),
+        )
+    }
+
+    private fun canGo(song: Song) = song.videoId.isNotBlank() && !song.videoId.startsWith("local:")
+    private fun isOnline(uri: String) = uri.startsWith("http://") || uri.startsWith("https://")
 
     /** What the pages of sources and the player were opened with, as the TV is asked for it; null for what only this phone has. */
     internal fun requestOf(args: Bundle): PlayOnTvRequest? {
@@ -64,3 +90,6 @@ internal fun playsOnTv(nav: NavHostController, entry: NavBackStackEntry): Boolea
 }
 
 private const val WENT = "went_to_tv"
+/** How much of a long list goes over at once. */
+private const val SONGS = 500
+private const val SONGS_BEFORE = 50

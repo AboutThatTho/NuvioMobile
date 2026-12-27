@@ -84,7 +84,7 @@ internal class TvLinkServer(private val identity: TvLinkIdentity, private val ow
         }
         try {
             phone.soTimeout = SILENCE_MS
-            while (true) TvLinkWire.fromPhone(input)?.let { if (it != PhoneSays.Ping) owner.act(key, it) }
+            while (true) TvLinkWire.fromPhone(input, TvLinkWire.MAX_BYTES_KNOWN)?.let { if (it != PhoneSays.Ping) owner.act(key, it) }
         } finally {
             telling.cancel()
             owner.left(key)

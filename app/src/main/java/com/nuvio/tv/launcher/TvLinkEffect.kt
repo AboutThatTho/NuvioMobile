@@ -50,6 +50,7 @@ internal fun TvLinkEffect(navController: NavHostController) {
 private suspend fun open(context: android.content.Context, nav: NavHostController, what: PlayOnTvRequest) {
     when (what.kind) {
         PlayOnTvRequest.Kind.CHANNEL -> AreaLinks.open(context, nav, AreaLink.LiveTv("nuvio://livetv/channel/${Uri.encode(what.id)}?name=${Uri.encode(what.name)}"))
+        PlayOnTvRequest.Kind.SONGS -> AreaLinks.playSongs(context, nav, what.songs.map { it.toSong() }, what.startAt)
         PlayOnTvRequest.Kind.NUTUBE -> AreaLinks.open(context, nav, AreaLink.NuTubeVideo(what.id))
         PlayOnTvRequest.Kind.TITLE -> {
             AreaLinks.closeVideo(nav)

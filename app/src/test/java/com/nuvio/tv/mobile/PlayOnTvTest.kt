@@ -1,6 +1,7 @@
 package com.nuvio.tv.mobile
 
 import androidx.core.os.bundleOf
+import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -36,6 +37,25 @@ class PlayOnTvTest {
         assertNull(PlayOnTv.requestOf(bundleOf("contentType" to "cloud", "contentId" to "x", "title" to "File")))
         assertNull(PlayOnTv.requestOf(bundleOf("contentType" to "movie", "title" to "A recording")))
         assertNull(PlayOnTv.requestOf(bundleOf("contentType" to "movie", "contentId" to "tt1", "downloadMode" to "true")))
+    }
+
+    private fun song(id: String, uri: String? = null) = Song(id, "Song $id", "Someone", null, localUri = uri, localPath = uri)
+
+    @Test fun `songs go over from the one picked, without the files only this phone has`() {
+        val songs = listOf(song("a"), song("local:1", "content://1"), song("b", "content://download"), song("navidrome:2", "http://home/2"))
+        val sent = PlayOnTv.requestOf(songs, 2)!!
+        assertEquals(listOf("a", "b", "navidrome:2"), sent.songs.map { it.videoId })
+        assertEquals("b", sent.songs[sent.startAt].videoId)
+        assertEquals(listOf(null, null, "http://home/2"), sent.songs.map { it.localUri })
+        assertNull("A file on this phone plays here", PlayOnTv.requestOf(songs, 1))
+        assertFalse("Without a TV songs play here", PlayOnTv.takesSongs(songs, 0))
+    }
+
+    @Test fun `of a very long list the part around the song goes over`() {
+        val sent = PlayOnTv.requestOf(List(3_000) { song("s$it") }, 1_000)!!
+        assertEquals("s1000", sent.songs[sent.startAt].videoId)
+        assertEquals(500, sent.songs.size)
+        assertEquals("s2", PlayOnTv.requestOf(List(3) { song("s$it") }, 2)!!.run { songs[startAt].videoId })
     }
 
     @Test fun `without a TV a channel plays here`() {

@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.tvlink
 
+import com.nuvio.tv.music.StoredSong
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
@@ -76,6 +77,18 @@ class TvLinkTest {
 
         assertTrue(connect(server) { error("Asked again") } is TvLinkAnswer.Connected)
         assertEquals(1, tv.codes.size)
+    }
+
+    @Test fun `a long list of songs goes over whole, from a phone that was let in only`() {
+        val tv = Tv()
+        val link = (connect(serve(tv)) as TvLinkAnswer.Connected).link
+        val songs = List(500) { StoredSong("song$it", "A Rather Long Song Name $it", "An Artist", "https://lh3.googleusercontent.com/" + "x".repeat(300)) }
+        val asked = PhoneSays.Play(PlayOnTvRequest(PlayOnTvRequest.Kind.SONGS, songs = songs, startAt = 50))
+        link.send(asked)
+        until { tv.heard == listOf(asked) }
+        link.close()
+        val wire = java.io.ByteArrayOutputStream().also { TvLinkWire.send(DataOutputStream(it), asked) }.toByteArray()
+        assertTrue(runCatching { TvLinkWire.fromPhone(DataInputStream(wire.inputStream())) }.isFailure)
     }
 
     @Test fun `a phone turned down is told so and reaches nothing`() {
