@@ -51,13 +51,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalTextStyle
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
+import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.theme.NuvioStrokes
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.skinNavContent
@@ -75,6 +80,28 @@ import dev.chrisbanes.haze.hazeEffect
 
 private val SidebarLeadingVisualSize = NuvioComponents.tokens.sidebar.leadingVisual
 private val SidebarContentGap = NuvioComponents.tokens.sidebar.contentGap
+private const val SIDEBAR_ITEM_SHARE = 0.92f
+
+/** The room outside the open menu's panel. */
+internal val SidebarPanelStart = NuvioSpacing.tokens.lg - NuvioSpacing.tokens.xxs
+internal val SidebarPanelEnd = NuvioSpacing.tokens.sm
+
+/** The open menu's width: the longest of [labels] has as much room after it as the icons have before them. Never wider than the theme's. */
+@Composable
+internal fun modernSidebarOpenWidth(labels: List<String>): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val style = LocalTextStyle.current
+    val tokens = NuvioComponents.tokens.sidebar
+    val itemEdge = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
+    val panelEdge = NuvioTheme.spacing.md
+    return remember(labels, density, style, tokens, itemEdge, panelEdge) {
+        val longest = with(density) { (labels.maxOfOrNull { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width } ?: 0).toDp() }
+        // An icon stands in the middle of its room, so it has some of that before it too.
+        val item = itemEdge * 2 + tokens.leadingVisual + tokens.contentGap + longest + (tokens.leadingVisual - tokens.iconSize) / 2
+        (item / SIDEBAR_ITEM_SHARE + panelEdge * 2 + SidebarPanelStart + SidebarPanelEnd).coerceAtMost(tokens.expandedWidth)
+    }
+}
 
 @Composable
 internal fun ModernSidebarBlurPanel(
@@ -196,7 +223,7 @@ internal fun ModernSidebarBlurPanel(
                         // Recording dot.
                         badge = item.badge,
                         modifier = Modifier
-                            .fillMaxWidth(0.92f)
+                            .fillMaxWidth(SIDEBAR_ITEM_SHARE)
                             .focusRequester(drawerItemFocusRequesters.getValue(item.route))
                             .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // A playing app fades
                             .then(com.nuvio.tv.launcher.sidebarCarried(item)) // Move (hold OK on it)

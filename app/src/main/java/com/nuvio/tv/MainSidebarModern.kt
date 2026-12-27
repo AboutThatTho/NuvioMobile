@@ -130,7 +130,7 @@ internal fun ModernSidebarScaffold(
     val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the pill follows "Hide floating pill" elsewhere
     val sidebarTokens = NuvioComponents.tokens.sidebar
     val collapsedSidebarWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
-    val openSidebarWidth = sidebarTokens.expandedWidth
+    val openSidebarWidth = modernSidebarOpenWidth(drawerItems.map { it.label })
 
     val focusManager = LocalFocusManager.current
     val isRtl = isRtlLayout()
@@ -478,7 +478,7 @@ internal fun ModernSidebarScaffold(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .width(openSidebarWidth)
-                    .padding(start = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = NuvioTheme.spacing.sm)
+                    .padding(start = SidebarPanelStart, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = SidebarPanelEnd)
                     .graphicsLayer {
                         val progress = sidebarExpandProgressState.value
                         alpha = sidebarSurfaceAlphaState.value

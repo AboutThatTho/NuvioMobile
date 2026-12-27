@@ -220,7 +220,7 @@ internal fun DiscoverCountryTabs(
         focus = focus,
         onFocused = { item -> DiscoverCountryRow.entries.firstOrNull { COUNTRY_TAB_PREFIX + it.code == item.key }?.let(onTab) },
         onClick = { if (it.key == COUNTRY_FOCUS_CHANGE) onChanging(true) },
-        down = entry(DISCOVER_FOCUS_PLAY)
+        up = entry(DISCOVER_FOCUS_PLAY)
     )
     if (changing) DiscoverCountryMenu(state.country, state.box, onChoose, onDismiss = { onChanging(false) })
 }
@@ -240,7 +240,7 @@ internal fun DiscoverCountryTiles(
     onLongPress: (DiscoverCountryTitle) -> Unit
 ) {
     key(state.country, state.shownTab) {
-        DiscoverStrip(tileHeight, up = entry(DISCOVER_FOCUS_PLAY), first = state.titles.firstOrNull()?.let { entry(COUNTRY_TILE_PREFIX + it.pick.key) }) {
+        DiscoverStrip(tileHeight, up = entry(discoverCountryTabKey(state)), first = state.titles.firstOrNull()?.let { entry(COUNTRY_TILE_PREFIX + it.pick.key) }) {
             items(state.titles, key = { it.pick.key }) { title ->
                 DiscoverPosterTile(
                     picture = title.pick.poster ?: title.pick.backdrop,
