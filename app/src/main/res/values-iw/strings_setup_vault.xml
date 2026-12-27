@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">שומר על הגדרת Nuvio זהה בכל המכשירים שלך. היא מוצפנת לפני השמירה, ורק חשבון Nuvio שלך יכול לפתוח אותה.</string>
+    <string name="setup_sync_use_saved_note">מחליף את מה שיש במכשיר הזה.</string>
+    <string name="setup_sync_combine_note">ממזג את שתיהן. אם יש הבדל, השמורה קובעת.</string>
+    <string name="setup_sync_later_note">שום דבר לא משתנה. אפשר להפעיל אחר כך בהגדרות.</string>
+    <string name="setup_sync_on_note">שומר הגדרות, מועדפים, רשימות השמעה ופרטי כניסה.</string>
     <string name="setup_vault_needs_nuvio">קודם יש להתחבר ל-Nuvio. כך נמצאת ההגדרה השמורה שלך.</string>
     <string name="setup_vault_join_title">אישור המכשיר הזה</string>
     <string name="setup_vault_join_body">פתיחת הגרסה העדכנית של האפליקציה במכשיר שכבר מסתנכרן תצרף את המכשיר הזה מעצמו.</string>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
@@ -11,6 +12,7 @@ import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.listSeason
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import kotlinx.coroutines.flow.collectLatest
@@ -24,7 +26,7 @@ import kotlinx.coroutines.launch
 @Immutable
 data class PlaybackOrders(val orders: List<EpisodeOrder> = emptyList(), val chosenId: String? = null)
 
-/** What the Playback Order button opens: the show's own order, the others, and Shuffle, with the one in use ticked. */
+/** What the Playback Order button opens: Shuffle, the show's own order and the others, with the one in use ticked. */
 @Composable
 internal fun PlaybackOrderMenu(
     playbackOrders: PlaybackOrders,
@@ -33,12 +35,15 @@ internal fun PlaybackOrderMenu(
     onShuffle: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val own = NuvioChoice(OWN_ORDER, stringResource(R.string.playback_order_original))
-    val shuffle = NuvioChoice(SHUFFLE, stringResource(R.string.random_episode_title))
+    val own = NuvioChoice(OWN_ORDER, stringResource(R.string.playback_order_original), stringResource(R.string.playback_order_original_note))
+    val shuffle = NuvioChoice(SHUFFLE, stringResource(R.string.random_episode_title), stringResource(R.string.playback_order_shuffle_note))
     val inUse = if (shuffling) SHUFFLE else playbackOrders.chosenId ?: OWN_ORDER
     NuvioChoiceMenu(
         title = stringResource(R.string.playback_order_title),
-        choices = listOf(own) + playbackOrders.orders.map { NuvioChoice(it.id, it.name) } + shuffle,
+        choices = listOf(shuffle, own) + playbackOrders.orders.map {
+            val kind = EpisodeOrderKind.of(it.type)
+            NuvioChoice(it.id, stringResource(kind.label), stringResource(kind.note))
+        },
         selected = inUse,
         onPick = { picked ->
             onDismiss()
@@ -48,8 +53,24 @@ internal fun PlaybackOrderMenu(
                 else -> onOrder(playbackOrders.orders.firstOrNull { it.id == picked })
             }
         },
-        onDismiss = onDismiss
+        onDismiss = onDismiss,
+        notesAtEnd = !rememberIsMobileView() // An upright phone has the height, not the width
     )
+}
+
+/** TMDB's kinds of episode order, by its own number for them. */
+private enum class EpisodeOrderKind(val type: Int, @param:StringRes val label: Int, @param:StringRes val note: Int) {
+    AIR_DATE(1, R.string.playback_order_air_date, R.string.playback_order_air_date_note),
+    ABSOLUTE(2, R.string.playback_order_absolute, R.string.playback_order_absolute_note),
+    DVD(3, R.string.playback_order_dvd, R.string.playback_order_dvd_note),
+    DIGITAL(4, R.string.playback_order_digital, R.string.playback_order_digital_note),
+    STORY(5, R.string.playback_order_story, R.string.playback_order_story_note),
+    PRODUCTION(6, R.string.playback_order_production, R.string.playback_order_production_note),
+    TV(7, R.string.playback_order_tv, R.string.playback_order_tv_note);
+
+    companion object {
+        fun of(type: Int) = entries.firstOrNull { it.type == type } ?: TV
+    }
 }
 
 private const val OWN_ORDER = ""
@@ -98,7 +119,7 @@ private fun Meta.episodeNumbers(): List<Pair<Int?, Int?>> = videos.map { it.seas
 /** [orders], and the chosen one even when TMDB couldn't be asked, so there is always a way back to the show's own. */
 private fun MetaDetailsViewModel.showPlaybackOrders(orders: List<EpisodeOrder>) = _uiState.update { state ->
     val chosen = state.meta?.let { EpisodeOrders.of(it.id, it.imdbId) }
-    val offered = if (chosen == null || orders.any { it.id == chosen.id }) orders else listOf(chosen) + orders
+    val offered = if (chosen == null || orders.any { it.id == chosen.id }) orders else listOf(chosen) + orders.filter { it.type != chosen.type }
     state.copy(playbackOrders = PlaybackOrders(offered, chosen?.id))
 }
 

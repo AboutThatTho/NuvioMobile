@@ -63,6 +63,8 @@ import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
+import com.nuvio.tv.livetv.sync.CloudPrompt
+import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.rememberCloudSync
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -162,21 +164,28 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     // Setup Sync starts with the setup, not with Home after it: signing in here brings the saved setup over right away.
     val sync = rememberCloudSync()
     LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
-    var syncShown by remember { mutableStateOf(fromSettings) }
+    // Whether to sync, once that is known: answered, or on by itself because this account already had a saved setup.
+    var syncAnswer by remember { mutableStateOf<Boolean?>(null) }
     // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).
     fun phoneAccounts() = if (fromSettings) emptyList() else PhoneAccount.entries.filter {
         it != PhoneAccount.SYNC || (isSignedIn() && sync?.needsAsking() == true)
     }
-    // Said yes to Setup Sync on the phone: its page only shows when there's something to ask or tell. With our own server
-    // there always is, the recovery code.
-    var syncOnPhone by remember { mutableStateOf(false) }
-    fun syncSettled() = syncOnPhone && sync?.vault == null && sync?.state?.value?.let { it.enabled && !it.busy && it.prompt == null } == true
+    /** Setup Sync still needs the person: to say whether they want it, or because a yes got stuck (a question, being let in, no connection). */
+    fun syncNeedsPage(sync: LiveTvCloudSync): Boolean {
+        val state = sync.state.value
+        val connection = sync.connection.value
+        return when (syncAnswer) {
+            null -> sync.needsAsking()
+            false -> false
+            true -> state.prompt == CloudPrompt.Choose || sync.vault?.join?.value != null ||
+                (!state.enabled && !state.busy && if (connection.connected) state.checked else !connection.busy)
+        }
+    }
     var beforeSync by remember { mutableStateOf(Stage.WELCOME) }
     var afterSync by remember { mutableStateOf<() -> Unit>({}) }
-    /** Shows Setup Sync's page once, then goes on. Nothing about it without a Nuvio account ([isSignedIn]). */
+    /** Shows Setup Sync's page if there is a reason to, then goes on. Nothing about it without a Nuvio account ([isSignedIn]). */
     fun throughSync(then: () -> Unit) {
-        if (syncShown || !isSignedIn() || sync?.canSetUp() != true || syncSettled()) return then()
-        syncShown = true
+        if (fromSettings || !isSignedIn() || sync?.canSetUp() != true || !syncNeedsPage(sync)) return then()
         beforeSync = if (stage == Stage.SIGN_IN) Stage.WELCOME else stage
         afterSync = then
         stage = Stage.SYNC
@@ -212,7 +221,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
                         onSignInFinished = onSignInFinished,
                         accounts = ::phoneAccounts,
                         sync = sync,
-                        onSync = { on -> if (on) syncOnPhone = true else { sync?.markAsked(); syncShown = true } },
+                        onSync = { on -> syncAnswer = on; sync?.markAsked() },
                         onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
                         onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
                         onDone = { incomplete ->
@@ -228,7 +237,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
                 onBackPress = { stage = Stage.WELCOME },
                 onContinue = { onSignInFinished(); throughSync { stage = Stage.STEPS } }
             )
-            Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { afterSync() }) }
+            Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { on -> syncAnswer = on; afterSync() }) }
             Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
             Stage.SUGGESTIONS -> SetupSuggestions(
                 onBack = { stage = beforeSuggestions },

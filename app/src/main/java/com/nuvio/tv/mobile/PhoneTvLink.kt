@@ -67,9 +67,14 @@ internal object PhoneTvLink {
     /** Coming back to the app within this long, the phone picks up the TV it was on; later it plays by itself again. */
     private const val RETURN_MS = 30 * 60_000L
     private const val TRIES = 4
+    private const val TOLD = "told_about_tvs"
 
     private val _state = MutableStateFlow(PhoneTvState())
     val state: StateFlow<PhoneTvState> = _state.asStateFlow()
+
+    private val _isNew = MutableStateFlow(false)
+    /** A TV was found for the first time ever: Home says once what the phone can do with it ([MobileTvFoundCard]). */
+    val isNew: StateFlow<Boolean> = _isNew.asStateFlow()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var context: Context
@@ -129,7 +134,15 @@ internal object PhoneTvLink {
         }
     }
 
-    private fun found(tv: NearbyTv) = _state.update { s -> s.copy(tvs = (s.tvs.filter { it.id != tv.id } + tv).sortedBy { it.name.lowercase() }) }
+    private fun found(tv: NearbyTv) {
+        if (!prefs.getBoolean(TOLD, false) && known.all().isEmpty()) _isNew.value = true
+        _state.update { s -> s.copy(tvs = (s.tvs.filter { it.id != tv.id } + tv).sortedBy { it.name.lowercase() }) }
+    }
+
+    /** The card was drawn: it doesn't come back when the app is next started. */
+    fun told() = prefs.edit().putBoolean(TOLD, true).apply()
+
+    fun cardAnswered() { _isNew.value = false }
 
     /** Where a TV is. One at a time: older phones refuse a second question while the first is open. */
     @Suppress("DEPRECATION") // Its replacement needs Android 14
@@ -150,6 +163,7 @@ internal object PhoneTvLink {
     /** Connects to [tv]. [quietly]: by itself, so a TV that doesn't answer isn't reported. */
     fun connect(tv: NearbyTv, quietly: Boolean = false) {
         disconnect()
+        cardAnswered()
         _state.update { it.copy(tv = tv) }
         linking = scope.launch {
             // One that was on, or is gone back to, is tried a few times: the Wi-Fi may only have dropped for a moment.

@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">Zadržati vaše Nuvio podešavanje na svim uređajima?</string>
     <string name="iptv_setup_sync_save">Spremi moje podešavanje</string>
     <string name="iptv_setup_sync_not_now">Ne sada</string>
-    <string name="iptv_setup_sync_saved_title">Imate spremljeno Nuvio podešavanje</string>
-    <string name="iptv_setup_sync_saved_body">Ovaj uređaj također ima vlastito podešavanje. Kombinuj zadržava liste i vodiče iz oba. Koristi spremljeno podešavanje zamjenjuje ono što je na ovom uređaju.</string>
+    <string name="iptv_setup_sync_saved_title">Pronašli smo spremljeno podešavanje</string>
+    <string name="iptv_setup_sync_saved_body">Vaše postavke, liste i vodiči spremljeni su s drugog uređaja ili ranije instalacije. Ovaj uređaj također ima vlastito podešavanje. Odaberite šta želite zadržati.</string>
     <string name="iptv_setup_sync_combine">Kombinuj oba</string>
     <string name="iptv_setup_sync_use_saved">Koristi spremljeno podešavanje</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutno ne radi. Prebačeno na %2$s iz %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Tražim \"%1$s\" u Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Taj kanal više nije u ovoj grupi, pa se ne može premjestiti.</string>
     <string name="iptv_live_notice_not_restarted">Live TV se zatvorio dok je %1$s prošli put počinjao, pa nije ponovo pokrenut. Odaberite ga da pokušate ponovo.</string>
-    <string name="iptv_setup_sync_keep_body">"Čuvaju se tvoje plejliste (s podacima za prijavu), vodiči, omiljeni, izbori za Sport i Kalendar i postavke za Live TV, pa je svaki TV na koji se prijaviš isto podešen. Telefon zadržava svoj izgled i raspored. Šta je uključeno možeš promijeniti ili isključiti bilo kad u Postavke → Live TV → Sinhronizacija postavki."</string>
 </resources>

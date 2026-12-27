@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">Да пазите ли настройката си за Nuvio на всичките си устройства?</string>
     <string name="iptv_setup_sync_save">Запази настройката ми</string>
     <string name="iptv_setup_sync_not_now">Не сега</string>
-    <string name="iptv_setup_sync_saved_title">Имате запазена настройка за Nuvio</string>
-    <string name="iptv_setup_sync_saved_body">Това устройство също има своя настройка. Комбинирането пази плейлистите и програмите и от двете. Използването на запазената настройка заменя това, което е на това устройство.</string>
+    <string name="iptv_setup_sync_saved_title">Намерихме запазена настройка</string>
+    <string name="iptv_setup_sync_saved_body">Настройките, плейлистите и програмите ви са запазени от друго устройство или от предишна инсталация. Това устройство също има своя настройка. Изберете какво да запазите.</string>
     <string name="iptv_setup_sync_combine">Комбинирай двете</string>
     <string name="iptv_setup_sync_use_saved">Използвай запазената настройка</string>
     <string name="iptv_live_notice_switched_backup">%1$s не работи в момента. Превключено към %2$s от %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Търся \"%1$s\" в Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Този канал вече не е в тази група, затова не може да се премести.</string>
     <string name="iptv_live_notice_not_restarted">Live TV се затвори, докато %1$s стартираше последния път, затова не беше стартирано отново. Изберете го, за да опитате отново.</string>
-    <string name="iptv_setup_sync_keep_body">"Плейлистите ви (с данните за вход), водачите, любимите, изборът за Спорт и Календар и настройките на Live TV се запазват, така че всеки телевизор, в който влезете, е настроен еднакво. Телефонът запазва собствения си вид и подредба. Можете да промените какво се включва или да го изключите по всяко време от Настройки → Live TV → Синхронизация на настройката."</string>
 </resources>

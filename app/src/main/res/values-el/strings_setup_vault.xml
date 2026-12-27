@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Διατηρεί τη ρύθμιση του Nuvio ίδια σε όλες τις συσκευές σας. Κρυπτογραφείται πριν αποθηκευτεί και μόνο ο λογαριασμός σας Nuvio μπορεί να την ανοίξει.</string>
+    <string name="setup_sync_use_saved_note">Αντικαθιστά ό,τι υπάρχει σε αυτή τη συσκευή.</string>
+    <string name="setup_sync_combine_note">Ενώνει και τις δύο. Σε διαφορές ισχύει η αποθηκευμένη.</string>
+    <string name="setup_sync_later_note">Δεν αλλάζει τίποτα. Ενεργοποιήστε το αργότερα στις Ρυθμίσεις.</string>
+    <string name="setup_sync_on_note">Αποθηκεύει ρυθμίσεις, αγαπημένα, λίστες και συνδέσεις.</string>
     <string name="setup_vault_needs_nuvio">Συνδεθείτε πρώτα στο Nuvio. Έτσι βρίσκεται η αποθηκευμένη ρύθμισή σας.</string>
     <string name="setup_vault_join_title">Έγκριση αυτής της συσκευής</string>
     <string name="setup_vault_join_body">Ανοίξτε την πιο πρόσφατη έκδοση της εφαρμογής σε συσκευή που ήδη συγχρονίζεται και αυτή θα συνδεθεί μόνη της.</string>

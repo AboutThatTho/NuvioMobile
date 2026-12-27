@@ -90,7 +90,7 @@ import kotlin.math.roundToInt
  * extends from it. A page wraps its button in MenuButton; the menus below drop down from it by themselves.
  */
 
-/** One line of a [NuvioChoiceMenu]; [note] is a short line under it. */
+/** One line of a [NuvioChoiceMenu]; [note] is a short line under it, or at its end when the menu has notesAtEnd. */
 internal class NuvioChoice<T>(val value: T, val label: String, val note: String? = null, val enabled: Boolean = true)
 
 /** A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens. */
@@ -102,6 +102,8 @@ internal fun <T> NuvioChoiceMenu(
     onPick: (T) -> Unit,
     onDismiss: () -> Unit,
     subtitle: String? = null,
+    /** Keeps every row one line tall, so a menu low on a TV's screen shows more of them without scrolling. */
+    notesAtEnd: Boolean = false,
 ) {
     val start = remember { choices.indexOfFirst { it.value == selected }.coerceAtLeast(0) }
     val first = remember { FocusRequester() }
@@ -120,7 +122,8 @@ internal fun <T> NuvioChoiceMenu(
         NuvioMenuRow(
             choice.label, onClick = { onPick(choice.value) },
             modifier = (if (i == start) Modifier.focusRequester(first).bringIntoViewRequester(inSight) else Modifier).semantics { this.selected = on },
-            value = "✓".takeIf { on }, description = choice.note, enabled = choice.enabled,
+            value = listOfNotNull(choice.note.takeIf { notesAtEnd }, "✓".takeIf { on }).joinToString("   ").ifEmpty { null },
+            description = choice.note.takeUnless { notesAtEnd }, enabled = choice.enabled,
         )
     }
     if (choices.size <= LONG_MENU) NuvioMenuDialog(title = title, subtitle = subtitle, onDismiss = onDismiss) {

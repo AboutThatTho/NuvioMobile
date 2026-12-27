@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Beállítások szinkronizálása</string>
     <string name="setup_sync_working">Beállításaid áthozása erre az eszközre…</string>
     <string name="setup_sync_background">Folytatás szinkronizálás közben</string>
-    <string name="setup_sync_done">Itt vannak a beállításaid</string>
     <string name="setup_sync_not_done">A beállítások még nincsenek szinkronizálva</string>
     <string name="setup_sync_not_done_body">Nem sikerült megerősíteni, hogy a beállítások megérkeztek erre az eszközre. Ellenőrizd az eszköz internetkapcsolatát, és próbáld újra.</string>
     <string name="setup_sync_retry">Újra</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Išlaiko vienodus „Nuvio“ nustatymus visuose jūsų įrenginiuose. Prieš išsaugant jie užšifruojami, ir atidaryti juos gali tik jūsų „Nuvio“ paskyra.</string>
+    <string name="setup_sync_use_saved_note">Pakeičia tai, kas yra šiame įrenginyje.</string>
+    <string name="setup_sync_combine_note">Sujungia abi. Jei skiriasi, galioja išsaugota.</string>
+    <string name="setup_sync_later_note">Niekas nesikeičia. Įjunkite vėliau nustatymuose.</string>
+    <string name="setup_sync_on_note">Išsaugo nustatymus, mėgstamus, grojaraščius ir prisijungimus.</string>
     <string name="setup_vault_needs_nuvio">Pirmiausia prisijunkite prie „Nuvio“. Taip randami jūsų išsaugoti nustatymai.</string>
     <string name="setup_vault_join_title">Patvirtinti šį įrenginį</string>
     <string name="setup_vault_join_body">Atidarykite naujausią programos versiją įrenginyje, kuris jau sinchronizuojamas, ir šis prisijungs pats.</string>

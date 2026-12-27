@@ -247,7 +247,7 @@ internal val CIRCLE = 44.dp
 internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null, /** Opens a menu, which drops down from it. */ val menu: Boolean = false)
 
 /**
- * The second row of tabs, under the page's main ones.
+ * The second row of tabs, right above the row of tiles it changes. Up goes to [up] when it is given and on screen.
  * [room]: what is left above and below for the focused tab to grow into.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -260,7 +260,7 @@ internal fun DiscoverTabs(
     selected: FocusRequester = FocusRequester.Default,
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
-    down: FocusRequester? = null,
+    up: FocusRequester? = null,
     room: Dp = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.sm, NuvioTheme.spacing.md)
 ) {
     val list = rememberLazyListState()
@@ -269,7 +269,7 @@ internal fun DiscoverTabs(
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole) DiscoverNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
         LazyRow(
             state = list,
-            modifier = Modifier.fillMaxWidth().rowEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
+            modifier = Modifier.fillMaxWidth().rowEdgeFade(list).discoverRowBounds(up = up).focusRestorer(landing),
             contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = room, bottom = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {

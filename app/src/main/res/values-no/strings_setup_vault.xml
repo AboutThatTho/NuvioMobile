@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Holder Nuvio-oppsettet ditt likt på alle enhetene dine. Det krypteres før det lagres, og bare Nuvio-kontoen din kan åpne det.</string>
+    <string name="setup_sync_use_saved_note">Erstatter det som er på denne enheten.</string>
+    <string name="setup_sync_combine_note">Slår sammen begge. Ved forskjell gjelder det lagrede.</string>
+    <string name="setup_sync_later_note">Ingenting endres. Slå på senere i Innstillinger.</string>
+    <string name="setup_sync_on_note">Lagrer innstillinger, favoritter, spillelister og innlogginger.</string>
     <string name="setup_vault_needs_nuvio">Logg inn på Nuvio først. Det er slik det lagrede oppsettet ditt blir funnet.</string>
     <string name="setup_vault_join_title">Godkjenn denne enheten</string>
     <string name="setup_vault_join_body">Åpne den nyeste versjonen av appen på en enhet som allerede synkroniserer, så blir denne med av seg selv.</string>

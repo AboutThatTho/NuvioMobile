@@ -17,4 +17,6 @@
     <string name="tv_link_right">右</string>
     <string name="tv_link_rewind">快退</string>
     <string name="tv_link_forward">快进</string>
+    <string name="tv_link_found_title">%1$s 就在附近</string>
+    <string name="tv_link_found_text">可以从这里在它上面播放，也可以把这部手机当作遥控器。</string>
 </resources>

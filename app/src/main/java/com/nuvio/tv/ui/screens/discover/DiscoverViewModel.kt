@@ -18,6 +18,7 @@ import com.nuvio.tv.core.discover.DiscoverGroupMember
 import com.nuvio.tv.core.discover.DiscoverMood
 import com.nuvio.tv.core.discover.DiscoverPickDetail
 import com.nuvio.tv.core.discover.DiscoverPicksFinder
+import com.nuvio.tv.core.discover.DiscoverSavedPicks
 import com.nuvio.tv.core.discover.DiscoverTime
 import com.nuvio.tv.core.discover.DiscoverTune
 import com.nuvio.tv.core.discover.DiscoverWatch
@@ -76,6 +77,9 @@ data class DiscoverScreenState(
     val others: Set<Int> = emptySet(),
     val tab: DiscoverTab = DiscoverTab.ForYou,
     val surprise: Boolean = false,
+    /** Surprise Me draws from the titles saved to watch, which it offers once there are some. */
+    val fromLibrary: Boolean = false,
+    val libraryOffered: Boolean = false,
     val moreLike: String? = null,
     val row: List<DiscoverPick> = emptyList(),
     /** Goes up each time the row shows different titles, so the page can start the new row at its first one. */
@@ -133,6 +137,7 @@ fun discoverEpisodeFits(detail: DiscoverPickDetail?): Boolean = (detail?.minutes
 class DiscoverViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val finder: DiscoverPicksFinder,
+    private val savedPicks: DiscoverSavedPicks,
     private val asker: AskRunner,
     private val folders: DiscoverFolderSupport,
     private val profileManager: ProfileManager,
@@ -197,6 +202,7 @@ class DiscoverViewModel @Inject constructor(
             if (saved) finder.refreshPool()
         }
         viewModelScope.launch { _state.update { it.copy(fromCountryOffered = finder.fromCountryOffered(country)) } }
+        viewModelScope.launch { savedPicks.offered.collect { some -> _state.update { it.copy(libraryOffered = some) } } }
     }
 
     /** A limit added or taken away while Discover is open changes its moods and picks at once. */
@@ -215,7 +221,7 @@ class DiscoverViewModel @Inject constructor(
         val now = _state.value
         if (now.tab == tab && now.moreLike == null) return
         _state.update {
-            it.copy(tab = tab, moreLike = null, surprise = false, asking = false, askBusy = false, askFailure = null, answers = it.answers.copy(mood = (tab as? DiscoverTab.Feeling)?.mood, tunes = emptySet()))
+            it.copy(tab = tab, moreLike = null, surprise = false, fromLibrary = false, asking = false, askBusy = false, askFailure = null, answers = it.answers.copy(mood = (tab as? DiscoverTab.Feeling)?.mood, tunes = emptySet()))
         }
         if (tab != DiscoverTab.Taste) {
             loadRow()
@@ -385,9 +391,19 @@ class DiscoverViewModel @Inject constructor(
         picks.firstOrNull()?.let { showHero(it) }
     }
 
+    private suspend fun drawSaved(answers: DiscoverAnswers): List<DiscoverPick> {
+        suspend fun draw() = savedPicks.draw(answers, shown.toSet(), ROW_SIZE) { fitLimit(it, answers.family) }
+        val drawn = draw()
+        if (drawn.isNotEmpty() || shown.isEmpty()) return drawn
+        // Every saved title has been up once, so they start over.
+        shown.clear()
+        return draw()
+    }
+
     private suspend fun buildRow(s: DiscoverScreenState): List<DiscoverPick> {
         val unset = s.answers.isUnset
         val answers = if (s.kids) s.answers.copy(family = true) else s.answers
+        if (s.fromLibrary) return drawSaved(answers)
         var fresh = order(
             when {
                 s.surprise && unset -> finder.surprisePool()
@@ -461,7 +477,14 @@ class DiscoverViewModel @Inject constructor(
     fun surprise() {
         focusKey = DISCOVER_FOCUS_THREE_MORE
         focusPending = DISCOVER_FOCUS_THREE_MORE
-        _state.update { it.copy(answers = DiscoverAnswers(), surprise = true, moreLike = null, tab = DiscoverTab.ForYou) }
+        _state.update { it.copy(answers = DiscoverAnswers(), surprise = true, fromLibrary = false, moreLike = null, tab = DiscoverTab.ForYou) }
+        shown.clear()
+        loadRow(0)
+    }
+
+    /** Surprise Me's draw goes over to the saved titles, or back to the picks. */
+    fun pressFromLibrary() {
+        _state.update { it.copy(fromLibrary = !it.fromLibrary, answers = it.answers.copy(tunes = emptySet()), moreLike = null) }
         shown.clear()
         loadRow(0)
     }
@@ -490,7 +513,7 @@ class DiscoverViewModel @Inject constructor(
     fun openAsk() {
         job?.cancel()
         focusPending = null
-        _state.update { it.copy(asking = true, askBusy = false, askFailure = null, rowLoading = false) }
+        _state.update { it.copy(asking = true, fromLibrary = false, askBusy = false, askFailure = null, rowLoading = false) }
     }
 
     fun ask(question: String) {
@@ -535,7 +558,7 @@ class DiscoverViewModel @Inject constructor(
         focusKey = DISCOVER_FOCUS_FOR_YOU
         focusPending = DISCOVER_FOCUS_FOR_YOU
         shown.clear()
-        _state.update { it.copy(surprise = false, moreLike = null, tab = DiscoverTab.ForYou, answers = DiscoverAnswers()) }
+        _state.update { it.copy(surprise = false, fromLibrary = false, moreLike = null, tab = DiscoverTab.ForYou, answers = DiscoverAnswers()) }
         loadRow(0)
     }
 

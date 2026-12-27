@@ -412,7 +412,6 @@
     <string name="setup_sync_title">設定の同期</string>
     <string name="setup_sync_working">設定をこのデバイスに引き継いでいます…</string>
     <string name="setup_sync_background">同期しながら続ける</string>
-    <string name="setup_sync_done">設定が届きました</string>
     <string name="setup_sync_not_done">設定はまだ同期されていません</string>
     <string name="setup_sync_not_done_body">設定がこのデバイスに届いたことを確認できませんでした。デバイスのインターネット接続を確認して、もう一度お試しください。</string>
     <string name="setup_sync_retry">再試行</string>

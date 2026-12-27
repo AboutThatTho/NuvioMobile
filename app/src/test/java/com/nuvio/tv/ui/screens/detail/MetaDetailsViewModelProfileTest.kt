@@ -231,7 +231,7 @@ class MetaDetailsViewModelProfileTest {
             advanceUntilIdle()
             assertEquals(listOf(1, 2, 3), viewModel.state().episodesForSeason.map { it.episode })
 
-            val order = EpisodeOrder("dvd", "DVD Order", mapOf((1 to 2) to (1 to 1), (1 to 1) to (2 to 1), (1 to 3) to (2 to 2)))
+            val order = EpisodeOrder("dvd", mapOf((1 to 2) to (1 to 1), (1 to 1) to (2 to 1), (1 to 3) to (2 to 2)))
             EpisodeOrders.set(mapOf(contentId to order))
             advanceUntilIdle()
             // The first is watched, so the next one is the last of the order's second season.

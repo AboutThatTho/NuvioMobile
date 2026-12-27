@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Поддерживает одинаковые настройки Nuvio на всех ваших устройствах. Перед сохранением они шифруются, и открыть их может только ваш аккаунт Nuvio.</string>
+    <string name="setup_sync_use_saved_note">Заменяет то, что на этом устройстве.</string>
+    <string name="setup_sync_combine_note">Объединяет обе. При различиях берётся сохранённая.</string>
+    <string name="setup_sync_later_note">Ничего не меняется. Включите позже в Настройках.</string>
+    <string name="setup_sync_on_note">Сохраняет настройки, избранное, плейлисты и входы.</string>
     <string name="setup_vault_needs_nuvio">Сначала войдите в Nuvio. Так находятся ваши сохранённые настройки.</string>
     <string name="setup_vault_join_title">Подтвердить это устройство</string>
     <string name="setup_vault_join_body">Откройте последнюю версию приложения на устройстве, которое уже синхронизируется, и это подключится само.</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">உங்கள் எல்லா சாதனங்களிலும் Nuvio அமைப்பை ஒரே மாதிரி வைத்திருக்கும். சேமிக்கும் முன் குறியாக்கப்படும்; உங்கள் Nuvio கணக்கால் மட்டுமே திறக்க முடியும்.</string>
+    <string name="setup_sync_use_saved_note">இந்தச் சாதனத்தில் உள்ளதை மாற்றும்.</string>
+    <string name="setup_sync_combine_note">இரண்டையும் இணைக்கும். வேறுபட்டால் சேமித்தது நிலைக்கும்.</string>
+    <string name="setup_sync_later_note">எதுவும் மாறாது. பின்னர் அமைப்புகளில் இயக்கலாம்.</string>
+    <string name="setup_sync_on_note">அமைப்புகள், பிடித்தவை, பிளேலிஸ்ட்கள், உள்நுழைவுகளைச் சேமிக்கும்.</string>
     <string name="setup_vault_needs_nuvio">முதலில் Nuvio-இல் உள்நுழையவும். சேமித்த அமைப்பைக் கண்டறிய அது தேவை.</string>
     <string name="setup_vault_join_title">இந்தச் சாதனத்தை அனுமதி</string>
     <string name="setup_vault_join_body">ஏற்கனவே ஒத்திசையும் சாதனத்தில் ஆப்பின் புதிய பதிப்பைத் திறந்தால், இது தானாகவே இணையும்.</string>

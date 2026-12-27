@@ -158,6 +158,29 @@ class MobileTvRemoteTest {
     @Test fun `the bar`() = show("bar", PhoneTvState(listOf(living), living, connected = true, now = film), sheet = false)
     @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the bar with nothing playing`() = show("bar-nothing", PhoneTvState(listOf(living), living, connected = true), sheet = false)
 
+    private fun found(name: String, tv: String = living.name) {
+        compose.mainClock.autoAdvance = false
+        val pressed = mutableListOf<String>()
+        compose.setContent {
+            NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                Column(Modifier.align(Alignment.BottomCenter)) {
+                    TvFoundCard(tv, { pressed += "connect" }, { pressed += "not now" })
+                    MobileBottomBar(listOf(DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), "home", false, {}, {})
+                }
+            } }
+        }
+        settle()
+        touch.picture(compose, "tv-found-$name")
+        compose.assertTapsFit()
+        listOf(R.string.home_problem_not_now, R.string.music_mx_connect).forEach { compose.onNodeWithText(text(it)).assertIsDisplayed().performClick() }
+        assertEquals(listOf("not now", "connect"), pressed)
+    }
+
+    @Test fun `the card about a first TV`() = found("phone")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the card in German with a long name`() = found("german", "Wohnzimmerfernseher von Johanna und Maximilian")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `the card in Tamil`() = found("tamil")
+    @Test @Config(qualifiers = "iw-w360dp-h640dp-port-xhdpi") fun `the card in Hebrew`() = found("hebrew")
+
     @Test fun `the button on Home`() {
         val title = PhoneHeroTitle(
             HeroPreview("Heat", null, "A thief and a detective.", "Movie", yearText = "1995", imdbText = "8.3", genres = listOf("Crime").asStable(), poster = null, backdrop = null, imageUrl = null),

@@ -17,4 +17,6 @@
     <string name="tv_link_right">Phải</string>
     <string name="tv_link_rewind">Tua Lại</string>
     <string name="tv_link_forward">Tua Đi</string>
+    <string name="tv_link_found_title">%1$s ở gần đây</string>
+    <string name="tv_link_found_text">Phát trên đó từ đây, hoặc dùng điện thoại này làm điều khiển từ xa.</string>
 </resources>

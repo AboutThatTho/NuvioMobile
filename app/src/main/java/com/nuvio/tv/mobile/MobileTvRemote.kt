@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
@@ -74,6 +76,7 @@ import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvKey
 import com.nuvio.tv.core.tvlink.TvState
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioOverlayButton
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
@@ -150,6 +153,37 @@ internal fun HomeTopBarTvButton() {
 @Composable
 private fun TvIcon(on: Boolean, size: Dp = 24.dp) =
     Icon(Icons.Default.Tv, stringResource(R.string.tv_link_play_on_tv), Modifier.size(size), tint = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
+
+/** Shown once on Home, the first time the phone finds a TV: what it can do with it. */
+@Composable
+internal fun MobileTvFoundCard() {
+    val isNew by PhoneTvLink.isNew.collectAsStateWithLifecycle()
+    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    val tv = state.tvs.firstOrNull()
+    if (!isNew || tv == null || state.tv != null) return
+    LaunchedEffect(Unit) { PhoneTvLink.told() }
+    TvFoundCard(tv.name, onConnect = { PhoneTvLink.cardAnswered(); PhoneTvPages.open() }, onNotNow = PhoneTvLink::cardAnswered)
+}
+
+@Composable
+internal fun TvFoundCard(name: String, onConnect: () -> Unit, onNotNow: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(NuvioTheme.spacing.md).skinPanel(RoundedCornerShape(NuvioTheme.radii.lg), kind = SkinPanelKind.IN_PAGE).padding(NuvioTheme.spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextPrimary)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.tv_link_found_title, name), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.tv_link_found_text), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+            }
+        }
+        FlowRow(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            NuvioActionButton(stringResource(R.string.home_problem_not_now), onNotNow)
+            NuvioActionButton(stringResource(R.string.music_mx_connect), onConnect, primary = true)
+        }
+    }
+}
 
 /** What the connected TV is playing, above the bottom bar. A tap opens the remote. */
 @Composable

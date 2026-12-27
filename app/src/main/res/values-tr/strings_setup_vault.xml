@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Nuvio kurulumunu tüm cihazlarında aynı tutar. Kaydedilmeden önce şifrelenir ve yalnızca Nuvio hesabın açabilir.</string>
+    <string name="setup_sync_use_saved_note">Bu cihazdakinin yerine geçer.</string>
+    <string name="setup_sync_combine_note">İkisini birleştirir. Fark varsa kaydedilen geçerli olur.</string>
+    <string name="setup_sync_later_note">Hiçbir şey değişmez. Sonra Ayarlar\'dan açabilirsin.</string>
+    <string name="setup_sync_on_note">Ayarları, favorileri, listeleri ve girişleri kaydeder.</string>
     <string name="setup_vault_needs_nuvio">Önce Nuvio’da oturum aç. Kayıtlı kurulumun böyle bulunur.</string>
     <string name="setup_vault_join_title">Bu cihazı onayla</string>
     <string name="setup_vault_join_body">Zaten eşitlenen bir cihazda uygulamanın son sürümünü aç, bu cihaz kendiliğinden katılır.</string>

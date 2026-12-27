@@ -6,9 +6,14 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
-- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its Shuffle button becomes Playback Order. Pick an order there, or Shuffle. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
+- Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
+- Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
+- Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.
+- Side menu: it is as wide as its longest name needs, so the space on both sides matches.
+- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its Shuffle button becomes Playback Order. Shuffle stays first in its menu, and each order says what it means. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
 - Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV, nuTube, music and radio you play on the phone play on the TV.
 - Your phone is a remote for that TV: arrows, OK, Back, Home, pause and skip. A bar at the bottom of the phone shows what the TV plays; tap it for the remote.
+- The first time your phone finds a TV, a card on its Home says you can play on the TV or use the phone as its remote. It shows once.
 - Queue for movies and shows: hold OK on a title or an episode and choose Add to Queue. What you queued plays one after another, and a Queue row shows on Home until it is empty.
 - With your phone connected to the TV, Add to Queue on the phone adds to the TV's queue, and the remote lists what is next.
 - Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.
@@ -91,6 +96,12 @@ Everything since 1.3.0-beta.2.
 - Setup Sync also carries nuTube's Preview While Scrolling choice and what to be notified about (Settings › Notifications) between phones and tablets. Allow Notifications is still switched on per device.
 - Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
 - Setup Sync: changes made in a new profile are noticed right away.
+- Setup: Setup Sync is one step. If your Nuvio account has a saved setup, sync is on by itself and you only choose whether to use it or combine it with what's on the TV. No opt-in page, pop-up or confirmation.
+- Setup: the wizard moves on the moment YouTube is approved instead of a few seconds later, and skips that step if you are already signed in.
+- Setup on your phone: while a sign-in page is open, the setup page says what it is waiting for.
+- Phones: nuTube and Music come back as soon as YouTube is approved, and say they are signing you in.
+- Setup Sync's page in setup has a new look, in the purple of the first sign-in page, and each button says what it does.
+- Setup Sync's pop-ups are dark, see-through and blurred like the side menu, and say where the saved setup comes from and what each choice does with your settings.
 - Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.
 - Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
 - Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
@@ -119,6 +130,7 @@ Everything since 1.3.0-beta.2.
 - Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
 - Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
 - Rows of tabs, such as Music's beside the search button, fade fully as soon as a name is cut, not only after they have scrolled on.
+- Discover: Surprise Me can pick from your own saved titles. Press From My Library and it draws from what you saved to watch, or your tracker's watchlist, and follows Movies, Series and the length you chose.
 
 ## 1.3.0-beta.2
 

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Giữ thiết lập Nuvio giống nhau trên mọi thiết bị của bạn. Thiết lập được mã hóa trước khi lưu và chỉ tài khoản Nuvio của bạn mới mở được.</string>
+    <string name="setup_sync_use_saved_note">Thay thế những gì có trên thiết bị này.</string>
+    <string name="setup_sync_combine_note">Gộp cả hai. Nếu khác nhau, bản đã lưu được dùng.</string>
+    <string name="setup_sync_later_note">Không có gì thay đổi. Bật đồng bộ sau trong Cài đặt.</string>
+    <string name="setup_sync_on_note">Lưu cài đặt, mục yêu thích, danh sách phát và đăng nhập.</string>
     <string name="setup_vault_needs_nuvio">Hãy đăng nhập Nuvio trước. Nhờ đó thiết lập đã lưu của bạn được tìm thấy.</string>
     <string name="setup_vault_join_title">Phê duyệt thiết bị này</string>
     <string name="setup_vault_join_body">Mở phiên bản mới nhất của ứng dụng trên thiết bị đã đồng bộ, thiết bị này sẽ tự tham gia.</string>

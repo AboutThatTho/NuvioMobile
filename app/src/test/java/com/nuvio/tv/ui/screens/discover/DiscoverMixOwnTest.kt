@@ -2,7 +2,10 @@ package com.nuvio.tv.ui.screens.discover
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -20,6 +23,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.width
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -30,7 +35,11 @@ import com.nuvio.tv.core.discover.DiscoverMixRecipe
 import com.nuvio.tv.core.discover.DiscoverWidened
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.DiscoverPick
+import com.nuvio.tv.mobile.LocalPhoneNav
+import com.nuvio.tv.mobile.mobilePage
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
 import io.mockk.mockk
@@ -54,7 +63,8 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class DiscoverMixOwnTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val tablet = TabletPill()
 
     /** A frame drawn right at the picture's edges, so a crop shows. */
     private val poster = File.createTempFile("own", ".png").let { file ->
@@ -121,6 +131,7 @@ class DiscoverMixOwnTest {
     @Test
     fun `nothing is cut off or covered when it is highlighted`() {
         show()
+        tablet.picture(compose, "tv-own")
         compose.assertNothingCutOff { settle() }
     }
 
@@ -129,6 +140,44 @@ class DiscoverMixOwnTest {
 
     @Test
     fun `it still fits beside the side menu in Material`() = besideTheMenu(AppSkin.MATERIAL)
+
+    /** Opened from another page by touch, where the Back button is. */
+    private fun sideways(name: String) {
+        tablet.touch()
+        SingletonImageLoader.setUnsafe(ImageLoader.Builder(ApplicationProvider.getApplicationContext<android.content.Context>()).allowHardware(false).coroutineContext(Dispatchers.Main.immediate).build())
+        compose.setContent {
+            NuvioTheme {
+                val nav = rememberNavController()
+                CompositionLocalProvider(LocalPhoneNav provides nav) {
+                    NavHost(nav, "home") {
+                        mobilePage("home") { Box(Modifier.fillMaxSize()) }
+                        mobilePage("discover_mix_own") { DiscoverMixOwnScreen(onBack = {}, onMade = {}, viewModel = model) }
+                    }
+                }
+                LaunchedEffect(Unit) { nav.navigate("discover_mix_own") }
+            }
+        }
+        settle(10)
+        tablet.picture(compose, name)
+        val back = compose.onNodeWithContentDescription("Back", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val title = bounds("Create Your Own Channel")
+        assertEquals("level with Back", (back.top + back.bottom).value / 2, (title.top + title.bottom).value / 2, 2f)
+        assertTrue("after Back: $back $title", title.left >= back.right)
+        compose.assertTapsFit()
+    }
+
+    @Test
+    @Config(qualifiers = "sw670dp-w1071dp-h670dp-land-xhdpi")
+    fun `on a tablet the title stands beside Back`() {
+        sideways("own-tablet")
+        assertEquals("in line with the choices' names", bounds("Decade").left.value, bounds("Create Your Own Channel").left.value, 1f)
+        val poster = compose.onNodeWithContentDescription("Show 0").getUnclippedBoundsInRoot()
+        assertTrue("$poster", poster.height > 200.dp && poster.bottom <= 660.dp)
+    }
+
+    @Test
+    @Config(qualifiers = "w924dp-h411dp-land-xhdpi")
+    fun `on a phone held sideways the title stands beside Back`() = sideways("own-phone-sideways")
 
     private fun besideTheMenu(skin: AppSkin) {
         show(skin, start = 96.dp)

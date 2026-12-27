@@ -179,7 +179,7 @@ to change a line, change the KDoc.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioDropDown.kt`
-  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it.
+  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it, or at its end when the menu has notesAtEnd.
   - `NuvioChoiceMenu()`: A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens.
   - `LONG_MENU`: A menu with more rows than this builds them only as they scroll into view ([NuvioLongMenu]).
   - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
@@ -293,6 +293,12 @@ to change a line, change the KDoc.
 - `ProfileEditorTabs.kt`
   - `ProfileEditorTab`
   - `ProfileEditorTabs()`
+- `PromoTile.kt`
+  - `PromoTile()`: A see-through tile of the promo art, for the setup's pages and pop-ups; highlighted it is lit and edged in the slogan's colours.
+  - `PromoChoice()`: One answer as a wide [PromoTile]: a plain [icon], the answer in bold and, under it, [note]: what it does.
+  - `PROMO_PANEL`: The promo art's panel, for the windows of the setup and Setup Sync.
+  - `PROMO_EDGE`
+  - `PROMO_TEXT`
 - `RefreshFilterChip.kt`
   - `RefreshFilterChip()`
 - `RewatchMarker.kt`
@@ -337,6 +343,7 @@ to change a line, change the KDoc.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `darkGlassPanel()`: A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on.
   - `skinCard()`: A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge.
   - `skinPanelAround()`: The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size.
   - `drawFocusGlow()`: The glow round a highlighted card, as rings that fade outwards: nothing is blurred.

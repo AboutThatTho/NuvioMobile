@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Kurulum eşitleme</string>
     <string name="setup_sync_working">Kurulumunuz bu cihaza getiriliyor…</string>
     <string name="setup_sync_background">Eşitlenirken devam et</string>
-    <string name="setup_sync_done">Kurulumunuz burada</string>
     <string name="setup_sync_not_done">Kurulum henüz eşitlenmedi</string>
     <string name="setup_sync_not_done_body">Kurulumunuzun bu cihaza ulaştığı doğrulanamadı. cihazın internet bağlantısını kontrol edip tekrar deneyin.</string>
     <string name="setup_sync_retry">Tekrar dene</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Holder din Nuvio-opsætning ens på alle dine enheder. Den krypteres, før den gemmes, og kun din Nuvio-konto kan åbne den.</string>
+    <string name="setup_sync_use_saved_note">Erstatter det, der er på denne enhed.</string>
+    <string name="setup_sync_combine_note">Samler begge. Ved forskelle gælder den gemte.</string>
+    <string name="setup_sync_later_note">Intet ændres. Slå til senere i Indstillinger.</string>
+    <string name="setup_sync_on_note">Gemmer indstillinger, favoritter, playlister og logins.</string>
     <string name="setup_vault_needs_nuvio">Log først ind på Nuvio. Det er sådan, din gemte opsætning findes.</string>
     <string name="setup_vault_join_title">Godkend denne enhed</string>
     <string name="setup_vault_join_body">Åbn den nyeste version af appen på en enhed, der allerede synkroniserer, så kommer denne med af sig selv.</string>

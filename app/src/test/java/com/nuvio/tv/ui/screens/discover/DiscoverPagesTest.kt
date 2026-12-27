@@ -76,6 +76,7 @@ import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.every
@@ -224,9 +225,9 @@ class DiscoverPagesTest {
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
 
-    /** From the row of moods: up to the page's main tabs. */
+    /** From the row of moods: up past the title's buttons to the page's main tabs. */
     private fun toKinds() {
-        press(Key.DirectionUp)
+        press(listOf(Key.DirectionUp, Key.DirectionUp))
         compose.onNodeWithText("All").assertIsFocused()
     }
 
@@ -279,6 +280,9 @@ class DiscoverPagesTest {
         tablet.assertClear(compose, "discover", top = "Movies")
         openChannels()
         tablet.assertClear(compose, "discover-channels", top = "Movies")
+        compose.onNodeWithText("Regional").performClick()
+        settle(10)
+        tablet.assertClear(compose, "discover-regional", top = "Movies")
     }
 
     private var fromSearch = false
@@ -316,6 +320,10 @@ class DiscoverPagesTest {
         val title = at(compose.onNodeWithText("Your Taste"))
         assertTrue("$back $all $title", back.left >= tablet.pill.right && all.left >= back.right && title.top >= all.bottom + 8f)
         assertEquals(all.center.y, back.center.y, 3f)
+        compose.onNodeWithText("Your Thumbs (12)").performClick()
+        settle(10)
+        tablet.assertClear(compose, "discover-thumbs")
+        compose.assertTapsFit()
     }
 
     private fun openChannels() {
@@ -327,9 +335,9 @@ class DiscoverPagesTest {
     fun `the remote walks the picks page and Play opens the title's page`() {
         show()
         compose.onNodeWithText("For you").assertIsFocused()
-        press(Key.DirectionUp)
-        press(Key.DirectionDown)
-        compose.onNodeWithText("For you").assertIsFocused()
+        val moods = compose.onNodeWithText("For you").getUnclippedBoundsInRoot()
+        assertTrue("$moods", moods.top >= named("Play").getUnclippedBoundsInRoot().bottom && moods.bottom <= named("Title 0").getUnclippedBoundsInRoot().top)
+        toKinds()
         press(Key.DirectionDown)
         named("Play").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight))
@@ -337,21 +345,25 @@ class DiscoverPagesTest {
         press(Key.DirectionRight)
         named("Add to Channel").assertIsFocused()
         press(Key.DirectionDown)
+        compose.onNodeWithText("For you").assertIsFocused()
+        press(Key.DirectionDown)
         named("Title 0").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight))
         named("Title 2").assertIsFocused()
         press(Key.DirectionUp)
+        compose.onNodeWithText("For you").assertIsFocused()
+        press(Key.DirectionUp)
         named("Play").assertIsFocused()
         press(Key.DirectionCenter)
         assertEquals("tmdb:2", opened)
-        press(Key.DirectionDown)
+        press(listOf(Key.DirectionDown, Key.DirectionDown))
         named("Title 2").assertIsFocused()
     }
 
     @Test
     fun `Add to Channel is there for films and shows, and opens the channels it can go in`() {
         show()
-        press(listOf(Key.DirectionDown, Key.DirectionDown, Key.DirectionRight))
+        press(listOf(Key.DirectionDown, Key.DirectionRight))
         named("Title 1").assertIsFocused()
         named("Add to Channel").assertExists()
         press(listOf(Key.DirectionLeft, Key.DirectionUp))
@@ -378,15 +390,13 @@ class DiscoverPagesTest {
     fun `the channels page shows its names whole and making your own is on its row of tabs`() {
         show(onMixes = true)
         press(Key.DirectionUp)
-        named("Play").assertIsFocused()
-        press(Key.DirectionUp)
         compose.onNodeWithText("Classic TV").assertIsFocused()
         repeat(3) { press(Key.DirectionRight) }
         press(Key.DirectionRight)
         compose.onNodeWithText("Create Your Own Channel").assertIsFocused()
         val own = compose.onNodeWithText("Create Your Own Channel").getUnclippedBoundsInRoot()
-        assertTrue("$own", own.right <= 960.dp && own.bottom < named("Play").getUnclippedBoundsInRoot().top)
-        press(Key.DirectionDown)
+        assertTrue("$own", own.right <= 960.dp && own.top > named("Play").getUnclippedBoundsInRoot().bottom)
+        press(Key.DirectionUp)
         named("Play").assertIsFocused()
     }
 
@@ -400,11 +410,14 @@ class DiscoverPagesTest {
         compose.onNodeWithText("Regional").assertIsFocused()
         press(listOf(Key.DirectionDown, Key.DirectionDown, Key.DirectionDown))
         compose.onNodeWithContentDescription("Title 100").assertIsFocused()
-        press(listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionRight, Key.DirectionRight))
+        press(listOf(Key.DirectionUp, Key.DirectionRight, Key.DirectionRight))
         compose.onNodeWithText("Change Country").assertIsFocused()
         press(Key.DirectionCenter)
         compose.picture("discover country")
-        compose.onNodeWithText("Canada").performSemanticsAction(SemanticsActions.OnClick)
+        press(List(7) { Key.DirectionDown }) // It drops up from its button, down to Canada in the list
+        compose.picture("discover country down")
+        compose.onNodeWithText("Canada").assertIsFocused()
+        press(Key.DirectionCenter)
         settle(10)
         verify { countryModel.choose("CA") }
         compose.onNodeWithText("Nothing to show for Canada right now").assertExists()
@@ -421,9 +434,9 @@ class DiscoverPagesTest {
         verify(exactly = 1) { picksModel.pressWatch(DiscoverWatch.SERIES) }
         compose.onNodeWithText("Series").assertIsFocused().assertIsSelected()
         compose.onNodeWithText("All").assertIsNotSelected()
-        press(Key.DirectionDown)
+        press(listOf(Key.DirectionDown, Key.DirectionDown))
         compose.onNodeWithText("For you").assertIsFocused()
-        press(Key.DirectionUp)
+        press(listOf(Key.DirectionUp, Key.DirectionUp))
         compose.onNodeWithText("Series").assertIsFocused()
     }
 
@@ -431,7 +444,7 @@ class DiscoverPagesTest {
     fun `from Channels a kind goes back to its page as it was`() {
         state.update { it.copy(answers = DiscoverAnswers(watch = DiscoverWatch.ANIME)) }
         show()
-        press(listOf(Key.DirectionUp) + List(3) { Key.DirectionRight } + Key.DirectionCenter)
+        press(listOf(Key.DirectionUp, Key.DirectionUp) + List(3) { Key.DirectionRight } + Key.DirectionCenter)
         settle(10)
         compose.onNodeWithText("Classic TV").assertExists()
         press(List(3) { Key.DirectionLeft } + Key.DirectionCenter)
@@ -444,10 +457,12 @@ class DiscoverPagesTest {
     @Test
     fun `Channels keeps the focus on its word and stands after the kinds`() {
         show()
-        press(listOf(Key.DirectionUp) + List(6) { Key.DirectionRight } + Key.DirectionCenter)
+        press(listOf(Key.DirectionUp, Key.DirectionUp) + List(6) { Key.DirectionRight } + Key.DirectionCenter)
         settle(10)
         compose.onNodeWithText("Channels").assertIsFocused()
         compose.onNodeWithText("Classic TV").assertExists()
+        press(Key.DirectionDown)
+        named("Play").assertIsFocused()
         press(Key.DirectionDown)
         compose.onNodeWithText("Classic TV").assertIsFocused()
     }
@@ -455,7 +470,7 @@ class DiscoverPagesTest {
     @Test
     fun `Rate opens out in place, and closes on a choice, on Back and on leaving it`() {
         show()
-        press(listOf(Key.DirectionDown, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
+        press(listOf(Key.DirectionUp, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
         compose.onNodeWithText("I Like This").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionCenter))
         verify { ratings.setRating(match { it.id == "tmdb:0" }, DiscoverRating.LOVE) }
@@ -502,17 +517,15 @@ class DiscoverPagesTest {
     @Test
     fun `Your Taste opens on what shapes the picks, and Down walks to the way to the stats`() {
         showTaste()
-        wholeText("Your Taste", "COMEDY • ANIMATION • 2010S • 2020S", "Directors & Creators", "Your Thumbs (12)", "Start Fresh", "Not For Me", "Haven't Seen It", "Press Down")
-        assertTrue(compose.onNodeWithText("Start Fresh").getUnclippedBoundsInRoot().right <= 960.dp)
+        wholeText("Your Taste", "COMEDY • ANIMATION • 2010S • 2020S", "Directors & Creators", "Your Thumbs (12)", "Not For Me", "Haven't Seen It", "Press Down")
+        compose.onNodeWithText("Start Fresh").assertDoesNotExist()
         val poster = named("Shaping 0").getUnclippedBoundsInRoot()
         val seen = compose.onNodeWithText("Not For Me").getUnclippedBoundsInRoot()
         val bar = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
         assertTrue("$poster $seen $bar", poster.height > 110.dp && poster.bottom < seen.top && seen.bottom < bar.top && bar.bottom <= 540.dp)
         press(List(3) { Key.DirectionRight })
         compose.onNodeWithText("Your Thumbs (12)").assertIsFocused()
-        press(Key.DirectionRight)
-        compose.onNodeWithText("Start Fresh").assertIsFocused()
-        press(listOf(Key.DirectionLeft, Key.DirectionLeft))
+        press(Key.DirectionLeft)
         compose.onNodeWithText("Actors").assertIsFocused()
         press(listOf(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionDown))
         named("Shaping 0").performSemanticsAction(SemanticsActions.RequestFocus)
@@ -522,7 +535,39 @@ class DiscoverPagesTest {
         compose.onNodeWithText("Your Stats").assertIsFocused()
         press(Key.DirectionDown)
         compose.onNodeWithText("Taste DNA").assertExists()
-        compose.onNodeWithText("Start Fresh").assertDoesNotExist()
+        compose.onNodeWithText("Your Thumbs (12)").assertDoesNotExist()
+    }
+
+    private fun openThumbs() {
+        showTaste()
+        compose.onNodeWithText("Your Thumbs (12)").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+    }
+
+    @Test
+    fun `Start Fresh is inside Your Thumbs, asks first, and leaves the highlight on Your Taste`() {
+        every { tasteModel.startFresh() } answers { taste.update { it.copy(profile = DiscoverProfile()) } }
+        openThumbs()
+        press(Key.DirectionUp)
+        compose.onNodeWithText("Start Fresh").assertIsFocused()
+        press(Key.DirectionCenter)
+        compose.onNodeWithText("Cancel").assertIsFocused()
+        compose.picture("discover start fresh")
+        press(Key.DirectionCenter)
+        verify(exactly = 0) { tasteModel.startFresh() }
+        compose.onNodeWithText("Start Fresh").assertIsFocused()
+        press(listOf(Key.DirectionCenter, Key.DirectionRight, Key.DirectionCenter))
+        settle(10)
+        verify(exactly = 1) { tasteModel.startFresh() }
+        compose.onNodeWithText("Titles").assertExists()
+        named("Your Taste").assertIsFocused()
+    }
+
+    @Test
+    fun `nothing on Your Thumbs is cut off or covered when it is highlighted`() {
+        openThumbs()
+        tablet.picture(compose, "tv-thumbs")
+        compose.assertNothingCutOff { settle() }
     }
 
     @Test
@@ -553,7 +598,7 @@ class DiscoverPagesTest {
         press(listOf(Key.DirectionUp, Key.DirectionUp))
         settle()
         compose.onNodeWithText("Your Stats").assertIsFocused()
-        compose.onNodeWithText("Start Fresh").assertExists()
+        compose.onNodeWithText("Your Thumbs (12)").assertExists()
     }
 
     @Test
@@ -598,12 +643,76 @@ class DiscoverPagesTest {
     @Test
     fun `nothing on the picks page is cut off or covered when it is highlighted`() {
         show()
+        tablet.picture(compose, "tv-picks")
         compose.assertNothingCutOff { settle() }
+    }
+
+    private fun showSurprise(fromLibrary: Boolean) {
+        state.update { it.copy(surprise = true, libraryOffered = true, fromLibrary = fromLibrary, fromCountryOffered = true) }
+        lastFocus = DISCOVER_FOCUS_THREE_MORE
+        show()
+    }
+
+    @Test
+    fun `Surprise Me goes over to the saved titles and back without losing the highlight`() {
+        every { picksModel.pressFromLibrary() } answers { state.update { it.copy(fromLibrary = !it.fromLibrary) } }
+        showSurprise(fromLibrary = false)
+        compose.onNodeWithText("Three more").assertIsFocused()
+        compose.picture("surprise first")
+        press(Key.DirectionRight)
+        compose.onNodeWithText("From My Library").assertIsFocused().assertIsNotSelected()
+        compose.picture("surprise library focused")
+        press(Key.DirectionCenter)
+        settle()
+        compose.onNodeWithText("From My Library").assertIsFocused().assertIsSelected()
+        compose.onNodeWithText("Lighter").assertDoesNotExist()
+        compose.picture("surprise library on")
+        press(Key.DirectionUp)
+        named("Play").assertIsFocused()
+        compose.picture("surprise library on, not focused")
+        press(listOf(Key.DirectionDown, Key.DirectionCenter))
+        settle()
+        compose.onNodeWithText("From My Library").assertIsFocused().assertIsNotSelected()
+        compose.onNodeWithText("Lighter").assertExists()
+        press(List(10) { Key.DirectionRight })
+        compose.picture("surprise last")
+    }
+
+    @Test
+    fun `Surprise Me offers the library only with something saved`() {
+        state.update { it.copy(surprise = true) }
+        show()
+        compose.onNodeWithText("From My Library").assertDoesNotExist()
+    }
+
+    @Test
+    fun `nothing on Surprise Me is cut off or covered when it is highlighted`() {
+        showSurprise(fromLibrary = false)
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `nor with the saved titles on`() {
+        showSurprise(fromLibrary = true)
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-port-xhdpi")
+    fun `Surprise Me's library choice fits an upright phone`() {
+        tablet.touch()
+        onPhone = true
+        fromSearch = true
+        showSurprise(fromLibrary = true)
+        tablet.picture(compose, "phone-surprise-library")
+        compose.onNodeWithText("From My Library").assertIsSelected()
+        wholeText("Three more", "From My Library")
     }
 
     @Test
     fun `nothing on the channels page is cut off or covered when it is highlighted`() {
         show(onMixes = true)
+        tablet.picture(compose, "tv-channels")
         compose.assertNothingCutOff { settle() }
     }
 
@@ -611,6 +720,7 @@ class DiscoverPagesTest {
     fun `nothing on Your Taste is cut off or covered when it is highlighted`() {
         state.update { it.copy(tab = DiscoverTab.Taste) }
         show()
+        tablet.picture(compose, "tv-taste")
         compose.assertNothingCutOff { settle() }
     }
 
@@ -672,6 +782,11 @@ class DiscoverPagesTest {
         settle(10)
         compose.onNodeWithContentDescription("Back", useUnmergedTree = true).assertDoesNotExist()
         tablet.picture(compose, "$name-taste")
+        compose.onNodeWithText("Your Thumbs (12)").performClick()
+        settle(10)
+        tablet.picture(compose, "$name-thumbs")
+        compose.runOnUiThread { back.onBackPressed() }
+        settle(10)
         val stats = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
         if (name != "small") assertTrue("$stats ends at the page's end, $page", stats.bottom > page - 24.dp)
         compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)

@@ -3,8 +3,15 @@ package com.nuvio.tv.ui.screens.player
 import android.content.Context
 import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.core.party.PartyUiState
+import com.nuvio.tv.core.player.EpisodeShufflePlayback
+import com.nuvio.tv.core.player.PlaybackShuffleState
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.player.WatchQueue
+import com.nuvio.tv.domain.model.EpisodeOrder
+import com.nuvio.tv.domain.model.EpisodeOrders
+import com.nuvio.tv.domain.model.EpisodeShuffle
+import com.nuvio.tv.domain.model.EpisodeShuffleSettings
+import com.nuvio.tv.domain.model.Video
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -83,5 +90,66 @@ class PlayerWatchQueueTest {
         assertFalse(player(party = PartyUiState(party = mockk(relaxed = true))).evaluateMixNextCard(length - 10_000, length))
         assertFalse(player(type = "youtube").evaluateMixNextCard(length - 10_000, length))
         assertNull(ui.value.postPlayMode)
+    }
+
+    /** Four episodes; the show's chosen order plays the third before the second. */
+    private val episodes = listOf(1 to 1, 2 to 3, 3 to 2, 4 to 4).map { (own, listed) ->
+        Video("tt1:1:$own", "Episode $own", "2001-01-01", null, season = 1, episode = own, overview = null, orderSeason = 1, orderEpisode = listed)
+    }
+
+    /** The first episode of a show playing, with what comes next worked out as the app does: by the chosen order, or by Shuffle, which picks the last one. */
+    private fun show(shuffled: Boolean): PlayerRuntimeController {
+        val shuffle = mockk<EpisodeShuffle>(relaxed = true) {
+            every { select(any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns episodes.last()
+        }
+        val next = EpisodeShufflePlayback(mockk(relaxed = true), shuffle, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true) { every { activeProfileId } returns MutableStateFlow(1) })
+        return player(type = "series").also {
+            every { it.episodeShufflePlayback } returns next
+            every { it.playbackShuffleState } returns PlaybackShuffleState(EpisodeShuffleSettings(enabled = shuffled), emptySet(), emptyMap())
+            every { it.metaVideos } returns episodes
+            every { it.currentVideoId } returns "tt1:1:1"
+            every { it.currentSeason } returns 1
+            every { it.currentEpisode } returns 1
+        }
+    }
+
+    private fun queueGoesFirst(shuffled: Boolean, own: String) {
+        val player = show(shuffled)
+        val offered = { ui.value.nextEpisode?.videoId }
+        player.recomputeNextEpisode(resetVisibility = true)
+        assertEquals(own, offered())
+        assertFalse("Nothing queued: the player goes on as always", player.evaluateMixNextCard(length - 10_000, length))
+        assertEquals(own, offered())
+
+        WatchQueue.add(heat)
+        player.evaluateMixNextCard(1_000, length)
+        assertEquals("Until the end, Next is the show's own", own, offered())
+        player.evaluateMixNextCard(length - 10_000, length)
+        scope.testScheduler.runCurrent()
+        assertEquals(heat.id, offered())
+        player.recomputeNextEpisode(resetVisibility = false) // Watched marks changed as the episode ended
+        assertEquals(heat.id, offered())
+
+        WatchQueue.remove(heat)
+        assertFalse(player.evaluateMixNextCard(length - 9_000, length))
+        assertEquals("The queue emptied: back to the show's own", own, offered())
+    }
+
+    @Test fun `the queue goes before the next episode of the chosen order`() = queueGoesFirst(shuffled = false, own = "tt1:1:3")
+    @Test fun `the queue goes before what Shuffle picks`() = queueGoesFirst(shuffled = true, own = "tt1:1:4")
+
+    @Test fun `a queued episode of the same show plays, numbered as the chosen order does`() {
+        EpisodeOrders.set(mapOf("tt1" to EpisodeOrder(id = "dvd", numbers = episodes.associate { (1 to it.episode!!) to (1 to it.orderEpisode!!) })))
+        try {
+            WatchQueue.add(QueuedTitle("tt1", "series", "Alien", videoId = "tt1:1:2", season = 1, episode = 2, episodeName = "Episode 2"))
+            val player = show(shuffled = false)
+            player.recomputeNextEpisode(resetVisibility = true)
+            player.evaluateMixNextCard(length - 10_000, length)
+            scope.testScheduler.runCurrent()
+            val card = checkNotNull(ui.value.nextEpisode)
+            assertEquals("tt1:1:2", card.videoId)
+            assertEquals("Shown as the third", 3, card.listEpisode)
+            assertEquals("Played by its own number", 2, player.takeQueuedNext()?.episode)
+        } finally { EpisodeOrders.set(emptyMap()) }
     }
 }

@@ -46,12 +46,11 @@
     <string name="iptv_status_sync_too_big">"Your Nuvio setup is too big to save to the cloud."</string>
     <string name="iptv_status_sync_unreachable">"Couldn\'t reach sync. Will try again."</string>
     <string name="iptv_setup_sync_heading">"Setup Sync"</string>
-    <string name="iptv_setup_sync_keep_question">"Keep your Nuvio setup on all your devices?"</string>
-    <string name="iptv_setup_sync_keep_body">"Your launcher, Music and nuTube settings, playlists (including their logins), guides, favorites, Live TV, Sports and Calendar choices are saved, so every TV you sign in on has the same setup. A phone keeps its own look and layout. You can change what's included, or turn it off, any time in Settings → Account &amp; Profiles."</string>
+    <string name="iptv_setup_sync_keep_question">"Keep Your Nuvio Setup on All Your Devices?"</string>
     <string name="iptv_setup_sync_save">"Save My Setup"</string>
     <string name="iptv_setup_sync_not_now">"Not Now"</string>
-    <string name="iptv_setup_sync_saved_title">"You have a saved Nuvio setup"</string>
-    <string name="iptv_setup_sync_saved_body">"This device has its own setup too. Combine keeps the playlists and guides from both. Use the saved setup replaces what is on this device."</string>
+    <string name="iptv_setup_sync_saved_title">We Found a Saved Setup</string>
+    <string name="iptv_setup_sync_saved_body">"Your settings, playlists and guides were saved from another device or an earlier install. This device has its own setup too. Choose what to keep."</string>
     <string name="iptv_setup_sync_combine">"Combine Both"</string>
     <string name="iptv_setup_sync_use_saved">"Use the Saved Setup"</string>
     <string name="iptv_live_notice_switched_backup">"%1$s isn\'t working right now. Switched to %2$s from %3$s."</string>

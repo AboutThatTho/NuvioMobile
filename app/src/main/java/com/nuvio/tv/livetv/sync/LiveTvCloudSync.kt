@@ -14,6 +14,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
@@ -56,6 +58,9 @@ enum class CloudPrompt {
     /** Synced before our server did, and carried over by itself: says so once. */
     Moved
 }
+
+/** The first-run setup's look for a setup this account already saved ([LiveTvCloudSync.lookForSaved]). */
+enum class SavedSetup { LOOKING, FOUND, NONE }
 
 enum class CloudChoice { UseSaved, Combine, Later }
 
@@ -197,11 +202,13 @@ class LiveTvCloudSync @Inject constructor(
      * stays out.
      */
     private suspend fun joinByItself(vault: SetupVault) {
-        if (!needsAsking() || store.all.keys.any { it.startsWith(KEY_DECLINED + "vault_") }) return
+        if (!joinsByItself()) return
         com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
         com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
         vault.joinByLogin()
     }
+
+    private fun joinsByItself() = needsAsking() && store.all.keys.none { it.startsWith(KEY_DECLINED + "vault_") }
 
     /** From now on the choices made for our server count, not the ones from before. */
     private fun carriedOver() = store.edit().apply { syncedBefore().forEach { remove(KEY_ENABLED + it) } }.apply()
@@ -284,6 +291,23 @@ class LiveTvCloudSync @Inject constructor(
     fun needsAsking(): Boolean = canSetUp() && place.account.value == null && !place.state.value.connected &&
         (vault == null || syncedBefore().isEmpty()) && !store.getBoolean(KEY_ASKED, false) &&
         store.all.none { (key, value) -> key.startsWith(KEY_DECLINED) && value == true }
+
+    private val _saved = MutableStateFlow(SavedSetup.LOOKING)
+    val saved: StateFlow<SavedSetup> = _saved.asStateFlow()
+
+    /**
+     * Whoever already syncs doesn't have to say so again on a new device: it joins with the Nuvio sign-in alone. What to
+     * do with a setup of its own is then the only question ([CloudPrompt.Choose]). [SavedSetup.NONE]: nothing found, so
+     * the setup asks whether to sync at all.
+     */
+    fun lookForSaved() {
+        _saved.value = SavedSetup.LOOKING
+        scope.launch {
+            val joining = scope.async { vault != null && joinsByItself() && vault.joinByLogin() }
+            val found = withTimeoutOrNull(LOOK_MS) { joining.await() } == true
+            _saved.value = if (found) SavedSetup.FOUND else SavedSetup.NONE
+        }
+    }
 
     /** Setup Sync's page was shown and answered on this device. */
     fun markAsked() = store.edit().putBoolean(KEY_ASKED, true).apply()
@@ -810,6 +834,7 @@ class LiveTvCloudSync @Inject constructor(
         MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
 
     private companion object {
+        private const val LOOK_MS = 20_000L
         private const val RETURN_CHECK_GAP_MS = 2 * 60_000L
         private const val KEY_ENABLED = "enabled_"
         private const val KEY_DECLINED = "declined_"

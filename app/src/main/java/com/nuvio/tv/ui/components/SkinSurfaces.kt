@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -85,7 +86,29 @@ fun Modifier.skinPanel(
         return this.clip(shape).background(still, shape).then(panel.sheen?.let { Modifier.background(it, shape) } ?: Modifier).border(borderWidth, panel.rim, shape)
     }
 
-    val frost by rememberFrost(enabled = panel.frost && !PerformanceMode.active.value)
+    return frostedPanel(shape, panel.fill, panel.fillOverFrost, panel.rim, borderWidth, panel.sheen, panel.frost)
+}
+
+/**
+ * A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on. A theme with panels of
+ * its own draws those. Nearly solid where nothing is blurred (Performance Mode, before Android 8), so its text stays easy to read.
+ */
+@Composable
+fun Modifier.darkGlassPanel(shape: Shape): Modifier {
+    if (NuvioTheme.skin.panel != null) return skinPanel(shape)
+    val dark = if (NuvioTheme.colors.blackSurfaces) Color.Black else Color(0xFF161618) // theme-check: ok: the side menu's own dark (ModernSidebarBlurPanel)
+    return frostedPanel(
+        shape, SolidColor(dark.copy(alpha = 0.97f)), SolidColor(dark.copy(alpha = 0.65f)),
+        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline
+    )
+}
+
+/** [fill], or [fillOverFrost] on a blurred copy of the page once there is one, inside a [rim]. */
+@Composable
+private fun Modifier.frostedPanel(
+    shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean = true
+): Modifier {
+    val frost by rememberFrost(enabled = blurs && !PerformanceMode.active.value)
     val fade = remember { Animatable(0f) }
     LaunchedEffect(frost) { if (frost != null) fade.animateTo(1f, tween(FROST_FADE_MS)) else fade.snapTo(0f) }
     var position by remember { mutableStateOf(Offset.Zero) }
@@ -95,17 +118,17 @@ fun Modifier.skinPanel(
         .drawBehind {
             val behind = frost
             val shown = if (behind == null) 0f else fade.value
-            if (shown < 1f) drawRect(panel.fill)
+            if (shown < 1f) drawRect(fill)
             if (behind != null && shown > 0f) {
                 // The part of the copy that is under the panel, so it lines up with the page around it.
                 translate(behind.origin.x - position.x, behind.origin.y - position.y) {
                     drawImage(behind.image, dstOffset = IntOffset.Zero, dstSize = behind.size, alpha = shown)
                 }
-                drawRect(panel.fillOverFrost, alpha = shown)
+                drawRect(fillOverFrost, alpha = shown)
             }
-            panel.sheen?.let { drawRect(it) }
+            sheen?.let { drawRect(it) }
         }
-        .border(borderWidth, panel.rim, shape)
+        .border(rimWidth, rim, shape)
 }
 
 /**

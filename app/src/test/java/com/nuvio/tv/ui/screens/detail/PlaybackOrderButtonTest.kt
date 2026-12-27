@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,9 +14,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasRequestFocusAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -28,6 +33,8 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.R
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.DiscoverProfile
@@ -47,6 +54,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -62,11 +70,9 @@ class PlaybackOrderButtonTest {
     @get:Rule val compose = createComposeRule()
     private val page = MenuPage(compose)
 
-    private val orders = listOf(
-        EpisodeOrder("dvd", "DVD Order", emptyMap()),
-        EpisodeOrder("abs", "Absolute", emptyMap()),
-        EpisodeOrder("arc", "The Complete Chronological Story Order, With Every Special and Both Films in Their Places", emptyMap()),
-    )
+    private val orders = listOf(3, 2, 5).map(::order)
+    private val everyKind = listOf(3, 2, 5, 1, 4, 6, 7).map(::order)
+    private fun order(type: Int) = EpisodeOrder("kind$type", emptyMap(), type)
     private val meta = Meta(
         id = "tt1", type = ContentType.SERIES, name = "Firefly", poster = null, posterShape = PosterShape.POSTER, background = null, logo = null,
         description = "Five hundred years in the future, a renegade crew aboard a small spacecraft tries to survive.", releaseInfo = "2002", imdbRating = 9f,
@@ -80,13 +86,14 @@ class PlaybackOrderButtonTest {
         })[DiscoverRatingViewModel::class.java]
     }
 
+    private val context get() = ApplicationProvider.getApplicationContext<Context>()
     private var shuffles = 0
     private val picked = mutableListOf<String?>()
-    private var chosen by mutableStateOf<String?>("dvd")
+    private var chosen by mutableStateOf<String?>("kind3")
     private var shuffling by mutableStateOf(false)
 
     @Composable
-    private fun Hero(offered: List<EpisodeOrder>) = CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+    private fun Hero(offered: List<EpisodeOrder>, meta: Meta = this.meta) = CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
         HeroContentSection(
             meta = meta, nextEpisode = null, nextToWatch = NextToWatch(null, false, null, 1, 3, "Next S1E3"), onPlayClick = {}, isInLibrary = false, onToggleLibrary = {}, onLibraryLongPress = {},
             isMovieWatched = false, isMovieWatchedPending = false, onToggleMovieWatched = {}, showRandomEpisodeButton = true, trailerAvailable = true,
@@ -109,11 +116,43 @@ class PlaybackOrderButtonTest {
     }
 
     @Test
+    fun `every kind of order says what it is`() {
+        page.show { Hero(everyKind) }
+        page.check("Playback Order", "every kind")
+        listOf("One long list, without seasons", "As on the DVDs", "Grouped by storyline").forEach { compose.onAllNodes(hasText(it, substring = true)).onLast().assertExists() }
+    }
+
+    /** Shuffle comes first, and a show with three other orders shows its whole menu, however long the story is. */
+    private fun fits(name: String) {
+        page.show { Hero(orders, meta.copy(description = meta.description.orEmpty().repeat(6))) }
+        compose.onNodeWithContentDescription(context.getString(R.string.playback_order_title)).performSemanticsAction(SemanticsActions.OnClick)
+        repeat(3) { page.settle() }
+        compose.picture(name)
+        val rows = compose.onAllNodes(hasRequestFocusAction() and hasAnyAncestor(isDialog()) and hasAnyAncestor(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)))
+        assertEquals(5, rows.fetchSemanticsNodes().size)
+        assertTrue(rows[0].fetchSemanticsNode().config[SemanticsProperties.Text].any { it.text == context.getString(R.string.random_episode_title) })
+        val scroll = compose.onAllNodes(hasAnyAncestor(isDialog()) and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onLast()
+        assertEquals(0f, scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].maxValue())
+        compose.assertNothingCutOff { page.settle() }
+    }
+
+    @Test fun `the menu fits without scrolling`() = fits("fits en")
+
+    @Test @Config(sdk = [34], qualifiers = "de-w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
+    fun `it fits in German`() = fits("fits de")
+
+    @Test @Config(sdk = [34], qualifiers = "el-w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
+    fun `it fits in Greek`() = fits("fits el")
+
+    @Test @Config(sdk = [34], qualifiers = "ta-w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
+    fun `it fits in Tamil`() = fits("fits ta")
+
+    @Test
     fun `picking an order, the show's own and shuffle`() {
         page.show { Hero(orders) }
         pick("Absolute")
         pick("Original Order")
-        assertEquals(listOf("abs", null), picked)
+        assertEquals(listOf("kind2", null), picked)
         pick("DVD Order") // In use already
         assertEquals(2, picked.size)
         pick("Shuffle")
@@ -121,7 +160,7 @@ class PlaybackOrderButtonTest {
         shuffling = true
         page.settle()
         pick("Original Order")
-        assertEquals(listOf("abs", null, null), picked)
+        assertEquals(listOf("kind2", null, null), picked)
     }
 
     @Test
@@ -157,8 +196,8 @@ class PlaybackOrderButtonTest {
             repeat(3) { page.settle() }
             compose.picture("phone menu")
             listOf("Original Order", "DVD Order", "Shuffle").forEach { compose.onAllNodes(hasText(it)).onLast().assertIsDisplayed() }
-            compose.onAllNodes(hasText("Absolute")).onLast().performSemanticsAction(SemanticsActions.OnClick)
-            assertEquals(listOf<String?>("abs"), picked)
+            compose.onAllNodes(hasText("Absolute Order")).onLast().performSemanticsAction(SemanticsActions.OnClick)
+            assertEquals(listOf<String?>("kind2"), picked)
         } finally {
             MobileMode.phoneDevice = false
             MobileMode.touchscreen = null

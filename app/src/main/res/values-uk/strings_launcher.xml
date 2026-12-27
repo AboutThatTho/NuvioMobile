@@ -421,7 +421,6 @@
     <string name="setup_sync_title">Синхронізація налаштувань</string>
     <string name="setup_sync_working">Переносимо ваші налаштування на цей пристрій…</string>
     <string name="setup_sync_background">Продовжити під час синхронізації</string>
-    <string name="setup_sync_done">Ваші налаштування вже тут</string>
     <string name="setup_sync_not_done">Налаштування ще не синхронізовано</string>
     <string name="setup_sync_not_done_body">Не вдалося підтвердити, що налаштування дійшли до цього пристрою. Перевірте інтернет на пристрої та спробуйте знову.</string>
     <string name="setup_sync_retry">Повторити</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">আপনার সব ডিভাইসে Nuvio সেটআপ একই রাখে। সেভ হওয়ার আগে এটি এনক্রিপ্ট করা হয় এবং শুধু আপনার Nuvio অ্যাকাউন্টই এটি খুলতে পারে।</string>
+    <string name="setup_sync_use_saved_note">এই ডিভাইসে যা আছে তা বদলে দেয়।</string>
+    <string name="setup_sync_combine_note">দুটি একত্র করে। আলাদা হলে সেভ করাটি থাকে।</string>
+    <string name="setup_sync_later_note">কিছু বদলায় না। পরে সেটিংসে সিঙ্ক চালু করুন।</string>
+    <string name="setup_sync_on_note">সেটিংস, পছন্দ, প্লেলিস্ট ও লগইন সেভ করে।</string>
     <string name="setup_vault_needs_nuvio">আগে Nuvio-তে সাইন ইন করুন। এভাবেই আপনার সেভ করা সেটআপ খুঁজে পাওয়া যায়।</string>
     <string name="setup_vault_join_title">এই ডিভাইস অনুমোদন করুন</string>
     <string name="setup_vault_join_body">আগে থেকেই সিঙ্ক হচ্ছে এমন ডিভাইসে অ্যাপের সর্বশেষ সংস্করণ খুলুন, এটি নিজে থেকেই যুক্ত হবে।</string>

@@ -18,4 +18,6 @@
     <string name="tv_link_right">Right</string>
     <string name="tv_link_rewind">Rewind</string>
     <string name="tv_link_forward">Fast Forward</string>
+    <string name="tv_link_found_title">%1$s Is Nearby</string>
+    <string name="tv_link_found_text">Play on it from here, or use this phone as its remote.</string>
 </resources>

@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Beholde Nuvio-oppsettet ditt på alle enhetene dine?"</string>
     <string name="iptv_setup_sync_save">"Lagre oppsettet mitt"</string>
     <string name="iptv_setup_sync_not_now">"Ikke nå"</string>
-    <string name="iptv_setup_sync_saved_title">"Du har et lagret Nuvio-oppsett"</string>
-    <string name="iptv_setup_sync_saved_body">"Denne enheten har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne enheten."</string>
+    <string name="iptv_setup_sync_saved_title">Vi fant et lagret oppsett</string>
+    <string name="iptv_setup_sync_saved_body">"Innstillingene, spillelistene og guidene dine ble lagret fra en annen enhet eller en tidligere installasjon. Denne enheten har sitt eget oppsett også. Velg hva du vil beholde."</string>
     <string name="iptv_setup_sync_combine">"Kombiner begge"</string>
     <string name="iptv_setup_sync_use_saved">"Bruk det lagrede oppsettet"</string>
     <string name="iptv_live_notice_switched_backup">%1$s fungerer ikke akkurat nå. Byttet til %2$s fra %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Finner «%1$s» i Nuvio …</string>
     <string name="iptv_live_notice_not_in_group">Den kanalen er ikke lenger i denne gruppen, så den kan ikke flyttes.</string>
     <string name="iptv_live_notice_not_restarted">Live TV ble lukket mens %1$s startet sist gang, så det ble ikke startet igjen. Velg den for å prøve igjen.</string>
-    <string name="iptv_setup_sync_keep_body">"Spillelistene dine (inkludert pålogginger), guider, favoritter, valg i Sport og Kalender og Live TV-innstillinger lagres, slik at alle TV-er du logger på, har samme oppsett. En telefon beholder sitt eget utseende og oppsett. Du kan når som helst endre hva som er med, eller slå det av, i Innstillinger → Live TV → Synkronisering av oppsett."</string>
 </resources>

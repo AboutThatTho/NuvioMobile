@@ -6,13 +6,17 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Another order for a show's episodes (DVD, absolute, story). [numbers] gives each episode, by its
  * own season and number, the season and number it is shown with. Watched marks, trackers and the
- * search for sources always keep the episode's own numbers.
+ * search for sources always keep the episode's own numbers. [type] is TMDB's kind of order, which
+ * the menu names it by (3 is DVD).
  */
 data class EpisodeOrder(
     val id: String,
-    val name: String,
-    val numbers: Map<Pair<Int, Int>, Pair<Int, Int>>
+    val numbers: Map<Pair<Int, Int>, Pair<Int, Int>>,
+    val type: Int = OTHER_ORDER
 )
+
+/** TMDB's "TV", which holds every order that is none of its other kinds. */
+const val OTHER_ORDER = 7
 
 /** The season this episode is listed under: the chosen playback order's, else its own. */
 val Video.listSeason: Int? get() = orderSeason ?: season

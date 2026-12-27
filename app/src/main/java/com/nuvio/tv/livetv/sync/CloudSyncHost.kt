@@ -1,12 +1,14 @@
 package com.nuvio.tv.livetv.sync
 
-import com.nuvio.tv.livetv.ui.LiveType
-import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.R
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.CallMerge
+import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -16,13 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import com.nuvio.tv.livetv.ui.LiveDialog
-import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.MenuItem
-import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.PromoChoice
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -56,7 +52,7 @@ internal fun rememberCloudSync(): LiveTvCloudSync? {
     }
 }
 
-/** Setup Sync's one-time question, while one is waiting, or this device's wait to be let in. */
+/** Setup Sync's one-time question, while one is waiting, or this device's wait to be let in. The first-run setup asks on its own page (SetupSyncPage). */
 @Composable
 internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
     sync.vault?.let { SetupJoinDialog(it) }
@@ -67,34 +63,38 @@ internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
 
     when (prompt) {
         CloudPrompt.Moved -> SetupMovedDialog(sync::answerMoved)
-        CloudPrompt.BackUp -> LiveDialog(onDismiss = { sync.answerBackUp(false) }, width = 520.dp) {
-            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(6.dp))
-            LiveText(
-                stringResource(R.string.iptv_setup_sync_keep_body),
-                color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6
-            )
-            Spacer(Modifier.height(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MenuItem(stringResource(R.string.iptv_setup_sync_save), Modifier.focusRequester(first)) { sync.answerBackUp(true) }
-                MenuItem(stringResource(R.string.iptv_setup_sync_not_now)) { sync.answerBackUp(false) }
-            }
+        CloudPrompt.BackUp -> SyncDialog(
+            stringResource(R.string.iptv_setup_sync_keep_question),
+            stringResource(if (sync.vault != null) R.string.setup_vault_about else R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on),
+            onDismiss = { sync.answerBackUp(false) }
+        ) {
+            SyncAnswer(R.string.iptv_setup_sync_save, R.string.setup_sync_on_note, Icons.Default.Sync) { sync.answerBackUp(true) }.Tile(Modifier.focusRequester(first))
+            SyncAnswer.later(R.string.iptv_setup_sync_not_now) { sync.answerBackUp(false) }.Tile()
         }
-        CloudPrompt.Choose -> LiveDialog(onDismiss = { sync.answerChoose(CloudChoice.Later) }, width = 520.dp) {
-            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_saved_title), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(6.dp))
-            LiveText(
-                stringResource(R.string.iptv_setup_sync_saved_body),
-                color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6
-            )
-            Spacer(Modifier.height(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MenuItem(stringResource(R.string.iptv_setup_sync_combine), Modifier.focusRequester(first)) { sync.answerChoose(CloudChoice.Combine) }
-                MenuItem(stringResource(R.string.iptv_setup_sync_use_saved)) { sync.answerChoose(CloudChoice.UseSaved) }
-                MenuItem(stringResource(R.string.iptv_setup_sync_not_now)) { sync.answerChoose(CloudChoice.Later) }
-            }
+        CloudPrompt.Choose -> SyncDialog(
+            stringResource(R.string.iptv_setup_sync_saved_title), stringResource(R.string.iptv_setup_sync_saved_body), onDismiss = { sync.answerChoose(CloudChoice.Later) }
+        ) {
+            // This device's own setup is one in use: keeping both comes first.
+            savedSetupAnswers(sync::answerChoose, combineFirst = true).forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(first) else Modifier) }
         }
     }
+}
+
+/** One answer to Setup Sync's questions: its name, what it does, a plain icon, and doing it. Drawn alike on the setup's page and in the pop-ups. */
+internal class SyncAnswer(@StringRes val label: Int, @StringRes val note: Int?, val icon: ImageVector, val onClick: () -> Unit) {
+    @Composable
+    fun Tile(modifier: Modifier = Modifier) = PromoChoice(stringResource(label), modifier, note?.let { stringResource(it) }, icon, onClick)
+
+    companion object {
+        fun later(@StringRes label: Int, onClick: () -> Unit) = SyncAnswer(label, R.string.setup_sync_later_note, Icons.Default.Schedule, onClick)
+    }
+}
+
+/** What to do with a saved setup on a device that has its own. */
+internal fun savedSetupAnswers(choose: (CloudChoice) -> Unit, combineFirst: Boolean): List<SyncAnswer> {
+    val both = listOf(
+        SyncAnswer(R.string.iptv_setup_sync_use_saved, R.string.setup_sync_use_saved_note, Icons.Default.CloudDownload) { choose(CloudChoice.UseSaved) },
+        SyncAnswer(R.string.iptv_setup_sync_combine, R.string.setup_sync_combine_note, Icons.AutoMirrored.Filled.CallMerge) { choose(CloudChoice.Combine) }
+    )
+    return (if (combineFirst) both.reversed() else both) + SyncAnswer.later(R.string.iptv_setup_sync_not_now) { choose(CloudChoice.Later) }
 }
