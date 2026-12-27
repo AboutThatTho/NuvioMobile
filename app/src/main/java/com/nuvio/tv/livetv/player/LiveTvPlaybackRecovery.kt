@@ -109,6 +109,7 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
                 (currentUrl?.let { " · ${redact(it)}" } ?: "")
         )
     }
+    if (switchListLink(reason, isDeadLink(error))) return
     _state.value = _state.value.copy(error = reason, isBuffering = false, reconnectAttempt = attempt)
     if (_state.value.catchupTitle == null && attempt == 2) {
         currentChannel?.let { if (tryChannelBackup(it, "failed")) return }

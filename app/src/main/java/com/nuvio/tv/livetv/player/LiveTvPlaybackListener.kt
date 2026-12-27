@@ -285,7 +285,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
                     " failed (${error.errorCodeName}); trying it as ${forcedMime?.substringAfter('/')}"
             )
             val url = currentUrl ?: ch.url
-            p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
+            reopenSource(p, buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
             p.prepare()
             p.playWhenReady = true
             return
@@ -304,7 +304,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
         ) {
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name}: video decoder failed (${error.errorCodeName}); trying the software decoder")
             val url = currentUrl ?: ch.url
-            p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
+            reopenSource(p, buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
             p.prepare()
             p.playWhenReady = true
             return

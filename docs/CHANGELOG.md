@@ -6,6 +6,13 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- List channels start on the first good source instead of waiting for the slowest add-on, and open right where the programme has got to instead of loading twice (#131).
+- List channels: when a source fails or stands still, another one goes on from the same place (#131).
+- List channels: the next programme's source is found a few minutes before it starts, and going back to a channel you just watched doesn't search again (#131).
+- List channels: while Torbox downloads a title, the channel plays the next one that is ready, and the title follows after it (#131).
+- List channels follow Preferred Audio Language: dubbed and dual-audio sources come before subtitled-only ones. They also follow your Quality rules (#133).
+- List channels: a show's next episode plays from the same release as the last one when it can (#133).
+- List channels show the same programme at about the same point on every TV that uses Setup Sync with the same account (#133). A change on one TV can take up to 15 minutes to reach the others.
 - Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
 - Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
 - Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.

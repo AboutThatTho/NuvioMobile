@@ -46,6 +46,10 @@ suspend fun LiveTvPreferences.editCalendarPlans(transform: (String) -> String) {
 suspend fun LiveTvPreferences.saveListChannelDefs(profileId: Int, json: String) {
     store.edit { it[my(Keys.listChannels, profileId)] = json }
 }
+/** Changes profile [profileId]'s shared schedules, from what the other devices last sent. */
+suspend fun LiveTvPreferences.editListChannelSchedules(profileId: Int, transform: (String) -> String) {
+    store.edit { it[my(Keys.listChannelSchedules, profileId)] = transform(it[my(Keys.listChannelSchedules, profileId)] ?: "") }
+}
 
 // ---------- settings ----------
 internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSettings) {

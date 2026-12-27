@@ -114,6 +114,7 @@ class LiveTvPreferences @Inject internal constructor(
         val playlists = stringPreferencesKey("playlists")
         val epgs = stringPreferencesKey("epg_sources")
         val listChannels = stringPreferencesKey("list_channels") // Our own channel lists
+        val listChannelSchedules = stringPreferencesKey(com.nuvio.tv.livetv.lists.ListChannelSharing.KEY)
 
         val showInSidebar = booleanPreferencesKey("show_in_sidebar")
         val showImportProgress = booleanPreferencesKey("show_import_progress")
@@ -707,6 +708,10 @@ class LiveTvPreferences @Inject internal constructor(
      */
     val listChannelDefs: Flow<String> =
         kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id -> p[my(Keys.listChannels, id)] ?: "" }
+            .distinctUntilChanged()
+    /** The list channels' schedules, shared by the account's devices ([com.nuvio.tv.livetv.lists.ListChannelSharing]). */
+    val listChannelSchedules: Flow<String> =
+        kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id -> p[my(Keys.listChannelSchedules, id)] ?: "" }
             .distinctUntilChanged()
 
 

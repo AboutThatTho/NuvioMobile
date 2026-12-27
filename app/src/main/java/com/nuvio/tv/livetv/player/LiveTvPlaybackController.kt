@@ -189,7 +189,7 @@ class LiveTvPlaybackController @Inject constructor(
             }
 
     internal fun shouldBuffer(channel: LiveChannel, catchupTitle: String?, fastTs: Boolean, startFullscreen: Boolean): Boolean =
-        rewindAlways && timeshiftEnabled && catchupTitle == null && channel.drm == null &&
+        rewindAlways && timeshiftEnabled && catchupTitle == null && channel.drm == null && channel.url != listChannelUrl &&
             stalkerMimeType != StalkerMimeProbe.DASH &&
             (fastTs || startFullscreen || com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.value) &&
             channel.key != bufferFailedKey && (fastTs || timeshift.minutesThatFit(timeshiftMinutes) >= 1)
@@ -707,6 +707,7 @@ class LiveTvPlaybackController @Inject constructor(
     internal var listJob: kotlinx.coroutines.Job? = null
     /** The link of the list channel being played, or null when something else is. */
     @Volatile internal var listChannelUrl: String? = null
+    internal var listWatch = ListChannelWatch()
 
     fun play(
         channel: LiveChannel,
@@ -974,6 +975,7 @@ class LiveTvPlaybackController @Inject constructor(
             p.stop()
             if (onCatchupStalled?.invoke() == true) return
         }
+        if (switchListLink("nothing came in for ${STALL_MS / 1000}s")) return
         Log.w(TAG, "Stream stalled on ${ch.name}; reloading")
         val tuneStarted = _state.value.hasRenderedVideoFrame || videoTrackAbsent(p)
         if (!archive && !tuneStarted) neverStartedCount++
@@ -1015,6 +1017,7 @@ class LiveTvPlaybackController @Inject constructor(
             return
         }
         val ch = currentChannel ?: return
+        if (retryListChannel()) return
         if (activeStalkerRef != null) { restartStalker(); return }
         val addon = activeAddonChannel?.takeIf { it.key == ch.key && _state.value.catchupTitle == null }
         if (addon != null) {
