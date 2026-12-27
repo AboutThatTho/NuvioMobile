@@ -241,7 +241,6 @@
     <string name="music_integrations_link_navidrome">"Vincular Navidrome"</string>
     <string name="music_integrations_relink">"Vincular novamente"</string>
     <string name="music_integrations_lastfm_password">"Senha do Last.fm"</string>
-    <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
     <string name="music_integrations_navidrome_help">"Vincule um servidor de música Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Entrar"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ativar scrobbling"</string>

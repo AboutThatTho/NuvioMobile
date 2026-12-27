@@ -279,7 +279,6 @@
     <string name="music_integrations_relink">"Tilknyt igen"</string>
     <string name="music_integrations_lastfm_password">"Last.fm-adgangskode"</string>
     <string name="music_integrations_webdav_help">"Stream en musikmappe fra din egen server."</string>
-    <string name="music_integrations_import_failed">"Playlisten kunne ikke importeres."</string>
     <string name="music_integrations_navidrome_help">"Tilknyt en Navidrome-/Subsonic-musikserver."</string>
     <string name="music_integrations_log_in">"Log ind"</string>
     <string name="music_integrations_turn_scrobbling_on">"Slå scrobbling til"</string>

@@ -277,7 +277,6 @@
     <string name="music_integrations_relink">"Propojit znovu"</string>
     <string name="music_integrations_lastfm_password">"Heslo Last.fm"</string>
     <string name="music_integrations_webdav_help">"Streamujte hudební složku z vlastního serveru."</string>
-    <string name="music_integrations_import_failed">"Playlist se nepodařilo importovat."</string>
     <string name="music_integrations_navidrome_help">"Propojte hudební server Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Přihlásit se"</string>
     <string name="music_integrations_turn_scrobbling_on">"Zapnout scrobblování"</string>

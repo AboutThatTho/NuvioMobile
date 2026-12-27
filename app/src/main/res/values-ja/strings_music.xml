@@ -280,7 +280,6 @@
     <string name="music_integrations_relink">"再連携"</string>
     <string name="music_integrations_lastfm_password">"Last.fm パスワード"</string>
     <string name="music_integrations_webdav_help">"自分のサーバーの音楽フォルダから再生します。"</string>
-    <string name="music_integrations_import_failed">"プレイリストをインポートできませんでした。"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic 音楽サーバーを連携します。"</string>
     <string name="music_integrations_log_in">"ログイン"</string>
     <string name="music_integrations_turn_scrobbling_on">"scrobble をオンにする"</string>

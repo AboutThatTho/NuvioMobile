@@ -279,7 +279,6 @@
     <string name="music_integrations_relink">"Під’єднати знову"</string>
     <string name="music_integrations_lastfm_password">"Пароль Last.fm"</string>
     <string name="music_integrations_webdav_help">"Транслюйте музичну папку з власного сервера."</string>
-    <string name="music_integrations_import_failed">"Не вдалося імпортувати плейлист."</string>
     <string name="music_integrations_navidrome_help">"Під’єднайте музичний сервер Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Увійти"</string>
     <string name="music_integrations_turn_scrobbling_on">"Увімкнути скроблінг"</string>

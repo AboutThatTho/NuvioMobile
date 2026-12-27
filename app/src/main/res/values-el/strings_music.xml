@@ -280,7 +280,6 @@
     <string name="music_integrations_relink">"Επανασύνδεση"</string>
     <string name="music_integrations_lastfm_password">"Κωδικός πρόσβασης Last.fm"</string>
     <string name="music_integrations_webdav_help">"Αναπαραγωγή φακέλου μουσικής από τον δικό σας διακομιστή."</string>
-    <string name="music_integrations_import_failed">"Δεν ήταν δυνατή η εισαγωγή της λίστας."</string>
     <string name="music_integrations_navidrome_help">"Συνδέστε διακομιστή μουσικής Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Σύνδεση"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ενεργοποίηση scrobbling"</string>

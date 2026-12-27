@@ -280,7 +280,6 @@
     <string name="music_integrations_relink">"Voltar a ligar"</string>
     <string name="music_integrations_lastfm_password">"Palavra-passe Last.fm"</string>
     <string name="music_integrations_webdav_help">"Transmita uma pasta de música do seu próprio servidor."</string>
-    <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
     <string name="music_integrations_navidrome_help">"Ligue um servidor de música Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Iniciar sessão"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ativar scrobbling"</string>

@@ -280,7 +280,6 @@
     <string name="music_integrations_relink">"மீண்டும் இணை"</string>
     <string name="music_integrations_lastfm_password">"Last.fm கடவுச்சொல்"</string>
     <string name="music_integrations_webdav_help">"உங்கள் சேவையகத்தின் இசைக் கோப்புறையை ஸ்ட்ரீம் செய்யவும்."</string>
-    <string name="music_integrations_import_failed">"பிளேலிஸ்ட்டை இறக்குமதி செய்ய முடியவில்லை."</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic இசைச் சேவையகத்தை இணைக்கவும்."</string>
     <string name="music_integrations_log_in">"உள்நுழை"</string>
     <string name="music_integrations_turn_scrobbling_on">"scrobbling ஐ இயக்கு"</string>
