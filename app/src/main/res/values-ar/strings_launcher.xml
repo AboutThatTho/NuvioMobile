@@ -427,7 +427,6 @@
     <string name="setup_sync_title">مزامنة الإعداد</string>
     <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا الجهاز…</string>
     <string name="setup_sync_background">المتابعة أثناء المزامنة</string>
-    <string name="setup_sync_done">إعدادك هنا</string>
     <string name="setup_sync_not_done">لم تتم مزامنة الإعداد بعد</string>
     <string name="setup_sync_not_done_body">تعذر التأكد من وصول إعدادك إلى هذا الجهاز. تحقق من اتصال الجهاز بالإنترنت وحاول مجددًا.</string>
     <string name="setup_sync_retry">إعادة المحاولة</string>

@@ -44,7 +44,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
  * A live stream's chat on an upright phone: a card under the video with the newest message, and the sheet it opens with
- * all of them and a box to write in. The TV and a sideways phone have it over the video (YouTubeChatOverlay.kt).
+ * all of them and a box to write in; held sideways it stands beside the video. The TV has it over the video (YouTubeChatOverlay.kt).
  */
 
 /** The chat as it goes on, newest at the bottom. It stays where you are while you read back. */

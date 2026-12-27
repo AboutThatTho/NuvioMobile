@@ -35,6 +35,8 @@ data class YouTubeAccountState(
     val accounts: List<YtAccount> = emptyList(),
     /** The code to enter at [url] while a sign-in is waiting. */
     val code: String? = null,
+    /** [code] was approved; the account itself is still being read. */
+    val approved: Boolean = false,
     val url: String = "youtube.com/activate",
     val error: String? = null
 ) {
@@ -120,19 +122,23 @@ class YouTubeAccountViewModel @Inject constructor(
 
     fun startSignIn() {
         signIn?.dispose()
-        _state.update { it.copy(error = null, code = null) }
+        _state.update { it.copy(error = null, code = null, approved = false) }
         signIn = signInService.signInObserve()
             .subscribeOn(Schedulers.io())
             .subscribe(
-                { code -> _state.update { it.copy(code = code) } },
+                { code ->
+                    if (code == com.liskovsoft.youtubeapi.service.YouTubeSignInService.APPROVED) {
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
+                        _state.update { it.copy(approved = true) }
+                    } else _state.update { it.copy(code = code) }
+                },
                 { e ->
                     Log.e(TAG, "sign-in failed", e)
                     com.nuvio.tv.mobile.SignInPage.comeBack(context)
-                    _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
+                    _state.update { it.copy(code = null, approved = false, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
                 },
                 {
-                    // Approved on the other device. The new account is in this part's own set; keep a saved copy of it.
-                    com.nuvio.tv.mobile.SignInPage.comeBack(context)
+                    // The new account is in this part's own set; keep a saved copy of it.
                     _state.update { it.copy(code = null) }
                     runCatching { YouTubeAccountScopes.save(context, scope) }
                         .onFailure { Log.e(TAG, "couldn't save the new sign-in", it) }
@@ -148,7 +154,7 @@ class YouTubeAccountViewModel @Inject constructor(
 
     fun cancelSignIn() {
         signIn?.dispose()
-        _state.update { it.copy(code = null) }
+        _state.update { it.copy(code = null, approved = false) }
     }
 
     /**

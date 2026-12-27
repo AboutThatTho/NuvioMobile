@@ -421,7 +421,6 @@
     <string name="setup_sync_title">Синхронизация настроек</string>
     <string name="setup_sync_working">Переносим настройки на это устройство…</string>
     <string name="setup_sync_background">Продолжить во время синхронизации</string>
-    <string name="setup_sync_done">Настройки перенесены</string>
     <string name="setup_sync_not_done">Настройки ещё не синхронизированы</string>
     <string name="setup_sync_not_done_body">Не удалось подтвердить, что настройки дошли до этого устройства. Проверьте интернет на устройстве и повторите.</string>
     <string name="setup_sync_retry">Повторить</string>

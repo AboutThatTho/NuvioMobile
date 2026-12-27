@@ -220,7 +220,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, timer, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, FOUND, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
@@ -813,7 +813,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverScreen.kt`: DiscoverFocusRoom, DiscoverEndRoom, DiscoverRowRoom, discoverReadingStyle(), DiscoverScreen(), DiscoverTopRow(), toPreview(), DiscoverPageTitle(), discoverRowBounds(), discoverRowExit(), +2
 - `DiscoverScreenDialogs.kt`: DiscoverWhoLabel, discoverWhoLabel(), DiscoverLengthMenu(), DiscoverWhoDialog()
 - `DiscoverStatsPage.kt`: DiscoverStatsPage()
-- `DiscoverTasteScreen.kt`: genreName(), countryName(), decadeName(), DISCOVER_ROW_TITLES, DISCOVER_ROW_DIRECTORS, DISCOVER_ROW_ACTORS, DiscoverTastePage(), TASTE_STATS_KEY, DiscoverTasteDialogs(), DiscoverTrack()
+- `DiscoverTasteScreen.kt`: genreName(), countryName(), decadeName(), DISCOVER_ROW_TITLES, DISCOVER_ROW_DIRECTORS, DISCOVER_ROW_ACTORS, DiscoverTastePage(), TASTE_STATS_KEY, DiscoverFreshDialog(), DiscoverTrack()
 - `DiscoverTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), DiscoverShapingTitle, discoverShapingTitles(), DiscoverTasteState, DiscoverTasteViewModel
 - `DiscoverViewModel.kt`: DiscoverShownPick, DiscoverTab, DiscoverScreenState, nextRowTurn(), DISCOVER_FOCUS_FOR_YOU, DISCOVER_FOCUS_THREE_MORE, discoverEpisodeFits(), DiscoverViewModel
 - `PhoneMixOwn.kt`: PhoneMixOwn()
@@ -1090,7 +1090,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
 - `SetupHelpDialog.kt`: SetupHelpDialog(), PROMO_PANEL, PROMO_EDGE
-- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), AccountOffer()
+- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), SavedSetupOffer(), AccountOffer()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
 - `SetupSuggestions.kt`: SetupSuggestions()
 - `SetupSyncPage.kt`: SetupSyncPage()
@@ -1160,7 +1160,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
 - `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
-- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle()
+- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
@@ -1195,7 +1195,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
-- `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
+- `YouTubePlayerPanel.kt`: focusBorder(), PANEL_WIDTH, YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
@@ -2062,7 +2062,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
-- `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
 
@@ -2144,6 +2144,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
+
+## tv/core/discover
+
+- `DiscoverSavedPicks.kt`: DiscoverSavedPicks, discoverSavedFits()
 
 ## tv/core/image
 
@@ -3304,7 +3308,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DriveBackupRead.kt`: DriveBackupRead
 - `GuideBadgeSync.kt`: GuideBadgeSync
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
-- `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, CloudChoice, LiveTvCloudSync
+- `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, SavedSetup, CloudChoice, LiveTvCloudSync
 - `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
 - `SetupSyncProjection.kt`: SetupSyncProjection

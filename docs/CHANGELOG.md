@@ -93,6 +93,11 @@ Everything since 1.3.0-beta.2.
 - Setup Sync also carries nuTube's Preview While Scrolling choice and what to be notified about (Settings › Notifications) between phones and tablets. Allow Notifications is still switched on per device.
 - Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
 - Setup Sync: changes made in a new profile are noticed right away.
+- Setup: Setup Sync is one step. If your Nuvio account has a saved setup, sync is on by itself and you only choose whether to use it or combine it with what's on the TV. No opt-in page, pop-up or confirmation.
+- Setup: the wizard moves on the moment YouTube is approved instead of a few seconds later, and skips that step if you are already signed in.
+- Setup on your phone: while a sign-in page is open, the setup page says what it is waiting for.
+- Phones: nuTube and Music come back as soon as YouTube is approved, and say they are signing you in.
+- Setup Sync's pop-ups look like the rest of the app.
 - Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.
 - Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
 - Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
@@ -113,10 +118,15 @@ Everything since 1.3.0-beta.2.
 - nuTube on a phone: the Comments button under a video is gone; tap the comments card to open them all, also while it is still loading.
 - nuTube on an upright phone: a live stream shows its live chat under the video. Tap it to read along, scroll back and write a message.
 - nuTube on a TV: write in a live stream's chat from the chat button. It opens a menu with Write a Message, how the chat looks, and Hide Live Chat.
+- nuTube on a tablet or phone held sideways: a live stream's chat opens beside the video, with a box to write in, and the video shrinks to stay whole. Comments, playlists and the description also stand beside the whole video now.
+- nuTube: a live stream shows its chat instead of an empty Comments page.
+- nuTube on a tablet: the chat no longer closes at once on a stream you opened sideways and then turned upright.
+- nuTube on a phone or tablet: the LIVE badge is beside the back arrow, not under it.
 - nuTube: live chat no longer repeats old messages after the connection drops for a moment.
 - Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
 - Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
 - Rows of tabs, such as Music's beside the search button, fade fully as soon as a name is cut, not only after they have scrolled on.
+- Discover: Surprise Me can pick from your own saved titles. Press From My Library and it draws from what you saved to watch, or your tracker's watchlist, and follows Movies, Series and the length you chose.
 
 ## 1.3.0-beta.2
 

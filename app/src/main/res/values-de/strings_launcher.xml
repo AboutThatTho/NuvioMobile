@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Setup-Synchronisierung</string>
     <string name="setup_sync_working">Dein Setup wird auf dieses Gerät übertragen…</string>
     <string name="setup_sync_background">Während der Synchronisierung weitermachen</string>
-    <string name="setup_sync_done">Dein Setup ist da</string>
     <string name="setup_sync_not_done">Setup noch nicht synchronisiert</string>
     <string name="setup_sync_not_done_body">Es konnte nicht bestätigt werden, dass dein Setup auf diesem Gerät angekommen ist. Prüfe die Internetverbindung des Geräts und versuche es erneut.</string>
     <string name="setup_sync_retry">Erneut versuchen</string>

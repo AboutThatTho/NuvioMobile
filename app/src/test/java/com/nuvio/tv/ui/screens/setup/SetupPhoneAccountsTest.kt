@@ -14,7 +14,11 @@ import com.nuvio.tv.core.launcher.PhoneAccountStep
 import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.livetv.sync.DriveSyncState
+import com.nuvio.tv.livetv.sync.CloudChoice
+import com.nuvio.tv.livetv.sync.CloudPrompt
+import com.nuvio.tv.livetv.sync.CloudSyncState
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
+import com.nuvio.tv.livetv.sync.SavedSetup
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -122,6 +126,8 @@ class SetupPhoneAccountsTest {
         val sync = mockk<LiveTvCloudSync>(relaxed = true) {
             every { vault } returns mockk(relaxed = true)
             every { connection } returns MutableStateFlow(DriveSyncState(available = true))
+            every { saved } returns MutableStateFlow(SavedSetup.NONE)
+            every { state } returns MutableStateFlow(CloudSyncState(available = true))
         }
         compose.setContent { SetupPhoneAccounts(true, { listOf(PhoneAccount.SYNC) }, sync, { calls += "sync $it" }, { calls += "finished" }) }
         compose.waitForIdle()
@@ -131,6 +137,52 @@ class SetupPhoneAccountsTest {
         assertEquals(listOf("sync true", "finished"), calls)
         verify(exactly = 1) { sync.connect() }
         verify(exactly = 0) { sync.cancelConnect() }
+    }
+
+    private val saved = MutableStateFlow(SavedSetup.LOOKING)
+    private val syncState = MutableStateFlow(CloudSyncState(available = true))
+    private val cloud = mockk<LiveTvCloudSync>(relaxed = true) {
+        every { this@mockk.saved } returns this@SetupPhoneAccountsTest.saved
+        every { state } returns syncState
+    }
+
+    private fun showSync() {
+        compose.setContent { if (shown) SavedSetupOffer(cloud, connected) { calls += "next $it"; shown = false } }
+        compose.waitForIdle()
+    }
+
+    @Test fun `an account with a saved setup syncs without a question`() {
+        showSync()
+        assertEquals(true, PhoneAccountBridge.step.value?.looking)
+        connected = true
+        saved.value = SavedSetup.FOUND
+        syncState.value = syncState.value.copy(signedIn = true, enabled = true, checked = true)
+        compose.waitForIdle()
+        assertEquals(listOf("next true"), calls)
+        verify(exactly = 0) { cloud.connect() }
+    }
+
+    @Test fun `with a setup on this TV too, the phone's answer is the only step`() {
+        showSync()
+        connected = true
+        syncState.value = syncState.value.copy(signedIn = true, checked = true, prompt = CloudPrompt.Choose)
+        compose.waitForIdle()
+        assertEquals(true, PhoneAccountBridge.step.value?.found)
+        assertTrue(PhoneAccountBridge.answer("sync", yes = true, combine = true))
+        compose.waitForIdle()
+        verify { cloud.answerChoose(CloudChoice.Combine) }
+        assertEquals(listOf("next true"), calls)
+    }
+
+    @Test fun `with nothing saved it asks, and a yes moves on at once`() {
+        showSync()
+        saved.value = SavedSetup.NONE
+        compose.waitForIdle()
+        assertEquals(PhoneAccountStep(PhoneAccount.SYNC, locked = true), PhoneAccountBridge.step.value)
+        PhoneAccountBridge.answer("sync", true)
+        compose.waitForIdle()
+        verify { cloud.connect() }
+        assertEquals(listOf("next true"), calls)
     }
 
     @Test fun `Setup Sync's page shows only with a Nuvio account`() {

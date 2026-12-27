@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 311 in 186 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 309 in 185 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -145,7 +145,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SportsTables.kt`
   - `SportsTopPlayers.kt`
 - `livetv/sync/`
-  - `CloudSyncHost.kt` ×2
   - `SetupVaultDialogs.kt`
 - `livetv/ui/`
   - `BackupChannelMenu.kt`
@@ -397,7 +396,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 29 in 18 files.
+`NuvioTab`, `NuvioTabSurface`. 28 in 18 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -413,7 +412,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverKindTabs.kt` ×2
   - `DiscoverPageParts.kt`
   - `DiscoverStatsPage.kt` ×2
-  - `DiscoverTasteScreen.kt` ×3
+  - `DiscoverTasteScreen.kt` ×2
 - `ui/screens/library/`
   - `LibraryScreen.kt`
   - `LibrarySelectors.kt` ×2

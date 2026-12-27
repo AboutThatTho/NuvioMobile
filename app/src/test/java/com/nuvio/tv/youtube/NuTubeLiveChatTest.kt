@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -31,7 +32,9 @@ import com.liskovsoft.youtubeapi.community.YouTubeCommunity
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.TextInputDialog
 import com.nuvio.tv.mobile.MobileMode
+import com.nuvio.tv.mobile.MobilePlayerButtons
 import com.nuvio.tv.ui.components.picture
+import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -61,7 +64,7 @@ class NuTubeLiveChatTest {
     private fun line(n: Int) = YtChatLine("id$n", "@viewer$n", if (n % 5 == 0) "Message $n goes on for a good while, so that it needs more than the one line of the sheet" else "Message $n")
     private fun text(id: Int) = RuntimeEnvironment.getApplication().getString(id)
 
-    @After fun clear() { MobileMode.phoneDevice = false }
+    @After fun clear() { MobileMode.phoneDevice = false; MobileMode.touchscreen = null; MobileMode.heldView = null }
 
     @Test
     fun `messages that come again after a lost connection show once`() {
@@ -128,6 +131,51 @@ class NuTubeLiveChatTest {
         compose.waitForIdle()
         compose.picture("chat sheet empty")
         compose.onNodeWithText(text(R.string.nutube_waiting_chat)).assertExists()
+    }
+
+    /** Beside the video, as the player lays it out, with the badge and Back in the video's corner. */
+    private fun sideways(name: String) {
+        MobileMode.phoneDevice = true
+        MobileMode.touchscreen = true
+        MobileMode.heldView = true // Opened upright: how it is held now counts
+        val panel = PlayerUiState(showYouTubePanel = true, youTubePanelStartWithComments = true)
+        var room = 0.dp
+        compose.setContent {
+            NuvioTheme {
+                Box(Modifier.fillMaxSize().background(Color.Black)) {
+                    room = nuTubeSideRoom(panel)
+                    Box(Modifier.fillMaxSize().padding(end = room).background(Color.DarkGray))
+                    MobilePlayerButtons({}, upright = false, onFullScreen = null)
+                    YouTubeLiveBadge(besideBack = true)
+                    NuTubeChatSheet((1..60).map(::line), false, { _, _ -> }, {})
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.picture(name)
+        compose.assertTapsFit()
+        val sheet = compose.onNodeWithText(text(R.string.nutube_live_chat)).getUnclippedBoundsInRoot()
+        val back = compose.onNodeWithContentDescription(text(R.string.action_back)).getUnclippedBoundsInRoot()
+        val badge = compose.onNodeWithText(text(R.string.nutube_live_badge)).getUnclippedBoundsInRoot()
+        val whole = compose.onAllNodes(isRoot())[0].getUnclippedBoundsInRoot()
+        assertTrue("the sheet starts where the video ends", room > 0.dp && sheet.left >= whole.right - room)
+        assertTrue("the badge is clear of Back", badge.left >= back.right)
+    }
+
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-hdpi") fun `on a tablet held sideways the chat is beside the video`() = sideways("chat tablet sideways")
+
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `on a small phone held sideways the chat is beside the video`() = sideways("chat phone sideways")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-hdpi")
+    fun `on a tablet opened sideways and turned upright the chat fills the room under the video`() {
+        MobileMode.phoneDevice = true
+        MobileMode.heldView = false
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().padding(top = 450.dp)) { NuTubeChatSheet((1..60).map(::line), false, { _, _ -> }, {}) } } }
+        compose.waitForIdle()
+        compose.picture("chat tablet upright")
+        compose.assertTapsFit()
+        assertTrue(compose.onNodeWithText(text(R.string.nutube_live_chat)).getUnclippedBoundsInRoot().left < 40.dp)
     }
 
     private fun tvMenu(name: String) {

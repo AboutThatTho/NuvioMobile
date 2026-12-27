@@ -110,7 +110,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
                 NuTubeChatCard(chat().lastOrNull(), actions.onChat, Modifier.padding(horizontal = edge))
             }
             // The only way to the comments, so it's there before the first ones are, and when they couldn't be loaded.
-            if (info.commentsKey != null) item(key = "comments") {
+            if (info.commentsKey != null && info.liveChatKey == null) item(key = "comments") {
                 NuTubeCommentsCard(info.commentCount, state.comments, state.commentsLoading, actions.onComments, Modifier.padding(horizontal = edge))
             }
             if (info.chapters.isNotEmpty()) {

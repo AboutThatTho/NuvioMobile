@@ -65,6 +65,14 @@ class SetupVaultDialogsTest {
     @Test fun `letting a device in`() = fits { SetupApproveDialog(vault(approval = SetupApproval())) {} }
     @Test fun `letting a device in compares numbers`() = fits { SetupApproveDialog(vault(approval = SetupApproval(digits = "123456"))) {} }
     @Test fun `letting a device in failed`() = fits { SetupApproveDialog(vault(approval = SetupApproval(message = "Nicht erreichbar"))) {} }
+    @Test fun `the questions after an update`() {
+        val state = MutableStateFlow(CloudSyncState(prompt = CloudPrompt.Choose))
+        val sync = mockk<LiveTvCloudSync>(relaxed = true) { every { vault } returns null; every { this@mockk.state } returns state }
+        fits { CloudSyncQuestion(sync) }
+        state.value = CloudSyncState(prompt = CloudPrompt.BackUp)
+        settle()
+        compose.assertNothingCutOff { settle() }
+    }
     @Test fun `the note after moving`() = fits { SetupMovedDialog {} }
     @Test fun `a recovery code, before and after it is made`() {
         fits { SetupCodeDialog(vault()) {} }

@@ -412,7 +412,6 @@
     <string name="setup_sync_title">Sinkronisasi Penyiapan</string>
     <string name="setup_sync_working">Membawa Penyiapan Anda ke perangkat Ini…</string>
     <string name="setup_sync_background">Lanjutkan Selagi Sinkronisasi</string>
-    <string name="setup_sync_done">Penyiapan Anda Sudah Ada</string>
     <string name="setup_sync_not_done">Penyiapan Belum Tersinkron</string>
     <string name="setup_sync_not_done_body">Tidak bisa memastikan penyiapan sudah sampai di perangkat ini. Periksa koneksi internet perangkat lalu coba lagi.</string>
     <string name="setup_sync_retry">Coba Lagi</string>

@@ -412,7 +412,6 @@
     <string name="setup_sync_title">設定同步</string>
     <string name="setup_sync_working">正在將你的設定帶到此裝置…</string>
     <string name="setup_sync_background">同步時繼續使用</string>
-    <string name="setup_sync_done">你的設定已到位</string>
     <string name="setup_sync_not_done">設定尚未同步</string>
     <string name="setup_sync_not_done_body">無法確認你的設定已送達此裝置。請檢查裝置的網路連線後再試。</string>
     <string name="setup_sync_retry">重試</string>

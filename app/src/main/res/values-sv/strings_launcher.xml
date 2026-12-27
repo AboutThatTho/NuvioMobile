@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Synkronisering av inställningar</string>
     <string name="setup_sync_working">Hämtar dina inställningar till den här enheten…</string>
     <string name="setup_sync_background">Fortsätt under synkroniseringen</string>
-    <string name="setup_sync_done">Dina inställningar är här</string>
     <string name="setup_sync_not_done">Inställningarna har inte synkats än</string>
     <string name="setup_sync_not_done_body">Kunde inte bekräfta att inställningarna kom fram till den här enheten. Kontrollera enhetens internetanslutning och försök igen.</string>
     <string name="setup_sync_retry">Försök igen</string>

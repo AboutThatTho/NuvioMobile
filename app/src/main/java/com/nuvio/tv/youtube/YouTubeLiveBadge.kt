@@ -13,12 +13,12 @@ import com.nuvio.tv.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-/** The red LIVE marker shown over a live YouTube broadcast while the controls are up. */
+/** The red LIVE marker shown over a live YouTube broadcast while the controls are up. [besideBack]: a phone has Back in its corner. */
 @Composable
-fun YouTubeLiveBadge(modifier: Modifier = Modifier) {
+fun YouTubeLiveBadge(modifier: Modifier = Modifier, besideBack: Boolean = false) {
     Box(
         modifier = modifier
-            .padding(20.dp)
+            .padding(start = if (besideBack) NuvioTheme.spacing.xxxl + 20.dp else 20.dp, top = 20.dp, end = 20.dp, bottom = 20.dp)
             .background(NuTubeColors.Red, RoundedCornerShape(NuvioTheme.radii.xs))
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {

@@ -421,7 +421,6 @@
     <string name="setup_sync_title">סנכרון ההגדרות</string>
     <string name="setup_sync_working">מביא את ההגדרות למכשיר הזה…</string>
     <string name="setup_sync_background">המשך בזמן הסנכרון</string>
-    <string name="setup_sync_done">ההגדרות שלכם כאן</string>
     <string name="setup_sync_not_done">ההגדרות עדיין לא סונכרנו</string>
     <string name="setup_sync_not_done_body">לא ניתן לאשר שההגדרות הגיעו למכשיר הזה. בדקו את החיבור לאינטרנט ונסו שוב.</string>
     <string name="setup_sync_retry">ניסיון נוסף</string>
