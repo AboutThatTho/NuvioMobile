@@ -78,6 +78,7 @@ import com.nuvio.tv.ui.components.RewatchMarker
 import com.nuvio.tv.ui.components.WatchedMarker
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
+import com.nuvio.tv.domain.model.listEpisode
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import android.text.format.DateFormat
@@ -269,9 +270,9 @@ internal fun EpisodeCard(
     }
     val strEpisode = stringResource(R.string.episodes_episode)
     val strUnavailable = stringResource(R.string.episodes_unavailable)
-    val episodeCode = remember(episode.episode, strEpisode) {
+    val episodeCode = remember(episode.listEpisode, strEpisode) {
         val prefix = strEpisode.uppercase(Locale.getDefault())
-        episode.episode?.let { number -> "$prefix $number" } ?: prefix
+        episode.listEpisode?.let { number -> "$prefix $number" } ?: prefix
     }
 
     val primaryColor = NuvioTheme.colors.Secondary

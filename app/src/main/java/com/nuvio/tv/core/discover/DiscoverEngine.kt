@@ -10,6 +10,7 @@ import com.nuvio.tv.data.local.DiscoverStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.remote.api.TmdbApi
+import com.nuvio.tv.data.remote.api.TmdbDetailsResponse
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.data.remote.api.TmdbRecommendationResult
 import com.nuvio.tv.domain.model.DiscoverLocation
@@ -491,6 +492,21 @@ internal fun TmdbRecommendationResult.toPick(seedTv: Boolean): DiscoverPick? {
         language = originalLanguage
     )
 }
+
+internal fun TmdbDetailsResponse.toPick(tv: Boolean): DiscoverPick? = DiscoverPick(
+    tmdbId = id,
+    tv = tv,
+    name = title?.takeIf { it.isNotBlank() } ?: name?.takeIf { it.isNotBlank() } ?: return null,
+    poster = image(posterPath, "w342") ?: return null,
+    backdrop = image(backdropPath, "w1280"),
+    overview = overview?.takeIf { it.isNotBlank() },
+    released = (if (tv) firstAirDate else releaseDate)?.takeIf { it.isNotBlank() },
+    rating = voteAverage?.toFloat(),
+    votes = voteCount,
+    genres = genres.orEmpty().map { it.id },
+    language = originalLanguage,
+    origin = originCountry.orEmpty()
+)
 
 internal fun TmdbDiscoverResult.toPick(tv: Boolean): DiscoverPick? = DiscoverPick(
     tmdbId = id,

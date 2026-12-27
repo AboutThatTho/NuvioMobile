@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_setup_sync_keep_body">"Tus playlists (con sus datos de acceso), guías, favoritos, opciones de Deportes y Calendario y la configuración de TV en vivo se guardan, para que todas las TV donde inicies sesión queden iguales. El teléfono conserva su propio aspecto y diseño. Puedes cambiar lo que se incluye, o desactivarlo, en Configuración → TV en vivo → Sincronizar configuración."</string>
     <string name="iptv_status_importing_movies_series">"Importando películas y series de %1$s…"</string>
     <string name="iptv_status_import_movies_failed">"No se pudieron importar las películas de %1$s: %2$s"</string>
     <string name="iptv_status_import_series_failed">"No se pudieron importar las series de %1$s: %2$s"</string>
@@ -47,11 +46,11 @@
     <string name="iptv_status_sync_too_big">"Tu configuración de Live TV es demasiado grande para guardarla en la nube."</string>
     <string name="iptv_status_sync_unreachable">"No se pudo conectar con la sincronización. Se intentará de nuevo."</string>
     <string name="iptv_setup_sync_heading">"Sincronización de configuración"</string>
-    <string name="iptv_setup_sync_keep_question">"¿Mantener tu configuración de Live TV en todos tus dispositivos?"</string>
+    <string name="iptv_setup_sync_keep_question">"¿Mantener tu configuración de Nuvio en todos tus dispositivos?"</string>
     <string name="iptv_setup_sync_save">"Guardar mi ajuste"</string>
     <string name="iptv_setup_sync_not_now">"Ahora no"</string>
-    <string name="iptv_setup_sync_saved_title">"Tienes una configuración de Live TV guardada"</string>
-    <string name="iptv_setup_sync_saved_body">"Este dispositivo también tiene su configuración. Combinar conserva las playlists y guías de ambas. Usar la guardada reemplaza lo que hay en este dispositivo."</string>
+    <string name="iptv_setup_sync_saved_title">Encontramos una configuración guardada</string>
+    <string name="iptv_setup_sync_saved_body">"Tus ajustes, playlists y guías se guardaron desde otro dispositivo o una instalación anterior. Este dispositivo también tiene su configuración. Elige qué conservar."</string>
     <string name="iptv_setup_sync_combine">"Combinar ambas"</string>
     <string name="iptv_setup_sync_use_saved">"Usar la configuración guardada"</string>
     <string name="iptv_live_notice_switched_backup">"%1$s no funciona ahora. Se cambió a %2$s de %3$s."</string>

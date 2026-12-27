@@ -317,4 +317,12 @@
     <string name="nutube_chat_send_failed">YouTube didn\'t confirm your message. This chat may limit who can write, or how often.</string>
     <string name="nutube_tab_posts">Posts</string>
     <string name="nutube_channel_verified">Verified</string>
+    <string name="nutube_settings_audio_preference">Audio Preference</string>
+    <string name="nutube_audio_pref_51">Prefer 5.1</string>
+    <string name="nutube_audio_pref_ddp">Dolby Digital Plus (DDP)</string>
+    <string name="nutube_audio_pref_dd">Dolby Digital (DD)</string>
+    <string name="nutube_audio_pref_auto_sub">Automatic lets the player pick the default audio track.</string>
+    <string name="nutube_audio_pref_51_sub">Prefers compatible 5.1 surround tracks (DDP, DD, then AAC 5.1) when available. Falls back to stereo automatically.</string>
+    <string name="nutube_audio_pref_ddp_sub">Prefers compatible Dolby Digital Plus (E-AC-3) tracks, falling back to Dolby Digital or stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Prefers compatible Dolby Digital (AC-3) tracks, falling back to Dolby Digital Plus or stereo.</string>
 </resources>

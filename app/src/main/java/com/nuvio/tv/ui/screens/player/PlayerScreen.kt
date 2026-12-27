@@ -1159,7 +1159,7 @@ fun PlayerScreen(
         val fallbackSubtitleLiftPx = with(LocalDensity.current) { SUBTITLE_CONTROLS_LIFT.toPx() }
         val playerSurfaceModifier = Modifier
             .align(Alignment.TopEnd)
-            .padding(end = postPlayRecommendationPlayerPadding, top = postPlayRecommendationPlayerPadding)
+            .padding(end = postPlayRecommendationPlayerPadding + com.nuvio.tv.youtube.nuTubeSideRoom(uiState), top = postPlayRecommendationPlayerPadding)
             .fillMaxWidth(postPlayRecommendationPlayerWidth)
             // A phone is wider than 16:9: a 16:9 box as wide as its screen lost the picture's top and bottom.
             .then(if (phoneDevice && !uprightNow && postPlayRecommendationPlayerWidth >= 0.999f) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))
@@ -1378,8 +1378,8 @@ fun PlayerScreen(
             title = uiState.title,
             logo = uiState.logo,
             episodeTitle = uiState.currentEpisodeTitle,
-            season = uiState.currentSeason,
-            episode = uiState.currentEpisode,
+            season = uiState.shownEpisode.first,
+            episode = uiState.shownEpisode.second,
             year = uiState.releaseYear,
             type = uiState.contentType,
             description = uiState.description,

@@ -421,7 +421,6 @@
     <string name="setup_sync_title">Sąrankos sinchronizavimas</string>
     <string name="setup_sync_working">Sąranka perkeliama į šį įrenginį…</string>
     <string name="setup_sync_background">Tęsti, kol sinchronizuojama</string>
-    <string name="setup_sync_done">Jūsų sąranka jau čia</string>
     <string name="setup_sync_not_done">Sąranka dar nesinchronizuota</string>
     <string name="setup_sync_not_done_body">Nepavyko patvirtinti, kad sąranka pasiekė šį įrenginį. Patikrinkite įrenginio internetą ir bandykite dar kartą.</string>
     <string name="setup_sync_retry">Bandyti dar kartą</string>

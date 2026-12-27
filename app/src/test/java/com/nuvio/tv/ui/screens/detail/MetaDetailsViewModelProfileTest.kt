@@ -8,6 +8,8 @@ import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.BackgroundTrailerController
 import com.nuvio.tv.core.player.TrailerPlayerPool
+import com.nuvio.tv.core.tmdb.EpisodeOrderService
+import com.nuvio.tv.data.local.EpisodeOrderStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
@@ -23,6 +25,8 @@ import com.nuvio.tv.data.simkl.SimklAuthState
 import com.nuvio.tv.data.simkl.SimklSyncRepository
 import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.EpisodeOrder
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.PosterShape
@@ -33,6 +37,7 @@ import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.profileManagerMock
 import com.nuvio.tv.testWatchProgress
+import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -217,6 +222,35 @@ class MetaDetailsViewModelProfileTest {
             assertEquals(ProfileScoped(1, empty), positions.last())
         }
 
+    @Test
+    fun `choosing a playback order lists the page's episodes in it at once, and back again`() =
+        runTest(mainDispatcherRule.dispatcher) {
+            activeProfileIds.value = 3; ready.value = true
+            episodeCount = 3
+            val viewModel = viewModel("series", WatchedSeriesStateHolder(factory, profileManager, mainDispatcherRule.dispatcher))
+            advanceUntilIdle()
+            assertEquals(listOf(1, 2, 3), viewModel.state().episodesForSeason.map { it.episode })
+
+            val order = EpisodeOrder("dvd", mapOf((1 to 2) to (1 to 1), (1 to 1) to (2 to 1), (1 to 3) to (2 to 2)))
+            EpisodeOrders.set(mapOf(contentId to order))
+            advanceUntilIdle()
+            // The first is watched, so the next one is the last of the order's second season.
+            assertEquals(listOf(1, 2), viewModel.state().seasons)
+            assertEquals(2, viewModel.state().selectedSeason)
+            assertEquals(listOf(1, 3), viewModel.state().episodesForSeason.map { it.episode })
+            assertEquals("$contentId:1:3", viewModel.state().nextToWatch?.nextVideoId)
+            // The way back is there although TMDB gave nothing.
+            assertEquals(PlaybackOrders(listOf(order), "dvd"), viewModel.state().playbackOrders)
+
+            EpisodeOrders.set(emptyMap())
+            advanceUntilIdle()
+            assertEquals(listOf(1, 2, 3), viewModel.state().episodesForSeason.map { it.episode })
+            assertEquals(null, viewModel.state().playbackOrders.chosenId)
+            viewModel.viewModelScope.cancel()
+        }
+
+    private var episodeCount = 1
+
     private fun <T> TestScope.record(source: Flow<T>): List<T> {
         val seen = mutableListOf<T>()
         backgroundScope.launch { source.collect { seen += it } }
@@ -229,18 +263,21 @@ class MetaDetailsViewModelProfileTest {
     fun restoreDispatchers() {
         if (ioOnTestDispatcher) unmockkStatic(Dispatchers::class)
         ioOnTestDispatcher = false
+        EpisodeOrders.set(emptyMap())
     }
 
     private fun viewModel(itemType: String, holder: WatchedSeriesStateHolder): MetaDetailsViewModel {
         val series = itemType == "series"
-        val episode = Video(
-            "$contentId:1:1", "Episode 1", "2020-01-01T00:00:00.000Z", null,
-            season = if (series) 1 else null, episode = if (series) 1 else null, overview = null
-        )
+        val episodes = (1..episodeCount).map {
+            Video(
+                "$contentId:1:$it", "Episode $it", "2020-01-01T00:00:00.000Z", null,
+                season = if (series) 1 else null, episode = if (series) it else null, overview = null
+            )
+        }
         val meta = Meta(
             contentId, if (series) ContentType.SERIES else ContentType.fromString(itemType), itemType, "Show", null,
             PosterShape.POSTER, null, null, null, null, imdbRating = null, genres = emptyList(), runtime = null,
-            director = emptyList(), cast = emptyList(), videos = listOf(episode), country = null, awards = null,
+            director = emptyList(), cast = emptyList(), videos = episodes, country = null, awards = null,
             language = null, links = emptyList()
         )
         return MetaDetailsViewModel(
@@ -262,7 +299,10 @@ class MetaDetailsViewModelProfileTest {
                 every { showUnairedNextUp } returns MutableStateFlow(false)
                 every { nextUpFromFurthestEpisode } returns MutableStateFlow(false)
             },
-            mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), profileManager,
+            mockk(relaxed = true), mockk(relaxed = true),
+            mockk<EpisodeOrderStore>(relaxed = true) { every { enabled } returns MutableStateFlow(true) },
+            mockk<EpisodeOrderService>(relaxed = true) { coEvery { ordersFor(any()) } returns null },
+            mockk(relaxed = true), profileManager,
             mockk<MetaDetailsSessionState>(relaxed = true) { every { getNextToWatch(any(), any(), any(), any()) } returns null },
             holder, mockk(relaxed = true),
             mockk<SimklSyncRepository>(relaxed = true) { every { state } returns MutableStateFlow(SimklSyncState()) },

@@ -46,11 +46,11 @@
     <string name="iptv_status_sync_too_big">"Je live-tv-instellingen zijn te groot om in de cloud op te slaan."</string>
     <string name="iptv_status_sync_unreachable">"Synchronisatie niet bereikbaar. Wordt opnieuw geprobeerd."</string>
     <string name="iptv_setup_sync_heading">"Instellingen synchroniseren"</string>
-    <string name="iptv_setup_sync_keep_question">"Je Live TV-instellingen op al je apparaten bewaren?"</string>
+    <string name="iptv_setup_sync_keep_question">"Je Nuvio-instellingen op al je apparaten bewaren?"</string>
     <string name="iptv_setup_sync_save">"Bewaar mijn instellingen"</string>
     <string name="iptv_setup_sync_not_now">"Niet nu"</string>
-    <string name="iptv_setup_sync_saved_title">"Je hebt opgeslagen Live TV-instellingen"</string>
-    <string name="iptv_setup_sync_saved_body">"Dit apparaat heeft ook zijn eigen instellingen. Combineren behoudt de afspeellijsten en gidsen van beide. De opgeslagen instellingen gebruiken vervangt wat er op dit apparaat staat."</string>
+    <string name="iptv_setup_sync_saved_title">Opgeslagen instellingen gevonden</string>
+    <string name="iptv_setup_sync_saved_body">"Je instellingen, afspeellijsten en gidsen zijn opgeslagen vanaf een ander apparaat of een eerdere installatie. Dit apparaat heeft ook zijn eigen instellingen. Kies wat je wilt houden."</string>
     <string name="iptv_setup_sync_combine">"Beide combineren"</string>
     <string name="iptv_setup_sync_use_saved">"Opgeslagen instellingen gebruiken"</string>
     <string name="iptv_live_notice_switched_backup">%1$s werkt op dit moment niet. Overgeschakeld naar %2$s vanaf %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">\"%1$s\" zoeken in Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Die zender staat niet meer in deze groep, dus hij kan niet worden verplaatst.</string>
     <string name="iptv_live_notice_not_restarted">Live TV is gesloten terwijl %1$s de vorige keer werd gestart, dus het is niet opnieuw gestart. Kies het om het opnieuw te proberen.</string>
-    <string name="iptv_setup_sync_keep_body">"Je playlists (met inloggegevens), gidsen, favorieten, keuzes voor Sport en Kalender en live-tv-instellingen worden opgeslagen, zodat elke tv waarop je je aanmeldt dezelfde configuratie heeft. Een telefoon houdt zijn eigen uiterlijk. Je kunt wijzigen wat erbij zit, of het uitzetten, in Instellingen → Live-tv → Configuratie synchroniseren."</string>
 </resources>

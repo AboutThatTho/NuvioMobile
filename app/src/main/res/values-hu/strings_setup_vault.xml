@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Minden eszközödön ugyanolyannak tartja a Nuvio beállításait. Mentés előtt titkosítja őket, és csak a Nuvio-fiókod tudja megnyitni.</string>
+    <string name="setup_sync_use_saved_note">Lecseréli azt, ami ezen az eszközön van.</string>
+    <string name="setup_sync_combine_note">Egyesíti a kettőt. Eltérésnél a mentett érvényes.</string>
+    <string name="setup_sync_later_note">Semmi sem változik. Később a Beállításokban bekapcsolható.</string>
+    <string name="setup_sync_on_note">Menti a beállításokat, kedvenceket, listákat és belépéseket.</string>
     <string name="setup_vault_needs_nuvio">Először jelentkezz be a Nuvióba. Ez alapján találjuk meg a mentett beállításaidat.</string>
     <string name="setup_vault_join_title">Eszköz jóváhagyása</string>
     <string name="setup_vault_join_body">Nyisd meg az alkalmazás legújabb verzióját egy már szinkronizáló eszközön, és ez magától csatlakozik.</string>

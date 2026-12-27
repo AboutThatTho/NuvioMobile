@@ -100,6 +100,8 @@ import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.components.PlayManualOverrideDialog
 import com.nuvio.tv.ui.components.SynopsisOverlay
 import kotlinx.coroutines.Job
@@ -135,6 +137,8 @@ internal fun MetaDetailsContent(
     blurUnwatchedEpisodes: Boolean,
     seasonPostersEnabled: Boolean,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings,
+    playbackOrders: PlaybackOrders,
+    onPlaybackOrder: (com.nuvio.tv.domain.model.EpisodeOrder?) -> Unit,
     onEpisodeShuffleChange: (com.nuvio.tv.domain.model.EpisodeShuffleSettings) -> Unit,
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle,
     showFullReleaseDate: Boolean,
@@ -330,7 +334,7 @@ internal fun MetaDetailsContent(
     val entryFocusEpisode = remember(entryEpisodeFocus, meta.videos) {
         entryEpisodeFocus?.resolveEpisode(meta.videos)
     }
-    val entryFocusSeason = entryFocusEpisode?.season
+    val entryFocusSeason = entryFocusEpisode?.listSeason
         ?.takeIf { isSeries && it in seasons }
     val awaitingEntryEpisodeFocus = entryEpisodeFocusPending && entryFocusSeason != null
     var showHeroPlayOptionsDialog by rememberSaveable(meta.id) { mutableStateOf(false) }
@@ -726,7 +730,7 @@ internal fun MetaDetailsContent(
     LaunchedEffect(pendingSeasonEdgeFocus, selectedSeason, episodesForSeason) {
         val (targetSeason, direction) = pendingSeasonEdgeFocus ?: return@LaunchedEffect
         if (selectedSeason != targetSeason) return@LaunchedEffect
-        if (episodesForSeason.none { it.season == targetSeason }) return@LaunchedEffect
+        if (episodesForSeason.none { it.listSeason == targetSeason }) return@LaunchedEffect
         val distinctEpisodes = episodesForSeason.distinctBy { it.id }
         val target = if (direction > 0) distinctEpisodes.firstOrNull() else distinctEpisodes.lastOrNull()
         pendingSeasonEdgeFocus = null
@@ -754,7 +758,7 @@ internal fun MetaDetailsContent(
         val episodeId = pendingRestoreEpisodeId ?: return@LaunchedEffect
         val targetSeason = meta.videos
             .firstOrNull { it.id == episodeId }
-            ?.season
+            ?.listSeason
             ?.takeIf { it in seasons }
             ?: return@LaunchedEffect
         if (targetSeason != selectedSeason) {
@@ -807,10 +811,10 @@ internal fun MetaDetailsContent(
                     // Otherwise fall through with the same snapshot as a fallback restore.
                     applyReturnFocusStep(
                         resolveReturnFocusStep(
-                            playedSeason = targetEpisode.season,
-                            playedEpisode = targetEpisode.episode,
+                            playedSeason = targetEpisode.listSeason,
+                            playedEpisode = targetEpisode.listEpisode,
                             selectedSeason = selectedSeason,
-                            nextSeason = nextToWatch?.nextSeason,
+                            nextSeason = nextToWatch?.listSeason(meta),
                             availableSeasons = seasons,
                             allVideos = meta.videos,
                             requestedEpisodeId = targetEpisode.id,
@@ -844,10 +848,10 @@ internal fun MetaDetailsContent(
 
         applyReturnFocusStep(
             resolveReturnFocusStep(
-                playedSeason = targetEpisode.season,
-                playedEpisode = targetEpisode.episode,
+                playedSeason = targetEpisode.listSeason,
+                playedEpisode = targetEpisode.listEpisode,
                 selectedSeason = selectedSeason,
-                nextSeason = nextToWatch?.nextSeason,
+                nextSeason = nextToWatch?.listSeason(meta),
                 availableSeasons = seasons,
                 allVideos = meta.videos,
                 requestedEpisodeId = targetEpisode.id,
@@ -1043,8 +1047,8 @@ internal fun MetaDetailsContent(
     }
     var activePeopleTab by rememberSaveable(meta.id) { mutableStateOf(initialPeopleTab) }
     var seasonOptionsDialogSeason by remember { mutableStateOf<Int?>(null) }
-    val seasonPosterStyle = remember(seasonPostersEnabled, meta, seasons) {
-        if (!seasonPostersEnabled) {
+    val seasonPosterStyle = remember(seasonPostersEnabled, meta, seasons, playbackOrders.chosenId) {
+        if (!seasonPostersEnabled || playbackOrders.chosenId != null) { // The posters are the original seasons'.
             null
         } else {
             resolveSeasonPosters(meta, seasons)?.let { posters ->
@@ -1633,6 +1637,8 @@ internal fun MetaDetailsContent(
                             }
                         },
                         episodeShuffle = episodeShuffle,
+                        playbackOrders = playbackOrders,
+                        onPlaybackOrder = onPlaybackOrder,
                         hideLogoDuringTrailer = hideLogoDuringTrailer,
                         isTrailerPlaying = isTrailerPlaying,
                         playButtonFocusRequester = heroPlayButtonFocusRequester,

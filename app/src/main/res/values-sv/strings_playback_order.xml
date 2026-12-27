@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Uppspelningsordning"</string>
+    <string name="playback_order_short">"Ordning"</string>
+    <string name="playback_order_setting_sub">"Se en serie i en annan avsnittsordning, till exempel enligt dvd eller berättelsen. Välj den med knappen Uppspelningsordning på seriens sida, när det finns fler än en."</string>
+    <string name="playback_order_original">"Ursprunglig ordning"</string>
+    <string name="playback_order_air_date">"Ursprungligt sändningsdatum"</string>
+    <string name="playback_order_absolute">"Absolut ordning"</string>
+    <string name="playback_order_dvd">"Dvd-ordning"</string>
+    <string name="playback_order_digital">"Digital ordning"</string>
+    <string name="playback_order_story">"Berättelsens ordning"</string>
+    <string name="playback_order_production">"Produktionsordning"</string>
+    <string name="playback_order_tv">"Tv-ordning"</string>
+    <string name="playback_order_original_note">"Seriens vanliga säsonger"</string>
+    <string name="playback_order_air_date_note">"Som de först sändes"</string>
+    <string name="playback_order_absolute_note">"En enda lång lista, utan säsonger"</string>
+    <string name="playback_order_dvd_note">"Som på dvd-skivorna"</string>
+    <string name="playback_order_digital_note">"Som på streamingtjänster"</string>
+    <string name="playback_order_story_note">"Grupperade efter handling"</string>
+    <string name="playback_order_production_note">"Som de gjordes"</string>
+    <string name="playback_order_tv_note">"Som det visades på tv"</string>
+    <string name="playback_order_shuffle_note">"Avsnitt i slumpvis ordning"</string>
+</resources>

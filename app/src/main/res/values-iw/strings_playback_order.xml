@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"סדר הפעלה"</string>
+    <string name="playback_order_short">"סדר"</string>
+    <string name="playback_order_setting_sub">"צפו בסדרה בסדר פרקים אחר, כמו סדר ה-DVD או סדר הסיפור. בוחרים אותו בכפתור סדר הפעלה בדף הסדרה, כשיש לה יותר מסדר אחד."</string>
+    <string name="playback_order_original">"הסדר המקורי"</string>
+    <string name="playback_order_air_date">"תאריך השידור המקורי"</string>
+    <string name="playback_order_absolute">"סדר מוחלט"</string>
+    <string name="playback_order_dvd">"סדר DVD"</string>
+    <string name="playback_order_digital">"סדר דיגיטלי"</string>
+    <string name="playback_order_story">"סדר הסיפור"</string>
+    <string name="playback_order_production">"סדר ההפקה"</string>
+    <string name="playback_order_tv">"סדר הטלוויזיה"</string>
+    <string name="playback_order_original_note">"העונות הרגילות של הסדרה"</string>
+    <string name="playback_order_air_date_note">"כפי ששודרו לראשונה"</string>
+    <string name="playback_order_absolute_note">"רשימה אחת ארוכה, בלי עונות"</string>
+    <string name="playback_order_dvd_note">"כמו בתקליטורי ה-DVD"</string>
+    <string name="playback_order_digital_note">"כמו בשירותי הסטרימינג"</string>
+    <string name="playback_order_story_note">"מקובצים לפי קו עלילה"</string>
+    <string name="playback_order_production_note">"לפי סדר הפקת הפרקים"</string>
+    <string name="playback_order_tv_note">"כפי ששודר בטלוויזיה"</string>
+    <string name="playback_order_shuffle_note">"פרקים בסדר אקראי"</string>
+</resources>

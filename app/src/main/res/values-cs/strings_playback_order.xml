@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Pořadí přehrávání"</string>
+    <string name="playback_order_short">"Pořadí"</string>
+    <string name="playback_order_setting_sub">"Sledujte seriál v jiném pořadí epizod, třeba podle DVD nebo příběhu. Vyberete ho tlačítkem Pořadí přehrávání na stránce seriálu, pokud jich má víc."</string>
+    <string name="playback_order_original">"Původní pořadí"</string>
+    <string name="playback_order_air_date">"Původní datum vysílání"</string>
+    <string name="playback_order_absolute">"Absolutní pořadí"</string>
+    <string name="playback_order_dvd">"Pořadí podle DVD"</string>
+    <string name="playback_order_digital">"Digitální pořadí"</string>
+    <string name="playback_order_story">"Pořadí podle příběhu"</string>
+    <string name="playback_order_production">"Pořadí podle výroby"</string>
+    <string name="playback_order_tv">"Televizní pořadí"</string>
+    <string name="playback_order_original_note">"Obvyklé řady seriálu"</string>
+    <string name="playback_order_air_date_note">"V pořadí prvního vysílání"</string>
+    <string name="playback_order_absolute_note">"Jeden dlouhý seznam bez řad"</string>
+    <string name="playback_order_dvd_note">"Jako na DVD"</string>
+    <string name="playback_order_digital_note">"Jako ve streamovacích službách"</string>
+    <string name="playback_order_story_note">"Seskupeno podle dějové linie"</string>
+    <string name="playback_order_production_note">"V pořadí, v jakém epizody vznikly"</string>
+    <string name="playback_order_tv_note">"Jako v televizi"</string>
+    <string name="playback_order_shuffle_note">"Epizody v náhodném pořadí"</string>
+</resources>

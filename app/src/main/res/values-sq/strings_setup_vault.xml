@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Mban konfigurimin tënd të Nuvio njësoj në të gjitha pajisjet. Enkriptohet para se të ruhet dhe vetëm llogaria jote Nuvio mund ta hapë.</string>
+    <string name="setup_sync_use_saved_note">Zëvendëson çfarë është në këtë pajisje.</string>
+    <string name="setup_sync_combine_note">I bashkon të dyja. Nëse ndryshojnë, vlen i ruajturi.</string>
+    <string name="setup_sync_later_note">Asgjë nuk ndryshon. Aktivizojeni më vonë te Cilësimet.</string>
+    <string name="setup_sync_on_note">Ruan cilësimet, të preferuarat, listat dhe hyrjet.</string>
     <string name="setup_vault_needs_nuvio">Hyr së pari në Nuvio. Kështu gjendet konfigurimi yt i ruajtur.</string>
     <string name="setup_vault_join_title">Mirato këtë pajisje</string>
     <string name="setup_vault_join_body">Hap versionin më të ri të aplikacionit në një pajisje që sinkronizohet tashmë dhe kjo bashkohet vetë.</string>

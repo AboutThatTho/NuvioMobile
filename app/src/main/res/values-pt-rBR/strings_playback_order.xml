@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Ordem de reprodução"</string>
+    <string name="playback_order_short">"Ordem"</string>
+    <string name="playback_order_setting_sub">"Assista a uma série em outra ordem de episódios, como a do DVD ou a da história. Escolha com o botão Ordem de reprodução na página da série, quando houver mais de uma."</string>
+    <string name="playback_order_original">"Ordem original"</string>
+    <string name="playback_order_air_date">"Data de exibição original"</string>
+    <string name="playback_order_absolute">"Ordem absoluta"</string>
+    <string name="playback_order_dvd">"Ordem do DVD"</string>
+    <string name="playback_order_digital">"Ordem digital"</string>
+    <string name="playback_order_story">"Ordem da história"</string>
+    <string name="playback_order_production">"Ordem de produção"</string>
+    <string name="playback_order_tv">"Ordem da TV"</string>
+    <string name="playback_order_original_note">"As temporadas normais da série"</string>
+    <string name="playback_order_air_date_note">"Como estrearam"</string>
+    <string name="playback_order_absolute_note">"Uma única lista, sem temporadas"</string>
+    <string name="playback_order_dvd_note">"Como nos DVDs"</string>
+    <string name="playback_order_digital_note">"Como nos serviços de streaming"</string>
+    <string name="playback_order_story_note">"Agrupados por trama"</string>
+    <string name="playback_order_production_note">"Como foram produzidos"</string>
+    <string name="playback_order_tv_note">"Como exibido na TV"</string>
+    <string name="playback_order_shuffle_note">"Episódios em ordem aleatória"</string>
+</resources>

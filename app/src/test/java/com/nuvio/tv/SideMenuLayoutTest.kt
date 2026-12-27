@@ -13,17 +13,23 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.LauncherMenuLogo
 import com.nuvio.tv.livetv.ui.LocalSideMenuFit
 import com.nuvio.tv.mobile.LocalPhonePages
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,7 +55,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
     }
 
     private val context get() = ApplicationProvider.getApplicationContext<Context>()
-    private val pages = listOf("Home", "Search", "Discover", "Library", "Calendar", "Live TV", "Sports", "On Demand", "Recordings", "nuTube", "Music", "Radio")
+    private var pages = listOf("Home", "Search", "Discover", "Library", "Calendar", "Live TV", "Sports", "On Demand", "Recordings", "nuTube", "Music", "Radio")
         .mapIndexed { i, name -> DrawerItem(name, name, icon = Icons.Default.Settings, sectionStart = i == 5 || i == 9) } +
         DrawerItem("Settings", "Settings", icon = Icons.Default.Settings, pinnedBottom = true)
     private val remote = object : InputModeManager {
@@ -83,6 +89,24 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
 
     @Test
     fun `every page in the open menu is in full view`() {
+        open()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    /** On a tablet, where the pages fit without being drawn smaller. */
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h800dp-land-television-xhdpi")
+    fun `the open menu has as much room after the longest name as before the icons`() {
+        assumeTrue(modern)
+        pages = pages.filter { it.label !in setOf("On Demand", "Recordings", "Radio") }
+        open()
+        TabletPill().picture(compose, "menu-$logo-$skin")
+        val item = compose.onNodeWithContentDescription("Music").getUnclippedBoundsInRoot()
+        val longest = pages.maxOf { compose.onNodeWithText(it.label, useUnmergedTree = true).getUnclippedBoundsInRoot().right }
+        assertEquals("$item, $longest", 21f, (item.right - longest).value, 2f) // The room at the item's edge, and what an icon leaves of its own
+    }
+
+    private fun open() {
         LauncherMenuLogo.setShown(context, logo)
         asTelevision()
         compose.setContent {
@@ -96,6 +120,5 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         settle()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() } // Back opens the menu
         settle()
-        compose.assertNothingCutOff { settle() }
     }
 }

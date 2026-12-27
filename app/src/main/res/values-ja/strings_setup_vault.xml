@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">すべてのデバイスで Nuvio の設定を同じに保ちます。保存前に暗号化され、開けるのはあなたの Nuvio アカウントだけです。</string>
+    <string name="setup_sync_use_saved_note">このデバイスの内容を置き換えます。</string>
+    <string name="setup_sync_combine_note">両方をまとめます。違いがあれば保存済みを優先します。</string>
+    <string name="setup_sync_later_note">何も変わりません。後で「設定」からオンにできます。</string>
+    <string name="setup_sync_on_note">設定、お気に入り、プレイリスト、ログインを保存します。</string>
     <string name="setup_vault_needs_nuvio">先に Nuvio にログインしてください。保存した設定を見つけるために使います。</string>
     <string name="setup_vault_join_title">このデバイスを承認</string>
     <string name="setup_vault_join_body">すでに同期しているデバイスで最新版のアプリを開くと、このデバイスは自動で参加します。</string>

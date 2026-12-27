@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Garde votre configuration Nuvio identique sur tous vos appareils. Elle est chiffrée avant d’être enregistrée, et seul votre compte Nuvio peut l’ouvrir.</string>
+    <string name="setup_sync_use_saved_note">Remplace ce qui est sur cet appareil.</string>
+    <string name="setup_sync_combine_note">Réunit les deux. En cas d\'écart, l\'enregistrée prime.</string>
+    <string name="setup_sync_later_note">Rien ne change. À activer plus tard dans Paramètres.</string>
+    <string name="setup_sync_on_note">Enregistre réglages, favoris, playlists et identifiants.</string>
     <string name="setup_vault_needs_nuvio">Connectez-vous d’abord à Nuvio. Cela permet de retrouver votre configuration enregistrée.</string>
     <string name="setup_vault_join_title">Approuver cet appareil</string>
     <string name="setup_vault_join_body">Ouvrez la dernière version de l’application sur un appareil déjà synchronisé et celui-ci se joindra tout seul.</string>

@@ -10,7 +10,8 @@ internal enum class PhoneAccount(val id: String) { SYNC("sync"), YOUTUBE("youtub
 /**
  * The offer the phone shows now. Once its sign-in is [started] it holds the service's own sign-in page ([link]) and the
  * [code] to enter there, or the [message] that says why that didn't work. [locked]: Setup Sync keeps the setup on our
- * own server rather than in Google Drive, and the page says so.
+ * own server rather than in Google Drive, and the page says so. [looking]: whether this account already has a saved
+ * setup isn't known yet. [found]: it has, and this TV has one too, so the page asks which to use.
  */
 internal data class PhoneAccountStep(
     val account: PhoneAccount,
@@ -18,7 +19,9 @@ internal data class PhoneAccountStep(
     val link: String? = null,
     val code: String? = null,
     val message: String? = null,
-    val locked: Boolean = false
+    val locked: Boolean = false,
+    val looking: Boolean = false,
+    val found: Boolean = false
 )
 
 /**
@@ -27,7 +30,8 @@ internal data class PhoneAccountStep(
  * recovery code. The person signs in on the service's own https page, and the TV gets the sign-in from the service.
  */
 internal object PhoneAccountBridge {
-    data class Answer(val account: PhoneAccount, val yes: Boolean)
+    /** [combine]: keep both setups, where one was [PhoneAccountStep.found]. */
+    data class Answer(val account: PhoneAccount, val yes: Boolean, val combine: Boolean = false)
 
     /** Offers are still to come: the phone page waits for them before it goes on to the TV's switches. */
     val pending = MutableStateFlow(false)
@@ -36,13 +40,13 @@ internal object PhoneAccountBridge {
     val answers: SharedFlow<Answer> = given
 
     /** The phone answered the offer [id]. False when that isn't the one on offer (a late tap). */
-    fun answer(id: String?, yes: Boolean): Boolean {
+    fun answer(id: String?, yes: Boolean, combine: Boolean = false): Boolean {
         val account = step.value?.account?.takeIf { it.id == id } ?: return false
-        return given.tryEmit(Answer(account, yes))
+        return given.tryEmit(Answer(account, yes, combine))
     }
 
     /** For the phone page's status; null when nothing is on offer. */
     fun status(): Map<String, Any?>? = step.value?.let {
-        mapOf("id" to it.account.id, "started" to it.started, "link" to it.link, "code" to it.code, "message" to it.message, "locked" to it.locked)
+        mapOf("id" to it.account.id, "started" to it.started, "link" to it.link, "code" to it.code, "message" to it.message, "locked" to it.locked, "looking" to it.looking, "found" to it.found)
     }
 }

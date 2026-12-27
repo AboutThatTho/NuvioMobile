@@ -91,6 +91,9 @@ private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(
 @Composable private fun focusBorder(focused: Boolean): BorderStroke =
     if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
+/** The side panel with a video's playlists or its description. */
+internal val PANEL_WIDTH = 520.dp
+
 /** One row in the panel's lists. */
 private class PanelEntry(
     val title: String,
@@ -156,8 +159,8 @@ fun BoxScope.YouTubePlayerPanel(
             viewModel.loadRelated()
         }
     }
-    // An upright phone: the comments rise from the bottom, as in the YouTube app.
-    if (startInComments && com.nuvio.tv.mobile.rememberIsMobileView()) {
+    // By touch: the comments rise from the bottom, as in the YouTube app, or stand beside a sideways video.
+    if (startInComments && rememberIsPhoneDevice()) {
         NuTubeCommentsSheet(viewModel, state, onClose, onSeekTo)
         return
     }
@@ -189,7 +192,7 @@ fun BoxScope.YouTubePlayerPanel(
         Modifier
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
-            .width(if (inComments) 440.dp else 520.dp)
+            .width(if (inComments) 440.dp else PANEL_WIDTH)
     }
     Box(
         panelLayout
@@ -371,8 +374,8 @@ fun BoxScope.YouTubePlayerPanel(
                         PanelMode.REPLIES -> stringResource(R.string.nutube_no_replies)
                     },
                     style = MaterialTheme.typography.bodyMedium, color = TextMuted,
-                    // In the replies the comment itself has the top.
-                    modifier = Modifier.align(if (mode == PanelMode.REPLIES) Alignment.Center else Alignment.TopStart)
+                    // In the replies the comment itself has the top, in the comments the sort bar.
+                    modifier = Modifier.align(if (inComments) Alignment.Center else Alignment.TopStart)
                 )
             }
 

@@ -81,6 +81,8 @@ import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -208,7 +210,7 @@ internal fun EpisodeOptionsOverlay(
     }
     val episodeLabel = when {
         episode.season != null && episode.episode != null -> {
-            stringResource(R.string.season_episode_format, episode.season, episode.episode)
+            stringResource(R.string.season_episode_format, episode.listSeason ?: episode.season, episode.listEpisode ?: episode.episode)
         }
         episode.episode != null -> {
             "${stringResource(R.string.episodes_episode)} ${episode.episode}"

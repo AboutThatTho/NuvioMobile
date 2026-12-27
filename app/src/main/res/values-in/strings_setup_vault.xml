@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Menjaga penyiapan Nuvio tetap sama di semua perangkat Anda. Penyiapan dienkripsi sebelum disimpan, dan hanya akun Nuvio Anda yang dapat membukanya.</string>
+    <string name="setup_sync_use_saved_note">Menggantikan yang ada di perangkat ini.</string>
+    <string name="setup_sync_combine_note">Menggabungkan keduanya. Jika berbeda, yang tersimpan dipakai.</string>
+    <string name="setup_sync_later_note">Tidak ada yang berubah. Nyalakan nanti di Pengaturan.</string>
+    <string name="setup_sync_on_note">Menyimpan pengaturan, favorit, playlist, dan login.</string>
     <string name="setup_vault_needs_nuvio">Masuk ke Nuvio dulu. Dengan itu penyiapan tersimpan Anda ditemukan.</string>
     <string name="setup_vault_join_title">Setujui Perangkat Ini</string>
     <string name="setup_vault_join_body">Buka versi terbaru aplikasi di perangkat yang sudah disinkronkan, dan perangkat ini akan bergabung sendiri.</string>

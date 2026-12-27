@@ -46,11 +46,11 @@
     <string name="iptv_status_sync_too_big">"A Live TV-beállításaid túl nagyok a felhőbe mentéshez."</string>
     <string name="iptv_status_sync_unreachable">"Nem sikerült elérni a szinkronizálást. Újra próbálja."</string>
     <string name="iptv_setup_sync_heading">"Beállítások szinkronizálása"</string>
-    <string name="iptv_setup_sync_keep_question">"Megtartod a Live TV beállításodat az összes eszközödön?"</string>
+    <string name="iptv_setup_sync_keep_question">"Megtartod a Nuvio-beállításodat az összes eszközödön?"</string>
     <string name="iptv_setup_sync_save">"Beállításom mentése"</string>
     <string name="iptv_setup_sync_not_now">"Most nem"</string>
-    <string name="iptv_setup_sync_saved_title">"Van egy mentett Live TV beállításod"</string>
-    <string name="iptv_setup_sync_saved_body">"Ennek az eszköznek is van saját beállítása. Az Egyesítés megtartja mindkettő lejátszási listáit és műsorújságjait. A Mentett beállítás használata lecseréli azt, ami ezen az eszközön van."</string>
+    <string name="iptv_setup_sync_saved_title">Találtunk egy mentett beállítást</string>
+    <string name="iptv_setup_sync_saved_body">"A beállításaid, lejátszási listáid és műsorújságjaid egy másik eszközről vagy korábbi telepítésből lettek elmentve. Ennek az eszköznek is van saját beállítása. Válaszd ki, mit tartasz meg."</string>
     <string name="iptv_setup_sync_combine">"Mindkettő egyesítése"</string>
     <string name="iptv_setup_sync_use_saved">"Mentett beállítás használata"</string>
     <string name="iptv_live_notice_switched_backup">%1$s most nem működik. Átváltva a(z) %2$s csatornára innen: %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">„%1$s” keresése a Nuvio-ban…</string>
     <string name="iptv_live_notice_not_in_group">Ez a csatorna már nincs ebben a csoportban, ezért nem mozgatható.</string>
     <string name="iptv_live_notice_not_restarted">A Live TV bezárult, miközben %1$s legutóbb indult, ezért nem indult újra. Válaszd ki az újrapróbálkozáshoz.</string>
-    <string name="iptv_setup_sync_keep_body">"A lejátszási listáid (a bejelentkezésekkel), műsorújságaid, kedvenceid, Sport- és Naptár-választásaid és a Live TV beállításai mentésre kerülnek, így minden TV, ahol bejelentkezel, ugyanúgy lesz beállítva. A telefon megtartja a saját kinézetét. Bármikor módosíthatod vagy kikapcsolhatod: Beállítások → Live TV → Beállítások szinkronizálása."</string>
 </resources>

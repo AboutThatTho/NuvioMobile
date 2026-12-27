@@ -35,6 +35,7 @@ object YouTubeSettings {
     private const val KEY_HIDE_WATCHED = "hide_watched"
     private const val KEY_HIDE_UPCOMING = "hide_upcoming"
     private const val KEY_CODEC = "codec_preference"
+    private const val KEY_AUDIO_PREFERENCE = "audio_preference"
     private const val KEY_COMPATIBILITY = "compatibility_mode"
     private const val KEY_AUTO_SUBTITLES = "auto_subtitles"
     private const val KEY_VIDEO_PREVIEWS = "video_previews"
@@ -350,6 +351,43 @@ object YouTubeSettings {
             "av1" -> listOf(av1, vp9, avc)
             else -> if (compatibilityActive(context)) listOf(avc, vp9, av1) else listOf(vp9, avc, av1)
         }
+    }
+
+    /** Preferred audio track policy for nuTube videos (surround 5.1 / Dolby Digital Plus / Dolby Digital). */
+    const val AUDIO_AUTO = "auto"
+    const val AUDIO_SURROUND_51 = "surround_51"
+    const val AUDIO_DDP = "ddp"
+    const val AUDIO_DD = "dd"
+
+    val audioPreferenceChoices = listOf(AUDIO_AUTO, AUDIO_SURROUND_51, AUDIO_DDP, AUDIO_DD)
+
+    /** Incremented when [setAudioPreference] changes so cached stereo stream lookups are refreshed. */
+    @Volatile
+    var audioPreferenceVersion: Int = 0
+        private set
+
+    fun audioPreference(context: Context): String =
+        prefs(context).getString(KEY_AUDIO_PREFERENCE, AUDIO_AUTO)?.takeIf { it in audioPreferenceChoices } ?: AUDIO_AUTO
+
+    fun setAudioPreference(context: Context, preference: String) {
+        val safe = preference.takeIf { it in audioPreferenceChoices } ?: AUDIO_AUTO
+        prefs(context).edit().putString(KEY_AUDIO_PREFERENCE, safe).apply()
+        audioPreferenceVersion++
+        runCatching { PlaybackFormats.forgetLastFormat() }
+    }
+
+    fun audioPreferenceLabel(context: Context, preference: String): String = when (preference) {
+        AUDIO_SURROUND_51 -> context.getString(R.string.nutube_audio_pref_51)
+        AUDIO_DDP -> context.getString(R.string.nutube_audio_pref_ddp)
+        AUDIO_DD -> context.getString(R.string.nutube_audio_pref_dd)
+        else -> context.getString(R.string.nutube_quality_auto)
+    }
+
+    fun audioPreferenceDescription(context: Context, preference: String): String = when (preference) {
+        AUDIO_SURROUND_51 -> context.getString(R.string.nutube_audio_pref_51_sub)
+        AUDIO_DDP -> context.getString(R.string.nutube_audio_pref_ddp_sub)
+        AUDIO_DD -> context.getString(R.string.nutube_audio_pref_dd_sub)
+        else -> context.getString(R.string.nutube_audio_pref_auto_sub)
     }
 
     /** The video height to start at; 0 lets the player choose. */

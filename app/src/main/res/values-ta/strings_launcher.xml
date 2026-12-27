@@ -415,7 +415,6 @@
     <string name="setup_sync_title">அமைவு ஒத்திசைவு</string>
     <string name="setup_sync_working">உங்கள் அமைவு இந்த சாதனத்திற்குக் கொண்டுவரப்படுகிறது…</string>
     <string name="setup_sync_background">ஒத்திசையும்போது தொடர்</string>
-    <string name="setup_sync_done">உங்கள் அமைவு வந்துவிட்டது</string>
     <string name="setup_sync_not_done">அமைவு இன்னும் ஒத்திசையவில்லை</string>
     <string name="setup_sync_not_done_body">அமைவு இந்த சாதனத்தை அடைந்ததா என உறுதிப்படுத்த முடியவில்லை. சாதனத்தின் இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="setup_sync_retry">மீண்டும் முயல்</string>

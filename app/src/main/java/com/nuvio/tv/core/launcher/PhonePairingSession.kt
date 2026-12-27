@@ -238,7 +238,7 @@ internal class PhonePairingSession(
                 json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
             session.method == Method.POST && session.uri == "/api/account" -> {
                 runCatching { session.parseBody(HashMap()) }
-                json(Response.Status.OK, mapOf("ok" to PhoneAccountBridge.answer(session.parms["id"], session.parms["yes"] == "1")))
+                json(Response.Status.OK, mapOf("ok" to PhoneAccountBridge.answer(session.parms["id"], session.parms["yes"] == "1", session.parms["combine"] == "1")))
             }
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }

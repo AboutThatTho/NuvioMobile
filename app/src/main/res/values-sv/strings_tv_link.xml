@@ -17,4 +17,6 @@
     <string name="tv_link_right">Höger</string>
     <string name="tv_link_rewind">Spola tillbaka</string>
     <string name="tv_link_forward">Spola framåt</string>
+    <string name="tv_link_found_title">%1$s är i närheten</string>
+    <string name="tv_link_found_text">Spela på den härifrån, eller använd den här telefonen som fjärrkontroll.</string>
 </resources>

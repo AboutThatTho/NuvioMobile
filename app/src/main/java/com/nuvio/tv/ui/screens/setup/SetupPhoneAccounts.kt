@@ -15,13 +15,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.launcher.PhoneAccountBridge
 import com.nuvio.tv.core.launcher.PhoneAccountStep
+import com.nuvio.tv.livetv.sync.CloudChoice
+import com.nuvio.tv.livetv.sync.CloudPrompt
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
+import com.nuvio.tv.livetv.sync.SavedSetup
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 
 /**
  * Once [ready] (the Nuvio sign-in is done or skipped), offers [accounts] on the setup's phone page, one after the other, without anything on the TV: the phone says yes or
  * no ([PhoneAccountBridge]) and opens the service's own sign-in page, while the TV waits for the service's answer.
- * [onSync] gets the answer about Setup Sync: true once it's connected, or with our own server as soon as the phone says yes. Calls [onFinished] after the last one.
+ * [onSync] gets whether Setup Sync is on: true once it's connected, or with our own server as soon as the phone says yes. Calls [onFinished] after the last one.
  */
 @Composable
 internal fun SetupPhoneAccounts(
@@ -44,6 +49,8 @@ internal fun SetupPhoneAccounts(
     val finish by rememberUpdatedState(onFinished)
     val account = offered.getOrNull(position)
     LaunchedEffect(account) { if (account == null) finish() }
+    // Asked early, as a "not signed in" takes a moment to be sure of.
+    if (PhoneAccount.YOUTUBE in offered) hiltViewModel<YouTubeAccountViewModel>().let { LaunchedEffect(it) { it.refresh() } }
     key(account) {
         when (account) {
             PhoneAccount.SYNC -> if (sync != null) SyncOffer(sync) { on -> onSync(on); position++ }
@@ -56,16 +63,7 @@ internal fun SetupPhoneAccounts(
 @Composable
 private fun SyncOffer(sync: LiveTvCloudSync, onNext: (Boolean) -> Unit) {
     val connection by sync.connection.collectAsStateWithLifecycle()
-    if (sync.vault != null) {
-        // Our own server has no page to open on the phone: a yes is all it takes. How it went, letting this TV in and the
-        // recovery code are for the TV alone (SetupSyncPage), as this page isn't private.
-        var yes by remember { mutableStateOf(false) }
-        AccountOffer(
-            account = PhoneAccount.SYNC, connected = yes || connection.connected, link = null, code = null, message = null, locked = true,
-            onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext, codeFirst = false
-        )
-        return
-    }
+    if (sync.vault != null) return SavedSetupOffer(sync, connection.connected, onNext)
     AccountOffer(
         account = PhoneAccount.SYNC,
         connected = connection.connected,
@@ -78,14 +76,45 @@ private fun SyncOffer(sync: LiveTvCloudSync, onNext: (Boolean) -> Unit) {
     )
 }
 
-/** nuTube and Music share this sign-in (YouTubeAccountScopes). */
+/**
+ * With our own server. An account that already has a saved setup syncs here too, unasked: the phone only shows a question
+ * when this TV has a setup as well. Anyone else says yes or no. Letting this TV in and the recovery code are for the TV
+ * alone (SetupSyncPage), as the phone's page isn't private.
+ */
+@Composable
+internal fun SavedSetupOffer(sync: LiveTvCloudSync, connected: Boolean, onNext: (Boolean) -> Unit) {
+    LaunchedEffect(Unit) { sync.lookForSaved() }
+    val saved by sync.saved.collectAsStateWithLifecycle()
+    val state by sync.state.collectAsStateWithLifecycle()
+    var yes by remember { mutableStateOf(false) }
+    if (yes || (!connected && saved == SavedSetup.NONE)) return AccountOffer(
+        account = PhoneAccount.SYNC, connected = yes, link = null, code = null, message = null, locked = true,
+        onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext, codeFirst = false
+    )
+    val next by rememberUpdatedState(onNext)
+    val found = state.prompt == CloudPrompt.Choose
+    LaunchedEffect(found, connected, state.checked) {
+        PhoneAccountBridge.step.value = PhoneAccountStep(PhoneAccount.SYNC, locked = true, looking = !found, found = found)
+        if (found) {
+            val answer = PhoneAccountBridge.answers.first { it.account == PhoneAccount.SYNC }
+            sync.answerChoose(if (!answer.yes) CloudChoice.Later else if (answer.combine) CloudChoice.Combine else CloudChoice.UseSaved)
+            next(answer.yes)
+        } else if (connected) {
+            // Restored by itself. Taking long: the rest of the setup doesn't wait for it.
+            if (!state.checked) delay(RESTORE_WAIT_MS)
+            next(true)
+        }
+    }
+}
+
+/** nuTube and Music share this sign-in (YouTubeAccountScopes). Moves on once it's approved: the TV reads the account meanwhile. */
 @Composable
 private fun YouTubeOffer(viewModel: YouTubeAccountViewModel = hiltViewModel(), onNext: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { viewModel.refresh() }
+    if (!state.checked) return // Already signed in: nothing to show
     AccountOffer(
         account = PhoneAccount.YOUTUBE,
-        connected = state.signedIn,
+        connected = state.signedIn || state.approved,
         link = state.activateLink,
         code = state.code,
         message = state.error,
@@ -139,3 +168,5 @@ internal fun AccountOffer(
     val waiting by rememberUpdatedState(started && !connected)
     DisposableEffect(Unit) { onDispose { if (waiting) cancel() } }
 }
+
+private const val RESTORE_WAIT_MS = 15_000L

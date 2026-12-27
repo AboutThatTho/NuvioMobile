@@ -17,4 +17,6 @@
     <string name="tv_link_right">Kanan</string>
     <string name="tv_link_rewind">Putar Mundur</string>
     <string name="tv_link_forward">Maju Cepat</string>
+    <string name="tv_link_found_title">%1$s ada di dekat Anda</string>
+    <string name="tv_link_found_text">Putar di sana dari sini, atau gunakan ponsel ini sebagai remotenya.</string>
 </resources>

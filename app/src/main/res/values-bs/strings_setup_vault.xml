@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Održava Vaše Nuvio postavke istim na svim uređajima. Šifriraju se prije spremanja i može ih otvoriti samo Vaš Nuvio račun.</string>
+    <string name="setup_sync_use_saved_note">Zamjenjuje ono što je na ovom uređaju.</string>
+    <string name="setup_sync_combine_note">Spaja oba. Ako se razlikuju, važi spremljeno.</string>
+    <string name="setup_sync_later_note">Ništa se ne mijenja. Uključite kasnije u Postavkama.</string>
+    <string name="setup_sync_on_note">Sprema postavke, omiljeno, liste i prijave.</string>
     <string name="setup_vault_needs_nuvio">Prvo se prijavite u Nuvio. Tako se pronalaze Vaše sačuvane postavke.</string>
     <string name="setup_vault_join_title">Odobri ovaj uređaj</string>
     <string name="setup_vault_join_body">Otvorite najnoviju verziju aplikacije na uređaju koji se već sinhronizira i ovaj će se sam pridružiti.</string>

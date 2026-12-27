@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.FormatListNumbered
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -50,6 +51,7 @@ import com.nuvio.tv.livetv.calendar.rememberCalendarBell
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.discover.DiscoverRateRow
+import com.nuvio.tv.ui.screens.detail.PlaybackOrders
 import com.nuvio.tv.ui.screens.detail.SourceLine
 import com.nuvio.tv.ui.screens.detail.SourceLineRow
 import com.nuvio.tv.ui.screens.detail.formatRating
@@ -141,7 +143,8 @@ internal fun mobileActions(
     inLibrary: Boolean, onLibrary: () -> Unit, onLibraryLongPress: () -> Unit,
     canWatch: Boolean, watched: Boolean, watchedPending: Boolean, onWatched: () -> Unit,
     tracker: TrackingRatingState, onRate: () -> Unit,
-    onTrailer: (() -> Unit)?, onDownload: (() -> Unit)?, onShuffle: (() -> Unit)?, shuffling: Boolean, onSources: (() -> Unit)? = null,
+    onTrailer: (() -> Unit)?, onDownload: (() -> Unit)?, onShuffle: (() -> Unit)?, shuffling: Boolean,
+    orders: PlaybackOrders = PlaybackOrders(), onSources: (() -> Unit)? = null,
 ): List<MobileAction> = buildList {
     add(
         MobileAction(
@@ -164,7 +167,9 @@ internal fun mobileActions(
     onTrailer?.let { add(MobileAction(rememberRawSvgPainter(R.raw.trailer_play_button), stringResource(R.string.hero_play_trailer), stringResource(R.string.detail_tab_trailer), onClick = it)) }
     onDownload?.let { add(MobileAction(icon(Icons.Default.GetApp), stringResource(R.string.home_action_download_movie), stringResource(R.string.iptv_od_download), onClick = it)) }
     if (rememberTvNearby()) add(MobileAction(icon(Icons.Default.Tv), stringResource(R.string.tv_link_play_on_tv), on = rememberTvConnected(), onClick = PhoneTvPages::open))
-    onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }
+    if (onShuffle != null && orders.orders.isNotEmpty()) add(
+        MobileAction(icon(Icons.Default.FormatListNumbered), stringResource(R.string.playback_order_title), stringResource(R.string.playback_order_short), on = shuffling || orders.chosenId != null, onClick = onShuffle)
+    ) else onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }
     rememberCalendarBell(meta)?.let { bell ->
         add(MobileAction(icon(if (bell.on) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone), stringResource(if (bell.on) R.string.iptv_calendar_menu_bell_off else R.string.detail_ring_bell_long), on = bell.on, onClick = bell.toggle))
     }

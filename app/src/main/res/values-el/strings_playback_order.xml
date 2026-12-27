@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Σειρά αναπαραγωγής"</string>
+    <string name="playback_order_short">"Σειρά"</string>
+    <string name="playback_order_setting_sub">"Δείτε μια σειρά με άλλη σειρά επεισοδίων, όπως του DVD ή της ιστορίας. Επιλέξτε την με το κουμπί Σειρά αναπαραγωγής στη σελίδα της σειράς, όταν υπάρχουν πάνω από μία."</string>
+    <string name="playback_order_original">"Αρχική σειρά"</string>
+    <string name="playback_order_air_date">"Ημερομηνία πρώτης προβολής"</string>
+    <string name="playback_order_absolute">"Απόλυτη σειρά"</string>
+    <string name="playback_order_dvd">"Σειρά DVD"</string>
+    <string name="playback_order_digital">"Ψηφιακή σειρά"</string>
+    <string name="playback_order_story">"Σειρά ιστορίας"</string>
+    <string name="playback_order_production">"Σειρά παραγωγής"</string>
+    <string name="playback_order_tv">"Τηλεοπτική σειρά"</string>
+    <string name="playback_order_original_note">"Οι συνηθισμένες σεζόν της σειράς"</string>
+    <string name="playback_order_air_date_note">"Όπως πρωτοπροβλήθηκαν"</string>
+    <string name="playback_order_absolute_note">"Μία μεγάλη λίστα, χωρίς σεζόν"</string>
+    <string name="playback_order_dvd_note">"Όπως στα DVD"</string>
+    <string name="playback_order_digital_note">"Όπως στις υπηρεσίες streaming"</string>
+    <string name="playback_order_story_note">"Ομαδοποιημένα ανά πλοκή"</string>
+    <string name="playback_order_production_note">"Με τη σειρά που γυρίστηκαν"</string>
+    <string name="playback_order_tv_note">"Όπως προβλήθηκε στην τηλεόραση"</string>
+    <string name="playback_order_shuffle_note">"Επεισόδια σε τυχαία σειρά"</string>
+</resources>

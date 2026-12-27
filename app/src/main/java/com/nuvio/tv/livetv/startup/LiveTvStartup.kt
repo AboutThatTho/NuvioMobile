@@ -3,7 +3,9 @@ package com.nuvio.tv.livetv.startup
 import android.content.Context
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.PlaybackMemory
+import com.nuvio.tv.livetv.ondemand.OnDemandRepository
 import com.nuvio.tv.livetv.ui.GuideStationCache
 import com.nuvio.tv.livetv.ui.GuideStations
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
@@ -92,6 +94,19 @@ object LiveTvPreload {
                     repository.status.value.let { it.loadedOnce && !it.loading }
             }
         }
+    }
+
+    /** The first-run setup is open: Home, which starts the movies and series and waits its turn for the guide, comes only after it. */
+    suspend fun startInSetup(context: Context) {
+        val entry = EntryPointAccessors.fromApplication(context.applicationContext, LiveTvStartupEntryPoint::class.java)
+        startInSetup(entry.liveTvPreferences(), entry.liveTvRepository(), entry.onDemandRepository())
+    }
+
+    internal suspend fun startInSetup(prefs: LiveTvPreferences, live: LiveTvRepository, onDemand: OnDemandRepository) {
+        // From now on a restored login's movies and series are imported as it arrives.
+        onDemand.start()
+        // Playlists already here: the setup's last steps restarted the app in the middle of loading them. Go on at once.
+        if (prefs.playlists.first().any { it.liveEnabled }) live.ensureLoaded()
     }
 
     internal fun canPrepareGuideStations(): Boolean =

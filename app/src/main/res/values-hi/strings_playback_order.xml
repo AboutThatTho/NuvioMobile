@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"चलाने का क्रम"</string>
+    <string name="playback_order_short">"क्रम"</string>
+    <string name="playback_order_setting_sub">"किसी शो को एपिसोड के अलग क्रम में देखें, जैसे DVD या कहानी का क्रम। शो के एक से ज़्यादा क्रम होने पर उसके पेज पर चलाने का क्रम बटन से चुनें।"</string>
+    <string name="playback_order_original">"मूल क्रम"</string>
+    <string name="playback_order_air_date">"मूल प्रसारण तिथि"</string>
+    <string name="playback_order_absolute">"निरपेक्ष क्रम"</string>
+    <string name="playback_order_dvd">"DVD क्रम"</string>
+    <string name="playback_order_digital">"डिजिटल क्रम"</string>
+    <string name="playback_order_story">"कहानी का क्रम"</string>
+    <string name="playback_order_production">"निर्माण क्रम"</string>
+    <string name="playback_order_tv">"टीवी क्रम"</string>
+    <string name="playback_order_original_note">"शो के सामान्य सीज़न"</string>
+    <string name="playback_order_air_date_note">"जैसे पहली बार प्रसारित हुए"</string>
+    <string name="playback_order_absolute_note">"एक लंबी सूची, बिना सीज़न के"</string>
+    <string name="playback_order_dvd_note">"जैसे DVD पर हैं"</string>
+    <string name="playback_order_digital_note">"जैसे स्ट्रीमिंग सेवाओं पर हैं"</string>
+    <string name="playback_order_story_note">"कहानी के हिसाब से समूहों में"</string>
+    <string name="playback_order_production_note">"जिस क्रम में एपिसोड बने"</string>
+    <string name="playback_order_tv_note">"जैसे टीवी पर दिखाया गया"</string>
+    <string name="playback_order_shuffle_note">"एपिसोड बेतरतीब क्रम में"</string>
+</resources>

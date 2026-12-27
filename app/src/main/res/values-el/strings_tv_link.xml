@@ -17,4 +17,6 @@
     <string name="tv_link_right">Δεξιά</string>
     <string name="tv_link_rewind">Γρήγορα πίσω</string>
     <string name="tv_link_forward">Γρήγορα εμπρός</string>
+    <string name="tv_link_found_title">%1$s είναι κοντά</string>
+    <string name="tv_link_found_text">Παίξτε σε αυτήν από εδώ ή χρησιμοποιήστε αυτό το τηλέφωνο ως τηλεχειριστήριο.</string>
 </resources>

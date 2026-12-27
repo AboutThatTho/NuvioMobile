@@ -46,11 +46,11 @@
     <string name="iptv_status_sync_too_big">"Vaša nastavitev Live TV je prevelika za shranjevanje v oblak."</string>
     <string name="iptv_status_sync_unreachable">"Sinhronizacije ni bilo mogoče doseči. Poskus bo ponovljen."</string>
     <string name="iptv_setup_sync_heading">"Sinhronizacija nastavitve"</string>
-    <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Live TV na vseh vaših napravah?"</string>
+    <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Nuvio na vseh vaših napravah?"</string>
     <string name="iptv_setup_sync_save">"Shrani mojo nastavitev"</string>
     <string name="iptv_setup_sync_not_now">"Ne zdaj"</string>
-    <string name="iptv_setup_sync_saved_title">"Imate shranjeno nastavitev Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Ta naprava ima tudi svojo nastavitev. Združi obdrži sezname predvajanja in vodnike obeh. Uporabi shranjeno nastavitev nadomesti tisto, kar je na tej napravi."</string>
+    <string name="iptv_setup_sync_saved_title">Našli smo shranjeno nastavitev</string>
+    <string name="iptv_setup_sync_saved_body">"Vaše nastavitve, seznami predvajanja in vodniki so bili shranjeni z druge naprave ali prejšnje namestitve. Ta naprava ima tudi svojo nastavitev. Izberite, kaj želite obdržati."</string>
     <string name="iptv_setup_sync_combine">"Združi obe"</string>
     <string name="iptv_setup_sync_use_saved">"Uporabi shranjeno nastavitev"</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutno ne deluje. Preklopljeno na %2$s z %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Iskanje »%1$s« v Nuvio …</string>
     <string name="iptv_live_notice_not_in_group">Tega kanala ni več v tej skupini, zato ga ni mogoče premakniti.</string>
     <string name="iptv_live_notice_not_restarted">Live TV se je zadnjič zaprl, medtem ko se je %1$s zaganjal, zato se ni zagnal znova. Izberite ga za ponovni poskus.</string>
-    <string name="iptv_setup_sync_keep_body">"Shranijo se vaši seznami predvajanja (s prijavami), sporedi, priljubljene, izbire za Šport in Koledar ter nastavitve Live TV, tako da je vsak televizor, v katerega se prijavite, nastavljen enako. Telefon ohrani svoj videz in postavitev. Kaj je vključeno, lahko kadar koli spremenite ali izklopite v Nastavitve → Live TV → Sinhronizacija nastavitve."</string>
 </resources>

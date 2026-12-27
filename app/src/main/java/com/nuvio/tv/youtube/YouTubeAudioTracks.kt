@@ -19,6 +19,40 @@ import javax.xml.transform.stream.StreamResult
  */
 internal object YouTubeAudioTracks {
     private const val ROLE_SCHEME = "urn:mpeg:DASH:role:2011"
+    private const val CHANNEL_SCHEME = "urn:mpeg:dash:23003:3:audio_channel_configuration:2011"
+
+    private val SURROUND_51_ITAGS = setOf("258", "325", "327", "328", "380", "381")
+    private val QUAD_40_ITAGS = setOf("338")
+    private val STEREO_20_ITAGS = setOf("139", "140", "141", "249", "250", "251", "256")
+    private val RATE_48K_ITAGS = SURROUND_51_ITAGS + QUAD_40_ITAGS + setOf("249", "250", "251")
+
+    /** Infers the audio channel count for a YouTube DASH representation id (e.g. "328", "380-drc", "140"). */
+    fun inferredChannelsForRepresentationId(id: String?): Int? {
+        val base = id?.trim()?.substringBefore('-')?.takeIf { it.isNotEmpty() } ?: return null
+        return when (base) {
+            in SURROUND_51_ITAGS -> 6
+            in QUAD_40_ITAGS -> 4
+            in STEREO_20_ITAGS -> 2
+            else -> null
+        }
+    }
+
+    private fun inferredChannelsForRepresentation(rep: Element): Int? {
+        inferredChannelsForRepresentationId(rep.getAttribute("id"))?.let { return it }
+        val codecs = rep.getAttribute("codecs").lowercase()
+        if (codecs.startsWith("ec-3") || codecs.startsWith("ec+3") || codecs.startsWith("ac-3")) {
+            val bw = rep.getAttribute("bandwidth").toIntOrNull() ?: 0
+            return if (bw >= 256_000) 6 else 2
+        }
+        return null
+    }
+
+    private fun needs48kSamplingRate(rep: Element): Boolean {
+        val base = rep.getAttribute("id").trim().substringBefore('-')
+        if (base in RATE_48K_ITAGS) return true
+        val codecs = rep.getAttribute("codecs").lowercase()
+        return codecs.startsWith("ec-3") || codecs.startsWith("ec+3") || codecs.startsWith("ac-3")
+    }
 
     enum class Kind(val label: String) { ORIGINAL("original"), DUBBED("dubbed"), AUTO("auto-dubbed"), DESCRIPTIVE("audio description"), UNKNOWN("") }
 
@@ -88,6 +122,19 @@ internal object YouTubeAudioTracks {
             }
             set.insertBefore(role, set.firstChild)
             set.insertBefore(label, set.firstChild)
+            for (rep in kids(set, "Representation")) {
+                val repEl = rep as? Element ?: continue
+                if (needs48kSamplingRate(repEl) && repEl.getAttribute("audioSamplingRate") != "48000") {
+                    repEl.setAttribute("audioSamplingRate", "48000")
+                }
+                if (kids(repEl, "AudioChannelConfiguration").isNotEmpty()) continue
+                val channels = inferredChannelsForRepresentation(repEl) ?: continue
+                val config = doc.createElement("AudioChannelConfiguration").apply {
+                    setAttribute("schemeIdUri", CHANNEL_SCHEME)
+                    setAttribute("value", channels.toString())
+                }
+                repEl.insertBefore(config, repEl.firstChild)
+            }
         }
         // The default tracks go first.
         val first = audioSets.firstOrNull { isDefault(parsed.getValue(it)) }

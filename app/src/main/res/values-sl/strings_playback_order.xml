@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Vrstni red predvajanja"</string>
+    <string name="playback_order_short">"Vrstni red"</string>
+    <string name="playback_order_setting_sub">"Glejte serijo v drugem vrstnem redu epizod, na primer po DVD-ju ali zgodbi. Izberete ga z gumbom Vrstni red predvajanja na strani serije, kadar jih je več."</string>
+    <string name="playback_order_original">"Izvirni vrstni red"</string>
+    <string name="playback_order_air_date">"Izvirni datum predvajanja"</string>
+    <string name="playback_order_absolute">"Absolutni vrstni red"</string>
+    <string name="playback_order_dvd">"Vrstni red DVD"</string>
+    <string name="playback_order_digital">"Digitalni vrstni red"</string>
+    <string name="playback_order_story">"Vrstni red zgodbe"</string>
+    <string name="playback_order_production">"Vrstni red produkcije"</string>
+    <string name="playback_order_tv">"Vrstni red TV"</string>
+    <string name="playback_order_original_note">"Običajne sezone serije"</string>
+    <string name="playback_order_air_date_note">"Kot prvič predvajano"</string>
+    <string name="playback_order_absolute_note">"En dolg seznam brez sezon"</string>
+    <string name="playback_order_dvd_note">"Kot na DVD-jih"</string>
+    <string name="playback_order_digital_note">"Kot v pretočnih storitvah"</string>
+    <string name="playback_order_story_note">"Združeno po zgodbah"</string>
+    <string name="playback_order_production_note">"Kot so bile posnete"</string>
+    <string name="playback_order_tv_note">"Kot na televiziji"</string>
+    <string name="playback_order_shuffle_note">"Epizode v naključnem vrstnem redu"</string>
+</resources>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Udržiava vaše nastavenie Nuvio rovnaké na všetkých zariadeniach. Pred uložením sa zašifruje a otvoriť ho môže len váš účet Nuvio.</string>
+    <string name="setup_sync_use_saved_note">Nahradí to, čo je na tomto zariadení.</string>
+    <string name="setup_sync_combine_note">Zlúči obe. Pri rozdiele platí uložené.</string>
+    <string name="setup_sync_later_note">Nič sa nezmení. Zapnite neskôr v Nastaveniach.</string>
+    <string name="setup_sync_on_note">Uloží nastavenia, obľúbené, zoznamy a prihlásenia.</string>
     <string name="setup_vault_needs_nuvio">Najprv sa prihláste do Nuvio. Podľa toho sa nájde vaše uložené nastavenie.</string>
     <string name="setup_vault_join_title">Schváliť toto zariadenie</string>
     <string name="setup_vault_join_body">Otvorte najnovšiu verziu aplikácie na zariadení, ktoré sa už synchronizuje, a toto sa pripojí samo.</string>

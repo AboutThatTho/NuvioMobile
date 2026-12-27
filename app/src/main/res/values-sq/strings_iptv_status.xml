@@ -46,11 +46,11 @@
     <string name="iptv_status_sync_too_big">"Konfigurimi yt Live TV është shumë i madh për t\'u ruajtur në cloud."</string>
     <string name="iptv_status_sync_unreachable">"Nuk u arrit dot sinkronizimi. Do të provojë përsëri."</string>
     <string name="iptv_setup_sync_heading">"Sinkronizimi i konfigurimit"</string>
-    <string name="iptv_setup_sync_keep_question">"Ta mbani konfigurimin tuaj Live TV në të gjitha pajisjet tuaja?"</string>
+    <string name="iptv_setup_sync_keep_question">"Ta mbani konfigurimin tuaj Nuvio në të gjitha pajisjet tuaja?"</string>
     <string name="iptv_setup_sync_save">"Ruaj konfigurimin tim"</string>
     <string name="iptv_setup_sync_not_now">"Jo tani"</string>
-    <string name="iptv_setup_sync_saved_title">"Keni një konfigurim të ruajtur Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Kjo pajisje ka edhe konfigurimin e vet. Kombino i mban listat e luajtjes dhe udhëzuesit nga të dyja. Përdor konfigurimin e ruajtur zëvendëson çfarë është në këtë pajisje."</string>
+    <string name="iptv_setup_sync_saved_title">Gjetëm një konfigurim të ruajtur</string>
+    <string name="iptv_setup_sync_saved_body">"Cilësimet, listat e luajtjes dhe udhëzuesit tuaj u ruajtën nga një pajisje tjetër ose një instalim i mëparshëm. Kjo pajisje ka edhe konfigurimin e vet. Zgjidhni çfarë të mbani."</string>
     <string name="iptv_setup_sync_combine">"Kombino të dyja"</string>
     <string name="iptv_setup_sync_use_saved">"Përdor konfigurimin e ruajtur"</string>
     <string name="iptv_live_notice_switched_backup">%1$s nuk po funksionon tani. U kalua te %2$s nga %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Po kërkohet \"%1$s\" në Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Ai kanal nuk është më në këtë grup, ndaj nuk mund të zhvendoset.</string>
     <string name="iptv_live_notice_not_restarted">Live TV u mbyll ndërsa %1$s po niste herën e fundit, ndaj nuk u nis sërish. Zgjidheni për të provuar sërish.</string>
-    <string name="iptv_setup_sync_keep_body">"Ruhen listat e tua (me të dhënat e hyrjes), udhëzuesit, të preferuarat, zgjedhjet e Sportit dhe Kalendarit dhe cilësimet e Live TV, që çdo televizor ku hyn të jetë i konfiguruar njësoj. Telefoni ruan pamjen dhe paraqitjen e vet. Mund të ndryshosh çfarë përfshihet, ose ta çaktivizosh, në çdo kohë te Cilësimet → Live TV → Sinkronizimi i konfigurimit."</string>
 </resources>

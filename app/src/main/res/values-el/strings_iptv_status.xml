@@ -46,11 +46,11 @@
     <string name="iptv_status_sync_too_big">"Η ρύθμιση Live TV σας είναι πολύ μεγάλη για αποθήκευση στο cloud."</string>
     <string name="iptv_status_sync_unreachable">"Δεν ήταν δυνατή η σύνδεση με τον συγχρονισμό. Θα δοκιμάσει ξανά."</string>
     <string name="iptv_setup_sync_heading">"Συγχρονισμός ρύθμισης"</string>
-    <string name="iptv_setup_sync_keep_question">"Διατήρηση της ρύθμισης Live TV σε όλες τις συσκευές σας;"</string>
+    <string name="iptv_setup_sync_keep_question">"Διατήρηση της ρύθμισης Nuvio σε όλες τις συσκευές σας;"</string>
     <string name="iptv_setup_sync_save">"Αποθήκευση της ρύθμισής μου"</string>
     <string name="iptv_setup_sync_not_now">"Όχι τώρα"</string>
-    <string name="iptv_setup_sync_saved_title">"Έχετε αποθηκευμένη ρύθμιση Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Αυτή η συσκευή έχει και δική της ρύθμιση. Ο συνδυασμός κρατά τις λίστες αναπαραγωγής και τους οδηγούς και από τις δύο. Η χρήση της αποθηκευμένης ρύθμισης αντικαθιστά ό,τι υπάρχει σε αυτή τη συσκευή."</string>
+    <string name="iptv_setup_sync_saved_title">Βρήκαμε μια αποθηκευμένη ρύθμιση</string>
+    <string name="iptv_setup_sync_saved_body">"Οι ρυθμίσεις, οι λίστες και οι οδηγοί σας αποθηκεύτηκαν από άλλη συσκευή ή παλαιότερη εγκατάσταση. Αυτή η συσκευή έχει και δική της ρύθμιση. Επιλέξτε τι θα κρατήσετε."</string>
     <string name="iptv_setup_sync_combine">"Συνδυασμός και των δύο"</string>
     <string name="iptv_setup_sync_use_saved">"Χρήση της αποθηκευμένης ρύθμισης"</string>
     <string name="iptv_live_notice_switched_backup">Το %1$s δεν δουλεύει σωστά αυτή τη στιγμή. Αλλάξαμε στο %2$s από το %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Εύρεση του \"%1$s\" στο Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Αυτό το κανάλι δεν είναι πλέον σε αυτή την ομάδα, οπότε δεν μπορεί να μετακινηθεί.</string>
     <string name="iptv_live_notice_not_restarted">Το Live TV έκλεισε ενώ το %1$s ξεκινούσε την προηγούμενη φορά, οπότε δεν ξεκίνησε ξανά. Διαλέξτε το για να δοκιμάσετε ξανά.</string>
-    <string name="iptv_setup_sync_keep_body">"Οι λίστες αναπαραγωγής (μαζί με τα στοιχεία σύνδεσης), οι οδηγοί, τα αγαπημένα, οι επιλογές Αθλητικών και Ημερολογίου και οι ρυθμίσεις Live TV αποθηκεύονται, ώστε κάθε τηλεόραση όπου συνδέεστε να είναι ίδια. Το κινητό κρατά τη δική του εμφάνιση και διάταξη. Αλλάξτε τι περιλαμβάνεται ή απενεργοποιήστε το όποτε θέλετε στις Ρυθμίσεις → Live TV → Συγχρονισμός ρύθμισης."</string>
 </resources>

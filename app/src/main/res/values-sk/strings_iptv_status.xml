@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Uchovať vaše nastavenie Nuvio na všetkých vašich zariadeniach?"</string>
     <string name="iptv_setup_sync_save">"Uložiť moje nastavenie"</string>
     <string name="iptv_setup_sync_not_now">"Nie teraz"</string>
-    <string name="iptv_setup_sync_saved_title">"Máte uložené nastavenie Nuvio"</string>
-    <string name="iptv_setup_sync_saved_body">"Toto zariadenie má tiež vlastné nastavenie. Kombinovať zachová zoznamy skladieb a sprievodce z oboch. Použiť uložené nastavenie nahradí to, čo je na tomto zariadení."</string>
+    <string name="iptv_setup_sync_saved_title">Našli sme uložené nastavenie</string>
+    <string name="iptv_setup_sync_saved_body">"Vaše nastavenia, zoznamy skladieb a sprievodcovia boli uložené z iného zariadenia alebo zo staršej inštalácie. Toto zariadenie má tiež vlastné nastavenie. Vyberte, čo si chcete nechať."</string>
     <string name="iptv_setup_sync_combine">"Kombinovať obe"</string>
     <string name="iptv_setup_sync_use_saved">"Použiť uložené nastavenie"</string>
     <string name="iptv_live_notice_switched_backup">%1$s práve teraz nefunguje. Preplo sa na %2$s z %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Hľadám „%1$s“ v Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Tento kanál už nie je v tejto skupine, takže ho nemožno presunúť.</string>
     <string name="iptv_live_notice_not_restarted">Live TV sa minule zatvorila, kým sa %1$s spúšťalo, takže sa to znova nespustilo. Vyberte to a skúste to znova.</string>
-    <string name="iptv_setup_sync_keep_body">"Vaše playlisty (vrátane prihlásení), sprievodcovia, obľúbené, voľby Športov a Kalendára a nastavenia Live TV sa ukladajú, takže každý televízor, na ktorom sa prihlásite, má rovnaké nastavenie. Telefón si necháva vlastný vzhľad. Čo sa ukladá, zmeníte alebo vypnete kedykoľvek v Nastavenia → Live TV → Synchronizácia nastavenia."</string>
 </resources>

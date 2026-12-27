@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Atkūrimo tvarka"</string>
+    <string name="playback_order_short">"Tvarka"</string>
+    <string name="playback_order_setting_sub">"Žiūrėkite serialą kita epizodų tvarka, pvz., DVD ar istorijos. Pasirinkite ją mygtuku Atkūrimo tvarka serialo puslapyje, kai jų yra daugiau nei viena."</string>
+    <string name="playback_order_original">"Originali tvarka"</string>
+    <string name="playback_order_air_date">"Pirmojo rodymo data"</string>
+    <string name="playback_order_absolute">"Absoliuti tvarka"</string>
+    <string name="playback_order_dvd">"DVD tvarka"</string>
+    <string name="playback_order_digital">"Skaitmeninė tvarka"</string>
+    <string name="playback_order_story">"Istorijos tvarka"</string>
+    <string name="playback_order_production">"Gamybos tvarka"</string>
+    <string name="playback_order_tv">"TV tvarka"</string>
+    <string name="playback_order_original_note">"Įprasti serialo sezonai"</string>
+    <string name="playback_order_air_date_note">"Kaip rodyta pirmą kartą"</string>
+    <string name="playback_order_absolute_note">"Vienas ilgas sąrašas be sezonų"</string>
+    <string name="playback_order_dvd_note">"Kaip DVD diskuose"</string>
+    <string name="playback_order_digital_note">"Kaip transliavimo paslaugose"</string>
+    <string name="playback_order_story_note">"Sugrupuota pagal siužeto liniją"</string>
+    <string name="playback_order_production_note">"Pagal epizodų kūrimo tvarką"</string>
+    <string name="playback_order_tv_note">"Kaip rodyta per TV"</string>
+    <string name="playback_order_shuffle_note">"Epizodai atsitiktine tvarka"</string>
+</resources>

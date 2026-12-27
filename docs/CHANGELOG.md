@@ -6,8 +6,14 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
+- Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
+- Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.
+- Side menu: it is as wide as its longest name needs, so the space on both sides matches.
+- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its Shuffle button becomes Playback Order. Shuffle stays first in its menu, and each order says what it means. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
 - Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV, nuTube, music and radio you play on the phone play on the TV.
 - Your phone is a remote for that TV: arrows, OK, Back, Home, pause and skip. A bar at the bottom of the phone shows what the TV plays; tap it for the remote.
+- The first time your phone finds a TV, a card on its Home says you can play on the TV or use the phone as its remote. It shows once.
 - Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.
 - Fire TV setup: your phone shows the two questions the TV will ask and which buttons to press, and setup waits until you're back in Nuvio before it asks them.
 - Fire TV setup: you get 3 minutes for each question, and setup tries once more by itself if the TV drops the connection.
@@ -88,6 +94,12 @@ Everything since 1.3.0-beta.2.
 - Setup Sync also carries nuTube's Preview While Scrolling choice and what to be notified about (Settings › Notifications) between phones and tablets. Allow Notifications is still switched on per device.
 - Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
 - Setup Sync: changes made in a new profile are noticed right away.
+- Setup: Setup Sync is one step. If your Nuvio account has a saved setup, sync is on by itself and you only choose whether to use it or combine it with what's on the TV. No opt-in page, pop-up or confirmation.
+- Setup: the wizard moves on the moment YouTube is approved instead of a few seconds later, and skips that step if you are already signed in.
+- Setup on your phone: while a sign-in page is open, the setup page says what it is waiting for.
+- Phones: nuTube and Music come back as soon as YouTube is approved, and say they are signing you in.
+- Setup Sync's page in setup has a new look, in the purple of the first sign-in page, and each button says what it does.
+- Setup Sync's pop-ups are dark, see-through and blurred like the side menu, and say where the saved setup comes from and what each choice does with your settings.
 - Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.
 - Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
 - Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
@@ -108,6 +120,10 @@ Everything since 1.3.0-beta.2.
 - nuTube on a phone: the Comments button under a video is gone; tap the comments card to open them all, also while it is still loading.
 - nuTube on an upright phone: a live stream shows its live chat under the video. Tap it to read along, scroll back and write a message.
 - nuTube on a TV: write in a live stream's chat from the chat button. It opens a menu with Write a Message, how the chat looks, and Hide Live Chat.
+- nuTube on a tablet or phone held sideways: a live stream's chat opens beside the video, with a box to write in, and the video shrinks to stay whole. Comments, playlists and the description also stand beside the whole video now.
+- nuTube: a live stream shows its chat instead of an empty Comments page.
+- nuTube on a tablet: the chat no longer closes at once on a stream you opened sideways and then turned upright.
+- nuTube on a phone or tablet: the LIVE badge is beside the back arrow, not under it.
 - nuTube: live chat no longer repeats old messages after the connection drops for a moment.
 - Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
 - Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
@@ -122,6 +138,8 @@ Everything since 1.3.0-beta.2.
 - Shows: the next episode's source, link and first seconds are ready before this one ends. (Settings › Playback: Preload Next Episode Sources)
 - Films and shows: a source whose server is down makes way for the next one at once, instead of after about 15 seconds.
 - Films and shows: Load Before Play works for HLS streams too.
+- Discover: Surprise Me can pick from your own saved titles. Press From My Library and it draws from what you saved to watch, or your tracker's watchlist, and follows Movies, Series and the length you chose.
+- First-time setup: movies and series from your playlists now start loading as soon as your saved setup arrives, like the channels, not only once Home is open. If Nuvio restarts during setup, loading goes on at once.
 
 ## 1.3.0-beta.2
 

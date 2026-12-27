@@ -108,9 +108,15 @@ internal suspend fun YouTubeViewModel.downloadChoices(videoId: String): List<YtD
 
 /** The first answer with streams this app can play, asking as each of the engine's clients in turn. */
 private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolean): MediaItemFormatInfo {
+    val preferTvSurroundClient = YouTubeSettings.audioPreference(context) != YouTubeSettings.AUDIO_AUTO
     // Start from the default client every time, as nuTube did in 1.2.5. Starting from the last client that worked
-    // let a resumed video land on one whose links YouTube refuses (HTTP 403). VISIONOS returns plain DASH quickly.
+    // let a resumed video land on one whose links YouTube refuses (HTTP 403). VISIONOS returns plain DASH quickly,
+    // but does not return YouTube's TV 5.1 Dolby formats (E-AC-3 / AC-3 / AAC 5.1); when the user explicitly prefers
+    // 5.1 or Dolby audio, try TV clients first (TV_DOWNGRADED -> TV -> TV_SAMSUNG) and fall back to VISIONOS if needed.
     runCatching { service.resetPlaybackClient() }
+    if (preferTvSurroundClient) {
+        runCatching { service.switchNextClientNow() }
+    }
     val startedAt = android.os.SystemClock.elapsedRealtime()
     val deadline = startedAt + LOOKUP_BUDGET_MS
     fun since() = android.os.SystemClock.elapsedRealtime() - startedAt
@@ -146,7 +152,8 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
     // YouTube answers some client types with SABR only (no plain stream URLs), which the stock
     // player can't read. Step through the engine's other clients until one returns streams we can play.
     var attempts = 0
-    while (!playable(info) && attempts++ < MAX_CLIENT_SWITCHES) {
+    val maxSwitches = if (preferTvSurroundClient) 3 else MAX_CLIENT_SWITCHES
+    while (!playable(info) && attempts++ < maxSwitches) {
         Log.i(TAG, "client ${info.clientInfo?.clientName} gave no plain streams " +
             "(sabr=${info.containsSabrFormats()} unplayable=${info.isUnplayable}); switching")
         service.switchNextClientNow()
@@ -160,6 +167,20 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
             throw e
         }
         Log.i(TAG, "lookup with client=${info.clientInfo?.clientName} at ${since()}ms")
+    }
+    // If TV surround clients couldn't deliver a playable stream, fall back to the default VISIONOS client.
+    if (preferTvSurroundClient && !playable(info) && remainingMs() > 0L) {
+        Log.i(TAG, "TV surround clients gave no plain streams for $videoId; falling back to default client")
+        runCatching { service.resetPlaybackClient() }
+        info = try {
+            nextInfo()
+        } catch (e: Throwable) {
+            if (e.isLookupTimeout()) {
+                Log.w(TAG, "fallback lookup $videoId timed out after ${since()}ms", e)
+                error(text(R.string.nutube_lookup_timeout))
+            }
+            throw e
+        }
     }
     if (info.isUnplayable) error(friendlyReason(info.playabilityReason))
     return info
@@ -215,6 +236,11 @@ internal fun YouTubeViewModel.lookup(video: YtItem): Deferred<Result<YtPlayable>
     return lookupById(id, video.title, video.thumbnail)
 }
 internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: String?): Deferred<Result<YtPlayable>> {
+    val prefVersion = YouTubeSettings.audioPreferenceVersion
+    if (resolvedAudioPrefVersion != prefVersion) {
+        resolved.clear()
+        resolvedAudioPrefVersion = prefVersion
+    }
     resolved[id]?.takeIf { it.isFresh }?.let { return CompletableDeferred(Result.success(it)) }
     return inflight.getOrPut(id) {
         viewModelScope.async(Dispatchers.IO) {

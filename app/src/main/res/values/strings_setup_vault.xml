@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Keeps your Nuvio setup the same on all your devices. It is encrypted before it is saved, and only your Nuvio account can open it.</string>
+    <string name="setup_sync_use_saved_note">Replaces what is on this device.</string>
+    <string name="setup_sync_combine_note">Merges both. If settings differ, the saved ones win.</string>
+    <string name="setup_sync_later_note">Nothing changes. Turn sync on later in Settings.</string>
+    <string name="setup_sync_on_note">Saves settings, favorites, playlists and logins.</string>
     <string name="setup_vault_needs_nuvio">Sign in to Nuvio first. Setup Sync finds your saved setup with it.</string>
     <string name="setup_vault_join_title">Approve This Device</string>
     <string name="setup_vault_join_body">Open the latest version of the app on a device that already syncs, and this one joins by itself.</string>

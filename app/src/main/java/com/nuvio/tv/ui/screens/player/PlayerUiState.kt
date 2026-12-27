@@ -13,6 +13,7 @@ import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Subtitle
@@ -178,6 +179,7 @@ data class PlayerUiState(
     val episodesAvailableSeasons: List<Int> = emptyList(),
     val episodesSelectedSeason: Int? = null,
     val episodes: List<Video> = emptyList(),
+    val contentId: String? = null,
     val currentSeason: Int? = null,
     val currentEpisode: Int? = null,
     val currentVideoId: String? = null,
@@ -359,6 +361,10 @@ data class TrackInfo(
     val role: TrackRole? = null
 )
 
+/** The season and number to show for what plays, in the playback order chosen for the show. */
+internal val PlayerUiState.shownEpisode: Pair<Int?, Int?>
+    get() = EpisodeOrders.shown(contentId, currentSeason, currentEpisode)
+
 enum class TrackRole { COMMENTARY, AUDIO_DESCRIPTION }
 
 data class NextEpisodeInfo(
@@ -375,7 +381,10 @@ data class NextEpisodeInfo(
     val isOtherType: Boolean = false,
     /** Set when a mix chose this episode, possibly from another show. */
     val mixName: String? = null,
-    val showName: String? = null
+    val showName: String? = null,
+    /** The season and number to show, which a chosen playback order can change. */
+    val listSeason: Int = season,
+    val listEpisode: Int = episode
 )
 
 data class SubtitleSyncCue(

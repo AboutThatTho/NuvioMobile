@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"চালানোর ক্রম"</string>
+    <string name="playback_order_short">"ক্রম"</string>
+    <string name="playback_order_setting_sub">"DVD বা গল্পের ক্রমের মতো ভিন্ন পর্বের ক্রমে শো দেখুন। শো-এর একাধিক ক্রম থাকলে তার পৃষ্ঠার চালানোর ক্রম বোতাম দিয়ে বেছে নিন।"</string>
+    <string name="playback_order_original">"মূল ক্রম"</string>
+    <string name="playback_order_air_date">"প্রথম সম্প্রচারের তারিখ"</string>
+    <string name="playback_order_absolute">"পরম ক্রম"</string>
+    <string name="playback_order_dvd">"DVD ক্রম"</string>
+    <string name="playback_order_digital">"ডিজিটাল ক্রম"</string>
+    <string name="playback_order_story">"গল্পের ক্রম"</string>
+    <string name="playback_order_production">"নির্মাণের ক্রম"</string>
+    <string name="playback_order_tv">"টিভি ক্রম"</string>
+    <string name="playback_order_original_note">"শো-এর সাধারণ সিজনগুলো"</string>
+    <string name="playback_order_air_date_note">"প্রথম সম্প্রচারের ক্রমে"</string>
+    <string name="playback_order_absolute_note">"একটি লম্বা তালিকা, সিজন ছাড়া"</string>
+    <string name="playback_order_dvd_note">"DVD-তে যেমন আছে"</string>
+    <string name="playback_order_digital_note">"স্ট্রিমিং পরিষেবায় যেমন আছে"</string>
+    <string name="playback_order_story_note">"কাহিনি অনুযায়ী ভাগ করা"</string>
+    <string name="playback_order_production_note">"তৈরির ক্রমে"</string>
+    <string name="playback_order_tv_note">"টিভিতে যেমন দেখানো হয়েছে"</string>
+    <string name="playback_order_shuffle_note">"এলোমেলো ক্রমে পর্ব"</string>
+</resources>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Houdt je Nuvio-instellingen gelijk op al je apparaten. Ze worden versleuteld voordat ze worden opgeslagen, en alleen je Nuvio-account kan ze openen.</string>
+    <string name="setup_sync_use_saved_note">Vervangt wat er op dit apparaat staat.</string>
+    <string name="setup_sync_combine_note">Voegt beide samen. Bij verschil geldt de opgeslagen.</string>
+    <string name="setup_sync_later_note">Er verandert niets. Later aan te zetten in Instellingen.</string>
+    <string name="setup_sync_on_note">Bewaart instellingen, favorieten, afspeellijsten en logins.</string>
     <string name="setup_vault_needs_nuvio">Log eerst in bij Nuvio. Zo worden je opgeslagen instellingen gevonden.</string>
     <string name="setup_vault_join_title">Dit apparaat goedkeuren</string>
     <string name="setup_vault_join_body">Open de nieuwste versie van de app op een apparaat dat al synchroniseert, dan komt dit er vanzelf bij.</string>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Oynatma Sırası"</string>
+    <string name="playback_order_short">"Sıra"</string>
+    <string name="playback_order_setting_sub">"Bir diziyi DVD veya hikâye sırası gibi farklı bir bölüm sırasıyla izleyin. Birden fazla sıra varsa dizinin sayfasındaki Oynatma Sırası düğmesiyle seçin."</string>
+    <string name="playback_order_original">"Özgün Sıra"</string>
+    <string name="playback_order_air_date">"İlk Yayın Tarihi"</string>
+    <string name="playback_order_absolute">"Mutlak Sıra"</string>
+    <string name="playback_order_dvd">"DVD Sırası"</string>
+    <string name="playback_order_digital">"Dijital Sıra"</string>
+    <string name="playback_order_story">"Hikâye Sırası"</string>
+    <string name="playback_order_production">"Yapım Sırası"</string>
+    <string name="playback_order_tv">"TV Sırası"</string>
+    <string name="playback_order_original_note">"Dizinin normal sezonları"</string>
+    <string name="playback_order_air_date_note">"Bölümlerin ilk yayınlandığı sırayla"</string>
+    <string name="playback_order_absolute_note">"Sezonsuz, tek uzun liste"</string>
+    <string name="playback_order_dvd_note">"DVD’lerdeki gibi"</string>
+    <string name="playback_order_digital_note">"Yayın platformlarındaki gibi"</string>
+    <string name="playback_order_story_note">"Hikâye akışına göre gruplanmış"</string>
+    <string name="playback_order_production_note">"Bölümlerin çekildiği sırayla"</string>
+    <string name="playback_order_tv_note">"TV’de gösterildiği gibi"</string>
+    <string name="playback_order_shuffle_note">"Rastgele sırayla bölümler"</string>
+</resources>

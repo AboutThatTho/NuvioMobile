@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"ترتيب التشغيل"</string>
+    <string name="playback_order_short">"الترتيب"</string>
+    <string name="playback_order_setting_sub">"شاهد المسلسل بترتيب مختلف للحلقات، مثل ترتيب DVD أو ترتيب القصة. اختره من زر «ترتيب التشغيل» في صفحة المسلسل، إذا كان له أكثر من ترتيب."</string>
+    <string name="playback_order_original">"الترتيب الأصلي"</string>
+    <string name="playback_order_air_date">"تاريخ العرض الأصلي"</string>
+    <string name="playback_order_absolute">"الترتيب المطلق"</string>
+    <string name="playback_order_dvd">"ترتيب DVD"</string>
+    <string name="playback_order_digital">"الترتيب الرقمي"</string>
+    <string name="playback_order_story">"ترتيب القصة"</string>
+    <string name="playback_order_production">"ترتيب الإنتاج"</string>
+    <string name="playback_order_tv">"ترتيب التلفزيون"</string>
+    <string name="playback_order_original_note">"مواسم المسلسل المعتادة"</string>
+    <string name="playback_order_air_date_note">"كما عُرضت أول مرة"</string>
+    <string name="playback_order_absolute_note">"قائمة واحدة طويلة بلا مواسم"</string>
+    <string name="playback_order_dvd_note">"كما على أقراص DVD"</string>
+    <string name="playback_order_digital_note">"كما على خدمات البث"</string>
+    <string name="playback_order_story_note">"مجمّعة حسب خط القصة"</string>
+    <string name="playback_order_production_note">"حسب ترتيب إنتاج الحلقات"</string>
+    <string name="playback_order_tv_note">"كما عُرض على التلفزيون"</string>
+    <string name="playback_order_shuffle_note">"حلقات بترتيب عشوائي"</string>
+</resources>

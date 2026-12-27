@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">आपके सभी डिवाइस पर Nuvio सेटअप एक जैसा रखता है। सेव होने से पहले यह एन्क्रिप्ट होता है और इसे सिर्फ़ आपका Nuvio खाता खोल सकता है।</string>
+    <string name="setup_sync_use_saved_note">इस डिवाइस पर जो है उसे बदल देता है।</string>
+    <string name="setup_sync_combine_note">दोनों को मिलाता है। अंतर हो तो सहेजा हुआ रहता है।</string>
+    <string name="setup_sync_later_note">कुछ नहीं बदलता। सिंक बाद में सेटिंग्स में चालू करें।</string>
+    <string name="setup_sync_on_note">सेटिंग्स, पसंदीदा, प्लेलिस्ट और लॉगिन सहेजता है।</string>
     <string name="setup_vault_needs_nuvio">पहले Nuvio में साइन इन करें। इसी से आपका सहेजा गया सेटअप मिलता है।</string>
     <string name="setup_vault_join_title">इस डिवाइस को मंज़ूरी दें</string>
     <string name="setup_vault_join_body">पहले से सिंक हो रहे डिवाइस पर ऐप का नया वर्शन खोलें, यह डिवाइस अपने आप जुड़ जाएगा।</string>

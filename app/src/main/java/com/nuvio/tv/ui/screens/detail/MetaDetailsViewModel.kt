@@ -24,6 +24,7 @@ import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
@@ -95,6 +96,8 @@ class MetaDetailsViewModel @Inject constructor(
     internal val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
     private val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
+    internal val episodeOrderStore: com.nuvio.tv.data.local.EpisodeOrderStore,
+    internal val episodeOrderService: com.nuvio.tv.core.tmdb.EpisodeOrderService,
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     internal val profileManager: ProfileManager,
     internal val metaDetailsSessionState: MetaDetailsSessionState,
@@ -196,6 +199,7 @@ class MetaDetailsViewModel @Inject constructor(
         observeShowFullReleaseDate()
         observeHideUnreleasedContent()
         observeRewatchRuns()
+        observePlaybackOrders()
         loadMeta()
     }
 
@@ -253,6 +257,9 @@ class MetaDetailsViewModel @Inject constructor(
         }))
     }
 
+    internal fun stopEpisodeShuffle(meta: Meta) =
+        episodeShuffleStore.set(meta.id, com.nuvio.tv.domain.model.EpisodeShuffleSettings(), profileManager.activeProfileId.value)
+
     internal fun NextToWatch.resolveForMeta(meta: Meta): NextToWatch? {
         val isSeries = isSeriesLikeType(meta.apiType)
         if (!isSeries) return copy(nextVideoId = meta.id)
@@ -278,7 +285,7 @@ class MetaDetailsViewModel @Inject constructor(
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             state.episodesForSeason.filter { it.season == season && it.episode != null }
         } else {
-            meta.videos.filter { it.season == season && it.episode != null }
+            meta.videos.filter { it.listSeason == season && it.episode != null }
         }
         if (episodes.isEmpty()) return false
         return episodes.all { video ->

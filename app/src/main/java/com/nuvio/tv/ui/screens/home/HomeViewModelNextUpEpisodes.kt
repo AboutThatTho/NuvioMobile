@@ -204,9 +204,9 @@ internal fun resolveNextUpVideoFromMeta(
         .filter { video ->
             val season = video.season
             val episode = video.episode
-            season != null && episode != null && season != 0
+            season != null && episode != null && video.listSeason != 0
         }
-        .sortedWith(compareBy<CwVideoSummary>({ it.season ?: Int.MAX_VALUE }, { it.episode ?: Int.MAX_VALUE }))
+        .sortedWith(compareBy<CwVideoSummary>({ it.listSeason ?: Int.MAX_VALUE }, { it.listEpisode ?: Int.MAX_VALUE }))
 
     if (episodes.isEmpty()) return null
 
@@ -246,11 +246,11 @@ internal fun resolveNextUpVideoFromMeta(
     }
 
     val todayLocal = LocalDate.now(ZoneId.systemDefault())
-    val watchedEpisodeSeason = episodes[watchedIndex].season
+    val watchedEpisodeSeason = episodes[watchedIndex].listSeason
     val nextVideo = episodes.drop(watchedIndex + 1).firstOrNull { video ->
         if (video.season in progress.excludedNextUpSeasons) return@firstOrNull false
         val releaseDate = parseEpisodeReleaseDate(video.released)
-        val isSeasonRollover = video.season != watchedEpisodeSeason
+        val isSeasonRollover = video.listSeason != watchedEpisodeSeason
         if (isSeasonRollover) {
             if (releaseDate == null) {
                 logNextUpDecision(

@@ -371,6 +371,7 @@ class PlayerRuntimeController(
             backdrop = backdrop,
             logo = logo,
             showLoadingOverlay = true,
+            contentId = contentId,
             currentSeason = currentSeason,
             currentEpisode = currentEpisode,
             currentVideoId = currentVideoId,
@@ -695,6 +696,8 @@ class PlayerRuntimeController(
     internal var mpvPreferredAudioLanguages: List<String> = emptyList()
     internal var losslessAudioDefaultAppliedForStream: Boolean = false
     internal var losslessAudioDefaultStreamUrl: String? = null
+    internal var nuTubeAudioPreferenceAppliedForStream: Boolean = false
+    internal var nuTubeAudioPreferenceStreamUrl: String? = null
     internal var currentStreamBingeGroup: String? = navigationArgs.bingeGroup
     internal var recordedPluginPlayIdentity: String? = null
     // Per-device delay + current stream's behaviorHints.audioDelayMs + the user's tweak on that stream.
