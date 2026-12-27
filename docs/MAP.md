@@ -261,6 +261,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DeviceMatchScore.kt`: DeviceMatchScore
 - `DiscoverMixSession.kt`: DiscoverMixReturn, DiscoverMixUpNext, DiscoverMixSession
 - `EarlyAutoPlay.kt`: EarlyAutoPlay
+- `EarlyHls.kt`: EarlyHlsBytes, EarlyHlsReader, EarlyHlsSource
 - `EarlyVideo.kt`: EarlyVideo
 - `EarlyVideoSource.kt`: EarlyVideoBytes, EarlyVideoRecorder, EarlyVideoSource
 - `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
@@ -279,6 +280,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlainWebLink.kt`: PlainWebLink
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
 - `SourceHealth.kt`: SourceHealth
+- `SourceWarmUp.kt`: SourceWarmUp
 - `StreamThroughputStore.kt`: StreamThroughputStore
 - `WatchQueue.kt`: QueuedTitle, WatchQueue
 
@@ -456,6 +458,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeMusicRows.kt`: MusicHomeFeed, MusicCardActions, actionCard(), musicRowCards(), playMusicCard(), holdMusicCard()
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
+- `HomeSportsCard.kt`: HomeSportsCard()
 - `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
 - `LogoContrast.kt`: LogoContrast
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
@@ -933,9 +936,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
 - `PlayerRuntimeControllerMix.kt`: MixCardStep, mixCardStep(), countMixDown(), isInMix(), recomputeMixNextEpisode(), queuedNext(), takeQueuedNext(), leftQueue(), evaluateMixNextCard(), playMixNext()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
+- `PlayerRuntimeControllerNextEpisodeReady.kt`: NEXT_EPISODE_LEAD_MS, readyNextEpisode(), nextEpisodePick()
 - `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeErrorMessage()
 - `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
+- `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
 - `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, startSmoothCheck(), isConnected(), switchFromStoppingCard(), trySwitchAfterBreakdown()
@@ -1352,6 +1357,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
 - `EarlyAutoPlayTest.kt`: EarlyAutoPlayTest
+- `EarlyHlsTest.kt`: EarlyHlsTest
 - `EarlyVideoTest.kt`: EarlyVideoTest
 - `LinkSweepTest.kt`: LinkSweepTest
 - `PlainWebLinkTest.kt`: PlainWebLinkTest
@@ -1376,6 +1382,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/util
 
+- `AppLocaleContextTest.kt`: AppLocaleContextTest
 - `KnownTextTest.kt`: KnownTextTest
 - `LanguagePacksTest.kt`: LanguagePacksTest
 - `PlainMessageTest.kt`: PlainMessageTest
@@ -1425,6 +1432,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeMusicRowChoicesTest.kt`: HomeMusicRowChoicesTest
 - `HomeMusicRowsTest.kt`: HomeMusicRowsTest
+- `HomeSportsCardTest.kt`: HomeCardApp, HomeSportsCardTest
 - `LiveTvHomeDrawerTest.kt`: LiveTvHomeDrawerTest
 - `LogoContrastTest.kt`: LogoContrastTest
 
@@ -1506,10 +1514,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTabSwipeTest.kt`: MobileTabSwipeTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
+- `PhoneHomeRowsTest.kt`: PhoneHomeRowsTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
 - `PhonePictureTest.kt`: PhonePictureTest
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
+- `PhoneSettingsPagesTest.kt`: PhoneSettingsPagesTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
 - `PlayOnTvTest.kt`: PlayOnTvTest
@@ -1606,10 +1616,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
+- `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
+- `QuickFailoverTest.kt`: QuickFailoverTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
@@ -2216,7 +2228,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DolbyVisionMatroskaTransformer.kt`: DolbyVisionMatroskaTransformer
 - `DolbyVisionRpuMetadata.kt`: DolbyVisionEnhancementLayer, DolbyVisionCmVersion, DolbyVisionRpuMetadata, DolbyVisionMetadataFormatter
 - `DoviBridge.kt`: DoviBridge
-- `EarlyHls.kt`: EarlyHlsBytes, EarlyHlsReader, EarlyHlsSource
 - `EpisodeShufflePlayback.kt`: PlaybackShuffleState, EpisodeShufflePlayback
 - `ExternalAutoNextNavigationEvents.kt`: ExternalAutoNextNavigationEvents
 - `ExternalAutoNextPolicy.kt`: ExternalAutoNextPolicy
@@ -2241,7 +2252,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSessionTracker.kt`: PlayerSessionTracker
 - `QualityRules.kt`: LowQualityGroups, QualityRules, QualityRulesJson
 - `SessionPlaybackStateTiming.kt`: SessionPlaybackStateTiming
-- `SourceWarmUp.kt`: SourceWarmUp
 - `StalkerPlaybackBoundary.kt`: isStalkerPlaybackAddress(), STALKER_EXTERNAL_PLAYBACK_UNAVAILABLE, redactStalkerPlaybackDetails()
 - `StartupVideoCodec.kt`: StartupVideoCodec
 - `StreamAutoPlayPolicy.kt`: StreamAutoPlayPolicy
@@ -2982,7 +2992,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRows.kt`: HomeLiveRow, isLiveHomeRowKey(), HomeLiveRows
 - `HomeRowsSetupViewModel.kt`: HomeRowsSetupViewModel
 - `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()
-- `HomeSportsCard.kt`: HomeSportsCard()
 - `HomeVodRowsHost.kt`: HomeVodActions, HomeVodPosterActions, LocalHomeVodActions, HomeVodRowsHost()
 - `LauncherCards.kt`: CardShape, CardTag, Tags, CardSpec, LauncherCards
 - `LauncherImageLimits.kt`: LauncherImageLimits
@@ -3777,11 +3786,9 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), clearNextEpisodeAndCancelPostPlay(), applyRecomputedNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), +4
 - `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +14
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
-- `PlayerRuntimeControllerNextEpisodeReady.kt`: NEXT_EPISODE_LEAD_MS, readyNextEpisode(), nextEpisodePick()
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
-- `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
