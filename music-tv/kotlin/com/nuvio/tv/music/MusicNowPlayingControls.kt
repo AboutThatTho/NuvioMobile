@@ -115,9 +115,9 @@ internal fun RepeatButton(state: MusicPlayerStore.State, quiet: Boolean = false)
     quiet = quiet
 )
 
-/** How far the song is, to seek in, with its times under it. [live]: a radio station, which has neither. */
+/** How far the song is, to seek in, with its times under it. [live]: a radio station, which has neither. [bar]: the remote's way to the seek bar (goes on it). */
 @Composable
-internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean) {
+internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, bar: Modifier = Modifier) {
     if (live) {
         RadioLiveBar()
         Spacer(Modifier.height(4.dp))
@@ -127,7 +127,7 @@ internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean) {
     NowSeekBar(
         progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
         onSeekFraction = { fraction -> MusicPlayer.seekTo((fraction * duration).toLong()) },
-        modifier = Modifier.fillMaxWidth().spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
+        modifier = bar.fillMaxWidth().spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
     )
     Spacer(Modifier.height(4.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

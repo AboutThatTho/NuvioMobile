@@ -48,6 +48,8 @@ class MusicScreenTestApp : Application(), GeneratedComponentManager<Any> {
             val profiles = (it as LiveTvStartupEntryPoint).profileManager()
             every { profiles.activeProfileReady } returns MutableStateFlow(false)
             every { profiles.activeProfileId } returns MutableStateFlow(1)
+            val downloads = (it as VodDownloadsEntryPoint).vodDownloads()
+            every { downloads.entries(any()) } returns MutableStateFlow(emptyList())
         }
     }
     override fun generatedComponent(): Any = component

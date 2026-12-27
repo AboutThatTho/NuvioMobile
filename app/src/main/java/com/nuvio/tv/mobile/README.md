@@ -33,6 +33,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows, and in nuTube's own top line (`beside = true`), where the video and Shorts have it too. Upright, Discover has none (`routesWithoutBackRow`) |
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
+| `MobileSynopsisPage.kt` | The whole of a description, over the full screen: the picture at its top, then the text (`SynopsisOverlay` calls it) |
 | `MobileDetailPicture.kt` | The title page's picture upright, across the top and framed on its subject, and its shading, also while it loads (`mobileDetailPictureHeight`) |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `PhonePicture.kt` | Picture settings a TV needs and a phone doesn't, left out on phones; Live TV over other apps |

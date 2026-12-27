@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.
 - Fire TV setup: your phone shows the two questions the TV will ask and which buttons to press, and setup waits until you're back in Nuvio before it asks them.
 - Fire TV setup: you get 3 minutes for each question, and setup tries once more by itself if the TV drops the connection.
 - Fire TV setup: "Connection failed" now says what went wrong and what to do next.
@@ -57,6 +58,7 @@ Everything since 1.3.0-beta.2.
 - nuTube: a channel's page shows the channel's own banner, its handle, how many videos it has and what it says about itself.
 - nuTube: Shorts are bigger, with larger titles beside them, and a row of Shorts has upright cards.
 - Phones, and tablets held upright: Landscape Poster Mode (Settings › Layout) now works there too, on Home, in folders, See All and Library. It follows the launcher's setting.
+- Phones, and tablets held upright: the art on Home, title pages and Discover is framed better, so people are cut off at the edge less often.
 - nuTube on phones: swipe left or right to go to the next tab.
 - nuTube on phones: comments slide up from the bottom, with replies under each comment. Like, dislike, copy or reply, and write your own.
 - nuTube on phones: the top comments show under the video.
@@ -92,6 +94,9 @@ Everything since 1.3.0-beta.2.
 - Music: signing in to Spotify brings in your playlists and Liked Songs by itself. From then on, songs you like or unlike in Nuvio change on Spotify too, and the other way round.
 - Music: Spotify is first on the Integrations page, and its card shows how the sync is going. Copying one playlist by its link is gone.
 - Music on an upright phone: Integrations, Music Sources, WebDAV, Navidrome and Emby no longer start with a large empty space at the top.
+- Music on an upright phone: Play and the other buttons on an artist, album or playlist page are on one line.
+- Music on an upright phone: an artist's or album's description opens over the whole screen, under their picture, and uses the full width. Other descriptions on phones use the full width too.
+- Music on an upright phone: Home's picture fills the top of the screen and fades out behind the song's name.
 
 ## 1.3.0-beta.2
 

@@ -70,14 +70,40 @@ internal class BackdropFocusProfile(val columns: FloatArray, private val faces: 
         // Keep centered framing unless the best window is clearly better.
         if (bestSum <= centerSum * CenterPreferenceRatio) return centerStart
 
-        // Use the best window as is: scaling the bias towards the center slides the crop
-        // edge into subjects standing near the image border.
-        return bestStart
+        // Scaling the bias towards the center slides the crop edge into subjects standing near the
+        // image border, so it only moves that way to one that is nearly as good and cuts through less.
+        val towardsCenter = if (bestStart > centerStart) bestStart downTo centerStart else bestStart..centerStart
+        val calmest = towardsCenter
+            .filter { start -> windowSum(start, window) >= bestSum * NearlyBestRatio }
+            .minByOrNull { start -> cutDetail(start, window) } ?: bestStart
+        val narrow = window < columns.size * NarrowFraction
+        return if (narrow && cutDetail(calmest, window) > cutDetail(bestStart, window) * NarrowCutRatio) bestStart else calmest
+    }
+
+    private fun windowSum(start: Int, window: Int): Float {
+        var sum = 0f
+        for (i in start until start + window) sum += columns[i]
+        return sum
+    }
+
+    /** How much detail the two edges of a window cut through; the picture's own border cuts nothing. */
+    private fun cutDetail(start: Int, window: Int): Float {
+        val end = start + window
+        val left = if (start == 0) 0f else (columns[start - 1] + columns[start]) / 2f
+        val right = if (end == columns.size) 0f else (columns[end - 1] + columns[end]) / 2f
+        return left + right
     }
 
     private companion object {
         const val MinCropFraction = 0.97f
         const val CenterPreferenceRatio = 1.12f
+
+        /** Tried on 84 titles' pictures in Home's and the title page's frames: none worse. At 0.95 a face was cut off. */
+        const val NearlyBestRatio = 0.97f
+
+        /** Discover's picture is narrower than those: there a small gain cut faces off, so it has to be a clear one. */
+        const val NarrowFraction = 0.42f
+        const val NarrowCutRatio = 0.85f
         const val BiasDeadZone = 0.12f
     }
 }

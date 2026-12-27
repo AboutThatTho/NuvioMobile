@@ -141,7 +141,10 @@ fun MobileWrapRow(
     }
 }
 
-/** A page's buttons: a Row on a TV; on a phone the first takes a whole line and the rest sit centred below, on lines of about as many each. */
+/**
+ * A page's buttons: a Row on a TV. On a phone they share one line from the start; only when they don't fit does the first
+ * take a line of its own, with the rest centred below on lines of about as many each. A lone button is centred.
+ */
 @Composable
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
@@ -154,14 +157,15 @@ fun MobileActionRow(
             val placed = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
             val rest = placed.drop(1)
             fun width(line: List<androidx.compose.ui.layout.Placeable>) = line.sumOf { it.width } + gap * (line.size - 1)
-            val lines = placed.take(1).map { listOf(it) } + (1..rest.size).map { count -> rest.chunked((rest.size + count - 1) / count) }
+            val oneLine = placed.size > 1 && width(placed) <= constraints.maxWidth
+            val lines = if (oneLine) listOf(placed) else placed.take(1).map { listOf(it) } + (1..rest.size).map { count -> rest.chunked((rest.size + count - 1) / count) }
                 .firstOrNull { split -> split.all { width(it) <= constraints.maxWidth } }.orEmpty()
             val height = lines.sumOf { line -> line.maxOf { it.height } } + gap * (lines.size - 1).coerceAtLeast(0)
             layout(constraints.maxWidth, height) {
                 var y = 0
                 lines.forEach { line ->
                     val tall = line.maxOf { it.height }
-                    var x = (constraints.maxWidth - width(line)) / 2
+                    var x = if (oneLine) 0 else (constraints.maxWidth - width(line)) / 2
                     line.forEach { it.placeRelative(x, y + (tall - it.height) / 2); x += it.width + gap }
                     y += tall + gap
                 }

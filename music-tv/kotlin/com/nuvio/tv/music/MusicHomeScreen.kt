@@ -42,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
@@ -237,7 +239,8 @@ private fun MusicHomeFeed(
         }.collect { if (it != null) firstRowPx = it }
     }
 
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    val feedTopPx = with(density) { FEED_TOP.toPx() }
+    BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { hero.feedTop = it.positionInRoot().y + feedTopPx }) {
         val heroPx = with(density) { maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx()) }
         LazyColumn(
             state = listState,

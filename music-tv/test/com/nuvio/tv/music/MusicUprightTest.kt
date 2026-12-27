@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,15 +21,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.DisplayCutoutCompat
@@ -40,11 +45,17 @@ import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
 import coil3.request.allowHardware
 import com.music.bitchord.data.lyrics.LyricLine
+import com.music.bitchord.data.model.BrowseType
+import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.mobile.LocalStatusBarRoom
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.SynopsisOverlay
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -283,6 +294,110 @@ open class MusicUprightTest {
         page(back = false) { MusicDetailScreen(MusicDetailState(open = true, title = long, subtitle = "Artist 1", type = com.music.bitchord.data.model.BrowseType.ALBUM, songs = (1..9).map(::song)), {}, {}, {}, {}, { _, _ -> }, {}, pageArt = it) }
         look("album")
     }
+
+    private val story = "Tame Impala (Kevin Parker) has officially released his fourth studio album, The Slow Rush.\n\n" + List(6) {
+        "Featuring the tracks Lost In Yesterday, Borderline & It Might Be Time. The Slow Rush was recorded between Los Angeles and Parker's studio in his hometown of Fremantle, Australia."
+    }.joinToString("\n\n")
+
+    private fun detail(type: BrowseType, title: String, art: String) = page {
+        MusicDetailScreen(
+            MusicDetailState(open = true, browseId = "UC1", title = title, type = type, description = story, thumbnailUrl = art, songs = (1..9).map(::song)),
+            {}, {}, {}, {}, { _, _ -> }, {}, pageArt = it
+        )
+    }
+
+    private fun buttonsOnOneLine() = listOf("Shuffle", "Download All", "Pin").forEach {
+        assertEquals("$it is beside Play", compose.onNodeWithText("Play").place().run { top + bottom }.value, compose.onNodeWithContentDescription(it).place().run { top + bottom }.value, 2f)
+    }
+
+    /** The story over the whole screen, at its start and its end. */
+    private fun readMore(name: String) {
+        compose.onNodeWithContentDescription("Read more").performClick()
+        settle()
+        val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, STATUS_BAR, 0, 0)).setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, 48)).build()
+        compose.runOnUiThread { roots().forEach { ViewCompat.dispatchApplyWindowInsets(it, insets) } }
+        settle()
+        touch.picture(compose, "$size $name")
+        val first = compose.onNodeWithText("Tame Impala (Kevin Parker) has officially released his fourth studio album, The Slow Rush.").place()
+        val screen = compose.onAllNodes(isRoot()).fetchSemanticsNodes().last().size.width / 2f
+        assertTrue("The text goes across the screen", (first.right - first.left).value > screen * 0.85f)
+        compose.onAllNodes(hasScrollAction()).onLast().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 9000f) }
+        settle()
+        touch.picture(compose, "$size $name end")
+        compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+        settle()
+        assertEquals(0, compose.onAllNodesWithText("Featuring", substring = true).fetchSemanticsNodes().count { it.root != compose.onAllNodes(isRoot()).fetchSemanticsNodes().first().root })
+    }
+
+    @Test fun `an artist's buttons are on one line and the story fills the screen`() {
+        playing(song(1))
+        detail(BrowseType.ARTIST, "Tame Impala", video(600, 600))
+        look("artist")
+        buttonsOnOneLine()
+        readMore("artist story")
+    }
+
+    @Test fun `an album's story, with a long name`() {
+        playing(song(1))
+        detail(BrowseType.ALBUM, long, arts[0])
+        look("album story page")
+        buttonsOnOneLine()
+        readMore("album story")
+    }
+
+    @Test fun `a description without a picture starts under Back`() {
+        show { SynopsisOverlay(long, story) { closed++ } }
+        touch.picture(compose, "$size story plain")
+        assertTrue(compose.onAllNodesWithText(long).onLast().place().top >= compose.onNodeWithContentDescription("Back").place().bottom)
+        tap("Back")
+        assertEquals(1, closed)
+    }
+
+    /** A picture with a grid and a disc, to see what of it shows; [bars]: black ones above and under it, as some videos have. */
+    private fun video(width: Int, height: Int, bars: Int = 0): String {
+        val picture = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        Canvas(picture).apply {
+            drawColor(0xFF000000.toInt())
+            clipRect(0, bars, width, height - bars)
+            drawColor(0xFFB06A3A.toInt())
+            val line = Paint().apply { color = 0xFFFFFFFF.toInt(); strokeWidth = 3f }
+            for (x in 0..width step 60) drawLine(x.toFloat(), 0f, x.toFloat(), height.toFloat(), line)
+            for (y in 0..height step 60) drawLine(0f, y.toFloat(), width.toFloat(), y.toFloat(), line)
+            drawCircle(width / 2f, height / 2f, height / 5f, Paint().apply { color = 0xFF2A7AC0.toInt() })
+        }
+        val file = File.createTempFile("video", ".png")
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 90, it) }
+        return "file://${file.path}"
+    }
+
+    private fun home(name: String, title: String, art: String) {
+        playing(song(1))
+        show {
+            CompositionLocalProvider(LocalStatusBarRoom provides { STATUS_BAR }) {
+                MusicTextTheme {
+                    val hero = remember { MusicHeroState() }
+                    val state = MusicPlayer.state.value
+                    Box(Modifier.fillMaxSize().padding(top = (STATUS_BAR / 2).dp).pageBackground(NuvioTheme.colors.Page)) {
+                        MusicHeroBackdrop(hero)
+                        Column(Modifier.fillMaxSize()) {
+                            MusicTopNavigation(MusicTab.HOME, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+                            Box(Modifier.weight(1f)) {
+                                val shelf = HomeShelf("More From Twisted Sister", listOf(ShelfItem(title, "Twisted Sister", art, "v1", null), ShelfItem("Another", "Someone", art, "v2", null)))
+                                MusicHomeScreen(MusicHomeState(loading = false, shelves = listOf(shelf)), onShelfItemClick = { _, _ -> }, onHeroDetails = {}, onLoadMore = {}, onRetry = {}, hero = hero, recentSongs = (1..6).map(::song))
+                            }
+                            MusicMiniPlayer(state, {}, {})
+                        }
+                    }
+                }
+            }
+        }
+        settle(20)
+        look(name)
+    }
+
+    @Test fun `home's picture fills the top, a wide one`() = home("home wide", "We're Not Gonna Take It", video(1280, 720))
+    @Test fun `home's picture without a video's black bars`() = home("home bars", "We're Not Gonna Take It", video(480, 360, bars = 45))
+    @Test fun `home's picture, a square cover and a long name`() = home("home square", long, video(600, 600))
 
     private companion object { const val STATUS_BAR = 104 }
 }

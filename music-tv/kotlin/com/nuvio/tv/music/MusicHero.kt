@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.PlayArrow
@@ -23,12 +24,14 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -44,6 +47,10 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -59,8 +66,11 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.modern.ModernPrefs
+import com.nuvio.tv.mobile.focusedAlignment
 import com.nuvio.tv.mobile.mobileHeroSwipe
+import com.nuvio.tv.mobile.rememberBackdropFocusState
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.revealAlpha
 import com.nuvio.tv.ui.components.HERO_ADVANCE_MS
 import com.nuvio.tv.ui.components.HeroDots
 import com.nuvio.tv.ui.components.resolveHeroActiveIndex
@@ -92,6 +102,9 @@ internal class MusicHeroState {
     var pick by mutableStateOf<MusicHeroPick?>(null)
     /** Home is at its top, so the hero is in view. */
     var inView by mutableStateOf(true)
+    /** Where Home's feed starts on the screen, and how far under that the hero's text ends: an upright phone's picture goes down to there. */
+    var feedTop by mutableFloatStateOf(0f)
+    var textEnd by mutableFloatStateOf(0f)
 }
 
 /** The least the hero takes, where the first row leaves it little room. */
@@ -103,7 +116,46 @@ private val BACKDROP_HEIGHT = 420.dp
 @Composable
 internal fun MusicHeroBackdrop(state: MusicHeroState) {
     val alpha by animateFloatAsState(if (state.inView && state.pick != null) 1f else 0f, tween(220))
-    MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, Modifier.graphicsLayer { this.alpha = alpha }, whole = true)
+    val shown = Modifier.graphicsLayer { this.alpha = alpha }
+    if (rememberIsMobileView()) MusicUprightHeroPicture(state, shown)
+    else MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, shown, whole = true)
+}
+
+/** On an upright phone the picture fills the screen's width from the very top, behind the clock and the tabs, and fades out behind the hero's name. */
+@Composable
+private fun MusicUprightHeroPicture(state: MusicHeroState, modifier: Modifier) {
+    val page = NuvioTheme.colors.Background
+    var top by remember { mutableFloatStateOf(0f) }
+    val tall = with(LocalDensity.current) { (state.feedTop + state.textEnd - top).coerceAtLeast(0f).toDp() }
+    Box(Modifier.fillMaxSize().behindStatusBar().onGloballyPositioned { top = it.positionInRoot().y }.then(modifier)) {
+        Crossfade(
+            state.pick?.item?.thumbnailUrl,
+            Modifier.fillMaxWidth().height(tall).clipToBounds()
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    // Dark enough at the top for the clock and the tabs, whatever the picture.
+                    drawRect(Brush.verticalGradient(0f to page.copy(alpha = 0.6f), 0.35f to Color.Transparent))
+                    drawRect(Brush.verticalGradient(0.5f to Color.Black, 0.75f to Color.Black.copy(alpha = 0.5f), 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
+                },
+            animationSpec = tween(300)
+        ) { url ->
+            val focus = rememberBackdropFocusState(url)
+            var barred by remember(url) { mutableStateOf(false) }
+            AsyncImage(
+                model = url?.artworkAt(1080),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = focus.focusedAlignment(Alignment.Center),
+                onSuccess = {
+                    barred = it.result.image.run { width > height * WIDE_PICTURE && width < height * BARRED_PICTURE }
+                    focus.onImageLoaded(it.result.image)
+                },
+                onError = { focus.onImageFailed() },
+                modifier = Modifier.fillMaxWidth().requiredHeight(if (barred) tall * BARS_CUT else tall).graphicsLayer { this.alpha = focus.revealAlpha }
+            )
+        }
+    }
 }
 
 /**
@@ -119,7 +171,7 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
     Box((if (whole) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(BACKDROP_HEIGHT)).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {
-                if (!person) MusicWholePicture(url, upright, Modifier.align(Alignment.TopEnd))
+                if (!person) MusicWholePicture(url, Modifier.align(Alignment.TopEnd))
                 else AsyncImage(
                     model = url?.artworkAt(1080),
                     contentDescription = null,
@@ -142,17 +194,16 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
 }
 
 /**
- * A cover or a video's picture, which often has words in it, so it keeps its shape instead of filling the page: across
- * an upright phone, under the tabs when it is a wide one, or at the top right on a TV. Its foot fades into the page.
+ * A cover or a video's picture, which often has words in it, so it keeps its shape instead of filling the page: at the
+ * top right, its foot fading into the page.
  */
 @Composable
-private fun MusicWholePicture(url: String?, upright: Boolean, modifier: Modifier) {
+private fun MusicWholePicture(url: String?, modifier: Modifier) {
     var wide by remember(url) { mutableStateOf<Boolean?>(null) }
     val shape = wide
     val fades = Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen; alpha = if (shape == null) 0f else 1f }.drawWithContent {
         drawContent()
-        val top = if (upright && shape == true) 0.14f else 0f
-        drawRect(Brush.verticalGradient(0f to if (top > 0f) Color.Transparent else Color.Black, top to Color.Black, 0.78f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
+        drawRect(Brush.verticalGradient(0f to Color.Black, 0.78f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
     }
     AsyncImage(
         model = url?.artworkAt(1080),
@@ -160,17 +211,18 @@ private fun MusicWholePicture(url: String?, upright: Boolean, modifier: Modifier
         contentScale = ContentScale.Crop, // Only the black bars some video pictures come with
         onSuccess = { wide = it.result.image.run { width > height * WIDE_PICTURE } },
         modifier = modifier
-            .then(if (upright && shape == true) Modifier.underTabs() else Modifier)
-            .fillMaxWidth(if (upright) 1f else 0.76f)
-            .then(if (shape == false && !upright) Modifier.fillMaxHeight() else Modifier.aspectRatio(if (shape == false) 1f else 16f / 9f))
+            .fillMaxWidth(0.76f)
+            .then(if (shape == false) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))
             .then(fades)
     )
 }
 
-/** Room for the clock and Music's tabs above a wide picture on an upright phone. */
-private fun Modifier.underTabs() = padding(top = 84.dp)
 /** A picture this much wider than it is tall is a video's. */
 private const val WIDE_PICTURE = 1.2f
+/** A video's picture less wide than this has black bars above and under it: 16:9 in a 4:3 frame. */
+private const val BARRED_PICTURE = 1.5f
+/** Drawn this much taller than its place, those bars fall outside it. */
+private const val BARS_CUT = 4f / 3f
 
 /**
  * The top of Music's Home: a few picks from the shelves, one at a time over their own picture ([MusicHeroBackdrop]).
@@ -231,7 +283,7 @@ internal fun MusicHero(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.Bottom)
         ) {
             Column(
-                Modifier.fillMaxWidth(if (upright) 1f else 0.52f),
+                Modifier.fillMaxWidth(if (upright) 1f else 0.52f).onPlaced { state.textEnd = it.positionInParent().y + it.size.height },
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 if (upright) MusicTag(from, color = MusicPalette.accent)
