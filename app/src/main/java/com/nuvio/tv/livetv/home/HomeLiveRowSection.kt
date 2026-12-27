@@ -41,9 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -55,12 +53,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.SportsArtworkPositions
+import com.nuvio.tv.livetv.mui.rememberCardDates
 import com.nuvio.tv.livetv.sports.GameState
-import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsWatchGame
 import com.nuvio.tv.livetv.sports.SportsWatchViewModel
-import com.nuvio.tv.livetv.sports.cornerStatus
-import com.nuvio.tv.livetv.sports.displayStatus
 import com.nuvio.tv.livetv.ui.DeadLogos
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
@@ -132,7 +129,7 @@ fun HomeLiveRowSection(
     val width = if (landscape) style.landscapeWidth else style.portraitWidth
     val height = if (landscape) style.landscapeHeight else style.portraitHeight
     when (row.kind) {
-        HomeLiveRow.KIND_SPORTS -> SportsRow(row, title, style, landscape, width, height, modifier, viewModel)
+        HomeLiveRow.KIND_SPORTS -> SportsRow(row, title, style, width, height, modifier, viewModel)
         // On Demand, Downloaded and Recordings rows are drawn by Home itself, as poster rows.
         HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS,
         HomeLiveRow.KIND_NUTUBE, HomeLiveRow.KIND_MUSIC -> Unit
@@ -424,7 +421,6 @@ private fun SportsRow(
     row: HomeLiveRow,
     title: String,
     style: HomeLiveRowStyle,
-    landscape: Boolean,
     width: Dp,
     height: Dp,
     modifier: Modifier,
@@ -464,6 +460,10 @@ private fun SportsRow(
         actions.openFullscreen()
     }
     fun openPage(game: SportsWatchGame) = actions.openGame(game.event.id)
+    val follows by sports.follows.collectAsStateWithLifecycle()
+    val reminders = remember(follows) { follows.reminders.mapTo(HashSet()) { it.eventId } }
+    val artwork = remember { SportsArtworkPositions() }
+    val dates = rememberCardDates(now)
     // One stop for focus: coming back to the row (from the side menu) lands on the card you were on.
     Column(modifier = modifier.focusRestorer().focusGroup().fillMaxWidth()) {
         RowTitle(title, style)
@@ -481,10 +481,6 @@ private fun SportsRow(
                 val onClick = { if (row.playsGame && !fallback) playBest(game) else openPage(game) }
                 val onLongClick = { if (row.playsGame || fallback) openPage(game) else playBest(game) }
                 val playingHere = playback.channelKey != null && game.channels.any { it.channel.key == playback.channelKey }
-                val clockNow = System.currentTimeMillis()
-                val upcoming = if (game.event.state == GameState.PRE && game.event.startMs > clockNow + com.nuvio.tv.livetv.sports.SportsWatchPolicy.STARTING_SOON_MS) {
-                    upcomingLabel(game.event.startMs, clockNow, use24h)
-                } else null
                 // Highlighted: Home's hero shows this game (not the last movie's picture).
                 Box(Modifier.onFocusChanged {
                     if (it.hasFocus) {
@@ -492,123 +488,14 @@ private fun SportsRow(
                         scope.launch { runCatching { listState.animateScrollToItem(index) } }
                     }
                 }) {
-                    // The same card as the launcher rows (both teams on their colours), with the
-                    // live score and clock, redrawn as they change.
-                    DrawnGameCard(
-                        game = game, landscape = landscape, width = width, height = height, corner = style.cornerRadius,
+                    HomeSportsCard(
+                        game = game, width = width, height = height, corner = style.cornerRadius, dates = dates, artwork = artwork,
                         use24h = use24h, hideScores = sportsSettings.hideScores, playing = playingHere,
-                        upcoming = upcoming, onClick = onClick, onLongClick = onLongClick
+                        reminded = game.event.id in reminders, onLongClick = onLongClick, onClick = onClick
                     )
                 }
             }
         }
-        }
-    }
-}
-
-/**
- * A game card drawn like the launcher's: each team's badge and name on its colour, the score
- * (unless scores are hidden) where "vs" goes, the channel on top, and the league with the clock
- * or start time at the bottom (LIVE on games that are on). Events without two teams (races, golf,
- * fight cards) get the launcher's show card: the channel's logo, the event and the league.
- */
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun DrawnGameCard(
-    game: SportsWatchGame,
-    landscape: Boolean,
-    width: Dp,
-    height: Dp,
-    corner: Dp,
-    use24h: Boolean,
-    hideScores: Boolean,
-    playing: Boolean,
-    upcoming: String?,
-    onClick: () -> Unit,
-    onLongClick: () -> Unit
-) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val ev = game.event
-    val league = SportsCatalog.league(ev.leagueId)
-    val channel = game.channels.firstOrNull()?.channel
-    val status = listOfNotNull(
-        league?.short?.takeIf { it.isNotBlank() } ?: league?.name,
-        upcoming ?: cornerStatus(context, ev, use24h, hideScores)
-    ).joinToString("  ·  ").ifBlank { null }
-    val tags = when (ev.state) {
-        GameState.LIVE -> listOf(Tags.LIVE)
-        GameState.PRE -> listOf(Tags.SOON)
-        else -> emptyList()
-    }
-    val spec = remember(ev, channel?.key, status, hideScores) {
-        val sides = league?.sport?.let { ev.ordered(it) } ?: ev.sides
-        if (sides.size == 2) {
-            fun team(side: com.nuvio.tv.livetv.sports.Side) = CardSpec.Team(
-                name = side.team.name.ifBlank { side.team.fullName },
-                abbr = side.team.abbr,
-                color = side.team.takeIf { it.color != null || it.altColor != null }
-                    ?.let { com.nuvio.tv.livetv.sports.teamColor(it).copy(alpha = 1f).toArgb() },
-                logo = side.team.logo
-            )
-            val score = if (!hideScores && ev.hasScore) "${sides[0].score} – ${sides[1].score}" else null
-            CardSpec.Game(channel?.name, team(sides[0]), team(sides[1]), status, tags, score)
-        } else {
-            CardSpec.Show(channel?.logo, channel?.name ?: ev.title, ev.title, listOfNotNull(league?.name), status, tags)
-        }
-    }
-    val shape = if (landscape) CardShape.WIDE else CardShape.TALL
-    // The last picture stays up while a new score is drawn (no blank flash on every goal).
-    var picture by remember(ev.id, shape) { mutableStateOf<java.io.File?>(null) }
-    var previous by remember(ev.id, shape) { mutableStateOf<java.io.File?>(null) }
-    androidx.compose.runtime.LaunchedEffect(spec.signature(), shape) {
-        val drawn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardFile(context, spec, shape) }
-        if (drawn != null && drawn != picture) { previous = picture; picture = drawn }
-    }
-    var focused by remember { mutableStateOf(false) }
-    val bg = if (focused) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
-    Box(
-        modifier = Modifier
-            .width(width)
-            .height(height)
-            .onFocusChanged { focused = it.isFocused }
-            .homeCardFrame(focused, corner, bg)
-            .spokenPlaying(playing)
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-                onLongClick = onLongClick
-            )
-    ) {
-        val shown = picture
-        if (shown != null) {
-            val request = remember(shown, previous) {
-                coil3.request.ImageRequest.Builder(context)
-                    .data(shown)
-                    .memoryCacheKey(shown.toString())
-                    .apply { previous?.let { placeholderMemoryCacheKey(it.toString()) } }
-                    .build()
-            }
-            AsyncImage(
-                model = request,
-                contentDescription = listOfNotNull(ev.title, status, channel?.name).joinToString(", "),
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-            // A moment before the first picture is ready: the game's name.
-            LiveText(
-                ev.title, color = NuvioTheme.colors.TextPrimary, size = LiveType.Body, weight = FontWeight.SemiBold,
-                maxLines = 3, align = TextAlign.Center,
-                modifier = Modifier.align(Alignment.Center).padding(12.dp)
-            )
-        }
-        if (playing) {
-            Box(
-                Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp).size(8.dp)
-                    .clip(androidx.compose.foundation.shape.CircleShape).background(NuvioTheme.colors.Error)
-            )
         }
     }
 }
@@ -653,25 +540,3 @@ internal fun homeRowFallbackEvents(
 
 /** How far ahead a Sports row looks for its next games. */
 private const val UPCOMING_DAYS = 7
-
-/** When a coming-up game starts: "Today 8:00 PM", "Tomorrow 1:00 PM", "Sat 3:00 PM". */
-@Composable
-internal fun upcomingLabel(startMs: Long, now: Long, use24h: Boolean): String {
-    val clock = formatClock(startMs, use24h)
-    val cal = java.util.Calendar.getInstance()
-    cal.timeInMillis = now
-    val today = cal.get(java.util.Calendar.YEAR) * 1000 + cal.get(java.util.Calendar.DAY_OF_YEAR)
-    cal.add(java.util.Calendar.DAY_OF_YEAR, 1)
-    val tomorrow = cal.get(java.util.Calendar.YEAR) * 1000 + cal.get(java.util.Calendar.DAY_OF_YEAR)
-    cal.timeInMillis = startMs
-    val day = cal.get(java.util.Calendar.YEAR) * 1000 + cal.get(java.util.Calendar.DAY_OF_YEAR)
-    return when (day) {
-        today -> stringResource(R.string.home_rows_upcoming_today, clock)
-        tomorrow -> stringResource(R.string.home_rows_upcoming_tomorrow, clock)
-        else -> {
-            val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-            val weekday = java.text.SimpleDateFormat("EEE", locale).format(java.util.Date(startMs))
-            stringResource(R.string.home_rows_upcoming_day, weekday, clock)
-        }
-    }
-}

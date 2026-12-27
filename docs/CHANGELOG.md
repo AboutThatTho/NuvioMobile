@@ -130,6 +130,16 @@ Everything since 1.3.0-beta.2.
 - Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
 - Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
 - Rows of tabs, such as Music's beside the search button, fade fully as soon as a name is cut, not only after they have scrolled on.
+- Home's Sports rows show the same tiles as the Sports page, on TV and phone: the design you picked in Sports settings, with the game's name, day and channel under it. The score is on the tile once a game is over.
+- Phone, Settings: a page inside a section (such as Integrations › TMDB) has one title with the back arrow beside it, and the arrow goes back to the section instead of to the top of Settings.
+- Phone, Home's rows (Settings › Layout): Edit sits under a row's name, so the name of a Sports or Live TV row is no longer squeezed.
+- Live TV: the picture's round corners no longer show dark blue squares behind them.
+- Phone: videos no longer play with sound but a black screen when the app's language is set to anything but the system's, which Setup Sync also did by bringing over the TV's language.
+- Films and shows: Play picks the best source by itself, unless you chose another way in Settings › Playback. The new Sources button beside Play opens the full list.
+- Films and shows: what you played in the last 24 hours starts again from the same link, without a new search. A link that has expired is found again by itself. (Settings › Playback: Reuse Last Link)
+- Shows: the next episode's source, link and first seconds are ready before this one ends. (Settings › Playback: Preload Next Episode Sources)
+- Films and shows: a source whose server is down makes way for the next one at once, instead of after about 15 seconds.
+- Films and shows: Load Before Play works for HLS streams too.
 - Discover: Surprise Me can pick from your own saved titles. Press From My Library and it draws from what you saved to watch, or your tracker's watchlist, and follows Movies, Series and the length you chose.
 - First-time setup: movies and series from your playlists now start loading as soon as your saved setup arrives, like the channels, not only once Home is open. If Nuvio restarts during setup, loading goes on at once.
 

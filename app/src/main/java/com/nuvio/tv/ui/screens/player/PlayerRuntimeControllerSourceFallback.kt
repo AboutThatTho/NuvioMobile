@@ -165,7 +165,7 @@ private suspend fun PlayerRuntimeController.nextWorkingSource(
     val order = withContext(Dispatchers.Default) {
         LinkSweep.pickOrder(untriedSources(streams, sourceFallbackTriedKeys, failedAddonName, failedInfoHash), settings, installedAddonNames)
     }
-    return LinkSweep.firstAlive(order) { SourceSpeedTest.isDead(context, it) }
+    return LinkSweep.aliveOrBest(scope, order) { SourceSpeedTest.isDead(context, it) }
 }
 
 /** [streams] without the sources already tried and other copies of the torrent that failed. */

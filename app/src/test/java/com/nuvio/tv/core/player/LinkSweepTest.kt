@@ -62,6 +62,18 @@ class LinkSweepTest {
     }
 
     @Test
+    fun theBestStartsWhileSlowOnesAreStillChecked() = runTest {
+        val all = (1..3).map { link("One", it) }
+        val began = testScheduler.currentTime
+        val picked = LinkSweep.aliveOrBest(backgroundScope, all) { stream ->
+            if (stream === all[0]) true else { kotlinx.coroutines.delay(4_000); false }
+        }
+        assertEquals("the dead one is known by then", all[1], picked)
+        assertEquals(LinkSweep.START_AFTER_MS, testScheduler.currentTime - began)
+        assertNull(LinkSweep.aliveOrBest(backgroundScope, all) { true })
+    }
+
+    @Test
     fun theOrderIsTheOneAutomaticSelectionPicksIn() {
         val low = link("One", 1, "720p")
         val high = link("Two", 1)

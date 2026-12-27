@@ -698,6 +698,8 @@ to change a line, change the KDoc.
 
 - `AppLocaleContext.kt`
   - `withAppLocale()`: Resolves this context against the app's own language setting.
+  - `useAppLocaleForFormats()`: Dates and numbers in the app's own language too.
+  - `languageOnly()`: [locale] and nothing else: what isn't set keeps following the system.
 - `AppLogo.kt`
   - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
 - `EpisodeReleaseDateParser.kt`

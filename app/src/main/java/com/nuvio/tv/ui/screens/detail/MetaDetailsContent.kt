@@ -1603,6 +1603,7 @@ internal fun MetaDetailsContent(
                             showManualPlayOption -> ({ heroPlayManualClick() })
                             else -> null
                         },
+                        onSourcesClick = if (isPlayEnabled && showManualPlayOption) ({ heroPlayManualClick() }) else null,
                         isInLibrary = isInLibrary,
                         onToggleLibrary = onToggleLibrary,
                         onLibraryLongPress = onLibraryLongPress,

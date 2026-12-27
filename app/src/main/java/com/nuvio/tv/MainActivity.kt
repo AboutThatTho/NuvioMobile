@@ -10,7 +10,6 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
@@ -166,6 +165,8 @@ import com.nuvio.tv.core.player.dismissAutoNextOverlay
 import com.nuvio.tv.core.player.onActivityResult
 import com.nuvio.tv.core.player.onExternalPlayerCoveredApp
 import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
+import com.nuvio.tv.core.util.useAppLocaleForFormats
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
@@ -389,20 +390,14 @@ open class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
     override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
     override fun attachBaseContext(newBase: Context) {
-        val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }
+        // Without a language yet (a very early cold start, before Application.onCreate has read it), the system's is used until the next launch.
+        useAppLocaleForFormats()
+        super.attachBaseContext(newBase.withAppLocale())
+    }
 
-        if (!tag.isNullOrEmpty()) {
-            val locale = Locale.forLanguageTag(tag)
-            Locale.setDefault(locale)
-            val config = Configuration(newBase.resources.configuration)
-            config.setLocale(locale)
-            super.attachBaseContext(newBase.createConfigurationContext(config))
-        } else {
-            // Cache not ready yet (very early cold start) — use system locale
-            // The IO coroutine in Application.onCreate will finish before any activity
-            // is usually created, but if not, we just use system locale until next launch
-            super.attachBaseContext(newBase)
-        }
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        useAppLocaleForFormats()
+        super.onConfigurationChanged(newConfig)
     }
 
     @OptIn(ExperimentalFoundationApi::class)

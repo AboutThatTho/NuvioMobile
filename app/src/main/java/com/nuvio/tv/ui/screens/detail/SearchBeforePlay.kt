@@ -29,20 +29,16 @@ import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.player.LinkSweep
-import com.nuvio.tv.core.player.PlainWebLink
 import com.nuvio.tv.core.player.SourceHealth
+import com.nuvio.tv.core.player.SourceWarmUp
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.R
-import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.player.EarlyAutoPlay
 import com.nuvio.tv.core.player.EarlyVideo
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
-import com.nuvio.tv.data.local.InternalPlayerEngine
-import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
@@ -63,16 +59,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
-import okhttp3.Request
 
 /**
  * Best Match (Search before Play from Nuvio Arc, merged with Play Best): the details page starts the source search for what Play would play, so
  * the sources (and Best quality's pick) are ready when Play is pressed. The search is the shared one the stream
  * screen joins, so nothing is searched twice. Off in settings for addons that grab content when searched.
  * Returns Arc's source line for the page: the source auto-play will pick, shown under the title.
- * While the page stays open it also gets the pick's link ready (see [SearchBeforePlayViewModel.warm]), and with
+ * While the page stays open it also gets the pick's link ready (see [SourceWarmUp]): opening a title is taken as meaning to watch it, so only here, never on Home, and with
  * Load Before Play the first seconds of the video (see [EarlyVideo]).
  */
 @Composable
@@ -133,7 +127,7 @@ class SearchBeforePlayViewModel @Inject constructor(
             val pickMode = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) StreamAutoPlayMode.QUALITY_RANK else settings.streamAutoPlayMode
             _line.value = SourceLine(searching = true)
             // Play opens the last link again while it is still good (Reuse Last Link), whatever the search finds.
-            val early = settings.loadBeforePlay && playsInNuvio(settings)
+            val early = settings.loadBeforePlay && SourceWarmUp.playsInNuvio(settings)
             val lastLink = if (settings.streamReuseLastLinkEnabled) streamLinkCache.getValid(
                 contentKey = "${type.lowercase()}|$videoId", maxAgeMs = settings.streamReuseLastLinkCacheHours * 3_600_000L
             ) else null
@@ -186,10 +180,10 @@ class SearchBeforePlayViewModel @Inject constructor(
             // The dead ones rest now, so the selection comes to the working one by itself.
             settle(found, settings, mode, season, episode, early, skips - 1, startMs)
         }
-        when (val warmed = warm(pick, season, episode, early)) {
-            Warmed.Dead -> next()
-            Warmed.Done -> Unit
-            is Warmed.Ready -> {
+        when (val warmed = SourceWarmUp.warm(context, directDebridResolver, okHttpClient, pick, season, episode, early)) {
+            SourceWarmUp.Result.Dead -> next()
+            SourceWarmUp.Result.Done -> Unit
+            is SourceWarmUp.Result.Ready -> {
                 val url = warmed.stream.getStreamUrl() ?: return
                 val hints = warmed.stream.behaviorHints
                 val searching = job
@@ -201,59 +195,14 @@ class SearchBeforePlayViewModel @Inject constructor(
         }
     }
 
-    private sealed interface Warmed {
-        /** Opened, or nothing to open. */
-        data object Done : Warmed
-        /** The server says the video isn't there. */
-        data object Dead : Warmed
-        /** Its first seconds can be read. */
-        data class Ready(val stream: Stream) : Warmed
-    }
-
     override fun onCleared() = EarlyVideo.drop()
-
-    /** Only ExoPlayer can take the early seconds: not another app, nor the mpv player. */
-    private fun playsInNuvio(settings: PlayerSettings) = settings.playerPreference != PlayerPreference.EXTERNAL &&
-        settings.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER
 
     /** Where Play goes on from, as the player works it out. */
     private suspend fun startOf(contentId: String, season: Int?, episode: Int?): Long = runCatching {
         val saved = if (season != null && episode != null) watchProgressRepository.getEpisodeProgress(contentId, season, episode).first()
         else watchProgressRepository.getProgress(contentId).first()
-        saved?.takeIf { it.isInProgress() && it.position > 0 }?.resolveResumePosition(saved.duration) ?: 0L
+        SourceWarmUp.startOf(saved)
     }.getOrDefault(0L)
-
-    /**
-     * Gets the pick's link ready while the title page is open, so Play skips that step: Nuvio's own debrid
-     * resolves it (kept in the resolver's cache, which Play uses); an addon link (Torrentio, Comet…) is opened
-     * for its first byte, which has the addon and the debrid service turn it into the video link, so Play's
-     * own request is answered straight away, at the moment the source line shows the pick: opening a title is
-     * taken as meaning to watch it. Only on this page, never on Home. A link the source says isn't cached is
-     * left alone, so nothing starts downloading to the debrid account.
-     * With [early], returns what [EarlyVideo] can read from: only a link that says it is ready or is a plain file on a
-     * website, opened there instead.
-     */
-    private suspend fun warm(stream: Stream, season: Int?, episode: Int?, early: Boolean): Warmed {
-        if (EarlyAutoPlay.saysNotReady(stream)) return Warmed.Done
-        runCatching {
-            if (directDebridResolver.shouldResolveToPlayableStream(stream)) {
-                val resolved = directDebridResolver.resolveToPlayableStream(stream, season, episode)
-                return (resolved as? DirectDebridPlayableResult.Success)?.stream?.takeIf { early }?.let { Warmed.Ready(it) } ?: Warmed.Done
-            }
-            val url = stream.getStreamUrl()?.takeIf { it.startsWith("http") }?.toHttpUrlOrNull() ?: return Warmed.Done
-            if (url.host == "localhost" || url.host == "127.0.0.1") return Warmed.Done // The built-in Usenet server
-            if (early && (EarlyAutoPlay.isReady(stream) || PlainWebLink.isOne(stream)) &&
-                EarlyVideo.wouldLoad(context, url.toString(), stream.behaviorHints?.filename)
-            ) return Warmed.Ready(stream)
-            val request = Request.Builder().url(url).header("Range", "bytes=0-0").apply {
-                stream.behaviorHints?.proxyHeaders?.request?.forEach { (name, value) -> header(name, value) }
-            }.build()
-            val answer = withContext(Dispatchers.IO) { okHttpClient.newCall(request).execute().use { it.code } }
-            if (SourceHealth.isDeadAnswer(answer)) return Warmed.Dead
-        }
-        return Warmed.Done
-    }
-
 }
 
 /** "2160p · HDR10 · HEVC · 18.2 GB · Torrentio": from the same parsing Best quality ranks with. */

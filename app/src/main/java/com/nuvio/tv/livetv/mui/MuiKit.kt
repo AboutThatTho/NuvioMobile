@@ -273,10 +273,7 @@ internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wDp = constraints.maxWidth / d.density
         val hDp = constraints.maxHeight / d.density
-        // Fit both ways: a 16:10 monitor, a 4:3 or an ultrawide screen keeps the design's
-        // proportions (nothing is cut at the bottom) and the spare width just shows more content.
-        val designHeightDp = MUI_DESIGN_WIDTH * 9f / 16f
-        val k = ((com.nuvio.tv.mobile.mobileMuiFactor(wDp, MUI_DESIGN_WIDTH) ?: minOf(wDp / MUI_DESIGN_WIDTH, hDp / designHeightDp)) * level).coerceIn(0.5f, 2.4f)
+        val k = muiFactor(wDp, hDp)
         CompositionLocalProvider(
             LocalDensity provides Density(d.density * k, d.fontScale),
             LocalMuiK provides k,
@@ -289,7 +286,7 @@ internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
 }
 
 /** The width the redesigned pages are drawn at, in dp. */
-private const val MUI_DESIGN_WIDTH = 1280f
+internal const val MUI_DESIGN_WIDTH = 1280f
 
 /** How much [MuiScale] enlarged (or shrank) the design; real dp = design dp * k. */
 internal val LocalMuiK = androidx.compose.runtime.compositionLocalOf { 1f }
