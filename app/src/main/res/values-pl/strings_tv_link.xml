@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Pozwolić %1$s odtwarzać na tym telewizorze?</string>
+    <string name="tv_link_ask_text">Może tu uruchamiać filmy i służyć jako pilot. Sprawdź, czy też pokazuje ten numer.</string>
+    <string name="tv_link_allow">Zezwól</string>
+    <string name="tv_link_play_on_tv">Odtwórz na TV</string>
+    <string name="tv_link_choose_allow">Wybierz Zezwól na telewizorze. On też pokazuje ten numer.</string>
+    <string name="tv_link_playing_on">Odtwarzanie na %1$s</string>
+    <string name="tv_link_connected_to">Połączono z %1$s</string>
+    <string name="tv_link_denied">%1$s nie zezwolił na ten telefon.</string>
+    <string name="tv_link_not_open">Otwórz Nuvio Launcher na %1$s i spróbuj ponownie.</string>
+    <string name="tv_link_no_answer">%1$s nie odpowiada.</string>
+    <string name="tv_link_other_app">Na telewizorze jest otwarta inna aplikacja. Ekran główny przywraca Nuvio.</string>
+    <string name="tv_link_up">Góra</string>
+    <string name="tv_link_down">Dół</string>
+    <string name="tv_link_left">Lewo</string>
+    <string name="tv_link_right">Prawo</string>
+    <string name="tv_link_rewind">Przewiń do tyłu</string>
+    <string name="tv_link_forward">Przewiń do przodu</string>
+</resources>

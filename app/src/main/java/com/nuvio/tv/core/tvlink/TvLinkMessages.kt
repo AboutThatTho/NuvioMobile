@@ -1,0 +1,141 @@
+package com.nuvio.tv.core.tvlink
+
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.io.IOException
+import java.security.MessageDigest
+import java.security.SecureRandom
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/*
+ * What a phone and a TV say to each other, so the phone can play on the TV and be its remote. The idea and parts of the
+ * connection (this file, TvLinkKeys, TvLinkServer, TvKeyPresses) are adapted from Connect in Nuvio ReSeq
+ * (github.com/abbaskip/Nuvio-ReSeq, GPL-3.0). A message neither side knows is passed over, so versions can differ.
+ */
+
+/** From the phone. */
+@Serializable
+internal sealed interface PhoneSays {
+    /** The first message. [commit]: a hash of the phone's secret number, which it shows after the TV's ([TvLinkCode]). */
+    @Serializable @SerialName("hello") data class Hello(val name: String, val commit: String) : PhoneSays
+    @Serializable @SerialName("reveal") data class Reveal(val number: String) : PhoneSays
+    @Serializable @SerialName("key") data class Key(val key: TvKey, val phase: KeyPhase) : PhoneSays
+    @Serializable @SerialName("play") data class Play(val what: PlayOnTvRequest) : PhoneSays
+    @Serializable @SerialName("pause") data class Pause(val paused: Boolean) : PhoneSays
+    /** Back or forward, by the TV's own step; in music the song before or after. */
+    @Serializable @SerialName("skip") data class Skip(val forward: Boolean) : PhoneSays
+    @Serializable @SerialName("ping") data object Ping : PhoneSays
+}
+
+/** From the TV. */
+@Serializable
+internal sealed interface TvSays {
+    /** The person at the TV is being asked; both show the same code. */
+    @Serializable @SerialName("ask") data class Ask(val number: String) : TvSays
+    @Serializable @SerialName("welcome") data class Welcome(val name: String) : TvSays
+    @Serializable @SerialName("refused") data class Refused(val why: Refusal) : TvSays
+    @Serializable @SerialName("state") data class State(val state: TvState) : TvSays
+}
+
+/** [NOT_OPEN]: another app is in front, so nobody could be asked. [BUSY]: another phone is being asked about. */
+@Serializable
+internal enum class Refusal { DENIED, NOT_OPEN, BUSY }
+
+@Serializable
+internal enum class TvKey { UP, DOWN, LEFT, RIGHT, SELECT, BACK, HOME }
+
+/** A press is sent as it happens, so holding a button on the phone holds it on the TV. */
+@Serializable
+internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
+
+/** What the phone asks the TV to play. The TV finds its own source for it. */
+@Serializable
+internal data class PlayOnTvRequest(
+    val kind: Kind,
+    /** A title's id, a channel's key or a nuTube video's id. */
+    val id: String,
+    val name: String = "",
+    val type: String = "",
+    val videoId: String = "",
+    val title: String = "",
+    val season: Int? = null,
+    val episode: Int? = null,
+    val episodeName: String? = null,
+    val poster: String? = null,
+    val backdrop: String? = null,
+    val logo: String? = null,
+    val year: String? = null,
+    val genres: String? = null,
+    val runtime: Int? = null,
+    val language: String? = null,
+    val fromStart: Boolean = false,
+    /** The person asked to choose the source: the TV shows its list. */
+    val chooseSource: Boolean = false,
+) {
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE }
+}
+
+/** What the TV is doing, for the phone's bar and remote. */
+@Serializable
+internal data class TvState(
+    val title: String = "",
+    /** The show an episode is from, or the artist. */
+    val detail: String = "",
+    val kind: Kind = Kind.NOTHING,
+    val playing: Boolean = false,
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L,
+    /** There is something to go back and forward in. */
+    val canSkip: Boolean = false,
+    /** Nuvio is on the TV's screen; over another app the arrows can't reach it. */
+    val inFront: Boolean = true,
+) {
+    @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
+}
+
+/** The four digits both screens show while the TV asks. Neither side can pick them, so a device in between can't make them match. */
+internal object TvLinkCode {
+    private val random = SecureRandom()
+
+    fun number(): String = ByteArray(16).also(random::nextBytes).hex()
+    fun commit(number: String): String = sha256(number.toByteArray()).hex()
+
+    fun code(phoneKey: String, tvKey: String, phoneNumber: String, tvNumber: String): String {
+        val hash = sha256("$phoneKey|$tvKey|$phoneNumber|$tvNumber".toByteArray())
+        val value = hash.take(4).fold(0L) { sum, byte -> (sum shl 8) or (byte.toLong() and 0xFF) }
+        return (value % 10_000).toString().padStart(4, '0')
+    }
+}
+
+internal fun sha256(bytes: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(bytes)
+internal fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }
+
+/** Messages on the wire: a length, then JSON. */
+internal object TvLinkWire {
+    private const val MAX_BYTES = 65_536
+    private val json = Json { ignoreUnknownKeys = true; explicitNulls = false; coerceInputValues = true }
+
+    fun send(out: DataOutputStream, message: PhoneSays) = write(out, json.encodeToString(PhoneSays.serializer(), message))
+    fun send(out: DataOutputStream, message: TvSays) = write(out, json.encodeToString(TvSays.serializer(), message))
+    /** The next message, or null for one this version doesn't know. */
+    fun fromPhone(input: DataInputStream): PhoneSays? = read(input).let { runCatching { json.decodeFromString(PhoneSays.serializer(), it) }.getOrNull() }
+    fun fromTv(input: DataInputStream): TvSays? = read(input).let { runCatching { json.decodeFromString(TvSays.serializer(), it) }.getOrNull() }
+
+    private fun write(out: DataOutputStream, text: String) {
+        val bytes = text.toByteArray()
+        if (bytes.size > MAX_BYTES) throw IOException("Message too long")
+        synchronized(out) {
+            out.writeInt(bytes.size)
+            out.write(bytes)
+            out.flush()
+        }
+    }
+
+    private fun read(input: DataInputStream): String {
+        val size = input.readInt()
+        if (size !in 1..MAX_BYTES) throw IOException("Bad message length")
+        return String(ByteArray(size).also(input::readFully))
+    }
+}

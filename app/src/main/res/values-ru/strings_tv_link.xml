@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Разрешить %1$s воспроизводить на этом телевизоре?</string>
+    <string name="tv_link_ask_text">Он сможет запускать здесь видео и быть пультом. Проверьте, что на нём такое же число.</string>
+    <string name="tv_link_allow">Разрешить</string>
+    <string name="tv_link_play_on_tv">Смотреть на ТВ</string>
+    <string name="tv_link_choose_allow">Выберите «Разрешить» на телевизоре. На нём такое же число.</string>
+    <string name="tv_link_playing_on">Воспроизводится на %1$s</string>
+    <string name="tv_link_connected_to">Подключено к %1$s</string>
+    <string name="tv_link_denied">%1$s: этому телефону отказано.</string>
+    <string name="tv_link_not_open">Откройте Nuvio Launcher на %1$s и попробуйте снова.</string>
+    <string name="tv_link_no_answer">%1$s не отвечает.</string>
+    <string name="tv_link_other_app">На телевизоре открыто другое приложение. Кнопка «Домой» вернёт Nuvio.</string>
+    <string name="tv_link_up">Вверх</string>
+    <string name="tv_link_down">Вниз</string>
+    <string name="tv_link_left">Влево</string>
+    <string name="tv_link_right">Вправо</string>
+    <string name="tv_link_rewind">Перемотка назад</string>
+    <string name="tv_link_forward">Перемотка вперёд</string>
+</resources>

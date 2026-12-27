@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Të lejohet %1$s të luajë në këtë TV?</string>
+    <string name="tv_link_ask_text">Mund të nisë video këtu dhe të jetë telekomanda juaj. Kontrolloni që edhe ai tregon këtë numër.</string>
+    <string name="tv_link_allow">Lejo</string>
+    <string name="tv_link_play_on_tv">Luaj në TV</string>
+    <string name="tv_link_choose_allow">Zgjidhni Lejo në TV. Edhe ai tregon këtë numër.</string>
+    <string name="tv_link_playing_on">Po luhet në %1$s</string>
+    <string name="tv_link_connected_to">Lidhur me %1$s</string>
+    <string name="tv_link_denied">%1$s nuk e lejoi këtë telefon.</string>
+    <string name="tv_link_not_open">Hapni Nuvio Launcher në %1$s, pastaj provoni përsëri.</string>
+    <string name="tv_link_no_answer">%1$s nuk po përgjigjet.</string>
+    <string name="tv_link_other_app">Një aplikacion tjetër është i hapur në TV. Kreu e kthen Nuvio.</string>
+    <string name="tv_link_up">Lart</string>
+    <string name="tv_link_down">Poshtë</string>
+    <string name="tv_link_left">Majtas</string>
+    <string name="tv_link_right">Djathtas</string>
+    <string name="tv_link_rewind">Kthe prapa</string>
+    <string name="tv_link_forward">Shpejt përpara</string>
+</resources>

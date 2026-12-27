@@ -15,6 +15,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
 | `MobileSheet.kt` | A menu that slides up from the bottom (`MobileSheet`, `MobileSheetRow`): the look for a phone's menus |
 | `MobileDetailHero.kt` | What stands under a title's logo on a phone, kept short: facts, Play, four named buttons, three ratings, three lines of the story; the rest behind More (`mobileActions`) |
+| `PhoneTvLink.kt`, `PlayOnTv.kt`, `MobileTvRemote.kt` | Playing on a TV on the same Wi-Fi: finding and connecting to it; sending what would play here there (`playsOnTv` at the top of the source and player pages, `takesChannel` for Live TV); the TV button, the bar above the bottom bar and the remote. The TV's side is `core/tvlink/` |
 | `MobileRowDrag.kt` | `mobileRowDrag` and `rowDragHandle`: dragging a row of a `TvReorderList` by the lines at its end |
 | `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrub` (sliders), `mobileReorderDrag` (moving a picked-up row), `mobileScrollX`, `mobileRowScroll`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
 | `MobileSemanticTap.kt` | Tap and press-and-hold for every TV button, either way up (`mobileSemanticTap`, `MobileTouch`) |

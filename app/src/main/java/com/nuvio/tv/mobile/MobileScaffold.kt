@@ -160,16 +160,21 @@ fun MobileScaffold(
                 )
             )
         }
+        if (baseRoute == "home" && !com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled)
+            MobileTvButton(Modifier.align(Alignment.TopEnd).padding(top = topInset + NuvioTheme.spacing.sm, end = NuvioTheme.spacing.md))
         if (!liveFullNow) androidx.compose.animation.AnimatedVisibility(
             visible = hasBottomBar(currentRoute),
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
         ) {
-            MobileBottomBar(
-                pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
-                onSelect = onSelect, onMore = { showMore = true }, modifier = Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }
-            )
+            Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+                MobileOnTvBar()
+                MobileBottomBar(
+                    pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
+                    onSelect = onSelect, onMore = { showMore = true }
+                )
+            }
         }
     }
 }

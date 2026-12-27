@@ -364,6 +364,7 @@ internal fun MuiLiveTvScreen(
     }
 
     fun enterFullscreen() {
+        if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return
         vm.markFullscreenOpened()
         full = true
     }

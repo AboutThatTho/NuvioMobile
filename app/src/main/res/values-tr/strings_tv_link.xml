@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">%1$s Bu TV\'de Oynatabilsin mi?</string>
+    <string name="tv_link_ask_text">Burada video başlatabilir ve kumandanız olabilir. Onun da bu sayıyı gösterdiğini kontrol edin.</string>
+    <string name="tv_link_allow">İzin Ver</string>
+    <string name="tv_link_play_on_tv">TV\'de Oynat</string>
+    <string name="tv_link_choose_allow">TV\'de İzin Ver\'i seçin. O da bu sayıyı gösteriyor.</string>
+    <string name="tv_link_playing_on">%1$s üzerinde oynatılıyor</string>
+    <string name="tv_link_connected_to">%1$s cihazına bağlı</string>
+    <string name="tv_link_denied">%1$s bu telefona izin vermedi.</string>
+    <string name="tv_link_not_open">%1$s üzerinde Nuvio Launcher\'ı açıp yeniden deneyin.</string>
+    <string name="tv_link_no_answer">%1$s yanıt vermiyor.</string>
+    <string name="tv_link_other_app">TV\'de başka bir uygulama açık. Ana Sayfa, Nuvio\'yu geri getirir.</string>
+    <string name="tv_link_up">Yukarı</string>
+    <string name="tv_link_down">Aşağı</string>
+    <string name="tv_link_left">Sol</string>
+    <string name="tv_link_right">Sağ</string>
+    <string name="tv_link_rewind">Geri Sar</string>
+    <string name="tv_link_forward">İleri Sar</string>
+</resources>

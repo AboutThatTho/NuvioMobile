@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Povoliť zariadeniu %1$s prehrávať na tomto TV?</string>
+    <string name="tv_link_ask_text">Môže tu spúšťať videá a slúžiť ako ovládač. Skontrolujte, či tiež ukazuje toto číslo.</string>
+    <string name="tv_link_allow">Povoliť</string>
+    <string name="tv_link_play_on_tv">Prehrať na TV</string>
+    <string name="tv_link_choose_allow">Na TV zvoľte Povoliť. Tiež ukazuje toto číslo.</string>
+    <string name="tv_link_playing_on">Prehráva sa na %1$s</string>
+    <string name="tv_link_connected_to">Pripojené k %1$s</string>
+    <string name="tv_link_denied">%1$s tento telefón nepovolil.</string>
+    <string name="tv_link_not_open">Otvorte Nuvio Launcher na %1$s a skúste to znova.</string>
+    <string name="tv_link_no_answer">%1$s neodpovedá.</string>
+    <string name="tv_link_other_app">Na TV je otvorená iná aplikácia. Domov vráti Nuvio.</string>
+    <string name="tv_link_up">Hore</string>
+    <string name="tv_link_down">Dole</string>
+    <string name="tv_link_left">Vľavo</string>
+    <string name="tv_link_right">Vpravo</string>
+    <string name="tv_link_rewind">Pretočiť späť</string>
+    <string name="tv_link_forward">Pretočiť dopredu</string>
+</resources>

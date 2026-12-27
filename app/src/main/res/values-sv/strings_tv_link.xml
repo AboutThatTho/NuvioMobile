@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Får %1$s spela på den här TV:n?</string>
+    <string name="tv_link_ask_text">Den kan starta videor här och vara din fjärrkontroll. Kontrollera att den också visar den här siffran.</string>
+    <string name="tv_link_allow">Tillåt</string>
+    <string name="tv_link_play_on_tv">Spela på TV</string>
+    <string name="tv_link_choose_allow">Välj Tillåt på TV:n. Den visar också den här siffran.</string>
+    <string name="tv_link_playing_on">Spelas på %1$s</string>
+    <string name="tv_link_connected_to">Ansluten till %1$s</string>
+    <string name="tv_link_denied">%1$s tillät inte den här telefonen.</string>
+    <string name="tv_link_not_open">Öppna Nuvio Launcher på %1$s och försök igen.</string>
+    <string name="tv_link_no_answer">%1$s svarar inte.</string>
+    <string name="tv_link_other_app">En annan app är öppen på TV:n. Hem tar tillbaka Nuvio.</string>
+    <string name="tv_link_up">Upp</string>
+    <string name="tv_link_down">Ned</string>
+    <string name="tv_link_left">Vänster</string>
+    <string name="tv_link_right">Höger</string>
+    <string name="tv_link_rewind">Spola tillbaka</string>
+    <string name="tv_link_forward">Spola framåt</string>
+</resources>

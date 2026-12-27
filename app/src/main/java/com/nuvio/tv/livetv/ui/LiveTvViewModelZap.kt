@@ -52,6 +52,7 @@ internal fun LiveTvViewModel.previousChannel(): LiveChannel? =
     uiState.value.resolvePreviousChannel(userState.value.previousChannelKey, ::channelByKey)
 /** The channel to start in the preview when Live TV opens ("Resume last channel in preview"). */
 suspend fun LiveTvViewModel.resumeCandidate(): LiveChannel? {
+    if (com.nuvio.tv.mobile.PhoneTvLink.state.value.connected) return null
     val s = prefs.currentSettings()
     if (!s.resumeLastInPreview || !s.showPreview) return null
     val profile = prefs.currentProfile
@@ -78,6 +79,7 @@ internal fun LiveTvViewModel.skipCrashed(key: String): Boolean {
 }
 /** The last watched channel, once each time the app is opened, when "Start in Full Screen" is on. */
 internal suspend fun LiveTvViewModel.autoPlayCandidate(waitForChannelsMs: Long = 15_000L, consumeOnMiss: Boolean = true): LiveChannel? {
+    if (com.nuvio.tv.mobile.PhoneTvLink.state.value.connected) return null // Nothing starts by itself on the TV
     val open = LiveTvAppOpens.count
     if (session.autoPlayedForOpen == open) return null
     if (consumeOnMiss) session.autoPlayedForOpen = open

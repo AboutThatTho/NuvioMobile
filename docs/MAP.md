@@ -2374,6 +2374,16 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
 
+## tv/core/tvlink
+
+- `KnownDevices.kt`: KnownDevices
+- `TvKeyPresses.kt`: TvKeyPresses
+- `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
+- `TvLinkHost.kt`: WatchedOnTv, TvLinkHost, TV_ID
+- `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PlayOnTvRequest, TvState, TvLinkCode, sha256(), hex(), +1
+- `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
+
 ## tv/core/usenet
 
 - `BuiltInUsenetOrder.kt`: BuiltInUsenetOrder
@@ -2827,6 +2837,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
+- `TvLinkEffect.kt`: TvLinkEffect(), TvLinkQuestion()
 
 ## tv/livetv/branding
 
@@ -3357,6 +3368,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), PhoneTvLinkEffect(), MobileTvButton(), HomeTopBarTvButton(), MobileOnTvBar(), OnTvBar(), TvPages()
+- `PhoneTvLink.kt`: NearbyTv, PhoneTvState, PhoneTvLink
+- `PlayOnTv.kt`: PlayOnTv, playsOnTv()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3792,6 +3809,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSyncSidePanel.kt`: SubtitleSyncSidePanel()
 - `SubtitleTimingDialog.kt`: SubtitleTimingDialog(), subtitleCueListItemKey(), selectAutoSyncVisibleCues()
 - `TorrentOverlay.kt`: TorrentOverlay()
+- `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `Vc1VideoFormatHeuristics.kt`: Vc1VideoFormatHeuristics
 - `VodCacheWriteSink.kt`: VodCacheWriteSink
 

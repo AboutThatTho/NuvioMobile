@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Cho Phép %1$s Phát Trên TV Này?</string>
+    <string name="tv_link_ask_text">Thiết bị này có thể phát video ở đây và làm điều khiển từ xa. Hãy kiểm tra nó cũng hiện số này.</string>
+    <string name="tv_link_allow">Cho Phép</string>
+    <string name="tv_link_play_on_tv">Phát Trên TV</string>
+    <string name="tv_link_choose_allow">Chọn Cho Phép trên TV. TV cũng hiện số này.</string>
+    <string name="tv_link_playing_on">Đang phát trên %1$s</string>
+    <string name="tv_link_connected_to">Đã kết nối với %1$s</string>
+    <string name="tv_link_denied">%1$s không cho phép điện thoại này.</string>
+    <string name="tv_link_not_open">Mở Nuvio Launcher trên %1$s rồi thử lại.</string>
+    <string name="tv_link_no_answer">%1$s không phản hồi.</string>
+    <string name="tv_link_other_app">Một ứng dụng khác đang mở trên TV. Trang chủ sẽ đưa Nuvio trở lại.</string>
+    <string name="tv_link_up">Lên</string>
+    <string name="tv_link_down">Xuống</string>
+    <string name="tv_link_left">Trái</string>
+    <string name="tv_link_right">Phải</string>
+    <string name="tv_link_rewind">Tua Lại</string>
+    <string name="tv_link_forward">Tua Đi</string>
+</resources>

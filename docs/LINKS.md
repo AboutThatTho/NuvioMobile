@@ -7,7 +7,7 @@ as `%20`. A link opened while the profile picker is showing waits until a profil
 |---|---|
 | `nuvio://tmdb/movie/<id>`, `nuvio://tmdb/tv/<id>`, `nuvio://imdb/movie/<id>` | Opens a movie's or show's page |
 | `nuvio://search?q=<text>` | Search, across everything |
-| `nuvio://livetv/channel/<name, number or id>` | Tunes to a channel. When several match, the closest name wins, then the best quality |
+| `nuvio://livetv/channel/<name, number or id>` | Tunes to a channel. When several match, the closest name wins, then the best quality. `?name=<name>` after an id is used when this TV has no channel with that id |
 | `nuvio://livetv/search?q=<text>` | Search, in Live TV |
 | `nuvio://music/playlist/<name or id>` | Plays a playlist: yours in Library, your YouTube Music account's, your Navidrome server's (`navidrome:<id>`), or any public YouTube playlist id. `liked` plays your Liked Songs |
 | `nuvio://music/song/<id>` | Plays a song: a YouTube video id, `navidrome:<id>`, or words to search for |

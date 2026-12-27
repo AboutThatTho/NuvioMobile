@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">לאפשר ל-%1$s לנגן בטלוויזיה הזו?</string>
+    <string name="tv_link_ask_text">הוא יכול להפעיל כאן סרטונים ולשמש כשלט. ודאו שגם הוא מציג את המספר הזה.</string>
+    <string name="tv_link_allow">אישור</string>
+    <string name="tv_link_play_on_tv">הפעלה בטלוויזיה</string>
+    <string name="tv_link_choose_allow">בחרו \"אישור\" בטלוויזיה. גם היא מציגה את המספר הזה.</string>
+    <string name="tv_link_playing_on">מתנגן ב-%1$s</string>
+    <string name="tv_link_connected_to">מחובר אל %1$s</string>
+    <string name="tv_link_denied">%1$s לא אישרה את הטלפון הזה.</string>
+    <string name="tv_link_not_open">פתחו את Nuvio Launcher ב-%1$s ונסו שוב.</string>
+    <string name="tv_link_no_answer">%1$s לא מגיבה.</string>
+    <string name="tv_link_other_app">אפליקציה אחרת פתוחה בטלוויזיה. לחצן הבית מחזיר את Nuvio.</string>
+    <string name="tv_link_up">למעלה</string>
+    <string name="tv_link_down">למטה</string>
+    <string name="tv_link_left">שמאלה</string>
+    <string name="tv_link_right">ימינה</string>
+    <string name="tv_link_rewind">הרצה אחורה</string>
+    <string name="tv_link_forward">הרצה קדימה</string>
+</resources>

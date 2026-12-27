@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">%1$s-কে এই টিভিতে চালাতে দেবেন?</string>
+    <string name="tv_link_ask_text">এটি এখানে ভিডিও চালাতে ও আপনার রিমোট হতে পারবে। দেখে নিন সেটিতেও এই সংখ্যাটি আছে।</string>
+    <string name="tv_link_allow">অনুমতি দিন</string>
+    <string name="tv_link_play_on_tv">টিভিতে চালান</string>
+    <string name="tv_link_choose_allow">টিভিতে \"অনুমতি দিন\" বেছে নিন। সেখানেও এই সংখ্যাটি আছে।</string>
+    <string name="tv_link_playing_on">%1$s-এ চলছে</string>
+    <string name="tv_link_connected_to">%1$s-এর সাথে সংযুক্ত</string>
+    <string name="tv_link_denied">%1$s এই ফোনটিকে অনুমতি দেয়নি।</string>
+    <string name="tv_link_not_open">%1$s-এ Nuvio Launcher খুলে আবার চেষ্টা করুন।</string>
+    <string name="tv_link_no_answer">%1$s সাড়া দিচ্ছে না।</string>
+    <string name="tv_link_other_app">টিভিতে অন্য একটি অ্যাপ খোলা আছে। হোম চাপলে Nuvio ফিরে আসবে।</string>
+    <string name="tv_link_up">উপরে</string>
+    <string name="tv_link_down">নিচে</string>
+    <string name="tv_link_left">বামে</string>
+    <string name="tv_link_right">ডানে</string>
+    <string name="tv_link_rewind">পিছনে টানুন</string>
+    <string name="tv_link_forward">দ্রুত এগিয়ে নিন</string>
+</resources>

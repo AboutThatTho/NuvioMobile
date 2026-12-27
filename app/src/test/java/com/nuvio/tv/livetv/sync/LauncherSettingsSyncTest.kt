@@ -124,7 +124,7 @@ class LauncherSettingsSyncTest {
         "image_performance", "info_bar_carry_over", "launch_animation", "launcher_app_backgrounds", "launcher_capabilities",
         "launcher_idle_compile", "launcher_key_filter", "launcher_navigation_sounds", "launcher_safe_mode", "launcher_setup",
         "launcher_sleep_timer", "launcher_volume_keys", "livetv_audio_sync", "livetv_start_guard", "livetv_start_page",
-        "nutube_quality", "nuvio_audio_sync", "nuvio_seven_band_equalizer", "performance_mode", "phone_alerts", "phone_own_menu",
+        "nutube_quality", "nuvio_audio_sync", "nuvio_seven_band_equalizer", "performance_mode", "phone_alerts", "phone_own_menu", "phone_tv_link",
         "server_configuration", "settings_sharing", "startup_splash", "tv_setup", "wake_home_recovery",
         // Logins and keys kept out of every copy, and sync's own state
         "launcher_cameras", "local_playback_webhook", "nuvio_simkl_auth", "seekr", "simkl_auth_v2", "youtube_account_scopes_v3",

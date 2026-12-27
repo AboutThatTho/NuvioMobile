@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">இந்த டிவியில் இயக்க %1$s-ஐ அனுமதிக்கவா?</string>
+    <string name="tv_link_ask_text">இது இங்கே வீடியோக்களைத் தொடங்கலாம், உங்கள் ரிமோட்டாகவும் இருக்கலாம். அதிலும் இந்த எண் உள்ளதா எனப் பாருங்கள்.</string>
+    <string name="tv_link_allow">அனுமதி</string>
+    <string name="tv_link_play_on_tv">டிவியில் இயக்கு</string>
+    <string name="tv_link_choose_allow">டிவியில் \"அனுமதி\" என்பதைத் தேர்ந்தெடுங்கள். அதிலும் இந்த எண் உள்ளது.</string>
+    <string name="tv_link_playing_on">%1$s-இல் இயங்குகிறது</string>
+    <string name="tv_link_connected_to">%1$s உடன் இணைக்கப்பட்டது</string>
+    <string name="tv_link_denied">%1$s இந்த ஃபோனை அனுமதிக்கவில்லை.</string>
+    <string name="tv_link_not_open">%1$s-இல் Nuvio Launcher-ஐத் திறந்து மீண்டும் முயலுங்கள்.</string>
+    <string name="tv_link_no_answer">%1$s பதிலளிக்கவில்லை.</string>
+    <string name="tv_link_other_app">டிவியில் வேறு செயலி திறந்துள்ளது. முகப்பு Nuvio-ஐ மீண்டும் கொண்டுவரும்.</string>
+    <string name="tv_link_up">மேல்</string>
+    <string name="tv_link_down">கீழ்</string>
+    <string name="tv_link_left">இடது</string>
+    <string name="tv_link_right">வலது</string>
+    <string name="tv_link_rewind">பின்னோக்கி</string>
+    <string name="tv_link_forward">வேகமாக முன்னோக்கி</string>
+</resources>

@@ -411,7 +411,7 @@ object LiveTvLauncherRows {
                     // Not a launcher row's own link: the channel's number or name, as the guide shows them.
                     val mine = entry.liveTvPreferences().userState.first()
                     channelNamed(
-                        arg,
+                        uri.getQueryParameter("name") ?: arg, // A phone says both: its key can be another one here
                         channels.filter { it.key !in mine.hiddenChannels && it.groupId !in mine.hiddenGroups },
                         nameOf = { mine.channelNames[it.key] ?: it.name },
                         numberOf = { mine.channelNumbers[it.key] ?: it.number }

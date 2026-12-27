@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Consentire a %1$s di riprodurre su questa TV?</string>
+    <string name="tv_link_ask_text">Può avviare video qui e farti da telecomando. Controlla che mostri anche lui questo numero.</string>
+    <string name="tv_link_allow">Consenti</string>
+    <string name="tv_link_play_on_tv">Riproduci sulla TV</string>
+    <string name="tv_link_choose_allow">Scegli Consenti sulla TV. Mostra anche lei questo numero.</string>
+    <string name="tv_link_playing_on">In riproduzione su %1$s</string>
+    <string name="tv_link_connected_to">Connesso a %1$s</string>
+    <string name="tv_link_denied">%1$s non ha consentito questo telefono.</string>
+    <string name="tv_link_not_open">Apri Nuvio Launcher su %1$s, poi riprova.</string>
+    <string name="tv_link_no_answer">%1$s non risponde.</string>
+    <string name="tv_link_other_app">Sulla TV è aperta un\'altra app. Home riporta a Nuvio.</string>
+    <string name="tv_link_up">Su</string>
+    <string name="tv_link_down">Giù</string>
+    <string name="tv_link_left">Sinistra</string>
+    <string name="tv_link_right">Destra</string>
+    <string name="tv_link_rewind">Indietro veloce</string>
+    <string name="tv_link_forward">Avanti veloce</string>
+</resources>

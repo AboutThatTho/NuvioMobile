@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Lejátszhat a(z) %1$s ezen a TV-n?</string>
+    <string name="tv_link_ask_text">Videókat indíthat itt, és távirányítóként szolgálhat. Ellenőrizd, hogy ő is ezt a számot mutatja.</string>
+    <string name="tv_link_allow">Engedélyezés</string>
+    <string name="tv_link_play_on_tv">Lejátszás a TV-n</string>
+    <string name="tv_link_choose_allow">Válaszd az Engedélyezést a TV-n. Az is ezt a számot mutatja.</string>
+    <string name="tv_link_playing_on">Lejátszás itt: %1$s</string>
+    <string name="tv_link_connected_to">Csatlakozva: %1$s</string>
+    <string name="tv_link_denied">%1$s nem engedélyezte ezt a telefont.</string>
+    <string name="tv_link_not_open">Nyisd meg a Nuvio Launchert itt: %1$s, majd próbáld újra.</string>
+    <string name="tv_link_no_answer">%1$s nem válaszol.</string>
+    <string name="tv_link_other_app">Másik alkalmazás van nyitva a TV-n. A Kezdőlap visszahozza a Nuviót.</string>
+    <string name="tv_link_up">Fel</string>
+    <string name="tv_link_down">Le</string>
+    <string name="tv_link_left">Balra</string>
+    <string name="tv_link_right">Jobbra</string>
+    <string name="tv_link_rewind">Visszatekerés</string>
+    <string name="tv_link_forward">Előretekerés</string>
+</resources>

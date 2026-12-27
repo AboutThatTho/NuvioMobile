@@ -61,6 +61,7 @@ fun LauncherNavEffects(navController: NavHostController) {
     }
 
     com.nuvio.tv.mobile.PhoneFilmWindow.NavEffect(navController)
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.mobile.PhoneTvLinkEffect() else TvLinkEffect(navController)
 
     // Whether Nuvio is on screen: closing the app never starts nuTube's audio.
     val lifecycle = LocalLifecycleOwner.current.lifecycle

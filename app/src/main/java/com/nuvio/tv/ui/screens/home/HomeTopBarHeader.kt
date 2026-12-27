@@ -169,6 +169,7 @@ fun HomeTopBarHeader(
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically
     ) {
+        com.nuvio.tv.mobile.HomeTopBarTvButton() // A phone held sideways, near a TV
         // Downloads Button
         if (onDownloadsClick != null) {
             NuvioOverlayButton(
