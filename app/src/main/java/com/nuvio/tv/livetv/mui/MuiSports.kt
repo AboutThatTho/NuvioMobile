@@ -1183,7 +1183,7 @@ private fun Sections(
 // Share one local day and date formatter across a page instead of creating
 // calendars during focus search each time a row scrolls back into view.
 @Composable
-private fun rememberCardDates(now: Long): SportsCardDates {
+internal fun rememberCardDates(now: Long): SportsCardDates {
     val zone = TimeZone.getDefault()
     val locale = Locale.getDefault()
     val localDay = (now + zone.getOffset(now)) / 86_400_000L
@@ -1737,6 +1737,8 @@ internal fun MuiMatchCard(
     rowDetails: State<Boolean>? = null,
     faded: State<Boolean>? = null,
     requester: FocusRequester? = null,
+    /** The picture's height; another only for a row on Home, whose cards have its own size. */
+    height: Dp = CARD_H,
     onLong: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
@@ -1769,7 +1771,7 @@ internal fun MuiMatchCard(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         // Measure the caption and badges first. Only the artwork gives up space.
         val artwork = if (fitPair) Modifier.weight(1f, fill = false) else Modifier
-        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, card = true, requester = requester, onFocusChange = { if (it) MuiStage.teams(c1, c2) }, onLong = onLong, onClick = onClick) { focused ->
+        MuiFocusBox(artwork.fillMaxWidth().height(height), shape = gameCardShape, scale = 1f, card = true, requester = requester, onFocusChange = { if (it) MuiStage.teams(c1, c2) }, onLong = onLong, onClick = onClick) { focused ->
             // The glow margin retains a completely faded previous game. Keep its
             // real focus target, dimensions and text so Left still works immediately.
             if (!focused && faded?.value == true) return@MuiFocusBox
@@ -1814,12 +1816,12 @@ internal fun MuiMatchCard(
                 else if (badge != null) MuiText(badge, size = 12, weight = FontWeight.Bold, color = Color.White, maxLines = 1,
                     modifier = Modifier.align(Alignment.TopStart).padding(ch * 0.07f).clip(RoundedCornerShape(50)).background(Color(0xAD000000)).padding(horizontal = 8.dp, vertical = 2.dp))
                 if (reminded) Icon(Icons.Filled.NotificationsActive, null, tint = Color.White, modifier = Modifier.align(Alignment.TopEnd).padding(ch * 0.07f).size(ch * 0.14f))
-                if (league != null && imagesReady) GameLeagueBadge(league, rowArtwork.badges, ch, fullArt)
+                if (league != null && imagesReady) GameLeagueBadge(league, rowArtwork.badges, ch, fullArt, if (ch > cw) 0.29f else 0.17f) // A tall card (Home): under the time, not beside it
                 if (showImage || (crests && !imagesReady)) Unit
                 else if (crests) {
                     // Both crests: centres at 25% and 75% of the width, 54% down, 52% of the height (over the darker half).
                     // The design's own placement: centres at 50% -/+ (crest spread x 50%) of the width (24% and 76%), 55.5% down.
-                    val crest = ch * look.crest.toFloat()
+                    val crest = minOf(ch * look.crest.toFloat(), cw * 0.44f) // A tall card (Home) has less room across than down
                     val spread = look.cgap.toFloat() * 0.5f
                     val shade = look.halo.toFloat()
                     if (fullArt) {
