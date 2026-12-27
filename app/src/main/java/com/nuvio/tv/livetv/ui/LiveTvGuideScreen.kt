@@ -1231,10 +1231,8 @@ private fun LiveTvGuideScreenBody(
             LiveTvSearchBridge.origin.value = LiveTvSearchBridge.GUIDE
             onOpenNuvioSearch()
         } else {
-            if (g.id != ui.selectedGroupId) {
-                viewModel.selectGroup(g.id)
-                row = 0
-            }
+            viewModel.selectGroup(g.id) // Also the group on the screen: another may be on its way
+            if (g.id != ui.selectedGroupId) row = 0
             resetToNow()
             groupsOpen = false
             nameFocus = settings.browseByChannelName
@@ -2004,7 +2002,7 @@ private fun LiveTvGuideScreenBody(
                                     else -> false
                                 }
                             }
-                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable()
+                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable().then(if (phoneList) Modifier.guidePhoneGroupSwipe(ui.groups, ui.selectedGroupId, pickGroup) else Modifier)
                     ) {
                         when {
                             !ui.hasSources -> EmptyGuideMessage(

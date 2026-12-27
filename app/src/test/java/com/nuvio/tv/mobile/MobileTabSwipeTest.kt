@@ -50,18 +50,33 @@ class MobileTabSwipeTest {
         assertEquals(0f, page.shift, 0.01f)
     }
 
-    @Test fun `a finger down again takes over and the page still comes to rest`() = runTest {
+    @Test fun `movements told before the finger's start still count`() = runTest {
+        val page = page()
+        page.pull(-300f)
+        page.take()
+        page.pull(-100f)
+        assertEquals(-400f, page.pulled, 0.01f)
+        assertEquals(-400f, page.shift, 0.01f)
+    }
+
+    @Test fun `quick swipes each count, whether the last one was still on its way out or in`() = runTest {
         val page = page()
         var picked = 0
         page.pull(-400f)
         page.settle(-1_000f) { picked++ }
         frames(3)
         page.take()
+        assertEquals("the tab it was going to comes", 1, picked)
+        assertEquals("a new swipe starts from nothing", 0f, page.shift, 0.01f)
+        page.pull(-300f)
+        page.settle(-1_000f) { picked++ }
+        frames(12)
+        page.take()
+        assertEquals("and only once", 2, picked)
         page.pull(30f)
-        frames(3)
         page.settle(0f) { picked++ }
         frames(40)
-        assertEquals(0, picked)
+        assertEquals(2, picked)
         assertEquals(0f, page.shift, 0.01f)
     }
 }

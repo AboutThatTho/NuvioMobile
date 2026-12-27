@@ -18,10 +18,12 @@ Everything since 1.3.0-beta.2.
 - Load Before Play also works for add-ons that give plain web links, not only for links marked as ready.
 - Button Mapper: a remote button can be Previous Channel. It switches back to the channel you watched before; outside Live TV it opens the last channel you watched.
 - nuTube: a short video no longer shows "This Link Isn't Working".
+- Live TV on an upright phone: swipe the channel list left or right to go to the next or previous group (#123).
 - Live TV on an upright phone: drag the channel up for full screen or down to the small window, as nuTube, movies and shows do.
 - Phones and tablets: notifications (Settings › Notifications) for new episodes of shows whose bell you rang, new nuTube videos, reminders, games about to start, score alerts, and finished recordings and downloads. All off until you turn them on, each with its own switch, and with Quiet Hours.
 - Music and nuTube in the background: they no longer stop after about 30 seconds where YouTube refuses a stream's links. New links are fetched another way and it plays on.
 - Live TV: TV Guide on the player's bar opens the guide on a TV, instead of going back to the channel.
+- Live TV: a channel opened straight into full screen from another page (Home, Sports, a reminder) shows its picture. It could be black with only sound.
 - Glass theme: the channel details beside Live TV's channel list are readable, and the guide's frame shows its bottom edge.
 - nuTube on a phone: a video's menu opens only when you hold it on purpose, not when you stop the list with your thumb.
 - Live TV on a phone: leave Nuvio while a channel plays full screen and it plays on in a small window over your other apps, as movies do.

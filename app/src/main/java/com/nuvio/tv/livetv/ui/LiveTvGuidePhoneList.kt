@@ -64,6 +64,7 @@ import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.mobile.MobileTouchDialog
+import com.nuvio.tv.mobile.mobileTabSwipe
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
@@ -151,6 +152,16 @@ internal fun GuidePhoneTop(
         onHold = { allGroups = false; onGroupMenu(it) },
         onDismiss = { allGroups = false }
     )
+}
+
+/** The groups a sideways swipe goes through: the buttons' order, past the locked ones (they ask for the PIN when tapped). */
+internal fun swipeGroups(groups: List<ChannelGroup>): List<ChannelGroup> = groups.filter { it.id != ChannelGroup.SEARCH && !it.locked }
+
+/** The phone's channel list: a swipe sideways goes to the group beside this one, as nuTube's tabs do. The timeline's swipe is the time. */
+@Composable
+internal fun Modifier.guidePhoneGroupSwipe(groups: List<ChannelGroup>, selectedId: String?, onGroup: (ChannelGroup) -> Unit): Modifier {
+    val order = remember(groups) { swipeGroups(groups) }
+    return mobileTabSwipe(order.indexOfFirst { it.id == selectedId }, order.size) { at -> order.getOrNull(at)?.let(onGroup) }
 }
 
 @Composable

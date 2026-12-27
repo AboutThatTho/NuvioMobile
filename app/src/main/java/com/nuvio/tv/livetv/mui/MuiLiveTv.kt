@@ -681,8 +681,12 @@ internal fun MuiLiveTvScreen(
                     .clip(RoundedCornerShape(14.dp))
                 else -> Modifier.size(1.dp)
             }
+            // Not made before it has a place: opened straight into full screen, the video layer could stay as small as
+            // the 1 dp it was made at (black picture, sound fine). Once made it is kept.
+            val placed = remember { mutableStateOf(false) }
+            if (full || r != null) placed.value = true
             // A recording/replay in full screen: a fresh surface (see archiveSurface).
-            androidx.compose.runtime.key(full && archiveSurface) { LivePlayerSurface(
+            if (placed.value) androidx.compose.runtime.key(full && archiveSurface) { LivePlayerSurface(
                 player = vm.playback.player,
                 subtitleAppearance = settings.subtitleAppearance,
                 useSurfaceView = true,
