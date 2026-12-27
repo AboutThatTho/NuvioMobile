@@ -213,7 +213,6 @@
 <string name="setup_sync_title">Setup Sync</string>
 <string name="setup_sync_working">Bringing Your Setup to This Device…</string>
 <string name="setup_sync_background">Carry On While It Syncs</string>
-<string name="setup_sync_done">Your Setup Is Here</string>
 <string name="setup_sync_not_done">Setup Not Synced Yet</string>
 <string name="setup_sync_not_done_body">Couldn\'t confirm that your setup reached this device. Check the device\'s internet connection and try again.</string>
 <string name="setup_sync_retry">Try Again</string>

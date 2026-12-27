@@ -412,7 +412,6 @@
     <string name="setup_sync_title">设置同步</string>
     <string name="setup_sync_working">正在将你的设置带到此设备…</string>
     <string name="setup_sync_background">同步时继续使用</string>
-    <string name="setup_sync_done">你的设置已到位</string>
     <string name="setup_sync_not_done">设置尚未同步</string>
     <string name="setup_sync_not_done_body">无法确认你的设置已到达此设备。请检查设备的网络连接后重试。</string>
     <string name="setup_sync_retry">重试</string>

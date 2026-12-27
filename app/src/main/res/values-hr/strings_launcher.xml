@@ -418,7 +418,6 @@
     <string name="setup_sync_title">Sinkronizacija postavki</string>
     <string name="setup_sync_working">Prenošenje tvojih postavki na ovaj uređaj…</string>
     <string name="setup_sync_background">Nastavi dok se sinkronizira</string>
-    <string name="setup_sync_done">Tvoje su postavke ovdje</string>
     <string name="setup_sync_not_done">Postavke još nisu sinkronizirane</string>
     <string name="setup_sync_not_done_body">Nije moguće potvrditi da su postavke stigle na ovaj uređaj. Provjeri internetsku vezu uređaja i pokušaj ponovno.</string>
     <string name="setup_sync_retry">Pokušaj ponovno</string>

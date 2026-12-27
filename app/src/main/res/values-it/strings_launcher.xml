@@ -418,7 +418,6 @@
     <string name="setup_sync_title">Sincronizzazione della configurazione</string>
     <string name="setup_sync_working">Trasferimento della configurazione su questo dispositivo…</string>
     <string name="setup_sync_background">Continua durante la sincronizzazione</string>
-    <string name="setup_sync_done">La tua configurazione è arrivata</string>
     <string name="setup_sync_not_done">Configurazione non ancora sincronizzata</string>
     <string name="setup_sync_not_done_body">Impossibile confermare che la configurazione sia arrivata su questo dispositivo. Controlla la connessione Internet del dispositivo e riprova.</string>
     <string name="setup_sync_retry">Riprova</string>

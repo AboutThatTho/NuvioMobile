@@ -418,7 +418,6 @@
     <string name="setup_sync_title">Sincronizarea configurării</string>
     <string name="setup_sync_working">Se aduce configurarea pe acest dispozitiv…</string>
     <string name="setup_sync_background">Continuă în timpul sincronizării</string>
-    <string name="setup_sync_done">Configurarea ta e aici</string>
     <string name="setup_sync_not_done">Configurarea nu e sincronizată încă</string>
     <string name="setup_sync_not_done_body">Nu s-a putut confirma că setările au ajuns pe acest dispozitiv. Verifică internetul dispozitivului și încearcă din nou.</string>
     <string name="setup_sync_retry">Reîncearcă</string>

@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Sinkronizimi i konfigurimit</string>
     <string name="setup_sync_working">Po sillet konfigurimi në këtë pajisje…</string>
     <string name="setup_sync_background">Vazhdo ndërsa sinkronizohet</string>
-    <string name="setup_sync_done">Konfigurimi yt është këtu</string>
     <string name="setup_sync_not_done">Konfigurimi ende nuk është sinkronizuar</string>
     <string name="setup_sync_not_done_body">Nuk u konfirmua dot që konfigurimi arriti në këtë pajisje. Kontrollo internetin e pajisjes dhe provo sërish.</string>
     <string name="setup_sync_retry">Provo sërish</string>

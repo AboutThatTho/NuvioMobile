@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sync.DriveAccount
 import com.nuvio.tv.livetv.sync.DriveSyncState
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
@@ -33,28 +34,17 @@ import org.robolectric.annotation.GraphicsMode
 class MobileSetupSyncTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun `each outcome has its buttons, and they answer a tap`() {
+    @Test fun `every button answers a tap, and while it is busy only the last one shows`() {
         val calls = mutableListOf<String>()
-        val working = mutableStateOf(true)
-        val synced = mutableStateOf(false)
-        compose.setContent { NuvioTheme { MobileSetupSync(working.value, synced.value, null, { calls += "retry" }, { calls += "done" }) } }
-        fun tap(text: String) = compose.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
-        tap("Carry On While It Syncs")
-        working.value = false
-        tap("Try Again")
-        tap("Do It Later")
-        synced.value = true
-        tap("Continue")
-        assertEquals(listOf("done", "retry", "done", "done"), calls)
-    }
-
-    @Test fun `before Google Drive is connected it offers that, or doing it later`() {
-        val calls = mutableListOf<String>()
-        compose.setContent { NuvioTheme { MobileSetupSync(false, false, null, { calls += "retry" }, { calls += "done" }, onConnect = { calls += "connect" }) } }
-        fun tap(text: String) = compose.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
-        tap("Connect Google Drive")
-        tap("Do It Later")
-        assertEquals(listOf("connect", "done"), calls)
+        val status = mutableStateOf<String?>("Busy")
+        val buttons = listOf(R.string.iptv_setup_sync_use_saved, R.string.iptv_setup_sync_combine, R.string.iptv_setup_sync_not_now)
+            .map { id -> id to { calls += id.toString(); Unit } }
+        compose.setContent { NuvioTheme { MobileSetupSync("Title", "Body", status.value, buttons) } }
+        fun button(text: String) = compose.onNode(hasText(text) and hasClickAction())
+        button("Combine Both").assertDoesNotExist()
+        status.value = null
+        listOf("Use the Saved Setup", "Combine Both", "Not Now").forEach { button(it).performScrollTo().performClick() }
+        assertEquals(buttons.map { it.first.toString() }, calls)
     }
 
     @Test fun `a device is asked once, while it isn't connected and never said no`() {

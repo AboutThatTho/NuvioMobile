@@ -1,14 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
@@ -23,31 +15,29 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.ui.LiveDialog
-import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.livetv.ui.MenuItem
 import com.nuvio.tv.livetv.ui.TextInputDialog
+import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** One of Setup Sync's pop-ups: its name, a title, what it is about, [number] large when there is one, and the choices. */
+/** One of Setup Sync's pop-ups: a title, what it is about, [number] large when there is one, and the choices. */
 @Composable
 internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, number: String? = null, warning: Boolean = false, choices: @Composable ColumnScope.() -> Unit) =
-    LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
-        Spacer(Modifier.height(6.dp))
-        LiveText(body, color = if (warning) NuvioTheme.colors.Warning else NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 8)
-        if (number != null) LiveText(number, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.padding(top = 14.dp))
-        Spacer(Modifier.height(14.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp), content = choices)
-    }
+    NuvioMenuDialog(
+        title = "", onDismiss = onDismiss, suppressFirstKeyUp = false, content = choices,
+        // The menu's own title is one line, and these are sentences in many languages.
+        details = {
+            Text(title, style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = if (warning) NuvioTheme.colors.Warning else NuvioTheme.colors.TextSecondary)
+            if (number != null) Text(number, style = MaterialTheme.typography.headlineSmall, color = NuvioTheme.colors.TextPrimary)
+        }
+    )
 
 /** "123456" as "123 456", easier to compare across a room. */
 private fun spaced(digits: String) = digits.chunked(3).joinToString(" ")
@@ -194,13 +184,11 @@ internal fun SetupDevicesDialog(vault: SetupVault, onClose: () -> Unit) {
             onDismiss = onClose, warning = failed
         ) {
             val dates = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, LocalConfiguration.current.locales[0])
-            Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()).padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                others.forEachIndexed { i, device ->
-                    MenuItem(
-                        stringResource(R.string.setup_vault_devices_added, device.name, dates.format(java.util.Date(device.addedMs))),
-                        if (i == 0) Modifier.focusRequester(first) else Modifier
-                    ) { chosen = device }
-                }
+            others.forEachIndexed { i, device ->
+                MenuItem(
+                    stringResource(R.string.setup_vault_devices_added, device.name, dates.format(java.util.Date(device.addedMs))),
+                    if (i == 0) Modifier.focusRequester(first) else Modifier
+                ) { chosen = device }
             }
             MenuItem(stringResource(R.string.action_close), if (others.isEmpty()) Modifier.focusRequester(first) else Modifier) { onClose() }
         }

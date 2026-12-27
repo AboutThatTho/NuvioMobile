@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Συγχρονισμός ρυθμίσεων</string>
     <string name="setup_sync_working">Μεταφορά των ρυθμίσεών σας σε αυτή τη συσκευή…</string>
     <string name="setup_sync_background">Συνέχεια κατά τον συγχρονισμό</string>
-    <string name="setup_sync_done">Οι ρυθμίσεις σας είναι εδώ</string>
     <string name="setup_sync_not_done">Οι ρυθμίσεις δεν συγχρονίστηκαν ακόμη</string>
     <string name="setup_sync_not_done_body">Δεν επιβεβαιώθηκε ότι οι ρυθμίσεις έφτασαν σε αυτή τη συσκευή. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="setup_sync_retry">Δοκιμή ξανά</string>
