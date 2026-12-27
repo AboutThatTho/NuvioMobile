@@ -336,9 +336,9 @@ private fun KeyboardMovesOnlyTheSheet() {
     }
 }
 
-/** Under an upright video: the top comments, one at a time, swiped sideways. A tap opens them all. */
+/** Under an upright video: the top comments, one at a time, swiped sideways. A tap opens them all, also while there are none here yet. */
 @Composable
-internal fun NuTubeCommentsCard(count: String?, comments: List<YtComment>, onOpen: () -> Unit, modifier: Modifier) {
+internal fun NuTubeCommentsCard(count: String?, comments: List<YtComment>, loading: Boolean, onOpen: () -> Unit, modifier: Modifier) {
     val top = comments.take(CARD_COMMENTS)
     val pager = rememberPagerState { top.size }
     Column(
@@ -348,20 +348,23 @@ internal fun NuTubeCommentsCard(count: String?, comments: List<YtComment>, onOpe
     ) {
         Row(Modifier.padding(horizontal = NuvioTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.nutube_comments), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
-            count?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary) }
+            Text(count.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+            if (top.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                top.indices.forEach { Box(Modifier.size(6.dp).background(if (it == pager.currentPage) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary, CircleShape)) }
+            }
         }
-        HorizontalPager(pager, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.md), pageSpacing = NuvioTheme.spacing.md) { page ->
+        if (top.isEmpty()) Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(horizontal = NuvioTheme.spacing.md), Alignment.CenterStart) {
+            if (loading) LoadingIndicator(size = 24.dp)
+            else Text(stringResource(R.string.nutube_comment_write), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+        } else HorizontalPager(pager, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.md), pageSpacing = NuvioTheme.spacing.md) { page ->
             val comment = top[page]
-            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                 AsyncImage(comment.photo, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(28.dp).skinCard(CircleShape, NuvioTheme.colors.BackgroundElevated))
                 Text(
                     comment.text.replace('\n', ' '), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary,
                     minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
             }
-        }
-        if (top.size > 1) Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            top.indices.forEach { Box(Modifier.size(6.dp).background(if (it == pager.currentPage) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary, CircleShape)) }
         }
     }
 }

@@ -16,6 +16,8 @@ public interface MediaItemMetadata {
     String getDislikeCount();
     String getSubscriberCount();
     String getPublishedDate();
+    /** How long ago it was published, as short as YouTube has it ("14h ago"). */
+    default String getPublishedAgo() { return null; }
     String getVideoId();
     MediaItem getNextVideo();
     MediaItem getShuffleVideo();

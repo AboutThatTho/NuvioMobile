@@ -653,6 +653,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
+- `MobileSynopsisPage.kt`: MobileSynopsisPage()
 - `MobileTabSwipe.kt`: tabStep(), TabPull, mobileTabSwipe()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
 - `MobileTopLine.kt`: MobileTopLine()
@@ -697,7 +698,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
 - `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
-- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
+- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
@@ -1903,6 +1904,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
+- `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
@@ -3343,10 +3345,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
-
-## tv/mobile
-
-- `MobileSynopsisPage.kt`: MobileSynopsisPage()
 
 ## tv/settings/sharing
 

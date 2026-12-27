@@ -302,6 +302,7 @@ to change a line, change the KDoc.
 - `ScrollEdgeFade.kt`
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
   - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
+  - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].
   - `listTopFade()`: The same fade for a grid.
   - `listEdgeFade()`: The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.

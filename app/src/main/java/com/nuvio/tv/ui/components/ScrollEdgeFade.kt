@@ -52,6 +52,10 @@ fun Modifier.rowEdgeFade(state: LazyListState, startPadding: Dp = ROW_FADE + HIG
     after = state::distanceToEnd
 )
 
+/** A single line of text that runs past its room fades out at its end, while [runsOn]. */
+internal fun Modifier.textEndFade(runsOn: () -> Boolean): Modifier =
+    edgeFade(0.dp, ROW_FADE, vertical = false, before = { 0f }, after = { if (runsOn()) Float.POSITIVE_INFINITY else 0f })
+
 /** A page's list fades out under the bar above it once it has scrolled, instead of being cut off there. */
 fun Modifier.listTopFade(state: LazyListState): Modifier =
     edgeFade(LIST_TOP_FADE, 0.dp, vertical = true, before = state::distanceToStart, after = { 0f })

@@ -97,6 +97,9 @@ Everything since 1.3.0-beta.2.
 - Music on an upright phone: Play and the other buttons on an artist, album or playlist page are on one line.
 - Music on an upright phone: an artist's or album's description opens over the whole screen, under their picture, and uses the full width. Other descriptions on phones use the full width too.
 - Music on an upright phone: Home's picture fills the top of the screen and fades out behind the song's name.
+- nuTube on a phone: less clutter under a video. The title is one line that slides by when it's long, with the channel, views and age in one line under it; tap it for the full title and description.
+- nuTube on a phone: Like, Dislike and Share are plain icons beside Subscribe, and Download and Save to a Playlist are behind the three dots.
+- nuTube on a phone: the Comments button under a video is gone; tap the comments card to open them all, also while it is still loading.
 
 ## 1.3.0-beta.2
 

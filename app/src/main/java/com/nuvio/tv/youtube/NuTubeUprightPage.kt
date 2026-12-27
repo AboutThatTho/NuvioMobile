@@ -6,10 +6,11 @@ import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -21,17 +22,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.ThumbDown
+import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,12 +50,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -76,8 +84,8 @@ class NuTubeUprightActions(
 )
 
 /**
- * The page under an upright nuTube video on a phone, as in the YouTube app: the title and description, the channel
- * with Subscribe, the video's buttons, its chapters, then related videos. [fallbackTitle] shows until the details load.
+ * The page under an upright nuTube video on a phone, as in the YouTube app: the title, one line of
+ * facts, the channel and the video's buttons, its comments and chapters, then related videos. [fallbackTitle] shows until the details load.
  */
 @Composable
 fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTubeUprightActions) {
@@ -95,10 +103,11 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
     ) {
         item(key = "title") { TitleBlock(info, fallbackTitle, actions.onSeekTo, Modifier.padding(horizontal = edge)) }
         if (info != null) {
-            item(key = "channel") { ChannelLine(info, actions, Modifier.padding(horizontal = edge)) }
-            item(key = "actions") { ActionRow(info, actions, edge) }
-            if (info.commentsKey != null && state.comments.isNotEmpty()) {
-                item(key = "comments") { NuTubeCommentsCard(info.commentCount, state.comments, actions.onComments, Modifier.padding(horizontal = edge)) }
+            // The last icon, not the room round it, ends at the page's edge.
+            item(key = "buttons") { ButtonsLine(info, actions, Modifier.padding(start = edge, end = NuvioTheme.spacing.xs)) }
+            // The only way to the comments, so it's there before the first ones are, and when they couldn't be loaded.
+            if (info.commentsKey != null) item(key = "comments") {
+                NuTubeCommentsCard(info.commentCount, state.comments, state.commentsLoading, actions.onComments, Modifier.padding(horizontal = edge))
             }
             if (info.chapters.isNotEmpty()) {
                 item(key = "chapters") { Chapters(info, actions.onSeekTo, edge) }
@@ -129,107 +138,96 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
 @Composable
 private fun Heading(text: String, modifier: Modifier = Modifier) = NuvioSectionHeading(text, modifier, small = true)
 
-/** The title, views and date, and the description, cut short until it's tapped. */
+/**
+ * The title on one line, which slides by when it's too long, and one line of facts under it. A tap opens the whole title,
+ * the rest of the facts and the description; another closes them.
+ */
 @Composable
 private fun TitleBlock(info: YtVideoInfo?, fallbackTitle: String, onSeekTo: (Long) -> Unit, modifier: Modifier) {
     var open by remember(info?.videoId) { mutableStateOf(false) }
+    val title = info?.title?.takeIf { it.isNotBlank() } ?: fallbackTitle
+    val titleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+    val colors = NuvioTheme.colors
     Column(
-        modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open },
+        modifier.fillMaxWidth().clickable(enabled = info != null, role = Role.Button) { open = !open },
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
     ) {
-        Text(
-            info?.title?.takeIf { it.isNotBlank() } ?: fallbackTitle,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = NuvioTheme.colors.TextPrimary,
-            maxLines = if (open) Int.MAX_VALUE else 3,
-            overflow = TextOverflow.Ellipsis,
-        )
-        val facts = listOfNotNull(info?.viewCount, info?.publishedDate).joinToString("  ·  ")
-        if (facts.isNotBlank()) {
-            Text(facts, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
-        }
-        info?.description?.let {
-            Text(
-                withTappableTimes(it, NuvioTheme.colors.Secondary, onSeekTo),
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextSecondary,
-                maxLines = if (open) Int.MAX_VALUE else 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if (!open) {
+            FocusMarqueeText(title, focused = true, titleStyle, Modifier.fillMaxWidth(), colors.TextPrimary, fadeEnd = true)
+            if (info != null) FactsLine(info)
+        } else if (info != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                Text(title, Modifier.weight(1f), style = titleStyle, color = colors.TextPrimary)
+                Icon(Icons.Default.KeyboardArrowUp, contentDescription = null, tint = colors.TextSecondary)
+            }
+            val subscribers = info.subscribers?.let { subscriberCountOnly(it) }?.let { stringResource(R.string.nutube_channel_subscriber_count, it) }
+            val likes = info.likeCount?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.nutube_n_likes, it) }
+            listOf(listOfNotNull(info.author, subscribers), listOfNotNull(info.viewCount, likes, info.publishedDate)).forEach { facts ->
+                val line = facts.filter { it.isNotBlank() }.joinToString("  ·  ")
+                if (line.isNotBlank()) Text(line, style = MaterialTheme.typography.bodyMedium, color = colors.TextSecondary)
+            }
+            info.description?.let {
+                Text(
+                    withTappableTimes(it, colors.Secondary, onSeekTo),
+                    Modifier.padding(top = NuvioTheme.spacing.sm),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.TextSecondary,
+                )
+            }
         }
     }
 }
 
+/** Who made it, its views, how long ago, and "More", which always shows whole. */
 @Composable
-private fun ChannelLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifier: Modifier) {
-    Row(
-        modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(
-            Modifier.weight(1f).clickable(role = Role.Button, enabled = info.channelId != null, onClick = actions.onChannel),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val picture = Modifier.size(NuvioTheme.spacing.xxxl).clip(CircleShape)
-            if (info.authorImage != null) {
-                AsyncImage(info.authorImage, contentDescription = null, modifier = picture, contentScale = ContentScale.Crop)
-            } else {
-                Icon(Icons.Default.AccountCircle, contentDescription = null, modifier = picture, tint = NuvioTheme.colors.TextSecondary)
-            }
-            Column {
-                Text(
-                    info.author,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                info.subscribers?.let { subscriberCountOnly(it) }?.let {
-                    Text(
-                        stringResource(R.string.nutube_channel_subscriber_count, it),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary,
-                        maxLines = 1,
-                    )
+private fun FactsLine(info: YtVideoInfo) = Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    val colors = NuvioTheme.colors
+    val style = MaterialTheme.typography.bodySmall
+    val facts = buildAnnotatedString {
+        withStyle(SpanStyle(color = colors.TextPrimary, fontWeight = FontWeight.Medium)) { append(info.author) }
+        listOfNotNull(info.viewCount, info.publishedAgo ?: info.publishedDate).forEach { append("  $it") }
+    }
+    Text(facts, Modifier.weight(1f, fill = false), style = style, color = colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(stringResource(R.string.mobile_more), style = style, fontWeight = FontWeight.Medium, color = colors.TextPrimary, maxLines = 1)
+}
+
+/** The channel's picture and Subscribe, then the video's buttons; these go to a line of their own where they don't fit beside it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifier: Modifier) {
+    val context = LocalContext.current
+    var more by remember(info.videoId) { mutableStateOf(false) }
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(PICTURE_SIZE).clip(CircleShape)
+                    .clickable(role = Role.Button, enabled = info.channelId != null, onClick = actions.onChannel),
+            ) {
+                val picture = Modifier.fillMaxSize()
+                if (info.authorImage != null) {
+                    AsyncImage(info.authorImage, contentDescription = info.author, modifier = picture, contentScale = ContentScale.Crop)
+                } else {
+                    Icon(Icons.Default.AccountCircle, contentDescription = info.author, modifier = picture, tint = NuvioTheme.colors.TextSecondary)
                 }
             }
+            SubscribeButton(info.subscribed, actions.onSubscribe)
         }
-        Pill(
-            label = stringResource(if (info.subscribed) R.string.nutube_channel_subscribed else R.string.nutube_channel_subscribe),
-            onClick = actions.onSubscribe,
-            filled = !info.subscribed,
-        )
+        Row {
+            IconAction(
+                if (info.liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
+                stringResource(if (info.liked) R.string.nutube_label_unlike else R.string.nutube_label_like), actions.onLike, on = info.liked,
+            )
+            IconAction(
+                if (info.disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
+                stringResource(if (info.disliked) R.string.nutube_label_undislike else R.string.nutube_label_dislike), actions.onDislike, on = info.disliked,
+            )
+            IconAction(Icons.Outlined.Share, stringResource(R.string.nutube_share), { shareVideo(context, info) })
+            IconAction(Icons.Default.MoreHoriz, stringResource(R.string.mobile_more), { more = true })
+        }
     }
-}
-
-@Composable
-private fun ActionRow(info: YtVideoInfo, actions: NuTubeUprightActions, edge: androidx.compose.ui.unit.Dp) {
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = edge),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-    ) {
-        Pill(
-            label = info.likeCount?.takeIf { it.isNotBlank() } ?: stringResource(R.string.nutube_label_like),
-            icon = Icons.Default.ThumbUp,
-            iconLabel = stringResource(if (info.liked) R.string.nutube_label_unlike else R.string.nutube_label_like),
-            on = info.liked,
-            onClick = actions.onLike,
-        )
-        Pill(
-            label = info.dislikeCount ?: stringResource(R.string.nutube_label_dislike),
-            icon = Icons.Default.ThumbDown,
-            iconLabel = stringResource(if (info.disliked) R.string.nutube_label_undislike else R.string.nutube_label_dislike),
-            on = info.disliked,
-            onClick = actions.onDislike,
-        )
-        Pill(stringResource(R.string.nutube_label_comments), actions.onComments, icon = Icons.Default.Forum)
-        val context = LocalContext.current
-        Pill(stringResource(R.string.nutube_share), { shareVideo(context, info) }, icon = Icons.Default.Share)
-        actions.onDownload?.let { Pill(stringResource(R.string.nutube_download), it, icon = Icons.Default.Download) }
-        Pill(stringResource(R.string.nutube_save_to_playlist), actions.onSave, icon = Icons.AutoMirrored.Filled.PlaylistAdd)
+    if (more) NuvioMenuDialog(title = info.title, onDismiss = { more = false }, suppressFirstKeyUp = false) {
+        actions.onDownload?.let { NuvioMenuRow(stringResource(R.string.nutube_download), onClick = { more = false; it() }) }
+        NuvioMenuRow(stringResource(R.string.nutube_save_to_playlist), onClick = { more = false; actions.onSave() })
     }
 }
 
@@ -241,31 +239,25 @@ private fun shareVideo(context: Context, info: YtVideoInfo) {
 }
 
 @Composable
-private fun Pill(
-    label: String,
-    onClick: () -> Unit,
-    icon: ImageVector? = null,
-    /** Said for the icon when [label] is only a number. */
-    iconLabel: String? = null,
-    on: Boolean = false,
-    filled: Boolean = false,
-) {
+private fun SubscribeButton(subscribed: Boolean, onClick: () -> Unit) {
     val colors = NuvioTheme.colors
-    Row(
+    Text(
+        stringResource(if (subscribed) R.string.nutube_channel_subscribed else R.string.nutube_channel_subscribe),
         Modifier
-            .skinCard(CircleShape, if (filled) colors.Secondary else colors.BackgroundCard)
+            .skinCard(CircleShape, if (subscribed) colors.BackgroundCard else colors.Secondary)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val ink = when {
-            filled -> colors.OnSecondary
-            on -> colors.Secondary
-            else -> colors.TextPrimary
-        }
-        icon?.let { Icon(it, contentDescription = iconLabel, tint = ink, modifier = Modifier.size(NuvioTheme.spacing.xl)) }
-        Text(label, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1)
+            .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
+        style = MaterialTheme.typography.labelLarge,
+        color = if (subscribed) colors.TextPrimary else colors.OnSecondary,
+        maxLines = 1,
+    )
+}
+
+/** One of the video's buttons: only its icon, in room enough for a finger. */
+@Composable
+private fun IconAction(icon: ImageVector, label: String, onClick: () -> Unit, on: Boolean = false) {
+    Box(Modifier.size(width = ACTION_WIDTH, height = NuvioTheme.spacing.xxxl).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), Alignment.Center) {
+        Icon(icon, contentDescription = label, tint = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.xl))
     }
 }
 
@@ -351,3 +343,7 @@ private fun Picture(url: String?, badge: String?, modifier: Modifier) {
 /** How much of the screen's width a chapter card takes, and a related video's picture of its line. */
 private const val CHAPTER_WIDTH = 0.42f
 private const val RELATED_PICTURE = 0.42f
+
+/** The channel's round picture, and the room of each icon: four of them fit beside "Subscribed" on a 360 dp phone. */
+private val PICTURE_SIZE = 40.dp
+private val ACTION_WIDTH = 44.dp
