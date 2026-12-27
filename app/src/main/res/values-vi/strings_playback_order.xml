@@ -15,7 +15,7 @@
     <string name="playback_order_air_date_note">"Theo thứ tự phát sóng lần đầu"</string>
     <string name="playback_order_absolute_note">"Một danh sách dài, không chia mùa"</string>
     <string name="playback_order_dvd_note">"Như trên đĩa DVD"</string>
-    <string name="playback_order_digital_note">"Như trên các dịch vụ phát trực tuyến"</string>
+    <string name="playback_order_digital_note">"Như trên dịch vụ trực tuyến"</string>
     <string name="playback_order_story_note">"Nhóm theo mạch truyện"</string>
     <string name="playback_order_production_note">"Theo thứ tự sản xuất các tập"</string>
     <string name="playback_order_tv_note">"Như đã chiếu trên TV"</string>

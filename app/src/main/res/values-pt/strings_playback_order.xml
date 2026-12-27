@@ -12,12 +12,12 @@
     <string name="playback_order_production">"Ordem de produção"</string>
     <string name="playback_order_tv">"Ordem de TV"</string>
     <string name="playback_order_original_note">"As temporadas habituais da série"</string>
-    <string name="playback_order_air_date_note">"Pela ordem em que os episódios estrearam"</string>
-    <string name="playback_order_absolute_note">"Uma única lista longa, sem temporadas"</string>
+    <string name="playback_order_air_date_note">"Como estrearam"</string>
+    <string name="playback_order_absolute_note">"Uma única lista, sem temporadas"</string>
     <string name="playback_order_dvd_note">"Como nos DVD"</string>
     <string name="playback_order_digital_note">"Como nos serviços de streaming"</string>
     <string name="playback_order_story_note">"Agrupados por enredo"</string>
-    <string name="playback_order_production_note">"Pela ordem em que os episódios foram produzidos"</string>
+    <string name="playback_order_production_note">"Como foram produzidos"</string>
     <string name="playback_order_tv_note">"Como foi transmitida na TV"</string>
     <string name="playback_order_shuffle_note">"Episódios por ordem aleatória"</string>
 </resources>

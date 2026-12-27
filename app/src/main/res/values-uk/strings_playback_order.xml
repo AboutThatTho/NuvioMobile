@@ -12,8 +12,8 @@
     <string name="playback_order_production">"За виробництвом"</string>
     <string name="playback_order_tv">"Телевізійний порядок"</string>
     <string name="playback_order_original_note">"Звичайні сезони серіалу"</string>
-    <string name="playback_order_air_date_note">"У порядку першого показу"</string>
-    <string name="playback_order_absolute_note">"Один довгий список без сезонів"</string>
+    <string name="playback_order_air_date_note">"Як показали вперше"</string>
+    <string name="playback_order_absolute_note">"Один список без сезонів"</string>
     <string name="playback_order_dvd_note">"Як на DVD"</string>
     <string name="playback_order_digital_note">"Як у стримінгових сервісах"</string>
     <string name="playback_order_story_note">"За сюжетними лініями"</string>

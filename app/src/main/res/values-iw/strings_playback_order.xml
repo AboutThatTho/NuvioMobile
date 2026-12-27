@@ -12,7 +12,7 @@
     <string name="playback_order_production">"סדר ההפקה"</string>
     <string name="playback_order_tv">"סדר הטלוויזיה"</string>
     <string name="playback_order_original_note">"העונות הרגילות של הסדרה"</string>
-    <string name="playback_order_air_date_note">"לפי סדר השידור הראשון של הפרקים"</string>
+    <string name="playback_order_air_date_note">"כפי ששודרו לראשונה"</string>
     <string name="playback_order_absolute_note">"רשימה אחת ארוכה, בלי עונות"</string>
     <string name="playback_order_dvd_note">"כמו בתקליטורי ה-DVD"</string>
     <string name="playback_order_digital_note">"כמו בשירותי הסטרימינג"</string>

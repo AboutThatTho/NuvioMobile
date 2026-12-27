@@ -12,7 +12,7 @@
     <string name="playback_order_production">"ترتيب الإنتاج"</string>
     <string name="playback_order_tv">"ترتيب التلفزيون"</string>
     <string name="playback_order_original_note">"مواسم المسلسل المعتادة"</string>
-    <string name="playback_order_air_date_note">"حسب ترتيب العرض الأول للحلقات"</string>
+    <string name="playback_order_air_date_note">"كما عُرضت أول مرة"</string>
     <string name="playback_order_absolute_note">"قائمة واحدة طويلة بلا مواسم"</string>
     <string name="playback_order_dvd_note">"كما على أقراص DVD"</string>
     <string name="playback_order_digital_note">"كما على خدمات البث"</string>

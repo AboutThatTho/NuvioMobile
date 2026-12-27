@@ -12,12 +12,12 @@
     <string name="playback_order_production">"தயாரிப்பு வரிசை"</string>
     <string name="playback_order_tv">"டிவி வரிசை"</string>
     <string name="playback_order_original_note">"தொடரின் வழக்கமான சீசன்கள்"</string>
-    <string name="playback_order_air_date_note">"எபிசோடுகள் முதலில் ஒளிபரப்பான வரிசையில்"</string>
-    <string name="playback_order_absolute_note">"சீசன்கள் இல்லாத ஒரே நீண்ட பட்டியல்"</string>
+    <string name="playback_order_air_date_note">"முதலில் ஒளிபரப்பானபடி"</string>
+    <string name="playback_order_absolute_note">"சீசன்கள் இல்லாத ஒரே பட்டியல்"</string>
     <string name="playback_order_dvd_note">"DVD-களில் உள்ளபடி"</string>
-    <string name="playback_order_digital_note">"ஸ்ட்ரீமிங் சேவைகளில் உள்ளபடி"</string>
+    <string name="playback_order_digital_note">"ஸ்ட்ரீமிங்கில் உள்ளபடி"</string>
     <string name="playback_order_story_note">"கதைப்போக்கின்படி தொகுக்கப்பட்டது"</string>
-    <string name="playback_order_production_note">"எபிசோடுகள் தயாரிக்கப்பட்ட வரிசையில்"</string>
+    <string name="playback_order_production_note">"தயாரிக்கப்பட்டபடி"</string>
     <string name="playback_order_tv_note">"டிவியில் காட்டப்பட்டபடி"</string>
     <string name="playback_order_shuffle_note">"எபிசோடுகள் சீரற்ற வரிசையில்"</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="playback_order_production">"Ред по продукция"</string>
     <string name="playback_order_tv">"Телевизионен ред"</string>
     <string name="playback_order_original_note">"Обичайните сезони на сериала"</string>
-    <string name="playback_order_air_date_note">"По реда на първото излъчване"</string>
+    <string name="playback_order_air_date_note">"Както са излъчени"</string>
     <string name="playback_order_absolute_note">"Един дълъг списък, без сезони"</string>
     <string name="playback_order_dvd_note">"Както на DVD дисковете"</string>
     <string name="playback_order_digital_note">"Както в стрийминг услугите"</string>

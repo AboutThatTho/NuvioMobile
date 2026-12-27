@@ -28,7 +28,8 @@ class EpisodeOrderService @Inject constructor(
     suspend fun ordersFor(meta: Meta): List<EpisodeOrder>? {
         val tmdbId = tmdbService.ensureTmdbId(meta.id, "series", fallbackImdbId = meta.imdbId)?.toIntOrNull() ?: return null
         val groups = groupsOf(tmdbId) ?: return null
-        return groups.mapNotNull { buildEpisodeOrder(it, meta.videos) }.distinctBy { it.numbers }
+        // The fullest of each kind (they come fullest first): two "Story Orders" can't be told apart in a menu.
+        return groups.mapNotNull { buildEpisodeOrder(it, meta.videos) }.distinctBy { it.numbers }.distinctBy { it.type }
     }
 
     private suspend fun groupsOf(tmdbId: Int): List<TmdbEpisodeGroupDetails>? {

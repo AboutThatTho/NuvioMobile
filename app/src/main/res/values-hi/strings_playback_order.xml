@@ -12,7 +12,7 @@
     <string name="playback_order_production">"निर्माण क्रम"</string>
     <string name="playback_order_tv">"टीवी क्रम"</string>
     <string name="playback_order_original_note">"शो के सामान्य सीज़न"</string>
-    <string name="playback_order_air_date_note">"जिस क्रम में एपिसोड पहली बार प्रसारित हुए"</string>
+    <string name="playback_order_air_date_note">"जैसे पहली बार प्रसारित हुए"</string>
     <string name="playback_order_absolute_note">"एक लंबी सूची, बिना सीज़न के"</string>
     <string name="playback_order_dvd_note">"जैसे DVD पर हैं"</string>
     <string name="playback_order_digital_note">"जैसे स्ट्रीमिंग सेवाओं पर हैं"</string>

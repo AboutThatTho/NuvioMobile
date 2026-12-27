@@ -12,12 +12,12 @@
     <string name="playback_order_production">"নির্মাণের ক্রম"</string>
     <string name="playback_order_tv">"টিভি ক্রম"</string>
     <string name="playback_order_original_note">"শো-এর সাধারণ সিজনগুলো"</string>
-    <string name="playback_order_air_date_note">"পর্বগুলো প্রথম সম্প্রচারের ক্রমে"</string>
+    <string name="playback_order_air_date_note">"প্রথম সম্প্রচারের ক্রমে"</string>
     <string name="playback_order_absolute_note">"একটি লম্বা তালিকা, সিজন ছাড়া"</string>
     <string name="playback_order_dvd_note">"DVD-তে যেমন আছে"</string>
     <string name="playback_order_digital_note">"স্ট্রিমিং পরিষেবায় যেমন আছে"</string>
     <string name="playback_order_story_note">"কাহিনি অনুযায়ী ভাগ করা"</string>
-    <string name="playback_order_production_note">"পর্বগুলো তৈরির ক্রমে"</string>
+    <string name="playback_order_production_note">"তৈরির ক্রমে"</string>
     <string name="playback_order_tv_note">"টিভিতে যেমন দেখানো হয়েছে"</string>
     <string name="playback_order_shuffle_note">"এলোমেলো ক্রমে পর্ব"</string>
 </resources>

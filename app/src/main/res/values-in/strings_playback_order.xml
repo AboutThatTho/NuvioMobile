@@ -12,7 +12,7 @@
     <string name="playback_order_production">"Urutan Produksi"</string>
     <string name="playback_order_tv">"Urutan TV"</string>
     <string name="playback_order_original_note">"Musim serial seperti biasa"</string>
-    <string name="playback_order_air_date_note">"Sesuai urutan tayang perdana episode"</string>
+    <string name="playback_order_air_date_note">"Seperti tayang perdana"</string>
     <string name="playback_order_absolute_note">"Satu daftar panjang, tanpa musim"</string>
     <string name="playback_order_dvd_note">"Seperti di DVD"</string>
     <string name="playback_order_digital_note">"Seperti di layanan streaming"</string>

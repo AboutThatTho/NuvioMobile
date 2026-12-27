@@ -12,12 +12,12 @@
     <string name="playback_order_production">"Produktionsrækkefølge"</string>
     <string name="playback_order_tv">"Tv-rækkefølge"</string>
     <string name="playback_order_original_note">"Seriens sædvanlige sæsoner"</string>
-    <string name="playback_order_air_date_note">"I den rækkefølge, afsnittene først blev sendt"</string>
+    <string name="playback_order_air_date_note">"Som de først blev sendt"</string>
     <string name="playback_order_absolute_note">"Én lang liste uden sæsoner"</string>
     <string name="playback_order_dvd_note">"Som på dvd’erne"</string>
     <string name="playback_order_digital_note">"Som på streamingtjenester"</string>
     <string name="playback_order_story_note">"Grupperet efter handlingsforløb"</string>
-    <string name="playback_order_production_note">"I den rækkefølge, afsnittene blev lavet"</string>
+    <string name="playback_order_production_note">"Som de blev lavet"</string>
     <string name="playback_order_tv_note">"Som vist på tv"</string>
     <string name="playback_order_shuffle_note">"Afsnit i tilfældig rækkefølge"</string>
 </resources>

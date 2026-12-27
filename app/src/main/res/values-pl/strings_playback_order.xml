@@ -13,11 +13,11 @@
     <string name="playback_order_tv">"Kolejność telewizyjna"</string>
     <string name="playback_order_original_note">"Zwykłe sezony serialu"</string>
     <string name="playback_order_air_date_note">"W kolejności pierwszej emisji"</string>
-    <string name="playback_order_absolute_note">"Jedna długa lista, bez sezonów"</string>
+    <string name="playback_order_absolute_note">"Jedna lista, bez sezonów"</string>
     <string name="playback_order_dvd_note">"Jak na płytach DVD"</string>
     <string name="playback_order_digital_note">"Jak w serwisach streamingowych"</string>
     <string name="playback_order_story_note">"Pogrupowane według wątków"</string>
-    <string name="playback_order_production_note">"W kolejności powstawania odcinków"</string>
+    <string name="playback_order_production_note">"Tak, jak powstawały"</string>
     <string name="playback_order_tv_note">"Jak w telewizji"</string>
     <string name="playback_order_shuffle_note">"Odcinki w losowej kolejności"</string>
 </resources>

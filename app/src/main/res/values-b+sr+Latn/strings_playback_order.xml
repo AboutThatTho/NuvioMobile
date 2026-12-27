@@ -12,12 +12,12 @@
     <string name="playback_order_production">"Redosled produkcije"</string>
     <string name="playback_order_tv">"TV redosled"</string>
     <string name="playback_order_original_note">"Uobičajene sezone serije"</string>
-    <string name="playback_order_air_date_note">"Redom kojim su epizode prvi put emitovane"</string>
+    <string name="playback_order_air_date_note">"Kako su prvi put emitovane"</string>
     <string name="playback_order_absolute_note">"Jedna duga lista, bez sezona"</string>
     <string name="playback_order_dvd_note">"Kao na DVD-ovima"</string>
     <string name="playback_order_digital_note">"Kao na striming servisima"</string>
     <string name="playback_order_story_note">"Grupisano po toku priče"</string>
-    <string name="playback_order_production_note">"Redom kojim su epizode snimljene"</string>
+    <string name="playback_order_production_note">"Kako su snimljene"</string>
     <string name="playback_order_tv_note">"Kao na televiziji"</string>
     <string name="playback_order_shuffle_note">"Epizode nasumičnim redom"</string>
 </resources>

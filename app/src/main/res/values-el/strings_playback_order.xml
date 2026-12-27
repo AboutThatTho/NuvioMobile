@@ -12,7 +12,7 @@
     <string name="playback_order_production">"Σειρά παραγωγής"</string>
     <string name="playback_order_tv">"Τηλεοπτική σειρά"</string>
     <string name="playback_order_original_note">"Οι συνηθισμένες σεζόν της σειράς"</string>
-    <string name="playback_order_air_date_note">"Με τη σειρά της πρώτης προβολής"</string>
+    <string name="playback_order_air_date_note">"Όπως πρωτοπροβλήθηκαν"</string>
     <string name="playback_order_absolute_note">"Μία μεγάλη λίστα, χωρίς σεζόν"</string>
     <string name="playback_order_dvd_note">"Όπως στα DVD"</string>
     <string name="playback_order_digital_note">"Όπως στις υπηρεσίες streaming"</string>

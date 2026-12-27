@@ -12,7 +12,7 @@
     <string name="playback_order_production">"Gamybos tvarka"</string>
     <string name="playback_order_tv">"TV tvarka"</string>
     <string name="playback_order_original_note">"Įprasti serialo sezonai"</string>
-    <string name="playback_order_air_date_note">"Pagal pirmosios transliacijos tvarką"</string>
+    <string name="playback_order_air_date_note">"Kaip rodyta pirmą kartą"</string>
     <string name="playback_order_absolute_note">"Vienas ilgas sąrašas be sezonų"</string>
     <string name="playback_order_dvd_note">"Kaip DVD diskuose"</string>
     <string name="playback_order_digital_note">"Kaip transliavimo paslaugose"</string>

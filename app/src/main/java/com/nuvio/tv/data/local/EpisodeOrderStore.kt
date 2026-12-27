@@ -8,6 +8,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.EpisodeOrder
 import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.OTHER_ORDER
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -68,14 +69,14 @@ class EpisodeOrderStore @Inject constructor(
 }
 
 internal fun EpisodeOrder.toJson(): String = JSONObject()
-    .put("id", id).put("name", name).putOpt("type", type)
+    .put("id", id).put("type", type)
     .put("numbers", JSONArray(numbers.flatMap { (own, shown) -> listOf(own.first, own.second, shown.first, shown.second) }))
     .toString()
 
 internal fun String.toEpisodeOrder(): EpisodeOrder? = runCatching {
     val json = JSONObject(this)
     val flat = json.getJSONArray("numbers")
-    EpisodeOrder(json.getString("id"), json.getString("name"), (0 until flat.length() step 4).associate { i ->
+    EpisodeOrder(json.getString("id"), (0 until flat.length() step 4).associate { i ->
         (flat.getInt(i) to flat.getInt(i + 1)) to (flat.getInt(i + 2) to flat.getInt(i + 3))
-    }, json.optInt("type").takeIf { it > 0 })
+    }, json.optInt("type", OTHER_ORDER))
 }.onFailure { Log.w("EpisodeOrderStore", "Skipped an unreadable playback order", it) }.getOrNull()

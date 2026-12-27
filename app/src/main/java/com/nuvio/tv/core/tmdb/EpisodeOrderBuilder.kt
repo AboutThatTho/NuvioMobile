@@ -6,6 +6,7 @@ import com.nuvio.tv.data.remote.api.TmdbEpisodeGroupDetails
 import com.nuvio.tv.data.remote.api.TmdbEpisodeGroupSeason
 import com.nuvio.tv.data.remote.api.TmdbGroupedEpisode
 import com.nuvio.tv.domain.model.EpisodeOrder
+import com.nuvio.tv.domain.model.OTHER_ORDER
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.withEveryEpisode
 import java.time.LocalDate
@@ -23,7 +24,6 @@ private class Known(val number: EpisodeNumber, val title: String, val date: Loca
  */
 internal fun buildEpisodeOrder(group: TmdbEpisodeGroupDetails, videos: List<Video>): EpisodeOrder? {
     val id = group.id ?: return null
-    val name = group.name?.trim().orEmpty()
     val known = videos.mapNotNull { v ->
         val number = (v.season ?: return@mapNotNull null) to (v.episode ?: return@mapNotNull null)
         Known(number, usefulTitle(v.title), parseEpisodeReleaseLocalDate(v.released))
@@ -33,9 +33,9 @@ internal fun buildEpisodeOrder(group: TmdbEpisodeGroupDetails, videos: List<Vide
 
     val found = matchSlots(slotsOf(group.groups.orEmpty()), known)
     if (regular.count { it in found } < regular.size * MIN_COVERAGE) return null
-    val numbers = EpisodeOrder(id, name, found).withEveryEpisode(videos)
+    val numbers = EpisodeOrder(id, found).withEveryEpisode(videos)
     if (regular.all { numbers[it] == it }) return null
-    return EpisodeOrder(id, name, numbers, group.type)
+    return EpisodeOrder(id, numbers, group.type?.takeIf { it in 1 until OTHER_ORDER } ?: OTHER_ORDER)
 }
 
 /** The group's episodes with the season and number each is shown with. */
