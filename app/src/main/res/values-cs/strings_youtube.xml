@@ -34,7 +34,6 @@
     <string name="nutube_size_medium">"Střední"</string>
     <string name="nutube_size_large">"Velké"</string>
     <string name="nutube_colour_white">"Bílá"</string>
-    <string name="nutube_done">"Hotovo"</string>
     <string name="nutube_saved_to">"Uloženo do %1$s"</string>
     <string name="nutube_live_badge">"ŽIVĚ"</string>
     <string name="nutube_settings_cancel">"Zrušit"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopírovat text</string>
     <string name="nutube_comment_posted">Komentář byl zveřejněn.</string>
     <string name="nutube_comment_post_failed">YouTube komentář nepotvrdil. Zkuste to znovu.</string>
+    <string name="nutube_chat_write">Napsat zprávu</string>
+    <string name="nutube_chat_send_failed">YouTube zprávu nepotvrdil. Tento chat může omezovat, kdo smí psát nebo jak často.</string>
     <string name="nutube_tab_posts">Příspěvky</string>
     <string name="nutube_channel_verified">Ověřeno</string>
 </resources>

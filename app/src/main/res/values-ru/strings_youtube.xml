@@ -127,7 +127,6 @@
     <string name="nutube_colour_cyan">Голубой</string>
     <string name="nutube_colour_green">Зеленый</string>
     <string name="nutube_colour_red">Красный</string>
-    <string name="nutube_done">Готово</string>
     <string name="nutube_waiting_chat">Ожидание чата…</string>
     <string name="nutube_up_next_lower">далее</string>
     <string name="nutube_up_next_seconds">Дальше в %1$d</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Скопировать текст</string>
     <string name="nutube_comment_posted">Комментарий опубликован.</string>
     <string name="nutube_comment_post_failed">YouTube не подтвердил комментарий. Попробуйте ещё раз.</string>
+    <string name="nutube_chat_write">Написать сообщение</string>
+    <string name="nutube_chat_send_failed">YouTube не подтвердил сообщение. В этом чате может быть ограничено, кто может писать или как часто.</string>
     <string name="nutube_tab_posts">Записи</string>
     <string name="nutube_channel_verified">Подтверждено</string>
 </resources>

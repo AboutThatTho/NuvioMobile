@@ -1120,7 +1120,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChannelTabs.kt`: nameRes(), allTabs, onChannelTab(), selectChannelTab()
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
-- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsCard()
+- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), WriteBox(), NuTubeCommentsCard()
 - `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
 - `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
@@ -1765,7 +1765,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/community
 
-- `CommunityApi.kt`: CommunityApi, CommentPosted, ChannelPage
+- `CommunityApi.kt`: CommunityApi, CommentPosted, ChatMessageSent, ChannelPage
 - `YouTubeCommunity.kt`: ChannelAbout, ChannelTab, ChannelPost, YouTubeCommunity
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder
@@ -4048,7 +4048,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
+- `NuTubeChatSheet.kt`: NuTubeChatSheet(), NuTubeChatCard()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
+- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()
 - `SubscriptionsPage.java`
@@ -4062,8 +4064,9 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeCaptionTranslation.kt`: YouTubeCaptionTranslation
 - `YouTubeChatOverlay.kt`: YouTubeChatOverlay()
 - `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
+- `YouTubeLiveChat.kt`: YtChatLine, NuTubeChatLines, startChat(), stopChat(), sendChat(), CHAT_MESSAGE_LENGTH
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
-- `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
+- `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()

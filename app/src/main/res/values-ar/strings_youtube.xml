@@ -127,7 +127,6 @@
     <string name="nutube_colour_cyan">سماوي</string>
     <string name="nutube_colour_green">أخضر</string>
     <string name="nutube_colour_red">أحمر</string>
-    <string name="nutube_done">تم</string>
     <string name="nutube_waiting_chat">في انتظار الدردشة…</string>
     <string name="nutube_up_next_lower">التالي</string>
     <string name="nutube_up_next_seconds">التالي في %1$d</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">نسخ النص</string>
     <string name="nutube_comment_posted">تم نشر التعليق.</string>
     <string name="nutube_comment_post_failed">لم يؤكد YouTube تعليقك. حاول مرة أخرى.</string>
+    <string name="nutube_chat_write">كتابة رسالة</string>
+    <string name="nutube_chat_send_failed">لم يؤكد YouTube رسالتك. قد تقيّد هذه الدردشة من يمكنه الكتابة أو عدد المرات.</string>
     <string name="nutube_tab_posts">المنشورات</string>
     <string name="nutube_channel_verified">تم التحقق منها</string>
 </resources>

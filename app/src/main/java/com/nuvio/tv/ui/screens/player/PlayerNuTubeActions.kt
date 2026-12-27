@@ -190,10 +190,10 @@ internal fun PlayerNuTubeActions(
                     downFocusRequester = down, onFocused = onResetHideTimer
                 )
             }
-            onYouTubeChat?.let { chat ->
+            if (!underVideo) onYouTubeChat?.let { chat ->
                 ControlButton(
                     icon = Icons.Default.Forum,
-                    contentDescription = if (youtubeChatOn) stringResource(R.string.nutube_label_chat_hide) else stringResource(R.string.nutube_label_chat_show),
+                    contentDescription = if (youtubeChatOn) stringResource(R.string.nutube_live_chat) else stringResource(R.string.nutube_label_chat_show),
                     onClick = chat, downFocusRequester = down, onFocused = onResetHideTimer,
                     contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White // theme-check: ok: white icons over video
                 )

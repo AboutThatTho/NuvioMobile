@@ -36,7 +36,6 @@
     <string name="nutube_size_small">"Nhỏ"</string>
     <string name="nutube_size_large">"Lớn"</string>
     <string name="nutube_colour_white">"Trắng"</string>
-    <string name="nutube_done">"Xong"</string>
     <string name="nutube_saved_to">"Đã lưu vào %1$s"</string>
     <string name="nutube_live_badge">"TRỰC TIẾP"</string>
     <string name="nutube_settings_cancel">"Hủy"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Sao chép văn bản</string>
     <string name="nutube_comment_posted">Đã đăng bình luận.</string>
     <string name="nutube_comment_post_failed">YouTube chưa xác nhận bình luận của bạn. Hãy thử lại.</string>
+    <string name="nutube_chat_write">Viết tin nhắn</string>
+    <string name="nutube_chat_send_failed">YouTube chưa xác nhận tin nhắn của bạn. Cuộc trò chuyện này có thể giới hạn người được viết hoặc tần suất viết.</string>
     <string name="nutube_tab_posts">Bài đăng</string>
     <string name="nutube_channel_verified">Đã xác minh</string>
 </resources>

@@ -75,6 +75,7 @@ class NuTubeUprightActions(
     val onLike: () -> Unit,
     val onDislike: () -> Unit,
     val onComments: () -> Unit,
+    val onChat: () -> Unit,
     val onSave: () -> Unit,
     /** Null when the video can't be downloaded (live). */
     val onDownload: (() -> Unit)?,
@@ -85,10 +86,10 @@ class NuTubeUprightActions(
 
 /**
  * The page under an upright nuTube video on a phone, as in the YouTube app: the title, one line of
- * facts, the channel and the video's buttons, its comments and chapters, then related videos. [fallbackTitle] shows until the details load.
+ * facts, the channel and the video's buttons, a stream's live [chat], its comments and chapters, then related videos. [fallbackTitle] shows until the details load.
  */
 @Composable
-fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTubeUprightActions) {
+fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTubeUprightActions, chat: () -> List<YtChatLine> = { emptyList() }) {
     val info = state.info
     LaunchedEffect(info?.videoId) { if (info != null) actions.onLoadRelated() }
     LaunchedEffect(info?.videoId, info?.commentsKey) { if (info?.commentsKey != null) actions.onLoadComments() }
@@ -105,6 +106,9 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
         if (info != null) {
             // The last icon, not the room round it, ends at the page's edge.
             item(key = "buttons") { ButtonsLine(info, actions, Modifier.padding(start = edge, end = NuvioTheme.spacing.xs)) }
+            if (info.liveChatKey != null) item(key = "chat") {
+                NuTubeChatCard(chat().lastOrNull(), actions.onChat, Modifier.padding(horizontal = edge))
+            }
             // The only way to the comments, so it's there before the first ones are, and when they couldn't be loaded.
             if (info.commentsKey != null) item(key = "comments") {
                 NuTubeCommentsCard(info.commentCount, state.comments, state.commentsLoading, actions.onComments, Modifier.padding(horizontal = edge))

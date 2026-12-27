@@ -36,7 +36,6 @@
     <string name="nutube_pos_bottom_right">"Nere till höger"</string>
     <string name="nutube_size_large">"Stor"</string>
     <string name="nutube_colour_white">"Vit"</string>
-    <string name="nutube_done">"Klar"</string>
     <string name="nutube_saved_to">"Sparad till %1$s"</string>
     <string name="nutube_settings_cancel">"Avbryt"</string>
     <string name="nutube_settings_signed_in">"Konto"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopiera text</string>
     <string name="nutube_comment_posted">Kommentaren har publicerats.</string>
     <string name="nutube_comment_post_failed">YouTube bekräftade inte kommentaren. Försök igen.</string>
+    <string name="nutube_chat_write">Skriv ett meddelande</string>
+    <string name="nutube_chat_send_failed">YouTube bekräftade inte meddelandet. Chatten kan begränsa vem som får skriva eller hur ofta.</string>
     <string name="nutube_tab_posts">Inlägg</string>
     <string name="nutube_channel_verified">Verifierad</string>
 </resources>

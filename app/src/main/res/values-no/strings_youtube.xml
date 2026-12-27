@@ -29,7 +29,6 @@
     <string name="nutube_pos_bottom_right">"Nederst til høyre"</string>
     <string name="nutube_size_small">"Liten"</string>
     <string name="nutube_size_medium">"Middels"</string>
-    <string name="nutube_done">"Ferdig"</string>
     <string name="nutube_saved_to">"Lagret i %1$s"</string>
     <string name="nutube_live_badge">"DIREKTE"</string>
     <string name="nutube_settings_cancel">"Avbryt"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopier tekst</string>
     <string name="nutube_comment_posted">Kommentaren er publisert.</string>
     <string name="nutube_comment_post_failed">YouTube bekreftet ikke kommentaren. Prøv igjen.</string>
+    <string name="nutube_chat_write">Skriv en melding</string>
+    <string name="nutube_chat_send_failed">YouTube bekreftet ikke meldingen. Denne chatten begrenser kanskje hvem som kan skrive, eller hvor ofte.</string>
     <string name="nutube_tab_posts">Innlegg</string>
     <string name="nutube_channel_verified">Bekreftet</string>
 </resources>

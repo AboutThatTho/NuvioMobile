@@ -36,7 +36,6 @@
     <string name="nutube_size_medium">"Середній"</string>
     <string name="nutube_size_large">"Великий"</string>
     <string name="nutube_colour_white">"Білий"</string>
-    <string name="nutube_done">"Готово"</string>
     <string name="nutube_saved_to">"Збережено в %1$s"</string>
     <string name="nutube_live_badge">"НАЖИВО"</string>
     <string name="nutube_settings_cancel">"Скасувати"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Копіювати текст</string>
     <string name="nutube_comment_posted">Коментар опубліковано.</string>
     <string name="nutube_comment_post_failed">YouTube не підтвердив коментар. Спробуйте ще раз.</string>
+    <string name="nutube_chat_write">Написати повідомлення</string>
+    <string name="nutube_chat_send_failed">YouTube не підтвердив повідомлення. У цьому чаті може бути обмежено, хто може писати або як часто.</string>
     <string name="nutube_tab_posts">Дописи</string>
     <string name="nutube_channel_verified">Підтверджено</string>
 </resources>

@@ -29,7 +29,6 @@
     <string name="nutube_size_medium">"Medio"</string>
     <string name="nutube_size_large">"Grande"</string>
     <string name="nutube_colour_white">"Blanco"</string>
-    <string name="nutube_done">"Listo"</string>
     <string name="nutube_settings_cancel">"Cancelar"</string>
     <string name="nutube_settings_signed_in">"Cuenta"</string>
     <string name="nutube_settings_sign_out">"Cerrar Sesión"</string>
@@ -309,6 +308,8 @@
     <string name="nutube_comment_copy">Copiar texto</string>
     <string name="nutube_comment_posted">Comentario publicado.</string>
     <string name="nutube_comment_post_failed">YouTube no confirmó tu comentario. Inténtalo de nuevo.</string>
+    <string name="nutube_chat_write">Escribir un mensaje</string>
+    <string name="nutube_chat_send_failed">YouTube no confirmó tu mensaje. Es posible que este chat limite quién puede escribir o con qué frecuencia.</string>
     <string name="nutube_tab_posts">Publicaciones</string>
     <string name="nutube_channel_verified">Verificado</string>
 </resources>

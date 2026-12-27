@@ -36,7 +36,6 @@
     <string name="nutube_pos_bottom_right">"Jobb lent"</string>
     <string name="nutube_size_large">"Nagy"</string>
     <string name="nutube_colour_white">"Fehér"</string>
-    <string name="nutube_done">"Kész"</string>
     <string name="nutube_saved_to">"Mentve ide: %1$s"</string>
     <string name="nutube_live_badge">"ÉLŐ"</string>
     <string name="nutube_settings_cancel">"Mégse"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Szöveg másolása</string>
     <string name="nutube_comment_posted">Hozzászólás közzétéve.</string>
     <string name="nutube_comment_post_failed">A YouTube nem igazolta vissza a hozzászólást. Próbáld újra.</string>
+    <string name="nutube_chat_write">Üzenet írása</string>
+    <string name="nutube_chat_send_failed">A YouTube nem igazolta vissza az üzenetet. Ez a csevegés korlátozhatja, hogy ki és milyen gyakran írhat.</string>
     <string name="nutube_tab_posts">Bejegyzések</string>
     <string name="nutube_channel_verified">Ellenőrzött</string>
 </resources>
