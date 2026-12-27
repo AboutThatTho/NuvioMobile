@@ -10,7 +10,7 @@ Everything since 1.3.0-beta.2.
 - Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
 - Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.
 - Side menu: it is as wide as its longest name needs, so the space on both sides matches.
-- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its Shuffle button becomes Playback Order. Pick an order there, or Shuffle. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
+- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its page gets a Playback Order button, with a short line on what each order means. Shuffle is in there too. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
 - Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV, nuTube, music and radio you play on the phone play on the TV.
 - Your phone is a remote for that TV: arrows, OK, Back, Home, pause and skip. A bar at the bottom of the phone shows what the TV plays; tap it for the remote.
 - Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.

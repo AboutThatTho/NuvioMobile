@@ -20,7 +20,7 @@ class EpisodeOrderBuilderTest {
         "g", "Group", 3, seasons.mapIndexed { i, (name, episodes) -> TmdbEpisodeGroupSeason(name, i, episodes) }
     )
 
-    private fun build(group: TmdbEpisodeGroupDetails, videos: List<Video>): EpisodeOrder? = buildEpisodeOrder(group, "DVD", videos)
+    private fun build(group: TmdbEpisodeGroupDetails, videos: List<Video>): EpisodeOrder? = buildEpisodeOrder(group, videos)
 
     @Test
     fun `a show aired out of order is put in the order of the group`() {

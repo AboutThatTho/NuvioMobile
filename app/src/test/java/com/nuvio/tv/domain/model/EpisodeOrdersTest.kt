@@ -22,7 +22,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class EpisodeOrdersTest {
-    private val order = EpisodeOrder("dvd", "DVD \"Order\"", mapOf((1 to 3) to (1 to 1), (1 to 1) to (1 to 2), (1 to 2) to (2 to 1)))
+    private val order = EpisodeOrder("dvd", "DVD \"Order\"", mapOf((1 to 3) to (1 to 1), (1 to 1) to (1 to 2), (1 to 2) to (2 to 1)), type = 3)
     private val videos = (1..3).map { Video("tt1:1:$it", "Episode $it", "2020-01-01", null, season = 1, episode = it, overview = null) }
     private val meta = Meta(
         "tt1", ContentType.SERIES, "series", "Show", null, PosterShape.POSTER, null, null, null, null, imdbRating = null, genres = emptyList(), runtime = null,

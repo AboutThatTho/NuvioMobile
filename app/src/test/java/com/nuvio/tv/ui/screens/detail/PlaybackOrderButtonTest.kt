@@ -63,9 +63,13 @@ class PlaybackOrderButtonTest {
     private val page = MenuPage(compose)
 
     private val orders = listOf(
-        EpisodeOrder("dvd", "DVD Order", emptyMap()),
-        EpisodeOrder("abs", "Absolute", emptyMap()),
-        EpisodeOrder("arc", "The Complete Chronological Story Order, With Every Special and Both Films in Their Places", emptyMap()),
+        EpisodeOrder("dvd", "Blu-ray", emptyMap(), 3),
+        EpisodeOrder("abs", "", emptyMap(), 2),
+        EpisodeOrder("arc", "The Complete Chronological Story Order, With Every Special and Both Films in Their Places", emptyMap(), 5),
+    )
+    private val everyKind = orders + listOf(
+        EpisodeOrder("arc2", "Chronological", emptyMap(), 5), EpisodeOrder("air", "Aired", emptyMap(), 1), EpisodeOrder("digital", "Netflix", emptyMap(), 4),
+        EpisodeOrder("production", "", emptyMap(), 6), EpisodeOrder("tv", "", emptyMap(), 7)
     )
     private val meta = Meta(
         id = "tt1", type = ContentType.SERIES, name = "Firefly", poster = null, posterShape = PosterShape.POSTER, background = null, logo = null,
@@ -106,6 +110,14 @@ class PlaybackOrderButtonTest {
     fun `the menu drops from the button with every row in view`() {
         page.show { Hero(orders) }
         page.check("Playback Order", "order")
+    }
+
+    @Test
+    fun `every kind of order says what it is, and two of a kind show their own names`() {
+        page.show { Hero(everyKind) }
+        page.check("Playback Order", "every kind")
+        listOf("One long list, without seasons", "As on the DVDs", "Story Order (2)", "Chronological").forEach { compose.onAllNodes(hasText(it, substring = true)).onLast().assertExists() }
+        assertEquals(0, compose.onAllNodes(hasText("Netflix", substring = true)).fetchSemanticsNodes().size)
     }
 
     @Test
@@ -157,7 +169,7 @@ class PlaybackOrderButtonTest {
             repeat(3) { page.settle() }
             compose.picture("phone menu")
             listOf("Original Order", "DVD Order", "Shuffle").forEach { compose.onAllNodes(hasText(it)).onLast().assertIsDisplayed() }
-            compose.onAllNodes(hasText("Absolute")).onLast().performSemanticsAction(SemanticsActions.OnClick)
+            compose.onAllNodes(hasText("Absolute Order")).onLast().performSemanticsAction(SemanticsActions.OnClick)
             assertEquals(listOf<String?>("abs"), picked)
         } finally {
             MobileMode.phoneDevice = false

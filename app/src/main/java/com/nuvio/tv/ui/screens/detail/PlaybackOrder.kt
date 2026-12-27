@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
@@ -33,12 +34,12 @@ internal fun PlaybackOrderMenu(
     onShuffle: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val own = NuvioChoice(OWN_ORDER, stringResource(R.string.playback_order_original))
-    val shuffle = NuvioChoice(SHUFFLE, stringResource(R.string.random_episode_title))
+    val own = NuvioChoice(OWN_ORDER, stringResource(R.string.playback_order_original), stringResource(R.string.playback_order_original_note))
+    val shuffle = NuvioChoice(SHUFFLE, stringResource(R.string.random_episode_title), stringResource(R.string.playback_order_shuffle_note))
     val inUse = if (shuffling) SHUFFLE else playbackOrders.chosenId ?: OWN_ORDER
     NuvioChoiceMenu(
         title = stringResource(R.string.playback_order_title),
-        choices = listOf(own) + playbackOrders.orders.map { NuvioChoice(it.id, it.name) } + shuffle,
+        choices = listOf(own) + orderChoices(playbackOrders.orders) + shuffle,
         selected = inUse,
         onPick = { picked ->
             onDismiss()
@@ -50,6 +51,37 @@ internal fun PlaybackOrderMenu(
         },
         onDismiss = onDismiss
     )
+}
+
+/**
+ * Each order by its kind, with a line on what that means. The names on TMDB are its users' own, of any
+ * length, so one only shows under the orders of a kind the show has several of, to tell them apart.
+ */
+@Composable
+private fun orderChoices(orders: List<EpisodeOrder>): List<NuvioChoice<String>> {
+    val kinds = orders.map { EpisodeOrderKind.of(it.type) }
+    return orders.mapIndexed { i, order ->
+        val kind = kinds[i]
+        val label = stringResource(kind.label)
+        val nth = kinds.take(i + 1).count { it == kind }
+        val name = order.name.takeIf { kinds.count { other -> other == kind } > 1 && it.isNotBlank() }
+        NuvioChoice(order.id, if (nth > 1) "$label ($nth)" else label, name ?: stringResource(kind.note))
+    }
+}
+
+/** TMDB's kinds of episode order, by its own number for them. */
+private enum class EpisodeOrderKind(val type: Int, @param:StringRes val label: Int, @param:StringRes val note: Int) {
+    AIR_DATE(1, R.string.playback_order_air_date, R.string.playback_order_air_date_note),
+    ABSOLUTE(2, R.string.playback_order_absolute, R.string.playback_order_absolute_note),
+    DVD(3, R.string.playback_order_dvd, R.string.playback_order_dvd_note),
+    DIGITAL(4, R.string.playback_order_digital, R.string.playback_order_digital_note),
+    STORY(5, R.string.playback_order_story, R.string.playback_order_story_note),
+    PRODUCTION(6, R.string.playback_order_production, R.string.playback_order_production_note),
+    TV(7, R.string.playback_order_tv, R.string.playback_order_tv_note);
+
+    companion object {
+        fun of(type: Int?) = entries.firstOrNull { it.type == type } ?: TV
+    }
 }
 
 private const val OWN_ORDER = ""
