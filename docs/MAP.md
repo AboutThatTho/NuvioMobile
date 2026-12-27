@@ -1118,6 +1118,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChannelPage.kt`: NuTubeChannel, wideBanner(), loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
 - `NuTubeChannelPictures.kt`: NuTubeChannelPictures
 - `NuTubeChannelTabs.kt`: nameRes(), allTabs, onChannelTab(), selectChannelTab()
+- `NuTubeChatSheet.kt`: NuTubeChatSheet(), NuTubeChatCard()
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
 - `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), WriteBox(), NuTubeCommentsCard()
@@ -1139,6 +1140,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
 - `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
+- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
@@ -1168,11 +1170,13 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContentRegion.kt`: YouTubeContentRegion
 - `YouTubeFeedNavigation.kt`: FeedNavigation, rememberFeedNavigation(), pageNeedsSignIn(), focusSoon(), FeedRowsBack(), FeedGridBack(), feedRowsKeys(), feedRow()
 - `YouTubeLiveBadge.kt`: YouTubeLiveBadge()
+- `YouTubeLiveChat.kt`: YtChatLine, NuTubeChatLines, startChat(), stopChat(), sendChat(), CHAT_MESSAGE_LENGTH
 - `YouTubeMenuWarmup.kt`: MenuWarmup, warmMenu(), takeMenuWarmup()
 - `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
 - `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel(), RecommendationCard(), formatChapterTime()
+- `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, HEADER_LINE_SLACK, YouTubeScreen()
@@ -1621,6 +1625,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeCommentsTest.kt`: NuTubeCommentsTest
 - `NuTubeDownloadLinksTest.kt`: NuTubeDownloadLinksTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
+- `NuTubeLiveChatTest.kt`: NuTubeLiveChatTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
@@ -1861,9 +1866,9 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
 - `MusicSpotify.kt`: MusicSpotifyState, line, MusicSpotifyStore
 - `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
-- `MusicSpotifyLikes.kt`: SearchFailed, SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
-- `MusicSpotifyMatcher.kt`: MusicSpotifyMatcher
-- `MusicSpotifyPage.kt`: SPOTIFY_PAGE_PREFIX, isUnmatchedSpotify, isMissingSpotify, toPendingSong(), MusicSpotifyPageState, MusicSpotifyPage
+- `MusicSpotifyLikes.kt`: SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
+- `MusicSpotifyMatcher.kt`: SearchFailed, MusicSpotifyMatcher
+- `MusicSpotifyPage.kt`: SPOTIFY_PAGE_PREFIX, pendingId(), pendingSpotifyId, isUnmatchedSpotify, toPendingSong(), MusicSpotifyPageState, MusicSpotifyPage
 - `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
 - `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
@@ -1913,6 +1918,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyLikesTest.kt`: MusicSpotifyLikesTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
+- `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
 - `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
@@ -4048,9 +4054,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
-- `NuTubeChatSheet.kt`: NuTubeChatSheet(), NuTubeChatCard()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
-- `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()
 - `SubscriptionsPage.java`
@@ -4064,9 +4068,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeCaptionTranslation.kt`: YouTubeCaptionTranslation
 - `YouTubeChatOverlay.kt`: YouTubeChatOverlay()
 - `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
-- `YouTubeLiveChat.kt`: YtChatLine, NuTubeChatLines, startChat(), stopChat(), sendChat(), CHAT_MESSAGE_LENGTH
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
-- `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
