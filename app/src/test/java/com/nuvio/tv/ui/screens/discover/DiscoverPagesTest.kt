@@ -601,6 +601,68 @@ class DiscoverPagesTest {
         compose.assertNothingCutOff { settle() }
     }
 
+    private fun showSurprise(fromLibrary: Boolean) {
+        state.update { it.copy(surprise = true, libraryOffered = true, fromLibrary = fromLibrary, fromCountryOffered = true) }
+        lastFocus = DISCOVER_FOCUS_THREE_MORE
+        show()
+    }
+
+    @Test
+    fun `Surprise Me goes over to the saved titles and back without losing the highlight`() {
+        every { picksModel.pressFromLibrary() } answers { state.update { it.copy(fromLibrary = !it.fromLibrary) } }
+        showSurprise(fromLibrary = false)
+        compose.onNodeWithText("Three more").assertIsFocused()
+        compose.picture("surprise first")
+        press(Key.DirectionRight)
+        compose.onNodeWithText("From My Library").assertIsFocused().assertIsNotSelected()
+        compose.picture("surprise library focused")
+        press(Key.DirectionCenter)
+        settle()
+        compose.onNodeWithText("From My Library").assertIsFocused().assertIsSelected()
+        compose.onNodeWithText("Lighter").assertDoesNotExist()
+        compose.picture("surprise library on")
+        press(Key.DirectionDown)
+        named("Play").assertIsFocused()
+        compose.picture("surprise library on, not focused")
+        press(listOf(Key.DirectionUp, Key.DirectionCenter))
+        settle()
+        compose.onNodeWithText("From My Library").assertIsFocused().assertIsNotSelected()
+        compose.onNodeWithText("Lighter").assertExists()
+        press(List(10) { Key.DirectionRight })
+        compose.picture("surprise last")
+    }
+
+    @Test
+    fun `Surprise Me offers the library only with something saved`() {
+        state.update { it.copy(surprise = true) }
+        show()
+        compose.onNodeWithText("From My Library").assertDoesNotExist()
+    }
+
+    @Test
+    fun `nothing on Surprise Me is cut off or covered when it is highlighted`() {
+        showSurprise(fromLibrary = false)
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `nor with the saved titles on`() {
+        showSurprise(fromLibrary = true)
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-port-xhdpi")
+    fun `Surprise Me's library choice fits an upright phone`() {
+        tablet.touch()
+        onPhone = true
+        fromSearch = true
+        showSurprise(fromLibrary = true)
+        tablet.picture(compose, "phone-surprise-library")
+        compose.onNodeWithText("From My Library").assertIsSelected()
+        wholeText("Three more", "From My Library")
+    }
+
     @Test
     fun `nothing on the channels page is cut off or covered when it is highlighted`() {
         show(onMixes = true)

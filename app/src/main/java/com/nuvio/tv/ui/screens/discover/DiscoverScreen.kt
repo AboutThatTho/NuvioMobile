@@ -117,6 +117,7 @@ private const val TAB_TASTE = "tab_taste"
 private const val TAB_MOOD = "mood_"
 private const val TAB_TUNE = "tune_"
 private const val TAB_SURPRISE = "tab_surprise"
+private const val TAB_LIBRARY = "tab_library"
 private const val TAB_FILTERS = "tab_filters"
 private const val ASK_INPUT = "ask_input"
 private const val CHOOSING_LENGTH = "length"
@@ -463,6 +464,7 @@ fun DiscoverScreen(
                             when {
                                 state.asking -> viewModel.backToMoods()
                                 item.key == TAB_SURPRISE -> viewModel.surprise()
+                                item.key == TAB_LIBRARY -> viewModel.pressFromLibrary()
                                 item.key == TAB_FILTERS -> onOpenPicker()
                                 item.key == DISCOVER_FOCUS_THREE_MORE -> viewModel.threeMore()
                                 item.key.startsWith(TAB_TUNE) -> DiscoverTune.entries.firstOrNull { it.code == item.key.removePrefix(TAB_TUNE) }?.let(viewModel::pressTune)
@@ -489,6 +491,7 @@ fun DiscoverScreen(
                             onRate = { rate(hero.pick, it) },
                             kind = when {
                                 state.moreLike != null -> stringResource(R.string.discover_more_like, state.moreLike!!)
+                                state.fromLibrary -> stringResource(R.string.discover_from_my_library)
                                 state.surprise -> stringResource(R.string.discover_tile_surprise)
                                 else -> null
                             }
@@ -559,6 +562,11 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
     if (state.surprise) {
         return buildList {
             add(DiscoverTabItem(DISCOVER_FOCUS_THREE_MORE, stringResource(R.string.discover_tune_more), false))
+            if (state.libraryOffered || state.fromLibrary) {
+                add(DiscoverTabItem(TAB_LIBRARY, stringResource(R.string.discover_from_my_library), state.fromLibrary))
+            }
+            // The tunes ask TMDB for other titles, which a saved list can't give.
+            if (state.fromLibrary) return@buildList
             DiscoverTune.entries.filter { it != DiscoverTune.FROM_COUNTRY }.forEach {
                 add(DiscoverTabItem(TAB_TUNE + it.code, stringResource(it.labelRes), it in answers.tunes))
             }
