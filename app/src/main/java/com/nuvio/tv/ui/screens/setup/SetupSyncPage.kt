@@ -28,6 +28,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
@@ -131,18 +132,18 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     // The look of the setup's first screen (PhoneSetupPage): what it is about on the left, the answers on the right.
     Row(
         Modifier.fillMaxSize().promoGlowBackground().padding(horizontal = 56.dp),
-        horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.spacedBy(40.dp), verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
             LauncherLogo(modifier = Modifier.height(72.dp))
             Spacer(Modifier.height(28.dp))
             Text(title, style = MaterialTheme.typography.displayMedium.copy(brush = Brush.linearGradient(listOf(NuvioTheme.colors.TextPrimary) + PROMO_TEXT)), modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(12.dp))
-            Text(body, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
+            Text(body, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading), color = NuvioTheme.colors.TextSecondary)
         }
         Column(
             // Room at the ends for the highlighted tile, which grows a little.
-            Modifier.width(440.dp).verticalScroll(rememberScrollState()).padding(vertical = 28.dp),
+            Modifier.width(480.dp).verticalScroll(rememberScrollState()).padding(vertical = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (status != null) Row(

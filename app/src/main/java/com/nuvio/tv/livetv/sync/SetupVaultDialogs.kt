@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -52,8 +53,8 @@ internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, numb
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             // The dialog's own title is one line, and these are sentences in many languages.
-            Text(title, style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold), color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
-            Text(body, style = MaterialTheme.typography.bodyLarge, color = if (warning) NuvioTheme.colors.Warning else NuvioTheme.colors.TextSecondary)
+            Text(title, style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading), color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
+            Text(body, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading), color = if (warning) NuvioTheme.colors.Warning else NuvioTheme.colors.TextSecondary)
             if (number != null) {
                 val large = MaterialTheme.typography.headlineLarge
                 Text(number, style = if (inSetup) large.copy(brush = Brush.horizontalGradient(PROMO_TEXT)) else large, color = if (inSetup) Color.Unspecified else NuvioTheme.colors.TextPrimary)

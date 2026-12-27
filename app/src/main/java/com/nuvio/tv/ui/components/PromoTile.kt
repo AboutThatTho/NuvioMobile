@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
@@ -68,7 +69,8 @@ internal fun PromoChoice(label: String, modifier: Modifier = Modifier, note: Str
             if (icon != null) Icon(icon, contentDescription = null, tint = if (glass) ink else PROMO_TEXT.first(), modifier = Modifier.size(26.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(label, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-                if (note != null) Text(note, style = MaterialTheme.typography.bodyMedium, color = if (glass) ink.copy(alpha = 0.7f) else NuvioTheme.colors.TextSecondary)
+                // Too long for one line: two even ones, never a word on its own.
+                if (note != null) Text(note, style = MaterialTheme.typography.bodyMedium.copy(lineBreak = LineBreak.Heading), color = if (glass) ink.copy(alpha = 0.7f) else NuvioTheme.colors.TextSecondary)
             }
         }
     }
