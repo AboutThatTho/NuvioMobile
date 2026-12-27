@@ -127,7 +127,6 @@
     <string name="nutube_colour_cyan">Camgöbeği</string>
     <string name="nutube_colour_green">Yeşil</string>
     <string name="nutube_colour_red">Kırmızı</string>
-    <string name="nutube_done">Tamam</string>
     <string name="nutube_waiting_chat">Sohbet bekleniyor…</string>
     <string name="nutube_up_next_lower">sıradaki</string>
     <string name="nutube_up_next_seconds">Sıradaki %1$d</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Metni kopyala</string>
     <string name="nutube_comment_posted">Yorum paylaşıldı.</string>
     <string name="nutube_comment_post_failed">YouTube yorumunu onaylamadı. Tekrar dene.</string>
+    <string name="nutube_chat_write">Mesaj Yaz</string>
+    <string name="nutube_chat_send_failed">YouTube mesajını onaylamadı. Bu sohbet kimin yazabileceğini veya ne sıklıkta yazılabileceğini sınırlıyor olabilir.</string>
     <string name="nutube_tab_posts">Gönderiler</string>
     <string name="nutube_channel_verified">Doğrulanmış</string>
 </resources>

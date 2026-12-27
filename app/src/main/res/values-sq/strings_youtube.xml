@@ -37,7 +37,6 @@
     <string name="nutube_size_medium">"Mesatare"</string>
     <string name="nutube_size_large">"I madh"</string>
     <string name="nutube_colour_white">"E bardhë"</string>
-    <string name="nutube_done">"U krye"</string>
     <string name="nutube_saved_to">"Ruajtur në %1$s"</string>
     <string name="nutube_settings_cancel">"Anulo"</string>
     <string name="nutube_settings_signed_in">"Llogaria"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopjo tekstin</string>
     <string name="nutube_comment_posted">Komenti u postua.</string>
     <string name="nutube_comment_post_failed">YouTube nuk e konfirmoi komentin. Provo përsëri.</string>
+    <string name="nutube_chat_write">Shkruaj një mesazh</string>
+    <string name="nutube_chat_send_failed">YouTube nuk e konfirmoi mesazhin. Kjo bisedë mund të kufizojë kush mund të shkruajë ose sa shpesh.</string>
     <string name="nutube_tab_posts">Postimet</string>
     <string name="nutube_channel_verified">I verifikuar</string>
 </resources>

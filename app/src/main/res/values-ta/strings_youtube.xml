@@ -33,7 +33,6 @@
     <string name="nutube_size_small">"சிறியது"</string>
     <string name="nutube_size_medium">"நடுத்தரம்"</string>
     <string name="nutube_colour_white">"வெள்ளை"</string>
-    <string name="nutube_done">"முடிந்தது"</string>
     <string name="nutube_saved_to">"%1$s இல் சேமிக்கப்பட்டது"</string>
     <string name="nutube_live_badge">"நேரலை"</string>
     <string name="nutube_settings_cancel">"ரத்து செய்"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">உரையை நகலெடு</string>
     <string name="nutube_comment_posted">கருத்து இடப்பட்டது.</string>
     <string name="nutube_comment_post_failed">YouTube உங்கள் கருத்தை உறுதிப்படுத்தவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="nutube_chat_write">செய்தி எழுதவும்</string>
+    <string name="nutube_chat_send_failed">YouTube உங்கள் செய்தியை உறுதிப்படுத்தவில்லை. இந்த அரட்டையில் யார் எழுதலாம் அல்லது எவ்வளவு அடிக்கடி என்பது வரையறுக்கப்பட்டிருக்கலாம்.</string>
     <string name="nutube_tab_posts">இடுகைகள்</string>
     <string name="nutube_channel_verified">சரிபார்க்கப்பட்டது</string>
 </resources>

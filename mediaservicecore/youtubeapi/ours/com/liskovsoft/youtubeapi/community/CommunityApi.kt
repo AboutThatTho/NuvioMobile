@@ -3,12 +3,13 @@ package com.liskovsoft.youtubeapi.community
 import com.google.gson.JsonElement
 import com.liskovsoft.googlecommon.common.converters.gson.WithGson
 import com.liskovsoft.googlecommon.common.helpers.DefaultHeaders
+import com.liskovsoft.youtubeapi.chat.gen.LiveChatAction
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.Headers
 import retrofit2.http.POST
 
-/** Ours: writing comments, and the top of a channel's page. SmartTube has neither. */
+/** Ours: writing comments and live chat messages, and the top of a channel's page. SmartTube has none of them. */
 @WithGson
 internal interface CommunityApi {
     @Headers("Content-Type: application/json")
@@ -18,6 +19,10 @@ internal interface CommunityApi {
     @Headers("Content-Type: application/json")
     @POST("https://www.youtube.com/youtubei/v1/comment/create_comment_reply")
     fun createReply(@Body query: String): Call<CommentPosted?>
+
+    @Headers("Content-Type: application/json")
+    @POST("https://www.youtube.com/youtubei/v1/live_chat/send_message")
+    fun sendChatMessage(@Body query: String): Call<ChatMessageSent?>
 
     @Headers(
         "Content-Type: application/json",
@@ -31,6 +36,9 @@ internal interface CommunityApi {
 internal data class CommentPosted(val actionResult: ActionResult?) {
     data class ActionResult(val status: String?)
 }
+
+/** The chat's new lines after a message was sent: your own is among them. */
+internal data class ChatMessageSent(val actions: List<LiveChatAction?>?)
 
 /** What the channel's page on the web has over its videos. */
 internal data class ChannelPage(val header: Header?, val metadata: Metadata?, val contents: Contents?) {

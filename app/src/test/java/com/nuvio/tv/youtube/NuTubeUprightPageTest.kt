@@ -35,7 +35,7 @@ class NuTubeUprightPageTest {
     private val done = mutableListOf<String>()
     private val actions = NuTubeUprightActions(
         onLoadRelated = {}, onLoadComments = {}, onChannel = { done += "channel" }, onSubscribe = { done += "subscribe" },
-        onLike = { done += "like" }, onDislike = { done += "dislike" }, onComments = { done += "comments" },
+        onLike = { done += "like" }, onDislike = { done += "dislike" }, onComments = { done += "comments" }, onChat = { done += "chat" },
         onSave = { done += "save" }, onDownload = { done += "download" }, onSeekTo = {}, onPlay = {}, onOpenChannel = { _, _ -> },
     )
     private val info = YtVideoInfo(
@@ -54,10 +54,10 @@ class NuTubeUprightPageTest {
 
     @After fun clear() { MobileMode.phoneDevice = false }
 
-    private fun show(name: String, state: YtPlayerState) {
+    private fun show(name: String, state: YtPlayerState, chat: List<YtChatLine> = emptyList()) {
         // The title slides by for some seconds: look at the page before it starts.
         compose.mainClock.autoAdvance = false
-        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { NuTubeUprightPage(state, "", actions) } } }
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { NuTubeUprightPage(state, "", actions, chat = { chat }) } } }
         settle()
         compose.picture(name)
         compose.assertTapsFit()
@@ -101,6 +101,22 @@ class NuTubeUprightPageTest {
         show("upright no comments", YtPlayerState(info = info))
         compose.onNodeWithText(text(R.string.nutube_comments)).performClick()
         assertEquals(listOf("comments"), done)
+    }
+
+    @Test
+    fun `a live stream has its chat's newest message in a card that opens it`() {
+        show("upright live", YtPlayerState(info = info.copy(isLive = true, liveChatKey = "k", commentsKey = null)), listOf(YtChatLine("1", "@old", "Before"), YtChatLine("2", "@new", "The newest message, long enough to go on over the second line and then be cut there with dots at the end")))
+        compose.onNodeWithText("Before", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("@new", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(text(R.string.nutube_live_chat)).performClick()
+        assertEquals(listOf("chat"), done)
+    }
+
+    @Test
+    fun `the chat opens from its card before there is anything in it`() {
+        show("upright live empty", YtPlayerState(info = info.copy(isLive = true, liveChatKey = "k", commentsKey = null)))
+        compose.onNodeWithText(text(R.string.nutube_live_chat)).performClick()
+        assertEquals(listOf("chat"), done)
     }
 
     @Test

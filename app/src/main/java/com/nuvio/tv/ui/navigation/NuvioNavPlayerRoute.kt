@@ -82,7 +82,11 @@ import com.nuvio.tv.music.MusicVideoSession
 import kotlinx.coroutines.flow.first
 import com.nuvio.tv.youtube.SponsorBlockUi
 import com.nuvio.tv.youtube.SponsorSkipCard
+import com.nuvio.tv.youtube.NuTubeChatSheet
 import com.nuvio.tv.youtube.YouTubeChatOverlay
+import com.nuvio.tv.youtube.sendChat
+import com.nuvio.tv.youtube.startChat
+import com.nuvio.tv.youtube.stopChat
 import com.nuvio.tv.youtube.YouTubePlayerPanel
 import com.nuvio.tv.youtube.YouTubeUpNext
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
@@ -401,8 +405,15 @@ internal fun NavGraphBuilder.playerDestination(
         androidx.compose.runtime.DisposableEffect(upNextVideoId) {
             onDispose {
                 SponsorBlockUi.clear()
-                ytPlayerVm.stopChat()
             }
+        }
+        // The chat is followed only while it can be seen: over the video, or on the page under an upright one.
+        val chatUnder = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val chatSheetOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val chatWriting = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        androidx.lifecycle.compose.LifecycleStartEffect(ytState.info?.liveChatKey, chatOn.value || chatUnder.value) {
+            if (chatOn.value || chatUnder.value) ytPlayerVm.startChat()
+            onStopOrDispose { ytPlayerVm.stopChat() }
         }
         // nuTube carries on when you leave a video with Background Audio or Picture-in-Picture.
         com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
@@ -483,16 +494,9 @@ internal fun NavGraphBuilder.playerDestination(
                 )
             }) else null,
             onYouTubeChat = if (ytState.info?.liveChatKey != null) ({
-                if (!chatOn.value) {
-                    // First press: show the chat and its settings together, so changes are visible.
-                    chatOn.value = true
-                    chatSettingsOn.value = true
-                    ytPlayerVm.startChat()
-                } else {
-                    chatOn.value = false
-                    chatSettingsOn.value = false
-                    ytPlayerVm.stopChat()
-                }
+                // The chat and its menu together, so changes are visible; Hide is in the menu.
+                chatOn.value = true
+                chatSettingsOn.value = true
             }) else null,
             // The YouTube page has to be underneath for the panel and buttons to work.
             showYouTubeButton = upNextVideoId != null && youtubeVm != null,
@@ -532,7 +536,13 @@ internal fun NavGraphBuilder.playerDestination(
                         youtubeVm.openChannel(id, name)
                         navController.popBackStack()
                     }
+                    androidx.compose.runtime.DisposableEffect(Unit) {
+                        chatUnder.value = true
+                        onDispose { chatUnder.value = false }
+                    }
+                    val chat = ytPlayerVm.chat.collectAsState()
                     com.nuvio.tv.youtube.NuTubeUprightPage(
+                        chat = { chat.value },
                         state = ytState,
                         fallbackTitle = playerUi.title,
                         actions = com.nuvio.tv.youtube.NuTubeUprightActions(
@@ -543,6 +553,10 @@ internal fun NavGraphBuilder.playerDestination(
                             onLike = ytPlayerVm::toggleLike,
                             onDislike = ytPlayerVm::toggleDislike,
                             onComments = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments) },
+                            onChat = {
+                                chatSheetOn.value = true
+                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
+                            },
                             onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
                             onDownload = if (ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
                             onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
@@ -594,7 +608,9 @@ internal fun NavGraphBuilder.playerDestination(
                             onStop = { stillWatching.value = null; navController.popBackStack() }
                         )
                     }
-                    if (chatOn.value) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
+                    // An upright phone has the chat under the video instead.
+                    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+                    if (chatOn.value && !upright) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
                     if (chatSettingsOn.value) {
                         com.nuvio.tv.youtube.YouTubeChatSettingsPanel(
                             appearance = chatAppearance.value,
@@ -602,9 +618,21 @@ internal fun NavGraphBuilder.playerDestination(
                                 chatAppearance.value = updated
                                 com.nuvio.tv.youtube.saveChatAppearance(updated, playerContext)
                             },
+                            onWrite = { chatSettingsOn.value = false; chatWriting.value = true },
+                            onHide = { chatSettingsOn.value = false; chatOn.value = false },
                             onClose = { chatSettingsOn.value = false }
                         )
                     }
+                    // Closes once YouTube took the message; until then the words stay in it.
+                    if (chatWriting.value) com.nuvio.tv.livetv.ui.TextInputDialog(
+                        title = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_chat_write),
+                        initial = "",
+                        hint = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_live_chat),
+                        confirmLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_comment_send),
+                        onDismiss = { chatWriting.value = false },
+                        onConfirm = { words -> ytPlayerVm.sendChat(words) { chatWriting.value = false } },
+                        maxLength = com.nuvio.tv.youtube.CHAT_MESSAGE_LENGTH
+                    )
                     if (downloadOpen.value) com.nuvio.tv.youtube.NuTubeDownloadSheet(
                         com.nuvio.tv.youtube.YtDownloadTarget(
                             videoId = upNextVideoId,
@@ -616,7 +644,15 @@ internal fun NavGraphBuilder.playerDestination(
                         ),
                         youtubeVm
                     ) { downloadOpen.value = false }
-                    if (playerUi.showYouTubePanel) {
+                    val closePanel = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnDismissTransientOverlay) }
+                    // Closed by whatever closed the panel it stands in for.
+                    androidx.compose.runtime.LaunchedEffect(playerUi.showYouTubePanel) { if (!playerUi.showYouTubePanel) chatSheetOn.value = false }
+                    if (playerUi.showYouTubePanel && chatSheetOn.value) {
+                        // Turned sideways, the video has the whole screen again.
+                        androidx.compose.runtime.LaunchedEffect(upright) { if (!upright) closePanel() }
+                        val chat by ytPlayerVm.chat.collectAsState()
+                        NuTubeChatSheet(chat, ytState.posting, { words, done -> ytPlayerVm.sendChat(words, done) }, closePanel)
+                    } else if (playerUi.showYouTubePanel) {
                         YouTubePlayerPanel(
                             videoId = upNextVideoId,
                             viewModel = ytPlayerVm,

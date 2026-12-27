@@ -34,7 +34,6 @@
     <string name="nutube_pos_bottom_left">"Vľavo dole"</string>
     <string name="nutube_pos_bottom_right">"Vpravo dole"</string>
     <string name="nutube_colour_white">"Biela"</string>
-    <string name="nutube_done">"Hotovo"</string>
     <string name="nutube_saved_to">"Uložené do %1$s"</string>
     <string name="nutube_live_badge">"NAŽIVO"</string>
     <string name="nutube_settings_cancel">"Zrušiť"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopírovať text</string>
     <string name="nutube_comment_posted">Komentár bol zverejnený.</string>
     <string name="nutube_comment_post_failed">YouTube komentár nepotvrdil. Skúste to znova.</string>
+    <string name="nutube_chat_write">Napísať správu</string>
+    <string name="nutube_chat_send_failed">YouTube správu nepotvrdil. Tento čet môže obmedzovať, kto smie písať alebo ako často.</string>
     <string name="nutube_tab_posts">Príspevky</string>
     <string name="nutube_channel_verified">Overené</string>
 </resources>

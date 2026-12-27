@@ -102,6 +102,9 @@ Everything since 1.3.0-beta.2.
 - nuTube on a phone: less clutter under a video. The title is one line that slides by when it's long, with the channel, views and age in one line under it; tap it for the full title and description.
 - nuTube on a phone: Like, Dislike and Share are plain icons beside Subscribe, and Download and Save to a Playlist are behind the three dots.
 - nuTube on a phone: the Comments button under a video is gone; tap the comments card to open them all, also while it is still loading.
+- nuTube on an upright phone: a live stream shows its live chat under the video. Tap it to read along, scroll back and write a message.
+- nuTube on a TV: write in a live stream's chat from the chat button. It opens a menu with Write a Message, how the chat looks, and Hide Live Chat.
+- nuTube: live chat no longer repeats old messages after the connection drops for a moment.
 
 ## 1.3.0-beta.2
 

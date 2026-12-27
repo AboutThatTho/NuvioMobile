@@ -127,7 +127,6 @@
     <string name="nutube_colour_cyan">Cyaan</string>
     <string name="nutube_colour_green">Groente</string>
     <string name="nutube_colour_red">Rood</string>
-    <string name="nutube_done">Klaar</string>
     <string name="nutube_waiting_chat">Wachten op chat…</string>
     <string name="nutube_up_next_lower">volgende</string>
     <string name="nutube_up_next_seconds">Volgende in %1$d</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Tekst kopiëren</string>
     <string name="nutube_comment_posted">Opmerking geplaatst.</string>
     <string name="nutube_comment_post_failed">YouTube heeft je opmerking niet bevestigd. Probeer het opnieuw.</string>
+    <string name="nutube_chat_write">Bericht schrijven</string>
+    <string name="nutube_chat_send_failed">YouTube heeft je bericht niet bevestigd. Deze chat beperkt misschien wie er mag schrijven, of hoe vaak.</string>
     <string name="nutube_tab_posts">Posts</string>
     <string name="nutube_channel_verified">Geverifieerd</string>
 </resources>

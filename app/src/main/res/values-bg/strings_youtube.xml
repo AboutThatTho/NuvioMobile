@@ -37,7 +37,6 @@
     <string name="nutube_size_medium">"Среден"</string>
     <string name="nutube_size_large">"Голям"</string>
     <string name="nutube_colour_white">"Бяло"</string>
-    <string name="nutube_done">"Готово"</string>
     <string name="nutube_saved_to">"Запазено в %1$s"</string>
     <string name="nutube_settings_cancel">"Отказ"</string>
     <string name="nutube_settings_signed_in">"Акаунт"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Копиране на текста</string>
     <string name="nutube_comment_posted">Коментарът е публикуван.</string>
     <string name="nutube_comment_post_failed">YouTube не потвърди коментара. Опитайте отново.</string>
+    <string name="nutube_chat_write">Напишете съобщение</string>
+    <string name="nutube_chat_send_failed">YouTube не потвърди съобщението. Този чат може да ограничава кой може да пише или колко често.</string>
     <string name="nutube_tab_posts">Публикации</string>
     <string name="nutube_channel_verified">Потвърден</string>
 </resources>

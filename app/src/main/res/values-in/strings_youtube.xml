@@ -36,7 +36,6 @@
     <string name="nutube_size_medium">"Sedang"</string>
     <string name="nutube_size_large">"Besar"</string>
     <string name="nutube_colour_white">"Melati"</string>
-    <string name="nutube_done">"Selesai"</string>
     <string name="nutube_saved_to">"Disimpan ke %1$s"</string>
     <string name="nutube_live_badge">"LIVE"</string>
     <string name="nutube_settings_cancel">"Batal"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Salin teks</string>
     <string name="nutube_comment_posted">Komentar diposting.</string>
     <string name="nutube_comment_post_failed">YouTube tidak mengonfirmasi komentar Anda. Coba lagi.</string>
+    <string name="nutube_chat_write">Tulis Pesan</string>
+    <string name="nutube_chat_send_failed">YouTube tidak mengonfirmasi pesan Anda. Chat ini mungkin membatasi siapa yang bisa menulis, atau seberapa sering.</string>
     <string name="nutube_tab_posts">Postingan</string>
     <string name="nutube_channel_verified">Terverifikasi</string>
 </resources>

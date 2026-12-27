@@ -312,7 +312,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 206 in 55 files.
+`NuvioMenuRow`. 208 in 55 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -384,7 +384,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NuTubeSheet.kt`
   - `NuTubeUprightPage.kt` ×2
   - `NuTubeWatchSettingRows.kt`
-  - `YouTubeChatSettings.kt`
+  - `YouTubeChatSettings.kt` ×3
   - `YouTubeScreen.kt`
   - `YouTubeScreenMenu.kt` ×22
   - `YouTubeTabMenu.kt` ×2
@@ -515,7 +515,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 115 in 60 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -589,6 +589,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `SettingsValueRows.kt`
 - `youtube/`
   - `NuTubeChannelPage.kt`
+  - `NuTubeChatSheet.kt` ×2
   - `NuTubeComments.kt`
   - `NuTubeCommentsSheet.kt` ×3
   - `NuTubeSubscriptions.kt`
@@ -685,7 +686,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 177 in 82 files.
+Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
 
 - `./`
   - `MainActivity.kt`
@@ -783,6 +784,7 @@ Other values of the theme (`NuvioTheme.skin`). 177 in 82 files.
   - `NuvioButtonColors.kt` ×2
 - `youtube/`
   - `NuTubeChannelPage.kt`
+  - `YouTubeChatSettings.kt`
 - `music/`
   - `MusicControls.kt` ×2
   - `MusicSpotifyCard.kt`

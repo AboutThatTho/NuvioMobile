@@ -35,7 +35,6 @@
     <string name="nutube_pos_bottom_right">"Dreapta jos"</string>
     <string name="nutube_size_large">"Mare"</string>
     <string name="nutube_colour_white">"Alb"</string>
-    <string name="nutube_done">"Gata"</string>
     <string name="nutube_saved_to">"Salvat în %1$s"</string>
     <string name="nutube_settings_cancel">"Anulează"</string>
     <string name="nutube_settings_signed_in">"Cont"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Copiază textul</string>
     <string name="nutube_comment_posted">Comentariul a fost postat.</string>
     <string name="nutube_comment_post_failed">YouTube nu a confirmat comentariul. Încearcă din nou.</string>
+    <string name="nutube_chat_write">Scrie un mesaj</string>
+    <string name="nutube_chat_send_failed">YouTube nu a confirmat mesajul. Acest chat poate limita cine poate scrie sau cât de des.</string>
     <string name="nutube_tab_posts">Postări</string>
     <string name="nutube_channel_verified">Verificat</string>
 </resources>

@@ -28,7 +28,6 @@
     <string name="nutube_pos_bottom_right">"नीचे दाएँ"</string>
     <string name="nutube_size_small">"छोटा"</string>
     <string name="nutube_size_medium">"मध्यम"</string>
-    <string name="nutube_done">"पूरा"</string>
     <string name="nutube_saved_to">"%1$s पर सहेजा गया"</string>
     <string name="nutube_settings_cancel">"रद्द करें"</string>
     <string name="nutube_settings_signed_in">"अकाउंट"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">टेक्स्ट कॉपी करें</string>
     <string name="nutube_comment_posted">टिप्पणी पोस्ट हो गई।</string>
     <string name="nutube_comment_post_failed">YouTube ने आपकी टिप्पणी की पुष्टि नहीं की। फिर कोशिश करें।</string>
+    <string name="nutube_chat_write">संदेश लिखें</string>
+    <string name="nutube_chat_send_failed">YouTube ने आपके संदेश की पुष्टि नहीं की। हो सकता है कि इस चैट में कौन लिख सकता है या कितनी बार, इसकी सीमा हो।</string>
     <string name="nutube_tab_posts">पोस्ट</string>
     <string name="nutube_channel_verified">सत्यापित</string>
 </resources>

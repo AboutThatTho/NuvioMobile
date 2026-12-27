@@ -16,7 +16,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -103,8 +102,6 @@ data class YtComment(
     }
 }
 
-data class YtChatLine(val id: String, val author: String, val message: String)
-
 data class YtPlayerState(
     val info: YtVideoInfo? = null,
     val loading: Boolean = false,
@@ -124,7 +121,7 @@ data class YtPlayerState(
     val canLoadMoreReplies: Boolean = false,
     /** Phone: the replies opened under their comments, by the comment's [YtComment.replyKey] (YouTubeCommentThreads.kt). */
     val threads: Map<String, YtThread> = emptyMap(),
-    /** A comment of yours is on its way to YouTube. */
+    /** A comment or chat message of yours is on its way to YouTube. */
     val posting: Boolean = false,
     /** YouTube's suggestions for the video on now, for the panel's Related list. */
     val related: List<YtItem> = emptyList(),
@@ -143,7 +140,6 @@ class YouTubePlayerViewModel @Inject constructor(
 ) : ViewModel() {
     internal companion object {
         const val TAG = "YouTubePlayerVM"
-        const val CHAT_LINES = 40
     }
 
     internal fun text(@StringRes id: Int, vararg args: Any): String =
@@ -152,9 +148,10 @@ class YouTubePlayerViewModel @Inject constructor(
     internal val _state = MutableStateFlow(YtPlayerState())
     val state: StateFlow<YtPlayerState> = _state.asStateFlow()
 
-    private val _chat = MutableStateFlow<List<YtChatLine>>(emptyList())
-    val chat: StateFlow<List<YtChatLine>> = _chat.asStateFlow()
-    private var chatSubscription: Disposable? = null
+    /** The live chat (YouTubeLiveChat.kt): the newest messages, newest last. */
+    internal val liveChat = NuTubeChatLines()
+    val chat: StateFlow<List<YtChatLine>> get() = liveChat.lines
+    internal var chatSubscription: Disposable? = null
 
     internal val service: com.liskovsoft.mediaserviceinterfaces.ServiceManager
         get() = YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
@@ -173,7 +170,7 @@ class YouTubePlayerViewModel @Inject constructor(
         nextRepliesKey = null
         clearRelated()
         stopChat()
-        _chat.value = emptyList()
+        liveChat.clear()
         _state.value = YtPlayerState(loading = true)
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
@@ -579,30 +576,6 @@ class YouTubePlayerViewModel @Inject constructor(
                 )
             }
         }
-    }
-
-    // ---- live chat ----
-
-    /** Starts following the live chat of a live stream. Messages arrive in [chat], newest last. */
-    fun startChat() {
-        val key = _state.value.info?.liveChatKey ?: return
-        if (chatSubscription?.isDisposed == false) return
-        chatSubscription = service.liveChatService.openLiveChatObserve(key)
-            .subscribeOn(Schedulers.io())
-            .subscribe(
-                { item ->
-                    val line = YtChatLine(item.id.orEmpty(), item.authorName.orEmpty(), item.message.orEmpty())
-                    if (line.message.isNotBlank()) {
-                        _chat.update { (it + line).takeLast(CHAT_LINES) }
-                    }
-                },
-                { Log.w(TAG, "live chat ended", it) }
-            )
-    }
-
-    fun stopChat() {
-        chatSubscription?.dispose()
-        chatSubscription = null
     }
 
     fun clearMessage() = _state.update { it.copy(message = null) }

@@ -35,7 +35,6 @@
     <string name="nutube_size_medium">"中"</string>
     <string name="nutube_size_large">"大"</string>
     <string name="nutube_colour_white">"ホワイト"</string>
-    <string name="nutube_done">"完了"</string>
     <string name="nutube_saved_to">"%1$s に保存しました"</string>
     <string name="nutube_live_badge">"LIVE"</string>
     <string name="nutube_settings_cancel">"キャンセル"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">テキストをコピー</string>
     <string name="nutube_comment_posted">コメントを投稿しました。</string>
     <string name="nutube_comment_post_failed">YouTubeでコメントを確認できませんでした。もう一度お試しください。</string>
+    <string name="nutube_chat_write">メッセージを書く</string>
+    <string name="nutube_chat_send_failed">YouTubeでメッセージを確認できませんでした。このチャットでは、書き込める人や頻度が制限されている可能性があります。</string>
     <string name="nutube_tab_posts">投稿</string>
     <string name="nutube_channel_verified">確認済み</string>
 </resources>

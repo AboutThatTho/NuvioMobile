@@ -13,12 +13,12 @@ before touching it.
 - On the video itself: hold OK or a finger for 2x, tap on to skip more, pinch to fill: `NuTubeTouch` (speed `PlayerHeldSpeed`, which never saves it).
 - Play queue: `NuTubeQueue` (kept until the app closes, per profile); goes before a playlist and Autoplay's pick in `pickNext`; first row on Home with Play Queue (`withQueue`).
 - Times in descriptions and comments: `NuTubeTimes`.
-- Comments: `NuTubeComments` (one comment, both layouts); the TV reads them in `YouTubePlayerPanel`, a phone in `NuTubeCommentsSheet` (also the card under the video) with threads, dislikes and posting in `YouTubeCommentThreads`. Posting, a channel's introduction, its tabs and posts: the engine's `community/YouTubeCommunity` (ours).
+- Comments: `NuTubeComments` (one comment, both layouts); the TV reads them in `YouTubePlayerPanel`, a phone in `NuTubeCommentsSheet` (also the card under the video) (the sheet itself: `NuTubeRisingSheet`) with threads, dislikes and posting in `YouTubeCommentThreads`. Posting, a channel's introduction, its tabs and posts: the engine's `community/YouTubeCommunity` (ours).
 - Channel page: `NuTubeChannelPage` (TV header, details), `mobile/MobileNuTubeChannel` (phone) and its tabs `NuTubeChannelTabs`.
 - The Library tab `NuTubeLibrary` (rows from `NuTubeYours`; an upright phone draws it as the You page), in place of History and Playlists tabs; TV: the row of other videos under the player's buttons `NuTubePlayerRow`, and the page of them Down opens `NuTubeRelatedPage`; phone: sideways swipe between tabs `mobile/MobileTabSwipe`.
 - Carrying on after the player closes (audio, or the picture-in-picture window): `NuTubeBackground`, picture `NuTubeWindowPicture`;
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page
   (`NuTubeSubscriptions`), pictures while seeking (`NuTubeSeekPictures`) and downloads (shown on the shared Downloads page).
-- Captions: `YouTubeCaption*`, `YouTubeAutoCaptions`; live chat `YouTubeChatOverlay`; SponsorBlock, Up Next, thumbnails.
+- Captions: `YouTubeCaption*`, `YouTubeAutoCaptions`; live chat `YouTubeLiveChat` (following it, writing in it), drawn over the video by `YouTubeChatOverlay` (its menu `YouTubeChatSettings`), on an upright phone `NuTubeChatSheet`; SponsorBlock, Up Next, thumbnails.
 - Colours: `NuTubeColors`. Settings: `YouTubeSettings`. Strings: `res/values/strings_youtube.xml`.

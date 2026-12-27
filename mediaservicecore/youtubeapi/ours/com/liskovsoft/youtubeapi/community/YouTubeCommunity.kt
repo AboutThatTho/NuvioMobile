@@ -2,6 +2,8 @@ package com.liskovsoft.youtubeapi.community
 
 import android.util.Base64
 import com.liskovsoft.googlecommon.common.helpers.RetrofitHelper
+import com.liskovsoft.mediaserviceinterfaces.data.ChatItem
+import com.liskovsoft.youtubeapi.chat.impl.ChatItemImpl
 import com.liskovsoft.youtubeapi.comments.CommentsApi
 import com.liskovsoft.youtubeapi.comments.CommentsApiParams
 import com.liskovsoft.youtubeapi.comments.gen.getActiveCommentItem
@@ -11,6 +13,7 @@ import com.liskovsoft.youtubeapi.common.helpers.PostDataHelper
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.net.URLEncoder
+import java.util.UUID
 
 /** A channel as its page introduces it. Every text is as YouTube writes it, in the engine's language. */
 data class ChannelAbout(
@@ -40,7 +43,7 @@ data class ChannelTab(val kind: Kind, val params: String) {
 /** A post from a channel's Posts tab. */
 data class ChannelPost(val id: String, val text: String, val picture: String?, val published: String?, val likes: String?)
 
-/** Ours: writing comments and replies as the signed-in account, and a channel's introduction. All blocking. */
+/** Ours: writing comments, replies and live chat messages as the signed-in account, and a channel's introduction. All blocking. */
 object YouTubeCommunity {
     private val mApi = RetrofitHelper.create(CommunityApi::class.java)
     private val mComments = RetrofitHelper.create(CommentsApi::class.java)
@@ -52,6 +55,16 @@ object YouTubeCommunity {
     /** Posts [text] as a reply to [commentId]. Throws unless YouTube says it took it. */
     fun reply(videoId: String, commentId: String, text: String) =
         check(RetrofitHelper.getWithErrors(mApi.createReply(query("createReplyParams", replyParams(videoId, commentId), text))))
+
+    /** Sends [text] to the live chat of [channelId]'s stream [videoId], once. Gives it back as the chat shows it; throws unless YouTube does. */
+    fun chat(videoId: String, channelId: String, text: String): ChatItem {
+        val query = "\"params\":\"${chatParams(videoId, channelId)}\",\"clientMessageId\":\"${UUID.randomUUID()}\"," +
+            "\"richMessage\":{\"textSegments\":[{\"text\":${JSONObject.quote(text)}}]}"
+        val answer = RetrofitHelper.getWithErrors(mApi.sendChatMessage(PostDataHelper.createQueryTV(query)))
+        return checkNotNull(answer?.actions?.firstNotNullOfOrNull { action -> action?.let(::ChatItemImpl)?.takeIf { it.id != null } }) {
+            "YouTube didn't take the chat message"
+        }
+    }
 
     /** Dislikes a comment, or with [on] false takes that back. [key]: what opens the comment. Throws when it can't be. */
     fun dislike(key: String, on: Boolean) {
@@ -118,13 +131,21 @@ object YouTubeCommunity {
     internal fun replyParams(videoId: String, commentId: String): String =
         encode { text(2, videoId); text(4, commentId); nested(); number(10, 7) }
 
-    private fun encode(write: ByteArrayOutputStream.() -> Unit): String =
-        URLEncoder.encode(Base64.encodeToString(ByteArrayOutputStream().apply(write).toByteArray(), Base64.NO_WRAP), "UTF-8")
-
-    private fun ByteArrayOutputStream.text(field: Int, value: String) {
-        val bytes = value.toByteArray()
-        varint(field shl 3 or 2); varint(bytes.size); write(bytes, 0, bytes.size)
+    /** Field 1: {5: {1: the channel, 2: the video}}, 2: 1, 3: 4, encoded twice. As YouTube's own pages build it. */
+    internal fun chatParams(videoId: String, channelId: String): String {
+        val ids = bytes { text(1, channelId); text(2, videoId) }
+        val once = encode { nested(1, bytes { nested(5, ids) }); number(2, 1); number(3, 4) }
+        return Base64.encodeToString(once.toByteArray(), Base64.NO_WRAP)
     }
+
+    private fun bytes(write: ByteArrayOutputStream.() -> Unit): ByteArray = ByteArrayOutputStream().apply(write).toByteArray()
+
+    private fun encode(write: ByteArrayOutputStream.() -> Unit): String =
+        URLEncoder.encode(Base64.encodeToString(bytes(write), Base64.NO_WRAP), "UTF-8")
+
+    private fun ByteArrayOutputStream.text(field: Int, value: String) = nested(field, value.toByteArray())
+
+    private fun ByteArrayOutputStream.nested(field: Int, value: ByteArray) { varint(field shl 3 or 2); varint(value.size); write(value, 0, value.size) }
 
     private fun ByteArrayOutputStream.nested() { varint(5 shl 3 or 2); varint(2); varint(1 shl 3); varint(0) }
 

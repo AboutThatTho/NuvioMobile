@@ -38,7 +38,6 @@
     <string name="nutube_size_medium">"בינוני"</string>
     <string name="nutube_size_large">"גדול"</string>
     <string name="nutube_colour_white">"לבן"</string>
-    <string name="nutube_done">"סיום"</string>
     <string name="nutube_saved_to">"נשמר ב-%1$s"</string>
     <string name="nutube_live_badge">"בשידור חי"</string>
     <string name="nutube_settings_cancel">"ביטול"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">העתקת הטקסט</string>
     <string name="nutube_comment_posted">התגובה פורסמה.</string>
     <string name="nutube_comment_post_failed">YouTube לא אישר את התגובה. כדאי לנסות שוב.</string>
+    <string name="nutube_chat_write">כתיבת הודעה</string>
+    <string name="nutube_chat_send_failed">YouTube לא אישר את ההודעה. ייתכן שהצ\'אט הזה מגביל מי יכול לכתוב או באיזו תדירות.</string>
     <string name="nutube_tab_posts">פוסטים</string>
     <string name="nutube_channel_verified">מאומת</string>
 </resources>

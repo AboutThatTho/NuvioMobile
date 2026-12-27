@@ -127,7 +127,6 @@
     <string name="nutube_colour_cyan">Cyjan</string>
     <string name="nutube_colour_green">Zielony</string>
     <string name="nutube_colour_red">Czerwony</string>
-    <string name="nutube_done">Gotowe</string>
     <string name="nutube_waiting_chat">Oczekiwanie na czat…</string>
     <string name="nutube_up_next_lower">następne</string>
     <string name="nutube_up_next_seconds">Następny w %1$d</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopiuj tekst</string>
     <string name="nutube_comment_posted">Komentarz opublikowany.</string>
     <string name="nutube_comment_post_failed">YouTube nie potwierdził komentarza. Spróbuj ponownie.</string>
+    <string name="nutube_chat_write">Napisz wiadomość</string>
+    <string name="nutube_chat_send_failed">YouTube nie potwierdził wiadomości. Ten czat może ograniczać, kto może pisać lub jak często.</string>
     <string name="nutube_tab_posts">Posty</string>
     <string name="nutube_channel_verified">Zweryfikowany</string>
 </resources>

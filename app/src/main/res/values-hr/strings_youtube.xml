@@ -33,7 +33,6 @@
     <string name="nutube_pos_bottom_left">"Dolje lijevo"</string>
     <string name="nutube_pos_bottom_right">"Dolje desno"</string>
     <string name="nutube_colour_white">"Bijela"</string>
-    <string name="nutube_done">"Gotovo"</string>
     <string name="nutube_saved_to">"Spremljeno u %1$s"</string>
     <string name="nutube_live_badge">"UŽIVO"</string>
     <string name="nutube_settings_cancel">"Odustani"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopiraj tekst</string>
     <string name="nutube_comment_posted">Komentar je objavljen.</string>
     <string name="nutube_comment_post_failed">YouTube nije potvrdio komentar. Pokušajte ponovno.</string>
+    <string name="nutube_chat_write">Napiši poruku</string>
+    <string name="nutube_chat_send_failed">YouTube nije potvrdio poruku. Ovaj chat možda ograničava tko može pisati ili koliko često.</string>
     <string name="nutube_tab_posts">Objave</string>
     <string name="nutube_channel_verified">Potvrđeno</string>
 </resources>

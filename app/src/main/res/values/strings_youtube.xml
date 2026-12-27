@@ -134,7 +134,6 @@
     <string name="nutube_colour_cyan">Cyan</string>
     <string name="nutube_colour_green">Green</string>
     <string name="nutube_colour_red">Red</string>
-    <string name="nutube_done">Done</string>
     <string name="nutube_waiting_chat">Waiting for chat…</string>
     <string name="nutube_up_next_lower">up next</string>
     <string name="nutube_up_next_seconds">Next in %1$d</string>
@@ -314,6 +313,8 @@
     <string name="nutube_comment_copy">Copy text</string>
     <string name="nutube_comment_posted">Comment posted.</string>
     <string name="nutube_comment_post_failed">YouTube didn\'t confirm your comment. Try again.</string>
+    <string name="nutube_chat_write">Write a Message</string>
+    <string name="nutube_chat_send_failed">YouTube didn\'t confirm your message. This chat may limit who can write, or how often.</string>
     <string name="nutube_tab_posts">Posts</string>
     <string name="nutube_channel_verified">Verified</string>
 </resources>

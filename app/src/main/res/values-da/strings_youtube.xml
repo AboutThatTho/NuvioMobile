@@ -34,7 +34,6 @@
     <string name="nutube_size_small">"Lille"</string>
     <string name="nutube_size_medium">"Mellem"</string>
     <string name="nutube_colour_white">"Hvid"</string>
-    <string name="nutube_done">"Udført"</string>
     <string name="nutube_saved_to">"Gemt i %1$s"</string>
     <string name="nutube_settings_cancel">"Annuller"</string>
     <string name="nutube_settings_signed_in">"Konto"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopiér tekst</string>
     <string name="nutube_comment_posted">Kommentaren er slået op.</string>
     <string name="nutube_comment_post_failed">YouTube bekræftede ikke din kommentar. Prøv igen.</string>
+    <string name="nutube_chat_write">Skriv en besked</string>
+    <string name="nutube_chat_send_failed">YouTube bekræftede ikke din besked. Chatten begrænser måske, hvem der kan skrive, eller hvor ofte.</string>
     <string name="nutube_tab_posts">Opslag</string>
     <string name="nutube_channel_verified">Verificeret</string>
 </resources>

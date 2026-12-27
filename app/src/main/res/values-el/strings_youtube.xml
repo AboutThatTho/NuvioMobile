@@ -36,7 +36,6 @@
     <string name="nutube_pos_bottom_right">"Κάτω δεξιά"</string>
     <string name="nutube_size_large">"Μεγάλο"</string>
     <string name="nutube_colour_white">"Λευκό"</string>
-    <string name="nutube_done">"Έτοιμο"</string>
     <string name="nutube_saved_to">"Αποθηκεύτηκε σε %1$s"</string>
     <string name="nutube_live_badge">"ΖΩΝΤΑΝΑ"</string>
     <string name="nutube_settings_cancel">"Ακύρωση"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Αντιγραφή κειμένου</string>
     <string name="nutube_comment_posted">Το σχόλιο δημοσιεύτηκε.</string>
     <string name="nutube_comment_post_failed">Το YouTube δεν επιβεβαίωσε το σχόλιό σας. Δοκιμάστε ξανά.</string>
+    <string name="nutube_chat_write">Γράψτε ένα μήνυμα</string>
+    <string name="nutube_chat_send_failed">Το YouTube δεν επιβεβαίωσε το μήνυμά σας. Αυτή η συνομιλία ίσως περιορίζει ποιος μπορεί να γράφει ή πόσο συχνά.</string>
     <string name="nutube_tab_posts">Αναρτήσεις</string>
     <string name="nutube_channel_verified">Επαληθευμένο</string>
 </resources>

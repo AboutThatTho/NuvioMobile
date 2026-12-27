@@ -38,7 +38,6 @@
     <string name="nutube_size_medium">"中"</string>
     <string name="nutube_size_large">"大"</string>
     <string name="nutube_colour_white">"白色"</string>
-    <string name="nutube_done">"完成"</string>
     <string name="nutube_saved_to">"已儲存到 %1$s"</string>
     <string name="nutube_live_badge">"直播"</string>
     <string name="nutube_settings_cancel">"取消"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">複製文字</string>
     <string name="nutube_comment_posted">評論已發布。</string>
     <string name="nutube_comment_post_failed">YouTube 未確認你的評論。請再試一次。</string>
+    <string name="nutube_chat_write">撰寫訊息</string>
+    <string name="nutube_chat_send_failed">YouTube 未確認你的訊息。這個聊天室可能限制了誰可以發言或發言頻率。</string>
     <string name="nutube_tab_posts">貼文</string>
     <string name="nutube_channel_verified">已驗證</string>
 </resources>

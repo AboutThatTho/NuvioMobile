@@ -36,7 +36,6 @@
     <string name="nutube_pos_bottom_right">"Apačioje dešinėje"</string>
     <string name="nutube_size_large">"Didelis"</string>
     <string name="nutube_colour_white">"Balta"</string>
-    <string name="nutube_done">"Atlikta"</string>
     <string name="nutube_saved_to">"Išsaugota: %1$s"</string>
     <string name="nutube_live_badge">"TIESIOGIAI"</string>
     <string name="nutube_settings_cancel">"Atšaukti"</string>
@@ -310,6 +309,8 @@
     <string name="nutube_comment_copy">Kopijuoti tekstą</string>
     <string name="nutube_comment_posted">Komentaras paskelbtas.</string>
     <string name="nutube_comment_post_failed">„YouTube“ nepatvirtino komentaro. Bandykite dar kartą.</string>
+    <string name="nutube_chat_write">Rašyti žinutę</string>
+    <string name="nutube_chat_send_failed">„YouTube“ nepatvirtino žinutės. Šiame pokalbyje gali būti ribojama, kas ir kaip dažnai gali rašyti.</string>
     <string name="nutube_tab_posts">Įrašai</string>
     <string name="nutube_channel_verified">Patvirtinta</string>
 </resources>
