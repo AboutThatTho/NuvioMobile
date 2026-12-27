@@ -2134,6 +2134,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
+## tv/core/discover
+
+- `DiscoverSavedPicks.kt`: DiscoverSavedPicks, discoverSavedFits()
+
 ## tv/core/image
 
 - `CollectionCoverNetworkClient.kt`: collectionCover(), CollectionCoverNetworkClient
