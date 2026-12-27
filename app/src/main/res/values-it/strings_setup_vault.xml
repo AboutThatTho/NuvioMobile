@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Mantiene la tua configurazione di Nuvio uguale su tutti i tuoi dispositivi. Viene cifrata prima di essere salvata e solo il tuo account Nuvio può aprirla.</string>
+    <string name="setup_sync_use_saved_note">Recupera la configurazione salvata e sostituisce ciò che c\'è su questo dispositivo.</string>
+    <string name="setup_sync_combine_note">Unisce impostazioni, playlist, guide e preferiti di entrambe. Se un\'impostazione è diversa, si usa quella salvata.</string>
+    <string name="setup_sync_later_note">Questo dispositivo resta com\'è. Puoi attivare la sincronizzazione più tardi nelle Impostazioni.</string>
+    <string name="setup_sync_on_note">Salva impostazioni, preferiti e playlist, con i relativi accessi, per gli altri tuoi dispositivi.</string>
     <string name="setup_vault_needs_nuvio">Accedi prima a Nuvio. Serve a trovare la tua configurazione salvata.</string>
     <string name="setup_vault_join_title">Approva questo dispositivo</string>
     <string name="setup_vault_join_body">Apri l’ultima versione dell’app su un dispositivo già sincronizzato e questo si unirà da solo.</string>

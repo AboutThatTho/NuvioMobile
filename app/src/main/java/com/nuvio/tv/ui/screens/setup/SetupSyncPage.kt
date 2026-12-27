@@ -1,28 +1,36 @@
-@file:OptIn(ExperimentalTvMaterial3Api::class)
-
 package com.nuvio.tv.ui.screens.setup
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Button
-import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sync.CloudChoice
@@ -30,10 +38,15 @@ import com.nuvio.tv.livetv.sync.CloudPrompt
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.SavedSetup
 import com.nuvio.tv.livetv.sync.SetupJoinDialog
+import com.nuvio.tv.livetv.sync.SyncAnswer
+import com.nuvio.tv.livetv.sync.savedSetupAnswers
 import com.nuvio.tv.mobile.MobileSetupSync
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.PROMO_TEXT
+import com.nuvio.tv.ui.components.promoGlowBackground
 import com.nuvio.tv.ui.screens.settings.DriveSignInDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -80,7 +93,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     LaunchedEffect(synced) { if (synced) finish(true) }
     BackHandler { if (onBack != null) onBack() else finish(false) }
     connection.signIn?.let { DriveSignInDialog(it, onCancel = sync::cancelConnect) }
-    sync.vault?.let { SetupJoinDialog(it) }
+    sync.vault?.let { SetupJoinDialog(it, inSetup = true) }
     val choose = { choice: CloudChoice -> sync.answerChoose(choice); finish(choice != CloudChoice.Later) }
     val retry = { gaveUp = false; if (connected) sync.turnOn() else sync.connect() }
     val offering = !connected && connection.message == null && !gaveUp
@@ -98,45 +111,47 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     }
     val status = stringResource(if (connected) R.string.setup_sync_working else R.string.iptv_settings_syncing).takeIf { working || synced }
     // The first is the one to press; the last leaves it for later.
-    val buttons: List<Pair<Int, () -> Unit>> = when {
-        choosing -> {
-            val answers = listOf(R.string.iptv_setup_sync_use_saved to { choose(CloudChoice.UseSaved) }, R.string.iptv_setup_sync_combine to { choose(CloudChoice.Combine) })
-            // After an update this device's own setup is one in use: keeping both comes first.
-            (if (onBack == null) answers.reversed() else answers) + (R.string.iptv_setup_sync_not_now to { choose(CloudChoice.Later) })
-        }
-        working || synced -> listOf(R.string.setup_sync_background to { finish(true) })
-        offering -> listOf((if (sync.vault != null) R.string.iptv_settings_turn_on else R.string.iptv_settings_connect_google_drive) to sync::connect, R.string.setup_sync_later to { finish(false) })
-        else -> listOf(R.string.setup_sync_retry to retry, R.string.setup_sync_later to { finish(false) })
+    val answers = when {
+        // After an update (nothing before this page) this device's own setup is one in use: keeping both comes first.
+        choosing -> savedSetupAnswers(choose, combineFirst = onBack == null)
+        working || synced -> listOf(SyncAnswer(R.string.setup_sync_background, null, Icons.AutoMirrored.Filled.ArrowForward) { finish(true) })
+        offering -> listOf(
+            SyncAnswer(if (sync.vault != null) R.string.iptv_settings_turn_on else R.string.iptv_settings_connect_google_drive, R.string.setup_sync_on_note, Icons.Default.Sync, sync::connect),
+            SyncAnswer.later(R.string.setup_sync_later) { finish(false) }
+        )
+        else -> listOf(SyncAnswer(R.string.setup_sync_retry, null, Icons.Default.Refresh, retry), SyncAnswer.later(R.string.setup_sync_later) { finish(false) })
     }
     if (rememberIsMobileView() || rememberIsPhoneDevice()) {
-        MobileSetupSync(title, body, status, buttons)
+        MobileSetupSync(title, body, status, answers)
         return
     }
 
     val primary = remember { FocusRequester() }
-    LaunchedEffect(buttons.first().first, connection.signIn, joining) { if (connection.signIn == null && !joining) primary.requestFocusAfterFrames() }
-    TwoPaneLayout(
-        left = {
-            Text(title, style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(20.dp))
+    LaunchedEffect(answers.first().label, connection.signIn, joining) { if (connection.signIn == null && !joining) primary.requestFocusAfterFrames() }
+    // The look of the setup's first screen (PhoneSetupPage): what it is about on the left, the answers on the right.
+    Row(
+        Modifier.fillMaxSize().promoGlowBackground().padding(horizontal = 56.dp),
+        horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            LauncherLogo(modifier = Modifier.height(72.dp))
+            Spacer(Modifier.height(28.dp))
+            Text(title, style = MaterialTheme.typography.displayMedium.copy(brush = Brush.linearGradient(listOf(NuvioTheme.colors.TextPrimary) + PROMO_TEXT)), modifier = Modifier.spokenHeading())
+            Spacer(Modifier.height(12.dp))
             Text(body, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
-        },
-        right = {
-            if (status != null) {
-                LoadingIndicator(modifier = Modifier.size(56.dp))
-                Spacer(Modifier.height(16.dp))
-                Text(status, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-                Spacer(Modifier.height(28.dp))
-            }
-            buttons.forEachIndexed { i, (label, press) ->
-                if (i > 0) Spacer(Modifier.height(10.dp))
-                if (i == 0 && status == null) Button(onClick = press, modifier = Modifier.fillMaxWidth().focusRequester(primary)) { Text(stringResource(label)) } // theme-check: ok: the setup's own buttons
-                else OutlinedButton(onClick = press, modifier = Modifier.fillMaxWidth().then(if (i == 0) Modifier.focusRequester(primary) else Modifier)) { Text(stringResource(label)) } // theme-check: ok: the setup's own buttons
-            }
-            if (onBack != null) {
-                Spacer(Modifier.height(10.dp))
-                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_back)) }
-            }
         }
-    )
+        Column(
+            // Room at the ends for the highlighted tile, which grows a little.
+            Modifier.width(440.dp).verticalScroll(rememberScrollState()).padding(vertical = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            if (status != null) Row(
+                Modifier.padding(start = 20.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                LoadingIndicator(modifier = Modifier.size(40.dp))
+                Text(status, style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
+            }
+            answers.forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(primary) else Modifier) }
+        }
+    }
 }

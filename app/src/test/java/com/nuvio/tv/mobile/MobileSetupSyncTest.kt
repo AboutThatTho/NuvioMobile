@@ -1,6 +1,8 @@
 package com.nuvio.tv.mobile
 
 import android.content.Context
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -13,6 +15,7 @@ import com.nuvio.tv.livetv.sync.DriveAccount
 import com.nuvio.tv.livetv.sync.DriveSyncState
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.LiveTvDriveSync
+import com.nuvio.tv.livetv.sync.SyncAnswer
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
 import io.mockk.mockk
@@ -37,14 +40,14 @@ class MobileSetupSyncTest {
     @Test fun `every button answers a tap, and while it is busy only the last one shows`() {
         val calls = mutableListOf<String>()
         val status = mutableStateOf<String?>("Busy")
-        val buttons = listOf(R.string.iptv_setup_sync_use_saved, R.string.iptv_setup_sync_combine, R.string.iptv_setup_sync_not_now)
-            .map { id -> id to { calls += id.toString(); Unit } }
-        compose.setContent { NuvioTheme { MobileSetupSync("Title", "Body", status.value, buttons) } }
+        val answers = listOf(R.string.iptv_setup_sync_use_saved, R.string.iptv_setup_sync_combine, R.string.iptv_setup_sync_not_now)
+            .map { id -> SyncAnswer(id, null, Icons.Default.Sync) { calls += id.toString() } }
+        compose.setContent { NuvioTheme { MobileSetupSync("Title", "Body", status.value, answers) } }
         fun button(text: String) = compose.onNode(hasText(text) and hasClickAction())
         button("Combine Both").assertDoesNotExist()
         status.value = null
         listOf("Use the Saved Setup", "Combine Both", "Not Now").forEach { button(it).performScrollTo().performClick() }
-        assertEquals(buttons.map { it.first.toString() }, calls)
+        assertEquals(answers.map { it.label.toString() }, calls)
     }
 
     @Test fun `a device is asked once, while it isn't connected and never said no`() {

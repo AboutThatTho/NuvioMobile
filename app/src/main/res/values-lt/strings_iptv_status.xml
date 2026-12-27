@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Išsaugoti Nuvio sąranką visuose įrenginiuose?"</string>
     <string name="iptv_setup_sync_save">"Išsaugoti mano sąranką"</string>
     <string name="iptv_setup_sync_not_now">"Ne dabar"</string>
-    <string name="iptv_setup_sync_saved_title">"Turite išsaugotą Nuvio sąranką"</string>
-    <string name="iptv_setup_sync_saved_body">"Šis įrenginys taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame įrenginyje."</string>
+    <string name="iptv_setup_sync_saved_title">Radome išsaugotą sąranką</string>
+    <string name="iptv_setup_sync_saved_body">"Jūsų nustatymai, grojaraščiai ir programos išsaugoti iš kito įrenginio arba ankstesnio diegimo. Šis įrenginys taip pat turi savo sąranką. Pasirinkite, ką palikti."</string>
     <string name="iptv_setup_sync_combine">"Sujungti abi"</string>
     <string name="iptv_setup_sync_use_saved">"Naudoti išsaugotą sąranką"</string>
     <string name="iptv_live_notice_switched_backup">%1$s šiuo metu neveikia. Perjungta į %2$s iš %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Ieškoma „%1$s“ Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Šio kanalo šioje grupėje daugiau nėra, todėl jo negalima perkelti.</string>
     <string name="iptv_live_notice_not_restarted">Live TV užsidarė, kol %1$s buvo paleidžiamas praėjusį kartą, todėl jis nebuvo paleistas dar kartą. Pasirinkite jį, kad bandytumėte dar kartą.</string>
-    <string name="iptv_setup_sync_keep_body">"Įrašomi jūsų grojaraščiai (su prisijungimo duomenimis), gidai, mėgstami, Sporto ir Kalendoriaus pasirinkimai bei Live TV nustatymai, todėl kiekvienas TV, prie kurio prisijungiate, nustatytas vienodai. Telefonas išlaiko savo išvaizdą ir išdėstymą. Kas įtraukta, galite bet kada pakeisti arba išjungti: Nustatymai → Live TV → Nustatymų sinchronizavimas."</string>
 </resources>

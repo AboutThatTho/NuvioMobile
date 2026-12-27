@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Ohranja vašo nastavitev Nuvia enako v vseh napravah. Pred shranjevanjem se šifrira in odpre jo lahko samo vaš račun Nuvio.</string>
+    <string name="setup_sync_use_saved_note">Prenese shranjeno nastavitev in nadomesti tisto, kar je na tej napravi.</string>
+    <string name="setup_sync_combine_note">Združi nastavitve, sezname predvajanja, vodnike in priljubljene obeh. Če se nastavitev razlikuje, se uporabi shranjena.</string>
+    <string name="setup_sync_later_note">Ta naprava ostane takšna, kot je. Sinhronizacijo lahko vklopite pozneje v Nastavitvah.</string>
+    <string name="setup_sync_on_note">Shrani vaše nastavitve, priljubljene in sezname predvajanja s prijavami za vaše druge naprave.</string>
     <string name="setup_vault_needs_nuvio">Najprej se prijavite v Nuvio. Tako se najde vaša shranjena nastavitev.</string>
     <string name="setup_vault_join_title">Odobri to napravo</string>
     <string name="setup_vault_join_body">Odprite najnovejšo različico aplikacije v napravi, ki se že sinhronizira, in ta se bo pridružila sama.</string>
