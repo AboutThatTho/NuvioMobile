@@ -10,6 +10,7 @@ before touching it.
   DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `NuTubeStartupBufferPolicy`.
 - Phone: upright pages `mobile/MobileNuTubeFeed.kt` (what they list: `NuTubePhoneFeed`; channels' round pictures: `NuTubeChannelPictures`); upright player `NuTubeUpright`; the page under it `NuTubeUprightPage`; drag on the video for full screen or the small window `NuTubeFullScreenDrag`.
 - Phone: your own pages (You, from your picture; the bell) `NuTubeYours`, drawn by `mobile/MobileNuTubeYou`; Like, Comments and Save under a video `NuTubeQuickActions`; the video in view previews `mobile/MobileNuTubePreviews`; Back shrinks the video (`NuTubeShrink.onBack`).
+- Live: no bar or time at the live edge; behind it, Go Live (and the bar where the stream keeps over a minute): `mobile/MobileNuTubeControls`, `PlaybackTimelineState.behindLiveMs`, `PlayerRuntimeControllerLive`.
 - On the video itself: hold OK or a finger for 2x, tap on to skip more, pinch to fill: `NuTubeTouch` (speed `PlayerHeldSpeed`, which never saves it).
 - Play queue: `NuTubeQueue` (kept until the app closes, per profile); goes before a playlist and Autoplay's pick in `pickNext`; first row on Home with Play Queue (`withQueue`).
 - Times in descriptions and comments: `NuTubeTimes`.

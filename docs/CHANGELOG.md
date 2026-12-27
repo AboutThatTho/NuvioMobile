@@ -10,6 +10,10 @@ Everything since 1.3.0-beta.3.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
 - Setup Sync: the recovery code is gone. Start Over moved from the pop-up to Settings, where it shows while a device is waiting.
+- nuTube on a phone: Stream Info fits an upright screen. It starts right under the video, and nothing is squeezed or cut off.
+- nuTube on a phone: the related videos under a video look like the ones on Home, with a large picture, the channel's picture and titles of two lines at most.
+- nuTube: a live video on a phone no longer shows a time and a bar that jump back and forth. Pause it or go back, and Go Live brings you back to now; streams that keep more than a minute also show a seek bar then.
+- nuTube: a live video paused for longer than YouTube keeps it goes on from now, without an error.
 
 ## 1.3.0-beta.3
 

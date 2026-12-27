@@ -576,6 +576,7 @@ internal fun NavGraphBuilder.playerDestination(
                                 }
                             },
                             onOpenChannel = openChannel,
+                            onFindPicture = { item, channel -> com.nuvio.tv.youtube.NuTubeChannelPictures.find(youtubeVm, item, channel) },
                         ),
                     )
                 }

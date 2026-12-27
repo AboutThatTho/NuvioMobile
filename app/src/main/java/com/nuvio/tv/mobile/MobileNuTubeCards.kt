@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,23 +63,33 @@ import com.nuvio.tv.youtube.openChannel
 
 /** A video across the page: its picture, then the channel's picture (not on the channel's [ownPage]) beside the name, the channel, views and time, and under those Like, Comments and Save. [preview]: it plays without sound. */
 @Composable
-internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, ownPage: Boolean, preview: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) {
+internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, ownPage: Boolean, preview: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) = VideoCard(
+    item, wide, ownPage, onPlay, onMenu, { NuTubeChannelPictures.find(viewModel, item, it) }, { id, name -> viewModel.openChannel(id, name) },
+    over = { if (preview) YouTubeThumbnailPreview(item, viewModel, silent = true) },
+    under = if (item.kind == YtKind.VIDEO) ({ QuickButtons(item, viewModel) }) else null
+)
+
+/** [LargeVideo] without a page's own parts, for the videos under the player too: [over] is drawn on its picture, [under] stands below its facts. */
+@Composable
+internal fun VideoCard(
+    item: YtItem, wide: Boolean, ownPage: Boolean, onPlay: () -> Unit, onMenu: (() -> Unit)?,
+    findPicture: suspend (channel: String) -> Unit, onChannel: (id: String, name: String) -> Unit,
+    over: @Composable () -> Unit = {}, under: (@Composable () -> Unit)? = null,
+) {
     val (channel, facts) = remember(item) { cardInfoLines(item) }
     Column(Modifier.fillMaxWidth().mobileHold(onMenu).clickable(role = Role.Button, onClick = onPlay)) {
-        VideoPicture(item, Modifier.fillMaxWidth(), if (wide) null else RoundedCornerShape(NuvioTheme.radii.lg), large = true) {
-            if (preview) YouTubeThumbnailPreview(item, viewModel, silent = true)
-        }
+        VideoPicture(item, Modifier.fillMaxWidth(), if (wide) null else RoundedCornerShape(NuvioTheme.radii.lg), large = true, over = over)
         Row(
-            Modifier.fillMaxWidth().padding(start = if (wide) NUTUBE_EDGE else 0.dp, top = NuvioTheme.spacing.md, bottom = if (item.kind == YtKind.VIDEO) NuvioTheme.spacing.sm else NuvioTheme.spacing.xl),
+            Modifier.fillMaxWidth().padding(start = if (wide) NUTUBE_EDGE else 0.dp, top = NuvioTheme.spacing.md, bottom = if (under != null) NuvioTheme.spacing.sm else NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         ) {
             if (channel != null && item.kind == YtKind.VIDEO && !ownPage) {
-                LaunchedEffect(channel) { NuTubeChannelPictures.find(viewModel, item, channel) }
+                LaunchedEffect(channel) { findPicture(channel) }
                 val known = NuTubeChannelPictures.of(channel)
                 val id = item.channelId ?: known?.id
                 ChannelPicture(
                     known?.picture, channel, 40.dp,
-                    if (id != null) Modifier.clickable(role = Role.Button) { viewModel.openChannel(id, channel) } else Modifier
+                    if (id != null) Modifier.clickable(role = Role.Button) { onChannel(id, channel) } else Modifier
                 )
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
@@ -88,14 +99,14 @@ internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean
                     if (channel != null) Facts(channel, 1, Modifier.weight(1f, fill = false))
                     if (facts.isNotBlank()) Facts(if (channel != null) DOT + facts else facts, 1)
                 }
-                if (item.kind == YtKind.VIDEO) QuickButtons(item, viewModel)
+                under?.invoke()
             }
-            MenuDots(onMenu)
+            if (onMenu != null) MenuDots(onMenu) else Spacer(Modifier.width(if (wide) NUTUBE_EDGE else 0.dp))
         }
     }
 }
 
-/** A video on one line, for History and playlists: its picture, then its name, channel and views beside it. */
+/** A video on one line, for History, playlists and the queue under the player: its picture, then its name, channel and views beside it. */
 @Composable
 internal fun SmallVideo(item: YtItem, modifier: Modifier, onPlay: () -> Unit, onMenu: () -> Unit) {
     val (channel, facts) = remember(item) { cardInfoLines(item) }
@@ -132,7 +143,7 @@ internal fun ShortCard(item: YtItem, modifier: Modifier, onPlay: () -> Unit, onM
 
 /** A channel a search found, on its own line. */
 @Composable
-internal fun ChannelLine(item: YtItem, modifier: Modifier, onOpen: () -> Unit, onMenu: () -> Unit) = Row(
+internal fun ChannelLine(item: YtItem, modifier: Modifier, onOpen: () -> Unit, onMenu: (() -> Unit)?) = Row(
     Modifier.fillMaxWidth().mobileHold(onMenu).clickable(role = Role.Button, onClick = onOpen).then(modifier).padding(vertical = NuvioTheme.spacing.md),
     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
     verticalAlignment = Alignment.CenterVertically,
