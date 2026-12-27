@@ -230,6 +230,39 @@ class FastRewindControllerTest {
         verify(exactly = 1) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = false) }
     }
 
+    /** The channel playing straight from the provider, without Rewind Anytime; its open connection. */
+    private fun directConnection(): HttpDataSource {
+        controller.rewindAlways = false
+        val build = controller.javaClass.declaredKotlinMethod("buildMediaSource", String::class.java, Map::class.java,
+            Boolean::class.javaPrimitiveType).apply { isAccessible = true }
+        build.invoke(controller, channel.url, channel.headers, true)
+        val owner = field("directResponse").get(controller) as DirectTsHandoff
+        val http = mockk<HttpDataSource>(relaxed = true)
+        return owner.wrap(mockk { every { createDataSource() } returns http }).createDataSource().also { it.open(mockk<DataSpec>()) }
+    }
+
+    @Test fun `without the rewind buffer too the old stream closes before the next one opens`() {
+        val next = startFromDirect()
+        val old = directConnection()
+        controller.play(next)
+        shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS)
+        verify(atLeast = 1) { player.stop() }
+        verify(exactly = 1) { player.setMediaSource(any<MediaSource>()) } // The first channel's, from the setup
+        old.close()
+        shadowOf(Looper.getMainLooper()).idleFor(LIVE_PROVIDER_SETTLE_MS + 1, TimeUnit.MILLISECONDS)
+        verify(exactly = 2) { player.setMediaSource(any<MediaSource>()) }
+        assertEquals("next", controller.state.value.channelKey)
+    }
+
+    @Test fun `choosing the channel that already plays keeps its stream open`() {
+        startFromDirect()
+        directConnection()
+        controller.play(channel)
+        shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+        verify(exactly = 0) { player.stop() }
+        assertNotNull(field("directResponse").get(controller))
+    }
+
     @Test fun `untracked active direct source retains conservative handoff`() {
         val next = startFromDirect()
         controller.play(next)

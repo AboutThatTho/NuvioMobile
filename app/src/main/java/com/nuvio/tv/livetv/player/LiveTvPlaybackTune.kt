@@ -100,7 +100,13 @@ internal fun LiveTvPlaybackController.playResolved(
     }
     val fastTs = com.nuvio.tv.BuildConfig.FAST_TS_REWIND && !sourceLater &&
         catchupTitle == null && fastTsCandidate(channel, requestedUrl, nextMime)
-    val trackedHandoff = fastTs && rewindAlways && timeshiftEnabled && channel.key != bufferFailedKey && directResponse != null
+    // Opening another stream before the last one has closed counts as two with the provider, one too many on a
+    // one-stream plan ("Stream limit reached"): the old one is always closed first. The same stream playing on stays open,
+    // unless it moves over to the rewind buffer.
+    val playsOn = sameSource && catchupTitle == null && reconnectAttempt == 0 && _state.value.error == null &&
+        _player?.playbackState?.let { it == Player.STATE_READY || it == Player.STATE_BUFFERING } == true
+    val toBuffer = fastTs && rewindAlways && timeshiftEnabled && channel.key != bufferFailedKey
+    val trackedHandoff = directResponse != null && !sourceLater && (toBuffer || !playsOn)
     val directHandoff = retainUntrackedGrace || (!trackedHandoff && currentChannel?.sourceId == channel.sourceId &&
         _shiftStartedAt.value == null && _recordingPlayback.value == null && _player?.playbackState?.let { it != Player.STATE_IDLE } == true)
     if (trackedHandoff) {
