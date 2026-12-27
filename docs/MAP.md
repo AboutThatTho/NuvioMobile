@@ -1902,6 +1902,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
+- `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
