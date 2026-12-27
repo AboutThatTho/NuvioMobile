@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Poradie prehrávania"</string>
+    <string name="playback_order_short">"Poradie"</string>
+    <string name="playback_order_setting_sub">"Keď má seriál viac poradí epizód, napríklad podľa DVD alebo príbehu, jeho tlačidlo Náhodný výber sa zmení na Poradie prehrávania, kde si jedno vyberiete."</string>
+    <string name="playback_order_original">"Pôvodné poradie"</string>
+    <string name="playback_order_air_date">"Pôvodný dátum vysielania"</string>
+    <string name="playback_order_absolute">"Absolútne poradie"</string>
+    <string name="playback_order_dvd">"Poradie podľa DVD"</string>
+    <string name="playback_order_digital">"Digitálne poradie"</string>
+    <string name="playback_order_story">"Poradie podľa príbehu"</string>
+    <string name="playback_order_production">"Poradie podľa výroby"</string>
+    <string name="playback_order_tv">"Televízne poradie"</string>
+</resources>

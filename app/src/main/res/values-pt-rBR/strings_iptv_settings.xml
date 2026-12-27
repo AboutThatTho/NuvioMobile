@@ -934,4 +934,10 @@
     <string name="iptv_settings_sports_only_help">Ocultar estes canais da TV ao vivo. A Central de Esportes ainda pode encontrá-los e reproduzi-los.</string>
     <string name="iptv_settings_use_https">Usar HTTPS</string>
     <string name="iptv_settings_use_https_sub">Ative se o endereço do seu provedor começar com https://</string>
+    <string name="iptv_settings_modern_interface">"Interface Moderna"</string>
+    <string name="iptv_settings_modern_motion">"Animações e desempenho"</string>
+    <string name="iptv_settings_modern_motion_summary">"Suave: zoom no foco e transições suaves. Leve: apenas transições. Desativado: sem animações, mais leve em TV boxes mais lentas."</string>
+    <string name="iptv_settings_modern_card_gradient">"Brilho com as cores dos times nos cartões de jogos"</string>
+    <string name="iptv_settings_modern_card_gradient_summary">"Cada cartão de jogo brilha nas cores dos dois times. Desative para cartões planos."</string>
+    <string name="iptv_settings_modern_interface_summary">"Um visual grafite plano para o guia de TV e a Central de Esportes: tons neutros de cinza, cartões mais arredondados e sem fundo colorido. A cor do seu tema continua destacando o item selecionado."</string>
 </resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Thứ tự phát"</string>
+    <string name="playback_order_short">"Thứ tự"</string>
+    <string name="playback_order_setting_sub">"Khi một phim bộ có nhiều thứ tự tập, chẳng hạn theo DVD hoặc theo cốt truyện, nút Phát ngẫu nhiên sẽ thành Thứ tự phát để bạn chọn."</string>
+    <string name="playback_order_original">"Thứ tự gốc"</string>
+    <string name="playback_order_air_date">"Ngày phát sóng gốc"</string>
+    <string name="playback_order_absolute">"Thứ tự tuyệt đối"</string>
+    <string name="playback_order_dvd">"Thứ tự DVD"</string>
+    <string name="playback_order_digital">"Thứ tự kỹ thuật số"</string>
+    <string name="playback_order_story">"Thứ tự cốt truyện"</string>
+    <string name="playback_order_production">"Thứ tự sản xuất"</string>
+    <string name="playback_order_tv">"Thứ tự TV"</string>
+</resources>

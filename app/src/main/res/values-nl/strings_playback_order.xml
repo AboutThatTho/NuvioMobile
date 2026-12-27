@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Afspeelvolgorde"</string>
+    <string name="playback_order_short">"Volgorde"</string>
+    <string name="playback_order_setting_sub">"Als een serie meer dan één afleveringsvolgorde heeft, zoals die van de dvd of het verhaal, wordt de knop Willekeurige aflevering vervangen door Afspeelvolgorde, waar je er een kiest."</string>
+    <string name="playback_order_original">"Oorspronkelijke volgorde"</string>
+    <string name="playback_order_air_date">"Oorspronkelijke uitzenddatum"</string>
+    <string name="playback_order_absolute">"Absolute volgorde"</string>
+    <string name="playback_order_dvd">"Dvd-volgorde"</string>
+    <string name="playback_order_digital">"Digitale volgorde"</string>
+    <string name="playback_order_story">"Volgorde van het verhaal"</string>
+    <string name="playback_order_production">"Productievolgorde"</string>
+    <string name="playback_order_tv">"Tv-volgorde"</string>
+</resources>

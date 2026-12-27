@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Radha e luajtjes"</string>
+    <string name="playback_order_short">"Radha"</string>
+    <string name="playback_order_setting_sub">"Kur një serial ka më shumë se një radhë episodesh, si ajo e DVD-së ose e historisë, butoni Përziej bëhet Radha e luajtjes, ku zgjidhni një."</string>
+    <string name="playback_order_original">"Radha origjinale"</string>
+    <string name="playback_order_air_date">"Data e transmetimit origjinal"</string>
+    <string name="playback_order_absolute">"Radha absolute"</string>
+    <string name="playback_order_dvd">"Radha e DVD-së"</string>
+    <string name="playback_order_digital">"Radha digjitale"</string>
+    <string name="playback_order_story">"Radha e historisë"</string>
+    <string name="playback_order_production">"Radha e prodhimit"</string>
+    <string name="playback_order_tv">"Radha televizive"</string>
+</resources>

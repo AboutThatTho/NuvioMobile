@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlShape
@@ -91,6 +92,7 @@ import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.FormatListNumbered
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.Icons
@@ -145,6 +147,9 @@ fun HeroContentSection(
     showRandomEpisodeButton: Boolean = false,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings = com.nuvio.tv.domain.model.EpisodeShuffleSettings(),
     onRandomEpisodeClick: () -> Unit = {},
+    /** With other orders to pick from, the Shuffle button is Playback Order and opens a menu of them, Shuffle included. */
+    playbackOrders: PlaybackOrders = PlaybackOrders(),
+    onPlaybackOrder: (com.nuvio.tv.domain.model.EpisodeOrder?) -> Unit = {},
     hideLogoDuringTrailer: Boolean = false,
     mdbListRatings: MDBListRatings? = null,
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
@@ -159,6 +164,9 @@ fun HeroContentSection(
     onShowFullDescription: () -> Unit = {},
     onTruncationChanged: (Boolean) -> Unit = {}
 ) {
+    val hasOrders = playbackOrders.orders.isNotEmpty()
+    var choosingOrder by remember { mutableStateOf(false) }
+    if (choosingOrder) PlaybackOrderMenu(playbackOrders, episodeShuffle.enabled, onPlaybackOrder, onRandomEpisodeClick) { choosingOrder = false }
     val context = LocalContext.current
     val isSeriesApi = remember(meta.apiType) {
         meta.apiType.equals("series", ignoreCase = true) || meta.apiType.equals("tv", ignoreCase = true)
@@ -321,7 +329,8 @@ fun HeroContentSection(
                     ratings = mdbListRatings ?: MDBListRatings(imdb = meta.imdbRating?.toDouble().takeIf { !hideMetaInfoImdb }, tmdb = tmdbRating?.toDouble()), ratingOrder = mdbListRatingOrder,
                     actions = mobileActions(
                         meta, openedWithId, isInLibrary, onToggleLibrary, onLibraryLongPress, canToggleWatched, isMovieWatched, isMovieWatchedPending, onToggleMovieWatched,
-                        ratingState, onRateClick, onTrailerClick.takeIf { trailerAvailable }, onDownloadMovie, onRandomEpisodeClick.takeIf { showRandomEpisodeButton }, episodeShuffle.enabled
+                        ratingState, onRateClick, onTrailerClick.takeIf { trailerAvailable }, onDownloadMovie, (if (hasOrders) ({ choosingOrder = true }) else onRandomEpisodeClick).takeIf { showRandomEpisodeButton }, episodeShuffle.enabled,
+                        orders = playbackOrders
                     ),
                     sourceLine = sourceLine, onShowFullDescription = onShowFullDescription, onTruncationChanged = onTruncationChanged, modifier = shown
                 ) {
@@ -437,7 +446,16 @@ fun HeroContentSection(
                         }
 
                         if (showRandomEpisodeButton) {
-                            ActionIconButton(
+                            if (hasOrders) MenuButton({ choosingOrder = true }) { place, open ->
+                                ActionIconButton(
+                                    modifier = place,
+                                    icon = Icons.Default.FormatListNumbered,
+                                    contentDescription = stringResource(R.string.playback_order_title),
+                                    onClick = open,
+                                    selected = episodeShuffle.enabled || playbackOrders.chosenId != null,
+                                    onFocused = onHeroActionFocused
+                                )
+                            } else ActionIconButton(
                                 icon = Icons.Default.Casino,
                                 contentDescription = stringResource(
                                     if (episodeShuffle.enabled) R.string.shuffle_stop else R.string.random_episode_title
@@ -669,6 +687,7 @@ private fun ActionIconButtonPainter(
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun ActionIconButton(
+    modifier: Modifier = Modifier,
     icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     painter: Painter? = null,
     contentDescription: String,
@@ -696,7 +715,7 @@ private fun ActionIconButton(
             }
         },
         enabled = enabled,
-        modifier = Modifier
+        modifier = modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view

@@ -235,8 +235,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         ensureTicker()
     }
 
-    /** Plays [songs] from [startIndex]. The list becomes the up-next queue. */
+    /** Plays [songs] from [startIndex]. The list becomes the up-next queue. On a phone connected to a TV, the TV plays them. */
     fun playQueue(songs: List<Song>, startIndex: Int = 0) {
+        if (com.nuvio.tv.mobile.PlayOnTv.takesSongs(songs, startIndex)) {
+            if (_state.value.isPlaying || _state.value.isBuffering) pause()
+            return
+        }
         if (player == null) appContext?.let { init(it) }
         val playable = songs.filter { it.videoId.isNotBlank() }
         if (playable.isEmpty()) return

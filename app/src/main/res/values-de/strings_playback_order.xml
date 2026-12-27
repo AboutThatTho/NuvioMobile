@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Wiedergabereihenfolge"</string>
+    <string name="playback_order_short">"Reihenfolge"</string>
+    <string name="playback_order_setting_sub">"Gibt es für eine Serie mehr als eine Folgenreihenfolge, etwa nach DVD oder Handlung, wird aus ihrer Taste Zufall die Taste Wiedergabereihenfolge, mit der du eine auswählst."</string>
+    <string name="playback_order_original">"Originalreihenfolge"</string>
+    <string name="playback_order_air_date">"Erstausstrahlung"</string>
+    <string name="playback_order_absolute">"Absolute Reihenfolge"</string>
+    <string name="playback_order_dvd">"DVD-Reihenfolge"</string>
+    <string name="playback_order_digital">"Digitale Reihenfolge"</string>
+    <string name="playback_order_story">"Reihenfolge der Handlung"</string>
+    <string name="playback_order_production">"Produktionsreihenfolge"</string>
+    <string name="playback_order_tv">"TV-Reihenfolge"</string>
+</resources>

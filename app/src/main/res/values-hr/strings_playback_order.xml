@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Redoslijed reprodukcije"</string>
+    <string name="playback_order_short">"Redoslijed"</string>
+    <string name="playback_order_setting_sub">"Kada serija ima više redoslijeda epizoda, primjerice prema DVD-u ili priči, njezin gumb Nasumično postaje Redoslijed reprodukcije, gdje odabireš jedan."</string>
+    <string name="playback_order_original">"Izvorni redoslijed"</string>
+    <string name="playback_order_air_date">"Izvorni datum emitiranja"</string>
+    <string name="playback_order_absolute">"Apsolutni redoslijed"</string>
+    <string name="playback_order_dvd">"DVD redoslijed"</string>
+    <string name="playback_order_digital">"Digitalni redoslijed"</string>
+    <string name="playback_order_story">"Redoslijed priče"</string>
+    <string name="playback_order_production">"Redoslijed produkcije"</string>
+    <string name="playback_order_tv">"TV redoslijed"</string>
+</resources>

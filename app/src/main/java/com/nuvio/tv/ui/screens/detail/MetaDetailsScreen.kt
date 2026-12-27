@@ -670,6 +670,8 @@ fun MetaDetailsScreen(
                     seasonPostersEnabled = uiState.seasonPostersEnabled,
                     episodeShuffle = uiState.episodeShuffle,
                     onEpisodeShuffleChange = viewModel::setEpisodeShuffle,
+                    playbackOrders = uiState.playbackOrders,
+                    onPlaybackOrder = viewModel::choosePlaybackOrder,
                     episodeOptionsOverlayStyle = uiState.episodeOptionsOverlayStyle,
                     showFullReleaseDate = uiState.showFullReleaseDate,
                     overallRatingsVisibility = uiState.overallRatingsVisibility,

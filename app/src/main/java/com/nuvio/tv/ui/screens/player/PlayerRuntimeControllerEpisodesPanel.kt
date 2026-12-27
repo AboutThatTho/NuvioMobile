@@ -6,9 +6,12 @@ import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.domain.model.AddonStreams
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.flattenInSearchOrder
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
@@ -29,7 +32,7 @@ internal fun PlayerRuntimeController.showEpisodesPanel() {
         )
     }
 
-    val desiredSeason = currentSeason ?: _uiState.value.episodesSelectedSeason
+    val desiredSeason = EpisodeOrders.shown(contentId, currentSeason, currentEpisode).first ?: _uiState.value.episodesSelectedSeason
     if (_uiState.value.episodesAll.isNotEmpty() && desiredSeason != null) {
         selectEpisodesSeason(desiredSeason)
     } else {
@@ -65,8 +68,8 @@ internal fun PlayerRuntimeController.selectEpisodesSeason(season: Int) {
     if (seasons.isNotEmpty() && season !in seasons) return
 
     val episodesForSeason = all
-        .filter { (it.season ?: -1) == season }
-        .sortedWith(compareBy<Video> { it.episode ?: Int.MAX_VALUE }.thenBy { it.title })
+        .filter { (it.listSeason ?: -1) == season }
+        .sortedWith(compareBy<Video> { it.listEpisode ?: Int.MAX_VALUE }.thenBy { it.title })
 
     _uiState.update {
         it.copy(
@@ -93,28 +96,29 @@ internal fun PlayerRuntimeController.loadEpisodesIfNeeded() {
             is NetworkResult.Success -> {
                 val allEpisodes = result.data.videos
                     .sortedWith(
-                        compareBy<Video> { it.season ?: Int.MAX_VALUE }
-                            .thenBy { it.episode ?: Int.MAX_VALUE }
+                        compareBy<Video> { it.listSeason ?: Int.MAX_VALUE }
+                            .thenBy { it.listEpisode ?: Int.MAX_VALUE }
                             .thenBy { it.title }
                     )
 
                 applyMetaDetails(result.data)
 
                 val seasons = allEpisodes
-                    .mapNotNull { it.season }
+                    .mapNotNull { it.listSeason }
                     .distinct()
                     .sorted()
 
+                val shownSeason = EpisodeOrders.shown(id, currentSeason, currentEpisode).first
                 val preferredSeason = when {
-                    currentSeason != null && seasons.contains(currentSeason) -> currentSeason
+                    shownSeason != null && seasons.contains(shownSeason) -> shownSeason
                     initialSeason != null && seasons.contains(initialSeason) -> initialSeason
                     else -> seasons.firstOrNull { it > 0 } ?: seasons.firstOrNull() ?: 1
                 }
 
                 val selectedSeason = preferredSeason ?: 1
                 val episodesForSeason = allEpisodes
-                    .filter { (it.season ?: -1) == selectedSeason }
-                    .sortedWith(compareBy<Video> { it.episode ?: Int.MAX_VALUE }.thenBy { it.title })
+                    .filter { (it.listSeason ?: -1) == selectedSeason }
+                    .sortedWith(compareBy<Video> { it.listEpisode ?: Int.MAX_VALUE }.thenBy { it.title })
 
                 _uiState.update {
                     it.copy(

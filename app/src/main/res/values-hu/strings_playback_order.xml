@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Lejátszási sorrend"</string>
+    <string name="playback_order_short">"Sorrend"</string>
+    <string name="playback_order_setting_sub">"Ha egy sorozatnak több epizódsorrendje van, például DVD vagy történet szerint, a(z) Véletlen lejátszás gombból Lejátszási sorrend lesz, ahol választhatsz."</string>
+    <string name="playback_order_original">"Eredeti sorrend"</string>
+    <string name="playback_order_air_date">"Eredeti vetítési dátum"</string>
+    <string name="playback_order_absolute">"Abszolút sorrend"</string>
+    <string name="playback_order_dvd">"DVD-sorrend"</string>
+    <string name="playback_order_digital">"Digitális sorrend"</string>
+    <string name="playback_order_story">"Történet szerinti sorrend"</string>
+    <string name="playback_order_production">"Gyártási sorrend"</string>
+    <string name="playback_order_tv">"Tévés sorrend"</string>
+</resources>

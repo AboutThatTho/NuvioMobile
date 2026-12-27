@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.ui.screens.home.continueWatchingItemKey
@@ -492,8 +493,9 @@ fun ContinueWatchingCard(
     val nextUp = remember(item) { (item as? ContinueWatchingItem.NextUp)?.info }
     val cardContext = LocalContext.current
     val episodeStr = remember(progress, nextUp, cardContext) {
-        val season = progress?.season ?: nextUp?.season
-        val episode = progress?.episode ?: nextUp?.episode
+        val (season, episode) = EpisodeOrders.shown(
+            progress?.contentId ?: nextUp?.contentId, progress?.season ?: nextUp?.season, progress?.episode ?: nextUp?.episode
+        )
         if (season != null && episode != null) {
             cardContext.getString(R.string.season_episode_format, season, episode)
         } else {

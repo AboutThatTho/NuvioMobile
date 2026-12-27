@@ -728,8 +728,8 @@
     <string name="iptv_sports_lang_de">Alemão</string>
     <string name="iptv_sports_lang_it">Italiano</string>
     <string name="iptv_sports_lang_pt">Português</string>
-    <string name="iptv_sports_lang_nl">Neerlandês</string>
-    <string name="iptv_sports_lang_pl">Polaco</string>
+    <string name="iptv_sports_lang_nl">Holandês</string>
+    <string name="iptv_sports_lang_pl">Polonês</string>
     <string name="iptv_sports_lang_tr">Turco</string>
     <string name="iptv_sports_lang_ar">Árabe</string>
     <string name="iptv_sports_lang_ru">Russo</string>
@@ -738,4 +738,15 @@
     <string name="iptv_sports_region_au_short">Austrália</string>
     <string name="iptv_stalker_external_unavailable">Streams Stalker atualmente só tocam dentro do Nuvio. A reprodução externa não está disponível.</string>
     <string name="iptv_sports_hub_live_autoplay">OK para assistir em tela cheia  ·  Segure OK para info do jogo</string>
+    <string name="iptv_player_err_http_refused">O provedor recusou a transmissão (HTTP %1$d): limite da conta, expirada ou bloqueada</string>
+    <string name="iptv_player_err_http_not_found">Transmissão não encontrada (HTTP 404). Experimente outro formato de transmissão nas configurações da playlist</string>
+    <string name="iptv_player_err_http_too_many">Muitas conexões nesta conta (HTTP %1$d)</string>
+    <string name="iptv_player_err_http_server">Erro no servidor do provedor (HTTP %1$d)</string>
+    <string name="iptv_player_err_bad_stream">O provedor não está enviando este canal corretamente no momento</string>
+    <string name="iptv_player_err_no_connection">Não foi possível conectar ao provedor no momento</string>
+    <string name="iptv_sports_probe_playing">Reproduzindo</string>
+    <plurals name="iptv_sports_extra_streams">
+        <item quantity="one">+1 stream</item>
+        <item quantity="other">+%1$d streams</item>
+    </plurals>
 </resources>

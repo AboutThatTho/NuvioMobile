@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Atkūrimo tvarka"</string>
+    <string name="playback_order_short">"Tvarka"</string>
+    <string name="playback_order_setting_sub">"Kai serialas turi daugiau nei vieną epizodų tvarką, pvz., DVD ar istorijos, jo mygtukas Atsitiktinės serijos tampa Atkūrimo tvarka, kur pasirenkate vieną."</string>
+    <string name="playback_order_original">"Originali tvarka"</string>
+    <string name="playback_order_air_date">"Pirmojo rodymo data"</string>
+    <string name="playback_order_absolute">"Absoliuti tvarka"</string>
+    <string name="playback_order_dvd">"DVD tvarka"</string>
+    <string name="playback_order_digital">"Skaitmeninė tvarka"</string>
+    <string name="playback_order_story">"Istorijos tvarka"</string>
+    <string name="playback_order_production">"Gamybos tvarka"</string>
+    <string name="playback_order_tv">"TV tvarka"</string>
+</resources>

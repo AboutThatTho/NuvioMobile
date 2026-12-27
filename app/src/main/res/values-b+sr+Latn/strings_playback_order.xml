@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Redosled puštanja"</string>
+    <string name="playback_order_short">"Redosled"</string>
+    <string name="playback_order_setting_sub">"Kada serija ima više redosleda epizoda, na primer DVD ili redosled priče, njeno dugme Nasumično postaje Redosled puštanja, gde biraš jedan."</string>
+    <string name="playback_order_original">"Originalni redosled"</string>
+    <string name="playback_order_air_date">"Originalni datum emitovanja"</string>
+    <string name="playback_order_absolute">"Apsolutni redosled"</string>
+    <string name="playback_order_dvd">"DVD redosled"</string>
+    <string name="playback_order_digital">"Digitalni redosled"</string>
+    <string name="playback_order_story">"Redosled priče"</string>
+    <string name="playback_order_production">"Redosled produkcije"</string>
+    <string name="playback_order_tv">"TV redosled"</string>
+</resources>

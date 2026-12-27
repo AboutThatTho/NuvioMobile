@@ -6,7 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
-- Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV and nuTube you play on the phone play on the TV.
+- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its Shuffle button becomes Playback Order. Pick an order there, or Shuffle. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
+- Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV, nuTube, music and radio you play on the phone play on the TV.
 - Your phone is a remote for that TV: arrows, OK, Back, Home, pause and skip. A bar at the bottom of the phone shows what the TV plays; tap it for the remote.
 - Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.
 - Fire TV setup: your phone shows the two questions the TV will ask and which buttons to press, and setup waits until you're back in Nuvio before it asks them.

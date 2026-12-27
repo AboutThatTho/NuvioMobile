@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Oynatma Sırası"</string>
+    <string name="playback_order_short">"Sıra"</string>
+    <string name="playback_order_setting_sub">"Bir dizinin DVD veya hikâye sırası gibi birden fazla bölüm sırası varsa Karıştır düğmesi Oynatma Sırası olur ve oradan birini seçersiniz."</string>
+    <string name="playback_order_original">"Özgün Sıra"</string>
+    <string name="playback_order_air_date">"İlk Yayın Tarihi"</string>
+    <string name="playback_order_absolute">"Mutlak Sıra"</string>
+    <string name="playback_order_dvd">"DVD Sırası"</string>
+    <string name="playback_order_digital">"Dijital Sıra"</string>
+    <string name="playback_order_story">"Hikâye Sırası"</string>
+    <string name="playback_order_production">"Yapım Sırası"</string>
+    <string name="playback_order_tv">"TV Sırası"</string>
+</resources>

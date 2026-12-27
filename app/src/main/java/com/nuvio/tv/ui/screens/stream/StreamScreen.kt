@@ -26,6 +26,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.streams.StreamBadgeSettings
 import com.nuvio.tv.data.local.PlayerPreference
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.livetv.ondemand.rememberCatalogDownloadAction
 import com.nuvio.tv.livetv.ondemand.rememberPlaylistDownloadAction
 import com.nuvio.tv.ui.components.P2pConsentDialog
@@ -404,14 +405,15 @@ fun StreamScreen(
             )
         } else {
             // Content overlay
+            val shownEpisode = EpisodeOrders.shown(viewModel.contentId, uiState.season, uiState.episode)
             com.nuvio.tv.mobile.MobileSourcesLayout(title = { side ->
                 // Left side - Title/Logo (centered vertically)
                 LeftContentSection(
                     title = uiState.title,
                     logo = uiState.logo,
                     isEpisode = uiState.isEpisode,
-                    season = uiState.season,
-                    episode = uiState.episode,
+                    season = shownEpisode.first,
+                    episode = shownEpisode.second,
                     episodeName = uiState.episodeName,
                     runtime = uiState.runtime,
                     genres = uiState.genres,

@@ -108,6 +108,7 @@ import com.nuvio.tv.data.local.setSkipIntroEnabled
 import com.nuvio.tv.data.local.setSkipSilence
 import com.nuvio.tv.data.local.setStillWatchingEnabled
 import com.nuvio.tv.data.local.setStillWatchingEpisodeThreshold
+import com.nuvio.tv.data.local.setPlaybackOrders
 import com.nuvio.tv.data.local.setSwitchSourcesThatStop
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackMaxSources
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackOnFailure
@@ -747,6 +748,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setPreloadNextEpisodeSources(enabled: Boolean) {
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
+    }
+
+    suspend fun setPlaybackOrders(enabled: Boolean) {
+        playerSettingsDataStore.setPlaybackOrders(enabled)
     }
 
     suspend fun setSwitchSourcesThatStop(enabled: Boolean) {

@@ -462,6 +462,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.autoplay_prefer_binge_group, R.string.autoplay_prefer_binge_group_sub)
             row(R.string.autoplay_reuse_binge_group, R.string.autoplay_reuse_binge_group_sub)
             row(R.string.autoplay_post_play_recommendations, R.string.autoplay_post_play_recommendations_sub)
+            row(R.string.playback_order_title, R.string.playback_order_setting_sub)
         }
         playback(PlaybackSection.TV_SETUP) {
             row(R.string.tv_setup_apply_title)

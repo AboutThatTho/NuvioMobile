@@ -5,6 +5,8 @@ import com.nuvio.tv.ui.navigation.DetailEntryEpisodeFocus
 import androidx.compose.ui.semantics.selected
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 
 /** The episode Details opens on (Next Up from Home): matched by id, else by season and episode. */
 internal fun DetailEntryEpisodeFocus.resolveEpisode(videos: List<Video>): Video? =
@@ -26,7 +28,7 @@ internal fun resolveDetailReturnEpisodeFocusTarget(
 
     val orderedEpisodes = meta.videos
         .filter { it.season != null && it.episode != null }
-        .sortedWith(compareBy({ it.season }, { it.episode }))
+        .sortedWith(compareBy({ it.listSeason }, { it.listEpisode }))
     if (orderedEpisodes.isEmpty()) return null
 
     val matchedIndex = orderedEpisodes.indexOfFirst {
@@ -82,8 +84,8 @@ internal fun isLastEpisodeOfSeason(
 ): Boolean {
     if (season == null || episode == null) return false
     val lastEpisode = allVideos
-        .filter { it.season == season }
-        .mapNotNull { it.episode }
+        .filter { it.listSeason == season }
+        .mapNotNull { it.listEpisode }
         .maxOrNull() ?: return false
     return episode >= lastEpisode
 }
@@ -120,7 +122,7 @@ internal fun resolveImmediateNextEpisodeId(
     if (fromEpisodeId == null || nextVideoId == null || fromEpisodeId == nextVideoId) return null
     val ordered = allVideos
         .filter { it.season != null && it.episode != null }
-        .sortedWith(compareBy({ it.season }, { it.episode }))
+        .sortedWith(compareBy({ it.listSeason }, { it.listEpisode }))
     val index = ordered.indexOfFirst { it.id == fromEpisodeId }
     if (index < 0 || index + 1 >= ordered.size) return null
     return ordered[index + 1].id.takeIf { it == nextVideoId }
@@ -147,8 +149,8 @@ internal fun resolveReturnFocusStep(
     )
     val focusEpisodeId = advancedNextId ?: requestedEpisodeId
     val focusVideo = focusEpisodeId?.let { id -> allVideos.firstOrNull { it.id == id } }
-    val focusSeason = focusVideo?.season ?: playedSeason
-    val focusEpisode = focusVideo?.episode ?: playedEpisode
+    val focusSeason = focusVideo?.listSeason ?: playedSeason
+    val focusEpisode = focusVideo?.listEpisode ?: playedEpisode
 
     val waitingForAdvance = allowWaitForSeasonAdvance &&
         advancedNextId == null &&

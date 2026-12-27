@@ -5,6 +5,9 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.domain.model.EpisodeOrders
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.SkinPanelKind
@@ -355,8 +358,7 @@ private fun EpisodeStreamsView(
                 }
         )
 
-        val season = uiState.episodeStreamsSeason
-        val episode = uiState.episodeStreamsEpisode
+        val (season, episode) = EpisodeOrders.shown(uiState.contentId, uiState.episodeStreamsSeason, uiState.episodeStreamsEpisode)
         val title = uiState.episodeStreamsTitle
         Text(
             text = buildString {
@@ -804,9 +806,9 @@ private fun EpisodeItem(
     val formattedDate = remember(episode.released) {
         episode.released?.let { formatReleaseDate(it) }?.takeIf { it.isNotBlank() }
     }
-    val episodeCode = remember(episode.season, episode.episode) {
-        val s = episode.season
-        val e = episode.episode
+    val episodeCode = remember(episode.listSeason, episode.listEpisode) {
+        val s = episode.listSeason
+        val e = episode.listEpisode
         if (s != null && e != null) {
             context.getString(R.string.season_episode_format, s, e)
         } else {

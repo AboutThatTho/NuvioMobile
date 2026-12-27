@@ -11,6 +11,8 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.EpisodeOrder
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
@@ -255,6 +257,7 @@ class ModernCarouselRowBuildCache {
     var continueWatchingUpcomingLabel: String = ""
     var continueWatchingUseLandscapePosters: Boolean = false
     var continueWatchingShowImdbRatings: Boolean = true
+    var continueWatchingOrders: Map<String, EpisodeOrder> = emptyMap()
     var continueWatchingRow: HeroCarouselRow? = null
     var youTubeItems: List<ContinueWatchingItem> = emptyList()
     var youTubeTitle: String = ""
@@ -417,8 +420,7 @@ internal fun buildContinueWatchingItem(
     val heroPreview = when (item) {
         is ContinueWatchingItem.InProgress -> {
             val isSeries = isSeriesType(item.progress.contentType)
-            val s = item.progress.season
-            val e = item.progress.episode
+            val (s, e) = EpisodeOrders.shown(item.progress.contentId, item.progress.season, item.progress.episode)
             val episodeCode = if (s != null && e != null) {
                 context.getString(R.string.season_episode_format, s, e)
             } else {
@@ -454,11 +456,9 @@ internal fun buildContinueWatchingItem(
             )
         }
         is ContinueWatchingItem.NextUp -> {
-            val episodeCode = context.getString(
-                R.string.season_episode_format,
-                item.info.season,
-                item.info.episode
-            )
+            val episodeCode = EpisodeOrders.shown(item.info.contentId, item.info.season, item.info.episode).let { (s, e) ->
+                context.getString(R.string.season_episode_format, s, e)
+            }
             val episodeTitle = item.info.episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(context)
             val episodeLabel = if (episodeTitle != null) "$episodeCode · $episodeTitle" else episodeCode
             HeroPreview(
@@ -520,8 +520,7 @@ internal fun buildContinueWatchingItem(
         },
         subtitle = when (item) {
             is ContinueWatchingItem.InProgress -> {
-                val ps = item.progress.season
-                val pe = item.progress.episode
+                val (ps, pe) = EpisodeOrders.shown(item.progress.contentId, item.progress.season, item.progress.episode)
                 if (ps != null && pe != null) {
                     context.getString(R.string.season_episode_format, ps, pe)
                 } else {
@@ -529,11 +528,9 @@ internal fun buildContinueWatchingItem(
                 }
             }
             is ContinueWatchingItem.NextUp -> {
-                val code = context.getString(
-                    R.string.season_episode_format,
-                    item.info.season,
-                    item.info.episode
-                )
+                val code = EpisodeOrders.shown(item.info.contentId, item.info.season, item.info.episode).let { (s, e) ->
+                    context.getString(R.string.season_episode_format, s, e)
+                }
                 if (item.info.hasAired) {
                     code
                 } else {

@@ -151,6 +151,19 @@ interface TmdbApi {
         @Query("language") language: String? = null
     ): Response<TmdbSeasonResponse>
 
+    /** The other orders TMDB lists for a show: DVD, absolute, story arcs. */
+    @GET("tv/{tv_id}/episode_groups")
+    suspend fun getTvEpisodeGroups(
+        @Path("tv_id") tvId: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbEpisodeGroupsResponse>
+
+    @GET("tv/episode_group/{group_id}")
+    suspend fun getTvEpisodeGroup(
+        @Path("group_id") groupId: String,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbEpisodeGroupDetails>
+
     @GET("person/{person_id}")
     suspend fun getPersonDetails(
         @Path("person_id") personId: Int,
@@ -723,6 +736,43 @@ data class TmdbEpisode(
     @Json(name = "air_date") val airDate: String? = null,
     @Json(name = "runtime") val runtime: Int? = null,
     @Json(name = "id") val id: Long? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbEpisodeGroupsResponse(
+    @Json(name = "results") val results: List<TmdbEpisodeGroupInfo>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbEpisodeGroupInfo(
+    @Json(name = "id") val id: String? = null,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "type") val type: Int? = null,
+    @Json(name = "episode_count") val episodeCount: Int? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbEpisodeGroupDetails(
+    @Json(name = "id") val id: String? = null,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "type") val type: Int? = null,
+    @Json(name = "groups") val groups: List<TmdbEpisodeGroupSeason>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbEpisodeGroupSeason(
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "order") val order: Int? = null,
+    @Json(name = "episodes") val episodes: List<TmdbGroupedEpisode>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbGroupedEpisode(
+    @Json(name = "season_number") val seasonNumber: Int? = null,
+    @Json(name = "episode_number") val episodeNumber: Int? = null,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "air_date") val airDate: String? = null,
+    @Json(name = "order") val order: Int? = null
 )
 
 @JsonClass(generateAdapter = true)

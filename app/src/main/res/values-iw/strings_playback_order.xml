@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"סדר הפעלה"</string>
+    <string name="playback_order_short">"סדר"</string>
+    <string name="playback_order_setting_sub">"כשלסדרה יש יותר מסדר פרקים אחד, כמו סדר ה-DVD או סדר הסיפור, הכפתור ערבוב הופך לסדר הפעלה, ושם בוחרים אחד."</string>
+    <string name="playback_order_original">"הסדר המקורי"</string>
+    <string name="playback_order_air_date">"תאריך השידור המקורי"</string>
+    <string name="playback_order_absolute">"סדר מוחלט"</string>
+    <string name="playback_order_dvd">"סדר DVD"</string>
+    <string name="playback_order_digital">"סדר דיגיטלי"</string>
+    <string name="playback_order_story">"סדר הסיפור"</string>
+    <string name="playback_order_production">"סדר ההפקה"</string>
+    <string name="playback_order_tv">"סדר הטלוויזיה"</string>
+</resources>

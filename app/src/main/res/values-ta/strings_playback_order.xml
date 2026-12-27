@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"இயக்க வரிசை"</string>
+    <string name="playback_order_short">"வரிசை"</string>
+    <string name="playback_order_setting_sub">"ஒரு தொடருக்கு DVD அல்லது கதை வரிசை போன்ற ஒன்றுக்கு மேற்பட்ட எபிசோட் வரிசைகள் இருந்தால், அதன் கலக்கி இயக்கு பொத்தான் இயக்க வரிசை ஆக மாறும்; அங்கு ஒன்றைத் தேர்ந்தெடுக்கலாம்."</string>
+    <string name="playback_order_original">"அசல் வரிசை"</string>
+    <string name="playback_order_air_date">"முதல் ஒளிபரப்பு தேதி"</string>
+    <string name="playback_order_absolute">"முழுமையான வரிசை"</string>
+    <string name="playback_order_dvd">"DVD வரிசை"</string>
+    <string name="playback_order_digital">"டிஜிட்டல் வரிசை"</string>
+    <string name="playback_order_story">"கதை வரிசை"</string>
+    <string name="playback_order_production">"தயாரிப்பு வரிசை"</string>
+    <string name="playback_order_tv">"டிவி வரிசை"</string>
+</resources>

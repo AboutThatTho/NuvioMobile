@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Pořadí přehrávání"</string>
+    <string name="playback_order_short">"Pořadí"</string>
+    <string name="playback_order_setting_sub">"Když má seriál víc pořadí epizod, třeba podle DVD nebo příběhu, změní se jeho tlačítko Náhodně na Pořadí přehrávání, kde si jedno vyberete."</string>
+    <string name="playback_order_original">"Původní pořadí"</string>
+    <string name="playback_order_air_date">"Původní datum vysílání"</string>
+    <string name="playback_order_absolute">"Absolutní pořadí"</string>
+    <string name="playback_order_dvd">"Pořadí podle DVD"</string>
+    <string name="playback_order_digital">"Digitální pořadí"</string>
+    <string name="playback_order_story">"Pořadí podle příběhu"</string>
+    <string name="playback_order_production">"Pořadí podle výroby"</string>
+    <string name="playback_order_tv">"Televizní pořadí"</string>
+</resources>

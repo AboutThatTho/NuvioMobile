@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Uppspelningsordning"</string>
+    <string name="playback_order_short">"Ordning"</string>
+    <string name="playback_order_setting_sub">"När en serie har mer än en avsnittsordning, till exempel efter dvd eller berättelse, blir knappen Slumpa avsnitt till Uppspelningsordning, där du väljer en."</string>
+    <string name="playback_order_original">"Ursprunglig ordning"</string>
+    <string name="playback_order_air_date">"Ursprungligt sändningsdatum"</string>
+    <string name="playback_order_absolute">"Absolut ordning"</string>
+    <string name="playback_order_dvd">"Dvd-ordning"</string>
+    <string name="playback_order_digital">"Digital ordning"</string>
+    <string name="playback_order_story">"Berättelsens ordning"</string>
+    <string name="playback_order_production">"Produktionsordning"</string>
+    <string name="playback_order_tv">"Tv-ordning"</string>
+</resources>

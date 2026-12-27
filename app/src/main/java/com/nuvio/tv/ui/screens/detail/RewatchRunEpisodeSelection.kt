@@ -2,6 +2,8 @@ package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.core.tracking.RewatchRunPosition
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.screens.home.CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS
 import com.nuvio.tv.ui.screens.home.isNextUpEpisodeUnaired
 import com.nuvio.tv.ui.util.parseEpisodeReleaseDate
@@ -65,16 +67,21 @@ internal fun nextEpisodeAfterRun(
     run: RewatchRunPosition,
     showUnairedNextUp: Boolean = true,
     today: LocalDate = LocalDate.now(ZoneId.systemDefault()),
-): Video? =
-    episodes
+): Video? {
+    // Where the show's playback order lists the episode the run sits at.
+    val at = episodes.firstOrNull { it.season == run.seasonNumber && it.episode == run.episodeNumber }
+    val runSeason = at?.listSeason ?: run.seasonNumber
+    val runEpisode = at?.listEpisode ?: run.episodeNumber
+    return episodes
         .filter { video -> video.season != null && video.episode != null }
-        .sortedWith(compareBy<Video>({ video -> video.season ?: 0 }, { video -> video.episode ?: 0 }))
+        .sortedWith(compareBy<Video>({ video -> video.listSeason ?: 0 }, { video -> video.listEpisode ?: 0 }))
         .firstOrNull { video ->
-            val season = video.season ?: return@firstOrNull false
-            val episode = video.episode ?: return@firstOrNull false
-            val afterRun = season > run.seasonNumber || (season == run.seasonNumber && episode > run.episodeNumber)
-            afterRun && isRunEpisodeOfferable(video, run.seasonNumber, showUnairedNextUp, today)
+            val season = video.listSeason ?: return@firstOrNull false
+            val episode = video.listEpisode ?: return@firstOrNull false
+            val afterRun = season > runSeason || (season == runSeason && episode > runEpisode)
+            afterRun && isRunEpisodeOfferable(video, runSeason, showUnairedNextUp, today)
         }
+}
 
 /**
  * Whether a run step may be offered, decided the way the Continue Watching Next Up row decides the
@@ -95,7 +102,7 @@ private fun isRunEpisodeOfferable(
     showUnairedNextUp: Boolean,
     today: LocalDate,
 ): Boolean {
-    val season = video.season ?: return false
+    val season = video.listSeason ?: return false
     val releaseDate = parseEpisodeReleaseDate(video.released)
     if (!isNextUpEpisodeUnaired(releaseDate, today)) return true
     if (!showUnairedNextUp) return false
