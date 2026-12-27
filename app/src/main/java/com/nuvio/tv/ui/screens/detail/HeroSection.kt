@@ -90,6 +90,7 @@ import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
@@ -129,6 +130,8 @@ fun HeroContentSection(
     onPlayClick: () -> Unit,
     isPlayEnabled: Boolean = true,
     onPlayLongPress: (() -> Unit)? = null,
+    /** Opens the full source list, for when Play picks a source by itself. */
+    onSourcesClick: (() -> Unit)? = null,
     onDownloadMovie: (() -> Unit)? = null,
     isInLibrary: Boolean,
     onToggleLibrary: () -> Unit,
@@ -321,7 +324,7 @@ fun HeroContentSection(
                     ratings = mdbListRatings ?: MDBListRatings(imdb = meta.imdbRating?.toDouble().takeIf { !hideMetaInfoImdb }, tmdb = tmdbRating?.toDouble()), ratingOrder = mdbListRatingOrder,
                     actions = mobileActions(
                         meta, openedWithId, isInLibrary, onToggleLibrary, onLibraryLongPress, canToggleWatched, isMovieWatched, isMovieWatchedPending, onToggleMovieWatched,
-                        ratingState, onRateClick, onTrailerClick.takeIf { trailerAvailable }, onDownloadMovie, onRandomEpisodeClick.takeIf { showRandomEpisodeButton }, episodeShuffle.enabled
+                        ratingState, onRateClick, onTrailerClick.takeIf { trailerAvailable }, onDownloadMovie, onRandomEpisodeClick.takeIf { showRandomEpisodeButton }, episodeShuffle.enabled, onSourcesClick
                     ),
                     sourceLine = sourceLine, onShowFullDescription = onShowFullDescription, onTruncationChanged = onTruncationChanged, modifier = shown
                 ) {
@@ -354,6 +357,15 @@ fun HeroContentSection(
                                 onPlayFocusRestored()
                             }
                         )
+
+                        onSourcesClick?.let {
+                            ActionIconButton(
+                                icon = Icons.AutoMirrored.Filled.List,
+                                contentDescription = stringResource(R.string.cd_sources),
+                                onClick = it,
+                                onFocused = onHeroActionFocused
+                            )
+                        }
 
                         onDownloadMovie?.let {
                             ActionIconButton(

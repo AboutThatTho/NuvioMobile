@@ -362,7 +362,8 @@ data class PlayerSettings(
     val frameRateMatchingMode: FrameRateMatchingMode = FrameRateMatchingMode.OFF,
     val resolutionMatchingEnabled: Boolean = false,
     // Stream selection settings
-    val streamAutoPlayMode: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL,
+    // Fork: Play picks the best source unless another way was chosen. Upstream shows the list.
+    val streamAutoPlayMode: StreamAutoPlayMode = DEFAULT_STREAM_AUTOPLAY_MODE,
     val streamAutoPlaySource: StreamAutoPlaySource = StreamAutoPlaySource.ALL_SOURCES,
     val streamAutoPlaySelectedAddons: Set<String> = emptySet(),
     val streamAutoPlaySelectedPlugins: Set<String> = emptySet(),
@@ -383,8 +384,9 @@ data class PlayerSettings(
     val streamAutoPlayFallbackStartupTimeoutSeconds: Int = DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
     val streamAutoPlayReuseBingeGroup: Boolean = false,
-    val streamAutoPlayTimeoutSeconds: Int = 10,
-    val preloadNextEpisodeSources: Boolean = false,
+    val streamAutoPlayTimeoutSeconds: Int = DEFAULT_STREAM_AUTOPLAY_TIMEOUT_SECONDS,
+    /** The next episode is found, and its first seconds loaded, before this one ends. Fork: on. */
+    val preloadNextEpisodeSources: Boolean = true,
     val bestMatch: Boolean = true,
     val loadBeforePlay: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
@@ -392,8 +394,9 @@ data class PlayerSettings(
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,
     val nextEpisodeThresholdPercent: Float = 99f,
     val nextEpisodeThresholdMinutesBeforeEnd: Float = 2f,
+    // Fork: on. Upstream has it off.
     val streamReuseLastLinkEnabled: Boolean = true,
-    val streamReuseLastLinkCacheHours: Int = 1,
+    val streamReuseLastLinkCacheHours: Int = DEFAULT_REUSE_LAST_LINK_HOURS,
     val externalPlayerForwardSubtitles: Boolean = false,
     val externalPlayerSendSkipSegments: Boolean = false,
     val subtitleOrganizationMode: SubtitleOrganizationMode = SubtitleOrganizationMode.NONE,
@@ -466,13 +469,16 @@ data class PlayerSettings(
         const val MIN_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 80
         const val MAX_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 100
 
+        val DEFAULT_STREAM_AUTOPLAY_MODE = StreamAutoPlayMode.QUALITY_RANK
+        const val DEFAULT_STREAM_AUTOPLAY_TIMEOUT_SECONDS = 3
+        const val DEFAULT_REUSE_LAST_LINK_HOURS = 24
         const val STREAM_AUTOPLAY_TIMEOUT_UNLIMITED = Int.MAX_VALUE
 
         val STREAM_AUTOPLAY_TIMEOUT_VALUES: List<Int> =
             listOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, STREAM_AUTOPLAY_TIMEOUT_UNLIMITED)
 
         fun applyLegacyTimeoutSentinelMigration(stored: Int?): Int {
-            val raw = stored ?: 3
+            val raw = stored ?: DEFAULT_STREAM_AUTOPLAY_TIMEOUT_SECONDS
             if (raw == 11) return STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
             if (raw in STREAM_AUTOPLAY_TIMEOUT_VALUES) return raw
             return STREAM_AUTOPLAY_TIMEOUT_VALUES

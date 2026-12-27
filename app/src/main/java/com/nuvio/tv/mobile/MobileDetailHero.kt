@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.GetApp
@@ -140,7 +141,7 @@ internal fun mobileActions(
     inLibrary: Boolean, onLibrary: () -> Unit, onLibraryLongPress: () -> Unit,
     canWatch: Boolean, watched: Boolean, watchedPending: Boolean, onWatched: () -> Unit,
     tracker: TrackingRatingState, onRate: () -> Unit,
-    onTrailer: (() -> Unit)?, onDownload: (() -> Unit)?, onShuffle: (() -> Unit)?, shuffling: Boolean,
+    onTrailer: (() -> Unit)?, onDownload: (() -> Unit)?, onShuffle: (() -> Unit)?, shuffling: Boolean, onSources: (() -> Unit)? = null,
 ): List<MobileAction> = buildList {
     add(
         MobileAction(
@@ -149,6 +150,7 @@ internal fun mobileActions(
             on = inLibrary, onLongPress = onLibraryLongPress, onClick = onLibrary
         )
     )
+    onSources?.let { add(MobileAction(icon(Icons.AutoMirrored.Filled.List), stringResource(R.string.cd_sources), onClick = it)) }
     if (canWatch) add(
         MobileAction(
             icon(if (watched) Icons.Default.Visibility else Icons.Default.VisibilityOff), stringResource(if (watched) R.string.hero_mark_unwatched else R.string.hero_mark_watched),

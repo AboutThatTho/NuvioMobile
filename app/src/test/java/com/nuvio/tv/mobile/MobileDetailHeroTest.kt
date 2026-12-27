@@ -92,6 +92,8 @@ class MobileDetailHeroTest {
         })[DiscoverRatingViewModel::class.java]
     }
 
+    private var sources = 0
+
     private fun settle(times: Int = 14) = repeat(times) { compose.mainClock.advanceTimeBy(100); Thread.sleep(25); compose.waitForIdle() }
 
     private fun open(series: Boolean, loading: Boolean = false) {
@@ -117,7 +119,7 @@ class MobileDetailHeroTest {
                 LazyColumn(Modifier.fillMaxSize(), list) {
                     item {
                         HeroContentSection(
-                            meta = title(series), nextEpisode = null, nextToWatch = NextToWatch(null, true, null, 1, 3, if (series) "Resume S1E3" else "Resume"), onPlayClick = {}, onDownloadMovie = {}, isInLibrary = false, onToggleLibrary = {}, onLibraryLongPress = {},
+                            meta = title(series), nextEpisode = null, nextToWatch = NextToWatch(null, true, null, 1, 3, if (series) "Resume S1E3" else "Resume"), onPlayClick = {}, onSourcesClick = { sources++ }, onDownloadMovie = {}, isInLibrary = false, onToggleLibrary = {}, onLibraryLongPress = {},
                             isMovieWatched = false, isMovieWatchedPending = false, onToggleMovieWatched = {}, ratingState = TrackingRatingState(TrackingProviderId.TRAKT, 8.5), trailerAvailable = true,
                             showRandomEpisodeButton = series, tmdbRating = 7.9f,
                             mdbListRatings = MDBListRatings(trakt = 78.0, imdb = 7.4, tmdb = 7.9, letterboxd = 3.9, tomatoes = 91.0, audience = 88.0, metacritic = 74.0, mal = 8.0)
@@ -164,6 +166,8 @@ class MobileDetailHeroTest {
         open(series = true)
         touch.picture(compose, "phone-series")
         assertTrue(at("More").right <= 411.dp)
+        compose.onNodeWithText("Sources").performClick()
+        assertEquals("the full list is one press away", 1, sources)
         compose.onNodeWithText("Shuffle").assertDoesNotExist()
         compose.onNodeWithText("More").performClick()
         settle(20)
