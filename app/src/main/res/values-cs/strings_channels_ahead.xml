@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Rychlé přepínání kanálů</string>
+    <string name="live_tv_channels_ahead_sub">Po přepnutí kanálu se další na půl minuty otevře na pozadí, aby bylo další přepnutí rychlejší: 1 ve směru, kterým přepínáte, nebo 2, nad a pod. Používá jen volné streamy vašeho tarifu (jsou potřeba alespoň 2) a spotřebuje více dat. Nefunguje, když je zapnuto %1$s. Pokud seznam nedokáže zjistit, kolik je jich volných, platí vaše volba.</string>
+</resources>

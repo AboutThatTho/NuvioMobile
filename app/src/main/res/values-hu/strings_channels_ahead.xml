@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Gyors csatornaváltás</string>
+    <string name="live_tv_channels_ahead_sub">Csatornaváltáskor a következő csatorna fél percre megnyílik a háttérben, hogy a következő váltás gyorsabb legyen: 1 a váltás irányában, vagy 2, a felette és az alatta lévő. Csak az előfizetésed szabad adásait használja (legalább 2 kell), és több adatot fogyaszt. Nem működik, amíg a(z) %1$s be van kapcsolva. Ha a lista nem tudja megállapítani, hány szabad, a te választásod érvényes.</string>
+</resources>

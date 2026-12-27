@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Greitas kanalų perjungimas</string>
+    <string name="live_tv_channels_ahead_sub">Perjungus kanalą, kitas pusei minutės atidaromas fone, kad kitas perjungimas būtų greitesnis: 1 ta kryptimi, kuria perjungiate, arba 2 – aukščiau ir žemiau esantys. Naudoja tik laisvus jūsų plano srautus (reikia bent 2) ir daugiau duomenų. Neveikia, kai įjungta %1$s. Jei sąrašas negali sužinoti, kiek jų laisva, galioja jūsų pasirinkimas.</string>
+</resources>

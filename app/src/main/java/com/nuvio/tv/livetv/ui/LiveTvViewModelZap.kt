@@ -42,6 +42,10 @@ fun LiveTvViewModel.zap(currentKey: String?, direction: Int): LiveChannel? {
     val next = if (idx < 0) 0 else Math.floorMod(idx + dir, list.size)
     return list[next]
 }
+/** Going up or down led to [channel]: the ones next to it are made ready (Fast channel changes). */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+internal fun LiveTvViewModel.readyAhead(channel: LiveChannel, direction: Int) =
+    com.nuvio.tv.livetv.player.ChannelAhead.flipped(playback, channel) { zap(channel.key, direction * it) }
 /** The channel with this number, looking in the current group first (numbers can repeat). */
 fun LiveTvViewModel.channelByNumber(number: Int): LiveChannel? =
     uiState.value.channels.firstOrNull { it.number == number }

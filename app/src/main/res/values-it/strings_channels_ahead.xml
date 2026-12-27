@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Cambio canale rapido</string>
+    <string name="live_tv_channels_ahead_sub">Quando cambi canale, il successivo si apre in background per mezzo minuto, così il cambio dopo è più veloce: 1 nella direzione in cui ti muovi, oppure 2, quello sopra e quello sotto. Usa solo gli stream liberi del tuo piano (ne servono almeno 2) e consuma più dati. Non ha effetto quando %1$s è attivo. Se la playlist non può sapere quanti sono liberi, vale la tua scelta.</string>
+</resources>

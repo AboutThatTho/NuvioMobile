@@ -486,6 +486,7 @@ internal object SharingStrings {
         "live/channel_captions" to R.string.sharing_f_live_channel_captions,
         "live/frame_rate_mode" to R.string.sharing_f_live_frame_rate_mode,
         "live/match_frame_rate" to R.string.sharing_f_live_match_frame_rate,
+        "live/channels_ahead" to R.string.live_tv_channels_ahead,
         "live/rewind_always" to R.string.sharing_f_live_rewind_always,
         "live/show_frame_rate" to R.string.sharing_f_live_show_frame_rate,
         "live/subtitle_size_percent" to R.string.sharing_f_live_subtitle_size_percent,

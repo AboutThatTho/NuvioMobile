@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Ndërrim i shpejtë i kanaleve</string>
+    <string name="live_tv_channels_ahead_sub">Kur ndërron kanalin, tjetri hapet në sfond për gjysmë minute që ndërrimi i radhës të jetë më i shpejtë: 1 në drejtimin ku po shkon, ose 2, ai sipër dhe ai poshtë. Përdor vetëm transmetimet e lira të planit tënd (duhen të paktën 2) dhe më shumë të dhëna. Nuk vepron kur %1$s është aktiv. Nëse lista nuk mund ta dijë sa janë të lira, vlen zgjedhja jote.</string>
+</resources>

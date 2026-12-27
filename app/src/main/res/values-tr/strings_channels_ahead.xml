@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Hızlı kanal değiştirme</string>
+    <string name="live_tv_channels_ahead_sub">Kanal değiştirdiğinizde sonraki kanal yarım dakika boyunca arka planda açılır, böylece bir sonraki geçiş daha hızlı olur: 1, ilerlediğiniz yöndeki kanal; 2, üstteki ve alttaki. Yalnızca paketinizdeki boş yayınları kullanır (en az 2 gerekir) ve daha fazla veri harcar. %1$s açıkken etkisi yoktur. Liste kaç yayının boş olduğunu öğrenemiyorsa seçiminiz geçerli olur.</string>
+</resources>

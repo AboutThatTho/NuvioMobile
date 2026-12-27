@@ -349,6 +349,7 @@ class LiveTvRecorder @Inject constructor(
             // Accounts with one connection can refuse a new one while the old is still closing.
             if (startDelayMs > 0) delay(startDelayMs)
             try {
+                com.nuvio.tv.livetv.player.ChannelAhead.recordingStarts()
                 // An add-on channel: recorded from the link the add-on gives for it now.
                 val addonLink = if (com.nuvio.tv.livetv.data.AddonChannels.isRef(url)) runCatching {
                     com.nuvio.tv.livetv.data.AddonChannels.pick(channel)
@@ -356,6 +357,7 @@ class LiveTvRecorder @Inject constructor(
                 record(rec, addonLink?.url ?: url, addonLink?.headers ?: channel.headers, finite, fallbacks, onFinished, channel.sourceId, resumeFrom, expectedSec,
                     stalkerStream?.let { ref -> { stalker.prepare(channel.sourceId, ref) } })
             } finally {
+                com.nuvio.tv.livetv.player.ChannelAhead.recordingEnded()
                 catchupSources.remove(id)
                 // Its last pieces are joined (and go across) now, and the file gets its name.
                 recordingFiles.track(dir)

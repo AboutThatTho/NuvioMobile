@@ -13,6 +13,7 @@ Everything since 1.3.0-beta.2.
 - List channels follow Preferred Audio Language: dubbed and dual-audio sources come before subtitled-only ones. They also follow your Quality rules (#133).
 - List channels: a show's next episode plays from the same release as the last one when it can (#133).
 - List channels show the same programme at about the same point on every TV that uses Setup Sync with the same account (#133). A change on one TV can take up to 15 minutes to reach the others.
+- Live TV > Playback has Fast Channel Changes (off, 1 or 2): while you go up or down, the next channels are opened ahead on streams your plan has spare, so the next change is quicker.
 - Live TV: changing channels closes the old stream before the next one opens, so a plan with one stream no longer shows "Stream limit reached" for that.
 - Live TV guide: holding OK on a show has only what is about that show, and Record opens one choice: this show, the series, or new episodes only.
 - Channel options: the rows stand under headings, and opened from a show it no longer repeats what that show's menu has.

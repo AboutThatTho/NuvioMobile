@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Hitro preklapljanje kanalov</string>
+    <string name="live_tv_channels_ahead_sub">Ko zamenjate kanal, se naslednji za pol minute odpre v ozadju, da je naslednja menjava hitrejša: 1 v smeri preklapljanja ali 2, zgornji in spodnji. Uporablja samo proste tokove vašega paketa (potrebna sta vsaj 2) in porabi več podatkov. Ne deluje, ko je vklopljeno %1$s. Če seznam ne more ugotoviti, koliko jih je prostih, velja vaša izbira.</string>
+</resources>

@@ -219,6 +219,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.timeshiftEnabled] = s.timeshiftEnabled
     p[Keys.timeshiftMinutes] = s.timeshiftMinutes
     p[Keys.rewindAlways] = s.rewindAlways
+    p[Keys.channelsAhead] = s.channelsAhead
     p[Keys.captionsByDefault] = s.captionsByDefault
     val subtitleAppearance = s.subtitleAppearance.clamped()
     p[Keys.subtitleSizePercent] = subtitleAppearance.sizePercent

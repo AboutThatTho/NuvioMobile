@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Hurtigt kanalskift</string>
+    <string name="live_tv_channels_ahead_sub">Når du skifter kanal, åbnes den næste i baggrunden i et halvt minut, så næste skift går hurtigere: 1 i den retning, du skifter, eller 2, den over og den under. Bruger kun de streams, dit abonnement har ledige (mindst 2 kræves), og mere data. Virker ikke, mens %1$s er slået til. Hvis listen ikke kan oplyse, hvor mange der er ledige, bruges dit valg.</string>
+</resources>

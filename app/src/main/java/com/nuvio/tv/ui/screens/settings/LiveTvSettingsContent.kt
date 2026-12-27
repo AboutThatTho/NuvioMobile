@@ -1030,6 +1030,12 @@ internal fun LiveTvSettingsContent(
                         value = if (s.zapMode == ZapMode.GROUP) context.getString(R.string.iptv_settings_current_group) else context.getString(R.string.iptv_settings_all_channels),
                         onClick = { dialog = LiveDialog.ZapModeChoice }
                     )
+                    SettingsActionRow(
+                        title = context.getString(R.string.live_tv_channels_ahead),
+                        subtitle = context.getString(R.string.live_tv_channels_ahead_sub, context.getString(R.string.iptv_settings_rewind_anytime)),
+                        value = if (s.channelsAhead == 0) context.getString(R.string.iptv_settings_off) else "${s.channelsAhead}",
+                        onClick = { update { it.copy(channelsAhead = (it.channelsAhead + 1) % 3) } }
+                    )
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_channel_surfing_browse_before_switching),
                         context.getString(R.string.iptv_settings_up_down_and_ch_ch_show_what_s),

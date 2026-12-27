@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Changement de chaîne rapide</string>
+    <string name="live_tv_channels_ahead_sub">Quand vous changez de chaîne, la suivante s\'ouvre en arrière-plan pendant une demi-minute pour accélérer le changement suivant : 1 dans le sens où vous zappez, ou 2, celle du dessus et celle du dessous. N\'utilise que les flux libres de votre abonnement (au moins 2 nécessaires) et consomme plus de données. Sans effet quand %1$s est activé. Si la playlist ne permet pas de savoir combien sont libres, votre choix s\'applique.</string>
+</resources>

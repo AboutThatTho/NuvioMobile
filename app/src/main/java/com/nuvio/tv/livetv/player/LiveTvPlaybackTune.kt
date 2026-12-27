@@ -109,6 +109,8 @@ internal fun LiveTvPlaybackController.playResolved(
     val trackedHandoff = directResponse != null && !sourceLater && (toBuffer || !playsOn)
     val directHandoff = retainUntrackedGrace || (!trackedHandoff && currentChannel?.sourceId == channel.sourceId &&
         _shiftStartedAt.value == null && _recordingPlayback.value == null && _player?.playbackState?.let { it != Player.STATE_IDLE } == true)
+    // Opened ahead (Fast channel changes): the player goes on with that stream, with nothing to wait for.
+    val ahead = !playsOn && ChannelAhead.tuned(requestedUrl)
     if (trackedHandoff) {
         retireDirectResponse()
         _player?.stop()
@@ -117,14 +119,14 @@ internal fun LiveTvPlaybackController.playResolved(
         _player?.stop()
         stopShift()
     }
-    val retiring = timeshift.pendingLiveRelease()?.takeIf { it.isActive } ?: directRelease
+    val retiring = ChannelAhead.closingWith(timeshift.pendingLiveRelease()?.takeIf { it.isActive } ?: directRelease)
     // A promoted pane already has its own response. Waiting for P1 to disconnect would
     // stop this player before the same-source check below, then reopen its stream.
     val continuing = sameSource && catchupTitle == null && reconnectAttempt == 0 &&
         _state.value.error == null && _player?.playbackState?.let {
             it == Player.STATE_READY || it == Player.STATE_BUFFERING
         } == true
-    if (!sourceLater && !continuing && retiring?.isActive == true) {
+    if (!sourceLater && !continuing && !ahead && retiring?.isActive == true) {
         // An HTTP disconnect can block. The player stays responsive while its previous
         // provider socket closes. The next tune, Stop or release cancels this request.
         _state.value = LivePlaybackState(channelKey = channel.key, isBuffering = true, catchupTitle = catchupTitle)

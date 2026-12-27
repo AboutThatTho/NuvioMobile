@@ -405,6 +405,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         timeshiftEnabled = p[Keys.timeshiftEnabled] ?: d.timeshiftEnabled,
         timeshiftMinutes = p[Keys.timeshiftMinutes] ?: d.timeshiftMinutes,
         rewindAlways = p[Keys.rewindAlways] ?: d.rewindAlways,
+        channelsAhead = (p[Keys.channelsAhead] ?: d.channelsAhead).coerceIn(0, 2),
         captionsByDefault = p[Keys.captionsByDefault] ?: d.captionsByDefault,
         subtitleAppearance = LiveSubtitleAppearance(
             sizePercent = p[Keys.subtitleSizePercent] ?: d.subtitleAppearance.sizePercent,

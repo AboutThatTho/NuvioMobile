@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Troca rápida de canal</string>
+    <string name="live_tv_channels_ahead_sub">Ao trocar de canal, o próximo é aberto em segundo plano por meio minuto para que a próxima troca seja mais rápida: 1 na direção em que você está indo, ou 2, o de cima e o de baixo. Usa só as transmissões livres do seu plano (são necessárias pelo menos 2) e consome mais dados. Não funciona com %1$s ativado. Se a lista não conseguir saber quantas estão livres, vale a sua escolha.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Schneller Senderwechsel</string>
+    <string name="live_tv_channels_ahead_sub">Beim Umschalten wird der nächste Sender eine halbe Minute lang im Hintergrund geöffnet, damit der nächste Wechsel schneller geht: 1 in deiner Umschaltrichtung oder 2, der darüber und der darunter. Nutzt nur freie Streams deines Tarifs (mindestens 2 nötig) und mehr Daten. Ohne Wirkung, solange %1$s eingeschaltet ist. Kann die Playlist nicht feststellen, wie viele frei sind, gilt deine Auswahl.</string>
+</resources>

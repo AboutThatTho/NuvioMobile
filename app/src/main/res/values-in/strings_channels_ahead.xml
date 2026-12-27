@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Ganti saluran cepat</string>
+    <string name="live_tv_channels_ahead_sub">Saat Anda mengganti saluran, saluran berikutnya dibuka di latar belakang selama setengah menit agar pergantian berikutnya lebih cepat: 1 searah perpindahan Anda, atau 2, yang di atas dan di bawah. Hanya memakai stream yang kosong di paket Anda (perlu minimal 2) dan memakai lebih banyak data. Tidak berfungsi saat %1$s aktif. Jika playlist tidak bisa mengetahui berapa yang kosong, pilihan Anda yang dipakai.</string>
+</resources>

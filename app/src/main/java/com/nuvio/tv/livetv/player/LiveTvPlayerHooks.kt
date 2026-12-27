@@ -29,6 +29,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.nuvio.tv.livetv.data.catchupLinkForms
+import com.nuvio.tv.livetv.data.playlistAccountKey
+import kotlinx.coroutines.flow.first
 import com.nuvio.tv.livetv.data.forgetLearnedCatchupHlsOnce
 import com.nuvio.tv.livetv.data.setCatchupLinkForm
 import com.nuvio.tv.livetv.data.setChannelAudio
@@ -220,6 +222,18 @@ class LiveTvPlayerHooks @Inject constructor(
                 backupIndex = index
             }
         }
+        ChannelAhead.room = { channel, playing ->
+            val lists = prefs.playlists.first()
+            val account = lists.firstOrNull { it.id == channel.sourceId }
+            val key = account?.playlistAccountKey()
+            val usage = account?.let { repository.readPlaylistConnectionUsage(it) }
+            // The provider may not have counted the channel being watched yet: count it anyway.
+            val watched = if (lists.firstOrNull { it.id == playing.sourceId }?.playlistAccountKey() == key) 1 else 0
+            // A plain link has no login to ask with: the number chosen in Settings is what there is.
+            if (key == null) channel.sourceId?.let { ChannelAhead.Room(it, ChannelAhead.howMany) }
+            else if (usage == null) null
+            else ChannelAhead.Room(key, usage.maxConnections - maxOf(watched, usage.activeConnections))
+        }
         scope.launch { prefs.userState.collect { playback.channelAudio = it.channelAudio; playback.channelCaptions = it.channelCaptions } }
         scope.launch {
             prefs.settings.collect {
@@ -231,6 +245,8 @@ class LiveTvPlayerHooks @Inject constructor(
                 playback.timeshiftEnabled = it.timeshiftEnabled
                 playback.timeshiftMinutes = it.timeshiftMinutes
                 playback.rewindAlways = it.timeshiftEnabled && it.rewindAlways
+                ChannelAhead.howMany = it.channelsAhead
+                if (it.channelsAhead == 0) ChannelAhead.letGo()
                 playback.setBufferStorage(it.recordingStorage)
                 playback.captionsByDefault = it.captionsByDefault
             }

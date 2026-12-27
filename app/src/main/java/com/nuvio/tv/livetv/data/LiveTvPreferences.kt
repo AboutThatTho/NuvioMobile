@@ -291,6 +291,7 @@ class LiveTvPreferences @Inject internal constructor(
         val timeshiftEnabled = booleanPreferencesKey("timeshift_enabled")
         val timeshiftMinutes = intPreferencesKey("timeshift_minutes")
         val rewindAlways = booleanPreferencesKey("rewind_always")
+        val channelsAhead = intPreferencesKey("channels_ahead")
         val captionsByDefault = booleanPreferencesKey("captions_by_default")
         val subtitleSizePercent = intPreferencesKey("subtitle_size_percent")
         val subtitleVerticalOffsetPercent = intPreferencesKey("subtitle_vertical_offset_percent")

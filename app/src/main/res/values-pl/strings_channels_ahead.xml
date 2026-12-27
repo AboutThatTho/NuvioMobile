@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Szybka zmiana kanałów</string>
+    <string name="live_tv_channels_ahead_sub">Po zmianie kanału następny jest otwierany w tle na pół minuty, aby kolejna zmiana była szybsza: 1 w kierunku przełączania albo 2, powyżej i poniżej. Używa tylko wolnych strumieni z Twojego pakietu (potrzebne są co najmniej 2) i zużywa więcej danych. Nie działa, gdy włączone jest %1$s. Jeśli lista nie może sprawdzić, ile jest wolnych, obowiązuje Twój wybór.</string>
+</resources>

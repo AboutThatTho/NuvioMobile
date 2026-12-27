@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">高速チャンネル切り替え</string>
+    <string name="live_tv_channels_ahead_sub">チャンネルを変えると、次のチャンネルをバックグラウンドで30秒間開いておき、次の切り替えを速くします。1は進んでいる方向のチャンネル、2は上下両方です。契約で空いているストリームだけを使い(2つ以上必要)、データ使用量が増えます。%1$sがオンの間は働きません。プレイリストから空き数がわからない場合は、選んだ数に従います。</string>
+</resources>

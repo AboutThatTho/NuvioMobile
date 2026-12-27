@@ -836,6 +836,7 @@ class LiveTvPlaybackController @Inject constructor(
         internal set
 
     fun stop() {
+        ChannelAhead.letGo()
         retireDirectResponse()
         pendingProviderTune?.cancel()
         pendingProviderTune = null
@@ -1290,7 +1291,7 @@ class LiveTvPlaybackController @Inject constructor(
             drm = currentChannel?.drm,
             mediaId = tuneMediaId,
             trackProgressiveHttp = if (trackDirect) { factory ->
-                (directResponse ?: DirectTsHandoff(scope).also { directResponse = it }).wrap(factory)
+                (directResponse ?: DirectTsHandoff(scope).also { directResponse = it }).wrap(ChannelAhead.over(factory))
             } else null,
             forcedMime = forcedMime,
             bufferSize = bufferSize,
@@ -1339,6 +1340,7 @@ class LiveTvPlaybackController @Inject constructor(
     }
 
     internal fun release() {
+        ChannelAhead.letGo()
         retireDirectResponse()
         pendingProviderTune?.cancel()
         pendingProviderTune = null

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Brza promena kanala</string>
+    <string name="live_tv_channels_ahead_sub">Kad promeniš kanal, sledeći se otvara u pozadini na pola minuta da bi sledeća promena bila brža: 1 u smeru u kom ideš, ili 2, iznad i ispod. Koristi samo slobodne strimove tvog paketa (potrebna su najmanje 2) i troši više podataka. Ne radi dok je uključeno %1$s. Ako lista ne može da sazna koliko ih je slobodno, važi tvoj izbor.</string>
+</resources>

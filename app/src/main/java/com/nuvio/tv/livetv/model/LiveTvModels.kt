@@ -823,6 +823,8 @@ data class LiveTvSettings(
     val timeshiftMinutes: Int = 10,
     /** Rewind anytime: a rolling buffer of the channel you watch full screen (not only after pausing). */
     val rewindAlways: Boolean = false,
+    /** Fast channel changes: how many channels are kept ready while flipping through them (0 is off). */
+    val channelsAhead: Int = 0,
     /** Turn closed captions on automatically when a channel has them. */
     val captionsByDefault: Boolean = false,
     val subtitleAppearance: LiveSubtitleAppearance = LiveSubtitleAppearance(),

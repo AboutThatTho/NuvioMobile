@@ -612,7 +612,7 @@ fun LiveTvPlayerScreen(
     }
 
     fun zap(direction: Int) {
-        viewModel.zap(playback.channelKey, direction)?.let { viewModel.preview(it) }
+        viewModel.zap(playback.channelKey, direction)?.let { viewModel.preview(it); viewModel.readyAhead(it, direction) }
     }
 
     fun openRecentChannels() {
