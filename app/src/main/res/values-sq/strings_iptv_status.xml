@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Ta mbani konfigurimin tuaj Live TV në të gjitha pajisjet tuaja?"</string>
     <string name="iptv_setup_sync_save">"Ruaj konfigurimin tim"</string>
     <string name="iptv_setup_sync_not_now">"Jo tani"</string>
-    <string name="iptv_setup_sync_saved_title">E gjetëm konfigurimin tuaj</string>
-    <string name="iptv_setup_sync_saved_body">"Kjo pajisje ka edhe konfigurimin e vet. Zgjidhni çfarë të mbani."</string>
+    <string name="iptv_setup_sync_saved_title">Gjetëm një konfigurim të ruajtur</string>
+    <string name="iptv_setup_sync_saved_body">"Cilësimet, listat e luajtjes dhe udhëzuesit tuaj u ruajtën nga një pajisje tjetër ose një instalim i mëparshëm. Kjo pajisje ka edhe konfigurimin e vet. Zgjidhni çfarë të mbani."</string>
     <string name="iptv_setup_sync_combine">"Kombino të dyja"</string>
     <string name="iptv_setup_sync_use_saved">"Përdor konfigurimin e ruajtur"</string>
     <string name="iptv_live_notice_switched_backup">%1$s nuk po funksionon tani. U kalua te %2$s nga %3$s.</string>

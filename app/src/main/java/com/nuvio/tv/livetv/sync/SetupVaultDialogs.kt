@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -27,6 +29,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.TextInputDialog
+import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.PROMO_EDGE
 import com.nuvio.tv.ui.components.PROMO_PANEL
@@ -37,18 +40,24 @@ import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** One of Setup Sync's pop-ups, in the setup's purple: a title, what it is about, [number] large when there is one, and the [choices] ([PromoChoice]). */
+/**
+ * One of Setup Sync's pop-ups: a title, what it is about, [number] large when there is one, and the [choices] ([PromoChoice]).
+ * In the setup's purple [inSetup]; over the rest of the app dark glass, like the side menu.
+ */
 @Composable
-internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, number: String? = null, warning: Boolean = false, choices: @Composable ColumnScope.() -> Unit) =
+internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, number: String? = null, warning: Boolean = false, inSetup: Boolean = false, choices: @Composable ColumnScope.() -> Unit) = CompositionLocalProvider(LocalGlassButtons provides !inSetup) {
     NuvioDialog(
         onDismiss = onDismiss, title = "", width = 560.dp, suppressFirstKeyUp = false, usePlatformDefaultWidth = false,
-        containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE, contentPadding = 28.dp
+        containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE, darkGlass = !inSetup, contentPadding = 28.dp
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             // The dialog's own title is one line, and these are sentences in many languages.
             Text(title, style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold), color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
             Text(body, style = MaterialTheme.typography.bodyLarge, color = if (warning) NuvioTheme.colors.Warning else NuvioTheme.colors.TextSecondary)
-            if (number != null) Text(number, style = MaterialTheme.typography.headlineLarge.copy(brush = Brush.horizontalGradient(PROMO_TEXT)))
+            if (number != null) {
+                val large = MaterialTheme.typography.headlineLarge
+                Text(number, style = if (inSetup) large.copy(brush = Brush.horizontalGradient(PROMO_TEXT)) else large, color = if (inSetup) Color.Unspecified else NuvioTheme.colors.TextPrimary)
+            }
         }
         Column(
             // Room for the highlighted tile, which grows a little: the scroll clips at its edges.
@@ -56,13 +65,14 @@ internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, numb
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), content = choices
         )
     }
+}
 
 /** "123456" as "123 456", easier to compare across a room. */
 private fun spaced(digits: String) = digits.chunked(3).joinToString(" ")
 
 /** Shown while this device waits to be let in: by another device (both show the same number), or with the recovery code. */
 @Composable
-internal fun SetupJoinDialog(vault: SetupVault) {
+internal fun SetupJoinDialog(vault: SetupVault, inSetup: Boolean = false) {
     val state by vault.join.collectAsState()
     val join = state ?: return
     var typing by remember { mutableStateOf(false) }
@@ -74,14 +84,14 @@ internal fun SetupJoinDialog(vault: SetupVault) {
             title = stringResource(R.string.setup_vault_code), initial = "", hint = stringResource(R.string.setup_vault_code_hint),
             confirmLabel = stringResource(R.string.setup_continue), onDismiss = { typing = false }, onConfirm = { typing = false; vault.useCode(it) }
         )
-        startingOver -> SyncDialog(stringResource(R.string.setup_vault_start_over), stringResource(R.string.setup_vault_start_over_body), onDismiss = { startingOver = false }) {
+        startingOver -> SyncDialog(stringResource(R.string.setup_vault_start_over), stringResource(R.string.setup_vault_start_over_body), onDismiss = { startingOver = false }, inSetup = inSetup) {
             PromoChoice(stringResource(R.string.action_cancel), Modifier.focusRequester(first)) { startingOver = false }
             PromoChoice(stringResource(R.string.setup_vault_start_over)) { startingOver = false; vault.startOver() }
         }
         join.digits != null -> SyncDialog(
             stringResource(R.string.setup_vault_join_title),
             stringResource(if (join.confirmed) R.string.setup_vault_confirm_there else R.string.setup_vault_compare),
-            onDismiss = vault::cancelSignIn, number = spaced(join.digits)
+            onDismiss = vault::cancelSignIn, number = spaced(join.digits), inSetup = inSetup
         ) {
             if (!join.confirmed) {
                 PromoChoice(stringResource(R.string.setup_vault_match), Modifier.focusRequester(first)) { vault.answerDigits(true) }
@@ -95,7 +105,7 @@ internal fun SetupJoinDialog(vault: SetupVault) {
                 join.wrongCode -> stringResource(R.string.setup_vault_code_wrong)
                 else -> stringResource(R.string.setup_vault_join_body)
             },
-            onDismiss = vault::cancelSignIn, warning = join.wrongCode
+            onDismiss = vault::cancelSignIn, warning = join.wrongCode, inSetup = inSetup
         ) {
             PromoChoice(stringResource(R.string.setup_vault_use_code), Modifier.focusRequester(first)) { typing = true }
             PromoChoice(stringResource(R.string.setup_vault_start_over)) { startingOver = true }

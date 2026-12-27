@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Zadržati postavke Live TV-a na svim svojim uređajima?"</string>
     <string name="iptv_setup_sync_save">"Spremi moje postavke"</string>
     <string name="iptv_setup_sync_not_now">"Ne sada"</string>
-    <string name="iptv_setup_sync_saved_title">Pronašli smo tvoje postavke</string>
-    <string name="iptv_setup_sync_saved_body">"Ovaj uređaj također ima vlastite postavke. Odaberi što želiš zadržati."</string>
+    <string name="iptv_setup_sync_saved_title">Pronašli smo spremljene postavke</string>
+    <string name="iptv_setup_sync_saved_body">"Tvoje postavke, popisi i vodiči spremljeni su s drugog uređaja ili ranije instalacije. Ovaj uređaj također ima vlastite postavke. Odaberi što želiš zadržati."</string>
     <string name="iptv_setup_sync_combine">"Spoji oboje"</string>
     <string name="iptv_setup_sync_use_saved">"Koristi spremljene postavke"</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutačno ne radi. Prebačeno na %2$s s %3$s.</string>

@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"الاحتفاظ بإعدادات Live TV على كل أجهزتك؟"</string>
     <string name="iptv_setup_sync_save">"حفظ إعداداتي"</string>
     <string name="iptv_setup_sync_not_now">"ليس الآن"</string>
-    <string name="iptv_setup_sync_saved_title">عثرنا على إعداداتك</string>
-    <string name="iptv_setup_sync_saved_body">"لهذا الجهاز إعداداته الخاصة أيضًا. اختر ما تريد الاحتفاظ به."</string>
+    <string name="iptv_setup_sync_saved_title">عثرنا على إعدادات محفوظة</string>
+    <string name="iptv_setup_sync_saved_body">"حُفظت إعداداتك وقوائم التشغيل والأدلة من جهاز آخر أو من تثبيت سابق. لهذا الجهاز إعداداته الخاصة أيضًا. اختر ما تريد الاحتفاظ به."</string>
     <string name="iptv_setup_sync_combine">"دمج الاثنين"</string>
     <string name="iptv_setup_sync_use_saved">"استخدام الإعدادات المحفوظة"</string>
     <string name="iptv_live_notice_switched_backup">%1$s لا يعمل الآن. تم التبديل إلى %2$s من %3$s.</string>

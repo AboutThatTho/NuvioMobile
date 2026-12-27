@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"לשמור את הגדרות Live TV שלכם בכל המכשירים?"</string>
     <string name="iptv_setup_sync_save">"שמירת ההגדרות שלי"</string>
     <string name="iptv_setup_sync_not_now">"לא עכשיו"</string>
-    <string name="iptv_setup_sync_saved_title">מצאנו את ההגדרה שלכם</string>
-    <string name="iptv_setup_sync_saved_body">"למכשיר הזה יש גם הגדרה משלה. בחרו מה לשמור."</string>
+    <string name="iptv_setup_sync_saved_title">מצאנו הגדרה שמורה</string>
+    <string name="iptv_setup_sync_saved_body">"ההגדרות, רשימות ההשמעה והמדריכים שלכם נשמרו ממכשיר אחר או מהתקנה קודמת. למכשיר הזה יש גם הגדרה משלה. בחרו מה לשמור."</string>
     <string name="iptv_setup_sync_combine">"שילוב של שתיהן"</string>
     <string name="iptv_setup_sync_use_saved">"שימוש בהגדרה השמורה"</string>
     <string name="iptv_live_notice_switched_backup">%1$s לא עובד כרגע. עברנו ל-%2$s מ-%3$s.</string>

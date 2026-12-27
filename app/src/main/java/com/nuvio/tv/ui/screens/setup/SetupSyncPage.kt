@@ -93,7 +93,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     LaunchedEffect(synced) { if (synced) finish(true) }
     BackHandler { if (onBack != null) onBack() else finish(false) }
     connection.signIn?.let { DriveSignInDialog(it, onCancel = sync::cancelConnect) }
-    sync.vault?.let { SetupJoinDialog(it) }
+    sync.vault?.let { SetupJoinDialog(it, inSetup = true) }
     val choose = { choice: CloudChoice -> sync.answerChoose(choice); finish(choice != CloudChoice.Later) }
     val retry = { gaveUp = false; if (connected) sync.turnOn() else sync.connect() }
     val offering = !connected && connection.message == null && !gaveUp

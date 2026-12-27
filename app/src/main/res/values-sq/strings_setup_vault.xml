@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Mban konfigurimin tënd të Nuvio njësoj në të gjitha pajisjet. Enkriptohet para se të ruhet dhe vetëm llogaria jote Nuvio mund ta hapë.</string>
-    <string name="setup_sync_use_saved_note">Zëvendëson çfarë është në këtë pajisje.</string>
-    <string name="setup_sync_combine_note">I mban listat e luajtjes dhe udhëzuesit nga të dyja.</string>
+    <string name="setup_sync_use_saved_note">Sjell konfigurimin e ruajtur dhe zëvendëson çfarë është në këtë pajisje.</string>
+    <string name="setup_sync_combine_note">Bashkon cilësimet, listat e luajtjes, udhëzuesit dhe të preferuarat nga të dyja. Nëse një cilësim ndryshon, përdoret i ruajturi.</string>
     <string name="setup_sync_later_note">Kjo pajisje mbetet siç është. Mund ta aktivizoni sinkronizimin më vonë te Cilësimet.</string>
     <string name="setup_sync_on_note">Ruan cilësimet, të preferuarat dhe listat tuaja të luajtjes, me hyrjet e tyre, për pajisjet tuaja të tjera.</string>
     <string name="setup_vault_needs_nuvio">Hyr së pari në Nuvio. Kështu gjendet konfigurimi yt i ruajtur.</string>

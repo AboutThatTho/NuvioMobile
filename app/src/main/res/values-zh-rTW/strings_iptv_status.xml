@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">要在所有裝置上保留你的 Nuvio 設定嗎？</string>
     <string name="iptv_setup_sync_save">儲存我的設定</string>
     <string name="iptv_setup_sync_not_now">暫不</string>
-    <string name="iptv_setup_sync_saved_title">找到了你的設定</string>
-    <string name="iptv_setup_sync_saved_body">本裝置也有自己的設定。選擇要保留的內容。</string>
+    <string name="iptv_setup_sync_saved_title">找到了已儲存的設定</string>
+    <string name="iptv_setup_sync_saved_body">你的設定、播放清單和節目單是從其他裝置或先前的安裝中儲存的。本裝置也有自己的設定。選擇要保留的內容。</string>
     <string name="iptv_setup_sync_combine">合併兩者</string>
     <string name="iptv_setup_sync_use_saved">使用已儲存的設定</string>
     <string name="iptv_live_notice_switched_backup">%1$s 目前無法使用。已從 %3$s 切換到 %2$s。</string>

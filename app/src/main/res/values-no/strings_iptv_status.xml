@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Beholde Nuvio-oppsettet ditt på alle enhetene dine?"</string>
     <string name="iptv_setup_sync_save">"Lagre oppsettet mitt"</string>
     <string name="iptv_setup_sync_not_now">"Ikke nå"</string>
-    <string name="iptv_setup_sync_saved_title">Vi fant oppsettet ditt</string>
-    <string name="iptv_setup_sync_saved_body">"Denne enheten har sitt eget oppsett også. Velg hva du vil beholde."</string>
+    <string name="iptv_setup_sync_saved_title">Vi fant et lagret oppsett</string>
+    <string name="iptv_setup_sync_saved_body">"Innstillingene, spillelistene og guidene dine ble lagret fra en annen enhet eller en tidligere installasjon. Denne enheten har sitt eget oppsett også. Velg hva du vil beholde."</string>
     <string name="iptv_setup_sync_combine">"Kombiner begge"</string>
     <string name="iptv_setup_sync_use_saved">"Bruk det lagrede oppsettet"</string>
     <string name="iptv_live_notice_switched_backup">%1$s fungerer ikke akkurat nå. Byttet til %2$s fra %3$s.</string>

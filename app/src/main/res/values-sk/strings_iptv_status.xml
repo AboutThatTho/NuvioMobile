@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Uchovať vaše nastavenie Nuvio na všetkých vašich zariadeniach?"</string>
     <string name="iptv_setup_sync_save">"Uložiť moje nastavenie"</string>
     <string name="iptv_setup_sync_not_now">"Nie teraz"</string>
-    <string name="iptv_setup_sync_saved_title">Našli sme vaše nastavenie</string>
-    <string name="iptv_setup_sync_saved_body">"Toto zariadenie má tiež vlastné nastavenie. Vyberte, čo si chcete nechať."</string>
+    <string name="iptv_setup_sync_saved_title">Našli sme uložené nastavenie</string>
+    <string name="iptv_setup_sync_saved_body">"Vaše nastavenia, zoznamy skladieb a sprievodcovia boli uložené z iného zariadenia alebo zo staršej inštalácie. Toto zariadenie má tiež vlastné nastavenie. Vyberte, čo si chcete nechať."</string>
     <string name="iptv_setup_sync_combine">"Kombinovať obe"</string>
     <string name="iptv_setup_sync_use_saved">"Použiť uložené nastavenie"</string>
     <string name="iptv_live_notice_switched_backup">%1$s práve teraz nefunguje. Preplo sa na %2$s z %3$s.</string>

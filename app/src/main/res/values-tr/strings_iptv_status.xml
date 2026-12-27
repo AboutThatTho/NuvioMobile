@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Live TV kurulumunu tüm cihazlarında koru?"</string>
     <string name="iptv_setup_sync_save">"Kurulumumu Kaydet"</string>
     <string name="iptv_setup_sync_not_now">"Şimdi Değil"</string>
-    <string name="iptv_setup_sync_saved_title">Kurulumunu Bulduk</string>
-    <string name="iptv_setup_sync_saved_body">"Bu cihazın de kendi kurulumu var. Neyi tutacağını seç."</string>
+    <string name="iptv_setup_sync_saved_title">Kaydedilmiş Bir Kurulum Bulduk</string>
+    <string name="iptv_setup_sync_saved_body">"Ayarların, çalma listelerin ve rehberlerin başka bir cihazdan veya önceki bir kurulumdan kaydedildi. Bu cihazın de kendi kurulumu var. Neyi tutacağını seç."</string>
     <string name="iptv_setup_sync_combine">"İkisini Birleştir"</string>
     <string name="iptv_setup_sync_use_saved">"Kaydedilmiş Kurulumu Kullan"</string>
     <string name="iptv_live_notice_switched_backup">%1$s şu anda çalışmıyor. %3$s üzerinden %2$s kanalına geçildi.</string>

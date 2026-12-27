@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Nuvio pe toate dispozitivele tale?</string>
     <string name="iptv_setup_sync_save">Salvează configurarea mea</string>
     <string name="iptv_setup_sync_not_now">Nu acum</string>
-    <string name="iptv_setup_sync_saved_title">Am găsit configurarea ta</string>
-    <string name="iptv_setup_sync_saved_body">Acest dispozitiv are și propria configurare. Alege ce păstrezi.</string>
+    <string name="iptv_setup_sync_saved_title">Am găsit o configurare salvată</string>
+    <string name="iptv_setup_sync_saved_body">Setările, listele de redare și ghidurile tale au fost salvate de pe alt dispozitiv sau dintr-o instalare anterioară. Acest dispozitiv are și propria configurare. Alege ce păstrezi.</string>
     <string name="iptv_setup_sync_combine">Combină ambele</string>
     <string name="iptv_setup_sync_use_saved">Folosește configurarea salvată</string>
     <string name="iptv_live_notice_switched_backup">%1$s nu funcționează acum. S-a comutat la %2$s din %3$s.</string>

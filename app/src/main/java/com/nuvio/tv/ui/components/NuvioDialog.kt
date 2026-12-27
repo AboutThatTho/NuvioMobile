@@ -58,6 +58,8 @@ fun NuvioDialog(
     suppressFirstKeyUp: Boolean = true,
     usePlatformDefaultWidth: Boolean = true,
     containerBrush: Brush? = null,
+    /** Dark, see-through and blurred like the side menu ([darkGlassPanel]), instead of the usual panel. */
+    darkGlass: Boolean = false,
     containerBorderColor: Color? = null,
     containerBorderWidth: Dp = NuvioTheme.spacing.hairline,
     containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
@@ -87,7 +89,8 @@ fun NuvioDialog(
                 )
                 .heightIn(max = maxDialogHeight)
                 .then(
-                    if (containerBrush == null && containerBorderColor == null) {
+                    if (darkGlass) Modifier.darkGlassPanel(containerShape)
+                    else if (containerBrush == null && containerBorderColor == null) {
                         Modifier.skinPanel(containerShape, fill = NuvioTheme.colors.BackgroundElevated, borderWidth = containerBorderWidth)
                     } else {
                         Modifier

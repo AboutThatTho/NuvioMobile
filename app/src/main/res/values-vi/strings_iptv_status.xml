@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Giữ thiết lập Live TV của bạn trên mọi thiết bị?"</string>
     <string name="iptv_setup_sync_save">"Lưu thiết lập của tôi"</string>
     <string name="iptv_setup_sync_not_now">"Để sau"</string>
-    <string name="iptv_setup_sync_saved_title">Đã tìm thấy thiết lập của bạn</string>
-    <string name="iptv_setup_sync_saved_body">"Thiết bị này cũng có thiết lập riêng. Chọn những gì muốn giữ."</string>
+    <string name="iptv_setup_sync_saved_title">Đã tìm thấy thiết lập đã lưu</string>
+    <string name="iptv_setup_sync_saved_body">"Cài đặt, danh sách phát và hướng dẫn của bạn đã được lưu từ thiết bị khác hoặc lần cài đặt trước. Thiết bị này cũng có thiết lập riêng. Chọn những gì muốn giữ."</string>
     <string name="iptv_setup_sync_combine">"Kết hợp cả hai"</string>
     <string name="iptv_setup_sync_use_saved">"Dùng thiết lập đã lưu"</string>
     <string name="iptv_live_notice_switched_backup">%1$s hiện không hoạt động. Đã chuyển sang %2$s từ %3$s.</string>

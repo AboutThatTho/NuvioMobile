@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Keep Your Nuvio Setup on All Your Devices?"</string>
     <string name="iptv_setup_sync_save">"Save My Setup"</string>
     <string name="iptv_setup_sync_not_now">"Not Now"</string>
-    <string name="iptv_setup_sync_saved_title">We Found Your Setup</string>
-    <string name="iptv_setup_sync_saved_body">"This device has its own setup too. Choose what to keep."</string>
+    <string name="iptv_setup_sync_saved_title">We Found a Saved Setup</string>
+    <string name="iptv_setup_sync_saved_body">"Your settings, playlists and guides were saved from another device or an earlier install. This device has its own setup too. Choose what to keep."</string>
     <string name="iptv_setup_sync_combine">"Combine Both"</string>
     <string name="iptv_setup_sync_use_saved">"Use the Saved Setup"</string>
     <string name="iptv_live_notice_switched_backup">"%1$s isn\'t working right now. Switched to %2$s from %3$s."</string>

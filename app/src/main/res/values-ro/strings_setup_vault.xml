@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">Păstrează configurarea Nuvio la fel pe toate dispozitivele tale. Este criptată înainte de a fi salvată și doar contul tău Nuvio o poate deschide.</string>
-    <string name="setup_sync_use_saved_note">Înlocuiește ce este pe acest dispozitiv.</string>
-    <string name="setup_sync_combine_note">Păstrează listele de redare și ghidurile din ambele.</string>
+    <string name="setup_sync_use_saved_note">Aduce configurarea salvată și înlocuiește ce este pe acest dispozitiv.</string>
+    <string name="setup_sync_combine_note">Îmbină setările, listele de redare, ghidurile și favoritele din ambele. Dacă o setare diferă, se folosește cea salvată.</string>
     <string name="setup_sync_later_note">Acest dispozitiv rămâne așa cum este. Poți activa sincronizarea mai târziu în Setări.</string>
     <string name="setup_sync_on_note">Salvează setările, favoritele și listele tale de redare, cu datele lor de conectare, pentru celelalte dispozitive.</string>
     <string name="setup_vault_needs_nuvio">Conectează-te mai întâi la Nuvio. Așa este găsită configurarea ta salvată.</string>

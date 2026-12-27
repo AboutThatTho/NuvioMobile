@@ -230,7 +230,7 @@ function hold(title,text){show('hold');el('holdTitle').textContent=title;el('hol
 var ACC={sync:{title:'Sync This TV?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re saved in your own Google Drive.',locked:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re encrypted before they\'re saved, and only your Nuvio account can open them.',yes:'Turn On Sync',site:'Google'},
 youtube:{title:'Connect YouTube and Music',body:'Brings your subscriptions, playlists and liked songs to nuTube and Music, with one Google sign-in. You can also do it later on the TV.',yes:'Connect',site:'YouTube'}};
 // This account syncs already, so it isn't asked whether to, only what to do with what is on this TV.
-var FOUND={title:'We Found Your Setup',locked:'Your Nuvio account has a saved setup, and this TV has one of its own. Use the saved setup in its place, or combine both. Either way, this TV stays in sync from now on.',yes:'Use Saved Setup'};
+var FOUND={title:'We Found a Saved Setup',locked:'Your settings, playlists and guides were saved from another device or an earlier install. This TV has its own setup too. Use the saved one in its place, or combine both. If a setting differs, the saved one is used.',yes:'Use the Saved Setup'};
 function account(a){
  if(a.looking){accId=a.id;hold('Syncing Your Setup','Looking for a setup saved with your Nuvio account.');return}
  var t=a.found?FOUND:ACC[a.id],ready=!!(a.link&&a.code),busy=!!a.started&&!ready&&!a.message;accId=a.id;show('account');

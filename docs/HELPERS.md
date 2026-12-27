@@ -343,6 +343,7 @@ to change a line, change the KDoc.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `darkGlassPanel()`: A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on.
   - `skinCard()`: A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge.
   - `skinPanelAround()`: The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size.
   - `drawFocusGlow()`: The glow round a highlighted card, as rings that fade outwards: nothing is blurred.

@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Сохранить настройки Nuvio на всех ваших устройствах?"</string>
     <string name="iptv_setup_sync_save">"Сохранить мои настройки"</string>
     <string name="iptv_setup_sync_not_now">"Не сейчас"</string>
-    <string name="iptv_setup_sync_saved_title">Мы нашли вашу настройку</string>
-    <string name="iptv_setup_sync_saved_body">"У этого устройства тоже есть своя настройка. Выберите, что оставить."</string>
+    <string name="iptv_setup_sync_saved_title">Мы нашли сохранённую настройку</string>
+    <string name="iptv_setup_sync_saved_body">"Ваши настройки, плейлисты и гиды были сохранены с другого устройства или из прежней установки. У этого устройства тоже есть своя настройка. Выберите, что оставить."</string>
     <string name="iptv_setup_sync_combine">"Объединить обе"</string>
     <string name="iptv_setup_sync_use_saved">"Использовать сохранённую настройку"</string>
     <string name="iptv_live_notice_switched_backup">%1$s сейчас не работает. Переключено на %2$s с %3$s.</string>

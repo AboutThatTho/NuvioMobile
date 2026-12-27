@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Zachować ustawienia Live TV na wszystkich urządzeniach?"</string>
     <string name="iptv_setup_sync_save">"Zapisz moje ustawienia"</string>
     <string name="iptv_setup_sync_not_now">"Nie teraz"</string>
-    <string name="iptv_setup_sync_saved_title">Znaleźliśmy Twoje ustawienia</string>
-    <string name="iptv_setup_sync_saved_body">"To urządzenie ma też własne ustawienia. Wybierz, co zachować."</string>
+    <string name="iptv_setup_sync_saved_title">Znaleźliśmy zapisane ustawienia</string>
+    <string name="iptv_setup_sync_saved_body">"Twoje ustawienia, playlisty i przewodniki zapisano z innego urządzenia lub wcześniejszej instalacji. To urządzenie ma też własne ustawienia. Wybierz, co zachować."</string>
     <string name="iptv_setup_sync_combine">"Połącz oba"</string>
     <string name="iptv_setup_sync_use_saved">"Użyj zapisanych ustawień"</string>
     <string name="iptv_live_notice_switched_backup">%1$s teraz nie działa. Przełączono na %2$s z %3$s.</string>

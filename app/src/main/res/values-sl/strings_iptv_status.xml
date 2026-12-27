@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Live TV na vseh vaših napravah?"</string>
     <string name="iptv_setup_sync_save">"Shrani mojo nastavitev"</string>
     <string name="iptv_setup_sync_not_now">"Ne zdaj"</string>
-    <string name="iptv_setup_sync_saved_title">Našli smo vašo nastavitev</string>
-    <string name="iptv_setup_sync_saved_body">"Ta naprava ima tudi svojo nastavitev. Izberite, kaj želite obdržati."</string>
+    <string name="iptv_setup_sync_saved_title">Našli smo shranjeno nastavitev</string>
+    <string name="iptv_setup_sync_saved_body">"Vaše nastavitve, seznami predvajanja in vodniki so bili shranjeni z druge naprave ali prejšnje namestitve. Ta naprava ima tudi svojo nastavitev. Izberite, kaj želite obdržati."</string>
     <string name="iptv_setup_sync_combine">"Združi obe"</string>
     <string name="iptv_setup_sync_use_saved">"Uporabi shranjeno nastavitev"</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutno ne deluje. Preklopljeno na %2$s z %3$s.</string>

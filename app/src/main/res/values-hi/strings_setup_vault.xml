@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">आपके सभी डिवाइस पर Nuvio सेटअप एक जैसा रखता है। सेव होने से पहले यह एन्क्रिप्ट होता है और इसे सिर्फ़ आपका Nuvio खाता खोल सकता है।</string>
-    <string name="setup_sync_use_saved_note">इस डिवाइस पर जो है उसे बदल देता है।</string>
-    <string name="setup_sync_combine_note">दोनों की प्लेलिस्ट और गाइड रखता है।</string>
+    <string name="setup_sync_use_saved_note">सहेजा हुआ सेटअप लाता है और इस डिवाइस पर जो है उसे बदल देता है।</string>
+    <string name="setup_sync_combine_note">दोनों की सेटिंग्स, प्लेलिस्ट, गाइड और पसंदीदा मिलाता है। कोई सेटिंग अलग हो तो सहेजी हुई इस्तेमाल होती है।</string>
     <string name="setup_sync_later_note">यह डिवाइस जैसा है वैसा ही रहता है। आप बाद में सेटिंग्स में सिंक चालू कर सकते हैं।</string>
     <string name="setup_sync_on_note">आपके दूसरे डिवाइसों के लिए सेटिंग्स, पसंदीदा और लॉगिन सहित प्लेलिस्ट सहेजता है।</string>
     <string name="setup_vault_needs_nuvio">पहले Nuvio में साइन इन करें। इसी से आपका सहेजा गया सेटअप मिलता है।</string>

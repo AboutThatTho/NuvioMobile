@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">"Zadržati Nuvio podešavanje na svim vašim uređajima?"</string>
     <string name="iptv_setup_sync_save">"Sačuvaj moje podešavanje"</string>
     <string name="iptv_setup_sync_not_now">"Ne sada"</string>
-    <string name="iptv_setup_sync_saved_title">Pronašli smo vaše podešavanje</string>
-    <string name="iptv_setup_sync_saved_body">"Ovaj uređaj takođe ima svoje podešavanje. Izaberite šta želite da zadržite."</string>
+    <string name="iptv_setup_sync_saved_title">Pronašli smo sačuvano podešavanje</string>
+    <string name="iptv_setup_sync_saved_body">"Vaša podešavanja, plejliste i vodiči sačuvani su sa drugog uređaja ili ranije instalacije. Ovaj uređaj takođe ima svoje podešavanje. Izaberite šta želite da zadržite."</string>
     <string name="iptv_setup_sync_combine">"Kombinuj oba"</string>
     <string name="iptv_setup_sync_use_saved">"Koristi sačuvano podešavanje"</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutno ne radi. Prebačeno na %2$s sa %3$s.</string>

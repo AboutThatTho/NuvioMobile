@@ -49,8 +49,8 @@
     <string name="iptv_setup_sync_keep_question">உங்கள் Nuvio அமைப்பை உங்கள் எல்லா சாதனங்களிலும் வைத்திருக்கவா?</string>
     <string name="iptv_setup_sync_save">என் அமைப்பைச் சேமிக்கவும்</string>
     <string name="iptv_setup_sync_not_now">இப்போது இல்லை</string>
-    <string name="iptv_setup_sync_saved_title">உங்கள் அமைப்பு கிடைத்தது</string>
-    <string name="iptv_setup_sync_saved_body">இந்தச் சாதனத்திற்கும் அதன் சொந்த அமைப்பு உள்ளது. எதை வைத்திருக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="iptv_setup_sync_saved_title">சேமிக்கப்பட்ட அமைப்பு கிடைத்தது</string>
+    <string name="iptv_setup_sync_saved_body">உங்கள் அமைப்புகள், பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகள் வேறு சாதனத்திலிருந்து அல்லது முந்தைய நிறுவலிலிருந்து சேமிக்கப்பட்டன. இந்தச் சாதனத்திற்கும் அதன் சொந்த அமைப்பு உள்ளது. எதை வைத்திருக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_setup_sync_combine">இரண்டையும் இணைக்கவும்</string>
     <string name="iptv_setup_sync_use_saved">சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்தவும்</string>
     <string name="iptv_live_notice_switched_backup">%1$s இப்போது சரியாக வேலை செய்யவில்லை. %3$s-இலிருந்து %2$s-க்கு மாற்றப்பட்டது.</string>
