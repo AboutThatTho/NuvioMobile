@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.mobile.MOBILE_DETAIL_NAME_ROOM
 import com.nuvio.tv.mobile.MobileDetailHero
@@ -330,13 +331,15 @@ fun HeroContentSection(
                         onFocusRestored = { onHeroActionFocused(); onPlayFocusRestored() }
                     )
                 } else Column(modifier = shown) {
+                    val actionScroll = rememberScrollState()
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically,
                         // Discover's rating choices open in the row and can run past the screen's edge.
                         modifier = Modifier
                             .offset(x = -ACTION_ROW_FOCUS_ROOM)
-                            .horizontalScroll(rememberScrollState())
+                            .rowEdgeFade(actionScroll, ACTION_ROW_FOCUS_ROOM)
+                            .horizontalScroll(actionScroll)
                             .padding(horizontal = ACTION_ROW_FOCUS_ROOM)
                     ) {
                         PlayButton(

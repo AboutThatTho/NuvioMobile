@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.discover.ask
 
 import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.solidCardColor
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.pageBackground
@@ -446,9 +447,10 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
             Spacer(Modifier.height(NuvioTheme.spacing.sm))
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val width = if (upright) MOBILE_CARD else (maxWidth - NuvioTheme.spacing.md * (ASK_STARTERS - 1)) / ASK_STARTERS
+                val scroll = rememberScrollState()
                 Row(
                     // clip-check: ok: its cards keep their size when highlighted
-                    modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = ASK_FOCUS_ROOM / 2),
+                    modifier = Modifier.rowEdgeFade(scroll).horizontalScroll(scroll).padding(vertical = ASK_FOCUS_ROOM / 2),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     asked.forEachIndexed { index, item ->

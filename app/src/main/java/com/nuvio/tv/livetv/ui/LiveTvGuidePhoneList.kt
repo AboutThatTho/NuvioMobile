@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -65,6 +66,7 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.mobile.MobileTouchDialog
 import com.nuvio.tv.mobile.mobileTabSwipe
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
@@ -129,11 +131,12 @@ internal fun GuidePhoneTop(
         }
         Spacer(Modifier.height(8.dp))
         val row = rememberLazyListState()
+        val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
         LaunchedEffect(selectedId, shown.size) {
             val at = shown.indexOfFirst { it.id == selectedId }
-            if (at >= 0) row.animateScrollToItem(at)
+            if (at >= 0) row.animateScrollToItem(at, -fade)
         }
-        LazyRow(state = row, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyRow(modifier = Modifier.rowEdgeFade(row), state = row, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item(key = "all_groups") {
                 Box(
                     Modifier.size(width = 44.dp, height = 40.dp).clip(RoundedCornerShape(50)).background(guideSurface())

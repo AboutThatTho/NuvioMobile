@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -180,7 +181,7 @@ fun TrailerSection(
     ) {
         LazyRow(
             state = listState,
-            modifier = Modifier
+            modifier = Modifier.pageRowFade(listState)
                 .fillMaxWidth()
                 .then(if (sectionFocusRequester != null) Modifier.focusRequester(sectionFocusRequester) else Modifier)
                 .focusRestorer {

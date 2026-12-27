@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The Pinned line, between the tabs and the cards: channels pinned from their page, playlists from their card's menu. */
@@ -32,8 +34,10 @@ internal fun NuTubePinnedLine(
     onOpenChannel: (NuTubePinnedChannels.Pin) -> Unit,
     onOpenPlaylist: (id: String, title: String) -> Unit
 ) {
+    val row = rememberLazyListState()
     LazyRow(
-        Modifier.padding(bottom = HEADER_GAP),
+        Modifier.rowEdgeFade(row).padding(bottom = HEADER_GAP),
+        state = row,
         contentPadding = PaddingValues(horizontal = CARD_EDGE),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         verticalAlignment = Alignment.CenterVertically

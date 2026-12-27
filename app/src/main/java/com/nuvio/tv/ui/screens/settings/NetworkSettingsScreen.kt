@@ -412,7 +412,7 @@ fun AdvancedSettingsContent(
     Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
         state = networkListState,
-        modifier = Modifier.fillMaxSize().settingsArrowRoom(networkListState),
+        modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item(key = "header") {

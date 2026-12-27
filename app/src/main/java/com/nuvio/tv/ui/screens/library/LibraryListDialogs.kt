@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.library
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.skinPanel
@@ -314,7 +316,8 @@ internal fun ListEditorDialog(
             color = NuvioTheme.extendedColors.textSecondary
         )
 
-        LazyRow(contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        val privacyRow = rememberLazyListState()
+        LazyRow(modifier = Modifier.rowEdgeFade(privacyRow), state = privacyRow, contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(capabilities.privacyOptions, key = { it.name }) { privacy ->
                 val selected = privacy == state.privacy
                 NuvioActionButton(

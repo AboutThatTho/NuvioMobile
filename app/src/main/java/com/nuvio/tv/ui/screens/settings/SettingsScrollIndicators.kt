@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.LazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.scrollArrowRoom
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -28,15 +30,11 @@ private const val INDICATOR_FADE_MS = 150
 private val IndicatorIconSize = NuvioTheme.spacing.xxl
 private val IndicatorEdgeInset = NuvioTheme.spacing.xxs
 
-/** For the list under [SettingsVerticalScrollIndicators]: keeps its rows out from under the arrows. */
-internal fun Modifier.settingsArrowRoom(state: ScrollableState): Modifier =
-    scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset)
-
-/** The same for the row under [SettingsHorizontalScrollIndicators], which has no arrows on the phone. */
+/** For the row under [SettingsHorizontalScrollIndicators]: it fades out before its arrows, or at its edges on the phone, which has none. */
 @Composable
-internal fun Modifier.settingsRowArrowRoom(state: ScrollableState): Modifier =
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) this
-    else scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset, vertical = false)
+internal fun Modifier.settingsRowArrowRoom(state: LazyListState): Modifier =
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) rowEdgeFade(state)
+    else scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset)
 
 @Composable
 internal fun BoxScope.SettingsVerticalScrollIndicators(

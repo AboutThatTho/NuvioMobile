@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -130,8 +132,10 @@ internal fun LayoutHomeLayoutSection(
                 color = NuvioTheme.colors.TextTertiary
             )
             val firstHeroCatalogFocusRequester = remember { FocusRequester() }
+            val catalogRow = rememberLazyListState()
             LazyRow(
-                modifier = Modifier.settingsOptionRow(firstHeroCatalogFocusRequester),
+                modifier = Modifier.rowEdgeFade(catalogRow).settingsOptionRow(firstHeroCatalogFocusRequester),
+                state = catalogRow,
                 contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {

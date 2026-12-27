@@ -78,7 +78,6 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.mui.MuiStillScroll
-import com.nuvio.tv.livetv.mui.muiEdgeFade
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -91,6 +90,7 @@ import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
@@ -659,10 +659,7 @@ internal fun DiscoverTopRow(
         if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { NuvioTabRow(Modifier.padding(start = FOCUS_ROOM)) { tabs() } }
         else Row(modifier.then(exits).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val scroll = rememberScrollState()
-            Box(
-                Modifier.weight(1f)
-                    .muiEdgeFade(start = if (scroll.canScrollBackward) FOCUS_ROOM else 0.dp, end = if (scroll.canScrollForward) FOCUS_ROOM else 0.dp)
-            ) { MuiStillScroll { NuvioTabRow(Modifier.horizontalScroll(scroll).padding(horizontal = FOCUS_ROOM), compact = true) { tabs() } } }
+            Box(Modifier.weight(1f).rowEdgeFade(scroll, FOCUS_ROOM)) { MuiStillScroll { NuvioTabRow(Modifier.horizontalScroll(scroll).padding(horizontal = FOCUS_ROOM), compact = true) { tabs() } } }
             icons()
         }
     }

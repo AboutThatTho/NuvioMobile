@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -51,7 +52,6 @@ import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
@@ -102,7 +102,7 @@ fun TmdbSourcePickerContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = tmdbPickerListState,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(tmdbPickerListState),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = NuvioTheme.spacing.xxxl,
                 start = NuvioTheme.spacing.xxxl,
@@ -138,7 +138,7 @@ fun TmdbSourcePickerContent(
             item(key = "tmdb_modes") {
                 LazyRow(
                     state = modeRowState,
-                    modifier = Modifier
+                    modifier = Modifier.rowEdgeFade(modeRowState)
                         .fillMaxWidth()
                         .focusEntryTarget(modeFocusRequesters[lastFocusedMode] ?: FocusRequester.Default),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -776,10 +776,12 @@ private fun TmdbQuickChips(
     val firstChipFocusRequester = remember { FocusRequester() }
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextSecondary)
+        val chipRow = rememberLazyListState()
         LazyRow(
-            modifier = Modifier
+            modifier = Modifier.rowEdgeFade(chipRow)
                 .fillMaxWidth()
                 .focusEntryTarget(firstChipFocusRequester),
+            state = chipRow,
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
             contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
         ) {

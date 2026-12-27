@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Other videos for the row under a nuTube video's buttons, and what picking one does. */
@@ -74,8 +76,10 @@ internal fun NuTubePlayerRow(source: NuTubePlayerRowSource, firstCard: FocusRequ
             .height(height).clipToBounds()
             .onFocusChanged { open = it.hasFocus }
     ) {
+        val cards = rememberLazyListState()
         LazyRow(
-            Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true),
+            Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true).rowEdgeFade(cards),
+            state = cards,
             contentPadding = PaddingValues(horizontal = ROOM, vertical = ROOM),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {

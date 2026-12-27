@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -816,8 +818,10 @@ private fun StreamRegexDialog(
                 )
 
                 val firstPresetFocusRequester = remember { FocusRequester() }
+                val presetRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier.settingsOptionRow(firstPresetFocusRequester),
+                    modifier = Modifier.rowEdgeFade(presetRow).settingsOptionRow(firstPresetFocusRequester),
+                    state = presetRow,
                     contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {

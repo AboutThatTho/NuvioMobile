@@ -6,6 +6,7 @@ import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -609,7 +610,7 @@ internal fun MultiviewChannelPicker(
                             if (at > 0) chipState.scrollToItem((at - 1).coerceAtLeast(0))
                         }
                         LazyRow(
-                            Modifier.fillMaxWidth()
+                            Modifier.rowEdgeFade(chipState).fillMaxWidth()
                                 .onPreviewKeyEvent { event ->
                                     when (event.key) {
                                         Key.DirectionDown -> {

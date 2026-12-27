@@ -109,7 +109,6 @@ private fun ContentDiscoveryHub(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .settingsArrowRoom(hubScrollState)
                 .verticalScroll(hubScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {

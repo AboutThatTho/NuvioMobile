@@ -85,7 +85,7 @@ fun DebugSettingsContent(
         Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = debugListState,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(debugListState),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {

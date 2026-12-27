@@ -8,7 +8,6 @@ import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.semantics.selected
 import com.nuvio.tv.ui.components.NuvioTile
-import com.nuvio.tv.youtube.tabStripEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -270,7 +269,7 @@ internal fun DiscoverTabs(
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole) DiscoverNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
         LazyRow(
             state = list,
-            modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
+            modifier = Modifier.fillMaxWidth().rowEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
             contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = room, bottom = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {

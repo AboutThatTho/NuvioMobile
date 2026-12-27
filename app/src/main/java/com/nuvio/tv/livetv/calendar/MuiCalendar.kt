@@ -3,6 +3,7 @@
 package com.nuvio.tv.livetv.calendar
 
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.dateRange
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.unit.LayoutDirection
@@ -647,7 +648,7 @@ internal fun MuiAgenda(
                         MuiText(rail.label, size = 16, strong = true, modifier = Modifier.padding(start = 2.dp))
                         MuiRowScroll(MuiGlowRoom) {
                             LazyRow(
-                                Modifier.fillMaxWidth().muiGlowRoom().keepFocusIn(right = true),
+                                Modifier.fillMaxWidth().muiGlowRoom().rowEdgeFade(rowStates[r], MuiGlowRoom, end = false).keepFocusIn(right = true),
                                 state = rowStates[r],
                                 contentPadding = muiGlowPadding(end = 40.dp),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),

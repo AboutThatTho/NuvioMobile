@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -72,7 +74,10 @@ internal fun SearchResultsRow(
                 modifier = Modifier.spokenHeading()
             )
         }
+        val row = rememberLazyListState()
         LazyRow(
+            modifier = Modifier.pageRowFade(row),
+            state = row,
             contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
             content = content

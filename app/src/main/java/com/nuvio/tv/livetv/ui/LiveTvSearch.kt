@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
@@ -32,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import com.nuvio.tv.ui.components.pageRowFade
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -336,7 +338,10 @@ fun LiveTvSearchRow(
             )
         }
         if (view == "posters") {
+            val row = rememberLazyListState()
             LazyRow(
+                modifier = Modifier.pageRowFade(row),
+                state = row,
                 contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
             ) {

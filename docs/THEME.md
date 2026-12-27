@@ -204,6 +204,9 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
   the top and bottom of a list whose rows grow. To keep the first button in line with the page, take the room off the page's own margin.
 - **A row longer than the screen** also scrolls its buttons well inside its edges, not just up to them:
   `CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec)`.
+- **Where a row runs past an edge** it fades out there: `Modifier.rowEdgeFade(state)`, before the row's `horizontalScroll` or on the
+  `LazyRow`; `pageRowFade(state)` for cards that run to the edge of the screen. Up and down, Settings does as Nuvio: arrows
+  (`SettingsVerticalScrollIndicators`), no fade. A highlight the code moves rests out of the fade (`clearOfFades`).
 - **Buttons side by side:** the lift is `nuvioLift(width)`: the theme's, 10% in ours, but at most 5 dp a side, so a long name can't reach the
   button beside it. `NuvioTab`, `NuvioActionButton` and `MuiPill` do this themselves; a hand-made one uses it too, never a plain 1.1. Leave at
   least `NuvioTheme.spacing.sm` between them (`Arrangement.spacedBy`), also when the ones at rest have no background.

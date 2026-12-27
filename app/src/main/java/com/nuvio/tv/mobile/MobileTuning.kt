@@ -1,6 +1,5 @@
 package com.nuvio.tv.mobile
 
-import com.nuvio.tv.youtube.tabStripEdgeFade
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -21,6 +20,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.spokenButton
 
 /** Home on a phone: the side margin (the TV's is wide for the overscan and the side menu). */
@@ -54,18 +54,21 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
     }
 }
 
-/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). [fade]: it fades out at an end there is more beyond. */
+/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). It fades out at an end there is more beyond. */
 @Composable
-fun Modifier.mobileScrollX(fade: Boolean = false): Modifier {
+fun Modifier.mobileScrollX(): Modifier {
     if (!rememberIsMobileView()) return this
     val scroll = rememberScrollState()
-    return (if (fade) tabStripEdgeFade(scroll) else this).horizontalScroll(scroll) // clip-check: ok: upright phones only, where a tapped button keeps its size
+    return rowEdgeFade(scroll).horizontalScroll(scroll) // clip-check: ok: upright phones only, where a tapped button keeps its size
 }
 
 /** [mobileScrollX] for a phone held either way: a player's row of buttons is wider than the phone sideways too. */
 @Composable
-fun Modifier.mobileRowScroll(): Modifier =
-    if (rememberIsPhoneDevice()) horizontalScroll(rememberScrollState()) else this
+fun Modifier.mobileRowScroll(): Modifier {
+    if (!rememberIsPhoneDevice()) return this
+    val scroll = rememberScrollState()
+    return rowEdgeFade(scroll).horizontalScroll(scroll) // clip-check: ok: phones only, where a tapped button keeps its size
+}
 
 /**
  * Touch seeking for the player's progress bar (mobile view only): a tap jumps to that point, a drag scrubs.

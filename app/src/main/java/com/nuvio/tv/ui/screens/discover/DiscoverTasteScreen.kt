@@ -88,7 +88,6 @@ import com.nuvio.tv.ui.discover.DiscoverRateChip
 import com.nuvio.tv.ui.discover.DiscoverRatingIcon
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.youtube.tabStripEdgeFade
 import java.util.Locale
 
 private val POSTER_TALLEST = 210.dp
@@ -264,7 +263,7 @@ private fun DiscoverShapingTabs(
         Box(Modifier.padding(DiscoverRowRoom).padding(top = NuvioTheme.spacing.md)) { heading() }
         val scroll = rememberScrollState()
         // clip-check: ok: its tabs keep their size when highlighted (lift = false)
-        Row(Modifier.fillMaxWidth().tabStripEdgeFade(scroll).horizontalScroll(scroll).padding(DiscoverRowRoom), horizontalArrangement = gap) {
+        Row(Modifier.fillMaxWidth().rowEdgeFade(scroll, DiscoverEndRoom).horizontalScroll(scroll).padding(DiscoverRowRoom), horizontalArrangement = gap) {
             tabs()
             tidy()
         }
@@ -274,9 +273,10 @@ private fun DiscoverShapingTabs(
         verticalAlignment = Alignment.CenterVertically
     ) {
         heading()
+        val scroll = rememberScrollState()
         // Long names scroll here before they run off the page.
         // clip-check: ok: its tabs keep their size when highlighted (lift = false)
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = gap) { tabs() }
+        Row(Modifier.weight(1f).rowEdgeFade(scroll).horizontalScroll(scroll), horizontalArrangement = gap) { tabs() }
     }
 }
 

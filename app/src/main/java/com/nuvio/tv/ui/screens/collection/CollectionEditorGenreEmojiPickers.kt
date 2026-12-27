@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.collection
 
 import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -42,7 +43,6 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
@@ -113,7 +113,7 @@ fun GenrePickerContent(
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxxl),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
@@ -297,7 +297,7 @@ fun EmojiPickerContent(
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = columnState,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(columnState),
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.xxxl),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
@@ -314,7 +314,7 @@ fun EmojiPickerContent(
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
                         LazyRow(
                             state = rowState,
-                            modifier = Modifier.trapHorizontalFocus(),
+                            modifier = Modifier.rowEdgeFade(rowState).trapHorizontalFocus(),
                             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                             contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs)
                         ) {

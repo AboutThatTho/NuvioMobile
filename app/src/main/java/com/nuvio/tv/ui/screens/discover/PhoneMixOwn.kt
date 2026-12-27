@@ -42,7 +42,7 @@ import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.youtube.tabStripEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 
 /**
  * Create Your Own Channel on an upright phone: one row for each choice, showing what is chosen and opening the rest as a
@@ -74,7 +74,7 @@ internal fun PhoneMixOwn(
         LaunchedEffect(picks.map { it.key }) { strip.scrollToItem(0) }
         LazyRow(
             state = strip,
-            modifier = Modifier.padding(top = NuvioTheme.spacing.md).height(POSTER_HEIGHT).tabStripEdgeFade(strip),
+            modifier = Modifier.padding(top = NuvioTheme.spacing.md).height(POSTER_HEIGHT).rowEdgeFade(strip),
             contentPadding = PaddingValues(horizontal = discoverEdge()),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         ) {

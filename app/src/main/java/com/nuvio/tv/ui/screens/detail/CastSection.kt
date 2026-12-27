@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.components.nuvioCardGlow
 import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -240,7 +241,7 @@ fun CastSection(
         }
 
         LazyRow(
-            modifier = Modifier
+            modifier = Modifier.pageRowFade(listState)
                 .fillMaxWidth()
                 .then(if (sectionFocusRequester != null) Modifier.focusRequester(sectionFocusRequester) else Modifier)
                 .onFocusChanged { state ->

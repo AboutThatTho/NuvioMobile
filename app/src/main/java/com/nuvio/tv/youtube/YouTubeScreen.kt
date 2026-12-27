@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.mobile.MobileNuTubeYou
@@ -389,7 +390,7 @@ fun YouTubeScreen(
                                     .weight(1f)
                                     // The whole line's height: the fade draws on its own layer, which cuts off a focused tab's lift.
                                     .fillMaxHeight()
-                                    .tabStripEdgeFade(tabScrollState)
+                                    .rowEdgeFade(tabScrollState, if (upright) CHIP_FOCUS_GAP else com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM)
                                     .horizontalScroll(tabScrollState)
                                     // Left and Right go through the tabs, also those scrolled out of sight, before leaving the strip.
                                     .focusGroup()

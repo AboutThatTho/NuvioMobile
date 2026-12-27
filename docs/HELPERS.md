@@ -301,11 +301,13 @@ to change a line, change the KDoc.
   - `RewatchPromptOverlay()`: The rewatch question, drawn above whatever is on screen.
 - `ScrollEdgeFade.kt`
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
-  - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
+  - `rowEdgeFade()`: The same for a row that is not lazy: put it before the row's `horizontalScroll`.
+  - `pageRowFade()`: [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do.
   - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].
   - `listTopFade()`: The same fade for a grid.
   - `listEdgeFade()`: The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
+  - `clearOfFades()`: The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SelectedTabFocus.kt`

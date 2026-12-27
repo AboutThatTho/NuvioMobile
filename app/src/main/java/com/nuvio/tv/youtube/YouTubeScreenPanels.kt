@@ -1,7 +1,9 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.openLinkLabel
 import com.nuvio.tv.ui.components.openLink
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -94,7 +96,10 @@ internal fun SuggestionRow(
             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
             modifier = Modifier.padding(start = CARD_EDGE)
         )
+        val wordRow = rememberLazyListState()
         androidx.compose.foundation.lazy.LazyRow(
+            modifier = Modifier.rowEdgeFade(wordRow),
+            state = wordRow,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = CARD_EDGE),
             horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
         ) {

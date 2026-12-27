@@ -76,7 +76,7 @@ internal fun MediaServerSettingsContent(
             Box(modifier = Modifier.fillMaxSize()) {
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
+                    modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {

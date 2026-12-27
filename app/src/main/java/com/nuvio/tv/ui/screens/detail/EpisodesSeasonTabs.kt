@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.components.nuvioCardGlow
 import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinTabInk
@@ -202,7 +203,7 @@ fun SeasonTabs(
 
     CompositionLocalProvider(LocalBringIntoViewSpec provides seasonBringIntoViewSpec) {
         LazyRow(
-            modifier = Modifier
+            modifier = Modifier.rowEdgeFade(lazyListState, NuvioTheme.spacing.xxxl)
                 .fillMaxWidth()
                 .onFocusChanged { seasonRowHasFocus = it.hasFocus }
                 .onPreviewKeyEvent { event ->

@@ -6,7 +6,7 @@ import com.nuvio.tv.ui.util.SafePinning
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
 import com.nuvio.tv.ui.components.ROW_FADE
-import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.pageRowFade
 import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -608,7 +608,7 @@ internal fun ModernRowSection(
                 modifier = Modifier
                     .recompositionHighlighter()
                     .centredUnderHero(rowListState)
-                    .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier else Modifier.rowEdgeFade(rowListState, rowStartPadding)) // A phone's rows run off the screen, as phone apps' do
+                    .pageRowFade(rowListState, rowStartPadding)
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusProperties {

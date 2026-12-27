@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 import kotlinx.coroutines.Dispatchers
@@ -30,8 +32,10 @@ internal val LIBRARY_LISTS = listOf(YtYours.HISTORY, YtYours.PLAYLISTS, YtYours.
 
 @Composable
 internal fun NuTubeLibraryLine(first: FocusRequester, up: FocusRequester, down: FocusRequester?, onDownloads: () -> Unit, onOpen: (YtYours) -> Unit) {
+    val row = rememberLazyListState()
     LazyRow(
-        Modifier.padding(bottom = HEADER_GAP),
+        Modifier.rowEdgeFade(row).padding(bottom = HEADER_GAP),
+        state = row,
         contentPadding = PaddingValues(horizontal = CARD_EDGE),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {

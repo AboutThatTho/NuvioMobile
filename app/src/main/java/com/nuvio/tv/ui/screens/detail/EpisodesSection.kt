@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.util.RtlKeyUtils
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.view.KeyEvent as AndroidKeyEvent
@@ -193,7 +194,7 @@ fun EpisodesRow(
 
     val endKey = RtlKeyUtils.endDpadKey(isRtlLayout())
     LazyRow(
-        modifier = Modifier
+        modifier = Modifier.pageRowFade(lazyListState)
             .fillMaxWidth()
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent

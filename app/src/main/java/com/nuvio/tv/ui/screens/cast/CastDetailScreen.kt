@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.cast
 
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -704,7 +705,7 @@ private fun FilmographyRow(
     }
 
     LazyRow(
-        modifier = Modifier
+        modifier = Modifier.pageRowFade(lazyListState)
             .fillMaxWidth()
             .focusRestorer { if (restorePending) restoreFocusRequester else firstItemFocusRequester },
         state = lazyListState,

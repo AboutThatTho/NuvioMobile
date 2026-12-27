@@ -7,6 +7,7 @@ import com.nuvio.tv.ui.components.outsideOutline
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import androidx.compose.ui.graphics.compositeOver
 import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.drawFocusGlow
 import androidx.compose.ui.graphics.drawscope.translate
@@ -934,14 +935,15 @@ internal fun MuiSubTab(
  * little outside its place, so the first tab's lift isn't cut and it still lines up with the page.
  */
 @Composable
-internal fun Modifier.muiTabStrip(): Modifier = this
+internal fun Modifier.muiTabStrip(scroll: androidx.compose.foundation.ScrollState = rememberScrollState()): Modifier = this
     .layout { measurable, constraints ->
         val room = 8.dp.roundToPx()
         val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + room))
         val width = (placeable.width - room).coerceIn(constraints.minWidth, constraints.maxWidth)
         layout(width, placeable.height) { placeable.placeRelative(-room, 0) }
     }
-    .horizontalScroll(rememberScrollState())
+    .rowEdgeFade(scroll, 8.dp)
+    .horizontalScroll(scroll)
     .padding(horizontal = 8.dp)
 
 /** A rounded button or tab, drawn as Nuvio's, with an optional icon. */

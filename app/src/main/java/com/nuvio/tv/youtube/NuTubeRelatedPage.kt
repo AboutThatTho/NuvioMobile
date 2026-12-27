@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -38,6 +39,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
@@ -76,8 +78,10 @@ internal fun NuTubeRelatedPage(source: NuTubePlayerRowSource, keepControls: () -
                             style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = SIDE)
                         )
+                        val cards = rememberLazyListState()
                         LazyRow(
-                            Modifier.fillMaxWidth().focusRestorer(if (index == 0) first else rowStart),
+                            Modifier.rowEdgeFade(cards).fillMaxWidth().focusRestorer(if (index == 0) first else rowStart),
+                            state = cards,
                             contentPadding = PaddingValues(horizontal = SIDE, vertical = NuvioTheme.spacing.md),
                             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                         ) {

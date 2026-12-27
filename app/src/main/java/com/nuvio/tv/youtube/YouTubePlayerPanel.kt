@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -473,7 +474,8 @@ private fun RecommendationsContent(
                     Text(stringResource(R.string.nutube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
                 item(key = "chapters") {
-                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val chapterRow = rememberLazyListState()
+                    LazyRow(modifier = Modifier.rowEdgeFade(chapterRow), state = chapterRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(chapters.size) { index ->
                             val (chapterTitle, startMs) = chapters[index]
                             RecommendationCard(
@@ -494,7 +496,8 @@ private fun RecommendationsContent(
             if (queued.isNotEmpty()) {
                 item(key = "queueTitle") { Text(stringResource(R.string.iptv_od_queue), style = MaterialTheme.typography.titleSmall, color = TextMain) }
                 item(key = "queue") {
-                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val queueRow = rememberLazyListState()
+                    LazyRow(modifier = Modifier.rowEdgeFade(queueRow), state = queueRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(queued.size, key = { queued[it].videoId.orEmpty() }) { index ->
                             val item = queued[index]
                             RecommendationCard(
@@ -514,7 +517,8 @@ private fun RecommendationsContent(
                 item { Text(stringResource(R.string.nutube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
                 item(key = "related") {
-                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val relatedRow = rememberLazyListState()
+                    LazyRow(modifier = Modifier.rowEdgeFade(relatedRow), state = relatedRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(related.size) { index ->
                             val item = related[index]
                             val focusRequester = if (chapters.isEmpty() && index == 0) firstItemFocusRequester else null

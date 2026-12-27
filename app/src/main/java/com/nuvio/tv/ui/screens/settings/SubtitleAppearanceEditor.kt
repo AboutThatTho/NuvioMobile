@@ -39,6 +39,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.SUBTITLE_BASE_TEXT_SP
 import com.nuvio.tv.ui.screens.player.StyledSubtitleText
@@ -125,7 +126,6 @@ private fun SubtitleAppearanceControls(
     Box(modifier = modifier) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.settingsArrowRoom(listState),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)
         ) {
@@ -319,10 +319,12 @@ private fun SubtitleColorSwatchRow(
             color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.padding(horizontal = SettingsRowContentInset)
         )
+        val swatchRow = rememberLazyListState()
         LazyRow(
-            modifier = Modifier
+            modifier = Modifier.rowEdgeFade(swatchRow)
                 .fillMaxWidth()
                 .focusRestorer(firstSwatchFocusRequester),
+            state = swatchRow,
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             contentPadding = PaddingValues(horizontal = SettingsRowContentInset, vertical = NuvioTheme.spacing.sm)
         ) {

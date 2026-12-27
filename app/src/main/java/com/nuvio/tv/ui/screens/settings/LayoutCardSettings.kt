@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -603,8 +605,10 @@ private fun ModernTrailerPlaybackTargetRow(
         color = NuvioTheme.colors.TextTertiary
     )
     val firstTrailerTargetFocusRequester = remember { FocusRequester() }
+    val targetRow = rememberLazyListState()
     LazyRow(
-        modifier = Modifier.settingsOptionRow(firstTrailerTargetFocusRequester),
+        modifier = Modifier.rowEdgeFade(targetRow).settingsOptionRow(firstTrailerTargetFocusRequester),
+        state = targetRow,
         contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
@@ -870,8 +874,10 @@ internal fun OptionRow(
     )
 
     val firstOptionFocusRequester = remember { FocusRequester() }
+    val optionRow = rememberLazyListState()
     LazyRow(
-        modifier = Modifier.settingsOptionRow(firstOptionFocusRequester),
+        modifier = Modifier.rowEdgeFade(optionRow).settingsOptionRow(firstOptionFocusRequester),
+        state = optionRow,
         contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {

@@ -386,7 +386,7 @@ private fun SupportersTabContent(
                     state = supportersListState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(14.dp).settingsArrowRoom(supportersListState)
+                        .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -457,7 +457,7 @@ private fun SponsorsTabContent(
                     state = sponsorsListState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(14.dp).settingsArrowRoom(sponsorsListState)
+                        .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -528,7 +528,7 @@ private fun ContributorsTabContent(
                     state = contributorsListState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(14.dp).settingsArrowRoom(contributorsListState)
+                        .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)

@@ -370,8 +370,10 @@ private fun TableView(
             }
         }
         if (table.hasDivisions) {
+            val viewRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().padding(top = SportsSpace.RowGap).keepFocusWhileHeld(vertical = false),
+                Modifier.rowEdgeFade(viewRow).fillMaxWidth().padding(top = SportsSpace.RowGap).keepFocusWhileHeld(vertical = false),
+                state = viewRow,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)
             ) {

@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinRestFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -275,7 +277,10 @@ private fun PauseMetadataView(
 
                 // Scrolls each name well inside the row: brought only to its edge, it would lose its lift there.
                 CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
+                    val castRow = rememberLazyListState()
                     LazyRow(
+                        modifier = Modifier.rowEdgeFade(castRow),
+                        state = castRow,
                         contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                         content = {

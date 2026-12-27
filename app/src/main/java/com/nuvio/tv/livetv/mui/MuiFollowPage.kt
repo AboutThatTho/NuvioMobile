@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileScrollX
@@ -253,8 +254,10 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
     val pillReq = remember(sport) { FocusRequester() }
     Column(Modifier.fillMaxSize()) {
         // ---- the leagues across the top (a league is shown as soon as it's highlighted)
+        val leagueRow = rememberLazyListState()
         LazyRow(
-            Modifier.fillMaxWidth().muiEdgeFade(start = 0.dp, end = 48.dp).focusProperties { enter = { pillReq } }.focusGroup(),
+            Modifier.rowEdgeFade(leagueRow).fillMaxWidth().focusProperties { enter = { pillReq } }.focusGroup(),
+            state = leagueRow,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
             contentPadding = PaddingValues(start = 4.dp, end = 60.dp, top = 6.dp, bottom = 6.dp),
         ) {

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.PageSettingsPanel
 import com.nuvio.tv.ui.screens.settings.PanelSwitch
@@ -183,10 +184,11 @@ internal fun MuiSearchTabs(
         horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val tabScroll = rememberScrollState()
         if (upright) tabs()
         // On a TV the gear keeps its place; names too long for the row (another language, a very large font) slide.
         else Row(
-            Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(horizontal = NUVIO_TAB_LIFT_ROOM),
+            Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(horizontal = NUVIO_TAB_LIFT_ROOM),
             horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
             verticalAlignment = Alignment.CenterVertically,
         ) { tabs() }

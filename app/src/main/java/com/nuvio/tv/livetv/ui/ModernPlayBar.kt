@@ -1,7 +1,10 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.clearOfFades
+import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioButtonLook
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.solidCardColor
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.background
@@ -552,17 +555,13 @@ private fun ModernRowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pil
     val colors = NuvioTheme.colors
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     val sel = lists.indexOf(selected).coerceAtLeast(0)
-    androidx.compose.runtime.LaunchedEffect(sel) {
-        val info = state.layoutInfo
-        if (info.visibleItemsInfo.none { it.index == sel && it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }) {
-            state.animateScrollToItem(sel)
-        }
-    }
+    val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
+    androidx.compose.runtime.LaunchedEffect(sel) { if (sel !in state.clearOfFades(fade)) state.animateScrollToItem(sel, -fade) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         LiveText(stringResource(R.string.mpb_quick_channels).uppercase(), size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary)
         Spacer(Modifier.width(10.dp))
         androidx.compose.foundation.lazy.LazyRow(
-            state = state, modifier = Modifier.weight(1f),
+            state = state, modifier = Modifier.rowEdgeFade(state).weight(1f),
             horizontalArrangement = Arrangement.spacedBy(6.dp), userScrollEnabled = onPick != null,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 2.dp, horizontal = 2.dp),
         ) {
@@ -607,14 +606,14 @@ private fun QuickTile(focused: Boolean, playing: Boolean, width: Dp, onTap: (() 
 @Composable
 private fun quickRowState(focus: Int?, size: Int): androidx.compose.foundation.lazy.LazyListState {
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
+    val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
     androidx.compose.runtime.LaunchedEffect(focus, size) {
         val f = focus ?: return@LaunchedEffect
-        val info = state.layoutInfo
-        val fully = info.visibleItemsInfo.filter { it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }
+        val clear = state.clearOfFades(fade)
         when {
-            fully.isEmpty() -> state.scrollToItem(f)
-            f < fully.first().index -> state.animateScrollToItem(f)
-            f > fully.last().index -> state.animateScrollToItem((f - (fully.size - 1)).coerceAtLeast(0))
+            clear.isEmpty() -> state.scrollToItem(f, -fade)
+            f < clear.first() -> state.animateScrollToItem(f, -fade)
+            f > clear.last() -> state.animateScrollToItem((f - (clear.size - 1)).coerceAtLeast(0), -fade)
         }
     }
     return state
@@ -626,6 +625,7 @@ private fun ModernRecentRow(recent: List<PanelRecent>, focus: Int?, showClear: B
     val colors = NuvioTheme.colors
     val state = quickRowState(focus, recent.size)
     androidx.compose.foundation.lazy.LazyRow(
+        modifier = Modifier.rowEdgeFade(state),
         state = state, horizontalArrangement = Arrangement.spacedBy(9.dp), userScrollEnabled = onTile != null,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 2.dp, horizontal = 2.dp),
     ) {
@@ -678,6 +678,7 @@ private fun ModernGamesRow(games: List<PanelGame>, focus: Int?, hideScores: Bool
     val colors = NuvioTheme.colors
     val state = quickRowState(focus, games.size)
     androidx.compose.foundation.lazy.LazyRow(
+        modifier = Modifier.rowEdgeFade(state),
         state = state, horizontalArrangement = Arrangement.spacedBy(9.dp), userScrollEnabled = onTile != null,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 2.dp, horizontal = 2.dp),
     ) {

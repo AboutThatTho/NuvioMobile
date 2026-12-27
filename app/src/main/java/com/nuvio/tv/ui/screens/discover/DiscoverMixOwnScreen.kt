@@ -73,7 +73,7 @@ import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.youtube.tabStripEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -336,7 +336,7 @@ fun DiscoverMixOwnScreen(
             LazyRow(
                 state = strip,
                 // On a TV the posters take the height the choices leave, so they are always whole.
-                modifier = (if (scrolls) Modifier.height(POSTER_HEIGHT) else Modifier.weight(1f)).tabStripEdgeFade(strip),
+                modifier = (if (scrolls) Modifier.height(POSTER_HEIGHT) else Modifier.weight(1f)).rowEdgeFade(strip),
                 contentPadding = DiscoverRowRoom,
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 userScrollEnabled = !com.nuvio.tv.mobile.keyHintsShown

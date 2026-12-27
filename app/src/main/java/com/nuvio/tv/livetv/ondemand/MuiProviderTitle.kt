@@ -2,7 +2,9 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
@@ -162,13 +164,15 @@ internal fun MuiProviderTitle(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             if (seasons.isNotEmpty()) {
-                                LazyRow(contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                val seasonRow = rememberLazyListState()
+                                LazyRow(modifier = Modifier.rowEdgeFade(seasonRow), state = seasonRow, contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     items(seasons) { s ->
                                         com.nuvio.tv.livetv.mui.MuiSubTab(text = stringResource(R.string.iptv_od_season, s), selected = s == current, onClick = { season = s })
                                     }
                                 }
                                 val list = episodes.filter { it.season == current }
-                                LazyRow(Modifier.keepFocusIn(right = true), contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                val episodeRow = rememberLazyListState()
+                                LazyRow(Modifier.rowEdgeFade(episodeRow).keepFocusIn(right = true), state = episodeRow, contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                                     items(list, key = { it.id }) { ep ->
                                         MuiFocusBox( // theme-check: ok: an episode's card, with its text
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),

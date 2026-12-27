@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
@@ -732,7 +733,7 @@ private fun EpisodesSeasonTabs(
 
     LazyRow(
         state = seasonTabsListState,
-        modifier = Modifier
+        modifier = Modifier.rowEdgeFade(seasonTabsListState)
             .fillMaxWidth()
             .focusRestorer(selectedTabFocusRequester),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),

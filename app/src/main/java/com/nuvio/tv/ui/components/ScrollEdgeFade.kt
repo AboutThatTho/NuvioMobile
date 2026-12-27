@@ -1,9 +1,9 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -14,15 +14,20 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.roundToInt
 
 /** How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it. */
 internal val ROW_FADE = 48.dp
+
+/** How much of a card is past the edge by the time the fade is whole. */
+private val ROW_FADE_IN = 4.dp
 private val LIST_TOP_FADE = 28.dp
 
 /** As tall as a line of large text, so none is seen half. */
@@ -49,8 +54,26 @@ fun Modifier.rowEdgeFade(state: LazyListState, startPadding: Dp = ROW_FADE + HIG
     end = if (end) ROW_FADE else 0.dp,
     vertical = false,
     before = state::distanceToStart,
-    after = state::distanceToEnd
+    after = state::distanceToEnd,
+    beforeRoom = { state.layoutInfo.beforeContentPadding.toFloat() },
+    afterRoom = { state.layoutInfo.afterContentPadding.toFloat() },
+    over = ROW_FADE_IN
 )
+
+/** The same for a row that is not lazy: put it before the row's `horizontalScroll`. [room]: the padding inside the scroll, at each end. */
+fun Modifier.rowEdgeFade(state: ScrollState, room: Dp = 0.dp): Modifier = edgeFade(
+    ROW_FADE, ROW_FADE, vertical = false,
+    before = { state.value.toFloat() },
+    after = { (state.maxValue - state.value).toFloat() },
+    beforeRoom = { room.toPx() },
+    afterRoom = { room.toPx() },
+    over = ROW_FADE_IN
+)
+
+/** [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do. */
+@Composable
+fun Modifier.pageRowFade(state: LazyListState, startPadding: Dp = NuvioTheme.spacing.xxxl): Modifier =
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) this else rowEdgeFade(state, startPadding)
 
 /** A single line of text that runs past its room fades out at its end, while [runsOn]. */
 internal fun Modifier.textEndFade(runsOn: () -> Boolean): Modifier =
@@ -82,17 +105,19 @@ fun Modifier.listTopFade(state: LazyGridState): Modifier = edgeFade(
  * Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets
  * there, so the arrow never lies on text. [clear] is that strip's length, the arrow's size and margin.
  */
-fun Modifier.scrollArrowRoom(state: ScrollableState, clear: Dp, vertical: Boolean = true): Modifier = edgeFade(
-    clear + ARROW_FADE, clear + ARROW_FADE, vertical,
-    before = { state.arrowDistance(toStart = true) },
-    after = { state.arrowDistance(toStart = false) },
+fun Modifier.scrollArrowRoom(state: LazyListState, clear: Dp): Modifier = edgeFade(
+    clear + ARROW_FADE, clear + ARROW_FADE, vertical = false,
+    before = state::distanceToStart,
+    after = state::distanceToEnd,
     clear = clear
 )
 
-private fun ScrollableState.arrowDistance(toStart: Boolean): Float = when (this) {
-    is LazyListState -> if (toStart) distanceToStart() else distanceToEnd()
-    is ScrollState -> (if (toStart) value else maxValue - value).toFloat()
-    else -> if (if (toStart) canScrollBackward else canScrollForward) Float.POSITIVE_INFINITY else 0f
+/** The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest. */
+internal fun LazyListState.clearOfFades(fade: Int): List<Int> {
+    val info = layoutInfo
+    val from = info.viewportStartOffset + if (distanceToStart() > 0f) fade else 0
+    val to = info.viewportEndOffset - if (distanceToEnd() > 0f) fade else 0
+    return info.visibleItemsInfo.filter { it.offset >= from && it.offset + it.size <= to }.map { it.index }
 }
 
 /** How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that. */
@@ -108,21 +133,23 @@ internal fun LazyListState.distanceToEnd(): Float {
 }
 
 /**
- * [before] and [after]: how far it can still scroll each way, in pixels. A fade grows in over its own length, or with a
- * [clear] strip at the edge over what is left of it, since an arrow shows there at once.
+ * [before] and [after]: how far it can still scroll each way, in pixels. A fade grows in over its own length, or over [over]
+ * where that is less, or with a [clear] strip at the edge over what is left of it, since an arrow shows there at once.
+ * [beforeRoom] and [afterRoom]: the empty room at the row's ends. Until it is used up the edge cuts nothing, so nothing fades.
  */
 private fun Modifier.edgeFade(
-    start: Dp, end: Dp, vertical: Boolean, before: () -> Float, after: () -> Float, clear: Dp = 0.dp
+    start: Dp, end: Dp, vertical: Boolean, before: () -> Float, after: () -> Float, clear: Dp = 0.dp,
+    beforeRoom: Density.() -> Float = { 0f }, afterRoom: Density.() -> Float = beforeRoom, over: Dp = Dp.Infinity
 ): Modifier =
     drawWithContent {
         val length = if (vertical) size.height else size.width
         // Whole pixels, so the strips and the middle meet without a seam.
         fun strip(fade: Dp) = fade.toPx().coerceAtMost(length / 2f).roundToInt().toFloat()
-        fun strength(distance: Float, strip: Float) = if (strip > 0f) (distance / (strip - clear.toPx()).coerceAtLeast(1f)).coerceIn(0f, 1f) else 0f
+        fun strength(distance: Float, strip: Float, room: Float) = if (strip > 0f) ((distance - room) / minOf(strip - clear.toPx(), over.toPx()).coerceAtLeast(1f)).coerceIn(0f, 1f) else 0f
         val startStrip = strip(start)
         val endStrip = strip(end)
-        val startFade = strength(before(), startStrip)
-        val endFade = strength(after(), endStrip)
+        val startFade = strength(before(), startStrip, beforeRoom())
+        val endFade = strength(after(), endStrip, afterRoom())
         if (startFade <= 0f && endFade <= 0f) {
             drawContent()
             return@drawWithContent

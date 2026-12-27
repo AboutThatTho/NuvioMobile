@@ -109,7 +109,7 @@ fun DebridSettingsContent(
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = state,
-                        modifier = Modifier.fillMaxSize().settingsArrowRoom(state).scrollToTopOnUp(state),
+                        modifier = Modifier.fillMaxSize().scrollToTopOnUp(state),
                         contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {

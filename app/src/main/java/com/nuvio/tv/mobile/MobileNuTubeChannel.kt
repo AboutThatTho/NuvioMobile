@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import coil3.compose.rememberAsyncImagePainter
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.youtube.channelNewestVideo
 import com.nuvio.tv.youtube.wideBanner
 import androidx.compose.foundation.clickable
@@ -123,8 +124,9 @@ internal fun MobileNuTubeChannel(channel: NuTubeChannel, viewModel: YouTubeViewM
             }
         }
         val tabs = channel.allTabs
+        val tabScroll = rememberScrollState()
         if (tabs.isNotEmpty()) Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.xs),
+            Modifier.fillMaxWidth().rowEdgeFade(tabScroll, NUTUBE_EDGE).horizontalScroll(tabScroll).padding(horizontal = NUTUBE_EDGE, vertical = NuvioTheme.spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             tabs.forEach { tab -> TabChip(stringResource(tab.nameRes()), selected = channel.tab == tab, lift = false) { viewModel.selectChannelTab(tab) } }

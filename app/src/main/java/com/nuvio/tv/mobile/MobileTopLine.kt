@@ -9,8 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import com.nuvio.tv.livetv.mui.muiEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -28,12 +27,10 @@ internal fun MobileTopLine(
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
         Row(
             Modifier.weight(1f)
-                .muiEdgeFade(start = if (scroll.canScrollBackward) FADE else 0.dp, end = if (scroll.canScrollForward) FADE else 0.dp)
+                .rowEdgeFade(scroll)
                 .horizontalScroll(scroll), // clip-check: ok: phone only, a tapped button keeps its size
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap),
         ) { tabs() }
         buttons()
     }
 }
-
-private val FADE = 24.dp

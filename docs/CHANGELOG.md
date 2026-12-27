@@ -107,6 +107,9 @@ Everything since 1.3.0-beta.2.
 - nuTube on an upright phone: a live stream shows its live chat under the video. Tap it to read along, scroll back and write a message.
 - nuTube on a TV: write in a live stream's chat from the chat button. It opens a menu with Write a Message, how the chat looks, and Hide Live Chat.
 - nuTube: live chat no longer repeats old messages after the connection drops for a moment.
+- Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
+- Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
+- Rows of tabs, such as Music's beside the search button, fade fully as soon as a name is cut, not only after they have scrolled on.
 
 ## 1.3.0-beta.2
 

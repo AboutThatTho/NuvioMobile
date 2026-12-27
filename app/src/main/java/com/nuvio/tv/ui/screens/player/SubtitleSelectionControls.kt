@@ -2,7 +2,9 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.draw.alpha
@@ -246,8 +248,9 @@ internal fun ColorChipRow(
     onFocused: ((String) -> Unit)? = null,
     onColorSelected: (Int) -> Unit
 ) {
+    val swatchRow = rememberLazyListState()
     // clip-check: ok: its swatches keep their size when highlighted
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyRow(modifier = Modifier.rowEdgeFade(swatchRow), state = swatchRow, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items(colors) { color ->
             val focusKey = "$focusKeyPrefix:${color.toArgb()}"
             ColorChip(

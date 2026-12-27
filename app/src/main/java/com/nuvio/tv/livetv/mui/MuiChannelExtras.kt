@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.saveVisibility
 import com.nuvio.tv.livetv.ui.bulkCopyTargets
@@ -119,7 +121,10 @@ internal fun MuiArchiveSheet(
         if (shows == null) { MuiText(stringResource(R.string.mui_past_loading), size = 15, color = Mui.Dim); return@MuiSidePanel }
         if (list.isEmpty()) { MuiText(stringResource(R.string.mui7_archive_none), size = 15, color = Mui.Dim, maxLines = 3); return@MuiSidePanel }
         // ---- the days
+        val dayRow = rememberLazyListState()
         androidx.compose.foundation.lazy.LazyRow(
+            modifier = Modifier.rowEdgeFade(dayRow),
+            state = dayRow,
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 6.dp, horizontal = 2.dp),
         ) {

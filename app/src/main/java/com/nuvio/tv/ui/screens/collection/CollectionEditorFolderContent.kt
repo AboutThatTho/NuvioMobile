@@ -70,7 +70,6 @@ import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TraktCollectionSource
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
@@ -302,7 +301,7 @@ fun FolderEditorContent(
             onMoveBy = viewModel::moveSourceDuringDrag,
             onConfirmMove = { viewModel.confirmSourceMove() },
             onCancelMove = viewModel::cancelSourceMove,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(sourcesScrollState),
+            modifier = Modifier.fillMaxSize(),
             scrollState = sourcesScrollState,
             ensureComposedKey = ensureComposedSourceKey,
             rowHeightCache = sourceRowHeightCache,

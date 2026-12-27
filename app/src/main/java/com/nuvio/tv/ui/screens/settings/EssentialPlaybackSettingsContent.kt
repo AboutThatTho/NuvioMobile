@@ -52,7 +52,7 @@ fun EssentialPlaybackSettingsContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
+            modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             item(key = "header") {

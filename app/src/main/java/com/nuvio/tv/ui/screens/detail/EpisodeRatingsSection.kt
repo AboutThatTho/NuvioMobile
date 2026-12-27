@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.pageRowFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinTabFill
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.NuvioTile
@@ -163,11 +166,13 @@ fun EpisodeRatingsSection(
                 )
             }
             else -> {
+                val seasonRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier
+                    modifier = Modifier.rowEdgeFade(seasonRow)
                         .fillMaxWidth()
                         .focusRestorer { selectedSeasonRequester }
                         .focusGroup(),
+                    state = seasonRow,
                     contentPadding = PaddingValues(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -217,12 +222,14 @@ fun EpisodeRatingsSection(
                     modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = NuvioTheme.spacing.xxs)
                 )
 
+                val ratingRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier
+                    modifier = Modifier.pageRowFade(ratingRow)
                         .fillMaxWidth()
                         .focusRequester(effectiveRatingsGridFocusRequester)
                         .focusRestorer(firstEpisodeRatingFocusRequester)
                         .focusGroup(),
+                    state = ratingRow,
                     contentPadding = PaddingValues(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {

@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.pageRowFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -396,7 +398,7 @@ fun CommentsSection(
 
             else -> {
                 LazyRow(
-                    modifier = Modifier
+                    modifier = Modifier.pageRowFade(listState)
                         .fillMaxWidth()
                         .onPreviewKeyEvent { event ->
                             if (
@@ -666,7 +668,7 @@ private fun EpisodeCommentPickerDialog(
         ) {
             if (seasons.isNotEmpty()) {
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.rowEdgeFade(seasonListState).fillMaxWidth(),
                     state = seasonListState,
                     contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)

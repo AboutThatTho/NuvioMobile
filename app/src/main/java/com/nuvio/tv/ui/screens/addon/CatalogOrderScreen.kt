@@ -66,7 +66,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
@@ -211,7 +210,7 @@ fun CatalogOrderScreen(
                     onMoveBy = viewModel::moveDuringDrag,
                     onConfirmMove = { viewModel.confirmMove() },
                     onCancelMove = { viewModel.cancelMove() },
-                    modifier = Modifier.fillMaxSize().settingsArrowRoom(reorderScrollState),
+                    modifier = Modifier.fillMaxSize(),
                     scrollState = reorderScrollState,
                     contentPadding = PaddingValues(
                         start = side,

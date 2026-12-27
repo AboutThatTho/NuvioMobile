@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.tmdb
 
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -570,7 +571,7 @@ private fun EntityRailRow(
         }
         CompositionLocalProvider(LocalBringIntoViewSpec provides rowBringIntoViewSpec) {
             LazyRow(
-                modifier = Modifier
+                modifier = Modifier.pageRowFade(rowListState)
                     .fillMaxWidth()
                     .focusRestorer {
                         if (restorePending) {
