@@ -85,6 +85,7 @@ private val WIDEST = 620.dp
 internal fun NowPlayingUpright(
     state: MusicPlayerStore.State,
     lyrics: MusicLyricsViewModel.State,
+    onTryAnotherLyrics: () -> Unit,
     panels: NowPlayingPanels,
     station: Song?,
     album: String?,
@@ -117,11 +118,11 @@ internal fun NowPlayingUpright(
                 onMore = { more = true }, onMoreAt = onSettingsAt
             )
             val middle = if (short) Modifier.fillMaxWidth().height(SHORT_ART) else Modifier.fillMaxWidth().weight(1f)
-            if (panels.lyricsExpanded) LyricsPanel(lyrics, state.positionMs, LyricsSize.FULL, middle.padding(bottom = 16.dp))
+            if (panels.lyricsExpanded) LyricsPanel(lyrics, state.positionMs, LyricsSize.FULL, middle.padding(bottom = 16.dp), onTryAnotherLyrics)
             else {
                 BoxWithConstraints(middle, contentAlignment = Alignment.Center) {
                     when (shown) {
-                        NowPlayingTab.LYRICS -> LyricsPanel(lyrics, state.positionMs, LyricsSize.SIDE, Modifier.fillMaxSize())
+                        NowPlayingTab.LYRICS -> LyricsPanel(lyrics, state.positionMs, LyricsSize.SIDE, Modifier.fillMaxSize(), onTryAnotherLyrics)
                         NowPlayingTab.QUEUE -> QueuePanel(state, playFocus)
                         NowPlayingTab.INFO -> info()
                         null -> MusicArtwork(

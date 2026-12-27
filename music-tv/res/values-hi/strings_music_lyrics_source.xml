@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">बोल: %1$s</string>
+    <string name="music_lyrics_try_another">दूसरा स्रोत आज़माएँ</string>
+    <string name="music_lyrics_captions">YouTube कैप्शन</string>
+</resources>

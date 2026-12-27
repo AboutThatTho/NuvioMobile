@@ -106,6 +106,7 @@ import com.nuvio.tv.ui.screens.player.LocalControlLabelAbove
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
+import com.nuvio.tv.youtube.focusSoon
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -132,7 +133,8 @@ internal fun MusicNowPlayingScreen(
     val liked by MusicLibrary.liked.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val scope = rememberCoroutineScope()
-    val lyricsViewModel = androidx.lifecycle.viewmodel.compose.viewModel<MusicLyricsViewModel> { MusicLyricsViewModel() }
+    val lyricsContext = LocalContext.current
+    val lyricsViewModel = androidx.lifecycle.viewmodel.compose.viewModel<MusicLyricsViewModel> { MusicLyricsViewModel(MusicLyricsChoices(lyricsContext)) }
     val lyricsState by lyricsViewModel.state.collectAsState()
     val song = state.song
     // A radio station: live, so nothing to seek, shuffle or read along to, and Like is for the song on air.
@@ -174,11 +176,15 @@ internal fun MusicNowPlayingScreen(
         onDispose { MusicPlayer.setFastProgress(false) }
     }
 
+    var onLyricsSource by remember { mutableStateOf(false) }
     LaunchedEffect(song?.videoId) {
+        // The next song's lyrics take that button away: the remote goes back to Play.
+        val leaveButton = onLyricsSource
         panels.lyricsExpanded = false
         nowTab = tabs.first()
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
+        if (leaveButton) focusSoon(playFocus)
     }
 
     LaunchedEffect(windowInfo) {
@@ -227,7 +233,7 @@ internal fun MusicNowPlayingScreen(
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint, song?.thumbnailUrl)
 
         if (onPhone) NowPlayingUpright(
-            state = state, lyrics = lyricsState, panels = panels, station = station,
+            state = state, lyrics = lyricsState, onTryAnotherLyrics = lyricsViewModel::tryAnotherSource, panels = panels, station = station,
             album = albumName, liked = isLiked, download = download, playFocus = playFocus, onArt = onArt,
             onLike = like, onClose = onClose, onOpenVideo = openVideo, onOpenSettings = onOpenSettings, onSettingsAt = { button, at -> phoneButton = button; topButtonsAt = at },
             onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null,
@@ -270,7 +276,9 @@ internal fun MusicNowPlayingScreen(
                     state = lyricsState,
                     positionMs = state.positionMs,
                     size = LyricsSize.FULL,
-                    modifier = Modifier.weight(1f).fillMaxWidth()
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    onTryAnother = lyricsViewModel::tryAnotherSource,
+                    onTryAnotherFocus = { onLyricsSource = it }
                 )
             } else {
                 NowPlayingHalves(
@@ -447,7 +455,9 @@ internal fun MusicNowPlayingScreen(
                                             sizes.low -> LyricsSize.SIDE
                                             else -> LyricsSize.FULL // A tablet on its side has the room.
                                         },
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
+                                        onTryAnother = lyricsViewModel::tryAnotherSource,
+                                        onTryAnotherFocus = { onLyricsSource = it }
                                     )
                                     NowPlayingTab.QUEUE -> QueuePanel(state = state, playFocus = playFocus)
                                     NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(

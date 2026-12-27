@@ -10,17 +10,20 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -32,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -51,6 +55,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.ResolvedTextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -61,7 +66,9 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.lyrics.LyricLine
 import com.nuvio.tv.R
 import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.listEdgeFade
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -110,7 +117,10 @@ internal fun LyricsPanel(
     state: MusicLyricsViewModel.State,
     positionMs: Long,
     size: LyricsSize,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Shows where the lyrics come from, with Try Another Source while there is one. */
+    onTryAnother: (() -> Unit)? = null,
+    onTryAnotherFocus: (Boolean) -> Unit = {}
 ) {
     Column(modifier.fillMaxHeight()) {
         when (state) {
@@ -144,10 +154,37 @@ internal fun LyricsPanel(
                     fontSize = MusicType.Body
                 )
             }
-            is MusicLyricsViewModel.State.Ready ->
+            is MusicLyricsViewModel.State.Ready -> {
                 if (state.lyrics.hasTiming) SungLyrics(state.lyrics.lines, positionMs, size)
                 else UntimedLyrics(state.lyrics.lines, size)
+                if (onTryAnother != null) LyricsSourceLine(state, onTryAnother, onTryAnotherFocus)
+            }
         }
+    }
+}
+
+/** Under the lyrics: their source, and the way to the next one when these don't match the song. */
+@Composable
+private fun LyricsSourceLine(state: MusicLyricsViewModel.State.Ready, onTryAnother: () -> Unit, onFocus: (Boolean) -> Unit) = Row(
+    // As tall with the button as without, so the lyrics don't move when it comes.
+    Modifier.fillMaxWidth().heightIn(min = NuvioTheme.spacing.xxxl),
+    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+    verticalAlignment = Alignment.CenterVertically
+) {
+    val source = state.lyrics.source.let { if (it == MusicLyricsRepository.CAPTIONS) stringResource(R.string.music_lyrics_captions) else it }
+    Text(
+        text = stringResource(R.string.music_lyrics_source, source),
+        color = MusicLook.OnImage.copy(alpha = 0.6f),
+        fontSize = MusicType.Small,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f, fill = false)
+    )
+    if (state.others) CompositionLocalProvider(LocalGlassButtons provides true) {
+        MusicButton(
+            stringResource(R.string.music_lyrics_try_another), onTryAnother,
+            Modifier.onFocusChanged { onFocus(it.isFocused) }, lift = false, compact = true
+        )
     }
 }
 

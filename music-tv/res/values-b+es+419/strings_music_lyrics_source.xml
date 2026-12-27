@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Letra: %1$s</string>
+    <string name="music_lyrics_try_another">Probar otra fuente</string>
+    <string name="music_lyrics_captions">Subtítulos de YouTube</string>
+</resources>

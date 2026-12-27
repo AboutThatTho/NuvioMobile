@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">歌詞: %1$s</string>
+    <string name="music_lyrics_try_another">別のソースを試す</string>
+    <string name="music_lyrics_captions">YouTube字幕</string>
+</resources>

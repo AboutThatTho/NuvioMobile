@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">பாடல் வரிகள்: %1$s</string>
+    <string name="music_lyrics_try_another">வேறு மூலத்தை முயலவும்</string>
+    <string name="music_lyrics_captions">YouTube வசனங்கள்</string>
+</resources>

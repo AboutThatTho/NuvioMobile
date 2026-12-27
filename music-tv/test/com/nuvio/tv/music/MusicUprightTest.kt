@@ -60,7 +60,7 @@ import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
-import io.mockk.coEvery
+import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkAll
 import kotlinx.coroutines.CoroutineScope
@@ -79,6 +79,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import kotlinx.coroutines.flow.flowOf
 
 /** Music on an upright phone: Now Playing as a phone's player, and a list's page with one line at the top. */
 @OptIn(DelicateCoilApi::class)
@@ -115,7 +116,7 @@ open class MusicUprightTest {
         assertTrue(opening.isCompleted)
         prepareRadio(ApplicationProvider.getApplicationContext())
         mockkObject(MusicLyricsRepository)
-        coEvery { MusicLyricsRepository.lyrics(any()) } returns MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })
+        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
     }
 
     @After fun closeMusic() {

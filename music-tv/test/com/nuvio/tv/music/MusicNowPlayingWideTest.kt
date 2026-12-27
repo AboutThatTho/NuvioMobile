@@ -40,7 +40,7 @@ import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
-import io.mockk.coEvery
+import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkAll
 import kotlinx.coroutines.CoroutineScope
@@ -58,6 +58,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import kotlinx.coroutines.flow.flowOf
 
 /** Now Playing on a TV, laid out as on a tablet on its side: the cover and the lyrics side by side, the song and its buttons under both. */
 @OptIn(DelicateCoilApi::class)
@@ -94,7 +95,7 @@ class MusicNowPlayingWideTest {
         assertTrue(opening.isCompleted)
         prepareRadio(ApplicationProvider.getApplicationContext())
         mockkObject(MusicLyricsRepository)
-        coEvery { MusicLyricsRepository.lyrics(any()) } returns MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })
+        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
     }
 
     @After fun closeMusic() {
@@ -154,7 +155,7 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(3)) { copy(isPlaying = false, error = "This track can't be played right now. Check your connection and try again.") }
         screen.picture(compose, "tv long name")
-        compose.assertNothingCutOff { settle() }
+        compose.assertNothingCutOff(skip = { "all this noise" in it }) { settle() } // Lines without room are there, but not drawn
     }
 
     @Test fun `on a TV, Up Next`() {

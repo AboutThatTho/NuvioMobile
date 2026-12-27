@@ -35,8 +35,11 @@ object LrcLib {
 
     private val json = Json { ignoreUnknownKeys = true }
 
+    /** Lyrics, and the length of the recording they were timed to. */
+    data class Timed(val lines: List<LyricLine>, val durationMs: Long?)
+
     /** Synced lyrics for a track, or null when nothing usable is published. */
-    suspend fun lyrics(title: String, artist: String, durationMs: Long): List<LyricLine>? =
+    suspend fun lyrics(title: String, artist: String, durationMs: Long): Timed? =
         withContext(Dispatchers.IO) {
             val cleanTitle = title.clean()
             val cleanArtist = artist.clean()
@@ -45,25 +48,27 @@ object LrcLib {
             val exact = runCatching { exactMatch(cleanTitle, cleanArtist, seconds) }.getOrNull()
             val synced = exact ?: runCatching { bestSearchHit(cleanTitle, cleanArtist, seconds) }
                 .getOrNull()
-            synced?.let(::parseLrc)?.takeIf { it.isNotEmpty() }
+            val lines = synced?.synced()?.let(::parseLrc)?.takeIf { it.isNotEmpty() } ?: return@withContext null
+            Timed(lines, synced["duration"]?.jsonPrimitive?.doubleOrNull?.let { (it * 1000).toLong() })
         }
 
-    private fun exactMatch(title: String, artist: String, seconds: Int): String? {
+    private fun JsonObject.synced(): String? = this["syncedLyrics"]?.jsonPrimitive?.contentOrNull
+
+    private fun exactMatch(title: String, artist: String, seconds: Int): JsonObject? {
         val url = "$BASE/get".toHttpUrl().newBuilder()
             .addQueryParameter("track_name", title)
             .addQueryParameter("artist_name", artist)
             .addQueryParameter("duration", seconds.toString())
             .build()
         val body = get(url.toString()) ?: return null
-        return (json.parseToJsonElement(body) as? JsonObject)
-            ?.get("syncedLyrics")?.jsonPrimitive?.contentOrNull
+        return (json.parseToJsonElement(body) as? JsonObject)?.takeIf { it.synced() != null }
     }
 
     /**
      * Fuzzy fallback. Prefers whichever hit is closest in length to what we're
      * actually playing — same song, different edit, would drift otherwise.
      */
-    private fun bestSearchHit(title: String, artist: String, seconds: Int): String? {
+    private fun bestSearchHit(title: String, artist: String, seconds: Int): JsonObject? {
         val url = "$BASE/search".toHttpUrl().newBuilder()
             .addQueryParameter("track_name", title)
             .addQueryParameter("artist_name", artist)
@@ -71,12 +76,11 @@ object LrcLib {
         val body = get(url.toString()) ?: return null
         val hits = json.parseToJsonElement(body) as? JsonArray ?: return null
         return hits.mapNotNull { it as? JsonObject }
-            .filter { it["syncedLyrics"]?.jsonPrimitive?.contentOrNull?.isNotBlank() == true }
+            .filter { it.synced()?.isNotBlank() == true }
             .minByOrNull {
                 val d = it["duration"]?.jsonPrimitive?.doubleOrNull ?: 0.0
                 abs(d - seconds)
             }
-            ?.get("syncedLyrics")?.jsonPrimitive?.contentOrNull
     }
 
     private fun get(url: String): String? {
