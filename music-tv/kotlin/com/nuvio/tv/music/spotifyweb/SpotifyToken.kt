@@ -58,17 +58,21 @@ internal class SpotifyToken(private val context: Context, private val cookie: ()
     private var client: String? = null
     private var clientExpiresAt = 0L
 
-    suspend fun invalidate() = lock.withLock {
+    /** [refused]: the headers Spotify turned away. Nothing happens when another request already got new ones. */
+    suspend fun invalidate(refused: Map<String, String>) = lock.withLock {
+        if (access?.let(::bearer) != refused["Authorization"]) return@withLock
         access = null
         client = null
     }
+
+    private fun bearer(access: AccessToken) = "Bearer ${access.token}"
 
     /** The headers a web player request carries, or null when the sign-in no longer works. */
     suspend fun headers(): Map<String, String>? = lock.withLock {
         val token = accessToken() ?: return@withLock null
         val clientToken = withContext(Dispatchers.IO) { clientToken(token.clientId) }
         buildMap {
-            put("Authorization", "Bearer ${token.token}")
+            put("Authorization", bearer(token))
             put("Accept", "application/json")
             put("app-platform", "WebPlayer")
             put("Origin", SPOTIFY_WEB)

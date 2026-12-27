@@ -3,8 +3,10 @@ package com.nuvio.tv.music
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.durationMillis
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
 
@@ -125,9 +127,12 @@ internal class MusicSpotifyLikes(
         sendWaiting()
         val tracks = spotify.liked()
         dropUnliked(tracks.mapTo(HashSet()) { it.id })
-        val known = finder.remembered(tracks.filter { it.id !in record.links })
+        val unlinked = tracks.filter { it.id !in record.links }
+        // Slow for thousands of songs, so not on the main thread; and before the rest, which nothing may come between.
+        val keys = withContext(Dispatchers.Default) { unlinked.associate { it.id to MusicMatchKeys.song(it.title, it.artist) } }
+        val known = finder.remembered(unlinked)
         val unliking = record.waiting.flatMapTo(HashSet()) { it.tracks }
-        add(tracks, tracks.filter { it.id !in record.links && it.id !in unliking }.distinctBy { it.id }, known)
+        add(tracks, tracks.filter { it.id !in record.links && it.id !in unliking }.distinctBy { it.id }, known, keys)
         tracks.size
     }
 
@@ -143,8 +148,8 @@ internal class MusicSpotifyLikes(
         save(record)
     }
 
-    /** Puts [new] in Liked Songs, each where Spotify has it among [tracks]: as the song found for it before, or as Spotify names it. */
-    private suspend fun add(tracks: List<SpotifyTrack>, new: List<SpotifyTrack>, known: Map<String, Song>) {
+    /** Puts [new] in Liked Songs, each where Spotify has it among [tracks]: as the song found for it before, or as Spotify names it. [keys]: how each is compared with the songs here. */
+    private suspend fun add(tracks: List<SpotifyTrack>, new: List<SpotifyTrack>, known: Map<String, Song>, keys: Map<String, String>) {
         if (new.isEmpty()) return
         val links = HashMap(record.links)
         library.change { liked ->
@@ -153,7 +158,7 @@ internal class MusicSpotifyLikes(
             val own = liked.filter { it.videoId !in linked }.associateByTo(HashMap()) { MusicMatchKeys.song(it.title, it.artist) }
             val songs = new.map { track ->
                 val pending = track.toPendingSong()
-                val mine = if (own.isEmpty()) null else own[MusicMatchKeys.song(track.title, track.artist)]?.toSong()?.takeIf { sameLength(it, pending) }
+                val mine = own[keys[track.id] ?: MusicMatchKeys.song(track.title, track.artist)]?.toSong()?.takeIf { sameLength(it, pending) }
                 val song = (known[track.id] ?: mine ?: pending).toStored()
                 links[track.id] = song.videoId
                 song

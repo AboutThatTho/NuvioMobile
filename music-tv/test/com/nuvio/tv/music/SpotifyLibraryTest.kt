@@ -3,14 +3,18 @@ package com.nuvio.tv.music
 import com.nuvio.tv.music.spotifyweb.Query
 import com.nuvio.tv.music.spotifyweb.SpotifyPage
 import com.nuvio.tv.music.spotifyweb.SpotifyToken
+import com.nuvio.tv.music.spotifyweb.TooManyRequests
 import com.nuvio.tv.music.spotifyweb.allPages
 import com.nuvio.tv.music.spotifyweb.changedLibrary
 import com.nuvio.tv.music.spotifyweb.parseLiked
 import com.nuvio.tv.music.spotifyweb.parsePlaylists
 import com.nuvio.tv.music.spotifyweb.parseSearch
 import com.nuvio.tv.music.spotifyweb.parseTracks
+import com.nuvio.tv.music.spotifyweb.patiently
 import com.nuvio.tv.music.spotifyweb.queryIdsIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
@@ -81,6 +85,45 @@ class SpotifyLibraryTest {
         assertEquals(listOf(100, 199, 249), seen)
         assertEquals(249, all.size)
         assertEquals(0, allPages { SpotifyPage(emptyList<Int>(), 10, 0) }.size)
+    }
+
+    @Test
+    fun `a long library's pages are read four at a time, and kept in order`() = runTest {
+        var asking = 0
+        var most = 0
+        val all = allPages { offset ->
+            most = maxOf(most, ++asking)
+            delay(if (offset % 200 == 0) 300 else 100) // The later one of two answers first.
+            asking--
+            SpotifyPage((offset until minOf(offset + 100, 5_000)).toList(), 5_000, 100)
+        }
+        assertEquals((0 until 5_000).toList(), all)
+        assertEquals(4, most)
+        assertTrue("One after another it takes 10 seconds, not ${testScheduler.currentTime} ms", testScheduler.currentTime < 4_000)
+    }
+
+    @Test
+    fun `a page that comes back short leaves no gap`() = runTest {
+        val all = allPages { offset ->
+            val end = minOf(offset + if (offset == 200) 50 else 100, 730)
+            SpotifyPage((offset until end).toList(), 730, end - offset)
+        }
+        assertEquals((0 until 730).toList(), all)
+    }
+
+    @Test
+    fun `only a part of the likes is a failure`() = runTest {
+        val failure = runCatching { allPages(orFail = "Only a part") { offset -> SpotifyPage(List(if (offset < 300) 100 else 0) { it }, 1_000, if (offset < 300) 100 else 0) } }
+        assertEquals("Only a part", failure.exceptionOrNull()?.message)
+    }
+
+    @Test
+    fun `when Spotify says it is too much, it is asked again after the wait it names`() = runTest {
+        var asked = 0
+        assertEquals("ok", patiently { if (asked++ == 0) throw TooManyRequests(5) else "ok" })
+        assertEquals(5_000, testScheduler.currentTime)
+        assertTrue("Not after an hour", runCatching { patiently { throw TooManyRequests(3_600) } }.exceptionOrNull() is TooManyRequests)
+        assertEquals(5_000, testScheduler.currentTime)
     }
 
     @Test

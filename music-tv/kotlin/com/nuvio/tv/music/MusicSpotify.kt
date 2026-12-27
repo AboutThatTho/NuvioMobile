@@ -104,6 +104,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
             }
             if (!force && System.currentTimeMillis() - readAt in 0 until FRESH_MS) return@launch
             _state.update { it.copy(loading = true, error = null) }
+            // On its own, so that neither waits for the other.
+            val syncing = async { runCatching { likes(app).sync() } }
             try {
                 val liked = SpotifyPlaylist(SPOTIFY_LIKED, app.withAppLocale().getString(R.string.music_p2_liked_songs), imageUrl = LIKED_COVER)
                 val playlists = listOf(liked) + spotify(app).playlists()
@@ -113,13 +115,14 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
                 if (library.musicSpotifyWebSession.state.value.accountName == null) {
                     runCatching { spotify(app).accountName() }.getOrNull()?.let(library.musicSpotifyWebSession::setName)
                 }
-                val count = likes(app).sync()
+                val count = syncing.await().getOrThrow()
                 readAt = System.currentTimeMillis()
                 _state.update { it.copy(loading = false, liked = count) }
                 save(app, Saved(readAt, playlists, count))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                syncing.join() // Its songs are in all the same.
                 _state.update { it.copy(loading = false, error = errorText(app, e)) }
             }
         }
@@ -212,7 +215,7 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
             library.musicLibrary.init(app)
             runCatching { json.decodeFromString<SpotifyLikesRecord>(likesFile(app).readText()) }.getOrDefault(SpotifyLikesRecord())
         }.let { record ->
-            MusicSpotifyLikes(Account(app), matcher(app), library.musicLibrary::changeLiked, record) { write(likesFile(app), json.encodeToString(it)) }
+            MusicSpotifyLikes(Account(app), matcher(app), library.musicLibrary::changeLiked, record) { write(likesFile(app)) { json.encodeToString(it) } }
         }.also { likes = it }
     }
 
@@ -277,12 +280,12 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     private fun file(context: Context) = File(context.filesDir, library.name("music_spotify.json"))
     private fun likesFile(context: Context) = File(context.filesDir, library.name("music_spotify_likes.json"))
     private fun saved(app: Context): Saved? = runCatching { json.decodeFromString<Saved>(file(app).readText()) }.getOrNull()
-    private suspend fun save(app: Context, saved: Saved) = write(file(app), json.encodeToString(saved))
-    private suspend fun write(file: File, text: String) {
+    private suspend fun save(app: Context, saved: Saved) = write(file(app)) { json.encodeToString(saved) }
+    private suspend fun write(file: File, text: () -> String) {
         val from = session
         withContext(Dispatchers.IO) {
             synchronized(this@MusicSpotifyStore) {
-                if (!library.removed && from == session) runCatching { file.writeText(text) }
+                if (!library.removed && from == session) runCatching { file.writeText(text()) }
             }
         }
     }

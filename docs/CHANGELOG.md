@@ -94,6 +94,8 @@ Everything since 1.3.0-beta.2.
 - TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
 - After an automatic update, "Updated to" is a banner across the top of the page instead of a pop-up, and its Release Notes button is always there and opens them.
 - Music: signing in to Spotify brings in your playlists and Liked Songs by itself, all at once, however many there are. The song to play is looked up when it's its turn. From then on, songs you like or unlike in Nuvio change on Spotify too, and the other way round.
+- Music: thousands of Spotify songs are read several pages at a time, and playlists and Liked Songs together, so a big library is in sooner.
+- Music: a very long queue or Liked Songs list no longer holds the app up for a moment each time it is saved.
 - Music: Spotify is first on the Integrations page, and its card shows how the sync is going. Copying one playlist by its link is gone.
 - Music on an upright phone: Integrations, Music Sources, WebDAV, Navidrome and Emby no longer start with a large empty space at the top.
 - Music on an upright phone: Play and the other buttons on an artist, album or playlist page are on one line.

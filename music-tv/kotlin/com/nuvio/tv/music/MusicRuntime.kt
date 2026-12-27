@@ -31,6 +31,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     fun removeData() {
         removed = true
         job.cancel()
+        MusicSaver.finish()
     }
     fun name(base: String) = "${base}_p$profile"
     val localMusicRepository by lazy { LocalMusicRepositoryStore(this) }
@@ -72,7 +73,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
         MusicHomeRows.useProfile(profile)
         MusicHomePins.init(app)
         prepareRadio(app)
-        for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
+        for (store in listOf("nuvio_music_queue", "nuvio_music_queue_playhead", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_listenbrainz_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)

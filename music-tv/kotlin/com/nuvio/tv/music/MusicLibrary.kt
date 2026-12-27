@@ -99,6 +99,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     @Synchronized
     fun init(context: Context) {
         if (prefs != null) return
+        MusicSaver.finish() // Of this profile's last time open.
         val store = library.musicSecurePreferences.open(context, PREFS_NAME)
         prefs = store
         _liked.value = decode(store.getString(KEY_LIKED, null), emptyList<StoredSong>())
@@ -228,7 +229,10 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     }
 
     private inline fun <reified T> persist(key: String, value: T) {
-        prefs?.edit()?.putString(key, json.encodeToString(value))?.apply()
+        val prefs = prefs ?: return
+        MusicSaver.save("${library.name(PREFS_NAME)}/$key") {
+            if (!library.removed) prefs.edit().putString(key, json.encodeToString(value)).apply()
+        }
     }
 
     private inline fun <reified T> decode(raw: String?, fallback: T): T {

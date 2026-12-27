@@ -1086,6 +1086,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Saves the current queue and playhead without waiting for the next tick. */
     fun persistNow() {
         persistQueue()
+        MusicSaver.finish()
     }
 
     private fun persistQueue() {
