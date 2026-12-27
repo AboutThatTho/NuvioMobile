@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Η ρύθμιση Live TV σας είναι πολύ μεγάλη για αποθήκευση στο cloud."</string>
     <string name="iptv_status_sync_unreachable">"Δεν ήταν δυνατή η σύνδεση με τον συγχρονισμό. Θα δοκιμάσει ξανά."</string>
     <string name="iptv_setup_sync_heading">"Συγχρονισμός ρύθμισης"</string>
-    <string name="iptv_setup_sync_keep_question">"Διατήρηση της ρύθμισης Live TV σε όλες τις συσκευές σας;"</string>
+    <string name="iptv_setup_sync_keep_question">"Διατήρηση της ρύθμισης Nuvio σε όλες τις συσκευές σας;"</string>
     <string name="iptv_setup_sync_save">"Αποθήκευση της ρύθμισής μου"</string>
     <string name="iptv_setup_sync_not_now">"Όχι τώρα"</string>
     <string name="iptv_setup_sync_saved_title">Βρήκαμε μια αποθηκευμένη ρύθμιση</string>

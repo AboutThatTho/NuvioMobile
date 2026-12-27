@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Canlı TV kurulumun buluta kaydedilemeyecek kadar büyük."</string>
     <string name="iptv_status_sync_unreachable">"Eşitlemeye ulaşılamadı. Tekrar denenecek."</string>
     <string name="iptv_setup_sync_heading">"Kurulum eşitleme"</string>
-    <string name="iptv_setup_sync_keep_question">"Live TV kurulumunu tüm cihazlarında koru?"</string>
+    <string name="iptv_setup_sync_keep_question">"Nuvio kurulumunu tüm cihazlarında koru?"</string>
     <string name="iptv_setup_sync_save">"Kurulumumu Kaydet"</string>
     <string name="iptv_setup_sync_not_now">"Şimdi Değil"</string>
     <string name="iptv_setup_sync_saved_title">Kaydedilmiş Bir Kurulum Bulduk</string>

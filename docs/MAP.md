@@ -1452,6 +1452,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsBackendTest.kt`: SportsBackendTest
 - `SportsSharedFilesTest.kt`: SportsSharedFilesTest
 
+## app/src/test/java/com/nuvio/tv/livetv/startup
+
+- `LiveTvPreloadInSetupTest.kt`: LiveTvPreloadInSetupTest
+
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
 - `DiscoverSyncTest.kt`: DiscoverSyncTest

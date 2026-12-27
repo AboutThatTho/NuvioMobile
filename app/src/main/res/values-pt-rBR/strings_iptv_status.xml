@@ -52,7 +52,7 @@
     <string name="iptv_status_sync_saved_unreachable">"Não foi possível acessar sua configuração salva. Tente de novo."</string>
     <string name="iptv_status_sync_conflict">"Sua configuração salva mudou em outro dispositivo. Tente de novo."</string>
     <string name="iptv_status_sync_too_big">"Sua configuração da TV ao vivo é grande demais para salvar na nuvem."</string>
-    <string name="iptv_setup_sync_keep_question">"Manter a configuração da TV ao vivo em todos os seus dispositivos?"</string>
+    <string name="iptv_setup_sync_keep_question">"Manter a configuração do Nuvio em todos os seus dispositivos?"</string>
     <string name="iptv_setup_sync_saved_body">"Seus ajustes, playlists e guias foram salvos de outro dispositivo ou de uma instalação anterior. Este dispositivo também tem sua própria configuração. Escolha o que manter."</string>
     <string name="iptv_live_notice_switched_backup">"%1$s não está funcionando agora. Trocado para %2$s, de %3$s."</string>
     <string name="iptv_live_notice_not_in_favorites">"Esse canal não está mais na sua lista de Favoritos, então não pode ser movido."</string>

@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"আপনার Live TV সেটআপ ক্লাউডে সেভ করার জন্য অনেক বড়।"</string>
     <string name="iptv_status_sync_unreachable">"সিঙ্কে পৌঁছানো যায়নি। আবার চেষ্টা করবে।"</string>
     <string name="iptv_setup_sync_heading">"সেটআপ সিঙ্ক"</string>
-    <string name="iptv_setup_sync_keep_question">"আপনার সব ডিভাইসে আপনার Live TV সেটআপ রাখবেন?"</string>
+    <string name="iptv_setup_sync_keep_question">"আপনার সব ডিভাইসে আপনার Nuvio সেটআপ রাখবেন?"</string>
     <string name="iptv_setup_sync_save">"আমার সেটআপ সেভ করুন"</string>
     <string name="iptv_setup_sync_not_now">"এখন নয়"</string>
     <string name="iptv_setup_sync_saved_title">একটি সেভ করা সেটআপ পাওয়া গেছে</string>

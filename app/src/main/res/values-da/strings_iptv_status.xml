@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Din Live TV-opsætning er for stor til at gemme i skyen."</string>
     <string name="iptv_status_sync_unreachable">"Kunne ikke nå synkroniseringen. Prøver igen."</string>
     <string name="iptv_setup_sync_heading">"Opsætningssynkronisering"</string>
-    <string name="iptv_setup_sync_keep_question">"Behold din Live TV-opsætning på alle dine enheder?"</string>
+    <string name="iptv_setup_sync_keep_question">"Behold din Nuvio-opsætning på alle dine enheder?"</string>
     <string name="iptv_setup_sync_save">"Gem min opsætning"</string>
     <string name="iptv_setup_sync_not_now">"Ikke nu"</string>
     <string name="iptv_setup_sync_saved_title">Vi fandt en gemt opsætning</string>

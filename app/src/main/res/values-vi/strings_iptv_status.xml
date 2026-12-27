@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Thiết lập Nuvio quá lớn để lưu lên đám mây."</string>
     <string name="iptv_status_sync_unreachable">"Không kết nối được dịch vụ đồng bộ. Sẽ thử lại."</string>
     <string name="iptv_setup_sync_heading">"Đồng bộ thiết lập"</string>
-    <string name="iptv_setup_sync_keep_question">"Giữ thiết lập Live TV của bạn trên mọi thiết bị?"</string>
+    <string name="iptv_setup_sync_keep_question">"Giữ thiết lập Nuvio của bạn trên mọi thiết bị?"</string>
     <string name="iptv_setup_sync_save">"Lưu thiết lập của tôi"</string>
     <string name="iptv_setup_sync_not_now">"Để sau"</string>
     <string name="iptv_setup_sync_saved_title">Đã tìm thấy thiết lập đã lưu</string>

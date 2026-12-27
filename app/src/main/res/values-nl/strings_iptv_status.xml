@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Je live-tv-instellingen zijn te groot om in de cloud op te slaan."</string>
     <string name="iptv_status_sync_unreachable">"Synchronisatie niet bereikbaar. Wordt opnieuw geprobeerd."</string>
     <string name="iptv_setup_sync_heading">"Instellingen synchroniseren"</string>
-    <string name="iptv_setup_sync_keep_question">"Je Live TV-instellingen op al je apparaten bewaren?"</string>
+    <string name="iptv_setup_sync_keep_question">"Je Nuvio-instellingen op al je apparaten bewaren?"</string>
     <string name="iptv_setup_sync_save">"Bewaar mijn instellingen"</string>
     <string name="iptv_setup_sync_not_now">"Niet nu"</string>
     <string name="iptv_setup_sync_saved_title">Opgeslagen instellingen gevonden</string>

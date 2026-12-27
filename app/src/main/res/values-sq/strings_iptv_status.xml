@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Konfigurimi yt Live TV është shumë i madh për t\'u ruajtur në cloud."</string>
     <string name="iptv_status_sync_unreachable">"Nuk u arrit dot sinkronizimi. Do të provojë përsëri."</string>
     <string name="iptv_setup_sync_heading">"Sinkronizimi i konfigurimit"</string>
-    <string name="iptv_setup_sync_keep_question">"Ta mbani konfigurimin tuaj Live TV në të gjitha pajisjet tuaja?"</string>
+    <string name="iptv_setup_sync_keep_question">"Ta mbani konfigurimin tuaj Nuvio në të gjitha pajisjet tuaja?"</string>
     <string name="iptv_setup_sync_save">"Ruaj konfigurimin tim"</string>
     <string name="iptv_setup_sync_not_now">"Jo tani"</string>
     <string name="iptv_setup_sync_saved_title">Gjetëm një konfigurim të ruajtur</string>

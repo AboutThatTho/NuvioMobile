@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Tu configuración de Live TV es demasiado grande para guardarla en la nube."</string>
     <string name="iptv_status_sync_unreachable">"No se pudo conectar con la sincronización. Se intentará de nuevo."</string>
     <string name="iptv_setup_sync_heading">"Sincronización de configuración"</string>
-    <string name="iptv_setup_sync_keep_question">"¿Mantener tu configuración de Live TV en todos tus dispositivos?"</string>
+    <string name="iptv_setup_sync_keep_question">"¿Mantener tu configuración de Nuvio en todos tus dispositivos?"</string>
     <string name="iptv_setup_sync_save">"Guardar mi ajuste"</string>
     <string name="iptv_setup_sync_not_now">"Ahora no"</string>
     <string name="iptv_setup_sync_saved_title">Encontramos una configuración guardada</string>

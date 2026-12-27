@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"إعداد Nuvio كبير جدًا لحفظه في السحابة."</string>
     <string name="iptv_status_sync_unreachable">"تعذّر الوصول إلى المزامنة. ستتم المحاولة مجددًا."</string>
     <string name="iptv_setup_sync_heading">"مزامنة الإعداد"</string>
-    <string name="iptv_setup_sync_keep_question">"الاحتفاظ بإعدادات Live TV على كل أجهزتك؟"</string>
+    <string name="iptv_setup_sync_keep_question">"الاحتفاظ بإعدادات Nuvio على كل أجهزتك؟"</string>
     <string name="iptv_setup_sync_save">"حفظ إعداداتي"</string>
     <string name="iptv_setup_sync_not_now">"ليس الآن"</string>
     <string name="iptv_setup_sync_saved_title">عثرنا على إعدادات محفوظة</string>

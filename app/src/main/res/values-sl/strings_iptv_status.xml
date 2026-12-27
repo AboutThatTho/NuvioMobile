@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Vaša nastavitev Live TV je prevelika za shranjevanje v oblak."</string>
     <string name="iptv_status_sync_unreachable">"Sinhronizacije ni bilo mogoče doseči. Poskus bo ponovljen."</string>
     <string name="iptv_setup_sync_heading">"Sinhronizacija nastavitve"</string>
-    <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Live TV na vseh vaših napravah?"</string>
+    <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Nuvio na vseh vaših napravah?"</string>
     <string name="iptv_setup_sync_save">"Shrani mojo nastavitev"</string>
     <string name="iptv_setup_sync_not_now">"Ne zdaj"</string>
     <string name="iptv_setup_sync_saved_title">Našli smo shranjeno nastavitev</string>

@@ -164,6 +164,8 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     // Setup Sync starts with the setup, not with Home after it: signing in here brings the saved setup over right away.
     val sync = rememberCloudSync()
     LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
+    // What it brings loads behind these pages, to be ready when Home opens.
+    LaunchedEffect(Unit) { runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.startInSetup(context) } }
     // Whether to sync, once that is known: answered, or on by itself because this account already had a saved setup.
     var syncAnswer by remember { mutableStateOf<Boolean?>(null) }
     // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).

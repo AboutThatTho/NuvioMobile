@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Sua configuração de TV ao vivo é grande demais para salvar na nuvem."</string>
     <string name="iptv_status_sync_unreachable">"Não foi possível alcançar a sincronização. Vai tentar de novo."</string>
     <string name="iptv_setup_sync_heading">"Sincronização da configuração"</string>
-    <string name="iptv_setup_sync_keep_question">"Manter sua configuração de Live TV em todos os seus dispositivos?"</string>
+    <string name="iptv_setup_sync_keep_question">"Manter sua configuração do Nuvio em todos os seus dispositivos?"</string>
     <string name="iptv_setup_sync_save">"Salvar minha configuração"</string>
     <string name="iptv_setup_sync_not_now">"Agora não"</string>
     <string name="iptv_setup_sync_saved_title">Encontrámos uma configuração guardada</string>

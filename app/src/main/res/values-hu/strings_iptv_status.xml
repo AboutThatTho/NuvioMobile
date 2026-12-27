@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"A Live TV-beállításaid túl nagyok a felhőbe mentéshez."</string>
     <string name="iptv_status_sync_unreachable">"Nem sikerült elérni a szinkronizálást. Újra próbálja."</string>
     <string name="iptv_setup_sync_heading">"Beállítások szinkronizálása"</string>
-    <string name="iptv_setup_sync_keep_question">"Megtartod a Live TV beállításodat az összes eszközödön?"</string>
+    <string name="iptv_setup_sync_keep_question">"Megtartod a Nuvio-beállításodat az összes eszközödön?"</string>
     <string name="iptv_setup_sync_save">"Beállításom mentése"</string>
     <string name="iptv_setup_sync_not_now">"Most nem"</string>
     <string name="iptv_setup_sync_saved_title">Találtunk egy mentett beállítást</string>

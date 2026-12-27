@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Penyiapan Nuvio Anda terlalu besar untuk disimpan ke cloud."</string>
     <string name="iptv_status_sync_unreachable">"Tidak dapat menjangkau sinkronisasi. Akan dicoba lagi."</string>
     <string name="iptv_setup_sync_heading">"Sinkronisasi Penyiapan"</string>
-    <string name="iptv_setup_sync_keep_question">"Simpan pengaturan Live TV-mu di semua perangkatmu?"</string>
+    <string name="iptv_setup_sync_keep_question">"Simpan pengaturan Nuvio-mu di semua perangkatmu?"</string>
     <string name="iptv_setup_sync_save">"Simpan Pengaturanku"</string>
     <string name="iptv_setup_sync_not_now">"Tidak Sekarang"</string>
     <string name="iptv_setup_sync_saved_title">Pengaturan Tersimpan Ditemukan</string>

@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Налаштування Nuvio надто великі для збереження в хмарі."</string>
     <string name="iptv_status_sync_unreachable">"Не вдалося зв’язатися із синхронізацією. Буде повторено."</string>
     <string name="iptv_setup_sync_heading">"Синхронізація налаштувань"</string>
-    <string name="iptv_setup_sync_keep_question">"Зберігати налаштування Live TV на всіх ваших пристроях?"</string>
+    <string name="iptv_setup_sync_keep_question">"Зберігати налаштування Nuvio на всіх ваших пристроях?"</string>
     <string name="iptv_setup_sync_save">"Зберегти моє налаштування"</string>
     <string name="iptv_setup_sync_not_now">"Не зараз"</string>
     <string name="iptv_setup_sync_saved_title">Ми знайшли збережене налаштування</string>

@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"Nuvio の設定が大きすぎてクラウドに保存できません。"</string>
     <string name="iptv_status_sync_unreachable">"同期に接続できませんでした。後で再試行します。"</string>
     <string name="iptv_setup_sync_heading">"設定の同期"</string>
-    <string name="iptv_setup_sync_keep_question">"Live TVの設定をすべてのデバイスで維持しますか？"</string>
+    <string name="iptv_setup_sync_keep_question">"Nuvioの設定をすべてのデバイスで維持しますか？"</string>
     <string name="iptv_setup_sync_save">"セットアップを保存"</string>
     <string name="iptv_setup_sync_not_now">"今はしない"</string>
     <string name="iptv_setup_sync_saved_title">保存済みのセットアップが見つかりました</string>

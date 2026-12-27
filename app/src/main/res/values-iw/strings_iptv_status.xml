@@ -46,7 +46,7 @@
     <string name="iptv_status_sync_too_big">"הגדרת Nuvio גדולה מדי לשמירה בענן."</string>
     <string name="iptv_status_sync_unreachable">"אין חיבור לסנכרון. ינסה שוב."</string>
     <string name="iptv_setup_sync_heading">"סנכרון ההגדרה"</string>
-    <string name="iptv_setup_sync_keep_question">"לשמור את הגדרות Live TV שלכם בכל המכשירים?"</string>
+    <string name="iptv_setup_sync_keep_question">"לשמור את הגדרות Nuvio שלכם בכל המכשירים?"</string>
     <string name="iptv_setup_sync_save">"שמירת ההגדרות שלי"</string>
     <string name="iptv_setup_sync_not_now">"לא עכשיו"</string>
     <string name="iptv_setup_sync_saved_title">מצאנו הגדרה שמורה</string>
