@@ -20,7 +20,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -54,7 +54,7 @@ class DiscoverSavedPicksTest {
         picks.draw(answers, shown, enough) { it }.map { it.key }
 
     @Test
-    fun `only what is saved to watch is drawn, and it is offered once there is some`() = runTest {
+    fun `only what is saved to watch is drawn, and it is offered once there is some`() = runBlocking<Unit> {
         items.value = listOf(saved("tt1", status = TrackingListStatus.COMPLETED), saved("tt2", "series", TrackingListStatus.DROPPED))
         assertFalse(picks.offered.first())
         assertEquals(emptyList<String>(), draw())
@@ -64,7 +64,7 @@ class DiscoverSavedPicksTest {
     }
 
     @Test
-    fun `it follows the kind and the length chosen, and skips what was already up`() = runTest {
+    fun `it follows the kind and the length chosen, and skips what was already up`() = runBlocking<Unit> {
         items.value = listOf(saved("tt80"), saved("tt85"), saved("tt140"), saved("tt4", "series"))
         assertEquals(listOf("tv:4"), draw(DiscoverAnswers(watch = DiscoverWatch.SERIES)))
         assertEquals(setOf("movie:80", "movie:85"), draw(DiscoverAnswers(time = DiscoverTime.UNDER_90)).toSet())
@@ -72,14 +72,14 @@ class DiscoverSavedPicksTest {
     }
 
     @Test
-    fun `a long list is not looked up whole`() = runTest {
+    fun `a long list is not looked up whole`() = runBlocking<Unit> {
         items.value = List(500) { saved("tt${it + 1}") }
         assertEquals(12, draw().size)
         coVerify(exactly = 12) { api.getMovieDetails(any(), any(), any()) }
     }
 
     @Test
-    fun `a title that can't be looked up is passed over`() = runTest {
+    fun `a title that can't be looked up is passed over`() = runBlocking<Unit> {
         items.value = listOf(saved("tt1"), saved("tt2"))
         coEvery { api.getMovieDetails(1, any(), any()) } throws java.io.IOException()
         assertEquals(listOf("movie:2"), draw())
