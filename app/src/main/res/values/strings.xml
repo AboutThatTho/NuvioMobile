@@ -970,7 +970,7 @@
     <string name="sub_libass_render_mode_overlay">Overlay</string>
     <string name="sub_libass_render_mode_overlay_sub">Renders subtitles on a separate surface layer. Preserves HDR output. Subtitle timing may not be perfectly accurate on some devices.</string>
     <string name="autoplay_preload_next_episode">Preload Next Episode Sources</string>
-    <string name="autoplay_preload_next_episode_sub">Start searching for sources in the background before the next episode button appears.</string>
+    <string name="autoplay_preload_next_episode_sub">Find the next episode\'s source and load its first seconds before the next episode button appears.</string>
     <string name="autoplay_reuse_last_link">Reuse Last Link</string>
     <string name="autoplay_reuse_last_link_sub">Auto-play your last working stream for this same movie/episode when cache is still valid</string>
     <string name="autoplay_last_link_cache">Last Link Cache Duration</string>

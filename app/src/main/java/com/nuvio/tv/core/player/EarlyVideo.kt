@@ -30,7 +30,8 @@ import kotlinx.coroutines.runInterruptible
 /**
  * Load Before Play: while a title's page is open, the first seconds of the video Play would start are read into
  * memory (its header, its index and the picture from where you left off), over the player's own connection. The
- * player gets those bytes first and goes on over the network from there ([EarlyVideoSource]).
+ * player gets those bytes first and goes on over the network from there ([EarlyVideoSource]). An HLS video is a list of
+ * small files instead: its playlists and first pieces are read ([EarlyHlsReader]).
  *
  * One video at a time. Dropped when the page closes, another video plays, or memory runs short.
  */
@@ -39,8 +40,10 @@ internal object EarlyVideo {
     /** How much is read: [ms] of video, never more than [bytes]. */
     data class Amount(val ms: Long, val bytes: Long)
 
-    private class Held(val url: String, val headers: Map<String, String>, val startMs: Long, val network: DataSource.Factory, room: Long) {
+    private class Held(val url: String, val headers: Map<String, String>, val startMs: Long, val network: DataSource.Factory, room: Long, isHls: Boolean) {
         val bytes = EarlyVideoBytes(room)
+        val hls = if (isHls) EarlyHlsBytes(room) else null
+        val kilobytes get() = (hls?.size() ?: bytes.size()) shr 10
         var loading: Job? = null
         var used = false
     }
@@ -62,13 +65,15 @@ internal object EarlyVideo {
     fun load(context: Context, url: String, rawHeaders: Map<String, String>?, filename: String?, startMs: Long, onDead: () -> Unit = {}) {
         val app = context.applicationContext
         val headers = PlayerMediaSourceFactory.sanitizeHeaders(rawHeaders)
-        if (!suits(url, filename)) return drop()
+        val isHls = isHls(url, filename)
+        if (!isHls && !suits(url, filename)) return drop()
         val amount = amountFor(app) ?: return drop()
         synchronized(this) {
             held?.let { if (!it.used && it.url == url && it.headers == headers && it.startMs == startMs) { dropLater(KEEP_UNUSED_MS); return } }
             drop()
-            Held(url, headers, startMs, RedirectPinningDataSource.Factory(
-                PlayerPlaybackNetworking.createDataSourceFactory(app, headers), url, headers), amount.bytes
+            val connection = PlayerPlaybackNetworking.createDataSourceFactory(app, headers)
+            Held(url, headers, startMs, if (isHls) connection else RedirectPinningDataSource.Factory(connection, url, headers),
+                amount.bytes, isHls
             ).also { video ->
                 held = video
                 watchMemory()
@@ -81,7 +86,7 @@ internal object EarlyVideo {
     private suspend fun fill(video: Held, amount: Amount, onDead: () -> Unit) {
         val began = SystemClock.elapsedRealtime()
         val loadedMs = runCatching { runInterruptible { read(video, amount) } }
-        Log.i(TAG, "read ${video.bytes.size() shr 10} KB, ${loadedMs.getOrNull() ?: "part"} ms of video from ${video.startMs} " +
+        Log.i(TAG, "read ${video.kilobytes} KB, ${loadedMs.getOrNull() ?: "part"} ms of video from ${video.startMs} " +
             "in ${SystemClock.elapsedRealtime() - began} ms${loadedMs.exceptionOrNull()?.let { " (${it.javaClass.simpleName})" }.orEmpty()}")
         val answer = generateSequence(loadedMs.exceptionOrNull()) { it.cause }.take(8)
             .filterIsInstance<HttpDataSource.InvalidResponseCodeException>().firstOrNull()?.responseCode
@@ -110,12 +115,14 @@ internal object EarlyVideo {
     fun inFrontOf(network: DataSource.Factory, url: String, headers: Map<String, String>): DataSource.Factory {
         val mine = matching(url, headers)
         if (mine == null) { drop(); return network }
+        // The addresses in a playlist can run out: a second start asks for a new one.
+        if (mine.hls != null && mine.used) { drop(); return network }
         // What is still on its way is the player's to read now.
         mine.loading?.cancel()
         mine.used = true
         dropLater(KEEP_AFTER_USE_MS)
-        Log.i(TAG, "player starts with ${mine.bytes.size() shr 10} KB")
-        return EarlyVideoSource.Factory(network, url, mine.bytes)
+        Log.i(TAG, "player starts with ${mine.kilobytes} KB")
+        return mine.hls?.let { EarlyHlsSource.Factory(network, it) } ?: EarlyVideoSource.Factory(network, url, mine.bytes)
     }
 
     private fun matching(url: String, headers: Map<String, String>) = held?.takeIf { it.url == url && it.headers == headers }
@@ -134,6 +141,7 @@ internal object EarlyVideo {
 
     /** Reads as the player does: header and index, then the pictures and sound from the place it will start at. */
     private fun read(video: Held, amount: Amount): Long {
+        video.hls?.let { return EarlyHlsReader(video.network, it).read(video.url, video.startMs, amount.ms, DeviceMatchScore.maxComfortableLines()) }
         val extractor = MediaExtractorCompat(DefaultExtractorsFactory(), EarlyVideoRecorder.Factory(video.network, video.bytes))
         try {
             extractor.setDataSource(Uri.parse(video.url), 0L)
@@ -160,15 +168,23 @@ internal object EarlyVideo {
 
     /** Whether [load] would read this one now. */
     fun wouldLoad(context: Context, url: String, filename: String?): Boolean =
-        suits(url, filename) && amountFor(context.applicationContext) != null
+        (suits(url, filename) || isHls(url, filename)) && amountFor(context.applicationContext) != null
 
-    /** A plain video file on the internet: not a playlist, and not this device's own Usenet or torrent server. */
-    internal fun suits(url: String, filename: String?): Boolean {
+    /** An HLS playlist on the internet, told as the player tells it. */
+    internal fun isHls(url: String, filename: String?): Boolean = isOnline(url) &&
+        PlayerMediaSourceFactory.inferMimeType(url, filename) == MimeTypes.APPLICATION_M3U8
+
+    private fun isOnline(url: String): Boolean {
         val uri = Uri.parse(url)
         if (uri.scheme != "http" && uri.scheme != "https") return false
         val host = uri.host?.lowercase() ?: return false
-        if (host == "localhost" || host == "::1" || host.startsWith("127.")) return false
-        return listOfNotNull(uri.path, filename).none { name ->
+        return host != "localhost" && host != "::1" && !host.startsWith("127.")
+    }
+
+    /** A plain video file on the internet: not a playlist, and not this device's own Usenet or torrent server. */
+    internal fun suits(url: String, filename: String?): Boolean {
+        if (!isOnline(url)) return false
+        return listOfNotNull(Uri.parse(url).path, filename).none { name ->
             PLAYLISTS.any { name.endsWith(it, ignoreCase = true) }
         }
     }

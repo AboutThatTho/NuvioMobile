@@ -242,7 +242,8 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                     useLongReadTimeout = isLoopbackUrl(url),
                 ),
             )
-            if (isHls) HlsParameterSetInitDataSource.Factory(adaptiveFactory) else adaptiveFactory
+            // Fork: the playlists and first pieces read already (EarlyVideo.kt).
+            if (isHls) HlsParameterSetInitDataSource.Factory(com.nuvio.tv.core.player.EarlyVideo.inFrontOf(adaptiveFactory, url, sanitizedHeaders)) else adaptiveFactory
         } else {
             PlayerPlaybackNetworking.createDataSourceFactory(context, sanitizedHeaders)
         }

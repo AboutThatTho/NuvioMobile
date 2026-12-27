@@ -6,9 +6,11 @@ import android.util.Log
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.domain.model.Stream
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Finds the best source that works in a list where many don't: add-ons often list mirrors of a video that is long gone.
@@ -20,6 +22,7 @@ internal object LinkSweep {
     const val AT_ONCE = 6
     const val MAX_LINKS = 90
     const val BUDGET_MS = 25_000L
+    internal const val START_AFTER_MS = 1_000L
     private const val DEAD_BEFORE_OTHERS = 2
     private const val TAG = "LinkSweep"
 
@@ -34,11 +37,10 @@ internal object LinkSweep {
         val aliveAt = HashSet<String>()
         while (left.isNotEmpty() && checked < MAX_LINKS && now() - began < BUDGET_MS) {
             val batch = left.take(AT_ONCE)
-            val dead = coroutineScope { batch.map { async { isDead(it) } }.awaitAll() }
+            val dead = coroutineScope { batch.map { async { isDead(it).also { dead -> if (dead) SourceHealth.rest(it) } } }.awaitAll() }
             checked += batch.size
             batch.forEachIndexed { i, stream ->
                 if (dead[i]) {
-                    SourceHealth.rest(stream)
                     places(stream).forEach { deadAt[it] = (deadAt[it] ?: 0) + 1 }
                 } else aliveAt += places(stream)
             }
@@ -53,6 +55,16 @@ internal object LinkSweep {
         }
         Log.i(TAG, "none of $checked works")
         return null
+    }
+
+    /**
+     * [firstAlive], but never waiting longer than [START_AFTER_MS]: then the best one not known to be dead starts while the
+     * others are still being checked in [scope]. What that finds is known by the time this one fails.
+     */
+    suspend fun aliveOrBest(scope: CoroutineScope, ordered: List<Stream>, isDead: suspend (Stream) -> Boolean): Stream? {
+        val sweep = scope.async { firstAlive(ordered, isDead = isDead) }
+        withTimeoutOrNull(START_AFTER_MS) { sweep.join() }
+        return if (sweep.isCompleted) sweep.await() else ordered.firstOrNull { !SourceHealth.isResting(it) }
     }
 
     /** Where a link comes from: its add-on and its site. */

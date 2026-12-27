@@ -1981,6 +1981,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                 })
 
                 addAnalyticsListener(object : AnalyticsListener {
+                    private var startLoadFailures = 0
+
                     override fun onPlaybackStateChanged(eventTime: AnalyticsListener.EventTime, state: Int) {
                         playbackAnalyticsDiagnostics.onPlaybackStateChanged(eventTime, state)
                     }
@@ -2187,14 +2189,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                     ) {
                         if (mediaLoadData.isStartupMediaLoad()) {
                             startupTrace?.mark(MovieStartupStep.LOAD_ERROR, error.findHttpStatus())
+                            // Fork: a source that is dead before it starts makes way at once.
+                            if (!wasCanceled) moveOnFromDeadStart(url, mediaLoadData.dataType, ++startLoadFailures, error)
                         }
-                        playbackAnalyticsDiagnostics.onLoadError(
-                            eventTime = eventTime,
-                            loadEventInfo = loadEventInfo,
-                            mediaLoadData = mediaLoadData,
-                            error = error,
-                            wasCanceled = wasCanceled
-                        )
+                        playbackAnalyticsDiagnostics.onLoadError(eventTime, loadEventInfo, mediaLoadData, error, wasCanceled)
                     }
                 })
             }
