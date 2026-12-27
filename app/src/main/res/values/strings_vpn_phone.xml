@@ -11,7 +11,7 @@
 
     <!-- The page on the phone -->
     <string name="vpn_phone_title">Add a VPN Profile</string>
-    <string name="vpn_phone_heading">Send a VPN profile to your TV</string>
+    <string name="vpn_phone_heading">Send a VPN Profile to Your TV</string>
     <string name="vpn_phone_instructions">Choose a WireGuard .conf, an OpenVPN .ovpn or a certificate ZIP from your VPN provider. The TV checks it and saves it encrypted.</string>
     <string name="vpn_phone_choose">Choose a File</string>
     <string name="vpn_phone_send">Send to TV</string>

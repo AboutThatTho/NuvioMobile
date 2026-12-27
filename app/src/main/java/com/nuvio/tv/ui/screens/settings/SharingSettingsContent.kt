@@ -73,6 +73,7 @@ internal fun SharingSettingsContent(
     val drive by live.cloudSync.connection.collectAsStateWithLifecycle()
     val vault = live.cloudSync.vault
     val vaultErasedAt = vault?.erasedAt?.collectAsStateWithLifecycle()?.value
+    val vaultWaits = vault?.waits?.collectAsStateWithLifecycle(false)?.value == true
     var vaultPage by remember { mutableStateOf<String?>(null) }
     val liveSettings by live.settings.collectAsStateWithLifecycle()
     val primary = active == 1
@@ -251,10 +252,15 @@ internal fun SharingSettingsContent(
                         if (cloud.available) {
                             when {
                                 !drive.connected -> {
-                                    item(key = "drive_about") { SettingsNote(context.getString(if (vault != null) R.string.setup_vault_about else R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
+                                    item(key = "drive_about") { SettingsNote(context.getString(if (vaultWaits) R.string.setup_vault_join_body else if (vault != null) R.string.setup_vault_about else R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
                                     item(key = "drive_connect") {
                                         if (vault != null) SettingsActionRow(context.getString(R.string.iptv_settings_turn_on), context.getString(R.string.iptv_settings_save_this_tv_s_setup_and_keep_every), onClick = { live.cloudSync.connect() }, enabled = !drive.busy, modifier = indent)
                                         else SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.cloudSync.connect() }, modifier = indent)
+                                    }
+                                    if (vault != null && vaultWaits) item(key = "vault_start_over") {
+                                        SettingsActionRow(context.getString(R.string.setup_vault_start_over), null, modifier = indent, enabled = !drive.busy, onClick = {
+                                            confirm(context.getString(R.string.setup_vault_start_over), context.getString(R.string.setup_vault_start_over_body), context.getString(R.string.setup_vault_start_over)) { vault.startOver() }
+                                        })
                                     }
                                 }
                                 !cloud.enabled -> {
@@ -280,9 +286,6 @@ internal fun SharingSettingsContent(
                                         }
                                         item(key = "vault_devices") {
                                             SettingsActionRow(context.getString(R.string.setup_vault_devices), context.getString(R.string.setup_vault_devices_note), onClick = { vaultPage = "devices" }, modifier = indent)
-                                        }
-                                        item(key = "vault_code") {
-                                            SettingsActionRow(context.getString(R.string.setup_vault_code), context.getString(R.string.setup_vault_code_note), onClick = { vaultPage = "code" }, modifier = indent)
                                         }
                                     }
                                     item(key = "parts_label") { SettingsSectionLabel(context.getString(R.string.iptv_settings_what_to_sync), indent) }
@@ -424,7 +427,6 @@ internal fun SharingSettingsContent(
     if (vault != null) when (vaultPage) {
         "add" -> com.nuvio.tv.livetv.sync.SetupApproveDialog(vault) { vaultPage = null }
         "devices" -> com.nuvio.tv.livetv.sync.SetupDevicesDialog(vault) { vaultPage = null }
-        "code" -> com.nuvio.tv.livetv.sync.SetupCodeDialog(vault) { vaultPage = null }
     }
     val close = { dialog = null }
     when (val d = dialog) {

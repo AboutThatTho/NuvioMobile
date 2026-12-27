@@ -71,7 +71,7 @@ internal fun PhoneSetupPage(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            LauncherLogo(modifier = Modifier.height(72.dp))
+            LauncherLogo(modifier = Modifier.height(72.dp).then(rememberSetupLogoSlide(onFirstPage = true).logo))
             Spacer(Modifier.height(28.dp))
             PromoSlogan(MaterialTheme.typography.displayLarge)
         }

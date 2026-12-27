@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -40,7 +41,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** This device asking to open the saved setup. [digits] once another device answered; [confirmed] once they matched here. */
-data class SetupJoin(val digits: String? = null, val confirmed: Boolean = false, val wrongCode: Boolean = false, val busy: Boolean = false)
+data class SetupJoin(val digits: String? = null, val confirmed: Boolean = false)
 
 /** This device letting another one in. [digits] once one is waiting. */
 data class SetupApproval(val digits: String? = null, val done: Boolean = false, val message: String? = null)
@@ -49,8 +50,8 @@ data class SetupApproval(val digits: String? = null, val done: Boolean = false, 
  * This device's side of our own Setup Sync server (backend/sync), where [LiveTvCloudSync] keeps the Nuvio setup.
  *
  * The setup is encrypted with a key our server never sees. The key also waits in the person's Nuvio account ([AccountKey]), so
- * signing in there is enough on a new device. When it isn't there (nobody updated yet), the new device gets it from one
- * that has it (both show the same six digits), or with the recovery code.
+ * signing in there is enough on a new device. When it isn't there (nobody updated yet), the new device keeps looking for it
+ * ([waits]), or gets it from one that has it (both show the same six digits).
  */
 @Singleton
 class SetupVault internal constructor(
@@ -104,6 +105,9 @@ class SetupVault internal constructor(
     private val _join = MutableStateFlow<SetupJoin?>(null)
     /** Set while this device waits to be let in. */
     val join: StateFlow<SetupJoin?> = _join.asStateFlow()
+    private val waitsFor = MutableStateFlow(store.getString(KEY_WAITS, null))
+    /** Sync was turned on here, but the saved setup can't be opened yet: [joinIfWaiting] keeps trying, also after a restart. */
+    val waits: Flow<Boolean> = combine(waitsFor, person) { owner, now -> owner != null && owner == now }
     private val _approval = MutableStateFlow<SetupApproval?>(null)
     /** Set while this device is letting another one in. */
     val approval: StateFlow<SetupApproval?> = _approval.asStateFlow()
@@ -148,6 +152,7 @@ class SetupVault internal constructor(
 
     private fun take(new: Seat) {
         store.edit().clear().apply()
+        waitsFor.value = null
         write(new)
         seat = new
         _erasedAt.value = null
@@ -159,6 +164,7 @@ class SetupVault internal constructor(
 
     private fun forget(message: String?) {
         store.edit().clear().apply()
+        waitsFor.value = null
         seat = null
         stopApproving()
         _erasedAt.value = null
@@ -219,7 +225,14 @@ class SetupVault internal constructor(
         if (_erasedAt.value != null) inAccount = null
         if (inAccount === here || _erasedAt.value != null) return
         val saved = accountKey.read(here.owner)
-        if (saved == null || saved.epoch != here.epoch || !saved.key.contentEquals(here.key)) accountKey.write(here.owner, SetupKey(here.key, here.epoch))
+        if (saved == null || saved.epoch != here.epoch || !saved.key.contentEquals(here.key)) {
+            accountKey.write(here.owner, SetupKey(here.key, here.epoch))
+            // Their next device depends on it, so make sure Nuvio's server really kept it.
+            if (accountKey.read(here.owner)?.key?.contentEquals(here.key) != true) {
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Setup Sync: the Nuvio account didn't keep the key")
+                return
+            }
+        }
         inAccount = here
     }
 
@@ -242,7 +255,7 @@ class SetupVault internal constructor(
         while (asking) asking = !letIn(Waiting(person))
     }
 
-    /** For someone with no other device and no code: this device's setup becomes the saved one. */
+    /** For someone with no other device: this device's setup becomes the saved one. */
     fun startOver() = getIn { create(Waiting(it), startOver = true) }
 
     private fun getIn(how: suspend (AuthState.FullAccount) -> Unit) {
@@ -319,15 +332,25 @@ class SetupVault internal constructor(
      * Gets in with the key from the Nuvio account, for someone whose other devices sync. Asks and shows nothing. False:
      * there is no such key, or it no longer opens what is saved.
      */
-    suspend fun joinByLogin(): Boolean = orNull("Joining by itself") {
+    suspend fun joinByLogin(): Boolean = orNull("Joining by itself") { joiningQuietly.withLock { joinOnce() } } ?: false
+
+    private val joiningQuietly = Mutex()
+
+    private suspend fun joinOnce(): Boolean {
         val person = login.value as? AuthState.FullAccount
         val saved = if (base == null || seat != null || person == null) null else accountKey.read(person.userId)
-        if (person == null || saved == null) return@orNull false
+        if (person == null || saved == null) return false
         val me = Waiting(person)
         me.device = withLogin("/v1/devices", me, JSONObject()).getString("device")
         finish(me, saved.key, saved.epoch)
-        true
-    } ?: false
+        return true
+    }
+
+    /** One more try at [joinByLogin], for a device that [waits]. */
+    suspend fun joinIfWaiting(): Boolean {
+        val owner = waitsFor.value ?: return false
+        return joining?.isActive != true && (login.value as? AuthState.FullAccount)?.userId == owner && joinByLogin()
+    }
 
     /** [me] gets in with the key from the Nuvio account, if it is there. */
     private suspend fun openWithLogin(me: Waiting): Boolean = orNull("The key in the Nuvio account") {
@@ -354,13 +377,14 @@ class SetupVault internal constructor(
         me.device = asked.getString("device")
         if (openWithLogin(me)) return true
         waiting = me
+        store.edit().putString(KEY_WAITS, me.owner.userId).apply()
+        waitsFor.value = me.owner.userId
         _join.value = SetupJoin()
         val until = android.os.SystemClock.elapsedRealtime() + ASK_AGAIN_MS
         var meeting: ByteArray? = null
         var looks = 0
         while (true) {
             delay(pollMs)
-            if (seat?.device == me.device) return true // In with the recovery code meanwhile
             if (meeting == null && android.os.SystemClock.elapsedRealtime() > until) return false
             // A device that syncs may have been updated meanwhile, and left the key there.
             if (meeting == null && ++looks % LOOKS_PER_ACCOUNT_LOOK == 0 && openWithLogin(me)) return true
@@ -408,30 +432,6 @@ class SetupVault internal constructor(
         } else {
             cancelSignIn()
             _state.update { it.copy(message = text(R.string.setup_vault_refused)) }
-        }
-    }
-
-    /** Opens the saved setup with the recovery code instead of another device. */
-    fun useCode(typed: String) {
-        val me = waiting ?: return
-        val code = SetupLock.readCode(typed)
-        if (code == null) {
-            _join.update { it?.copy(wrongCode = true) }
-            return
-        }
-        _join.update { it?.copy(busy = true, wrongCode = false) }
-        scope.launch {
-            try {
-                val found = asWaiting(me, "POST", "/v1/join/code", JSONObject().put("codeProof", SetupLock.derive(code, "code proof").url64()))
-                val epoch = found.getLong("epoch")
-                finish(me, SetupLock.open(SetupLock.derive(code, "code"), found.getString("wrappedKey").fromUrl64(), "recovery $epoch"), epoch)
-            } catch (e: Exception) {
-                Log.w(TAG, "Recovery code: ${e.message}")
-                if (waiting !== me) return@launch
-                val wrong = (e as? SetupRefused)?.error == "wrong-code"
-                _join.update { it?.copy(busy = false, wrongCode = wrong) }
-                if (!wrong) _state.update { it.copy(message = text(R.string.iptv_status_sync_unreachable)) }
-            }
         }
     }
 
@@ -516,19 +516,6 @@ class SetupVault internal constructor(
         if (seat != null) scope.launch { runCatching { ask("DELETE", "/v1/devices/$turned") } }
     }
 
-    // ------------------------------------------------------------------ recovery code
-
-    /** A new recovery code, already working; the old one no longer does. Null: the server couldn't be reached. */
-    suspend fun newCode(): String? = orNull("Recovery code") {
-        refresh()
-        val here = checkNotNull(seat)
-        val typed = SetupLock.newCode()
-        val code = checkNotNull(SetupLock.readCode(typed))
-        val wrapped = SetupLock.seal(SetupLock.derive(code, "code"), here.key, "recovery ${here.epoch}")
-        ask("PUT", "/v1/code", JSONObject().put("epoch", here.epoch).put("codeProof", SetupLock.derive(code, "code proof").url64()).put("wrappedKey", wrapped.url64()))
-        typed
-    }
-
     private suspend fun <T : Any> orNull(what: String, work: suspend () -> T): T? = try {
         work()
     } catch (e: CancellationException) {
@@ -596,8 +583,7 @@ class SetupVault internal constructor(
         runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }.getOrNull()?.trim()?.take(60)?.ifEmpty { null } ?: Build.MODEL ?: "TV"
 
     /**
-     * Takes a lost device out: everything is locked anew with a key it never gets. The recovery code stops working, as it
-     * opens the old key. False: it couldn't be done now, and nothing changed.
+     * Takes a lost device out: everything is locked anew with a key it never gets. False: it couldn't be done now, and nothing changed.
      */
     suspend fun remove(id: String): Boolean = orNull("Removing a device") {
         turning.withLock {
@@ -745,6 +731,8 @@ class SetupVault internal constructor(
         const val KEY_SEEN = "seen_version"
         /** The version of the list of devices this one last found itself on. */
         const val KEY_LISTED = "listed_version"
+        /** The Nuvio account this device waits to open the saved setup of ([waits]). */
+        const val KEY_WAITS = "waits_for"
         const val SHARED = "shared"
         const val PREVIOUS = "shared.previous"
         const val DEVICES = "devices"

@@ -72,7 +72,7 @@ class PlayerRemotePlaybackTest {
         every { subject._playbackTimeline } returns timeline
         every { subject.pendingPreviewSeekPosition } answers { callOriginal() }
         every { subject.pendingPreviewSeekPosition = any() } answers { callOriginal() }
-        every { subject.updatePlaybackTimeline(any(), any(), any(), any(), any()) } answers { callOriginal() }
+        every { subject.updatePlaybackTimeline(any(), any(), any(), any(), any(), any()) } answers { callOriginal() }
         subject.cancelRemoteNativeGesture()
         assertNull(ui.value.pendingPreviewSeekPosition)
         assertFalse(ui.value.showSeekOverlay)

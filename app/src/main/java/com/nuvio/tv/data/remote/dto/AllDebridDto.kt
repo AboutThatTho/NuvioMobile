@@ -1,7 +1,11 @@
 package com.nuvio.tv.data.remote.dto
 
 import com.squareup.moshi.Json
+import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.JsonClass
+import com.squareup.moshi.JsonReader
+import com.squareup.moshi.JsonWriter
+import com.squareup.moshi.Moshi
 
 @JsonClass(generateAdapter = true)
 data class AllDebridEnvelopeDto<T>(
@@ -31,10 +35,27 @@ data class AllDebridPinCheckDto(
     @Json(name = "apikey") val apiKey: String? = null
 )
 
-@JsonClass(generateAdapter = true)
-data class AllDebridMagnetsDto(
-    @Json(name = "magnets") val magnets: List<AllDebridMagnetDto>? = null
-)
+/** Read by [AllDebridMagnetsAdapter]. */
+data class AllDebridMagnetsDto(val magnets: List<AllDebridMagnetDto>? = null)
+
+/** AllDebrid sends "magnets" as a list, but for some accounts as an object: magnets under keys, or one magnet by itself. */
+private class AllDebridMagnetsAdapter(private val magnet: JsonAdapter<AllDebridMagnetDto>) : JsonAdapter<AllDebridMagnetsDto>() {
+    override fun fromJson(reader: JsonReader): AllDebridMagnetsDto? {
+        val data = reader.readJsonValue() as? Map<*, *> ?: return null
+        val magnets = when (val sent = data["magnets"]) {
+            is List<*> -> sent
+            is Map<*, *> -> if ("id" in sent) listOf(sent) else sent.values.filterIsInstance<Map<*, *>>()
+            else -> return AllDebridMagnetsDto()
+        }
+        return AllDebridMagnetsDto(magnets.mapNotNull(magnet::fromJsonValue))
+    }
+
+    override fun toJson(writer: JsonWriter, value: AllDebridMagnetsDto?) = throw UnsupportedOperationException("Only read")
+}
+
+/** This Moshi, able to read every shape of AllDebrid's magnets. */
+internal fun Moshi.withAllDebridMagnets(): Moshi =
+    newBuilder().add(AllDebridMagnetsDto::class.java, AllDebridMagnetsAdapter(adapter(AllDebridMagnetDto::class.java))).build()
 
 @JsonClass(generateAdapter = true)
 data class AllDebridMagnetDto(

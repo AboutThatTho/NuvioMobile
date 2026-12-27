@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -63,13 +62,16 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.player.PlayerChapters
 import com.nuvio.tv.ui.screens.player.PlayerControlsProgressBarHost
 import com.nuvio.tv.ui.screens.player.PlayerControlsTimeTextHost
+import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
+import com.nuvio.tv.ui.screens.player.formatTime
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.LocalNuTubeUpright
 import com.nuvio.tv.youtube.NuTubeRepeat
@@ -176,15 +178,18 @@ internal fun MobileNuTubeControls(
                 .onGloballyPositioned { if (height > 0) onClearance((height - it.positionInParent().y).coerceAtLeast(0f)) }
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                PlayerControlsTimeTextHost(viewModel)
-                if (!live) ChapterNow(state, viewModel, actions.onChapters, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+                if (live) BehindLive(viewModel, Modifier.weight(1f))
+                else {
+                    PlayerControlsTimeTextHost(viewModel)
+                    ChapterNow(state, viewModel, actions.onChapters, Modifier.weight(1f))
+                }
                 if (turns) OverButton(
                     if (upright) Icons.Default.Fullscreen else Icons.Default.FullscreenExit,
                     stringResource(if (upright) R.string.nutube_full_screen else R.string.nutube_full_screen_exit),
                     { NuTubeUpright.toggleFullScreen(upright) }
                 )
             }
-            if (!live) PlayerControlsProgressBarHost(
+            if (!live || rememberLiveBarShown(state, viewModel)) PlayerControlsProgressBarHost(
                 viewModel = viewModel, chapters = state.chapters, showChapterTitle = false, focusRequester = barFocus,
                 downFocusRequester = playFocus, onFocused = actions.onStay, onClick = actions.onPlayPause
             )
@@ -195,6 +200,28 @@ internal fun MobileNuTubeControls(
                 actions.onSave?.let { OverButton(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.nutube_save_to_playlist), it) }
             }
         }
+    }
+}
+
+/** The seek bar of a live stream: there only once you're behind, and where the stream can be gone back in. */
+@Composable
+private fun rememberLiveBarShown(state: PlayerUiState, viewModel: PlayerViewModel): Boolean {
+    val timeline by viewModel.playbackTimeline.collectAsState()
+    // A finger on the bar keeps it, also as it comes back to now.
+    return state.liveCanGoBack && (timeline.behindLiveMs > 0L || state.pendingPreviewSeekPosition != null)
+}
+
+/** On a live stream you paused or went back in: how far behind it is, and the way back to now. Nothing while it is live. */
+@Composable
+private fun BehindLive(viewModel: PlayerViewModel, modifier: Modifier) {
+    val timeline by viewModel.playbackTimeline.collectAsState()
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
+        if (timeline.behindLiveMs == 0L) return@Row
+        NuvioActionButton(stringResource(R.string.mpb_go_live), { viewModel.onEvent(PlayerEvent.OnGoLive) }, compact = true, lift = false)
+        if (timeline.canGoBack) Text(
+            stringResource(R.string.mpb_behind_live, formatTime(timeline.behindLiveMs)), Modifier.weight(1f, fill = false),
+            style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis // theme-check: ok: white over video
+        )
     }
 }
 

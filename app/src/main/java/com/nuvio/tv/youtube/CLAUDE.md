@@ -10,13 +10,15 @@ before touching it.
   DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `NuTubeStartupBufferPolicy`.
 - Phone: upright pages `mobile/MobileNuTubeFeed.kt` (what they list: `NuTubePhoneFeed`; channels' round pictures: `NuTubeChannelPictures`); upright player `NuTubeUpright`; the page under it `NuTubeUprightPage`; drag on the video for full screen or the small window `NuTubeFullScreenDrag`.
 - Phone: your own pages (You, from your picture; the bell) `NuTubeYours`, drawn by `mobile/MobileNuTubeYou`; Like, Comments and Save under a video `NuTubeQuickActions`; the video in view previews `mobile/MobileNuTubePreviews`; Back shrinks the video (`NuTubeShrink.onBack`).
+- Live: no bar or time at the live edge; behind it, Go Live (and the bar where the stream keeps over a minute): `mobile/MobileNuTubeControls`, `PlaybackTimelineState.behindLiveMs`, `PlayerRuntimeControllerLive`.
 - On the video itself: hold OK or a finger for 2x, tap on to skip more, pinch to fill: `NuTubeTouch` (speed `PlayerHeldSpeed`, which never saves it).
 - Play queue: `NuTubeQueue` (kept until the app closes, per profile); goes before a playlist and Autoplay's pick in `pickNext`; first row on Home with Play Queue (`withQueue`).
 - Times in descriptions and comments: `NuTubeTimes`.
 - Comments: `NuTubeComments` (one comment, both layouts); the TV reads them in `YouTubePlayerPanel`, a phone in `NuTubeCommentsSheet` (also the card under the video) (the sheet itself: `NuTubeRisingSheet`) with threads, dislikes and posting in `YouTubeCommentThreads`. Posting, a channel's introduction, its tabs and posts: the engine's `community/YouTubeCommunity` (ours).
 - Channel page: `NuTubeChannelPage` (TV header, details), `mobile/MobileNuTubeChannel` (phone) and its tabs `NuTubeChannelTabs`.
 - The Library tab `NuTubeLibrary` (rows from `NuTubeYours`; an upright phone draws it as the You page), in place of History and Playlists tabs; TV: the row of other videos under the player's buttons `NuTubePlayerRow`, and the page of them Down opens `NuTubeRelatedPage`; phone: sideways swipe between tabs `mobile/MobileTabSwipe`.
-- Carrying on after the player closes (audio, or the picture-in-picture window): `NuTubeBackground`, picture `NuTubeWindowPicture`;
+- Carrying on after the player closes: a TV's picture-in-picture window is the same player with its picture moved (`launcher/PlayerWindow.kt`);
+  background audio, and a phone's window (picture `NuTubeWindowPicture`, `NuTubeHandoff`), hand the sound to Music's player: `NuTubeBackground`;
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page
   (`NuTubeSubscriptions`), pictures while seeking (`NuTubeSeekPictures`) and downloads (shown on the shared Downloads page).

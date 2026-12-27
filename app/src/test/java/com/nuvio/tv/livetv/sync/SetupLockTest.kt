@@ -32,18 +32,6 @@ class SetupLockTest {
         assertNotEquals(one.url(), SetupLock.sealRecord(key, "a", "shared", 1, 1).url())
     }
 
-    @Test fun `a recovery code reads back however it is typed`() {
-        val code = SetupLock.newCode()
-        assertEquals(26, code.count { it != '-' })
-        assertNotEquals(code, SetupLock.newCode())
-        val secret = SetupLock.readCode(code)
-        assertArrayEquals(secret, SetupLock.readCode(" " + code.lowercase().replace("-", " ")))
-        assertArrayEquals(secret, SetupLock.readCode(code.replace('0', 'O').replace('1', 'l')))
-        assertNull(SetupLock.readCode(code.dropLast(1)))
-        assertNull(SetupLock.readCode("U" + code.drop(1)))
-        assertNull(SetupLock.readCode(""))
-    }
-
     @Test fun `two devices agree, and someone in between shows a different number`() {
         val new = SetupLock.newPair()
         val old = SetupLock.newPair()

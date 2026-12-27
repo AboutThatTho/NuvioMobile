@@ -278,7 +278,6 @@
     <string name="music_integrations_relink">"फिर लिंक करें"</string>
     <string name="music_integrations_lastfm_password">"Last.fm पासवर्ड"</string>
     <string name="music_integrations_webdav_help">"अपने सर्वर के संगीत फ़ोल्डर से स्ट्रीम करें।"</string>
-    <string name="music_integrations_import_failed">"प्लेलिस्ट इंपोर्ट नहीं हो सकी।"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic संगीत सर्वर लिंक करें।"</string>
     <string name="music_integrations_log_in">"लॉग इन"</string>
     <string name="music_integrations_turn_scrobbling_on">"स्क्रॉबलिंग चालू करें"</string>

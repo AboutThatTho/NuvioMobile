@@ -1260,7 +1260,7 @@
 <string name="iptv_stalker_err_server_error_nocode">The Stalker portal answered with an error.</string>
 <string name="iptv_stalker_err_too_many_redirects">The Stalker portal kept redirecting and never answered.</string>
 <string name="iptv_stalker_err_stream_open">The Stalker stream could not be opened. Check VPN protection and retry.</string>
-<string name="iptv_stalker_err_vpn_protection">Stalker portals require HTTP + HTTPS or Full app VPN protection. Change the VPN protection mode and retry.</string>
+<string name="iptv_stalker_err_vpn_protection">Stalker portals require HTTP + HTTPS or Full App VPN protection. Change the VPN protection mode and retry.</string>
 <string name="iptv_stalker_err_route_mismatch">The Stalker portal and stream use different VPN routes. Use a remote portal and consistent VPN protection, then retry.</string>
 <string name="iptv_stalker_err_dash_recording">This Stalker DASH stream can be played, but recording and pause buffering are unavailable.</string>
 <string name="iptv_stalker_err_vpn_profile">VPN user profile is not ready. Reopen the app before using a Stalker portal.</string>

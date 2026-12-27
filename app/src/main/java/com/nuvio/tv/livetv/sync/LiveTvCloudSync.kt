@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -61,6 +62,9 @@ enum class CloudPrompt {
 
 /** The first-run setup's look for a setup this account already saved ([LiveTvCloudSync.lookForSaved]). */
 enum class SavedSetup { LOOKING, FOUND, NONE }
+
+/** This device starting from the Google Drive backup, as its saved setup can't open here yet ([LiveTvCloudSync.startFromDrive]). */
+data class DriveStart(val busy: Boolean = false, val done: Boolean = false, val message: String? = null)
 
 enum class CloudChoice { UseSaved, Combine, Later }
 
@@ -143,13 +147,13 @@ class LiveTvCloudSync @Inject constructor(
                 delay(15 * 60_000L)
                 com.nuvio.tv.core.launcher.LauncherInFront.await()
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold()
-                if (isOn()) syncNow()
+                if (isOn()) syncNow() else vault?.joinIfWaiting()
             }
         }
         // Back in the app, or the TV was woken: another device may have saved something meanwhile. The few seconds
         // let the internet connection come back first.
         scope.launch {
-            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it) checkOnReturn() }
+            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it && vault?.joinIfWaiting() != true) checkOnReturn() }
         }
     }
 
@@ -202,7 +206,7 @@ class LiveTvCloudSync @Inject constructor(
      * stays out.
      */
     private suspend fun joinByItself(vault: SetupVault) {
-        if (!joinsByItself()) return
+        if (!joinsByItself() && !vault.waits.first()) return
         com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
         com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
         vault.joinByLogin()
@@ -233,20 +237,72 @@ class LiveTvCloudSync @Inject constructor(
             val driveId = drive.account.value?.id
             val fromDrive = if (driveId != null && (empty || isEnabled(driveId))) drive.savedCopy()?.let { CloudSpotTags.toLocal(it.data) } else null
             val older = fromDrive ?: store.getString(KEY_BASE_USER, null)?.takeIf { empty }?.let(::readBase)
-            if (older != null && prefs.syncHasSources(older)) {
-                val base = if (fromDrive != null && !empty) driveId?.let(::readBase) else null
-                val removedHere = prefs.removedSourceIds()
-                // An empty device would otherwise get back the sources removed on it as well.
-                val kept = if (empty) drive.merge(null, JSONObject(), older, false, removedHere) else older
-                val olderView = initialUpload(parts.strip(kept))
-                val merged = withEnabledValues(mergeSetups(base, local, olderView, removedHere), local, olderView)
-                if (merged.toString() != local.toString()) {
-                    safetyBackup("bringing back the setup synced before")
-                    applyShared(uid, merged)
-                }
-            }
+            if (older != null && prefs.syncHasSources(older)) bringIn(uid, local, older, if (fromDrive != null && !empty) driveId?.let(::readBase) else null)
             store.edit().putBoolean(KEY_BROUGHT, true).apply()
         }.onFailure { com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Setup Sync: the copy synced before couldn't be read yet") }
+    }
+
+    /** Combines the [older] copy with this device's setup, [local]. [uid] null: nothing is connected yet. */
+    private suspend fun bringIn(uid: String?, local: JSONObject, older: JSONObject, base: JSONObject?) {
+        val removedHere = prefs.removedSourceIds()
+        // An empty device would otherwise get back the sources removed on it as well.
+        val kept = if (prefs.syncHasSources(local)) older else drive.merge(null, JSONObject(), older, false, removedHere)
+        val olderView = initialUpload(parts.strip(kept))
+        val merged = withEnabledValues(mergeSetups(base, local, olderView, removedHere), local, olderView)
+        if (merged.toString() == local.toString()) return
+        safetyBackup("bringing back the setup synced before")
+        applyShared(uid, merged)
+    }
+
+    private val _driveStart = MutableStateFlow(DriveStart())
+    val driveStart: StateFlow<DriveStart> = _driveStart.asStateFlow()
+    /** The Google Drive sign-in [startFromDrive] may need. */
+    val driveConnection: StateFlow<DriveSyncState> get() = drive.state
+
+    /**
+     * For someone whose saved setup can't open here yet: fills this device from their Google Drive backup, so they don't
+     * start with nothing. The saved setup is left alone, and once it opens they choose what to keep ([CloudPrompt.Choose]).
+     */
+    fun startFromDrive() {
+        if (vault == null || _driveStart.value.busy) return
+        _driveStart.value = DriveStart()
+        if (drive.account.value != null) scope.launch { fillFromDrive() }
+        else {
+            drive.onNewSignIn = { drive.onNewSignIn = null; scope.launch { fillFromDrive() } }
+            drive.beginSignIn()
+        }
+    }
+
+    fun cancelDriveStart() {
+        drive.onNewSignIn = null
+        drive.cancelSignIn()
+    }
+
+    /** [DriveStart.done] was acted on. */
+    fun driveStartSeen() { _driveStart.value = DriveStart() }
+
+    private suspend fun fillFromDrive() {
+        _driveStart.value = DriveStart(busy = true)
+        val result = runCatching {
+            // As the sign-in tells it, a moment before it counts.
+            withTimeoutOrNull(5_000) { drive.account.first { it != null } }
+            val older = drive.savedCopy()?.let { CloudSpotTags.toLocal(it.data) }
+            mutex.withLock {
+                when {
+                    place.account.value != null -> true // It got in meanwhile, and what is saved counts
+                    older == null || !usable(older) -> false
+                    else -> {
+                        bringIn(null, localView(), older, null)
+                        store.edit().putBoolean(KEY_BROUGHT, true).apply()
+                        true
+                    }
+                }
+            }
+        }
+        if (result.getOrNull() == true) {
+            _driveStart.value = DriveStart(done = true)
+            vault?.cancelSignIn()
+        } else _driveStart.value = DriveStart(message = text(if (result.isSuccess) R.string.setup_vault_drive_none else R.string.iptv_status_google_unreachable))
     }
 
     private suspend fun onAccount(account: DriveAccount?) {
@@ -731,9 +787,9 @@ class LiveTvCloudSync @Inject constructor(
             (parts.isOff(SyncPart.LOGINS) && data.length() > 0)
 
     /** Writes a saved setup into this TV, leaving the parts switched off as they are here. */
-    private suspend fun applyShared(uid: String, data: JSONObject) = applyShared(uid, data, prefs.exportForSync())
+    private suspend fun applyShared(uid: String?, data: JSONObject) = applyShared(uid, data, prefs.exportForSync())
 
-    private suspend fun applyShared(uid: String, data: JSONObject, current: JSONObject) {
+    private suspend fun applyShared(uid: String?, data: JSONObject, current: JSONObject) {
         val incoming = if (prefs.syncHasSources(data)) data else CloudPreferencePatch.overlay(current, data)
         apply(uid, parts.keep(parts.strip(incoming), current))
     }
@@ -750,7 +806,7 @@ class LiveTvCloudSync @Inject constructor(
     }
 
     /** Writes a saved setup into this TV, without it being saved straight back. */
-    private suspend fun apply(uid: String, data: JSONObject) {
+    private suspend fun apply(uid: String?, data: JSONObject) {
         requireAccount(uid)
         applying = true
         try {
@@ -817,9 +873,9 @@ class LiveTvCloudSync @Inject constructor(
     }
 
     // A round that started for the previous account must never read or write the next account's copy.
-    private fun isAccount(uid: String): Boolean = place.account.value?.id == uid
+    private fun isAccount(uid: String?): Boolean = place.account.value?.id == uid
 
-    private fun requireAccount(uid: String) = check(isAccount(uid)) { "Account changed during setup sync" }
+    private fun requireAccount(uid: String?) = check(isAccount(uid)) { "Account changed during setup sync" }
 
     /** Why the saved copy couldn't be reached, when the connection knows. */
     private fun unreachable(): String = place.state.value.message ?: text(R.string.iptv_status_sync_unreachable)

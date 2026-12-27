@@ -280,7 +280,6 @@
     <string name="music_integrations_relink">"আবার লিংক"</string>
     <string name="music_integrations_lastfm_password">"Last.fm পাসওয়ার্ড"</string>
     <string name="music_integrations_webdav_help">"আপনার নিজের সার্ভার থেকে গানের ফোল্ডার স্ট্রিম করুন।"</string>
-    <string name="music_integrations_import_failed">"প্লেলিস্টটি ইম্পোর্ট করা যায়নি।"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic মিউজিক সার্ভার লিংক করুন।"</string>
     <string name="music_integrations_log_in">"লগ ইন"</string>
     <string name="music_integrations_turn_scrobbling_on">"স্ক্রবলিং চালু করুন"</string>

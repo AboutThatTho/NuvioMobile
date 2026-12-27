@@ -85,8 +85,6 @@ import com.nuvio.tv.livetv.ui.rememberLiveTvPip
 import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.mobile.MobilePipControls
 import com.nuvio.tv.mobile.MobilePipProgress
-import com.nuvio.tv.mobile.PhoneFilmPicture
-import com.nuvio.tv.mobile.PhoneFilmWindow
 import com.nuvio.tv.mobile.keyHintsShown
 import com.nuvio.tv.mobile.mobilePipDrag
 import com.nuvio.tv.mobile.mobileTap
@@ -119,7 +117,7 @@ fun BoxScope.PipWindowHost() {
     // On a phone the window is there before the player has gone, and until it plays again (NuTubeHandoff).
     val arriving = NuTubeHandoff.shrinking
     val growing = NuTubeHandoff.growing != null && rememberIsMobileView()
-    val film = PhoneFilmWindow.session?.takeIf { live == null }
+    val film = PlayerWindow.session?.takeIf { live == null && it.picture }
     val videoId = arriving ?: carried?.takeIf { NuTubeBackground.inWindow && live == null && film == null && (!overPlayer || growing) }
     val camera = rememberCameraPlayer(filmPlaying = overPlayer)
     val liveVideo = videoId != null && videoId == NuTubeLiveWindow.videoId
@@ -131,7 +129,7 @@ fun BoxScope.PipWindowHost() {
     }
     // One window: the one opened last has it.
     LaunchedEffect(live != null, videoId, film) { if (live != null || videoId != null || film != null) CameraView.close() }
-    LaunchedEffect(live != null) { if (live != null) PhoneFilmWindow.session?.close() }
+    LaunchedEffect(live != null) { if (live != null) PlayerWindow.session?.close() }
     LaunchedEffect(camera != null) { if (camera != null) closeOther() }
     if (camera != null && CameraView.fullScreen) { CameraFullScreen(camera); return }
     if (live == null && videoId == null && camera == null && film == null) return
@@ -178,7 +176,7 @@ fun BoxScope.PipWindowHost() {
         } else if (live != null) {
             LiveTvPipPicture(live)
         } else if (film != null) {
-            PhoneFilmPicture(film)
+            PlayerWindowPicture(film)
         } else if (videoId != null) {
             KeepScreenAwake(playing)
             NuTubeWindowPicture(videoId)

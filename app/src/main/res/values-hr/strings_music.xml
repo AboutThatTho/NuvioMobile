@@ -279,7 +279,6 @@
     <string name="music_integrations_relink">"Ponovno poveži"</string>
     <string name="music_integrations_lastfm_password">"Lozinka za Last.fm"</string>
     <string name="music_integrations_webdav_help">"Streamaj glazbenu mapu s vlastitog poslužitelja."</string>
-    <string name="music_integrations_import_failed">"Popis se nije mogao uvesti."</string>
     <string name="music_integrations_navidrome_help">"Poveži Navidrome / Subsonic glazbeni poslužitelj."</string>
     <string name="music_integrations_log_in">"Prijava"</string>
     <string name="music_integrations_turn_scrobbling_on">"Uključi scrobbling"</string>

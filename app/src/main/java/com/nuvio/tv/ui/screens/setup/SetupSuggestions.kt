@@ -5,9 +5,6 @@ package com.nuvio.tv.ui.screens.setup
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,20 +13,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.settings.TvSetupViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import com.nuvio.tv.ui.components.PROMO_TEXT
+import com.nuvio.tv.ui.components.PromoChoice
 
 /**
  * End of the first-run setup: the TV check from Settings → Playback → Set up for this TV, with its suggested changes
@@ -47,38 +50,30 @@ internal fun SetupSuggestions(onBack: () -> Unit, onDone: () -> Unit, viewModel:
 
     val primary = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(150); repeat(8) { if (primary.tryRequestFocus()) return@LaunchedEffect; delay(150) } }
-    TwoPaneLayout(
-        left = {
-            Text(stringResource(R.string.setup_suggest_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(20.dp))
-            Text(stringResource(R.string.setup_suggest_body), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
-        },
-        right = {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                changes.forEach { item ->
-                    Column {
-                        Text(item.title, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-                        Text(
-                            stringResource(R.string.tv_setup_row_change, item.now, item.suggested),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = NuvioTheme.colors.TextPrimary
-                        )
-                        Text(item.reason, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                    }
+    SetupPage(stringResource(R.string.setup_suggest_title), stringResource(R.string.setup_suggest_body)) {
+        PromoChoice(
+            stringResource(R.string.setup_suggest_apply), Modifier.focusRequester(primary),
+            stringResource(R.string.setup_suggest_apply_note), Icons.Default.Check
+        ) { viewModel.applyAll { onDone() } }
+        PromoChoice(stringResource(R.string.setup_suggest_keep), note = stringResource(R.string.setup_suggest_keep_note), icon = Icons.Default.Schedule, onClick = onDone)
+        // Under the answers, which keep their place. It has to fit without scrolling: a remote can't reach text.
+        val short = changes.size > MOST_WITH_REASONS
+        Column(Modifier.promoCard(), verticalArrangement = Arrangement.spacedBy(if (short) 6.dp else 12.dp)) {
+            changes.forEach { item ->
+                Column {
+                    Text(
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(color = NuvioTheme.colors.TextPrimary, fontWeight = FontWeight.Bold)) { append(item.title) }
+                            append("  ${item.now} → ${item.suggested}")
+                        },
+                        style = if (short) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium, color = PROMO_TEXT.first()
+                    )
+                    if (!short) Text(item.reason, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
                 }
             }
-            Spacer(Modifier.height(24.dp))
-            Button(onClick = { viewModel.applyAll { onDone() } }, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
-                Text(stringResource(R.string.setup_suggest_apply))
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.setup_suggest_keep))
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.setup_back))
-            }
         }
-    )
+    }
 }
+
+/** With more changes than this each shows only what changes, not why (Settings → Playback has the reasons). */
+private const val MOST_WITH_REASONS = 2

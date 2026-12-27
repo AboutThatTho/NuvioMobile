@@ -269,15 +269,18 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * Plays one track from [positionMs]. A nuTube video carries on as audio this way (NuTubeBackground); like any
      * new track, it becomes the queue.
      */
-    fun playFrom(song: Song, positionMs: Long) {
+    fun playFrom(song: Song, positionMs: Long, start: Boolean = true) {
         if (player == null) appContext?.let { init(it) }
         if (song.videoId.isBlank()) return
         originalQueue = listOf(song)
         _state.update { it.copy(queue = listOf(song), index = 0, error = null) }
         resumeVideoId = song.videoId
         resumePositionMs = positionMs.coerceAtLeast(0L)
+        startPaused = !start
         playCurrent()
     }
+
+    val isReady: Boolean get() = player?.playbackState == Player.STATE_READY
 
     private val soundKind = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
 

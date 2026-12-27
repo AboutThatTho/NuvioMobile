@@ -8,7 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.ui.components.picture
@@ -32,11 +35,12 @@ import org.robolectric.annotation.GraphicsMode
 class NuTubeUprightPageTest {
     @get:Rule val compose = createComposeRule()
 
+    private val played = mutableListOf<String>()
     private val done = mutableListOf<String>()
     private val actions = NuTubeUprightActions(
         onLoadRelated = {}, onLoadComments = {}, onChannel = { done += "channel" }, onSubscribe = { done += "subscribe" },
         onLike = { done += "like" }, onDislike = { done += "dislike" }, onComments = { done += "comments" }, onChat = { done += "chat" },
-        onSave = { done += "save" }, onDownload = { done += "download" }, onSeekTo = {}, onPlay = {}, onOpenChannel = { _, _ -> },
+        onSave = { done += "save" }, onDownload = { done += "download" }, onSeekTo = {}, onPlay = { played += it.videoId.orEmpty() }, onOpenChannel = { _, _ -> },
     )
     private val info = YtVideoInfo(
         videoId = "v", title = "Ocarina of Time Any% v1.0 in 1:24:27 [Former WR]", author = "Player 5", channelId = "c", authorImage = null,
@@ -135,4 +139,35 @@ class NuTubeUprightPageTest {
     @Config(qualifiers = "hi-w360dp-h740dp-port-xhdpi")
     fun `the buttons go to a line of their own beside a long word for Subscribed`() =
         show("upright long words", YtPlayerState(info = info.copy(subscribed = true), comments = comments))
+
+    private fun video(n: Int, title: String, author: String, live: Boolean = false, kind: YtKind = YtKind.VIDEO) = YtItem(
+        kind = kind, title = title, author = author, thumbnail = null, badge = "1:20:48", videoId = "r$n".takeIf { kind == YtKind.VIDEO },
+        channelId = "c$n", meta = "50K views • 2 weeks ago", isLive = live,
+        percentWatched = 0, source = io.mockk.mockk(relaxed = true)
+    )
+    private val related = listOf(
+        video(1, "Help Your Toddler Talk: First Words & Animals (80 Min) Ms Rachel Baby's First Words and Songs", "Rachel Baby Academy with a Very Long Channel Name"),
+        video(2, "Drew Builds Stuff", "Drew", kind = YtKind.CHANNEL),
+        video(3, "We Take A Flight Abroad For The Price Of A Train Ticket!", "The Long Way Wrong"),
+    )
+
+    private fun relatedPage(name: String) {
+        show(name, YtPlayerState(info = info, related = related))
+        compose.onNode(androidx.compose.ui.test.hasScrollToIndexAction()).performScrollToIndex(5)
+        settle()
+        compose.picture("$name scrolled")
+        compose.assertTapsFit()
+        compose.onNodeWithText(related[2].title).performClick()
+        assertEquals(listOf("r3"), played)
+        // The dots open the queue's menu.
+        compose.onAllNodesWithContentDescription(text(R.string.mui_options)).onFirst().performClick()
+        settle()
+        compose.picture("$name menu")
+    }
+
+    @Test fun `related videos look like Home's`() = relatedPage("upright related")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi")
+    fun `an upright tablet has related videos two across`() = relatedPage("upright related tablet")
 }

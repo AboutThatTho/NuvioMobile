@@ -134,4 +134,21 @@ class LivePlaybackUiPolicyTest {
         assertFalse(next.grew)
         assertEquals(2_700_000L, next.firstDurationMs)
     }
+
+    @Test
+    fun `a nuTube stream is live, a recording still being made is not`() {
+        fun growing(type: String) = io.mockk.mockk<PlayerRuntimeController> {
+            io.mockk.every { contentType } returns type
+        }.isGrowingRecording
+        org.junit.Assert.assertFalse(growing("youtube"))
+        org.junit.Assert.assertTrue(growing("recording"))
+    }
+
+    @Test
+    fun `some seconds behind is as good as live`() {
+        fun behind(ms: Long) = PlaybackTimelineState(currentPosition = 100_000L - ms, duration = 115_000L, isLive = true, liveEdgeMs = 100_000L).behindLiveMs
+        org.junit.Assert.assertEquals(0L, behind(-5_000))
+        org.junit.Assert.assertEquals(0L, behind(5_000))
+        org.junit.Assert.assertEquals(20_000L, behind(20_000))
+    }
 }

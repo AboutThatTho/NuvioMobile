@@ -278,7 +278,6 @@
     <string name="music_integrations_relink">"重新关联"</string>
     <string name="music_integrations_lastfm_password">"Last.fm 密码"</string>
     <string name="music_integrations_webdav_help">"从你自己的服务器串流音乐文件夹。"</string>
-    <string name="music_integrations_import_failed">"无法导入该播放列表。"</string>
     <string name="music_integrations_navidrome_help">"关联 Navidrome / Subsonic 音乐服务器。"</string>
     <string name="music_integrations_log_in">"登录"</string>
     <string name="music_integrations_turn_scrobbling_on">"开启 scrobble"</string>

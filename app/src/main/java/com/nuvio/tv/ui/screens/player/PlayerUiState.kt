@@ -286,7 +286,9 @@ data class PlayerUiState(
     // When true, suppress all torrent stats text (buffer, seeds, peers, speed)
     // from loading overlay, rebuffering indicator, and corner overlay.
     val hideTorrentStats: Boolean = true,
-    val isLive: Boolean = false
+    val isLive: Boolean = false,
+    /** A live stream that can be gone back in. */
+    val liveCanGoBack: Boolean = false
 ) {
     /** Subtitle style to render with, after applying the HDR override for the current video. */
     val effectiveSubtitleStyle: SubtitleStyleSettings
@@ -345,8 +347,17 @@ data class PlaybackTimelineState(
     /** True for live windows (Live TV / live HLS), not VOD HLS. */
     val isLive: Boolean = false,
     /** Wall-clock time spent playing the current live stream. */
-    val watchedDurationMs: Long = 0L
-)
+    val watchedDurationMs: Long = 0L,
+    /** Where "now" is on a live stream; 0 when unknown. */
+    val liveEdgeMs: Long = 0L
+) {
+    /** The stream keeps enough of itself for going back to be worth it; anything that isn't live does. */
+    val canGoBack: Boolean get() = !isLive || duration >= LivePlaybackUiPolicy.GO_BACK_MIN_MS
+
+    /** How far behind "now" a live stream plays; 0 while it is as good as live. */
+    val behindLiveMs: Long
+        get() = if (isLive && liveEdgeMs > 0L) (liveEdgeMs - currentPosition).takeIf { it > LivePlaybackUiPolicy.BEHIND_LIVE_MS } ?: 0L else 0L
+}
 
 data class TrackInfo(
     val index: Int,
@@ -395,6 +406,8 @@ data class SubtitleSyncCue(
 
 sealed class PlayerEvent {
     data object OnPlayPause : PlayerEvent()
+    /** A live stream goes on from now. */
+    data object OnGoLive : PlayerEvent()
     data class OnSetPlaybackPaused(val paused: Boolean) : PlayerEvent()
     data object OnSeekForward : PlayerEvent()
     data object OnSeekBackward : PlayerEvent()

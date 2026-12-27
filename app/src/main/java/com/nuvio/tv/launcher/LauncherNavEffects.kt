@@ -47,7 +47,7 @@ fun LauncherNavEffects(navController: NavHostController) {
             navController.currentBackStackEntryFlow,
             com.nuvio.tv.livetv.ui.LiveTvFullscreen.active,
             com.nuvio.tv.livetv.ui.LiveTvPip.active,
-            androidx.compose.runtime.snapshotFlow { com.nuvio.tv.mobile.PhoneFilmWindow.session != null }
+            androidx.compose.runtime.snapshotFlow { PlayerWindow.session?.picture == true }
         ) { entry, liveFullscreen, liveWindow, filmWindow ->
             val route = entry.destination.route
             NuTubeBackground.currentRoute = route
@@ -66,7 +66,7 @@ fun LauncherNavEffects(navController: NavHostController) {
             .profileManager().activeProfileId.collect { com.nuvio.tv.core.player.WatchQueue.use(context, it) }
     }
 
-    com.nuvio.tv.mobile.PhoneFilmWindow.NavEffect(navController)
+    PlayerWindow.NavEffect(navController)
     if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.mobile.PhoneTvLinkEffect() else TvLinkEffect(navController)
 
     // Whether Nuvio is on screen: closing the app never starts nuTube's audio.

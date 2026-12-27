@@ -33,9 +33,6 @@ internal object SetupLock {
     private const val PAD = 16 * 1024
     private const val NONCE = 12
     private const val POINT = 65
-    /** No 0/O or 1/I/L mix-ups: [readCode] takes either. */
-    private const val LETTERS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-    private const val CODE_LETTERS = 26
     private val random = SecureRandom()
 
     fun random(size: Int) = ByteArray(size).also(random::nextBytes)
@@ -83,27 +80,6 @@ internal object SetupLock {
         val padded = ByteBuffer.wrap(open(derive(key, "records"), sealed, "$name $version $epoch"))
         val small = ByteArray(padded.int).also(padded::get)
         return InflaterInputStream(ByteArrayInputStream(small)).use { it.readBytes() }.toString(Charsets.UTF_8)
-    }
-
-    // ------------------------------------------------------------------ recovery code
-
-    /** A new recovery code: 128 random bits as letters and numbers in groups. */
-    fun newCode(): String {
-        var left = BigInteger(1, random(16))
-        val letters = CharArray(CODE_LETTERS)
-        for (i in letters.indices.reversed()) {
-            letters[i] = LETTERS[left.and(BigInteger.valueOf(31)).toInt()]
-            left = left.shiftRight(5)
-        }
-        return String(letters).chunked(5).joinToString("-")
-    }
-
-    /** The secret in a typed code, however it was spaced or capitalized; null when it can't be one. */
-    fun readCode(typed: String): ByteArray? {
-        val letters = typed.uppercase(java.util.Locale.ROOT).filter { it.isLetterOrDigit() }
-            .replace('O', '0').replace('I', '1').replace('L', '1')
-        if (letters.length != CODE_LETTERS || letters.any { it !in LETTERS }) return null
-        return letters.toByteArray(Charsets.US_ASCII)
     }
 
     // ------------------------------------------------------------------ approving a device

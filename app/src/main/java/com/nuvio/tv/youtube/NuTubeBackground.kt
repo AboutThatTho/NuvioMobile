@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.launcher.PlayerWindow
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.music.MusicVideoSession
 import kotlinx.coroutines.CoroutineScope
@@ -26,9 +27,10 @@ import androidx.compose.runtime.setValue
  * A nuTube video carries on when you leave it with one of the player's two buttons: Play Audio in Background (the
  * sound alone) or Picture-in-Picture (its picture too, in Nuvio's small window). Leaving any other way stops it, unless
  * Settings › Music keeps videos playing ([YouTubeSettings.keepPlayingOnBack]): a playing one then goes on as audio. The
- * video player only lives while its screen is open, so the sound is handed to Music's background player (InAppMusic),
- * at the same moment. Opening the video again starts it where the audio got to, and the audio stops once the video is
- * playing.
+ * sound is handed to Music's background player (InAppMusic); the video's own player goes on until that one is ready, so
+ * nothing stops in between ([PlayerWindow], [handOver]). On a TV the window needs no handing over: it is the video's own
+ * player with its picture moved ([PlayerWindow]), and nothing here is used for it. Opening the video again starts it
+ * where the audio got to, and the audio stops once the video is playing.
  *
  * Everything here runs on the main thread.
  */
@@ -100,6 +102,15 @@ object NuTubeBackground {
     /** One of the player's two buttons: the video carries on as [mode] once the player closes, which the caller does next. */
     fun carryOnAs(mode: CarryOn) { leavingAs = mode }
 
+    /** Back out of a playing video, with the setting that keeps it sounding: as the Background button. False when Back just closes it. */
+    fun keepsOnBack(context: Context, player: com.nuvio.tv.ui.screens.player.PlayerViewModel, carryOn: ((CarryOn) -> Unit)?): Boolean {
+        val time = player.playbackTimeline.value
+        if (carryOn == null || !player.uiState.value.isPlaying || time.isLive || time.duration <= 0L) return false
+        if (MusicVideoSession.owns(player.youtubeVideoId()) || !YouTubeSettings.keepPlayingOnBack(context)) return false
+        carryOn(CarryOn.AUDIO)
+        return true
+    }
+
     /** A phone's video was pulled down to the small window: it sits at the bottom right, and a paused one stays paused. */
     fun shrunk(context: Context, playing: Boolean) {
         com.nuvio.tv.launcher.PipWindow.toCorner(context)
@@ -121,7 +132,7 @@ object NuTubeBackground {
     fun onPlayerLeft(context: Context, last: Snapshot?, musicVideo: Boolean = false) {
         val pressed = leavingAs
         leavingAs = null
-        last ?: return
+        if (last == null) { sounding()?.close(); return }
         val mode = pressed ?: if (last.playing && !musicVideo && YouTubeSettings.keepPlayingOnBack(context)) CarryOn.AUDIO else return
         // Where the video actually stopped: its last reported position plus the time since (it was playing until
         // now), so the sound neither repeats nor skips what was just heard.
@@ -136,11 +147,12 @@ object NuTubeBackground {
     private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn, settle: Long) {
         val app = context.applicationContext
         // A live one only in the window, which plays it itself (NuTubeLiveWindow).
-        if (last.live && mode != CarryOn.WINDOW) return
-        if (!last.live && last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS) return
+        if ((last.live && mode != CarryOn.WINDOW) ||
+            (!last.live && last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS)
+        ) { sounding()?.close(); return }
         main.postDelayed({
             // Another video (up next, previous, a related pick) took its place, or the app is closing: nothing to carry on.
-            if (currentRoute?.startsWith("player") == true || !appVisible) return@postDelayed
+            if (currentRoute?.startsWith("player") == true || !appVisible) { sounding()?.close(); return@postDelayed }
             start(app, last, mode)
         }, settle)
     }
@@ -176,10 +188,56 @@ object NuTubeBackground {
         startJob = scope.launch {
             // The links the video just played from. Not worth a wait: without them Music looks the video up itself.
             kotlinx.coroutines.withTimeoutOrNull(LINKS_MS) { runCatching { InAppMusic.getReady(context, s.videoId) } }
+            val video = sounding()
+            if (video != null) { handOver(context, song, video); return@launch }
             InAppMusic.playFrom(context, song, s.positionMs)
             if (quiet) InAppMusic.pause()
         }
         followProgress(context, s)
+    }
+
+    /** The video's own player, still sounding after its page has gone. */
+    private fun sounding(): PlayerWindow.Session? = PlayerWindow.session?.takeIf { !it.picture }
+
+    /**
+     * The background sound loads a moment ahead of [video] and waits there; when the video arrives, it goes and the
+     * video stops. Nuvio left meanwhile: both stay silent, as background sound does then.
+     */
+    private suspend fun handOver(context: Context, song: Song, video: PlayerWindow.Session) {
+        InAppMusic.playAlongside(true)
+        try {
+            var lead = FIRST_LEAD_MS
+            var jumped = android.os.SystemClock.elapsedRealtime()
+            InAppMusic.playFrom(context, song, video.positionMs() + lead, start = false)
+            kotlinx.coroutines.withTimeoutOrNull(HANDOVER_MS) {
+                while (appVisible && PlayerWindow.session === video && !InAppMusic.isPlayingNow) {
+                    if (!InAppMusic.isReady) {
+                        kotlinx.coroutines.delay(HANDOVER_LOOK_MS)
+                        continue
+                    }
+                    if (jumped > 0L) {
+                        lead = nextLead(android.os.SystemClock.elapsedRealtime() - jumped)
+                        jumped = 0L
+                    }
+                    val at = video.positionMs()
+                    when (pictureStep(at, InAppMusic.currentPositionMs(), video.sounds())) {
+                        PictureStep.WAIT -> Unit
+                        PictureStep.JUMP -> {
+                            InAppMusic.seekTo(if (video.sounds()) at + lead else at)
+                            jumped = android.os.SystemClock.elapsedRealtime()
+                        }
+                        PictureStep.GO -> break
+                    }
+                    kotlinx.coroutines.delay(HANDOVER_LOOK_MS)
+                }
+            }
+            if (!appVisible) return
+            if (!InAppMusic.isPlayingNow) InAppMusic.toggle()
+            kotlinx.coroutines.withTimeoutOrNull(STARTS_MS) { InAppMusic.state.first { it.isPlaying } }
+        } finally {
+            video.close()
+            InAppMusic.playAlongside(false)
+        }
     }
 
     /**
@@ -284,6 +342,7 @@ object NuTubeBackground {
     private fun release() {
         startJob?.cancel()
         startJob = null
+        sounding()?.close() // Stopped before the background sound had taken over
         syncJob?.cancel()
         syncJob = null
         idleJob?.cancel()
@@ -298,6 +357,12 @@ object NuTubeBackground {
 }
 
 private const val LINKS_MS = 1_500L
+
+/** The background sound is waited for this long; then the video stops anyway. */
+private const val HANDOVER_MS = 15_000L
+private const val HANDOVER_LOOK_MS = 30L
+/** From asking the sound to go to hearing it. */
+private const val STARTS_MS = 1_000L
 
 /** This close to the sound, the video takes over as it is. */
 private const val NEAR_MS = 2_500L
@@ -344,7 +409,7 @@ fun NuTubeBackgroundPlayerHooks(
             }
     }
     androidx.compose.runtime.DisposableEffect(videoId) {
-        onDispose { if (videoId != null) NuTubeBackground.onPlayerLeft(context, snapshot[0], musicVideo) }
+        onDispose { if (videoId != null && !PlayerWindow.shows(player)) NuTubeBackground.onPlayerLeft(context, snapshot[0], musicVideo) }
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         player.uiState.collect { ui ->

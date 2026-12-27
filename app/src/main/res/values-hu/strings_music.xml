@@ -280,7 +280,6 @@
     <string name="music_integrations_relink">"Újrakapcsolás"</string>
     <string name="music_integrations_lastfm_password">"Last.fm-jelszó"</string>
     <string name="music_integrations_webdav_help">"Zenemappa lejátszása saját szerverről."</string>
-    <string name="music_integrations_import_failed">"A listát nem sikerült importálni."</string>
     <string name="music_integrations_navidrome_help">"Kapcsolj össze egy Navidrome / Subsonic zeneszervert."</string>
     <string name="music_integrations_log_in">"Bejelentkezés"</string>
     <string name="music_integrations_turn_scrobbling_on">"Scrobbling bekapcsolása"</string>

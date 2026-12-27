@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -58,7 +60,10 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.mobile.ChannelLine
+import com.nuvio.tv.mobile.SmallVideo
+import com.nuvio.tv.mobile.TABLET_DP
+import com.nuvio.tv.mobile.VideoCard
 import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioMenuDialog
@@ -82,6 +87,8 @@ class NuTubeUprightActions(
     val onSeekTo: (Long) -> Unit,
     val onPlay: (YtItem) -> Unit,
     val onOpenChannel: (channelId: String, name: String) -> Unit,
+    /** Looks up the round picture of a related video's channel. */
+    val onFindPicture: suspend (item: YtItem, channel: String) -> Unit = { _, _ -> },
 )
 
 /**
@@ -94,6 +101,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
     LaunchedEffect(info?.videoId) { if (info != null) actions.onLoadRelated() }
     LaunchedEffect(info?.videoId, info?.commentsKey) { if (info?.commentsKey != null) actions.onLoadComments() }
     val edge = NuvioTheme.spacing.lg
+    val across = if (LocalConfiguration.current.screenWidthDp >= TABLET_DP) 2 else 1
     val queued = rememberNuTubeQueue()
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
     menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
@@ -119,11 +127,17 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
         }
         if (queued.isNotEmpty()) {
             item(key = "queue") { Heading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = edge)) }
-            items(queued) { item -> RelatedLine(item, actions, { menuFor = item }, Modifier.padding(horizontal = edge)) }
+            items(queued) { item -> SmallVideo(item, Modifier.padding(horizontal = edge), { actions.onPlay(item) }, { menuFor = item }) }
         }
         if (state.related.isNotEmpty()) {
             item(key = "related") { Heading(stringResource(R.string.nutube_related_videos), Modifier.padding(horizontal = edge)) }
-            items(state.related) { item -> RelatedLine(item, actions, { menuFor = item }.takeIf { NuTubeQueue.canHold(item) }, Modifier.padding(horizontal = edge)) }
+            // As on Home: across the page, two beside each other on a tablet.
+            items(state.related.chunked(across)) { line ->
+                Row(if (across > 1) Modifier.padding(horizontal = edge) else Modifier, horizontalArrangement = Arrangement.spacedBy(edge)) {
+                    line.forEach { item -> Box(Modifier.weight(1f)) { Related(item, across == 1, actions) { menuFor = item } } }
+                    repeat(across - line.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
         }
         // The details couldn't be loaded: without this the page under the video was blank.
         state.message?.takeIf { info == null && !state.loading }?.let { message ->
@@ -137,6 +151,17 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
             }
         }
     }
+}
+
+/** A related video, or a channel among them, as nuTube's Home draws it. */
+@Composable
+private fun Related(item: YtItem, wide: Boolean, actions: NuTubeUprightActions, onMenu: () -> Unit) {
+    val channelId = item.channelId.takeIf { item.kind == YtKind.CHANNEL }
+    if (channelId != null) ChannelLine(item, Modifier.padding(horizontal = if (wide) NuvioTheme.spacing.lg else 0.dp), { actions.onOpenChannel(channelId, item.title) }, null)
+    else VideoCard(
+        item, wide, ownPage = false, { actions.onPlay(item) }, onMenu.takeIf { NuTubeQueue.canHold(item) },
+        findPicture = { actions.onFindPicture(item, it) }, onChannel = actions.onOpenChannel
+    )
 }
 
 @Composable
@@ -292,37 +317,6 @@ private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx
     }
 }
 
-/** A related video or channel: its picture on the left, what it is on the right. */
-@Composable
-private fun RelatedLine(item: YtItem, actions: NuTubeUprightActions, onHold: (() -> Unit)?, modifier: Modifier) {
-    val channelId = item.channelId.takeIf { item.kind == YtKind.CHANNEL }
-    Row(
-        modifier.fillMaxWidth().mobileHold(onHold).clickable(role = Role.Button) { if (channelId != null) actions.onOpenChannel(channelId, item.title) else actions.onPlay(item) },
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-    ) {
-        Picture(item.thumbnail, item.badge, Modifier.weight(RELATED_PICTURE))
-        Column(Modifier.weight(1f - RELATED_PICTURE), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            Text(
-                item.title,
-                style = MaterialTheme.typography.titleSmall,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-            val detail = listOfNotNull(item.author, item.meta, item.postTime).filter { it.isNotBlank() }.distinct().joinToString("  ·  ")
-            if (detail.isNotBlank()) {
-                Text(
-                    detail,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
 /** A 16:9 picture with the length or start time on its corner. */
 @Composable
 private fun Picture(url: String?, badge: String?, modifier: Modifier) {
@@ -344,9 +338,8 @@ private fun Picture(url: String?, badge: String?, modifier: Modifier) {
     }
 }
 
-/** How much of the screen's width a chapter card takes, and a related video's picture of its line. */
+/** How much of the screen's width a chapter card takes. */
 private const val CHAPTER_WIDTH = 0.42f
-private const val RELATED_PICTURE = 0.42f
 
 /** The channel's round picture, and the room of each icon: four of them fit beside "Subscribed" on a 360 dp phone. */
 private val PICTURE_SIZE = 40.dp

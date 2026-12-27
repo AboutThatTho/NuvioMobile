@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mpb_up_next">Up next</string>
-    <string name="mpb_go_live">Go live</string>
+    <string name="mpb_go_live">Go Live</string>
     <string name="mpb_play">Play</string>
     <string name="mpb_pause">Pause</string>
     <string name="mpb_game">Game</string>

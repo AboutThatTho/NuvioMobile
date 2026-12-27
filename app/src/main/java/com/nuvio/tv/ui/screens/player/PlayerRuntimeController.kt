@@ -411,10 +411,12 @@ class PlayerRuntimeController(
         duration: Long = _playbackTimeline.value.duration,
         bufferedPosition: Long = _playbackTimeline.value.bufferedPosition,
         isLive: Boolean = _playbackTimeline.value.isLive,
-        watchedDurationMs: Long = _playbackTimeline.value.watchedDurationMs
+        watchedDurationMs: Long = _playbackTimeline.value.watchedDurationMs,
+        liveEdgeMs: Long = _playbackTimeline.value.liveEdgeMs
     ) {
-        if (_uiState.value.isLive != isLive) {
-            _uiState.update { it.copy(isLive = isLive) }
+        val liveCanGoBack = isLive && isYouTubeLive && duration >= LivePlaybackUiPolicy.GO_BACK_MIN_MS
+        if (_uiState.value.isLive != isLive || _uiState.value.liveCanGoBack != liveCanGoBack) {
+            _uiState.update { it.copy(isLive = isLive, liveCanGoBack = liveCanGoBack) }
         }
         _playbackTimeline.update {
             it.copy(
@@ -422,7 +424,8 @@ class PlayerRuntimeController(
                 duration = duration.coerceAtLeast(0L),
                 bufferedPosition = bufferedPosition.coerceAtLeast(0L),
                 isLive = isLive,
-                watchedDurationMs = watchedDurationMs.coerceAtLeast(0L)
+                watchedDurationMs = watchedDurationMs.coerceAtLeast(0L),
+                liveEdgeMs = liveEdgeMs
             )
         }
     }
@@ -432,7 +435,8 @@ class PlayerRuntimeController(
         duration: Long,
         bufferedPosition: Long,
         playerReportsLive: Boolean,
-        isPlaying: Boolean
+        isPlaying: Boolean,
+        liveEdgeMs: Long = 0L
     ) {
         livePlaybackLatched = LivePlaybackUiPolicy.nextLiveLatch(
             playerReportsLive = playerReportsLive,
@@ -453,7 +457,8 @@ class PlayerRuntimeController(
             duration = duration,
             bufferedPosition = bufferedPosition,
             isLive = isLive,
-            watchedDurationMs = watched
+            watchedDurationMs = watched,
+            liveEdgeMs = liveEdgeMs
         )
     }
 
@@ -463,7 +468,7 @@ class PlayerRuntimeController(
         liveWatchClock.reset()
         pendingPreviewSeekPosition = null
         if (_uiState.value.isLive) {
-            _uiState.update { it.copy(isLive = false) }
+            _uiState.update { it.copy(isLive = false, liveCanGoBack = false) }
         }
         _playbackTimeline.value = PlaybackTimelineState()
     }

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.PlayerWindow
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.screens.player.PlayerControlsProgressBarHost
@@ -104,7 +105,7 @@ internal fun MobileFilmPage(player: PlayerViewModel) {
         }
         val buttons = rememberScrollState()
         Row(Modifier.rowEdgeFade(buttons, edge).horizontalScroll(buttons).padding(horizontal = edge), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-            NuvioActionButton(stringResource(R.string.pip_title), { PhoneFilmWindow.shrink(context, player) })
+            NuvioActionButton(stringResource(R.string.pip_title), { PlayerWindow.shrink(context, player) })
             if (state.currentSeason != null) NuvioActionButton(stringResource(R.string.cd_episodes), { player.onEvent(PlayerEvent.OnShowEpisodesPanel) })
             NuvioActionButton(stringResource(R.string.cd_sources), { player.onEvent(PlayerEvent.OnShowSourcesPanel) })
             NuvioActionButton(stringResource(R.string.cd_subtitles), { player.onEvent(PlayerEvent.OnShowSubtitleOverlay) })

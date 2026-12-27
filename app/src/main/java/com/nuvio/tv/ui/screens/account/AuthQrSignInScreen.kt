@@ -81,6 +81,9 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.ui.components.BrandWordmark
+import com.nuvio.tv.ui.components.promoGlowBackground
+import com.nuvio.tv.ui.screens.setup.SetupPageTitle
+import com.nuvio.tv.ui.screens.setup.promoCard
 import com.nuvio.tv.ui.components.SkeletonBar
 import com.nuvio.tv.ui.components.rememberShimmerBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -112,6 +115,7 @@ fun AuthQrSignInScreen(
     val handheld = phoneView || com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nuvio's page in the browser on a phone or tablet, no QR
     val useEmailLogin = viewModel.usesEmailPasswordLogin // Someone's own server only: a Nuvio password is never typed in here
     val useQrLogin = !useEmailLogin && !handheld
+    val setupLook = isOnboardingMode && !handheld // One of the first-run setup's pages: drawn like them
     val isApproved = remember(uiState.qrLoginStatus) {
         uiState.qrLoginStatus?.contains("approved", ignoreCase = true) == true
     }
@@ -189,7 +193,7 @@ fun AuthQrSignInScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
-            .authGradientBackground()
+            .then(if (setupLook) Modifier.promoGlowBackground() else Modifier.authGradientBackground())
     ) {
         val stackModifier = if (phoneView) Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()) else Modifier.fillMaxSize()
         val authLayout: @Composable (@Composable (Modifier) -> Unit) -> Unit = { content ->
@@ -205,7 +209,10 @@ fun AuthQrSignInScreen(
             onCancelLink = viewModel::clearQrLoginSession,
             onLeave = { if (isOnboardingMode) continueFromAuthScreen() else leaveAuthScreen() }
         ) else authLayout { weightMod ->
-            AuthQrBrandPanel(
+            if (setupLook) SetupPageTitle(
+                stringResource(R.string.mobile_welcome_title), stringResource(R.string.mobile_welcome_body),
+                weightMod.padding(start = 56.dp, end = 40.dp)
+            ) else AuthQrBrandPanel(
                 modifier = if (phoneView) Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp) else weightMod
                     .fillMaxHeight()
                     .padding(start = 56.dp, end = 56.dp),
@@ -215,7 +222,7 @@ fun AuthQrSignInScreen(
             )
 
             AuthQrLoginPane(
-                modifier = (if (phoneView) Modifier.fillMaxWidth().padding(bottom = 32.dp) else Modifier
+                modifier = if (setupLook) Modifier.width(516.dp).fillMaxHeight().padding(end = 56.dp) else (if (phoneView) Modifier.fillMaxWidth().padding(bottom = 32.dp) else Modifier
                     .width(460.dp)
                     .fillMaxHeight())
                     .background(AuthPaneBackground)
@@ -230,6 +237,7 @@ fun AuthQrSignInScreen(
                 uiState = uiState,
                 isSignedIn = isSignedIn,
                 isOnboardingMode = isOnboardingMode,
+                setupLook = setupLook,
                 useEmailLogin = useEmailLogin,
                 onSignIn = viewModel::signIn,
                 onRefreshOrSignOut = {
@@ -340,6 +348,7 @@ private fun AuthQrLoginPane(
     uiState: AccountUiState,
     isSignedIn: Boolean,
     isOnboardingMode: Boolean,
+    setupLook: Boolean,
     useEmailLogin: Boolean,
     onSignIn: (String, String) -> Unit,
     onRefreshOrSignOut: () -> Unit,
@@ -349,49 +358,54 @@ private fun AuthQrLoginPane(
     val focusEmail = useEmailLogin && !isSignedIn
     val focusMainAction = !focusEmail && !uiState.isLoading
     Column(
-        modifier = modifier.padding(horizontal = 48.dp),
+        modifier = if (setupLook) modifier else modifier.padding(horizontal = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = if (isSignedIn) {
-                stringResource(R.string.auth_qr_synced_data)
-            } else if (useEmailLogin) {
-                stringResource(R.string.auth_email_instruction)
-            } else {
-                stringResource(R.string.auth_qr_scan_instruction)
-            },
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = AuthTextSecondary,
-                fontSize = 15.sp,
-                lineHeight = 21.sp
-            ),
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(28.dp))
-
-        if (isSignedIn && !isOnboardingMode) {
-            AccountConnectedStatsStrip(
-                stats = uiState.connectedStats,
-                isLoading = uiState.isStatsLoading
+        // The setup's page says what it is for on its left, and draws the code on a card as its first page does.
+        if (!setupLook) {
+            Text(
+                text = if (isSignedIn) {
+                    stringResource(R.string.auth_qr_synced_data)
+                } else if (useEmailLogin) {
+                    stringResource(R.string.auth_email_instruction)
+                } else {
+                    stringResource(R.string.auth_qr_scan_instruction)
+                },
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    color = AuthTextSecondary,
+                    fontSize = 15.sp,
+                    lineHeight = 21.sp
+                ),
+                textAlign = TextAlign.Center
             )
-        } else if (isSignedIn && isOnboardingMode) {
-            StatusPill(
-                text = stringResource(R.string.auth_qr_finishing),
-                containerColor = AuthSecondaryButtonBackground,
-                contentColor = AuthTextSecondary
-            )
-        } else if (useEmailLogin) {
-            AuthEmailLoginForm(
-                uiState = uiState,
-                onSignIn = onSignIn,
-                initialFocusRequester = initialFocusRequester
-            )
-        } else {
-            AuthQrCodeBlock(uiState = uiState)
+            Spacer(modifier = Modifier.height(28.dp))
         }
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Column(if (setupLook) Modifier.promoCard() else Modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+            if (isSignedIn && !isOnboardingMode) {
+                AccountConnectedStatsStrip(
+                    stats = uiState.connectedStats,
+                    isLoading = uiState.isStatsLoading
+                )
+            } else if (isSignedIn && isOnboardingMode) {
+                StatusPill(
+                    text = stringResource(R.string.auth_qr_finishing),
+                    containerColor = AuthSecondaryButtonBackground,
+                    contentColor = AuthTextSecondary
+                )
+            } else if (useEmailLogin) {
+                AuthEmailLoginForm(
+                    uiState = uiState,
+                    onSignIn = onSignIn,
+                    initialFocusRequester = initialFocusRequester
+                )
+            } else {
+                AuthQrCodeBlock(uiState = uiState)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(if (setupLook) 16.dp else 28.dp))
         Row(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically

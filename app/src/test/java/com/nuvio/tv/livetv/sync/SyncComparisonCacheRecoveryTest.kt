@@ -27,6 +27,7 @@ import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -429,6 +430,29 @@ class SyncComparisonCacheRecoveryTest {
         suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
         assertSourcesMerged(local)
         assertEquals(0, server.saves)
+    }
+
+    @Test fun `a device that can't open the saved setup yet fills itself from Google Drive, and nothing is saved anywhere`() {
+        val server = FakeDrive(remote())
+        val vault = newVault(id = null)
+        val cloud = LiveTvCloudSync(context, prefs, newDrive(server), vault).also { owners += it }
+        local = setup(emptyList(), emptyList())
+        cloud.startFromDrive()
+        runBlocking { kotlinx.coroutines.withTimeout(10_000) { cloud.driveStart.first { it.done } } }
+        assertEquals("what was removed here stays removed", ids(remote(), "playlists") - "removed", ids(local, "playlists"))
+        assertEquals(0, server.saves)
+        io.mockk.verify { vault.cancelSignIn() }
+        io.mockk.verify(exactly = 0) { vault.startOver() }
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertEquals("the backup isn't brought in twice", 1, applied.size)
+    }
+
+    @Test fun `an empty Google Drive says so and changes nothing`() {
+        val cloud = LiveTvCloudSync(context, prefs, newDrive(FakeDrive(null)), newVault(id = null)).also { owners += it }
+        cloud.startFromDrive()
+        val end = runBlocking { kotlinx.coroutines.withTimeout(10_000) { cloud.driveStart.first { it.done || it.message != null } } }
+        assertEquals(context.getString(com.nuvio.tv.R.string.setup_vault_drive_none), end.message)
+        assertTrue(applied.isEmpty())
     }
 
     @Test fun `only someone signed in who never synced is asked`() {

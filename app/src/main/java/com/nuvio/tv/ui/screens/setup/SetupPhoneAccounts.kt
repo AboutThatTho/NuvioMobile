@@ -78,8 +78,8 @@ private fun SyncOffer(sync: LiveTvCloudSync, onNext: (Boolean) -> Unit) {
 
 /**
  * With our own server. An account that already has a saved setup syncs here too, unasked: the phone only shows a question
- * when this TV has a setup as well. Anyone else says yes or no. Letting this TV in and the recovery code are for the TV
- * alone (SetupSyncPage), as the phone's page isn't private.
+ * when this TV has a setup as well. Anyone else says yes or no. Letting this TV in is for the TV alone
+ * (SetupSyncPage), as the phone's page isn't private.
  */
 @Composable
 internal fun SavedSetupOffer(sync: LiveTvCloudSync, connected: Boolean, onNext: (Boolean) -> Unit) {

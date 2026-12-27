@@ -185,7 +185,7 @@
     
 <string name="setup_flow_title">Make Nuvio Your Home Screen</string>
     
-<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
+<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications.</string>
 <string name="setup_compile_title">Getting things set up for you…</string>
 <string name="setup_compile_body">This should only take a minute.</string>
 <string name="setup_compile_why">Why Am I Seeing This?</string>
@@ -236,17 +236,17 @@
 <string name="setup_no_phone">Set Up Without a Phone</string>
 <string name="setup_help_remote">Just use your remote</string>
 <string name="setup_check_tv">Check TV Settings</string>
-<string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
-<string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio Launcher, then Set as default.</string>
+    <string name="setup_home_note">Pick Nuvio Launcher, then Set as default.</string>
+<string name="setup_home_body">Android will ask you to choose a Home app.</string>
     
-<string name="setup_home_title">Make Nuvio your Home app</string>
+<string name="setup_home_title">Make Nuvio Your Home App</string>
     
 <string name="setup_notifications_body">Lets Nuvio show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">In the list that opens, switch on Nuvio Launcher, then press Back.</string>
+<string name="setup_notifications_hint">Switch on Nuvio Launcher, then press Back.</string>
     
-<string name="setup_notifications_title">Show your TV\'s notifications</string>
+<string name="setup_notifications_title">Show Your TV\'s Notifications</string>
     
 <string name="setup_open_notifications">Open Notification Settings</string>
     
@@ -254,32 +254,33 @@
     
 <string name="setup_override_body">Google TV opens its own home screen first. The Home button override lets Nuvio take over from it.</string>
     
-<string name="setup_override_note">Android will warn that Nuvio can see what you type. Nuvio only uses this to open itself when you press Home.</string>
+<string name="setup_override_note">Android will warn that Nuvio can see what you type. Nuvio uses this for your remote\'s buttons, not to read what you type.</string>
     
-<string name="setup_override_title">Make the Home button open Nuvio</string>
+<string name="setup_override_title">Make the Home Button Open Nuvio</string>
     
 <string name="setup_skip">Skip This Step</string>
     
 <string name="setup_notifications_unavailable">This TV doesn\'t let apps open its notification access page.</string>
 <string name="setup_home_unavailable">This TV didn\'t open a Home app chooser.</string>
-<string name="setup_step_failed_hint">You can do this from a computer with ADB instead, or carry on without it.</string>
 <string name="setup_show_computer_steps">Show Computer Steps</string>
+<string name="setup_computer_note">For a computer with ADB on the same Wi-Fi.</string>
 <string name="setup_continue">Continue</string>
 <string name="setup_next">Next</string>
-<string name="setup_back">Back</string>
 <string name="setup_step_done">This step is already done.</string>
 <string name="setup_computer_title">Set Up from a Computer</string>
 <string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
 <string name="setup_finish_title">Getting Everything Ready</string>
-<string name="setup_finish_body">Optimizing the app takes about a minute and makes Nuvio run smoother, with steady playback from the very start. Your sign-in and library finish loading in the meantime.</string>
-<string name="setup_finish_optimize">Optimize Now (About a Minute)</string>
-<string name="setup_finish_skip">Skip, Do It Later</string>
-<string name="setup_finish_skip_hint">That is fine. It happens by itself the first time this TV goes to standby.</string>
+<string name="setup_finish_body">Nuvio can optimize itself for this TV, so it runs smoothly from the start.</string>
+<string name="setup_finish_optimize">Optimize Now</string>
+<string name="setup_finish_optimize_note">Takes about a minute.</string>
+<string name="setup_finish_skip_hint">It happens by itself in standby.</string>
 <string name="setup_finish_working">Optimizing… This Takes About a Minute</string>
 <string name="setup_suggest_title">Suggested Settings for This TV</string>
-<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Set up for this TV.</string>
+<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother.</string>
 <string name="setup_suggest_apply">Apply Suggestions</string>
+<string name="setup_suggest_apply_note">You can undo them in Settings → Playback.</string>
 <string name="setup_suggest_keep">Keep My Settings</string>
+<string name="setup_suggest_keep_note">Playback stays as it is now.</string>
 <string name="launcher_tool_check_home">Check the Home Button</string>
 <string name="launcher_tool_check_home_desc">Shows which launcher opens when you press Home.</string>
 <string name="launcher_tool_restore">Go Back to the TV\'s Own Launcher</string>
@@ -318,22 +319,18 @@
     
 <string name="wizard_make_home">Make This the Home App</string>
     
-<string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again. Turn it back on below.</string>
+<string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again.</string>
     
 <string name="wizard_skip">Not Now, Just Use the App</string>
 <string name="setup_skip_launcher">Skip Launcher Setup</string>
     
 <string name="wizard_start">Start</string>
     
-<string name="wizard_status_home">Home app</string>
     
-<string name="wizard_status_notifications">Notifications</string>
     
-<string name="wizard_status_override">Home button override</string>
     
 <string name="wizard_turn_on_override">Turn On Home Button Override</string>
     
-<string name="wizard_welcome_points">• Home opens the launcher\'s home page\n• Double-tap Home to switch profile\n• Back never drops you out of the launcher</string>
     
     <string name="appearance_app_tile_shape_banner">Banner</string>
     <string name="appearance_app_tile_shape_rounded_square">Rounded square</string>

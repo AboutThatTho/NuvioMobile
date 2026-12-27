@@ -248,8 +248,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                         bufferedPosition = bufferedPosition.coerceAtLeast(displayPosition),
                         // A recording still being made looks live to the player (and its
                         // length keeps growing), but it's a recording: skipping back and forward stay on.
-                        playerReportsLive = ((view.isPositionFromRequestedMedia() && isLive) || mpvDurationGrowth.grew) &&
-                            !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
+                        playerReportsLive = ((view.isPositionFromRequestedMedia() && isLive) || mpvDurationGrowth.grew) && !isGrowingRecording,
                         isPlaying = playingForWatchClock
                     )
                     if (fromRequestedMedia && isOnDemandForDiagnostics()) {
@@ -346,8 +345,8 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     bufferedPosition = player.bufferedPosition.coerceAtLeast(displayPosition),
                     // A recording still being made looks live to the player, but
                     // it's a recording: skipping back and forward stay on.
-                    playerReportsLive = player.isCurrentMediaItemLive &&
-                        !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
+                    playerReportsLive = player.isCurrentMediaItemLive && !isGrowingRecording,
+                    liveEdgeMs = player.liveEdgeMs(),
                     isPlaying = player.isPlaying
                 )
                 if (hasRenderedFirstFrame && player.playbackState == Player.STATE_READY) {
@@ -642,18 +641,18 @@ fun PlayerRuntimeController.onEvent(
             if (showPlaybackControls) showControlsTemporarily()
         }
         PlayerEvent.OnSeekForward -> {
-            if (_playbackTimeline.value.isLive) return
+            if (liveBlocksSeek()) return
             onEvent(PlayerEvent.OnSeekBy(deltaMs = PlayerScrubRates.STEP_SHORT_MS))
         }
         PlayerEvent.OnSeekBackward -> {
-            if (_playbackTimeline.value.isLive) return
+            if (liveBlocksSeek()) return
             onEvent(PlayerEvent.OnSeekBy(deltaMs = -PlayerScrubRates.STEP_SHORT_MS))
         }
         is PlayerEvent.OnSeekBy -> {
-            if (_playbackTimeline.value.isLive) return
+            if (liveBlocksSeek()) return
             pendingPreviewSeekPosition = null
             val current = currentPlaybackPositionMs() ?: 0L
-            val maxDuration = currentPlaybackDurationMs().takeIf { it >= 0 } ?: Long.MAX_VALUE
+            val maxDuration = furthestSeekMs()
             val requested = (current + event.deltaMs)
                 .coerceAtLeast(0L)
                 .coerceAtMost(maxDuration)
@@ -674,14 +673,8 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         is PlayerEvent.OnPreviewSeekBy -> {
-            if (_playbackTimeline.value.isLive && !isYouTubeLive) return
-            // A live window can report no duration; leave the upper bound to the player, which
-            // clamps to the live edge, instead of clamping every step to zero.
-            val maxDuration = if (_playbackTimeline.value.isLive) {
-                currentPlaybackDurationMs().takeIf { it > 0 } ?: Long.MAX_VALUE
-            } else {
-                currentPlaybackDurationMs().takeIf { it >= 0 } ?: Long.MAX_VALUE
-            }
+            if (liveBlocksSeek()) return
+            val maxDuration = furthestSeekMs()
             val basePosition = pendingPreviewSeekPosition ?: currentPlaybackPositionMs()?.coerceAtLeast(0L) ?: 0L
             val target = (basePosition + event.deltaMs)
                 .coerceAtLeast(0L)
@@ -716,8 +709,9 @@ fun PlayerRuntimeController.onEvent(
                 }
             }
         }
+        PlayerEvent.OnGoLive -> goLive()
         is PlayerEvent.OnSeekTo -> {
-            if (_playbackTimeline.value.isLive && !isYouTubeLive) return
+            if (liveBlocksSeek()) return
             pendingPreviewSeekPosition = null
             val target = if (isPartyControlLocked) ownSeekTarget(event.position) ?: return else event.position
             seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)

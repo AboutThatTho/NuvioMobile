@@ -38,6 +38,9 @@ internal object InAppMusic {
         .flatMapLatest { it?.musicPlayer?.state ?: flowOf(MusicPlayerStore.State()) }
         .stateIn(scope, SharingStarted.Eagerly, MusicPlayerStore.State())
 
+    /** The song is loaded where it stands: Play sounds at once. */
+    val isReady: Boolean get() = player?.isReady == true
+
     val isPlayingNow: Boolean get() = player?.isPlayingNow == true
 
     /** The open Music for the profile in use, opened first when it isn't. Its saved files are read off the main thread. */
@@ -54,11 +57,11 @@ internal object InAppMusic {
             }
         }
 
-    /** [song] from [positionMs], opening Music first when needed. */
-    suspend fun playFrom(context: Context, song: Song, positionMs: Long) {
+    /** [song] from [positionMs], opening Music first when needed. Without [start] it loads and waits there ([isReady]). */
+    suspend fun playFrom(context: Context, song: Song, positionMs: Long, start: Boolean = true) {
         val player = open(context).musicPlayer
         player.init(context)
-        player.playFrom(song, positionMs)
+        player.playFrom(song, positionMs, start)
     }
 
     /** Has the stream of [videoId] ready ahead of [playFrom], which then starts at once. */
@@ -76,6 +79,7 @@ internal object InAppMusic {
     }
 
     fun toggle() { player?.toggle() }
+    fun seekTo(positionMs: Long) { player?.seekTo(positionMs) }
     fun next() { player?.next() }
     fun previous() { player?.previous() }
     fun pause() { player?.pause() }

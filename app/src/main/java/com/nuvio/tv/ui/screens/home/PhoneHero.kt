@@ -71,17 +71,22 @@ internal fun ModernCarouselItem.heroPreviewWith(details: MetaPreview): HeroPrevi
     runtimeText = formatHeroRuntime(details.runtime)
         ?: heroPreview.runtimeText,
     imdbText = details.imdbRating
-        ?.let { String.format(java.util.Locale.US, "%.1f", it) },
-    ageRatingText = details.ageRating,
-    statusText = details.status,
-    countryText = details.country,
-    languageText = details.language?.uppercase(),
+        ?.let { String.format(java.util.Locale.US, "%.1f", it) }
+        ?: heroPreview.imdbText,
+    ageRatingText = details.ageRating?.trim()?.takeIf { it.isNotBlank() }
+        ?: heroPreview.ageRatingText,
+    statusText = details.status?.trim()?.takeIf { it.isNotBlank() }
+        ?: heroPreview.statusText,
+    countryText = details.country?.trim()?.takeIf { it.isNotBlank() }
+        ?: heroPreview.countryText,
+    languageText = details.language?.trim()?.takeIf { it.isNotBlank() }?.uppercase()
+        ?: heroPreview.languageText,
     genres = details.genres.take(3).asStable(),
     poster = details.poster,
     backdrop = details.backdropUrl,
     imageUrl = heroPreview.imageUrl,
-    mdbListRatings = details.mdbListRatings,
-    mdbListRatingOrder = details.mdbListRatingOrder,
+    mdbListRatings = details.mdbListRatings ?: heroPreview.mdbListRatings,
+    mdbListRatingOrder = if (details.mdbListRatings != null) details.mdbListRatingOrder else heroPreview.mdbListRatingOrder,
     frozenBackdropUrl = heroPreview.frozenBackdropUrl,
     frozenLogoUrl = heroPreview.frozenLogoUrl,
     discoverReason = heroPreview.discoverReason
