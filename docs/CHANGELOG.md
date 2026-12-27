@@ -58,6 +58,7 @@ Everything since 1.3.0-beta.2.
 - nuTube: a channel's page shows the channel's own banner, its handle, how many videos it has and what it says about itself.
 - nuTube: Shorts are bigger, with larger titles beside them, and a row of Shorts has upright cards.
 - Phones, and tablets held upright: Landscape Poster Mode (Settings › Layout) now works there too, on Home, in folders, See All and Library. It follows the launcher's setting.
+- Phones, and tablets held upright: the art on Home, title pages and Discover is framed better, so people are cut off at the edge less often.
 - nuTube on phones: swipe left or right to go to the next tab.
 - nuTube on phones: comments slide up from the bottom, with replies under each comment. Like, dislike, copy or reply, and write your own.
 - nuTube on phones: the top comments show under the video.

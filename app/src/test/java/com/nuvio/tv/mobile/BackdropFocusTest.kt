@@ -3,6 +3,7 @@ package com.nuvio.tv.mobile
 import org.junit.Test
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import kotlin.math.roundToInt
 
 class BackdropFocusTest {
 
@@ -107,5 +108,26 @@ class BackdropFocusTest {
     fun noCropMeansNoShift() {
         val profile = analyzeBackdropFocus(flatImageWithSubjectAt(subjectStartX = 70, subjectWidth = 20))
         assertEquals(0f, profile.horizontalBias(visibleFraction = 1f), 0f)
+    }
+
+    /** The left edge of the frame, as a column, for a picture with this much detail in each of its columns. */
+    private fun frameStart(columns: FloatArray): Int {
+        val window = (0.42f * columns.size).roundToInt()
+        return ((columns.size - window) * (1f + BackdropFocusProfile(columns).horizontalBias(0.42f)) / 2f).roundToInt()
+    }
+
+    @Test
+    fun aNearlyAsGoodFrameThatCutsThroughLessIsTaken() {
+        // A dark figure from 48 to 60 before a brighter background, which alone would put the edge through it at 52.
+        val columns = FloatArray(96) { x -> if (x in 48 until 60) 1.7f else if (x in 60 until 92) 2f else 0.2f }
+        columns[88] = 1.5f
+        columns[89] = 1.5f
+        assertEquals(47, frameStart(columns)) // Just before the figure
+    }
+
+    @Test
+    fun aSubjectAtTheBorderIsNotCutToGetNearerTheMiddle() {
+        val columns = FloatArray(96) { x -> if (x >= 60) 2f else 0.5f }
+        assertEquals(96 - 40, frameStart(columns))
     }
 }
