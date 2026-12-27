@@ -107,7 +107,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     val primary = remember { FocusRequester() }
     LaunchedEffect(answers.first().label, connection.signIn, joining) { if (connection.signIn == null && !joining) primary.requestFocusAfterFrames() }
     SetupPage(title, body) {
-        if (status != null) SetupPageBusy(status)
         answers.forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(primary) else Modifier) }
+        if (status != null) SetupPageBusy(status)
     }
 }

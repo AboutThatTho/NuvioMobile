@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -188,50 +189,53 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
         if (LauncherSetupWizardPrefs.suggestionsOffered(context)) goToFinish() else stage = Stage.SUGGESTIONS
     }
     BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .brandGradientBackground()
-    ) {
-        when (stage) {
-            Stage.WELCOME -> {
-                // Where the phone setup works, the first screen is its QR code: the phone signs in and does the rest,
-                // and the TV moves on by itself when it's done (PhoneSetupWelcome).
-                val phone = remember { com.nuvio.tv.core.launcher.PhoneSetupHost.start(context) }
-                if (phone != null) {
-                    PhoneSetupWelcome(
-                        session = phone,
-                        needsSignIn = needsSignIn,
-                        onSignInFinished = onSignInFinished,
-                        accounts = ::phoneAccounts,
-                        sync = sync,
-                        onSync = { on -> syncAnswer = on; sync?.markAsked() },
-                        onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
-                        onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
-                        onDone = { incomplete ->
-                            LauncherSetupWizardPrefs.markStarted(context)
-                            throughSync { if (incomplete) stage = Stage.STEPS else finishSteps() }
-                        }
-                    )
-                } else {
-                    WelcomeScreen(onStart = { begin() }, onSkip = onFinished)
+    val logoPlace = remember { SetupLogoPlace() }
+    CompositionLocalProvider(LocalSetupLogoPlace provides logoPlace) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+                .brandGradientBackground()
+        ) {
+            when (stage) {
+                Stage.WELCOME -> {
+                    // Where the phone setup works, the first screen is its QR code: the phone signs in and does the rest,
+                    // and the TV moves on by itself when it's done (PhoneSetupWelcome).
+                    val phone = remember { com.nuvio.tv.core.launcher.PhoneSetupHost.start(context) }
+                    if (phone != null) {
+                        PhoneSetupWelcome(
+                            session = phone,
+                            needsSignIn = needsSignIn,
+                            onSignInFinished = onSignInFinished,
+                            accounts = ::phoneAccounts,
+                            sync = sync,
+                            onSync = { on -> syncAnswer = on; sync?.markAsked() },
+                            onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
+                            onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
+                            onDone = { incomplete ->
+                                LauncherSetupWizardPrefs.markStarted(context)
+                                throughSync { if (incomplete) stage = Stage.STEPS else finishSteps() }
+                            }
+                        )
+                    } else {
+                        WelcomeScreen(onStart = { begin() }, onSkip = onFinished)
+                    }
                 }
+                Stage.SIGN_IN -> com.nuvio.tv.ui.screens.account.AuthQrSignInScreen(
+                    onBackPress = { stage = Stage.WELCOME },
+                    onContinue = { onSignInFinished(); throughSync { stage = Stage.STEPS } }
+                )
+                Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { on -> syncAnswer = on; afterSync() }) }
+                Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
+                Stage.SUGGESTIONS -> SetupSuggestions(
+                    onBack = { stage = beforeSuggestions },
+                    onDone = {
+                        LauncherSetupWizardPrefs.markSuggestionsOffered(context)
+                        goToFinish()
+                    }
+                )
+                Stage.FINISH -> SetupFinish(onBack = { stage = beforeSuggestions }, onDone = onFinished)
             }
-            Stage.SIGN_IN -> com.nuvio.tv.ui.screens.account.AuthQrSignInScreen(
-                onBackPress = { stage = Stage.WELCOME },
-                onContinue = { onSignInFinished(); throughSync { stage = Stage.STEPS } }
-            )
-            Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { on -> syncAnswer = on; afterSync() }) }
-            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
-            Stage.SUGGESTIONS -> SetupSuggestions(
-                onBack = { stage = beforeSuggestions },
-                onDone = {
-                    LauncherSetupWizardPrefs.markSuggestionsOffered(context)
-                    goToFinish()
-                }
-            )
-            Stage.FINISH -> SetupFinish(onBack = { stage = beforeSuggestions }, onDone = onFinished)
         }
     }
 }

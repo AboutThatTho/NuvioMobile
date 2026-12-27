@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import com.nuvio.tv.ui.components.PROMO_TEXT
 import com.nuvio.tv.ui.components.PromoChoice
 
@@ -48,24 +51,27 @@ internal fun SetupSuggestions(onBack: () -> Unit, onDone: () -> Unit, viewModel:
     val primary = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(150); repeat(8) { if (primary.tryRequestFocus()) return@LaunchedEffect; delay(150) } }
     SetupPage(stringResource(R.string.setup_suggest_title), stringResource(R.string.setup_suggest_body)) {
-        Column(Modifier.promoCard(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            changes.forEach { item ->
-                Column {
-                    Text(item.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = NuvioTheme.colors.TextPrimary)
-                    Text(
-                        stringResource(R.string.tv_setup_row_change, item.now, item.suggested),
-                        style = MaterialTheme.typography.bodyMedium, color = PROMO_TEXT.first()
-                    )
-                    // A long list has to fit above the answers without scrolling: a remote can't reach text.
-                    if (changes.size <= MOST_WITH_REASONS) Text(item.reason, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                }
-            }
-        }
         PromoChoice(
             stringResource(R.string.setup_suggest_apply), Modifier.focusRequester(primary),
             stringResource(R.string.setup_suggest_apply_note), Icons.Default.Check
         ) { viewModel.applyAll { onDone() } }
         PromoChoice(stringResource(R.string.setup_suggest_keep), note = stringResource(R.string.setup_suggest_keep_note), icon = Icons.Default.Schedule, onClick = onDone)
+        // Under the answers, which keep their place. It has to fit without scrolling: a remote can't reach text.
+        val short = changes.size > MOST_WITH_REASONS
+        Column(Modifier.promoCard(), verticalArrangement = Arrangement.spacedBy(if (short) 6.dp else 12.dp)) {
+            changes.forEach { item ->
+                Column {
+                    Text(
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(color = NuvioTheme.colors.TextPrimary, fontWeight = FontWeight.Bold)) { append(item.title) }
+                            append("  ${item.now} → ${item.suggested}")
+                        },
+                        style = if (short) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium, color = PROMO_TEXT.first()
+                    )
+                    if (!short) Text(item.reason, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+                }
+            }
+        }
     }
 }
 

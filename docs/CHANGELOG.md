@@ -144,6 +144,7 @@ Everything since 1.3.0-beta.2.
 - Discover: Surprise Me can pick from your own saved titles. Press From My Library and it draws from what you saved to watch, or your tracker's watchlist, and follows Movies, Series and the length you chose.
 - First-time setup: movies and series from your playlists now start loading as soon as your saved setup arrives, like the channels, not only once Home is open. If Nuvio restarts during setup, loading goes on at once.
 - First-time setup: every page on the TV now looks like the first one, with a bold title, one short explanation, and buttons that each say what they do.
+- First-time setup: the logo slides up once after the first page and then stays put. Titles and buttons keep their places too, so only the words change from page to page.
 
 ## 1.3.0-beta.2
 

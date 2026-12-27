@@ -211,7 +211,7 @@ fun AuthQrSignInScreen(
         ) else authLayout { weightMod ->
             if (setupLook) SetupPageTitle(
                 stringResource(R.string.mobile_welcome_title), stringResource(R.string.mobile_welcome_body),
-                weightMod.fillMaxHeight().wrapContentHeight().padding(start = 56.dp, end = 40.dp)
+                weightMod.padding(start = 56.dp, end = 40.dp)
             ) else AuthQrBrandPanel(
                 modifier = if (phoneView) Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp) else weightMod
                     .fillMaxHeight()
