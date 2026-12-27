@@ -73,6 +73,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.screens.stream.rememberLastUsedStreamIndex
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.FocusScrollingText
 import com.nuvio.tv.ui.components.LoadingIndicator
@@ -240,6 +241,8 @@ private fun EpisodeStreamsView(
         }
     }
     val firstStreamKey = streamKeys.firstOrNull()
+    val lastUsedStreamIndex =
+        rememberLastUsedStreamIndex(uiState.episodeFilteredStreams, uiState.contentType, uiState.episodeStreamsForVideoId)
     val streamFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     streamKeys.forEach { key ->
         streamFocusRequesters.getOrPut(key) { FocusRequester() }
@@ -505,6 +508,7 @@ private fun EpisodeStreamsView(
                     StreamItem(
                         stream = stream,
                         focusRequester = streamFocusRequesters.getValue(streamKeys[index]),
+                        lastUsed = index == lastUsedStreamIndex,
                         showFileSizeBadges = uiState.showFileSizeBadges,
                         showAddonLogo = uiState.showAddonLogo,
                         badgePlacement = uiState.streamBadgePlacement,

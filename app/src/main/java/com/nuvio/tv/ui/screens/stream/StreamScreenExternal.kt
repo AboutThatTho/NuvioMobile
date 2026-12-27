@@ -99,6 +99,7 @@ internal suspend fun StreamScreenViewModel.launchExternalPlayerPrepared(
 
     // Persist only the stream that actually launches. A missing group clears stale reuse state.
     persistBingeGroupForPlayback(playbackInfo)
+    rememberLastUsedStream(playbackInfo)
 
     var playUrl = url
     if (playbackInfo.isTorrent || url.startsWith("torrent:")) {

@@ -71,7 +71,8 @@ internal fun StreamCard(
     onFocusChanged: ((Boolean) -> Unit)? = null,
     onUpKey: (() -> Unit)? = null,
     outlined: Boolean = false,
-    label: String? = null
+    label: String? = null,
+    lastUsed: Boolean = false
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -180,6 +181,7 @@ internal fun StreamCard(
                             maxLines = 1
                         )
                     }
+                    if (lastUsed) LastUsedStreamBadge()
                 }
 
                 streamDescription?.let { description ->

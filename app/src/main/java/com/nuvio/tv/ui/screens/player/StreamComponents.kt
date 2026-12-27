@@ -79,6 +79,7 @@ internal fun StreamItem(
     focusRequester: FocusRequester? = null,
     requestInitialFocus: Boolean = true,
     isCurrentStream: Boolean = false,
+    lastUsed: Boolean = false,
     showFileSizeBadges: Boolean = true,
     showAddonLogo: Boolean = true,
     badgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
@@ -153,6 +154,7 @@ internal fun StreamItem(
                     ) {
                         Text(
                             text = streamName,
+                            modifier = Modifier.weight(1f, fill = false),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 textDirection = streamName.contentTextDirection()
                             ),
@@ -173,6 +175,7 @@ internal fun StreamItem(
                                 )
                             }
                         }
+                        if (lastUsed && !isCurrentStream) com.nuvio.tv.ui.screens.stream.LastUsedStreamBadge()
                     }
                 }
 

@@ -16,6 +16,7 @@ Everything since 1.3.0-beta.3.
 - nuTube: a live video paused for longer than YouTube keeps it goes on from now, without an error.
 - nuTube on a TV: Picture-in-Picture shrinks the video without stopping or loading it again, and Full Screen brings it straight back. Live videos too.
 - nuTube: Play Audio in Background no longer goes silent for a moment. The video keeps sounding until the background sound takes over, also when you press Back with Keep Videos Playing When You Back Out on (Settings › Music).
+- The list of sources marks the one you last played for that film or episode with a Last Used badge, also in the player's episode list.
 - List channels start on the first good source instead of waiting for the slowest add-on, and open right where the programme has got to instead of loading twice (#131).
 - List channels: when a source fails or stands still, another one goes on from the same place (#131).
 - List channels: the next programme's source is found a few minutes before it starts, and going back to a channel you just watched doesn't search again (#131).

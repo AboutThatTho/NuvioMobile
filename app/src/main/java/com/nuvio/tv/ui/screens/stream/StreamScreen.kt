@@ -441,6 +441,7 @@ fun StreamScreen(
                     onRefresh = { viewModel.onEvent(StreamScreenEvent.OnRefresh) },
                     sharedStream = sharedStream,
                     partySource = partySource,
+                    lastUsedStreamIndex = rememberLastUsedStreamIndex(uiState.filteredStreams, uiState.contentType, uiState.videoId),
                     onSharedStreamSelected = { stream ->
                         scope.coroutineLaunch {
                             val playbackInfo = viewModel.resolveStreamForPlayback(

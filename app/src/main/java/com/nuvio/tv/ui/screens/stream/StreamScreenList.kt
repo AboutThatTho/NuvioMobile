@@ -156,6 +156,7 @@ internal fun StreamsList(
     streams: List<Stream>,
     sharedStream: SharedStream?,
     partySource: PartySource?,
+    lastUsedStreamIndex: Int = -1,
     onSharedStreamSelected: (Stream) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     focusedStreamIndex: Int = 0,
@@ -372,6 +373,7 @@ internal fun StreamsList(
                     badgePlacement = badgePlacement,
                     reserveBadgeSpace = hasBadgeRules && stream.badges.isEmpty(),
                     label = partySourceLabel.takeIf { isPartySource },
+                    lastUsed = index == lastUsedStreamIndex,
                     onClick = { onStreamSelected(stream) },
                     focusRequester = when {
                         shouldRestoreFocusedStream && index == focusedStreamIndex.coerceIn(0, (streams.lastIndex).coerceAtLeast(0)) -> restoreFocusRequester
