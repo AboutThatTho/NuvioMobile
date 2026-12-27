@@ -415,7 +415,6 @@
     <string name="setup_sync_title">सेटअप सिंक</string>
     <string name="setup_sync_working">आपका सेटअप इस डिवाइस पर लाया जा रहा है…</string>
     <string name="setup_sync_background">सिंक होते समय जारी रखें</string>
-    <string name="setup_sync_done">आपका सेटअप आ गया</string>
     <string name="setup_sync_not_done">सेटअप अभी सिंक नहीं हुआ</string>
     <string name="setup_sync_not_done_body">पुष्टि नहीं हो सकी कि सेटअप इस डिवाइस पर पहुँचा। डिवाइस का इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="setup_sync_retry">फिर कोशिश करें</string>

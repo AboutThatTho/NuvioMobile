@@ -415,7 +415,6 @@
     <string name="setup_sync_title">Synkronisering af opsætning</string>
     <string name="setup_sync_working">Henter din opsætning til denne enhed…</string>
     <string name="setup_sync_background">Fortsæt, mens der synkroniseres</string>
-    <string name="setup_sync_done">Din opsætning er her</string>
     <string name="setup_sync_not_done">Opsætningen er ikke synkroniseret endnu</string>
     <string name="setup_sync_not_done_body">Kunne ikke bekræfte, at din opsætning nåede frem til denne enhed. Tjek enhedens internetforbindelse, og prøv igen.</string>
     <string name="setup_sync_retry">Prøv igen</string>

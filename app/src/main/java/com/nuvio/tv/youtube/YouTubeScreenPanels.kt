@@ -46,7 +46,7 @@ internal fun SignInPanel(account: YouTubeAccountState, onReturn: () -> Unit, onC
     }
     if (com.nuvio.tv.mobile.rememberIsMobileView() || com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // YouTube's page opens by itself on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), "YouTube", account.activateLink, account.code.orEmpty(), onReturn, onCancel)
+            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), "YouTube", account.activateLink, account.code.orEmpty(), account.approved, onReturn, onCancel)
         }
         return
     }
@@ -64,7 +64,7 @@ internal fun SignInPanel(account: YouTubeAccountState, onReturn: () -> Unit, onC
                     color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary
                 )
                 Text(account.code.orEmpty(), style = androidx.tv.material3.MaterialTheme.typography.displaySmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary)
-                Text(stringResource(R.string.nutube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
+                Text(stringResource(if (account.approved) R.string.qr_login_signing_in else R.string.nutube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     TabChip(stringResource(R.string.action_cancel), selected = false, onClick = onCancel)
                     account.activateLink?.let { link -> TabChip(openLinkLabel(account.url), selected = false, onClick = { context.openLink(link, account.code) }) }

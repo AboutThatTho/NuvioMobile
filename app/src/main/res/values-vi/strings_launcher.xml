@@ -412,7 +412,6 @@
     <string name="setup_sync_title">Đồng bộ thiết lập</string>
     <string name="setup_sync_working">Đang đưa thiết lập sang thiết bị này…</string>
     <string name="setup_sync_background">Tiếp tục trong khi đồng bộ</string>
-    <string name="setup_sync_done">Thiết lập của bạn đã có</string>
     <string name="setup_sync_not_done">Thiết lập chưa được đồng bộ</string>
     <string name="setup_sync_not_done_body">Không xác nhận được thiết lập đã đến thiết bị này. Kiểm tra kết nối internet của thiết bị rồi thử lại.</string>
     <string name="setup_sync_retry">Thử lại</string>

@@ -1,12 +1,7 @@
 package com.nuvio.tv.livetv.sync
 
-import com.nuvio.tv.livetv.ui.LiveType
-import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -16,13 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import com.nuvio.tv.livetv.ui.LiveDialog
-import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
-import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -56,7 +45,7 @@ internal fun rememberCloudSync(): LiveTvCloudSync? {
     }
 }
 
-/** Setup Sync's one-time question, while one is waiting, or this device's wait to be let in. */
+/** Setup Sync's one-time question, while one is waiting, or this device's wait to be let in. The first-run setup asks on its own page (SetupSyncPage). */
 @Composable
 internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
     sync.vault?.let { SetupJoinDialog(it) }
@@ -67,34 +56,18 @@ internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
 
     when (prompt) {
         CloudPrompt.Moved -> SetupMovedDialog(sync::answerMoved)
-        CloudPrompt.BackUp -> LiveDialog(onDismiss = { sync.answerBackUp(false) }, width = 520.dp) {
-            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(6.dp))
-            LiveText(
-                stringResource(R.string.iptv_setup_sync_keep_body),
-                color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6
-            )
-            Spacer(Modifier.height(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MenuItem(stringResource(R.string.iptv_setup_sync_save), Modifier.focusRequester(first)) { sync.answerBackUp(true) }
-                MenuItem(stringResource(R.string.iptv_setup_sync_not_now)) { sync.answerBackUp(false) }
-            }
+        CloudPrompt.BackUp -> SyncDialog(
+            stringResource(R.string.iptv_setup_sync_keep_question), stringResource(R.string.iptv_setup_sync_keep_body), onDismiss = { sync.answerBackUp(false) }
+        ) {
+            MenuItem(stringResource(R.string.iptv_setup_sync_save), Modifier.focusRequester(first)) { sync.answerBackUp(true) }
+            MenuItem(stringResource(R.string.iptv_setup_sync_not_now)) { sync.answerBackUp(false) }
         }
-        CloudPrompt.Choose -> LiveDialog(onDismiss = { sync.answerChoose(CloudChoice.Later) }, width = 520.dp) {
-            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_saved_title), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(6.dp))
-            LiveText(
-                stringResource(R.string.iptv_setup_sync_saved_body),
-                color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6
-            )
-            Spacer(Modifier.height(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MenuItem(stringResource(R.string.iptv_setup_sync_combine), Modifier.focusRequester(first)) { sync.answerChoose(CloudChoice.Combine) }
-                MenuItem(stringResource(R.string.iptv_setup_sync_use_saved)) { sync.answerChoose(CloudChoice.UseSaved) }
-                MenuItem(stringResource(R.string.iptv_setup_sync_not_now)) { sync.answerChoose(CloudChoice.Later) }
-            }
+        CloudPrompt.Choose -> SyncDialog(
+            stringResource(R.string.iptv_setup_sync_saved_title), stringResource(R.string.iptv_setup_sync_saved_body), onDismiss = { sync.answerChoose(CloudChoice.Later) }
+        ) {
+            MenuItem(stringResource(R.string.iptv_setup_sync_combine), Modifier.focusRequester(first)) { sync.answerChoose(CloudChoice.Combine) }
+            MenuItem(stringResource(R.string.iptv_setup_sync_use_saved)) { sync.answerChoose(CloudChoice.UseSaved) }
+            MenuItem(stringResource(R.string.iptv_setup_sync_not_now)) { sync.answerChoose(CloudChoice.Later) }
         }
     }
 }

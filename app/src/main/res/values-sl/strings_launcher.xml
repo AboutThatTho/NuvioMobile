@@ -421,7 +421,6 @@
     <string name="setup_sync_title">Sinhronizacija nastavitev</string>
     <string name="setup_sync_working">Prenašanje nastavitev na to napravo…</string>
     <string name="setup_sync_background">Nadaljuj med sinhronizacijo</string>
-    <string name="setup_sync_done">Vaše nastavitve so tu</string>
     <string name="setup_sync_not_done">Nastavitve še niso sinhronizirane</string>
     <string name="setup_sync_not_done_body">Ni bilo mogoče potrditi, da so nastavitve prispele na to napravo. Preverite internetno povezavo naprave in poskusite znova.</string>
     <string name="setup_sync_retry">Poskusi znova</string>
