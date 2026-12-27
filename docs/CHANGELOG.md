@@ -14,6 +14,8 @@ Everything since 1.3.0-beta.3.
 - nuTube on a phone: the related videos under a video look like the ones on Home, with a large picture, the channel's picture and titles of two lines at most.
 - nuTube: a live video on a phone no longer shows a time and a bar that jump back and forth. Pause it or go back, and Go Live brings you back to now; streams that keep more than a minute also show a seek bar then.
 - nuTube: a live video paused for longer than YouTube keeps it goes on from now, without an error.
+- nuTube on a TV: Picture-in-Picture shrinks the video without stopping or loading it again, and Full Screen brings it straight back. Live videos too.
+- nuTube: Play Audio in Background no longer goes silent for a moment. The video keeps sounding until the background sound takes over, also when you press Back with Keep Videos Playing When You Back Out on (Settings › Music).
 
 ## 1.3.0-beta.3
 

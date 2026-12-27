@@ -370,7 +370,8 @@ internal fun NavGraphBuilder.playerDestination(
         val chatOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         // A song's music video: Previous, Next and the end of the video follow Music's queue (MusicVideoSession).
         val musicVideo = androidx.compose.runtime.remember { MusicVideoSession.owns(upNextVideoId) }
-        val repeat = androidx.compose.runtime.remember {
+        // Saved: the page comes back from the small window with its player as it was.
+        val repeat = androidx.compose.runtime.saveable.rememberSaveable {
             androidx.compose.runtime.mutableStateOf(
                 when {
                     !musicVideo -> com.nuvio.tv.youtube.NuTubeRepeat.initial(playerContext)
@@ -398,7 +399,7 @@ internal fun NavGraphBuilder.playerDestination(
         }
         // Videos queued to play next (NuTubeQueue.kt), unless Stop After This Video was pressed here.
         val queued = com.nuvio.tv.youtube.rememberNuTubeQueue()
-        val stopHere = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val stopHere = androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
         val downloadOpen = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         // nuTube's "Are you still watching?": what OK on it does (plays the next video), while it's up.
@@ -465,13 +466,18 @@ internal fun NavGraphBuilder.playerDestination(
             }) else null,
             // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
             onYouTubeCarryOn = if (upNextVideoId != null) ({ mode ->
-                if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
+                val sound = mode == com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO
+                // A TV's window: the same player goes on, only its picture moves.
+                if (!sound && com.nuvio.tv.launcher.PlayerWindow.shrink(playerContext, upNextPlayerVm)) {
+                    MusicVideoSession.end()
+                } else if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
                     // A music video's sound alone is its song: Music carries on with that, and its queue.
-                    if (!musicVideo || mode == com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) {
+                    if (!musicVideo || !sound) {
                         MusicVideoSession.end()
                         com.nuvio.tv.youtube.NuTubeBackground.carryOnAs(mode)
                     }
-                    navController.popBackStack()
+                    // The video keeps sounding until the background sound is there.
+                    if (musicVideo || !sound || !com.nuvio.tv.launcher.PlayerWindow.keepSound(upNextPlayerVm)) navController.popBackStack()
                 }
             }) else null,
             // Previous and Next are a playlist's, or Music's queue's: a single video has neither.

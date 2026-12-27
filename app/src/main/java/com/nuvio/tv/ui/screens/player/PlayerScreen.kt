@@ -425,7 +425,7 @@ fun PlayerScreen(
         } else if (uiState.showControls) {
             viewModel.hideControls()
         } else {
-            exitPlayer()
+            if (!com.nuvio.tv.youtube.NuTubeBackground.keepsOnBack(context, viewModel, onYouTubeCarryOn)) exitPlayer()
         }
     }
 
@@ -494,7 +494,7 @@ fun PlayerScreen(
             when (event) {
                 Lifecycle.Event.ON_PAUSE -> {
                     // Going to the phone's home screen keeps playing in a picture-in-picture window
-                    if (!com.nuvio.tv.mobile.MobileMode.pipReady && !com.nuvio.tv.mobile.PhoneFilmWindow.keeps(viewModel)) viewModel.pauseForLifecycle()
+                    if (!com.nuvio.tv.mobile.MobileMode.pipReady && !com.nuvio.tv.launcher.PlayerWindow.keeps(viewModel)) viewModel.pauseForLifecycle()
                 }
                 Lifecycle.Event.ON_STOP -> {
                     // This back stack entry also stops when the player is navigated away from or
@@ -679,9 +679,9 @@ fun PlayerScreen(
             .then(if (nuTubeTouch != null) Modifier else Modifier.mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) })) // Tap shows or hides the controls, double-tap skips 10s on a phone
             .nuTubeFullScreenDrag( // Fork: drag up for full screen, down to leave it or for the small window
                 enabled = uprightSetting && !playerPanelOpen, upright = uprightNow,
-                canShrink = { if (viewModel.isYouTubePlayback()) onYouTubeCarryOn != null && viewModel.playbackTimeline.value.duration > 0 else com.nuvio.tv.mobile.PhoneFilmWindow.canShrink(viewModel) },
+                canShrink = { if (viewModel.isYouTubePlayback()) onYouTubeCarryOn != null && viewModel.playbackTimeline.value.duration > 0 else com.nuvio.tv.launcher.PlayerWindow.canShrink(viewModel) },
                 onDrag = { nuTubeTouch?.slowDown() }, onReady = { if (viewModel.isYouTubePlayback()) com.nuvio.tv.youtube.NuTubeBackground.getReady(context, viewModel.youtubeVideoId()) },
-                onSmall = { if (!viewModel.isYouTubePlayback()) com.nuvio.tv.mobile.PhoneFilmWindow.shrink(context, viewModel) else com.nuvio.tv.youtube.NuTubeHandoff.toWindow(context, activity, viewModel.youtubeVideoId(), uiState.isPlaying, onYouTubeCarryOn) }
+                onSmall = { if (!viewModel.isYouTubePlayback()) com.nuvio.tv.launcher.PlayerWindow.shrink(context, viewModel) else com.nuvio.tv.youtube.NuTubeHandoff.toWindow(context, activity, viewModel.youtubeVideoId(), uiState.isPlaying, onYouTubeCarryOn) }
             )
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // nuTube

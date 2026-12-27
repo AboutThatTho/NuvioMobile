@@ -40,7 +40,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `PhonePicture.kt` | Picture settings a TV needs and a phone doesn't, left out on phones; Live TV over other apps |
 | `PhoneTurn.kt` | How the phone is held, and what that does to Live TV: sideways full screen, upright the channel over its list (`livetv/ui/GuidePhonePreview.kt`) |
 | `MobileFilmUpright.kt` | A film or show on an upright phone: its buttons on the picture, and the page under it |
-| `PhoneFilmWindow.kt` | A film, show or recording in the small window inside Nuvio: its page leaves the screen with its view model kept, and comes back to it |
+| `launcher/PlayerWindow.kt` | A film, show or recording in the small window inside Nuvio: its page leaves the screen with its view model kept, and comes back to it |
 | `MobilePlayer.kt` | The player's picture-in-picture and its Back and full-screen buttons |
 | `MobileRedesign.kt` | The redesigned pages (`livetv/mui/`) on a phone, held either way (`RedesignedPage`); only Live TV keeps an upright page of its own (`redesignedPage`) |
 | `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
