@@ -17,4 +17,6 @@
     <string name="tv_link_right">يمين</string>
     <string name="tv_link_rewind">إرجاع</string>
     <string name="tv_link_forward">تقديم سريع</string>
+    <string name="tv_link_found_title">%1$s بالقرب منك</string>
+    <string name="tv_link_found_text">شغّل عليه من هنا، أو استخدم هذا الهاتف كجهاز تحكم له.</string>
 </resources>

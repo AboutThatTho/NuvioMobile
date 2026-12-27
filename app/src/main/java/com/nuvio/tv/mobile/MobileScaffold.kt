@@ -169,6 +169,7 @@ fun MobileScaffold(
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
         ) {
             Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+                if (baseRoute == "home") MobileTvFoundCard()
                 MobileOnTvBar()
                 MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },

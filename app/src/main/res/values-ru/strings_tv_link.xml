@@ -17,4 +17,6 @@
     <string name="tv_link_right">Вправо</string>
     <string name="tv_link_rewind">Перемотка назад</string>
     <string name="tv_link_forward">Перемотка вперёд</string>
+    <string name="tv_link_found_title">%1$s рядом</string>
+    <string name="tv_link_found_text">Запускайте на нём видео отсюда или используйте этот телефон как пульт.</string>
 </resources>

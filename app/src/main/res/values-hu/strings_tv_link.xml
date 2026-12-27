@@ -17,4 +17,6 @@
     <string name="tv_link_right">Jobbra</string>
     <string name="tv_link_rewind">Visszatekerés</string>
     <string name="tv_link_forward">Előretekerés</string>
+    <string name="tv_link_found_title">%1$s a közelben van</string>
+    <string name="tv_link_found_text">Játssz le rajta innen, vagy használd ezt a telefont távirányítóként.</string>
 </resources>

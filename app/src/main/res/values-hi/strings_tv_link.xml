@@ -17,4 +17,6 @@
     <string name="tv_link_right">दाएँ</string>
     <string name="tv_link_rewind">पीछे करें</string>
     <string name="tv_link_forward">तेज़ी से आगे</string>
+    <string name="tv_link_found_title">%1$s पास में है</string>
+    <string name="tv_link_found_text">यहाँ से उस पर चलाएँ, या इस फ़ोन को उसका रिमोट बनाएँ।</string>
 </resources>

@@ -17,4 +17,6 @@
     <string name="tv_link_right">Vpravo</string>
     <string name="tv_link_rewind">Pretočiť späť</string>
     <string name="tv_link_forward">Pretočiť dopredu</string>
+    <string name="tv_link_found_title">%1$s je nablízku</string>
+    <string name="tv_link_found_text">Prehrávajte na ňom odtiaľto alebo použite tento telefón ako ovládač.</string>
 </resources>

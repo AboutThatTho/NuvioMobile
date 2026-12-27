@@ -17,4 +17,6 @@
     <string name="tv_link_right">Rechts</string>
     <string name="tv_link_rewind">Zurückspulen</string>
     <string name="tv_link_forward">Vorspulen</string>
+    <string name="tv_link_found_title">%1$s ist in der Nähe</string>
+    <string name="tv_link_found_text">Spiele von hier aus darauf ab oder nutze dieses Handy als Fernbedienung.</string>
 </resources>

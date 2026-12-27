@@ -17,4 +17,6 @@
     <string name="tv_link_right">Sağ</string>
     <string name="tv_link_rewind">Geri Sar</string>
     <string name="tv_link_forward">İleri Sar</string>
+    <string name="tv_link_found_title">%1$s yakında</string>
+    <string name="tv_link_found_text">Buradan onda oynatın veya bu telefonu kumandası olarak kullanın.</string>
 </resources>
