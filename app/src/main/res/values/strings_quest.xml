@@ -18,8 +18,6 @@
     <string name="quest_play" translatable="false">Play</string>
     <string name="quest_pause" translatable="false">Pause</string>
     <string name="quest_hide" translatable="false">Hide</string>
-    <string name="quest_more_up" translatable="false">More above</string>
-    <string name="quest_more_down" translatable="false">More below</string>
     <string name="quest_seat_now" translatable="false">You are in %1$s</string>
     <string name="quest_best_seat" translatable="false">Best seat</string>
     <string name="quest_front_row" translatable="false">Front row</string>

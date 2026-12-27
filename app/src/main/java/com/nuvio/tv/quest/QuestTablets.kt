@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.media.AudioAttributes
@@ -81,7 +82,6 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private var aimed = -1
     private var page = Page.PLACES
     private var menuTop = 0
-    private var placeRow = 0
     private val handler = Handler(Looper.getMainLooper())
     private val audio = activity.getSystemService(AudioManager::class.java)
     private var open = true
@@ -295,7 +295,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
         if (activity.pointsAtScreen) activity.scroll(if (abs(x) > abs(y)) -x * 0.35f else 0f, if (abs(y) >= abs(x)) y * 0.35f else 0f)
         else if (QuestVr.watching) flick(3, y)?.let { room.size = (room.size + it).coerceIn(0, 2); main.stale = true }
-        else flick(3, y)?.let { if (menu.hover >= 0) { menuTop = (menuTop - it * 3).coerceAtLeast(0); menu.stale = true } else { placeRow -= it; main.stale = true } }
+        else flick(3, y)?.let { if (menu.hover >= 0) { menuTop = (menuTop - it * 3).coerceAtLeast(0); menu.stale = true } }
     }
 
     /** One step per push of the stick. */
@@ -461,37 +461,28 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     private fun places(c: Canvas) {
         val list = room.places
-        val rows = (list.size + 3) / 4
-        placeRow = placeRow.coerceIn(0, (rows - 3).coerceAtLeast(0))
-        val cw = 274f
+        // Five across, so that every place is in view at once.
+        val cw = 216f
         val ch = 206f
         val clip = RectF()
         list.forEachIndexed { i, p ->
-            val row = i / 4 - placeRow
-            if (row !in 0..2) return@forEachIndexed
-            val r = RectF(28f + (i % 4) * (cw + 16), 108f + row * (ch + 12), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
+            val r = RectF(28f + (i % 5) * (cw + 16), 108f + (i / 5) * (ch + 12), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
             val over = main.spot(r) { room.go(i) }
             fill(c, r, 22f, if (over) LIFTED else CARD)
             clip.set(r.left + 8, r.top + 8, r.right - 8, r.top + 148)
             val b = p.thumb
             if (b != null) {
+                val side = ((b.width - b.height * clip.width() / clip.height()) / 2).toInt().coerceAtLeast(0)
                 c.save()
                 c.clipPath(Path().apply { addRoundRect(clip, 16f, 16f, Path.Direction.CW) })
-                c.drawBitmap(b, null, clip, paint.apply { color = WHITE })
+                c.drawBitmap(b, Rect(side, 0, b.width - side, b.height), clip, paint.apply { color = WHITE })
                 c.restore()
             } else fill(c, clip, 16f, PANEL)
-            text(c, p.name, r.left + 18, r.top + 177, 25f, WHITE, true, width = cw - 34)
+            text(c, p.name, r.left + 14, r.top + 178, 24f, WHITE, true, width = cw - 24)
             if (i == room.index) {
                 paint.style = Paint.Style.STROKE; paint.strokeWidth = 5f; paint.color = AMBER
                 c.drawRoundRect(RectF(r).apply { inset(2.5f, 2.5f) }, 20f, 20f, paint)
             }
-        }
-        if (rows > 3) {
-            fill(c, RectF(1186f, 108f, 1192f, 750f), 3f, TRACK)
-            val h = 642f
-            fill(c, RectF(1186f, 108f + h * placeRow / rows, 1192f, 108f + h * (placeRow + 3) / rows), 3f, GREY)
-            if (placeRow > 0) main.button(c, RectF(500f, 100f, 700f, 140f), s(R.string.quest_more_up), size = 22f) { placeRow-- }
-            if (placeRow < rows - 3) main.button(c, RectF(500f, 712f, 700f, 752f), s(R.string.quest_more_down), size = 22f) { placeRow++ }
         }
     }
 
