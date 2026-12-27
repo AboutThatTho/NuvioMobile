@@ -110,7 +110,7 @@ import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import com.nuvio.tv.LocalSidebarExpanded
-import com.nuvio.tv.youtube.tabStripEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.NuTubeSearchSuggestions
@@ -993,7 +993,7 @@ internal fun MusicTopNavigation(
                 modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
             ) else
             // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
-            NuvioTabRow(Modifier.weight(1f).tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
+            NuvioTabRow(Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
                 MusicTopTabs.forEach { (tab, label) ->
                     NuvioTab(
                         stringResource(label),

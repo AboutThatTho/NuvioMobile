@@ -309,6 +309,16 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
 
+## tv/core/tvlink
+
+- `KnownDevices.kt`: KnownDevices
+- `TvKeyPresses.kt`: TvKeyPresses
+- `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
+- `TvLinkHost.kt`: WatchedOnTv, TvLinkHost, TV_ID
+- `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PlayOnTvRequest, TvState, TvLinkCode, sha256(), hex(), +1
+- `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
+
 ## tv/core/util
 
 - `KnownText.kt`: KnownText, knownText()
@@ -390,6 +400,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
+- `TvLinkEffect.kt`: TvLinkEffect(), TvLinkQuestion()
 
 ## tv/livetv/calendar
 
@@ -660,11 +671,14 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
+- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), PhoneTvLinkEffect(), MobileTvButton(), HomeTopBarTvButton(), MobileOnTvBar(), OnTvBar(), TvPages()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneFilmWindow.kt`: PhoneFilmWindow, PhoneFilmPicture()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
 - `PhoneTurn.kt`: heldSideways(), autoRotates(), PhoneHeldEffect(), PhoneSideRelease(), PhoneLiveTurn, rememberPhoneLiveTurn()
+- `PhoneTvLink.kt`: NearbyTv, PhoneTvState, PhoneTvLink
+- `PlayOnTv.kt`: PlayOnTv, playsOnTv()
 - `SameMenuRow.kt`: SameMenuRow()
 - `SignInPage.kt`: SignInPage
 
@@ -940,6 +954,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSelectionRails.kt`: RailFadeIn(), SubtitleLanguageRail(), SubtitleOptionsRail(), RailColumn()
 - `SubtitleSelectionStyleRail.kt`: SubtitleStyleRail()
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
+- `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
 - `YouTubePageScrollUi.kt`: YouTubePageScrollUi
 
@@ -1338,6 +1353,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
 
+## app/src/test/java/com/nuvio/tv/core/tvlink
+
+- `TvLinkTest.kt`: TvLinkTest
+
 ## app/src/test/java/com/nuvio/tv/core/util
 
 - `KnownTextTest.kt`: KnownTextTest
@@ -1369,6 +1388,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
+- `TvLinkQuestionTest.kt`: TvLinkQuestionTest
 
 ## app/src/test/java/com/nuvio/tv/livetv
 
@@ -1462,6 +1482,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
 - `MobileTabSwipeQuickTest.kt`: MobileTabSwipeQuickTest
 - `MobileTabSwipeTest.kt`: MobileTabSwipeTest
+- `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
@@ -1469,6 +1490,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
+- `PlayOnTvTest.kt`: PlayOnTvTest
 - `RowDragTest.kt`: RowDragTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
@@ -2374,16 +2396,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
 
-## tv/core/tvlink
-
-- `KnownDevices.kt`: KnownDevices
-- `TvKeyPresses.kt`: TvKeyPresses
-- `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
-- `TvLinkHost.kt`: WatchedOnTv, TvLinkHost, TV_ID
-- `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PlayOnTvRequest, TvState, TvLinkCode, sha256(), hex(), +1
-- `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
-
 ## tv/core/usenet
 
 - `BuiltInUsenetOrder.kt`: BuiltInUsenetOrder
@@ -2837,7 +2849,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
-- `TvLinkEffect.kt`: TvLinkEffect(), TvLinkQuestion()
 
 ## tv/livetv/branding
 
@@ -3368,12 +3379,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), PhoneTvLinkEffect(), MobileTvButton(), HomeTopBarTvButton(), MobileOnTvBar(), OnTvBar(), TvPages()
-- `PhoneTvLink.kt`: NearbyTv, PhoneTvState, PhoneTvLink
-- `PlayOnTv.kt`: PlayOnTv, playsOnTv()
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3809,7 +3814,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSyncSidePanel.kt`: SubtitleSyncSidePanel()
 - `SubtitleTimingDialog.kt`: SubtitleTimingDialog(), subtitleCueListItemKey(), selectAutoSyncVisibleCues()
 - `TorrentOverlay.kt`: TorrentOverlay()
-- `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `Vc1VideoFormatHeuristics.kt`: Vc1VideoFormatHeuristics
 - `VodCacheWriteSink.kt`: VodCacheWriteSink
 
