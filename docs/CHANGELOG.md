@@ -146,6 +146,7 @@ Everything since 1.3.0-beta.2.
 - First-time setup: every page on the TV now looks like the first one, with a bold title, one short explanation, and buttons that each say what they do.
 - First-time setup: the logo slides up once after the first page and then stays put. Titles and buttons keep their places too, so only the words change from page to page.
 - Home: a highlighted title keeps its age rating and original language when rows reload, ratings refresh, or you come back from its page (#130, thanks to HeliumMarcos).
+- Cloud Library: AllDebrid's files show again for accounts where the page only said "Expected BEGIN_ARRAY but was BEGIN_OBJECT".
 
 ## 1.3.0-beta.2
 

@@ -18,6 +18,7 @@ import com.nuvio.tv.data.remote.dto.AllDebridUnlockDto
 import com.nuvio.tv.data.remote.dto.RealDebridTorrentFileDto
 import com.nuvio.tv.data.remote.dto.RealDebridTorrentInfoDto
 import com.nuvio.tv.data.remote.dto.RealDebridUnrestrictLinkDto
+import com.nuvio.tv.data.remote.dto.withAllDebridMagnets
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
 import io.mockk.coEvery
@@ -34,7 +35,7 @@ import retrofit2.Response
 
 /** Cloud files of Real-Debrid and AllDebrid. AllDebrid's answers are cut from its own demo account's. */
 class CloudDebridLibraryTest {
-    private val moshi = Moshi.Builder().build()
+    private val moshi = Moshi.Builder().build().withAllDebridMagnets()
 
     private fun <T> allDebrid(type: Type, json: String): Response<AllDebridEnvelopeDto<T>> =
         Response.success(moshi.adapter<AllDebridEnvelopeDto<T>>(Types.newParameterizedType(AllDebridEnvelopeDto::class.java, type)).fromJson(json))
@@ -69,6 +70,21 @@ class CloudDebridLibraryTest {
             AllDebridUnlockDto::class.java, """{"status":"success","data":{"link":"https://play/c","filename":"E02.mkv","filesize":200}}"""
         )
         assertEquals(CloudLibraryPlaybackResult.Success("https://play/c", "E02.mkv", 200), allDebrid.resolvePlayback("k", items[0], items[0].playableFiles[1]))
+    }
+
+    @Test
+    fun `AllDebrid's magnets are read as a list, under keys, or one by itself`() {
+        fun ids(magnets: String) = allDebrid<AllDebridMagnetsDto>(AllDebridMagnetsDto::class.java, """{"status":"success","data":{"magnets":$magnets}}""")
+            .body()?.data?.magnets?.map { it.id.scalarString() to it.size }
+        val a = """{"id":123456789,"filename":"A","size":5000000000,"statusCode":4}"""
+        val b = """{"id":"7","filename":"B","size":6,"statusCode":4}"""
+        val both = listOf("123456789" to 5_000_000_000L, "7" to 6L)
+        assertEquals(both, ids("[$a,$b]"))
+        assertEquals(both, ids("""{"0":$a,"3":$b}"""))
+        assertEquals(both.take(1), ids(a))
+        assertEquals(emptyList<Pair<String?, Long?>>(), ids("[]"))
+        assertEquals(emptyList<Pair<String?, Long?>>(), ids("{}"))
+        assertEquals(null, ids("null"))
     }
 
     @Test

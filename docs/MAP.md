@@ -364,7 +364,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/remote/dto
 
-- `AllDebridDto.kt`: AllDebridEnvelopeDto, AllDebridErrorDto, AllDebridPinDto, AllDebridPinCheckDto, AllDebridMagnetsDto, AllDebridMagnetDto, AllDebridFileDto, AllDebridLinksDto, AllDebridSavedLinkDto, AllDebridUnlockDto, +1
+- `AllDebridDto.kt`: AllDebridEnvelopeDto, AllDebridErrorDto, AllDebridPinDto, AllDebridPinCheckDto, AllDebridMagnetsDto, withAllDebridMagnets(), AllDebridMagnetDto, AllDebridFileDto, AllDebridLinksDto, AllDebridSavedLinkDto, +2
 
 ## tv/data/repository
 
@@ -1398,6 +1398,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneLastProfileTest.kt`: PhoneLastProfileTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest
 
+## app/src/test/java/com/nuvio/tv/data/mapper
+
+- `CatalogMapperTest.kt`: CatalogMapperTest
+
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
@@ -1607,6 +1611,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingPictureTest.kt`: HeroLandingPictureTest
 - `HeroLandingTest.kt`: HeroLandingTest
 - `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
+- `HomePreviewMetadataRetentionTest.kt`: HomePreviewMetadataRetentionTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
 - `HomeRowTilesTest.kt`: HomeRowTilesTest
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
