@@ -134,6 +134,7 @@ Everything since 1.3.0-beta.2.
 - Live TV: the picture's round corners no longer show dark blue squares behind them.
 - Phone: videos no longer play with sound but a black screen when the app's language is set to anything but the system's, which Setup Sync also did by bringing over the TV's language.
 - Films and shows: Play picks the best source by itself, unless you chose another way in Settings › Playback. The new Sources button beside Play opens the full list.
+- Shows: Play no longer picks a file with a whole season in it for one episode, unless there is nothing else. It is still in the list.
 - Films and shows: what you played in the last 24 hours starts again from the same link, without a new search. A link that has expired is found again by itself. (Settings › Playback: Reuse Last Link)
 - Shows: the next episode's source, link and first seconds are ready before this one ends. (Settings › Playback: Preload Next Episode Sources)
 - Films and shows: a source whose server is down makes way for the next one at once, instead of after about 15 seconds.
