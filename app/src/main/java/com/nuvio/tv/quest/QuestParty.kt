@@ -191,7 +191,7 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
                 p.seat = at
                 val s = if (at >= 0) spots[at] else extra[-10 - at]
                 val c = colorOf(f)
-                QuestNative.guest(p.slot, true, if (at >= 0) at else -1, s.x, s.y, s.z, linear(Color.red(c)), linear(Color.green(c)), linear(Color.blue(c)), (f.id.hashCode() ushr 3) and 7, if (at < 0) 1 else -1)
+                QuestNative.guest(p.slot, true, if (at >= 0) at else -1, s.x, s.y, s.z, linear(Color.red(c)), linear(Color.green(c)), linear(Color.blue(c)), (f.id.hashCode() ushr 3) and 15, if (at < 0) 1 else -1)
             }
             QuestNative.guestBusy(p.slot, f.status == PartyMemberStatus.Browsing)
             tag(p, f)

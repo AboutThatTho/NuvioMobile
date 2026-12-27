@@ -10,6 +10,8 @@ import android.util.Log
 import java.nio.ByteBuffer
 import java.util.concurrent.Executors
 import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.atan
 import kotlin.math.sin
 import kotlin.random.Random
 import org.json.JSONArray
@@ -17,12 +19,42 @@ import org.json.JSONArray
 /** The places, the seat in each, and how the viewer likes the room. All of it is kept for next time. */
 class QuestRoom(private val context: Context) {
     class Seat(val x: Float, val z: Float, val name: String, val y: Float = 0f)
-    class Place(val key: String, val name: String, val sound: String, val best: Int, val wings: Boolean, val theater: Boolean, val seats: List<Seat>) {
+    class Place(val key: String, val name: String, val sound: String, val best: Int, val wings: Boolean, val theater: Boolean, val seats: List<Seat>, private val screen: FloatArray, val free: Boolean) {
         var thumb: Bitmap? = null
+
+        /** What the screen looks like from a seat, at screen size [size]. */
+        fun view(i: Int, size: Int): View {
+            val s = seats[i]
+            val k = screen.getOrElse(4 + size) { 1f }
+            val w = screen[0] * k
+            val h = screen[1] * k
+            val far = (s.z - screen[3]).coerceAtLeast(0.5f)
+            val eye = s.y + 1.2f
+            fun deg(a: Float) = Math.toDegrees(atan(a / far).toDouble()).toFloat()
+            val wide = deg(w / 2 - s.x) + deg(w / 2 + s.x)
+            val aside = deg(abs(s.x))
+            val top = deg(screen[2] + h / 2 - eye)
+            val near = far < 0.45f * w || top > 50f || deg(screen[2] - eye) > 35f
+            // The limits cinema designers work with: how far to the side, how steep, and how much of the view it fills.
+            return View(
+                wide.toInt(),
+                when {
+                    theater && near -> Fit.TOO_CLOSE
+                    theater && aside > 45f -> Fit.TOO_FAR_ASIDE
+                    wide in 36f..80f && aside <= 30f && top <= 40f && far >= 0.6f * w -> Fit.GREAT
+                    else -> Fit.FINE
+                },
+            )
+        }
 
         /** Spots beside a seat that has no seats next to it: both sides of the truck bed. */
         fun extra(seat: Int): List<Seat> = if (key == "drive" && seat == 0) listOf(Seat(0.68f, -0.02f, ""), Seat(-0.68f, -0.02f, "")) else emptyList()
     }
+
+    enum class Fit { GREAT, FINE, TOO_CLOSE, TOO_FAR_ASIDE; val good get() = this == GREAT || this == FINE }
+    class View(val degrees: Int, val fit: Fit)
+
+    fun view(i: Int): View = place.view(i, size)
 
     private val prefs = context.getSharedPreferences("quest_vr", Context.MODE_PRIVATE)
     private val work = Executors.newSingleThreadExecutor()
@@ -47,6 +79,15 @@ class QuestRoom(private val context: Context) {
     var timing by Kept("timing", 0)
     /** Friends' names: 0 always, 1 when looked at, 2 never. */
     var names by Kept("names", 0)
+    /** How the viewer sits: 0 upright, 1 relaxed, 2 leaning far back. */
+    var posture by Kept("posture", 0)
+    /** Taller or shorter, in steps of 2 cm. */
+    var eyes by Kept("eyes", 0)
+    var crowd by Kept("crowd", 0)
+    var contrast by Kept("contrast", 10)
+    var colour by Kept("colour", 10)
+    var curve by Kept("curve", 0)
+    var lift by Kept("lift", 0)
     var lying = false
         private set
 
@@ -71,6 +112,7 @@ class QuestRoom(private val context: Context) {
             Place(
                 o.getString("key"), o.getString("name"), o.optString("amb"), o.getInt("best"), o.optBoolean("wing"), o.optBoolean("chair"),
                 List(s.length()) { k -> s.getJSONArray(k).let { Seat(it.getDouble(0).toFloat(), it.getDouble(2).toFloat(), it.getString(3), it.getDouble(1).toFloat()) } },
+                o.getJSONArray("scr").let { q -> FloatArray(q.length()) { q.getDouble(it).toFloat() } }, o.optBoolean("free"),
             )
         }
     }
@@ -91,6 +133,7 @@ class QuestRoom(private val context: Context) {
                     QuestNative.texture(which, layers, 512, out.array())
                 }.onFailure { Log.e("NuvioVR", name, it) }
             }
+            runCatching { QuestNative.people(asset("people.nvr")) }.onFailure { Log.e("NuvioVR", "people", it) }
             runCatching { QuestNative.seats(asset("seats.nvr")) }.onFailure { Log.e("NuvioVR", "seats", it) }
             if (places.isNotEmpty()) send(index, seat)
             android.os.Handler(context.mainLooper).post { onMoved?.invoke(true) }
@@ -134,7 +177,7 @@ class QuestRoom(private val context: Context) {
             val x = q.x - here.x
             val z = q.z - here.z
             val along = x * dx + z * dz
-            if (along >= 0.2f) {
+            if (along >= 0.2f && view(i).fit.good) {
                 val d = along + (kotlin.math.abs(x * dz) + kotlin.math.abs(z * dx)) * 2.5f
                 if (d < least) { least = d; best = i }
             }
@@ -143,8 +186,9 @@ class QuestRoom(private val context: Context) {
     }
 
     fun row(back: Boolean): Int {
-        val z = place.seats.map { it.z }.let { if (back) it.max() else it.min() }
-        return place.seats.indices.minBy { kotlin.math.abs(place.seats[it].x) + kotlin.math.abs(place.seats[it].z - z) * 99 }
+        val good = place.seats.indices.filter { view(it).fit.good }.ifEmpty { place.seats.indices.toList() }
+        val z = good.map { place.seats[it].z }.let { if (back) it.max() else it.min() }
+        return good.minBy { kotlin.math.abs(place.seats[it].x) + kotlin.math.abs(place.seats[it].z - z) * 99 }
     }
 
     /** Puts the viewer in the seat again; [lie] tips the room back, to watch lying down. */
@@ -157,6 +201,9 @@ class QuestRoom(private val context: Context) {
     fun push() {
         QuestBass.delayMs = 280L + timing * 40L
         QuestNative.names(names)
+        QuestNative.crowd(crowd)
+        QuestNative.posture(DOWN[posture.coerceIn(0, 2)] + eyes * 0.02f, BACK[posture.coerceIn(0, 2)])
+        QuestNative.look(0.6f + contrast * 0.04f, colour * 0.1f, curve, lift * 0.25f)
         QuestNative.options(size, format, sides, rumble, lights == 1, 0.25f + dim * 0.075f, glow / 10f, warm / 10f, sharp == 1)
     }
 
@@ -244,5 +291,11 @@ class QuestRoom(private val context: Context) {
         return ShortArray(n * 2) { i -> ((if (i % 2 == 0) left else right)[i / 2] * 32767 * 0.6f).toInt().coerceIn(-32768, 32767).toShort() }
     }
 
-    private companion object { const val RATE = 24_000 }
+    private companion object {
+        const val RATE = 24_000
+
+        // Leaning back in a theater seat lowers the eyes by 5 to 15 cm and takes them back by 5 to 25.
+        val DOWN = floatArrayOf(0f, -0.07f, -0.14f)
+        val BACK = floatArrayOf(0f, 0.08f, 0.20f)
+    }
 }

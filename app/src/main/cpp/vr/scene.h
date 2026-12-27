@@ -26,8 +26,10 @@ struct Room{
 // A flat tablet floating by the viewer; its picture comes from the app.
 struct Tablet{M4 m;float w=1,h=1;GLuint tex=0;int tw=0,th=0;bool show=false;float a=0;};
 // Somebody from the watch party, and the plate with their name.
-struct Guest{bool on=false;int seat=-1,pose=0,style=0;V3 at,col{.5f,.5f,.5f};GLuint vao=0,vbo=0,ibo=0,tag=0;int n=0,tw=0,th=0;V3 neck,shoulder;float a=0,yaw=0,pitch=0,tagA=0,wave=-9,shownTo=-9,glance=-9;bool browsing=false;};
-struct Ray{V3 o,d;float t=1.5f;bool hit=false,onScreen=false;V3 nx{1,0,0},ny{0,1,0};};
+struct Guest{bool on=false;int seat=-1,pose=0,look=0;V3 at,col{.5f,.5f,.5f};GLuint tag=0;int tw=0,th=0;float a=0,yaw=0,pitch=0,tagA=0,wave=-9,shownTo=-9,glance=-9;bool browsing=false;};
+// Somebody in the audience.
+struct Extra{int seat,look,top,leg,pose;V3 at;float yaw=0,pitch=0,a=0,size=1;};
+struct Ray{V3 o,d;float t=1.5f;bool hit=false,onScreen=false,onSeat=false;V3 nx{1,0,0},ny{0,1,0};};
 
 struct Scene{
   // what the app sets
@@ -36,7 +38,7 @@ struct Scene{
   float dim=1,roomDim=1,warm=0,sleep=1;    // screen brightness, room light, night warmth, sleep fade
   float bassL=0,bassR=0;
   // state
-  int Q=1;float T=0,fade=0,house=1,eyeE=1,aspect=16/9.f;
+  int Q=1;float showAt=-99,playedAt=-99;float T=0,fade=0,house=1,eyeE=1,aspect=16/9.f;
   std::unique_ptr<Room> room;int seat=0;int nextSeat=-1;std::unique_ptr<Room> nextRoom;int nextRoomSeat=-1;bool leaving=false;
   float zone[3][3],zoneT[3][3],lum=0,lumJump=0,motion=0,open=0;
   struct{float slow=.02f,last=-9,flashAt=-9,hit=0,level=0,pan=0,flash=0,puff=0,shake=0,hold=-1,offAt=-9;}fx;
@@ -49,9 +51,14 @@ struct Scene{
   bool loadSeats(const uint8_t*d,size_t n);
   static std::unique_ptr<Room> parse(const uint8_t*d,size_t n,std::vector<uint8_t>&vb,std::vector<uint8_t>&ib);
   bool loadRoom(const uint8_t*d,size_t n,int seat);               // shown after a fade
+  int curveMode=0;float lift=0;                                   // the picture: 0 as the place has it, 1 flat, 2 gentle, 3 deep; higher or lower in the Void
+  int hoverSeat=-1;                                               // the seat being pointed at
+  bool hitSeat(V3 o,V3 d,int&i,float&t)const;
   void goSeat(int i){if(room&&i>=0&&i<room->seats()&&i!=seat)nextSeat=i;}
   void setTablet(int i,int w,int h,const void*rgba,bool full);
-  void setGuest(int i,bool on,int seat,V3 at,V3 col,int style,int pose=-1);
+  bool loadPeople(const uint8_t*d,size_t n);
+  int crowd=0;                                                    // the audience: 0 nobody, 1 a few, 2 many
+  void setGuest(int i,bool on,int seat,V3 at,V3 col,int look,int pose=-1);
   void setTag(int i,int w,int h,const void*rgba);
   void wave(int i,bool arm=true,float sec=4.2f){if(i>=0&&i<GUESTS){if(arm)guest[i].wave=T;guest[i].shownTo=T+sec;}} // a wave, or something said: the plate shows
   void picturePrepared();                                         // picT changed: measure its light
@@ -70,5 +77,6 @@ private:
   std::vector<uint8_t> oldPic;
   Prog prog(const char*v,const char*f,const char*name);
   void placeSeats();void guests(const M4&PV,V3 eye,const float*G,float H,float V,float Fl,float b,const float*av);void tags(const M4&PV,V3 eye,float b);void measure(Room&R,const uint8_t*v,size_t n);float gain()const{return roomDim<1?roomDim*(.35f+.65f*roomDim):1+(roomDim-1)*1.5f;} // theater brightness: 0 black, 1 as designed, 2 brightest
+  std::vector<Extra> extras;int crowdFor=-1;const Room*crowdIn=nullptr;void seatCrowd();struct Part{GLuint v=0,x=0,vao=0;int n=0;};std::map<std::string,Part> parts;GLuint whoT=0,instV=0;int whoAt=-1;struct Batch{const Part*p;int from,n;bool head;};std::vector<Batch> batches;
   bool seatsStale=false;Prog personP;void lightSeats(const float*G,float H,float V,float Fl);void readLight();void feel(float dt);void freeRoom(Room*r);
 };

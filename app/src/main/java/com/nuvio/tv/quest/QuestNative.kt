@@ -54,6 +54,14 @@ object QuestNative {
     @JvmStatic external fun guestSays(slot: Int, wave: Boolean, seconds: Float)
     @JvmStatic external fun guestBusy(slot: Int, on: Boolean)
     @JvmStatic external fun names(mode: Int)
+    @JvmStatic external fun people(data: ByteArray)
+    /** Strangers in the other seats: 0 nobody, 1 a few, 2 many. */
+    @JvmStatic external fun crowd(amount: Int)
+    /** Where the viewer's eyes are, in metres above and behind those of somebody sitting upright. */
+    @JvmStatic external fun posture(up: Float, back: Float)
+    /** [curve]: 0 as the place has it, 1 flat, 2 gentle, 3 deep; [lift] raises the screen where it hangs freely. */
+    @JvmStatic external fun look(contrast: Float, colour: Float, curve: Int, lift: Float)
+    @JvmStatic external fun hoverSeat(index: Int)
 
     @SuppressLint("NewApi") // A Quest is on Android 10 or later
     @JvmStatic fun onTexture(texture: Int, width: Int, height: Int) {

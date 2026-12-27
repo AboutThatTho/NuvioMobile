@@ -314,6 +314,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         const val HEIGHT = 1080
         const val DPI = 320
         const val SCREEN = 10
+        const val SEATS = 11
         const val HOVER = 0
         const val DOWN = 1
         const val DRAG = 2

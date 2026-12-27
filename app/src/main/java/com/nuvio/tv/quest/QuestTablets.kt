@@ -75,7 +75,10 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private val main: Tablet = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
     private val menu: Tablet = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
     private val keys: Tablet = Tablet(KEYS, 1400, 560, 1.0f, ::paintKeys)
-    private val all = listOf(main, menu, keys)
+    private val hint: Tablet = Tablet(HINT, 760, 150, 0.62f, ::paintHint)
+    private val all = listOf(main, menu, keys, hint)
+    /** The seat pointed at in the room itself, or -1. */
+    private var aimed = -1
     private var page = Page.PLACES
     private var menuTop = 0
     private var placeRow = 0
@@ -141,6 +144,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             show(main, open && !typing)
             show(menu, open && !typing)
             show(keys, typing)
+            show(hint, open && !typing && aimed in room.place.seats.indices)
             all.forEach { if (it.shown && it.stale) it.redraw() }
             handler.postDelayed(this, 100)
         }
@@ -203,8 +207,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     // ---- controllers ----
 
     fun pointer(target: Int, type: Int, x: Float, y: Float) {
-        val t = all.firstOrNull { it.index == target } ?: return
         lastTouch = now()
+        if (target == QuestVrActivity.SEATS) { seatPointer(type, x.toInt()); return }
+        val t = all.firstOrNull { it.index == target } ?: return
         val px = x * t.w
         val py = y * t.h
         when (type) {
@@ -225,6 +230,38 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             QuestVrActivity.DRAG -> t.held?.let { spot -> spot.drag?.let { it(((px - spot.at.left) / spot.at.width()).coerceIn(0f, 1f)); t.stale = true } }
             QuestVrActivity.UP -> t.held = null
         }
+    }
+
+    /** Pointing at a seat of the theater names it; the trigger sits down there. */
+    private fun seatPointer(type: Int, seat: Int) {
+        when (type) {
+            QuestVrActivity.HOVER -> if (seat != aimed) { aimed = seat; hint.stale = true; QuestNative.hoverSeat(seat); QuestNative.tick(0) }
+            QuestVrActivity.LEAVE -> { aimed = -1; QuestNative.hoverSeat(-1) }
+            QuestVrActivity.DOWN -> {
+                if (wakeOnly() || seat !in room.place.seats.indices) return
+                QuestNative.tick(1)
+                if (room.view(seat).fit.good) { aimed = -1; QuestNative.hoverSeat(-1); room.sit(seat) }
+            }
+        }
+    }
+
+    private fun describe(i: Int): String {
+        val v = room.view(i)
+        return s(
+            when (v.fit) {
+                QuestRoom.Fit.GREAT -> R.string.quest_view_great
+                QuestRoom.Fit.FINE -> R.string.quest_view_fine
+                QuestRoom.Fit.TOO_CLOSE -> R.string.quest_view_close
+                QuestRoom.Fit.TOO_FAR_ASIDE -> R.string.quest_view_aside
+            },
+            v.degrees,
+        )
+    }
+
+    private fun paintHint(c: Canvas) {
+        val seat = room.place.seats.getOrNull(aimed) ?: return
+        text(c, seat.name, 380f, 52f, 38f, WHITE, true, Paint.Align.CENTER, 700f)
+        text(c, describe(aimed), 380f, 104f, 27f, if (room.view(aimed).fit.good) AMBER else GREY, false, Paint.Align.CENTER, 720f)
     }
 
     fun button(hand: Int, button: Int, down: Boolean) {
@@ -464,27 +501,32 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val big = q.size > 10
         val x0 = q.minOf { it.x }; val x1 = q.maxOf { it.x }; val z0 = q.minOf { it.z }; val z1 = q.maxOf { it.z }
         fun px(s: QuestRoom.Seat) = if (x1 > x0) 120f + (s.x - x0) / (x1 - x0) * 960f else 600f
-        fun pz(s: QuestRoom.Seat) = 236f + (if (z1 > z0) (s.z - z0) / (z1 - z0) else 0.5f) * 370f
+        fun pz(s: QuestRoom.Seat) = 246f + (if (z1 > z0) (s.z - z0) / (z1 - z0) else 0.5f) * 350f
         val firstSpot = main.spots.size
         val over = q.getOrNull(main.hover - firstSpot)
         text(c, p.name, 40f, 134f, 32f, WHITE, true)
-        text(c, over?.name ?: s(R.string.quest_seat_now, q[room.seat].name), 1160f, 134f, 28f, if (over != null) AMBER else GREY, false, Paint.Align.RIGHT)
+        val told = if (over != null) main.hover - firstSpot else room.seat
+        text(c, over?.name ?: s(R.string.quest_seat_now, q[room.seat].name), 1160f, 124f, 28f, if (over != null) AMBER else WHITE, false, Paint.Align.RIGHT)
+        text(c, describe(told), 1160f, 160f, 23f, GREY, false, Paint.Align.RIGHT)
         paint.style = Paint.Style.STROKE; paint.strokeWidth = 8f; paint.strokeCap = Paint.Cap.ROUND; paint.color = 0xFFDFF1FF.toInt()
-        c.drawPath(Path().apply { moveTo(240f, 196f); quadTo(600f, 168f, 960f, 196f) }, paint)
+        c.drawPath(Path().apply { moveTo(240f, 208f); quadTo(600f, 184f, 960f, 208f) }, paint)
         q.forEachIndexed { i, seat ->
             val cx = px(seat); val cy = pz(seat)
             val r = if (big) RectF(cx - 17, cy - 19, cx + 17, cy + 19) else RectF(cx - 140, cy - 32, cx + 140, cy + 32)
             val on = i == room.seat
-            val lit = main.spot(r) { room.sit(i) }
-            if (big) fill(c, RectF(cx - 12, cy - 11, cx + 12, cy + 11), 7f, if (on) AMBER else if (lit) WHITE else 0xFF5A5368.toInt())
+            val fit = p.view(i, room.size).fit
+            val lit = main.spot(r) { if (fit.good) room.sit(i) }
+            val rest = when { on -> AMBER; !fit.good -> 0xFF2E2937.toInt(); lit -> WHITE; fit == QuestRoom.Fit.GREAT -> 0xFF9A90B4.toInt(); else -> 0xFF5A5368.toInt() }
+            if (big) fill(c, RectF(cx - 12, cy - 11, cx + 12, cy + 11), 7f, rest)
             else { fill(c, r, 18f, if (on) AMBER else if (lit) LIFTED else KEY); text(c, seat.name, cx, cy, 25f, if (on) INK else WHITE, true, Paint.Align.CENTER) }
         }
         val b = buildList {
             add(R.string.quest_best_seat to p.best)
             if (big) { add(R.string.quest_front_row to room.row(false)); add(R.string.quest_back_row to room.row(true)) }
         }
+        if (big) text(c, s(R.string.quest_seat_legend), 600f, 640f, 23f, GREY, false, Paint.Align.CENTER, 1130f)
         val from = 600f - (b.size * 230f - 14) / 2
-        b.forEachIndexed { i, (label, to) -> main.button(c, RectF(from + i * 230, 660f, from + i * 230 + 216, 738f), s(label)) { room.sit(to) } }
+        b.forEachIndexed { i, (label, to) -> main.button(c, RectF(from + i * 230, 672f, from + i * 230 + 216, 748f), s(label)) { room.sit(to) } }
     }
 
     private fun cell(col: Int, row: Int, cols: Int = 3, top: Float = 120f, h: Float = 112f): RectF {
@@ -496,16 +538,23 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     private fun picture(c: Canvas) {
         val t = main
-        t.button(c, cell(0, 0), pick(R.string.quest_small, R.string.quest_medium, R.string.quest_large, at = room.size), note = s(R.string.quest_screen_size)) { room.size = (room.size + 1) % 3 }
-        t.button(c, cell(1, 0), pick(R.string.quest_flat, R.string.quest_side_by_side, R.string.quest_top_bottom, R.string.quest_triple, at = room.format), note = s(R.string.quest_format)) { room.format = (room.format + 1) % 4 }
-        t.button(c, cell(2, 0), pick(R.string.quest_off, R.string.quest_on, at = room.sharp), note = s(R.string.quest_sharpen)) { room.sharp = 1 - room.sharp }
-        if (room.place.wings) t.button(c, cell(0, 1), pick(R.string.quest_sides_always, R.string.quest_sides_action, R.string.quest_off, at = room.sides), note = s(R.string.quest_side_screens)) { room.sides = (room.sides + 1) % 3 }
-        else fill(c, cell(0, 1), 20f, CARD).also { text(c, s(R.string.quest_sides_where), cell(0, 1).centerX(), cell(0, 1).centerY(), 23f, GREY, false, Paint.Align.CENTER, cell(0, 1).width() - 20) }
-        t.button(c, cell(1, 1), pick(R.string.quest_rumble_4d, R.string.quest_rumble_all, R.string.quest_off, at = room.rumble), note = s(R.string.quest_rumble)) { room.rumble = (room.rumble + 1) % 3 }
-        t.button(c, cell(2, 1), if (room.timing == 0) s(R.string.quest_timing_normal) else s(R.string.quest_timing_ms, room.timing * 40), note = s(R.string.quest_timing)) { room.timing = if (room.timing >= 6) -6 else room.timing + 1 }
-        t.slider(c, RectF(44f, 400f, 1156f, 490f), s(R.string.quest_brightness), s(R.string.quest_percent, 25 + (room.dim * 7.5f).toInt()), room.dim / 10f) { room.dim = (it * 10 + 0.5f).toInt() }
-        t.slider(c, RectF(44f, 632f, 1156f, 722f), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = (it * 10 + 0.5f).toInt() }
-        t.slider(c, RectF(44f, 516f, 1156f, 606f), s(R.string.quest_room_light), if (room.glow == 0) s(R.string.quest_theater_dark) else s(R.string.quest_percent, room.glow * 10), room.glow / 20f) { room.glow = (it * 20 + 0.5f).toInt() }
+        fun at(col: Int, row: Int) = cell(col, row, 3, 106f, 90f)
+        t.button(c, at(0, 0), pick(R.string.quest_small, R.string.quest_medium, R.string.quest_large, at = room.size), note = s(R.string.quest_screen_size)) { room.size = (room.size + 1) % 3 }
+        t.button(c, at(1, 0), pick(R.string.quest_flat, R.string.quest_side_by_side, R.string.quest_top_bottom, R.string.quest_triple, at = room.format), note = s(R.string.quest_format)) { room.format = (room.format + 1) % 4 }
+        if (room.place.wings) t.button(c, at(2, 0), pick(R.string.quest_sides_always, R.string.quest_sides_action, R.string.quest_off, at = room.sides), note = s(R.string.quest_side_screens)) { room.sides = (room.sides + 1) % 3 }
+        else t.button(c, at(2, 0), pick(R.string.quest_curve_room, R.string.quest_curve_flat, R.string.quest_curve_gentle, R.string.quest_curve_deep, at = room.curve), note = s(R.string.quest_curve)) { room.curve = (room.curve + 1) % 4 }
+        t.button(c, at(0, 1), pick(R.string.quest_off, R.string.quest_on, at = room.sharp), note = s(R.string.quest_sharpen)) { room.sharp = 1 - room.sharp }
+        t.button(c, at(1, 1), pick(R.string.quest_rumble_4d, R.string.quest_rumble_all, R.string.quest_off, at = room.rumble), note = s(R.string.quest_rumble)) { room.rumble = (room.rumble + 1) % 3 }
+        t.button(c, at(2, 1), if (room.timing == 0) s(R.string.quest_timing_normal) else s(R.string.quest_timing_ms, room.timing * 40), note = s(R.string.quest_timing)) { room.timing = if (room.timing >= 6) -6 else room.timing + 1 }
+        fun line(col: Int, row: Int) = RectF(44f + col * 580f, 338f + row * 102f, 576f + col * 580f, 338f + row * 102f + 90f)
+        fun nth(v: Float, n: Int) = (v * n + 0.5f).toInt()
+        t.slider(c, line(0, 0), s(R.string.quest_brightness), s(R.string.quest_percent, 25 + (room.dim * 7.5f).toInt()), room.dim / 10f) { room.dim = nth(it, 10) }
+        t.slider(c, line(1, 0), s(R.string.quest_room_light), if (room.glow == 0) s(R.string.quest_theater_dark) else s(R.string.quest_percent, room.glow * 10), room.glow / 20f) { room.glow = nth(it, 20) }
+        t.slider(c, line(0, 1), s(R.string.quest_contrast), s(R.string.quest_percent, 60 + room.contrast * 4), room.contrast / 20f) { room.contrast = nth(it, 20) }
+        t.slider(c, line(1, 1), s(R.string.quest_colour), s(R.string.quest_percent, room.colour * 10), room.colour / 20f) { room.colour = nth(it, 20) }
+        t.slider(c, line(0, 2), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = nth(it, 10) }
+        if (room.place.free) t.slider(c, line(1, 2), s(R.string.quest_lift), s(R.string.quest_lift_cm, room.lift * 25), (room.lift + 12) / 24f) { room.lift = nth(it, 24) - 12 }
+        t.button(c, RectF(414f, 660f, 786f, 740f), s(R.string.quest_picture_reset), size = 25f) { room.dim = 10; room.glow = 10; room.contrast = 10; room.colour = 10; room.warm = 0; room.curve = 0; room.lift = 0 }
     }
 
     // ---- the watch party ----
@@ -585,19 +634,22 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     private fun comfort(c: Canvas) {
         val t = main
-        val h = 190f
-        t.button(c, cell(0, 0, 3, 120f, h), s(if (room.lying) R.string.quest_sit_up else R.string.quest_lie_down), hot = room.lying, note = s(if (room.lying) R.string.quest_lying_note else R.string.quest_lie_note), size = 32f) { if (room.lying) room.recenter(false) else lieDownSoon() }
-        t.button(c, cell(1, 0, 3, 120f, h), s(R.string.quest_recenter), note = s(R.string.quest_recenter_note), size = 32f) { room.recenter(room.lying) }
+        fun at(col: Int, row: Int) = cell(col, row, 3, 108f, 122f)
+        t.button(c, at(0, 0), pick(R.string.quest_posture_up, R.string.quest_posture_relaxed, R.string.quest_posture_back, at = room.posture), note = s(R.string.quest_posture)) { room.posture = (room.posture + 1) % 3 }
+        t.button(c, at(1, 0), s(if (room.lying) R.string.quest_sit_up else R.string.quest_lie_down), hot = room.lying, note = s(if (room.lying) R.string.quest_lying_note else R.string.quest_lie_note)) { if (room.lying) room.recenter(false) else lieDownSoon() }
+        t.button(c, at(2, 0), s(R.string.quest_recenter), note = s(R.string.quest_recenter_note)) { room.recenter(room.lying) }
+        t.button(c, at(0, 1), pick(R.string.quest_crowd_none, R.string.quest_crowd_few, R.string.quest_crowd_many, at = room.crowd), note = s(R.string.quest_crowd)) { room.crowd = (room.crowd + 1) % 3 }
+        t.button(c, at(1, 1), pick(R.string.quest_lights_on, R.string.quest_lights_auto, at = room.lights), note = s(R.string.quest_lights)) { room.lights = 1 - room.lights }
+        t.button(c, at(2, 1), pick(R.string.quest_off, R.string.quest_on, at = room.sound), note = s(R.string.quest_room_sound)) { room.sound = 1 - room.sound; room.soundChanged() }
         val left = if (sleepAt == 0L) s(R.string.quest_off) else s(R.string.quest_minutes, ((sleepAt - now()) / 60_000 + 1).coerceAtLeast(1).toInt())
-        t.button(c, cell(2, 0, 3, 120f, h), left, hot = sleepAt != 0L, note = s(R.string.quest_sleep), size = 32f) {
+        t.button(c, cell(0, 0, 2, 384f, 122f), left, hot = sleepAt != 0L, note = s(R.string.quest_sleep)) {
             sleepStep = if (sleepAt == 0L) 1 else (sleepStep + 1) % sleepSteps.size
             sleepAt = if (sleepStep == 0) 0 else now() + sleepSteps[sleepStep] * 60_000L - 1
         }
-        t.button(c, cell(0, 0, 3, 326f, h), pick(R.string.quest_lights_on, R.string.quest_lights_auto, at = room.lights), note = s(R.string.quest_lights), size = 32f) { room.lights = 1 - room.lights }
-        t.button(c, cell(1, 0, 3, 326f, h), pick(R.string.quest_off, R.string.quest_on, at = room.sound), note = s(R.string.quest_room_sound), size = 32f) { room.sound = 1 - room.sound; room.soundChanged() }
-        t.button(c, cell(2, 0, 3, 326f, h), s(R.string.quest_surprise), note = s(R.string.quest_surprise_note), size = 32f) { room.surprise() }
+        t.button(c, cell(1, 0, 2, 384f, 122f), s(R.string.quest_surprise), note = s(R.string.quest_surprise_note)) { room.surprise() }
+        t.slider(c, RectF(44f, 526f, 1156f, 616f), s(R.string.quest_eyes), if (room.eyes == 0) s(R.string.quest_timing_normal) else s(R.string.quest_lift_cm, room.eyes * 2), (room.eyes + 15) / 30f) { room.eyes = (it * 30 + 0.5f).toInt() - 15 }
         val tips = listOf(R.string.quest_tip_1, R.string.quest_tip_2, R.string.quest_tip_3)
-        tips.forEachIndexed { i, id -> text(c, s(id), 600f, 580f + i * 48, 25f, GREY, false, Paint.Align.CENTER, 1130f) }
+        tips.forEachIndexed { i, id -> text(c, s(id), 600f, 652f + i * 38, 24f, GREY, false, Paint.Align.CENTER, 1140f) }
         if (counting > 0) { fill(c, RectF(300f, 250f, 900f, 420f), 30f, AMBER); text(c, s(R.string.quest_lie_count, counting), 600f, 335f, 38f, INK, true, Paint.Align.CENTER, 560f) }
     }
 
@@ -723,6 +775,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         const val MAIN = 0
         const val MENU = 1
         const val KEYS = 2
+        const val HINT = 3
         const val A = 0
         const val B = 1
         const val STICK = 2

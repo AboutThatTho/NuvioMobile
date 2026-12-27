@@ -22,12 +22,12 @@ void main(){
   vec3 c;
   if(vS>1.95){c=vC*uFade;}
   else{
-    vec3 t=texture(uTexA,vU.xyz).rgb,q=texture(uTexN,vU.xyz).rgb;vec3 al=vC*t*2.;
+    vec3 t=texture(uTexA,vU.xyz).rgb,q=texture(uTexN,vU.xyz).rgb;vec3 al=vC*t*2.;float mz=vU.z;bool sf=mz>.5&&!(mz>17.4&&mz<17.6);if(uFine>.5&&sf){vec3 an=abs(vN);vec2 w=an.y>.7?vP.xz:an.x>an.z?vP.zy:vP.xy;float mv=texture(uTexA,vec3(w*.13+.37,15.)).g+texture(uTexA,vec3(w.yx*.047,15.)).g;al*=clamp(1.+(mv-1.)*.62,.6,1.4);}
     vec3 n=normalize(vN),v=uEye-vP;float d=length(v);v/=d;if(dot(n,v)<0.)n=-n;
     float gl0=vU.w*q.b*2.;vec3 N=n;bool wet=vU.w>.985;
     if(wet){vec2 w=vP.xz;vec3 a=texture(uTexN,vec3(w*.16+vec2(uGain*.006,uGain*.009),4.)).rgb,b=texture(uTexN,vec3(w.yx*.37-vec2(uGain*.011,uGain*.004),4.)).rgb;N=normalize(vec3((a.r+b.r-.996)*.2,1.,(a.g+b.g-.996)*.2));gl0=1.;}
     else if(uFine>.5&&d<14.){ // surface relief
-      vec3 p1=dFdx(vP),p2=dFdy(vP);vec2 u1=dFdx(vU.xy),u2=dFdy(vU.xy);vec3 a=cross(p2,n),b=cross(n,p1);vec3 T=a*u1.x+b*u2.x,B=a*u1.y+b*u2.y;float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12));
+      vec3 p1=dFdx(vP),p2=dFdy(vP);vec2 u1=dFdx(vU.xy),u2=dFdy(vU.xy);vec3 a=cross(p2,n),b=cross(n,p1);if(d<3.2&&sf){float k=smoothstep(3.2,1.2,d);vec4 e=vec4(texture(uTexN,vec3(vU.yx*4.3,mz)).rg-.498,texture(uTexA,vec3(vU.yx*4.3,mz)).g-.5,0.);q.rg+=e.gr*.55*k;al*=1.+e.z*.55*k;}vec3 T=a*u1.x+b*u2.x,B=a*u1.y+b*u2.y;float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12));
       N=normalize(n+(T*(q.r-.498)+B*(q.g-.498))*iv*1.7*(1.-d/14.));}
     vec3 L=vD;float ll=length(L);L/=max(ll,.001);
     float w0=.4+.6*max(dot(n,L),0.),w1=.4+.6*max(dot(N,L),0.);
@@ -39,7 +39,7 @@ void main(){
     // live, blurred reflection of the film
     vec3 r=reflect(-v,N);
     if(r.z<-.02&&vU.w>.02&&vP.z>uScr.z+.1){vec2 z=(vP.xy+r.xy*((uScr.z-vP.z)/r.z)-uScr.xy)/uScr.w;z.y*=uR.w;
-      float k=mix(.3,.02,clamp(vU.w*1.15,0.,1.));vec2 m=smoothstep(vec2(.5+k),vec2(.5-k),abs(z));
+      float k=mix(.3,.085,clamp(vU.w*1.15,0.,1.));vec2 m=smoothstep(vec2(.5+k),vec2(.5-k),abs(z));
       if(m.x*m.y>0.){vec2 uv=vec2(z.x,-z.y)+.5;vec3 s=vU.w>.985?texture(uPic,vec2(uR.x+clamp(uv.x+sin(vP.z*14.+uGain)*.004,0.,1.)*uR.y,uv.y)).rgb:texture(uSmall,uv).rgb;c+=s*s*m.x*m.y*(met&&uEnvOn>.5?al*1.2:vec3(gl0*(.05+.95*f)*(wet?2.4:1.5)))*uFade;}}
     if(uEnvOn>.5){vec3 e=r.y>0.?mix(uEnvH,uEnvT,sqrt(r.y)):mix(uEnvH,uEnvG,min(1.,-r.y*3.));c+=e*(met?al*1.1*(.4+.6*gl0):vec3(gl0*(wet?.22+1.1*f:.04+.96*f)))*uFade;}
     c+=vL*f*(.1+gl0*.5);
@@ -130,12 +130,12 @@ void main(){
   vec3 c;
   if(vS>1.95){c=vC*uFade;}
   else{
-    vec3 t=texture(uTexA,vU.xyz).rgb,q=texture(uTexN,vU.xyz).rgb;vec3 al=vC*t*2.;
+    vec3 t=texture(uTexA,vU.xyz).rgb,q=texture(uTexN,vU.xyz).rgb;vec3 al=vC*t*2.;float mz=vU.z;bool sf=mz>.5&&!(mz>17.4&&mz<17.6);if(uFine>.5&&sf){vec3 an=abs(vN);vec2 w=an.y>.7?vP.xz:an.x>an.z?vP.zy:vP.xy;float mv=texture(uTexA,vec3(w*.13+.37,15.)).g+texture(uTexA,vec3(w.yx*.047,15.)).g;al*=clamp(1.+(mv-1.)*.62,.6,1.4);}
     vec3 n=normalize(vN),v=uEye-vP;float d=length(v);v/=d;if(dot(n,v)<0.)n=-n;
     float gl0=vU.w*q.b*2.;vec3 N=n;bool wet=vU.w>.985;
     if(wet){vec2 w=vP.xz;vec3 a=texture(uTexN,vec3(w*.16+vec2(uGain*.006,uGain*.009),4.)).rgb,b=texture(uTexN,vec3(w.yx*.37-vec2(uGain*.011,uGain*.004),4.)).rgb;N=normalize(vec3((a.r+b.r-.996)*.2,1.,(a.g+b.g-.996)*.2));gl0=1.;}
     else if(uFine>.5&&d<14.){ // surface relief
-      vec3 p1=dFdx(vP),p2=dFdy(vP);vec2 u1=dFdx(vU.xy),u2=dFdy(vU.xy);vec3 a=cross(p2,n),b=cross(n,p1);vec3 T=a*u1.x+b*u2.x,B=a*u1.y+b*u2.y;float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12));
+      vec3 p1=dFdx(vP),p2=dFdy(vP);vec2 u1=dFdx(vU.xy),u2=dFdy(vU.xy);vec3 a=cross(p2,n),b=cross(n,p1);if(d<3.2&&sf){float k=smoothstep(3.2,1.2,d);vec4 e=vec4(texture(uTexN,vec3(vU.yx*4.3,mz)).rg-.498,texture(uTexA,vec3(vU.yx*4.3,mz)).g-.5,0.);q.rg+=e.gr*.55*k;al*=1.+e.z*.55*k;}vec3 T=a*u1.x+b*u2.x,B=a*u1.y+b*u2.y;float iv=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12));
       N=normalize(n+(T*(q.r-.498)+B*(q.g-.498))*iv*1.7*(1.-d/14.));}
     vec3 L=vD;float ll=length(L);L/=max(ll,.001);
     float w0=.4+.6*max(dot(n,L),0.),w1=.4+.6*max(dot(N,L),0.);
@@ -147,7 +147,7 @@ void main(){
     // live, blurred reflection of the film
     vec3 r=reflect(-v,N);
     if(r.z<-.02&&vU.w>.02&&vP.z>uScr.z+.1){vec2 z=(vP.xy+r.xy*((uScr.z-vP.z)/r.z)-uScr.xy)/uScr.w;z.y*=uR.w;
-      float k=mix(.3,.02,clamp(vU.w*1.15,0.,1.));vec2 m=smoothstep(vec2(.5+k),vec2(.5-k),abs(z));
+      float k=mix(.3,.085,clamp(vU.w*1.15,0.,1.));vec2 m=smoothstep(vec2(.5+k),vec2(.5-k),abs(z));
       if(m.x*m.y>0.){vec2 uv=vec2(z.x,-z.y)+.5;vec3 s=vU.w>.985?texture(uPic,vec2(uR.x+clamp(uv.x+sin(vP.z*14.+uGain)*.004,0.,1.)*uR.y,uv.y)).rgb:texture(uSmall,uv).rgb;c+=s*s*m.x*m.y*(met&&uEnvOn>.5?al*1.2:vec3(gl0*(.05+.95*f)*(wet?2.4:1.5)))*uFade;}}
     if(uEnvOn>.5){vec3 e=r.y>0.?mix(uEnvH,uEnvT,sqrt(r.y)):mix(uEnvH,uEnvG,min(1.,-r.y*3.));c+=e*(met?al*1.1*(.4+.6*gl0):vec3(gl0*(wet?.22+1.1*f:.04+.96*f)))*uFade;}
     c+=vL*f*(.1+gl0*.5);
@@ -159,9 +159,9 @@ void main(){
   o=vec4(pow(tone(c),vec3(.4545))+(z-.5)/170.,1.);
 })GLSL";
 static const char* veil_V=R"GLSL(
-layout(location=0) in vec2 aP;uniform mat4 uPV;uniform vec3 uS0,uB;uniform vec2 uHalf;uniform int uKind;uniform float uRow;out vec2 vU;out float vT;
+layout(location=0) in vec2 aP;uniform mat4 uPV;uniform vec3 uS0,uB;uniform vec2 uHalf;uniform int uKind;uniform float uRow,uCv;out vec2 vU;out float vT;
 void main(){vU=aP*2.;vec3 p;vT=0.;
-  if(uKind==0)p=uS0+vec3(vU*uHalf*2.1,.25);
+  if(uKind==0){p=uS0+vec3(vU*uHalf*2.1,.25);float w=uHalf.x*2.;p.z+=uCv>.001?(1.-cos(min(abs(p.x)/w,.56)*uCv))*w/uCv:0.;}
   else{vT=aP.x+.5;vec3 q=uS0+vec3(vU.y*uHalf.x,uRow*uHalf.y,0.);p=mix(uB,q,vT);}
   gl_Position=uPV*vec4(p,1.);})GLSL";
 static const char* veil_F=R"GLSL(

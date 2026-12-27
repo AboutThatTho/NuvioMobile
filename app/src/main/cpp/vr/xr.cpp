@@ -48,7 +48,7 @@ struct Vr{
   XrSessionState state=XR_SESSION_STATE_UNKNOWN;bool running=false,focused=false;std::string device;
   EGLDisplay dpy=EGL_NO_DISPLAY;EGLContext ctx=EGL_NO_CONTEXT;EGLSurface pb=EGL_NO_SURFACE;EGLConfig cfg=nullptr;
   Eye eye[2];Hand hand[2];XrActionSet set=XR_NULL_HANDLE;XrAction aAim=0,aTrig=0,aGrip=0,aStick=0,aBtn=0,aBtn2=0,aClick=0,aMenu=0,aHap=0;
-  Scene s;M4 base;bool centered=false;int active=1;float rs=1;int bad=0,cnt=0;double lastT=0,lastHover=0,lastStick[2]={0,0},rumbleAt=0;int msaa=4;float lie=0;bool srgbCtl=false;
+  Scene s;M4 base;bool centered=false;int active=1;float rs=1;int bad=0,cnt=0;double lastT=0,lastHover=0,lastStick[2]={0,0},rumbleAt=0;int msaa=4;float lie=0;bool srgbCtl=false;V3 sit{0,0,0};float contrast=1,colour=1;GLint blitC=-1;
   GLuint oes=0,picFbo=0,blitP=0,blitV=0;GLint blitM=-1;bool hasPic=false;
   PFNGLFRAMEBUFFERTEXTURE2DMULTISAMPLEEXTPROC fbMs=nullptr;PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC rbMs=nullptr;
   bool fov=false;
@@ -56,7 +56,7 @@ struct Vr{
   void drain(){std::vector<std::function<void()>> v;{std::lock_guard<std::mutex> l(mx);v.swap(q);}for(auto&f:v)f();}
   void say(int code,const char*t){jstring j=env->NewStringUTF(t);env->CallStaticVoidMethod(cls,mState,code,j);env->DeleteLocalRef(j);if(env->ExceptionCheck())env->ExceptionClear();}
   bool ck(XrResult r,const char*what){if(XR_SUCCEEDED(r))return true;LOGE("%s failed: %d",what,(int)r);return false;}
-  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();void initActions();void events();void frame();void input(XrTime t);void rumble(double now);void center(const M4&h,bool lieDown);void placeTablets();void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
+  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();void initActions();void events();void frame();void input(XrTime t);void rumble(double now);void center(const M4&h,bool lieDown);void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
 };
 static Vr*V=nullptr;
 static double nowS(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
@@ -102,7 +102,7 @@ bool Vr::initGl(){
   // it, for the glow, the reflections and the light it throws).
   auto sh=[&](GLenum k,const char*t){GLuint o=glCreateShader(k);glShaderSource(o,1,&t,nullptr);glCompileShader(o);GLint ok;glGetShaderiv(o,GL_COMPILE_STATUS,&ok);if(!ok){char b[512];glGetShaderInfoLog(o,512,nullptr,b);LOGE("blit: %s",b);}return o;};
   blitP=glCreateProgram();glAttachShader(blitP,sh(GL_VERTEX_SHADER,"#version 300 es\nlayout(location=0) in vec2 aP;uniform mat4 uM;out vec2 vU;void main(){vec2 u=aP*.5+.5;vU=(uM*vec4(u.x,1.-u.y,0.,1.)).xy;gl_Position=vec4(aP,0.,1.);}"));
-  glAttachShader(blitP,sh(GL_FRAGMENT_SHADER,"#version 300 es\n#extension GL_OES_EGL_image_external_essl3 : require\nprecision highp float;in vec2 vU;out vec4 o;uniform samplerExternalOES uT;void main(){o=vec4(texture(uT,vU).rgb,1.);}"));glLinkProgram(blitP);blitM=glGetUniformLocation(blitP,"uM");
+  glAttachShader(blitP,sh(GL_FRAGMENT_SHADER,"#version 300 es\n#extension GL_OES_EGL_image_external_essl3 : require\nprecision highp float;in vec2 vU;out vec4 o;uniform samplerExternalOES uT;uniform vec2 uC;void main(){vec3 c=texture(uT,vU).rgb;c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,uC.y);c=(c-.42)*uC.x+.42;o=vec4(clamp(c,0.,1.),1.);}"));glLinkProgram(blitP);blitM=glGetUniformLocation(blitP,"uM");blitC=glGetUniformLocation(blitP,"uC");
   static const float q4[]={-1,-1,1,-1,-1,1,1,1};GLuint b;glGenVertexArrays(1,&blitV);glBindVertexArray(blitV);glGenBuffers(1,&b);glBindBuffer(GL_ARRAY_BUFFER,b);glBufferData(GL_ARRAY_BUFFER,sizeof q4,q4,GL_STATIC_DRAW);glEnableVertexAttribArray(0);glVertexAttribPointer(0,2,GL_FLOAT,GL_FALSE,0,nullptr);glBindVertexArray(0);
   glGenTextures(1,&oes);glBindTexture(GL_TEXTURE_EXTERNAL_OES,oes);for(GLenum k:{GL_TEXTURE_MIN_FILTER,GL_TEXTURE_MAG_FILTER})glTexParameteri(GL_TEXTURE_EXTERNAL_OES,k,GL_LINEAR);for(GLenum k:{GL_TEXTURE_WRAP_S,GL_TEXTURE_WRAP_T})glTexParameteri(GL_TEXTURE_EXTERNAL_OES,k,GL_CLAMP_TO_EDGE);
   glGenFramebuffers(1,&picFbo);glBindFramebuffer(GL_FRAMEBUFFER,picFbo);glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,s.picT,0);glBindFramebuffer(GL_FRAMEBUFFER,0);
@@ -168,15 +168,17 @@ static M4 poseM(const XrPosef&p){return fromQuat(p.orientation.x,p.orientation.y
 // Puts the viewer in the seat facing the screen; lying down, the whole room tips back so the screen is where they look.
 void Vr::center(const M4&h,bool lieDown){
   V3 f=rot(h,{0,0,-1}),u=rot(h,{0,1,0});float pitch=asinf(std::max(-1.f,std::min(1.f,f.y)));V3 g=fabsf(f.y)>.75f?(f.y>0?u*-1:u):f;float yaw=atan2f(-g.x,-g.z);lie=lieDown?std::max(0.f,pitch-.04f):0;
-  M4 r=trs(h.m[12],h.m[13],h.m[14],yaw,lie),seat;seat.m[13]=1.2f;base=mul(seat,rigidInv(r));centered=true;placeTablets();
+  M4 r=trs(h.m[12],h.m[13],h.m[14],yaw,lie),seat;seat.m[13]=1.2f+sit.y;seat.m[14]=sit.z;base=mul(seat,rigidInv(r));centered=true;placeTablets();
 }
+// How the viewer sits: upright, relaxed or leaning far back moves the eyes down and back, as a real seat does.
+void Vr::posture(V3 p){V3 d=p-sit;sit=p;if(centered){base.m[12]+=d.x;base.m[13]+=d.y;base.m[14]+=d.z;}placeTablets();}
 void Vr::placeTablets(){
-  s.tab[0].m=trs(0,.74f,-.98f,0,-.62f);s.tab[1].m=trs(-.80f,.74f,-.80f,.62f,-.62f);s.tab[2].m=trs(0,.60f,-.72f,0,-.85f);s.tab[3].m=trs(0,1.02f,-1.15f,0,-.2f);
+  s.tab[0].m=trs(0,.74f,-.98f,0,-.62f);s.tab[1].m=trs(-.80f,.74f,-.80f,.62f,-.62f);s.tab[2].m=trs(0,.60f,-.72f,0,-.85f);s.tab[3].m=trs(0,1.30f,-1.25f,0,0);for(auto&t:s.tab){t.m.m[13]+=sit.y;t.m.m[14]+=sit.z;}
 }
 void Vr::picture(){
   if(!mFrame)return;jboolean fresh=env->CallStaticBooleanMethod(cls,mFrame,jmat);if(env->ExceptionCheck()){static int told=0;if(told++<5){LOGE("the launcher's picture couldn't be read");env->ExceptionDescribe();}env->ExceptionClear();return;}if(fresh&&!shots.empty()){static int n=0;if(++n<8||n%25==0)LOGI("picture %d arrived",n);}
   if(!fresh){if(hasPic)s.picturePrepared();return;}
-  float m[16];env->GetFloatArrayRegion(jmat,0,16,m);glBindFramebuffer(GL_FRAMEBUFFER,picFbo);glViewport(0,0,s.picW,s.picH);glDisable(GL_DEPTH_TEST);glDisable(GL_BLEND);glDisable(GL_SCISSOR_TEST);glUseProgram(blitP);glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_EXTERNAL_OES,oes);glUniformMatrix4fv(blitM,1,0,m);glBindVertexArray(blitV);
+  float m[16];env->GetFloatArrayRegion(jmat,0,16,m);glBindFramebuffer(GL_FRAMEBUFFER,picFbo);glViewport(0,0,s.picW,s.picH);glDisable(GL_DEPTH_TEST);glDisable(GL_BLEND);glDisable(GL_SCISSOR_TEST);glUseProgram(blitP);glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_EXTERNAL_OES,oes);glUniformMatrix4fv(blitM,1,0,m);bool film=s.picture3d;glUniform2f(blitC,film?contrast:1,film?colour:1);glBindVertexArray(blitV);
   const GLenum at=GL_COLOR_ATTACHMENT0;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&at);glDrawArrays(GL_TRIANGLE_STRIP,0,4);glBindVertexArray(0);glBindFramebuffer(GL_FRAMEBUFFER,0);glBindTexture(GL_TEXTURE_2D,s.picT);glGenerateMipmap(GL_TEXTURE_2D);hasPic=true;s.picturePrepared();
 }
 void Vr::input(XrTime t){
@@ -187,7 +189,7 @@ void Vr::input(XrTime t){
     if(h.ok){M4 m=mul(base,poseM(l.pose));h.o={m.m[12],m.m[13],m.m[14]};h.d=rot(m,{0,0,-1});if(dot(h.d,h.lastD)<.99985f){h.lastMove=now;h.lastD=h.d;}}
     float tv=fl(aTrig,h),gv=fl(aGrip,h);bool tr=h.trig?tv>.35f:tv>.6f;
     // which thing it points at: tablets first, then the screen
-    int tg=-1;float bt=1e9f,u=0,v=0;if(h.ok){for(int k=0;k<4;k++){float a,b,c;if(Scene::hitTablet(s.tab[k],h.o,h.d,a,b,c)&&c<bt){tg=k;bt=c;u=a;v=b;}}if(tg<0){float a,b,c;if(s.hitScreen(h.o,h.d,a,b,c)){tg=10;bt=c;u=a;v=b;}}}
+    int tg=-1;float bt=1e9f,u=0,v=0;if(h.ok){for(int k=0;k<3;k++){float a,b,c;if(Scene::hitTablet(s.tab[k],h.o,h.d,a,b,c)&&c<bt){tg=k;bt=c;u=a;v=b;}}if(tg<0){float a,b,c;if(s.hitScreen(h.o,h.d,a,b,c)){tg=10;bt=c;u=a;v=b;}else if(s.tab[0].show&&(b=0,true)){int q;if(s.hitSeat(h.o,h.d,q,c)){tg=11;bt=c;u=(float)q;}}}}if(i==active)s.hoverSeat=tg==11?(int)u:-1;
     if(tr&&!h.trig&&active!=i){if(hand[active].trig&&hand[active].target>=0)env->CallStaticVoidMethod(cls,mPointer,hand[active].target,3,hand[active].u,hand[active].v);active=i;}
     if(i==active){
       if(h.trig&&tr&&h.target>=0){ // held: stays with what it pressed
@@ -202,7 +204,7 @@ void Vr::input(XrTime t){
     XrActionStateGetInfo g{XR_TYPE_ACTION_STATE_GET_INFO};g.action=aStick;g.subactionPath=h.path;XrActionStateVector2f sv{XR_TYPE_ACTION_STATE_VECTOR2F};x.GetActionStateVector2f(ses,&g,&sv);XrVector2f p=sv.isActive?sv.currentState:XrVector2f{0,0};bool live=fabsf(p.x)>.12f||fabsf(p.y)>.12f,was=fabsf(h.stick.x)>.12f||fabsf(h.stick.y)>.12f;
     if((live&&now-lastStick[i]>.016)||(was&&!live)){lastStick[i]=now;env->CallStaticVoidMethod(cls,mStick,i,live?p.x:0.f,live?p.y:0.f);}h.stick=p;
     // The beam fades from view while a film plays and the controller rests.
-    if(h.ok&&(i==active)&&(now-h.lastMove<3.5||s.tab[0].show)){Ray r;r.o=h.o;r.d=h.d;r.t=tg>=0?bt:1.5f;r.hit=tg>=0;r.onScreen=tg==10;const M4&m=tg>=0&&tg<4?s.tab[tg].m:s.tab[0].m;if(tg>=0&&tg<4){r.nx={m.m[0],m.m[1],m.m[2]};r.ny={m.m[4],m.m[5],m.m[6]};}s.rays.push_back(r);}
+    if(h.ok&&(i==active)&&(now-h.lastMove<3.5||s.tab[0].show)){Ray r;r.o=h.o;r.d=h.d;r.t=tg>=0?bt:1.5f;r.hit=tg>=0;r.onScreen=tg>=10;r.onSeat=tg==11;const M4&m=tg>=0&&tg<4?s.tab[tg].m:s.tab[0].m;if(tg>=0&&tg<4){r.nx={m.m[0],m.m[1],m.m[2]};r.ny={m.m[4],m.m[5],m.m[6]};}s.rays.push_back(r);}
     if(env->ExceptionCheck())env->ExceptionClear();
   }
 }
@@ -243,7 +245,7 @@ void Vr::preview(){
   const int W=1280,H=800;GLuint f,rb[2];glGenFramebuffers(1,&f);glGenRenderbuffers(2,rb);glBindRenderbuffer(GL_RENDERBUFFER,rb[0]);glRenderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,W,H);glBindRenderbuffer(GL_RENDERBUFFER,rb[1]);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W,H);
   glBindFramebuffer(GL_FRAMEBUFFER,f);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,rb[0]);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,rb[1]);glBindFramebuffer(GL_FRAMEBUFFER,0);
   s.Q=1;placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
-  int n=0;while(run){double t0=nowS();drain();if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f,0,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
+  int n=0;while(run){double t0=nowS();drain();if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f+sit.y,sit.z,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
     if(t-shot>1.0&&s.room){shot=t;glBindFramebuffer(GL_FRAMEBUFFER,f);glViewport(0,0,W,H);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);s.view(mul(persp(fy,W/(float)H,.05f,250),rigidInv(cam)),{cam.m[12],cam.m[13],cam.m[14]},0,H/2/tanf(fy/2));
       glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";FILE*o=fopen(p.c_str(),"wb");LOGI("preview drew in %.2fs, file %d",nowS()-t,o!=nullptr);if(o){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
     std::this_thread::sleep_for(std::chrono::milliseconds(30));}
@@ -294,4 +296,9 @@ JN(void,guestTag)(JNIEnv*e,jclass,jint i,jobject bmp){
   for(uint32_t y=0;y<in.height;y++)memcpy(&(*b)[y*in.width*4],(uint8_t*)p+y*in.stride,in.width*4);AndroidBitmap_unlockPixels(e,bmp);int W=in.width,H=in.height;V->post([=]{V->s.setTag(i,W,H,b->data());});}
 JN(void,guestSays)(JNIEnv*,jclass,jint i,jboolean arm,jfloat sec){if(V)V->post([=]{V->s.wave(i,arm,sec);});}
 JN(void,guestBusy)(JNIEnv*,jclass,jint i,jboolean on){if(V)V->post([=]{if(i>=0&&i<Scene::GUESTS)V->s.guest[i].browsing=on;});}
+JN(void,people)(JNIEnv*e,jclass,jbyteArray d){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadPeople(b->data(),b->size()))LOGE("people file");});}
+JN(void,crowd)(JNIEnv*,jclass,jint n){if(V)V->post([=]{V->s.crowd=n;});}
+JN(void,posture)(JNIEnv*,jclass,jfloat up,jfloat back){if(V)V->post([=]{V->posture({0,up,back});});}
+JN(void,look)(JNIEnv*,jclass,jfloat contrast,jfloat colour,jint curve,jfloat lift){if(V)V->post([=]{V->contrast=contrast;V->colour=colour;V->s.curveMode=curve;V->s.lift=lift;});}
+JN(void,hoverSeat)(JNIEnv*,jclass,jint i){if(V)V->post([=]{V->s.hoverSeat=i;});}
 JN(void,names)(JNIEnv*,jclass,jint m){if(V)V->post([=]{V->s.names=m;});}

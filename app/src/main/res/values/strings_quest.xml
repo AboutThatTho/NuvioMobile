@@ -39,7 +39,30 @@
     <string name="quest_side_screens" translatable="false">Side screens</string>
     <string name="quest_sides_always" translatable="false">Always on</string>
     <string name="quest_sides_action" translatable="false">In action scenes</string>
-    <string name="quest_sides_where" translatable="false">Side screens: Triple screen only</string>
+    <string name="quest_curve" translatable="false">Screen curve</string>
+    <string name="quest_curve_room" translatable="false">As built</string>
+    <string name="quest_curve_flat" translatable="false">Flat</string>
+    <string name="quest_curve_gentle" translatable="false">Gentle</string>
+    <string name="quest_curve_deep" translatable="false">Deep</string>
+    <string name="quest_contrast" translatable="false">Contrast</string>
+    <string name="quest_colour" translatable="false">Color</string>
+    <string name="quest_lift" translatable="false">Screen height</string>
+    <string name="quest_lift_cm" translatable="false">%1$+d cm</string>
+    <string name="quest_picture_reset" translatable="false">Reset picture</string>
+    <string name="quest_eyes" translatable="false">Eye height</string>
+    <string name="quest_posture" translatable="false">Sitting position</string>
+    <string name="quest_posture_up" translatable="false">Upright</string>
+    <string name="quest_posture_relaxed" translatable="false">Relaxed</string>
+    <string name="quest_posture_back" translatable="false">Leaning back</string>
+    <string name="quest_crowd" translatable="false">Audience</string>
+    <string name="quest_crowd_none" translatable="false">Empty</string>
+    <string name="quest_crowd_few" translatable="false">A few people</string>
+    <string name="quest_crowd_many" translatable="false">Busy</string>
+    <string name="quest_view_great" translatable="false">Great view, the screen fills %1$d°</string>
+    <string name="quest_view_fine" translatable="false">Fine view, the screen fills %1$d°</string>
+    <string name="quest_view_close" translatable="false">Too close to the screen</string>
+    <string name="quest_view_aside" translatable="false">Too far to the side</string>
+    <string name="quest_seat_legend" translatable="false">Light: great view.   Dim: fine.   Dark: not suitable.   You can also point at a seat in the room.</string>
     <string name="quest_rumble" translatable="false">Controller rumble</string>
     <string name="quest_rumble_4d" translatable="false">In 4D Rumble</string>
     <string name="quest_rumble_all" translatable="false">Everywhere</string>
@@ -65,7 +88,7 @@
     <string name="quest_surprise" translatable="false">Surprise me</string>
     <string name="quest_surprise_note" translatable="false">A different place</string>
     <string name="quest_tip_1" translatable="false">Grip: tablets on or off.   A: play or pause.   B: back.   Press a stick: recenter.</string>
-    <string name="quest_tip_2" translatable="false">Left stick: change seat.   Right stick: scroll, or skip in a film.</string>
+    <string name="quest_tip_2" translatable="false">Point at a seat and pull the trigger to sit there.   Left stick: next seat.   Right stick: scroll, or skip.</string>
     <string name="quest_tip_3" translatable="false">Hold the trigger on a title for its menu.</string>
     <string name="quest_key_shift" translatable="false">Shift</string>
     <string name="quest_key_symbols" translatable="false">#+=</string>
