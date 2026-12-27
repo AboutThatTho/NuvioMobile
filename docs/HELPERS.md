@@ -293,6 +293,12 @@ to change a line, change the KDoc.
 - `ProfileEditorTabs.kt`
   - `ProfileEditorTab`
   - `ProfileEditorTabs()`
+- `PromoTile.kt`
+  - `PromoTile()`: A see-through tile of the promo art, for the setup's pages and pop-ups; highlighted it is lit and edged in the slogan's colours.
+  - `PromoChoice()`: One answer as a wide [PromoTile]: a plain [icon], the answer in bold and, under it, [note]: what it does.
+  - `PROMO_PANEL`: The promo art's panel, for the windows of the setup and Setup Sync.
+  - `PROMO_EDGE`
+  - `PROMO_TEXT`
 - `RefreshFilterChip.kt`
   - `RefreshFilterChip()`
 - `RewatchMarker.kt`

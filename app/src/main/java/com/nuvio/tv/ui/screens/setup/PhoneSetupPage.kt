@@ -44,6 +44,7 @@ import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.LauncherLogo
+import com.nuvio.tv.ui.components.PROMO_TEXT
 import com.nuvio.tv.ui.components.promoGlowBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -143,4 +144,3 @@ private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: Phon
 private val CARD_SHAPE = RoundedCornerShape(24.dp)
 private val CARD_FILL = Color(0x0FFFFFFF) // theme-check: ok: the promo art's cards
 private val CARD_BORDER = Color(0x1FFFFFFF) // theme-check: ok: the promo art's cards
-internal val PROMO_TEXT = listOf(Color(0xFFB39DFF), Color(0xFF7FB0FF), Color(0xFF5CD0EE)) // theme-check: ok: the promo art's slogan

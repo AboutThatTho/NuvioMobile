@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_vault_about">让您所有设备上的 Nuvio 设置保持一致。设置在保存前会加密，只有您的 Nuvio 账号能打开。</string>
+    <string name="setup_sync_use_saved_note">替换本设备上的内容。</string>
+    <string name="setup_sync_combine_note">保留两边的播放列表和节目单。</string>
+    <string name="setup_sync_later_note">本设备保持不变。你可以稍后在“设置”中开启同步。</string>
+    <string name="setup_sync_on_note">为你的其他设备保存设置、收藏和播放列表（包括其登录信息）。</string>
     <string name="setup_vault_needs_nuvio">请先登录 Nuvio，以便找到您保存的设置。</string>
     <string name="setup_vault_join_title">批准此设备</string>
     <string name="setup_vault_join_body">在已同步的设备上打开最新版本的应用，此设备就会自动加入。</string>

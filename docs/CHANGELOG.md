@@ -98,7 +98,7 @@ Everything since 1.3.0-beta.2.
 - Setup: the wizard moves on the moment YouTube is approved instead of a few seconds later, and skips that step if you are already signed in.
 - Setup on your phone: while a sign-in page is open, the setup page says what it is waiting for.
 - Phones: nuTube and Music come back as soon as YouTube is approved, and say they are signing you in.
-- Setup Sync's pop-ups look like the rest of the app.
+- Setup Sync's page in setup and its pop-ups have a new look, in the purple of the first sign-in page, and each button says what it does.
 - Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.
 - Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
 - Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
