@@ -681,4 +681,12 @@
     <string name="home_problem_setup_body">"O launcher da TV está desativado, e a tela de configuração do Google tomou o lugar dele no botão Home. Desative-a também, e o Home abrirá o Nuvio."</string>
     <string name="button_mapper_previous_channel">"Canal anterior"</string>
     <string name="button_mapper_previous_channel_sub">"Volta ao canal que você assistiu antes. Fora da TV ao vivo, abre o último canal assistido"</string>
+    <plurals name="home_rows_music_songs_count">
+        <item quantity="one">%d música</item>
+        <item quantity="other">%d músicas</item>
+    </plurals>
+    <plurals name="radio_collection_station_count">
+        <item quantity="one">%d estação</item>
+        <item quantity="other">%d estações</item>
+    </plurals>
 </resources>

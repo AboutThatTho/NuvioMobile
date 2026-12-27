@@ -29,6 +29,9 @@ internal object MusicLinks {
 
     suspend fun playSong(context: Context, id: String): Boolean = play(context) { listOfNotNull(song(it, id)) }
 
+    /** The songs a phone asked for ([com.nuvio.tv.mobile.PlayOnTv]). */
+    suspend fun playSongs(context: Context, songs: List<Song>, start: Int): Boolean = play(context, start) { songs }
+
     /** A playlist of that name, else the song a search finds first. With no [words], the music you last had on. */
     suspend fun playWords(context: Context, words: String): Boolean {
         if (words.isNotBlank()) return play(context) { playlistNamed(it, words).ifEmpty { listOfNotNull(searched(words)) } }
@@ -38,14 +41,14 @@ internal object MusicLinks {
         return true
     }
 
-    private suspend fun play(context: Context, find: suspend (MusicRuntime) -> List<Song>): Boolean = try {
+    private suspend fun play(context: Context, start: Int = 0, find: suspend (MusicRuntime) -> List<Song>): Boolean = try {
         val music = InAppMusic.open(context)
         music.musicPlayer.init(context) // reads the library, the add-ons and the servers
         val songs = withContext(Dispatchers.IO) {
             music.musicAccountRepository.init(context)
             find(music)
         }
-        if (songs.isNotEmpty()) InAppMusic.playQueue(context, songs, 0)
+        if (songs.isNotEmpty()) InAppMusic.playQueue(context, songs, start)
         songs.isNotEmpty()
     } catch (cancel: CancellationException) {
         throw cancel

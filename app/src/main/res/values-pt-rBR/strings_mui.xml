@@ -87,4 +87,22 @@
     <string name="mui_sports_artwork_key_title">Chave da API do TheSportsDB</string>
     <string name="mui_sports_artwork_key_hint_input">Sua chave (vazio para usar a padrão)</string>
     <string name="mui_save">Salvar</string>
+    <string name="mui_watch">Assistir</string>
+    <string name="mui_cancel">Cancelar</string>
+    <string name="mui_use_the_original_logo">Usar o logotipo original</string>
+    <string name="mui_change_the_words">Alterar o texto</string>
+    <string name="mui_watch_on_your_channels">Assistir nos seus canais</string>
+    <string name="mui_none_of_your_channels_show_this_yet">Nenhum dos seus canais exibe isso ainda</string>
+    <string name="mui_loading_teams">Carregando times…</string>
+    <string name="mui_pick_a_league_then_its_teams">Escolha uma liga e depois seus times</string>
+    <string name="mui_tap_a_team_to_follow_it">Selecione um time para segui-lo</string>
+    <string name="mui_sports_card_ghost">Dividido translúcido</string>
+    <string name="mui_sports_card_studio">Estúdio</string>
+    <string name="mui_sports_logo_source">Fonte de logotipos</string>
+    <string name="mui_sports_logo_source_hint">Qual fonte é tentada primeiro para logotipos de times. As outras continuam como alternativa, então um logotipo ausente é buscado em todas. Automático: TheSportsDB, football-logos, SportsDataverse e ESPN</string>
+    <string name="mui_sports_logo_auto">Automático</string>
+    <string name="mui_sports_artwork_key">Chave da API de artes (TheSportsDB)</string>
+    <string name="mui_sports_artwork_key_hint">Pôsteres de UFC, tênis e outros eventos vêm do TheSportsDB. Cole sua chave gratuita de thesportsdb.com. Vazio: usa a chave desta versão ou a chave de demonstração compartilhada (lenta, usada por todos)</string>
+    <string name="mui_sports_key_not_set">Não definida</string>
+    <string name="mui_sports_key_set">Definida</string>
 </resources>

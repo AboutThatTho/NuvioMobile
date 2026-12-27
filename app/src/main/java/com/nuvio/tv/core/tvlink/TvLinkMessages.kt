@@ -5,6 +5,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
+import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -55,7 +56,7 @@ internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
 internal data class PlayOnTvRequest(
     val kind: Kind,
     /** A title's id, a channel's key or a nuTube video's id. */
-    val id: String,
+    val id: String = "",
     val name: String = "",
     val type: String = "",
     val videoId: String = "",
@@ -73,8 +74,11 @@ internal data class PlayOnTvRequest(
     val fromStart: Boolean = false,
     /** The person asked to choose the source: the TV shows its list. */
     val chooseSource: Boolean = false,
+    /** The songs of a [Kind.SONGS], played in turn from [startAt]. */
+    val songs: List<StoredSong> = emptyList(),
+    val startAt: Int = 0,
 ) {
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE }
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS }
 }
 
 /** What the TV is doing, for the phone's bar and remote. */
@@ -115,17 +119,19 @@ internal fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }
 /** Messages on the wire: a length, then JSON. */
 internal object TvLinkWire {
     private const val MAX_BYTES = 65_536
+    /** From a phone that was let in: a list of songs is long. */
+    const val MAX_BYTES_KNOWN = 1_048_576
     private val json = Json { ignoreUnknownKeys = true; explicitNulls = false; coerceInputValues = true }
 
     fun send(out: DataOutputStream, message: PhoneSays) = write(out, json.encodeToString(PhoneSays.serializer(), message))
     fun send(out: DataOutputStream, message: TvSays) = write(out, json.encodeToString(TvSays.serializer(), message))
     /** The next message, or null for one this version doesn't know. */
-    fun fromPhone(input: DataInputStream): PhoneSays? = read(input).let { runCatching { json.decodeFromString(PhoneSays.serializer(), it) }.getOrNull() }
+    fun fromPhone(input: DataInputStream, maxBytes: Int = MAX_BYTES): PhoneSays? = read(input, maxBytes).let { runCatching { json.decodeFromString(PhoneSays.serializer(), it) }.getOrNull() }
     fun fromTv(input: DataInputStream): TvSays? = read(input).let { runCatching { json.decodeFromString(TvSays.serializer(), it) }.getOrNull() }
 
     private fun write(out: DataOutputStream, text: String) {
         val bytes = text.toByteArray()
-        if (bytes.size > MAX_BYTES) throw IOException("Message too long")
+        if (bytes.size > MAX_BYTES_KNOWN) throw IOException("Message too long")
         synchronized(out) {
             out.writeInt(bytes.size)
             out.write(bytes)
@@ -133,9 +139,9 @@ internal object TvLinkWire {
         }
     }
 
-    private fun read(input: DataInputStream): String {
+    private fun read(input: DataInputStream, maxBytes: Int = MAX_BYTES): String {
         val size = input.readInt()
-        if (size !in 1..MAX_BYTES) throw IOException("Bad message length")
+        if (size !in 1..maxBytes) throw IOException("Bad message length")
         return String(ByteArray(size).also(input::readFully))
     }
 }
