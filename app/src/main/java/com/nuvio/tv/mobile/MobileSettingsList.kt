@@ -131,24 +131,25 @@ object MobileSettingsTitle {
     /** The opened section's name, and how to go back from it. */
     var shown by androidx.compose.runtime.mutableStateOf<String?>(null)
     var back: (() -> Unit)? = null
-    /** The section drew its own title with the back arrow beside it ([MobileSettingsBackTitle]). */
-    var claimed by androidx.compose.runtime.mutableStateOf<String?>(null)
+    /** The title the opened page drew itself, with the back arrow beside it ([MobileSettingsBackTitle]). */
+    var claimed by androidx.compose.runtime.mutableStateOf<Any?>(null)
 }
 
 /**
- * The section's own title; on a phone, with the back arrow beside it, so the name isn't shown twice.
- * [title] is the section's name; the arrow shows only when it is the opened section's.
+ * The page's own title; in a section opened on a phone, or a page inside it, with the back arrow beside it, so there
+ * is one title whatever the page calls itself.
  */
 @Composable
-fun MobileSettingsBackTitle(title: String, content: @Composable () -> Unit) {
+fun MobileSettingsBackTitle(content: @Composable () -> Unit) {
     val back = MobileSettingsTitle.back
-    if (MobileSettingsTitle.shown != title || back == null) {
+    if (MobileSettingsTitle.shown == null || back == null) {
         content()
         return
     }
-    androidx.compose.runtime.DisposableEffect(title) {
-        MobileSettingsTitle.claimed = title
-        onDispose { if (MobileSettingsTitle.claimed == title) MobileSettingsTitle.claimed = null }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        val mine = Any()
+        MobileSettingsTitle.claimed = mine
+        onDispose { if (MobileSettingsTitle.claimed === mine) MobileSettingsTitle.claimed = null }
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
@@ -165,7 +166,10 @@ fun MobileSettingsBackTitle(title: String, content: @Composable () -> Unit) {
 @Composable
 fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
-    MobileSettingsTitle.back = onBack
+    // The arrow does what the back gesture does: from a page inside the section, back to the section first.
+    val dispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val goBack: () -> Unit = { dispatcher?.onBackPressed() ?: onBack() }
+    MobileSettingsTitle.back = goBack
     androidx.compose.runtime.DisposableEffect(title) {
         MobileSettingsTitle.shown = title
         onDispose { if (MobileSettingsTitle.shown == title) MobileSettingsTitle.shown = null }
@@ -177,12 +181,12 @@ fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
         repeat(2) { androidx.compose.runtime.withFrameNanos { } }
         waited = true
     }
-    if (!waited || MobileSettingsTitle.claimed == title) return
+    if (!waited || MobileSettingsTitle.claimed != null) return
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = goBack), contentAlignment = Alignment.Center) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = NuvioTheme.colors.TextPrimary)
         }
         Text(title, color = NuvioTheme.colors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading().padding(start = 8.dp))

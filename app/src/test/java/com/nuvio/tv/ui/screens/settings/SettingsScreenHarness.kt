@@ -87,6 +87,11 @@ internal class SettingsScreenHarness(
             every { appIconState } returns MutableStateFlow(AppIconSettingsState())
             every { consumeStyleFocusRestore() } returns false
         })
+        put(mockk<LayoutSettingsViewModel>(relaxed = true) {
+            every { uiState } returns MutableStateFlow(LayoutSettingsUiState())
+            every { streamBadgeUiState } returns MutableStateFlow(StreamBadgeSettingsUiState())
+            every { customPosterQrState } returns MutableStateFlow(CustomPosterQrState())
+        })
         put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AmbientModeSettingsUiState()) })
         put(mockk<PlaybackSettingsViewModel>(relaxed = true) {
             every { playerSettings } returns flowOf(PlayerSettings())

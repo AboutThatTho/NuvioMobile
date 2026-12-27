@@ -30,8 +30,8 @@ internal fun SettingsDetailHeader(
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
-            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
+            // Fork: on a phone, the back arrow sits beside the opened page's title (MobileSettingsList.kt)
+            com.nuvio.tv.mobile.MobileSettingsBackTitle {
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
                     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
@@ -52,8 +52,8 @@ internal fun SettingsDetailHeader(
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
         ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
-            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
+            // Fork: on a phone, the back arrow sits beside the opened page's title (MobileSettingsList.kt)
+            com.nuvio.tv.mobile.MobileSettingsBackTitle {
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
                     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
@@ -72,8 +72,8 @@ internal fun SettingsDetailHeader(
             modifier = modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
-            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
+            // Fork: on a phone, the back arrow sits beside the opened page's title (MobileSettingsList.kt)
+            com.nuvio.tv.mobile.MobileSettingsBackTitle {
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
                     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
