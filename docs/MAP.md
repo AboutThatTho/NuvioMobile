@@ -1635,6 +1635,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeTimesTest.kt`: NuTubeTimesTest
 - `NuTubeTouchTest.kt`: NuTubeTouchTest
 - `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
+- `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
