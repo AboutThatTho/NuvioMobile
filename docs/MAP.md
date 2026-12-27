@@ -149,6 +149,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverReadyMixBuilder.kt`: DISCOVER_READY_SHOWS, DISCOVER_READY_FEWEST, DISCOVER_READY_TOO_FEW, DISCOVER_READY_RULES, DISCOVER_OCCASION_FEWEST, DiscoverWidened, DiscoverMixPreview, DiscoverOccasionEpisode, suitsFamily(), discoverOccasionChoice(), +5
 - `DiscoverReadyMixes.kt`: DiscoverReadyTab, DiscoverOccasion, discoverEaster(), DiscoverReadyMix, DiscoverReadyMixes, discoverReadyFresh(), discoverReadyWeekSeed()
 - `DiscoverRegion.kt`: discoverBoxRegion(), discoverRegion(), discoverRegionName(), discoverCertification(), discoverCountryChoices()
+- `DiscoverSavedPicks.kt`: DiscoverSavedPicks, discoverSavedFits()
 - `DiscoverSlices.kt`: DiscoverSliceGroup, DiscoverAwardTab, DiscoverAwardChoice, DiscoverAwardTabTitles, DiscoverAwardLists, DiscoverAwardTitles, DISCOVER_PINNED_ART, DISCOVER_AWARD_MIN_TITLES, DISCOVER_LUNAR_NEW_YEAR, discoverLunarNewYear(), +11
 - `DiscoverTaste.kt`: DISCOVER_TASTE_TITLES, DISCOVER_FACTS_VERSION, DISCOVER_TASTE_MIN_TITLES, DISCOVER_FAILED_RETRY_MS, DISCOVER_FACTS_MAX_AGE_MS, DiscoverTastePerson, DiscoverTasteTitle, DiscoverKeyword, DiscoverTasteBar, DiscoverTasteSummary, +11
 - `DiscoverTasteStats.kt`: DISCOVER_STATS_GENRE_TITLES, DiscoverStatsSpan, DiscoverStatsTitle, DiscoverStatsGenre, DiscoverStatsMonth, DiscoverStats, discoverStats()
@@ -1283,6 +1284,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverProfileFilesTest.kt`: DiscoverProfileFilesTest
 - `DiscoverReadyMixesTest.kt`: DiscoverReadyMixesTest
 - `DiscoverRegionTest.kt`: DiscoverRegionTest
+- `DiscoverSavedPicksTest.kt`: DiscoverSavedPicksTest
 - `DiscoverSeasonKeyTest.kt`: DiscoverSeasonKeyTest
 - `DiscoverSlicesTest.kt`: DiscoverSlicesTest
 - `DiscoverTasteStatsTest.kt`: DiscoverTasteStatsTest
@@ -2145,10 +2147,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
-
-## tv/core/discover
-
-- `DiscoverSavedPicks.kt`: DiscoverSavedPicks, discoverSavedFits()
 
 ## tv/core/image
 
