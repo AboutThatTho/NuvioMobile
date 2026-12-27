@@ -145,6 +145,7 @@ internal fun MusicNowPlayingScreen(
     val playFocus = remember { FocusRequester() }
     val artistFocus = remember { FocusRequester() }
     val likeFocus = remember { FocusRequester() }
+    val seekFocus = remember { FocusRequester() }
     val canOpenArtist = station == null && song?.artist?.isNotBlank() == true
     // Account/home rows don't always carry the album; the watch queue entry does.
     var albumInfo by remember(song?.videoId) { mutableStateOf<Pair<String?, String?>?>(null) }
@@ -309,37 +310,39 @@ internal fun MusicNowPlayingScreen(
                         }
                     },
                     details = { width ->
-                        Column(width, verticalArrangement = Arrangement.Center) {
-                            Text(
-                                text = song?.title ?: stringResource(R.string.music_p2_nothing_playing),
-                                color = MusicPalette.text,
-                                fontFamily = MusicDisplay,
-                                fontSize = MusicType.Big,
-                                lineHeight = MusicType.HeadingLine,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.spokenHeading()
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            // Up from the buttons comes back to the artist, whichever is right above.
-                            Row(
-                                // A link has room round it for its highlight; its name still starts right under the title's.
-                                Modifier.offset(x = if (canOpenArtist) -LINK_ROOM else 0.dp).onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && likeFocus.tryRequestFocus() },
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                NowPlayingLink(
-                                    song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
-                                    Modifier.weight(1f, fill = false).then(if (canOpenArtist) Modifier.focusRequester(artistFocus) else Modifier),
-                                    onClick = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, room = if (rememberIsPhoneDevice()) 8.dp else 2.dp
+                        val name: @Composable (Modifier) -> Unit = { room ->
+                            Column(room.then(if (sizes.low) Modifier.remoteStep(Key.DirectionDown, if (station == null) seekFocus else playFocus) else Modifier)) {
+                                Text(
+                                    text = song?.title ?: stringResource(R.string.music_p2_nothing_playing),
+                                    color = MusicPalette.text,
+                                    fontFamily = MusicDisplay,
+                                    fontSize = MusicType.Big,
+                                    lineHeight = MusicType.HeadingLine,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.spokenHeading()
                                 )
+                                Spacer(Modifier.height(4.dp))
+                                // Up from the buttons under it comes back to the artist, whichever is right above.
+                                Row(
+                                    // A link has room round it for its highlight; its name still starts right under the title's.
+                                    Modifier.offset(x = if (canOpenArtist) -LINK_ROOM else 0.dp).onPreviewKeyEvent { !sizes.low && it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && likeFocus.tryRequestFocus() },
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    NowPlayingLink(
+                                        song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
+                                        Modifier.weight(1f, fill = false).then(if (canOpenArtist) Modifier.focusRequester(artistFocus) else Modifier),
+                                        onClick = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, room = if (rememberIsPhoneDevice()) 8.dp else 2.dp
+                                    )
+                                }
                             }
-                            // Room for the name over the highlighted button, clear of the artist.
-                            Spacer(Modifier.height(20.dp))
+                        }
+                        val buttons: @Composable () -> Unit = {
                             CompositionLocalProvider(LocalControlLabelAbove provides true) { Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                                modifier = Modifier.fillMaxWidth().then(if (canOpenArtist) {
+                                modifier = if (sizes.low) Modifier.remoteStep(Key.DirectionDown, if (station == null) seekFocus else playFocus) else Modifier.fillMaxWidth().then(if (canOpenArtist) {
                                     Modifier.onPreviewKeyEvent { event ->
                                         if (event.type == KeyEventType.KeyDown &&
                                             event.key == Key.DirectionUp
@@ -374,11 +377,25 @@ internal fun MusicNowPlayingScreen(
                                 }
                                 openVideo?.let { MusicPlayerButton(Icons.Outlined.Videocam, stringResource(R.string.music_p2_music_video), it) }
                             } }
-
-                            NowPlayingProgress(state, live = station != null)
+                        }
+                        Column(width, verticalArrangement = Arrangement.Center) {
+                            if (sizes.low) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                                    name(Modifier.weight(1f))
+                                    buttons()
+                                }
+                            } else {
+                                name(Modifier)
+                                // Room for the name over the highlighted button, clear of the artist.
+                                Spacer(Modifier.height(20.dp))
+                                buttons()
+                            }
+                            // Room for the highlighted button, clear of the seek bar.
+                            Spacer(Modifier.height(4.dp))
+                            NowPlayingProgress(state, live = station != null, bar = Modifier.focusRequester(seekFocus).focusProperties { up = likeFocus; down = playFocus })
                             Spacer(Modifier.height(4.dp))
                             Row(
-                                Modifier.fillMaxWidth(),
+                                Modifier.fillMaxWidth().remoteStep(Key.DirectionUp, if (station == null) seekFocus else likeFocus),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 MusicPlayerButton(
@@ -399,7 +416,7 @@ internal fun MusicNowPlayingScreen(
                                 }
                             }
 
-                            // Room for the name under the highlighted button (Pause), clear of the tabs.
+                            // Room for the name under the highlighted button (Pause).
                             Spacer(Modifier.height(28.dp))
                             state.error?.let { error ->
                                 Text(
@@ -427,8 +444,8 @@ internal fun MusicNowPlayingScreen(
                                         positionMs = state.positionMs,
                                         size = when {
                                             sizes.scrolls -> LyricsSize.SMALL
-                                            sizes.below -> LyricsSize.FULL // A tablet on its side has the room.
-                                            else -> LyricsSize.SIDE
+                                            sizes.low -> LyricsSize.SIDE
+                                            else -> LyricsSize.FULL // A tablet on its side has the room.
                                         },
                                         modifier = Modifier.fillMaxSize()
                                     )
@@ -493,6 +510,9 @@ private fun NowPlayingBackdrop(tint: Color?, cover: String?) {
         )
     }
 }
+
+/** [key] goes from anything in here to [to]: the seek bar is as wide as the page, so by itself the remote would skip it. */
+private fun Modifier.remoteStep(key: Key, to: FocusRequester) = onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == key && to.tryRequestFocus() }
 
 internal val LINK_ROOM = 6.dp
 

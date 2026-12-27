@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,9 +23,9 @@ import com.nuvio.tv.mobile.rememberIsPhoneDevice
 
 /**
  * The sizes Now Playing uses for the screen it is on (but for an upright phone's, [NowPlayingUpright]). [scrolls]: the screen is too short, so its details scroll.
- * [below]: the song and its buttons go along the bottom, under the artwork and the lyrics (a tablet on its side).
+ * [low]: less tall than a tablet (a TV), so the song's name and its buttons share a row, which leaves the artwork and the lyrics more height.
  */
-internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean, val below: Boolean = false)
+internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean, val low: Boolean = false)
 
 /** A phone on its side is never this tall, so there is room for the lyrics over the song. */
 private const val TABLET_HEIGHT_DP = 600
@@ -34,16 +33,15 @@ private const val TABLET_HEIGHT_DP = 600
 @Composable
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
     rememberIsPhoneDevice() && !rememberIsCompact() && LocalConfiguration.current.screenHeightDp >= TABLET_HEIGHT_DP ->
-        NowPlayingSizes(art = 440.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
+        NowPlayingSizes(art = 440.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false)
     rememberIsCompact() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 280.dp, scrolls = true)
-    else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 160.dp, scrolls = false)
+    else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, low = true)
 }
 
 /**
- * Now Playing's two halves. On a TV the song (its [artwork] over its [details]) is at the left and the [panel] (lyrics,
- * Up Next) takes the whole height at the right. An upright phone has a layout of its own ([NowPlayingUpright]); a sideways
- * one is too short for the song's half, so only the artwork stays at the left there. A tablet on its side has the
- * height for the song along the bottom, with the artwork and the lyrics side by side over it.
+ * Now Playing's two halves. On a TV and a tablet on its side the [artwork] and the [panel] (lyrics, Up Next) are side by
+ * side, with the song and its buttons ([details]) along the bottom, under both. An upright phone has a layout of its own
+ * ([NowPlayingUpright]); a sideways one is too short for that, so only the artwork stays at the left there.
  */
 @Composable
 internal fun NowPlayingHalves(
@@ -65,7 +63,7 @@ internal fun NowPlayingHalves(
                 panel(under)
             }
         }
-        sizes.below -> Column(modifier, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        else -> Column(modifier, verticalArrangement = Arrangement.spacedBy(if (sizes.low) 8.dp else 20.dp)) {
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 // The artwork sits midway between the top bar and the song, and the lyrics' tabs start level with it.
                 val top = ((maxHeight - sizes.art) / 2).coerceAtLeast(0.dp)
@@ -75,14 +73,6 @@ internal fun NowPlayingHalves(
                 }
             }
             details(Modifier.fillMaxWidth())
-        }
-        else -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp)) {
-            Column(Modifier.weight(0.46f).fillMaxHeight()) {
-                artwork(Modifier.fillMaxWidth().weight(1f))
-                Spacer(Modifier.height(14.dp))
-                details(Modifier.fillMaxWidth())
-            }
-            panel(Modifier.weight(0.54f).fillMaxHeight())
         }
     }
 }
