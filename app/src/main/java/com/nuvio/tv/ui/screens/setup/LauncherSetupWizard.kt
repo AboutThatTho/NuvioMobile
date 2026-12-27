@@ -7,19 +7,8 @@ import android.content.Context
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -30,24 +19,17 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
-import androidx.tv.material3.Text
 import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
@@ -60,16 +42,20 @@ import com.nuvio.tv.core.launcher.LauncherSetupCommands
 import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.core.server.DeviceIpAddress
-import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.livetv.sync.CloudPrompt
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.rememberCloudSync
-import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Computer
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Schedule
+import com.nuvio.tv.ui.components.PromoChoice
 
 /** Whether the first-run launcher setup has been finished or skipped. Kept simple on purpose. */
 object LauncherSetupWizardPrefs {
@@ -133,9 +119,6 @@ private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 
 /** Where first run is: the first screen, Nuvio sign-in (TV route), Setup Sync, the TV's steps, then the playback suggestions. */
 private enum class Stage { WELCOME, SIGN_IN, SYNC, STEPS, SUGGESTIONS, FINISH }
-
-private val PaneBackground = Color.White.copy(alpha = 0.022f)
-private val PaneBorder = Color.White.copy(alpha = 0.07f)
 
 /**
  * First run: makes this app the TV's Home screen. Nuvio sign-in comes first ([needsSignIn]; [onSignInFinished] starts
@@ -253,94 +236,23 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     }
 }
 
-/** Logo and headline on the left, the current screen's content in a panel on the right (like the sign-in screen). */
-@Composable
-internal fun TwoPaneLayout(
-    left: @Composable () -> Unit,
-    right: @Composable () -> Unit
-) {
-    Row(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .padding(horizontal = 56.dp),
-            verticalArrangement = Arrangement.Center
-        ) {
-            LauncherLogo(modifier = Modifier.height(72.dp))
-            Spacer(Modifier.height(32.dp))
-            left()
-        }
-        Column(
-            modifier = Modifier
-                .width(560.dp)
-                .fillMaxHeight()
-                .background(PaneBackground)
-                .drawBehind {
-                    drawLine(
-                        color = PaneBorder,
-                        start = Offset(0f, 0f),
-                        end = Offset(0f, size.height),
-                        strokeWidth = 1.dp.toPx()
-                    )
-                }
-                .padding(horizontal = 40.dp, vertical = 32.dp)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.Center
-        ) {
-            right()
-        }
-    }
-}
-
 @Composable
 private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(150); runCatching { first.requestFocus() } }
-    TwoPaneLayout(
-        left = {
-            Text(
-                stringResource(R.string.setup_flow_title),
-                style = MaterialTheme.typography.displaySmall,
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.spokenHeading()
-            )
-            Spacer(Modifier.height(20.dp))
-            Text(
-                stringResource(R.string.wizard_welcome_points),
-                style = MaterialTheme.typography.bodyLarge,
-                color = NuvioTheme.colors.TextPrimary
-            )
-        },
-        right = {
-            Text(
-                stringResource(R.string.setup_flow_welcome_heading),
-                style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.spokenHeading()
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                stringResource(R.string.setup_flow_welcome_body),
-                style = MaterialTheme.typography.bodyLarge,
-                color = NuvioTheme.colors.TextSecondary
-            )
-            Spacer(Modifier.height(28.dp))
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth().focusRequester(first)) {
-                Text(stringResource(R.string.wizard_start))
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.setup_skip_launcher))
-            }
-        }
-    )
+    SetupPage(stringResource(R.string.setup_flow_title), stringResource(R.string.setup_flow_welcome_body)) {
+        PromoChoice(
+            stringResource(R.string.wizard_start), Modifier.focusRequester(first),
+            stringResource(R.string.setup_help_remote), Icons.AutoMirrored.Filled.ArrowForward, onStart
+        )
+        PromoChoice(stringResource(R.string.setup_skip_launcher), note = stringResource(R.string.wizard_later), icon = Icons.Default.Schedule, onClick = onSkip)
+    }
 }
 
 /**
  * The TV route: one button per step, done with the remote. When a step's button can't work on this TV (Android blocks
  * the override switch, or there's no notification-access page), the step says why and offers the computer command
- * ([SetupComputerStepsDialog]) or Continue. Back (on screen or the remote) goes to the step before, and from the first
+ * ([SetupComputerStepsDialog]) or going on without it. The remote's Back goes to the step before, and from the first
  * step to the first screen ([onBack]); a step that's already done says so, with Next. Ends ([onDone]) after the last.
  */
 @Composable
@@ -388,7 +300,6 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
     val problem by HomeKeeper.problem.collectAsState()
     val overrideLost = problem == HomeKeeper.Problem.LOST_AFTER_UPDATE
 
-    var skipped by remember { mutableStateOf(setOf<SetupStepId>()) }
     val isDone = mapOf(
         SetupStepId.HOME to homeOn,
         SetupStepId.OVERRIDE to overrideOn,
@@ -440,155 +351,51 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
         )
     }.let { LauncherSetupCommands.adb(ip, it) }
     var showCommand by remember { mutableStateOf(false) }
-    val skip: () -> Unit = { skipped = skipped + current; next() }
     fun openNotifications() {
         if (LauncherNotificationListenerService.openAccessSettings(context)) notificationsOpenedAt = System.currentTimeMillis()
         else notificationsFailed = true
     }
 
-    TwoPaneLayout(
-        left = {
-            Text(
-                stringResource(R.string.setup_flow_title),
-                style = MaterialTheme.typography.displaySmall,
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.spokenHeading()
-            )
-            Spacer(Modifier.height(24.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                StepRow(stringResource(R.string.wizard_status_home), isDone[SetupStepId.HOME] == true, current == SetupStepId.HOME, SetupStepId.HOME in skipped)
-                StepRow(stringResource(R.string.wizard_status_override), isDone[SetupStepId.OVERRIDE] == true, current == SetupStepId.OVERRIDE, SetupStepId.OVERRIDE in skipped)
-                StepRow(stringResource(R.string.wizard_status_notifications), isDone[SetupStepId.NOTIFICATIONS] == true, current == SetupStepId.NOTIFICATIONS, SetupStepId.NOTIFICATIONS in skipped)
-            }
-        },
-        right = {
-            if (overrideLost && !overrideOn) {
-                Text(stringResource(R.string.wizard_override_lost), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Warning)
-                Spacer(Modifier.height(16.dp))
-            }
-            when (current) {
-                SetupStepId.HOME -> StepHeader(1, stringResource(R.string.setup_home_title), stringResource(R.string.setup_home_body))
-                SetupStepId.OVERRIDE -> StepHeader(2, stringResource(R.string.setup_override_title), stringResource(R.string.setup_override_body))
-                SetupStepId.NOTIFICATIONS -> StepHeader(3, stringResource(R.string.setup_notifications_title), stringResource(R.string.setup_notifications_body))
-            }
-            if (currentDone) {
-                Text(stringResource(R.string.setup_step_done), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
-                Spacer(Modifier.height(20.dp))
-                Button(onClick = { next() }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
-                    Text(stringResource(R.string.setup_next))
-                }
-            } else if (failed) {
-                Text(
-                    stringResource(
-                        when (current) {
-                            SetupStepId.HOME -> R.string.setup_home_unavailable
-                            SetupStepId.OVERRIDE -> R.string.setup_override_blocked
-                            SetupStepId.NOTIFICATIONS -> R.string.setup_notifications_unavailable
-                        }
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.Warning
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.setup_step_failed_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                Spacer(Modifier.height(20.dp))
-                Button(onClick = { showCommand = true }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
-                    Text(stringResource(R.string.setup_show_computer_steps))
-                }
-                Spacer(Modifier.height(10.dp))
-                OutlinedButton(onClick = skip, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.setup_continue))
-                }
-            } else {
-                Button(
-                    onClick = {
-                        when (current) {
-                            SetupStepId.HOME -> setup.requestDefaultHome()
-                            SetupStepId.OVERRIDE -> setup.openAccessibilitySettings()
-                            SetupStepId.NOTIFICATIONS -> openNotifications()
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)
-                ) {
-                    Text(
-                        stringResource(
-                            when (current) {
-                                SetupStepId.HOME -> R.string.wizard_make_home
-                                SetupStepId.OVERRIDE -> R.string.wizard_turn_on_override
-                                SetupStepId.NOTIFICATIONS -> R.string.setup_open_notifications
-                            }
-                        )
-                    )
-                }
-                when (current) {
-                    SetupStepId.OVERRIDE -> {
-                        Spacer(Modifier.height(10.dp))
-                        Text(stringResource(R.string.setup_override_note), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                    }
-                    SetupStepId.NOTIFICATIONS -> {
-                        Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.setup_notifications_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                    }
-                    SetupStepId.HOME -> Unit
-                }
-                SkipButton(skip)
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(onClick = { back() }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.setup_back))
-            }
-            Spacer(Modifier.height(20.dp))
-            Text(stringResource(R.string.wizard_later), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+    val body = stringResource(
+        when {
+            currentDone -> R.string.setup_step_done
+            overrideLost && !overrideOn && current == SetupStepId.OVERRIDE && !failed -> R.string.wizard_override_lost
+            current == SetupStepId.HOME -> if (failed) R.string.setup_home_unavailable else R.string.setup_home_body
+            current == SetupStepId.OVERRIDE -> if (failed) R.string.setup_override_blocked else R.string.setup_override_body
+            else -> if (failed) R.string.setup_notifications_unavailable else R.string.setup_notifications_body
         }
     )
+    SetupPage(
+        title = stringResource(
+            when (current) {
+                SetupStepId.HOME -> R.string.setup_home_title
+                SetupStepId.OVERRIDE -> R.string.setup_override_title
+                SetupStepId.NOTIFICATIONS -> R.string.setup_notifications_title
+            }
+        ),
+        body = body,
+        step = stringResource(R.string.setup_flow_step_of, position + 1, steps.size),
+        detail = stringResource(R.string.setup_override_note).takeIf { current == SetupStepId.OVERRIDE && !currentDone && !failed }
+    ) {
+        val primary = Modifier.focusRequester(primaryFocus)
+        if (currentDone) {
+            PromoChoice(stringResource(R.string.setup_next), primary, icon = Icons.AutoMirrored.Filled.ArrowForward) { next() }
+            return@SetupPage
+        }
+        if (failed) PromoChoice(stringResource(R.string.setup_show_computer_steps), primary, stringResource(R.string.setup_computer_note), Icons.Default.Computer) { showCommand = true }
+        else when (current) {
+            SetupStepId.HOME ->
+                PromoChoice(stringResource(R.string.wizard_make_home), primary, stringResource(R.string.setup_home_note), Icons.Default.Home) { setup.requestDefaultHome() }
+            SetupStepId.OVERRIDE ->
+                PromoChoice(stringResource(R.string.wizard_turn_on_override), primary, stringResource(R.string.setup_notifications_hint), Icons.Default.Home) { setup.openAccessibilitySettings() }
+            SetupStepId.NOTIFICATIONS ->
+                PromoChoice(stringResource(R.string.setup_open_notifications), primary, stringResource(R.string.setup_notifications_hint), Icons.Default.Notifications) { openNotifications() }
+        }
+        PromoChoice(stringResource(R.string.setup_skip), note = stringResource(R.string.wizard_later), icon = Icons.Default.Schedule) { next() }
+    }
 
     if (showCommand) SetupComputerStepsDialog(command = command, onDismiss = { showCommand = false })
 }
 
 /** How soon after opening a Settings page a return with nothing changed counts as "the page didn't open". */
 private const val QUICK_RETURN_MS = 2_000L
-
-@Composable
-private fun StepHeader(number: Int, title: String, body: String) {
-    Text(
-        stringResource(R.string.setup_flow_step_of, number, 3),
-        style = MaterialTheme.typography.labelLarge,
-        color = NuvioTheme.colors.TextSecondary
-    )
-    Spacer(Modifier.height(8.dp))
-    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
-    Spacer(Modifier.height(12.dp))
-    Text(body, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
-    Spacer(Modifier.height(24.dp))
-}
-
-@Composable
-private fun SkipButton(onClick: () -> Unit) {
-    Spacer(Modifier.height(10.dp))
-    OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.setup_skip))
-    }
-}
-
-@Composable
-private fun StepRow(label: String, done: Boolean, current: Boolean, skipped: Boolean) {
-    val marker = when {
-        done -> "✓"
-        skipped -> "–"
-        current -> "●"
-        else -> "○"
-    }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            marker,
-            style = MaterialTheme.typography.titleMedium,
-            color = if (done || current) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-            modifier = Modifier.width(32.dp)
-        )
-        Text(
-            label,
-            style = MaterialTheme.typography.titleMedium,
-            color = if (done || current) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
-        )
-    }
-}

@@ -3,10 +3,6 @@
 package com.nuvio.tv.ui.screens.setup
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,22 +14,18 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.LauncherIdleCompile
-import com.nuvio.tv.ui.components.LoadingIndicator
-import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Speed
+import com.nuvio.tv.ui.components.PromoChoice
 
 /** The finish screen needs the on-device ADB access the setup gives: without it nothing can compile the app. */
 internal fun canOptimizeNow(context: android.content.Context): Boolean = AccessibilityWatchdog.canWriteSecureSettings(context)
@@ -59,33 +51,17 @@ internal fun SetupFinish(onBack: () -> Unit, onDone: () -> Unit) {
     }
     val primary = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(150); repeat(8) { if (primary.tryRequestFocus()) return@LaunchedEffect; delay(150) } }
-    TwoPaneLayout(
-        left = {
-            Text(stringResource(R.string.setup_finish_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
-            Spacer(Modifier.height(20.dp))
-            Text(stringResource(R.string.setup_finish_body), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
-        },
-        right = {
-            if (working) {
-                LoadingIndicator(modifier = Modifier.size(56.dp))
-                Spacer(Modifier.height(16.dp))
-                Text(stringResource(R.string.setup_finish_working), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-            } else {
-                Button(onClick = { working = true }, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
-                    Text(stringResource(R.string.setup_finish_optimize))
-                }
-                Spacer(Modifier.height(10.dp))
-                OutlinedButton(
-                    onClick = { LauncherIdleCompile.request(context); onDone() },
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text(stringResource(R.string.setup_finish_skip)) }
-                Spacer(Modifier.height(10.dp))
-                Text(stringResource(R.string.setup_finish_skip_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                Spacer(Modifier.height(10.dp))
-                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.setup_back))
-                }
+    SetupPage(stringResource(R.string.setup_finish_title), stringResource(R.string.setup_finish_body)) {
+        if (working) SetupPageBusy(stringResource(R.string.setup_finish_working))
+        else {
+            PromoChoice(
+                stringResource(R.string.setup_finish_optimize), Modifier.focusRequester(primary),
+                stringResource(R.string.setup_finish_optimize_note), Icons.Default.Speed
+            ) { working = true }
+            PromoChoice(stringResource(R.string.setup_sync_later), note = stringResource(R.string.setup_finish_skip_hint), icon = Icons.Default.Schedule) {
+                LauncherIdleCompile.request(context)
+                onDone()
             }
         }
-    )
+    }
 }
