@@ -2183,7 +2183,7 @@ private fun LiveTvGuideScreenBody(
         // shape on most TVs, so its four corners are painted over in exactly what's behind
         // them (the background), which looks the same.
         if (!fullscreen && pb != null && rb != null && pb.width > 1f && !phoneDrag.moving) {
-            val backdropResolved = resolveBackdrop(settings.guideBackdrop)
+            val backdropResolved = if (ModernLook.on) null else resolveBackdrop(settings.guideBackdrop) // As guideBackdrop paints the page
             val above = com.nuvio.tv.mobile.LocalStatusBarRoom.current().toFloat()
             val gc = guideInfoGlass(settings.guideInfoBackground)
             val corner = with(density) { liveCorner().toPx() }
@@ -2197,10 +2197,11 @@ private fun LiveTvGuideScreenBody(
                         .size(pb.width.toDp(), pb.height.toDp())
                         .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
                 ) {
-                    // Exactly what's behind the window: the guide's freeform backdrop.
+                    // Exactly what's behind the window: the page's own background.
                     translate(-left, -top) {
                         translate(0f, -above) { // It starts up behind a phone's status bar (pageBackground).
-                            drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
+                            if (backdropResolved == null) drawRect(ModernLook.Background, size = androidx.compose.ui.geometry.Size(rootW, rb.height + above))
+                            else drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
                         }
                         // The preview sits on the header's glass panel; paint that too.
                         val gb = headerGlassBounds
