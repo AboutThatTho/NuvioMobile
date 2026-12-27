@@ -7,7 +7,7 @@
 - **Setup Sync:** turn it on and your setup (playlists, guides, favorites, hidden and renamed channels, reminders, Sports and Calendar follows and settings) is kept in sync on every TV and phone signed in to the same Nuvio account. You can **choose what to sync**.
 - **A new TV in minutes:** sign in to Nuvio there, choose to use your saved setup, and everything comes back by itself.
 - **Encrypted:** the saved setup, including your IPTV logins, is encrypted on your device before it is sent. Only your Nuvio account can open it: the key is kept there and on your own devices, never on our server.
-- **Recovery Code:** a spare way to open your setup, if you save one.
+- **First device out of reach?** A new device that can't open your saved setup yet can start from your Google Drive backup. It joins by itself later and asks which setup to keep.
 - **Lost a device?** Remove it under **Your Devices**. It can no longer open your saved setup, but it keeps what is already on it, so change any logins you worry about.
 - **In your control:** **Launcher settings → Account & Profiles → Sync to your other devices** has Sync Now, Restore Earlier Copy, Disconnect and Delete Saved Setup.
 

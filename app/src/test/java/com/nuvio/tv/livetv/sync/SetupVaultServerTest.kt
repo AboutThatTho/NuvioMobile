@@ -8,6 +8,7 @@ import com.nuvio.tv.domain.model.AuthState
 import java.net.URL
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -125,22 +126,45 @@ class SetupVaultServerTest {
         assertNotNull(phone.state.value.message)
     }
 
-    @Test fun `the recovery code opens it with every device lost, and only the newest code does`() {
+    @Test fun `a device that waits keeps trying after its pop-up is gone, and after a restart`() {
         val ann = person()
-        val tv = device("tv", ann).on()
-        tv.save(null, "years of work")
-        val old = runBlocking { tv.newCode() }!!
-        val code = runBlocking { tv.newCode() }!!
-        val new = device("new", ann)
-        new.beginSignIn()
-        until("waiting") { new.join.value != null }
-        for (wrong in listOf(old, "nonsense")) {
-            new.useCode(wrong)
-            until("refused") { new.join.value?.wrongCode == true }
+        val nuvio = Accounts()
+        val storage = Storage("tv $ann")
+        device("tv", ann, storage).on().save(null, "on the TV")
+        val phoneStorage = Storage("phone $ann")
+        val phone = device("phone", ann, phoneStorage, nuvio = nuvio)
+        assertFalse("never turned on here", runBlocking { phone.joinIfWaiting() })
+        phone.beginSignIn()
+        until("waiting") { phone.join.value != null }
+        assertTrue(runBlocking { phone.waits.first() })
+        phone.cancelSignIn()
+        assertNull(phone.join.value)
+        assertFalse("no key yet", runBlocking { phone.joinIfWaiting() })
+
+        device("tv", ann, storage, nuvio = nuvio).value()
+        assertFalse("someone else signed in", runBlocking { device("phone", person(), phoneStorage, nuvio = nuvio).joinIfWaiting() })
+        val later = device("phone", ann, phoneStorage, nuvio = nuvio)
+        assertTrue(runBlocking { later.joinIfWaiting() })
+        assertEquals("on the TV", later.value())
+        assertFalse(runBlocking { later.waits.first() })
+        assertFalse(runBlocking { later.joinIfWaiting() })
+    }
+
+    @Test fun `an account that doesn't keep the key is tried again`() {
+        val ann = person()
+        var keeps = false
+        val nuvio = object : AccountKey {
+            var key: SetupKey? = null
+            override suspend fun read(owner: String) = key
+            override suspend fun write(owner: String, key: SetupKey?) { if (keeps) this.key = key }
         }
-        new.useCode(code.lowercase())
-        until("in") { new.account.value != null }
-        assertEquals("years of work", new.value())
+        val tv = device("tv", ann, nuvio = nuvio).on()
+        tv.save(null, "kept")
+        tv.value()
+        assertNull(nuvio.key)
+        keeps = true
+        tv.value()
+        assertNotNull(nuvio.key)
     }
 
     @Test fun `starting over, taking it back, and deleting`() {
@@ -256,7 +280,6 @@ class SetupVaultServerTest {
         val lostId = tv.others().single().id
         val stays = device("stays", ann, storage).also { letIn(tv, it) }
         assertEquals("years of work", stays.value())
-        val code = runBlocking { tv.newCode() }!!
         assertEquals(2, tv.others().size)
 
         assertTrue(runBlocking { tv.remove(lostId) })
@@ -271,15 +294,6 @@ class SetupVaultServerTest {
         assertEquals("third", tv.value())
         assertTrue(tv.others().none { it.id == lostId })
         assertTrue("already gone", runBlocking { tv.remove(lostId) })
-
-        val new = device("new", ann)
-        new.beginSignIn()
-        until("waiting") { new.join.value != null }
-        new.useCode(code)
-        until("the old code is refused") { new.join.value?.wrongCode == true }
-        new.useCode(runBlocking { stays.newCode() }!!)
-        until("in") { new.account.value != null }
-        assertEquals("third", new.value())
     }
 
     @Test fun `a save on the way isn't lost while a device is taken out`() {

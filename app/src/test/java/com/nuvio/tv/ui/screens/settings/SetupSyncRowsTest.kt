@@ -20,6 +20,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
 import com.nuvio.tv.livetv.sync.CloudSyncState
+import com.nuvio.tv.livetv.sync.DriveStart
 import com.nuvio.tv.livetv.sync.DriveSyncState
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.SetupVault
@@ -33,6 +34,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Rule
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction
@@ -61,15 +63,18 @@ class SetupSyncRowsTest {
         override fun requestInputMode(inputMode: InputMode) = true
     }
 
-    private fun sync(on: Boolean) = mockk<LiveTvCloudSync>(relaxed = true) {
+    private fun sync(on: Boolean, waits: Boolean = false) = mockk<LiveTvCloudSync>(relaxed = true) {
         val vault = mockk<SetupVault>(relaxed = true) {
             every { join } returns MutableStateFlow(null)
+            every { this@mockk.waits } returns flowOf(waits)
             every { approval } returns MutableStateFlow(null)
             every { erasedAt } returns MutableStateFlow(if (on) 1_766_000_000_000L else null)
         }
         every { this@mockk.vault } returns vault
         every { saved } returns MutableStateFlow(SavedSetup.NONE)
         every { state } returns MutableStateFlow(CloudSyncState(available = true, signedIn = on, enabled = on, checked = on))
+        every { driveStart } returns MutableStateFlow(DriveStart())
+        every { driveConnection } returns MutableStateFlow(DriveSyncState())
         every { enabledParts } returns MutableStateFlow(emptySet())
         every { connection } returns MutableStateFlow(DriveSyncState(connected = on))
     }
@@ -87,7 +92,7 @@ class SetupSyncRowsTest {
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
-    private fun settingsRows(on: Boolean) {
+    private fun settingsRows(on: Boolean, waits: Boolean = false) {
         val sharing = mockk<SharingViewModel>(relaxed = true) {
             every { rules } returns MutableStateFlow(SharingRules())
             every { profileList } returns MutableStateFlow(emptyList())
@@ -95,7 +100,7 @@ class SetupSyncRowsTest {
             every { message } returns MutableStateFlow(null)
             every { profileManager } returns mockk<ProfileManager>(relaxed = true) { every { activeProfileId } returns MutableStateFlow(1) }
         }
-        val cloud = sync(on)
+        val cloud = sync(on, waits)
         val live = mockk<LiveTvSettingsViewModel>(relaxed = true) {
             every { cloudSync } returns cloud
             every { settings } returns MutableStateFlow(LiveTvSettings())
@@ -118,13 +123,19 @@ class SetupSyncRowsTest {
         row(text(R.string.setup_vault_keep))
         row(text(R.string.setup_vault_add_note))
         row(text(R.string.setup_vault_devices_note))
-        row(text(R.string.setup_vault_code_note))
         row(text(R.string.setup_vault_turn_off_note))
     }
 
     @Test fun `the rows while it is off`() {
         settingsRows(on = false)
         row(text(R.string.iptv_settings_turn_on))
+        compose.onNode(hasText(text(R.string.setup_vault_start_over))).assertDoesNotExist()
+    }
+
+    @Test fun `the rows while it waits for the saved setup`() {
+        settingsRows(on = false, waits = true)
+        row(text(R.string.setup_vault_start_over))
+        compose.onNode(hasText(text(R.string.setup_vault_join_body))).assertExists()
     }
 
     @Test fun `the setup's page before it is turned on`() {

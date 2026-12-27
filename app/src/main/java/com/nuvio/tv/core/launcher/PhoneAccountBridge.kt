@@ -26,8 +26,8 @@ internal data class PhoneAccountStep(
 
 /**
  * Between the setup (ui/screens/setup/SetupPhoneAccounts) and the phone page. The page is plain http on the home
- * network, so only yes, no and a service's one-time code may pass here: never a password, a token, a sync key or a
- * recovery code. The person signs in on the service's own https page, and the TV gets the sign-in from the service.
+ * network, so only yes, no and a service's one-time code may pass here: never a password, a token or a sync
+ * key. The person signs in on the service's own https page, and the TV gets the sign-in from the service.
  */
 internal object PhoneAccountBridge {
     /** [combine]: keep both setups, where one was [PhoneAccountStep.found]. */

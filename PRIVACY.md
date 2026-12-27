@@ -12,14 +12,14 @@ Nuvio One uses a Nuvio account for sign-in. Account authentication is handled by
 
 If you turn on Setup Sync, the app keeps a copy of your setup on our own server, so your devices stay the same: playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look and layout settings, Discover ratings, channels you made there and saved questions, and VPN profiles if you turn that part on. IPTV usernames and passwords are part of it unless you turn that part off.
 
-**It is encrypted on your device before it is sent.** Only your Nuvio account can open it: the key is kept there and on your own devices, so signing in to Nuvio is enough on a new device. The key is never stored on our server, so a copy of what is stored there opens nothing, for us, for the company that runs the server for us (Cloudflare) or for anyone who steals it. It does mean that anyone who can sign in to your Nuvio account can open your setup, and that Nuvio, which runs those accounts, could too. A recovery code opens it as well, if you make one.
+**It is encrypted on your device before it is sent.** Only your Nuvio account can open it: the key is kept there and on your own devices, so signing in to Nuvio is enough on a new device. The key is never stored on our server, so a copy of what is stored there opens nothing, for us, for the company that runs the server for us (Cloudflare) or for anyone who steals it. It does mean that anyone who can sign in to your Nuvio account can open your setup, and that Nuvio, which runs those accounts, could too. A recovery code made in 1.3.0-beta.2 or beta.3 opens it as well, until a device is removed.
 
 What the server keeps:
 
 - your setup and the list of your devices, both encrypted, with their size and version
 - your Nuvio account's ID, scrambled so that the database alone doesn't show whose it is
 - a public key for each device, and the last day it synced
-- check values that show a device or recovery code is the right one, but don't open anything
+- check values that show a device (or a recovery code from an older version) is the right one, but don't open anything
 
 It does not keep your email address, your Nuvio login, or the names of your devices or profiles. Only while you turn Setup Sync on, the app shows the server your current Nuvio login, so it can check the account is yours. The login isn't stored. Your internet address is counted for a short time to stop floods of requests, and isn't stored with your setup.
 

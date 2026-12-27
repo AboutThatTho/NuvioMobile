@@ -55,7 +55,7 @@ internal fun rememberCloudSync(): LiveTvCloudSync? {
 /** Setup Sync's one-time question, while one is waiting, or this device's wait to be let in. The first-run setup asks on its own page (SetupSyncPage). */
 @Composable
 internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
-    sync.vault?.let { SetupJoinDialog(it) }
+    SetupJoinDialog(sync)
     val state by sync.state.collectAsState()
     val prompt = state.prompt ?: return
     val first = remember(prompt) { FocusRequester() }

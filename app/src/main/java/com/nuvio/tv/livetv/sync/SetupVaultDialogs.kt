@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -15,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -29,13 +33,13 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.ui.TextInputDialog
 import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.PROMO_EDGE
 import com.nuvio.tv.ui.components.PROMO_PANEL
 import com.nuvio.tv.ui.components.PROMO_TEXT
 import com.nuvio.tv.ui.components.PromoChoice
+import com.nuvio.tv.ui.screens.settings.DriveSignInDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -71,46 +75,52 @@ internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, numb
 /** "123456" as "123 456", easier to compare across a room. */
 private fun spaced(digits: String) = digits.chunked(3).joinToString(" ")
 
-/** Shown while this device waits to be let in: by another device (both show the same number), or with the recovery code. */
+/**
+ * Shown while this device waits to be let in: it can start from the Google Drive backup meanwhile, and joins by itself once
+ * the key is in the Nuvio account. Another device can also let it in, and then both show the same number. [onLeft]: it was
+ * left for later, or this device has the backup now; either way it keeps trying.
+ */
 @Composable
-internal fun SetupJoinDialog(vault: SetupVault, inSetup: Boolean = false) {
+internal fun SetupJoinDialog(sync: LiveTvCloudSync, inSetup: Boolean = false, onLeft: () -> Unit = {}) {
+    val vault = sync.vault ?: return
     val state by vault.join.collectAsState()
+    val backup by sync.driveStart.collectAsState()
+    val drive by sync.driveConnection.collectAsState()
+    val left by rememberUpdatedState(onLeft)
+    LaunchedEffect(backup.done) { if (backup.done) { sync.driveStartSeen(); left() } }
     val join = state ?: return
-    var typing by remember { mutableStateOf(false) }
-    var startingOver by remember { mutableStateOf(false) }
+    var tried by remember { mutableStateOf(false) }
+    val later = { vault.cancelSignIn(); sync.driveStartSeen(); onLeft() }
     val first = remember { FocusRequester() }
-    LaunchedEffect(join.digits, join.confirmed, typing, startingOver) { delay(80); runCatching { first.requestFocus() } }
+    LaunchedEffect(join.digits, join.confirmed, backup, drive.signIn, drive.busy) { delay(80); runCatching { first.requestFocus() } }
+    val signIn = drive.signIn
+    val digits = join.digits
     when {
-        typing -> TextInputDialog(
-            title = stringResource(R.string.setup_vault_code), initial = "", hint = stringResource(R.string.setup_vault_code_hint),
-            confirmLabel = stringResource(R.string.setup_continue), onDismiss = { typing = false }, onConfirm = { typing = false; vault.useCode(it) }
-        )
-        startingOver -> SyncDialog(stringResource(R.string.setup_vault_start_over), stringResource(R.string.setup_vault_start_over_body), onDismiss = { startingOver = false }, inSetup = inSetup) {
-            PromoChoice(stringResource(R.string.action_cancel), Modifier.focusRequester(first)) { startingOver = false }
-            PromoChoice(stringResource(R.string.setup_vault_start_over)) { startingOver = false; vault.startOver() }
-        }
-        join.digits != null -> SyncDialog(
+        digits != null -> SyncDialog(
             stringResource(R.string.setup_vault_join_title),
             stringResource(if (join.confirmed) R.string.setup_vault_confirm_there else R.string.setup_vault_compare),
-            onDismiss = vault::cancelSignIn, number = spaced(join.digits), inSetup = inSetup
+            onDismiss = vault::cancelSignIn, number = spaced(digits), inSetup = inSetup
         ) {
             if (!join.confirmed) {
                 PromoChoice(stringResource(R.string.setup_vault_match), Modifier.focusRequester(first)) { vault.answerDigits(true) }
                 PromoChoice(stringResource(R.string.setup_vault_no_match)) { vault.answerDigits(false) }
             } else PromoChoice(stringResource(R.string.action_cancel), Modifier.focusRequester(first)) { vault.cancelSignIn() }
         }
-        else -> SyncDialog(
-            stringResource(R.string.setup_vault_join_title),
-            when {
-                join.busy -> stringResource(R.string.iptv_settings_syncing)
-                join.wrongCode -> stringResource(R.string.setup_vault_code_wrong)
-                else -> stringResource(R.string.setup_vault_join_body)
-            },
-            onDismiss = vault::cancelSignIn, warning = join.wrongCode, inSetup = inSetup
-        ) {
-            PromoChoice(stringResource(R.string.setup_vault_use_code), Modifier.focusRequester(first)) { typing = true }
-            PromoChoice(stringResource(R.string.setup_vault_start_over)) { startingOver = true }
-            PromoChoice(stringResource(R.string.setup_sync_later)) { vault.cancelSignIn() }
+        signIn != null -> DriveSignInDialog(signIn, onCancel = sync::cancelDriveStart)
+        else -> {
+            val busy = backup.busy || (tried && drive.busy && drive.message == null)
+            val problem = (backup.message ?: drive.message.takeIf { tried }).takeUnless { busy }
+            SyncDialog(
+                stringResource(R.string.setup_vault_wait_title),
+                if (busy) stringResource(R.string.iptv_settings_syncing) else problem ?: stringResource(R.string.setup_vault_join_body),
+                onDismiss = later, warning = problem != null, inSetup = inSetup
+            ) {
+                val answers = listOfNotNull(
+                    SyncAnswer(R.string.setup_vault_use_drive, R.string.setup_vault_use_drive_note, Icons.Default.CloudDownload) { tried = true; sync.startFromDrive() }.takeIf { drive.available && !busy },
+                    SyncAnswer(R.string.setup_sync_later, R.string.setup_vault_later_note, Icons.Default.Schedule, later)
+                )
+                answers.forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(first) else Modifier) }
+            }
         }
     }
 }
@@ -138,38 +148,9 @@ internal fun SetupApproveDialog(vault: SetupVault, onClose: () -> Unit) {
     }
 }
 
-/** Makes and shows a new recovery code. It says first that the old one stops working. */
-@Composable
-internal fun SetupCodeDialog(vault: SetupVault, onClose: () -> Unit) {
-    var code by remember { mutableStateOf<String?>(null) }
-    var failed by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    val first = remember { FocusRequester() }
-    LaunchedEffect(code) { delay(80); runCatching { first.requestFocus() } }
-    SyncDialog(
-        stringResource(R.string.setup_vault_code),
-        stringResource(if (failed) R.string.iptv_status_sync_unreachable else if (code != null) R.string.setup_vault_code_body else R.string.setup_vault_code_new_body),
-        onDismiss = onClose, number = code, warning = failed
-    ) {
-        if (code != null) PromoChoice(stringResource(R.string.setup_vault_code_saved), Modifier.focusRequester(first)) { onClose() }
-        else {
-            PromoChoice(stringResource(R.string.setup_vault_code_show), Modifier.focusRequester(first)) {
-                if (!busy) {
-                    busy = true
-                    scope.launch { code = vault.newCode(); failed = code == null; busy = false }
-                }
-            }
-            PromoChoice(stringResource(R.string.action_cancel)) { onClose() }
-        }
-    }
-}
-
-/** "Your Devices": which devices sync, and taking a lost one out. That ends the recovery code, so a new one is offered. */
+/** "Your Devices": which devices sync, and taking a lost one out. */
 @Composable
 internal fun SetupDevicesDialog(vault: SetupVault, onClose: () -> Unit) {
-    var showingCode by remember { mutableStateOf(false) }
-    if (showingCode) return SetupCodeDialog(vault, onClose)
     var devices by remember { mutableStateOf<List<SetupDevice>?>(null) }
     var chosen by remember { mutableStateOf<SetupDevice?>(null) }
     var removed by remember { mutableStateOf(false) }
@@ -185,13 +166,12 @@ internal fun SetupDevicesDialog(vault: SetupVault, onClose: () -> Unit) {
     val unreachable = stringResource(R.string.iptv_status_sync_unreachable)
     when {
         one != null && removed -> SyncDialog(stringResource(R.string.setup_vault_devices), stringResource(R.string.setup_vault_remove_done, one.name), onDismiss = onClose) {
-            PromoChoice(stringResource(R.string.setup_vault_code), Modifier.focusRequester(first)) { showingCode = true }
-            PromoChoice(stringResource(R.string.action_close)) { onClose() }
+            PromoChoice(stringResource(R.string.action_close), Modifier.focusRequester(first)) { onClose() }
         }
         one != null -> SyncDialog(
             stringResource(R.string.setup_vault_remove_title, one.name),
             if (busy) syncing else if (failed) unreachable else stringResource(R.string.setup_vault_remove_body),
-            // It can't be stopped halfway, and the recovery code comes after it.
+            // It can't be stopped halfway.
             onDismiss = { if (!busy) { chosen = null; failed = false } }, warning = failed && !busy
         ) {
             if (!busy) {

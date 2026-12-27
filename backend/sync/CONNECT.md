@@ -92,8 +92,7 @@ gh workflow run livetv-build.yml --repo Br0ck25/NuvioTVLauncher --ref 1.3.0 -f t
 Needs two devices signed in to the same Nuvio account.
 
 1. First device: Settings → Account & Profiles → Sync to your other devices → Turn On. If this asks for Google Drive, the build didn't get the address (step 5).
-2. Same place: Recovery Code. Write it down.
-3. Second device: turn it on there too, then choose Add a Device on the first. Both show the same six digits. Confirm on both.
-4. Change a setting on one. It should reach the other when that one is opened again.
+2. Second device: turn it on there too. It joins by itself, as the first left the key in the Nuvio account.
+3. Change a setting on one. It should reach the other when that one is opened again.
 
 If something fails, tell John which step and what the screen said.

@@ -16,6 +16,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
@@ -43,7 +44,12 @@ class SetupVaultDialogsTest {
         coEvery { devices() } returns listOf(SetupDevice("a", "Fernseher im Wohnzimmer", 0, here = true)) +
             List(others) { SetupDevice("b$it", "Fernseher im Schlafzimmer oben links $it", 1_766_000_000_000L) }
         coEvery { remove(any()) } returns removes
-        coEvery { newCode() } returns "ABCDE-FGHJK-MNPQR-STVWX-YZ012-3"
+    }
+
+    private fun sync(vault: SetupVault, start: DriveStart = DriveStart(), drive: DriveSyncState = DriveSyncState(available = true)) = mockk<LiveTvCloudSync>(relaxed = true) {
+        every { this@mockk.vault } returns vault
+        every { driveStart } returns MutableStateFlow(start)
+        every { driveConnection } returns MutableStateFlow(drive)
     }
 
     private fun fits(content: @Composable () -> Unit) {
@@ -58,10 +64,13 @@ class SetupVaultDialogsTest {
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
-    @Test fun `waiting to be let in`() = fits { SetupJoinDialog(vault(SetupJoin())) }
-    @Test fun `a wrong recovery code`() = fits { SetupJoinDialog(vault(SetupJoin(wrongCode = true))) }
-    @Test fun `comparing numbers`() = fits { SetupJoinDialog(vault(SetupJoin(digits = "123456"))) }
-    @Test fun `confirmed here`() = fits { SetupJoinDialog(vault(SetupJoin(digits = "123456", confirmed = true))) }
+    @Test fun `waiting to be let in`() = fits { SetupJoinDialog(sync(vault(SetupJoin()))) }
+    @Test fun `waiting to be let in, in the setup`() = fits { SetupJoinDialog(sync(vault(SetupJoin())), inSetup = true) }
+    @Test fun `waiting without Google Drive in this build`() = fits { SetupJoinDialog(sync(vault(SetupJoin()), drive = DriveSyncState())) }
+    @Test fun `reading the backup`() = fits { SetupJoinDialog(sync(vault(SetupJoin()), DriveStart(busy = true))) }
+    @Test fun `no backup there`() = fits { SetupJoinDialog(sync(vault(SetupJoin()), DriveStart(message = "In diesem Google Drive ist keine Nuvio-Sicherung."))) }
+    @Test fun `comparing numbers`() = fits { SetupJoinDialog(sync(vault(SetupJoin(digits = "123456")))) }
+    @Test fun `confirmed here`() = fits { SetupJoinDialog(sync(vault(SetupJoin(digits = "123456", confirmed = true)))) }
     @Test fun `letting a device in`() = fits { SetupApproveDialog(vault(approval = SetupApproval())) {} }
     @Test fun `letting a device in compares numbers`() = fits { SetupApproveDialog(vault(approval = SetupApproval(digits = "123456"))) {} }
     @Test fun `letting a device in failed`() = fits { SetupApproveDialog(vault(approval = SetupApproval(message = "Nicht erreichbar"))) {} }
@@ -74,12 +83,15 @@ class SetupVaultDialogsTest {
         compose.assertNothingCutOff { settle() }
     }
     @Test fun `the note after moving`() = fits { SetupMovedDialog {} }
-    @Test fun `a recovery code, before and after it is made`() {
-        fits { SetupCodeDialog(vault()) {} }
-        compose.onNode(hasText("Neuen Code anzeigen") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
-        settle()
-        compose.onNode(hasText("ABCDE-FGHJK-MNPQR-STVWX-YZ012-3")).assertExists()
-        compose.assertNothingCutOff { settle() }
+
+    @Test fun `the backup can be used once, and leaving keeps waiting`() {
+        val vault = vault(SetupJoin())
+        val sync = sync(vault)
+        fits { SetupJoinDialog(sync) }
+        choose("Google-Drive-Sicherung")
+        verify { sync.startFromDrive() }
+        choose("Dieses Ger\u00e4t pr\u00fcft weiter")
+        verify { vault.cancelSignIn() }
     }
 
     private fun choose(text: String) {
@@ -90,13 +102,11 @@ class SetupVaultDialogsTest {
 
     @Test fun `no other device yet`() = fits { SetupDevicesDialog(vault(others = 0)) {} }
 
-    @Test fun `removing a lost device, then a new recovery code`() {
+    @Test fun `removing a lost device`() {
         fits { SetupDevicesDialog(vault()) {} }
         choose("oben links 1")
         choose("Ger\u00e4t entfernen")
-        choose("Wiederherstellungscode")
-        choose("Neuen Code anzeigen")
-        compose.onNode(hasText("ABCDE-FGHJK-MNPQR-STVWX-YZ012-3")).assertExists()
+        compose.onNode(hasText("nicht mehr \u00f6ffnen", substring = true)).assertExists()
     }
 
     @Test fun `a device that couldn't be removed`() {
