@@ -18,7 +18,8 @@ import java.util.Locale
 @Config(sdk = [34], qualifiers = "en-rUS-w411dp-h914dp-port-xhdpi", application = android.app.Application::class)
 class AppLocaleContextTest {
     private val before = LocaleCache.localeTag
-    @After fun restore() { LocaleCache.localeTag = before }
+    private val formats = Locale.getDefault()
+    @After fun restore() { LocaleCache.localeTag = before; Locale.setDefault(formats) }
 
     @Test fun `only the language is set`() {
         val set = languageOnly(Locale.GERMAN)
@@ -43,5 +44,16 @@ class AppLocaleContextTest {
         LocaleCache.localeTag = ""
         val app = RuntimeEnvironment.getApplication()
         assertSame(app, app.withAppLocale())
+    }
+
+    @Test fun `dates and numbers are in the language too, again after a turn`() {
+        Locale.setDefault(Locale.US) // What Android leaves behind when the screen turned
+        LocaleCache.localeTag = "fr"
+        useAppLocaleForFormats()
+        assertEquals("fr", Locale.getDefault().language)
+        Locale.setDefault(Locale.US)
+        LocaleCache.localeTag = ""
+        useAppLocaleForFormats()
+        assertEquals(Locale.US, Locale.getDefault())
     }
 }

@@ -23,6 +23,12 @@ fun Context.withAppLocale(): Context {
     return localizedContext(languageOnly(locale))
 }
 
+/** Dates and numbers in the app's own language too. Android puts the system's back when a screen turns, so not only at the start. */
+fun useAppLocaleForFormats() {
+    val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET && it.isNotEmpty() } ?: return
+    Locale.setDefault(Locale.forLanguageTag(tag))
+}
+
 /** [locale] and nothing else: what isn't set keeps following the system. */
 internal fun languageOnly(locale: Locale): Configuration = Configuration().apply {
     fontScale = 0f // Not set: 1 would undo the font size chosen in Android
