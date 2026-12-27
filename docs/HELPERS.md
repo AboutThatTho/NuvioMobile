@@ -179,7 +179,7 @@ to change a line, change the KDoc.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioDropDown.kt`
-  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it.
+  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it, or at its end when the menu has notesAtEnd.
   - `NuvioChoiceMenu()`: A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens.
   - `LONG_MENU`: A menu with more rows than this builds them only as they scroll into view ([NuvioLongMenu]).
   - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
