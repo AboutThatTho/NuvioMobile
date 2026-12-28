@@ -190,8 +190,8 @@
     <string name="episodes_cd_watched">Watched</string>
     <string name="episodes_cd_rewatched">Rewatched</string>
     <string name="episodes_dialog_subtitle">Episode actions</string>
-    <string name="episodes_mark_watched">Mark as watched</string>
-    <string name="episodes_mark_unwatched">Mark as unwatched</string>
+    <string name="episodes_mark_watched">Mark as Watched</string>
+    <string name="episodes_mark_unwatched">Mark as Unwatched</string>
     <string name="episodes_mark_rewatched">Mark as rewatched</string>
     <string name="episodes_mark_not_rewatched">Mark as not rewatched</string>
     <string name="episodes_mark_season_watched">Mark Season as Watched</string>
@@ -520,7 +520,7 @@
     <string name="tracking_status_disconnected">Not connected</string>
     <string name="tracking_status_waiting">Waiting for approval</string>
     <string name="tracking_status_connecting">Connecting</string>
-    <string name="tracking_finish_connection">Finish connection approval</string>
+    <string name="tracking_finish_connection">Finish Connection Approval</string>
     <string name="tracking_connecting_provider">Starting %1$s connection…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Choose the service Nuvio reads for resume and Continue Watching. Scrobbling remains active for every connected service.</string>
     <string name="tracking_library_source_dialog_subtitle">Choose the service Nuvio reads for your Library. Playback scrobbles to every connected service.</string>
@@ -538,12 +538,12 @@
     <string name="experience_mode_group_title">Experience Mode</string>
     <string name="essential_addon_continue_for_now">Continue for now</string>
     <string name="essential_playback_basics">Playback Basics</string>
-    <string name="essential_subtitles_and_audio">Subtitles and audio</string>
+    <string name="essential_subtitles_and_audio">Subtitles and Audio</string>
     <string name="essential_stream_selection">Stream Selection</string>
     <string name="stream_auto_play_first_stream">First stream</string>
     <string name="stream_auto_play_manual_short">Manual</string>
     <string name="stream_auto_play_smart_match">Smart match</string>
-    <string name="essential_subtitle_language">Subtitle language</string>
+    <string name="essential_subtitle_language">Subtitle Language</string>
     <string name="essential_audio_language">Audio Language</string>
     <string name="audio_lang_media_default">Media default</string>
     <string name="essential_playback_header_title">Playback</string>
@@ -607,7 +607,7 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Performance &amp; navigation</string>
+    <string name="advanced_section_performance">Performance &amp; Navigation</string>
     <string name="advanced_section_diagnostics">Diagnostics</string>
     <string name="advanced_sentry_reports">Sentry Crash Reports</string>
     <string name="advanced_sentry_reports_subtitle">Send crash and ANR reports with safe context. On by default.</string>
@@ -629,7 +629,7 @@
     <string name="sentry_turn_off">Turn off</string>
     <string name="sentry_turn_on">Turn on</string>
     <string name="advanced_section_cache">Cache</string>
-    <string name="advanced_section_startup">Startup &amp; exit</string>
+    <string name="advanced_section_startup">Startup &amp; Exit</string>
     <string name="advanced_section_network_tests">Network Tests</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
@@ -767,10 +767,10 @@
     <string name="playback_internal_player_engine">Internal Engine</string>
     <string name="playback_engine_exoplayer">ExoPlayer</string>
     <string name="playback_engine_mvplayer">Libmpv (Beta)</string>
-    <string name="playback_auto_switch_internal_player_on_error">Auto-switch engine on startup error</string>
+    <string name="playback_auto_switch_internal_player_on_error">Auto-switch Engine on Startup Error</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">If stream startup fails, switch between ExoPlayer and libmpv automatically.</string>
     <string name="playback_auto_switch_internal_player_blocked_by_fallback">Turn off fallback to next matching source to use this.</string>
-    <string name="autoplay_fallback_next_source">Fallback to next matching source on failure</string>
+    <string name="autoplay_fallback_next_source">Fallback to Next Matching Source on Failure</string>
     <string name="autoplay_fallback_next_source_sub">If the auto-selected source fails or does not start in time, quietly try the next matching sources.</string>
     <string name="autoplay_fallback_max_sources">Sources to Try on Failure</string>
     <string name="autoplay_fallback_max_sources_sub">How many more matching sources to try before showing the error.</string>
@@ -781,7 +781,7 @@
     <string name="player_error_source_startup_timeout">The source did not start within %1$d seconds.</string>
     <string name="playback_release_decoder_on_background">Release Decoder in Background</string>
     <string name="playback_release_decoder_on_background_sub">Free the video decoder when Nuvio goes to the background. Turn on if playback fails with a decoder error after returning to the app. The player reloads on return, also after the screensaver</string>
-    <string name="playback_external_forward_subtitles">Forward subtitles to external player</string>
+    <string name="playback_external_forward_subtitles">Forward Subtitles to External Player</string>
     <string name="playback_external_forward_subtitles_sub">Fetch subtitles in your preferred language from addons and pass them to the external player.</string>
     <string name="playback_external_send_skip_segments">Send Intro and Outro Timestamps</string>
     <string name="playback_external_send_skip_segments_sub">Pass resolved intro/outro skip timestamps to the external player for auto-skipping. Only works in players that support it; other players ignore it.</string>
@@ -2377,7 +2377,7 @@
     <string name="player_chapters">Chapters</string>
     <string name="player_chapters_title">Chapters (%1$d)</string>
     <string name="player_chapter_remaining">%1$s left</string>
-    <string name="cd_playback_speed">Playback speed</string>
+    <string name="cd_playback_speed">Playback Speed</string>
     <string name="cd_aspect_ratio">Aspect ratio</string>
     <string name="cd_open_external_player">Open in external player</string>
     <string name="cd_stream_info">Stream info</string>
@@ -3235,7 +3235,7 @@
     <string name="livetv_guide_filter_empty_help">Change or clear Channel filters in the guide\'s ⚙ menu to show more channels.</string>
     <string name="livetv_guide_channel_name_schedule">From channel name</string>
     <string name="livetv_guide_channel_name_estimated">From channel name · estimated end</string>
-    <string name="iptv_recording_optimization">Recording optimization</string>
+    <string name="iptv_recording_optimization">Recording Optimization</string>
     <string name="iptv_recording_optimization_off">Off</string>
     <string name="iptv_recording_optimization_note">Compress new finished recordings on this device or USB to HEVC. This choice stays on this device. Some picture detail may be lost. Runs while the app is open and playback is stopped. The screen stays awake during conversion. Requires a supported hardware encoder and temporary free space. The original is kept if conversion is unsupported or does not save space. Shared-folder recordings stay in their original format.</string>
     <string name="iptv_recording_optimization_cancel">Cancel HEVC conversion</string>

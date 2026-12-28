@@ -85,7 +85,7 @@
     
 <string name="button_mapper_delete_confirm_title">Delete Button Mapping?</string>
     
-<string name="button_mapper_global_status_active">Works everywhere (Accessibility on)</string>
+<string name="button_mapper_global_status_active">Works Everywhere (Accessibility On)</string>
     
 <string name="button_mapper_global_status_inactive">Works inside Nuvio only</string>
     

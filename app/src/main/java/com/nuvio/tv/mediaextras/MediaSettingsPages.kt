@@ -17,6 +17,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
+import com.nuvio.tv.ui.screens.settings.settingsScrollArrows
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -25,8 +26,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 @Composable
 fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) {
+    val scroll = rememberScrollState()
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(scroll).verticalScroll(scroll),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(

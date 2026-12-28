@@ -85,10 +85,12 @@ internal fun ButtonMapperSettingsContent(
         }
     }
 
+    val scroll = rememberScrollState()
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
+            .settingsScrollArrows(scroll)
+            .verticalScroll(scroll),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(

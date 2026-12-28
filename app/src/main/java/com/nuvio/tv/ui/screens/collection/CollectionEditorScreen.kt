@@ -65,6 +65,7 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
@@ -198,7 +199,7 @@ fun CollectionEditorScreen(
         onMoveBy = viewModel::moveFolderDuringDrag,
         onConfirmMove = { viewModel.confirmFolderMove() },
         onCancelMove = viewModel::cancelFolderMove,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.settingsArrowRoom(foldersScrollState).fillMaxSize(),
         scrollState = foldersScrollState,
         ensureComposedKey = ensureComposedFolderId,
         rowHeightCache = folderRowHeightCache,

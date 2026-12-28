@@ -137,7 +137,7 @@ internal fun DiscoverSettingsContent(
     }
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(listState),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item(key = "header") {

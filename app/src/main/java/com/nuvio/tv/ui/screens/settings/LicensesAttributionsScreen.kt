@@ -175,7 +175,7 @@ private fun LicensesAttributionsDetailsPanel(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(scrollState),
+                    .settingsArrowRoom(scrollState).verticalScroll(scrollState),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
                 AttributionSection(

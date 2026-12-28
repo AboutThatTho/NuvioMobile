@@ -185,7 +185,7 @@ internal fun SharingSettingsContent(
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(title = title, subtitle = stringResource(if (view == SharingView.MAIN) R.string.sharing_page_subtitle else R.string.sharing_copy_subtitle))
         val listState = rememberSettingsSearchListState()
-        LazyColumn(Modifier.weight(1f), state = listState, contentPadding = PaddingValues(bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+        SettingsGroupCard(Modifier.weight(1f)) { LazyColumn(Modifier.settingsScrollArrows(listState), state = listState, contentPadding = PaddingValues(bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             message?.let { m -> item(key = "message") {
                 SettingsActionRow(context.getString(SharingMessages.of(m)), context.getString(R.string.sharing_dismiss), onClick = vm::clearMessage)
             } }
@@ -378,7 +378,7 @@ internal fun SharingSettingsContent(
                     }
                 }
             }
-        }
+        } }
     }
 
     // ---------------------------------------------------------------- one setting's choices

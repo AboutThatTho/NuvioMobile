@@ -248,6 +248,7 @@ internal fun LiveTvSettingsContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
+                .settingsScrollArrows(listState)
                 .onPreviewKeyEvent { e ->
                     // Going up onto the first rows of a section: bring its heading into view too
                     // (it was left cut off at the top, as if behind the tabs).

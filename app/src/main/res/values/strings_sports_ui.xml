@@ -593,7 +593,7 @@
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV runs behind the live game. Scores, game clocks, results and scoring alerts wait this long so they don't show before you see it"</string>
     <string name="sportsui_settings_reminders">"Reminders"</string>
     <string name="sportsui_settings_how_early">"How Early"</string>
-    <string name="sportsui_settings_when_the_reminder_comes_up">"When the reminder comes up"</string>
+    <string name="sportsui_settings_when_the_reminder_comes_up">"When the Reminder Comes Up"</string>
     <string name="sportsui_settings_find_channels_again">"Find Channels Again"</string>
     <string name="sportsui_settings_looks_through_your_channels_and_guide_for_today">"Looks through your channels and guide for today's games now"</string>
     <string name="sportsui_settings_channels_from">"Channels From"</string>

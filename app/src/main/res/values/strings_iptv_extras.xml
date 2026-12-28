@@ -513,7 +513,7 @@
     <string name="iptv_sports_show_condensed">Show Condensed Games</string>
     <string name="iptv_sports_show_condensed_hint">A finished game\'s page lists condensed games: the whole game cut down to the action</string>
     <string name="iptv_sports_data_credit">Scores, schedules, team logos and colors come from ESPN\'s free public feed. Some event dates come from sporting-events.org, and the wrestling schedule and logos from TheSportsDB. Darts, snooker, rugby and other sports they don\'t cover are found in your own TV guide.</string>
-    <string name="iptv_sports_your_region_dialog">Your region</string>
+    <string name="iptv_sports_your_region_dialog">Your Region</string>
     <string name="iptv_sports_region_same_tv">Same as this device (%1$s)</string>
     <string name="iptv_sports_forget_fixes_confirm">Forget your channel fixes?</string>
     <string name="iptv_sports_forget_fixes_confirm_hint">Sports goes back to finding channels by itself. Your teams and settings stay.</string>

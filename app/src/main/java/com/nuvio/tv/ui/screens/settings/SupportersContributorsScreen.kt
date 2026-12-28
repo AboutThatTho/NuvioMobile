@@ -384,7 +384,7 @@ private fun SupportersTabContent(
 
                 LazyColumn(
                     state = supportersListState,
-                    modifier = Modifier
+                    modifier = Modifier.settingsArrowRoom(supportersListState)
                         .fillMaxSize()
                         .padding(14.dp)
                         .focusRestorer(firstRequester),
@@ -455,7 +455,7 @@ private fun SponsorsTabContent(
 
                 LazyColumn(
                     state = sponsorsListState,
-                    modifier = Modifier
+                    modifier = Modifier.settingsArrowRoom(sponsorsListState)
                         .fillMaxSize()
                         .padding(14.dp)
                         .focusRestorer(firstRequester),
@@ -526,7 +526,7 @@ private fun ContributorsTabContent(
 
                 LazyColumn(
                     state = contributorsListState,
-                    modifier = Modifier
+                    modifier = Modifier.settingsArrowRoom(contributorsListState)
                         .fillMaxSize()
                         .padding(14.dp)
                         .focusRestorer(firstRequester),

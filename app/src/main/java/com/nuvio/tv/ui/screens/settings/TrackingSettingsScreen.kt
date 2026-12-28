@@ -596,7 +596,7 @@ internal fun TrackingSettingsOverview(
         Box(modifier = Modifier.weight(1f)) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier
+                modifier = Modifier.settingsArrowRoom(listState)
                     .fillMaxSize()
                     .testTag(TrackingSettingsTestTags.OVERVIEW_LIST),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),

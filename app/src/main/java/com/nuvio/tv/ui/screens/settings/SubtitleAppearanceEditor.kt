@@ -125,7 +125,7 @@ private fun SubtitleAppearanceControls(
 
     Box(modifier = modifier) {
         LazyColumn(
-            state = listState,
+            state = listState, modifier = Modifier.settingsArrowRoom(listState),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)
         ) {

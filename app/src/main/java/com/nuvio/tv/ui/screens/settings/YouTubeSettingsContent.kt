@@ -95,7 +95,7 @@ internal fun YouTubeSettingsContent(
     val scrollState = rememberScrollState()
     val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(scrollState).verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(

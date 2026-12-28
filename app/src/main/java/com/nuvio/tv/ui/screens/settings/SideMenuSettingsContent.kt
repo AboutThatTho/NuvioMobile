@@ -195,7 +195,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 state = list,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.settingsArrowRoom(list).fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
@@ -399,7 +399,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 state = list,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.settingsArrowRoom(list).fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {

@@ -106,8 +106,7 @@ fun LayoutSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            // A phone shows one title: the name the page has in the list, beside the back arrow
-            title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
+            title = stringResource(R.string.settings_layout), // The name it has in the list, as every section
             subtitle = stringResource(
                 if (essentialMode) R.string.layout_selection_subtitle else R.string.layout_subtitle
             )
@@ -123,7 +122,7 @@ fun LayoutSettingsContent(
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
                         contentPadding = PaddingValues(bottom = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {

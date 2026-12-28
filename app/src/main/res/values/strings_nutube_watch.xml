@@ -23,7 +23,7 @@
     <string name="nutube_sb_highlight_title">Offer to jump to the highlight</string>
     <string name="nutube_sb_highlight_sub">When viewers have marked the best part of a video, the first seconds show a card that jumps to it</string>
     <!-- Are you still watching? -->
-    <string name="nutube_still_watching_setting">Ask if you\'re still watching</string>
+    <string name="nutube_still_watching_setting">Ask If You\'re Still Watching</string>
     <string name="nutube_still_watching_setting_sub">Before autoplay starts another video, when no button has been pressed for this long</string>
     <string name="nutube_still_watching_never">Off</string>
     <plurals name="nutube_still_watching_after">

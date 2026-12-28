@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Set up for this device</string>
+    <string name="tv_setup_title">Set Up for This Device</string>
     <string name="best_match_title">Best Match</string>
     <string name="best_match_sub">Searches for sources as soon as a title\'s page opens and picks the best one for this device, so it is ready when you press Play. The pick shows under the title and as Play Best at the top of the source list. Turn this off if an addon adds or grabs content when it is searched.</string>
     <string name="load_before_play_title">Load Before Play</string>

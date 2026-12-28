@@ -46,12 +46,12 @@
     <string name="music_account_qr">QR code to sign in</string>
     <string name="music_settings_screen_title">Music Settings</string>
     <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
-    <string name="music_settings_audio_quality">Audio quality</string>
+    <string name="music_settings_audio_quality">Audio Quality</string>
     <string name="music_settings_autoplay">Autoplay</string>
     <string name="music_settings_keep_playing">Keep music playing</string>
-    <string name="music_settings_track_transition">Track transition</string>
-    <string name="music_settings_skip_silence">Skip silence</string>
-    <string name="music_settings_playback_speed">Playback speed</string>
+    <string name="music_settings_track_transition">Track Transition</string>
+    <string name="music_settings_skip_silence">Skip Silence</string>
+    <string name="music_settings_playback_speed">Playback Speed</string>
     <string name="music_settings_equalizer">Equalizer</string>
     <string name="music_settings_download_quality">Download quality</string>
     <string name="music_settings_wifi_only">Wi-Fi only</string>

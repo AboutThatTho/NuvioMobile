@@ -53,7 +53,7 @@ internal fun PlaybackWebhookSettings(focus: FocusRequester) {
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
             val state = rememberLazyListState()
             Box(Modifier.fillMaxSize()) {
-                LazyColumn(state = state, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumn(state = state, modifier = Modifier.settingsArrowRoom(state), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     item {
                         SettingsActionRow(
                             title = stringResource(R.string.webhook_url),

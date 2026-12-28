@@ -76,7 +76,7 @@ fun AnimeSkipSettingsContent(
             Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = animeSkipListState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.settingsArrowRoom(animeSkipListState).fillMaxSize(),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {

@@ -76,7 +76,7 @@ class PlayerNuTubeActionsTest {
     private fun press(key: Key, times: Int = 1) = repeat(times) { compose.onRoot().performKeyInput { pressKey(key) }; compose.waitForIdle() }
 
     private val always = listOf(
-        "Channel", "Like", "Dislike", "Comments", "Subscribed", "Playback speed", "Play Audio in Background", "Picture-in-Picture"
+        "Channel", "Like", "Dislike", "Comments", "Subscribed", "Playback Speed", "Play Audio in Background", "Picture-in-Picture"
     )
 
     @Test fun `a single video has no previous and next, and the rest is behind More Actions`() {

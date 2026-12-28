@@ -6,13 +6,13 @@
     <string name="mui_guide_replay_unavailable">This channel can’t replay that</string>
     <string name="mui_shorter_recording">Shorter recording</string>
     <string name="mui_longer_recording">Longer recording</string>
-    <string name="iptv_settings_modern_size">Interface size</string>
+    <string name="iptv_settings_modern_size">Interface Size</string>
     <string name="iptv_settings_modern_size_summary">Makes everything in the redesigned Live TV and Sports bigger or smaller together, for any screen or eyesight. Nothing is cut off.</string>
     <string name="iptv_settings_modern_size_compact">Compact</string>
     <string name="iptv_settings_modern_size_default">Default</string>
     <string name="iptv_settings_modern_size_large">Large</string>
     <string name="iptv_settings_modern_size_xlarge">Extra large</string>
-    <string name="iptv_settings_auto_clean_channel_names">Automatic channel name cleanup</string>
+    <string name="iptv_settings_auto_clean_channel_names">Automatic Channel Name Cleanup</string>
     <string name="iptv_settings_auto_clean_channel_names_summary">Removes country tags like NL, US or UK at the start or end of each channel name (NL: Ziggo Sport, ESPN (US)). Real names such as US Open are left alone. Names you renamed yourself are never changed.</string>
     <string name="mui_move_over_a_show_to_see_it_here">Move over a show to see it here</string>
     <string name="mui_watch">Watch</string>

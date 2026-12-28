@@ -112,6 +112,21 @@ fun Modifier.scrollArrowRoom(state: LazyListState, clear: Dp): Modifier = edgeFa
     clear = clear
 )
 
+/** [scrollArrowRoom] for a list that goes down, with its arrows at the top and bottom. */
+fun Modifier.scrollArrowRoomDown(state: LazyListState, clear: Dp): Modifier = edgeFade(
+    clear + ARROW_FADE, clear + ARROW_FADE, vertical = true,
+    before = state::distanceToStart,
+    after = state::distanceToEnd,
+    clear = clear
+)
+
+fun Modifier.scrollArrowRoomDown(state: ScrollState, clear: Dp): Modifier = edgeFade(
+    clear + ARROW_FADE, clear + ARROW_FADE, vertical = true,
+    before = { state.value.toFloat() },
+    after = { (state.maxValue - state.value).toFloat() },
+    clear = clear
+)
+
 /** The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest. */
 internal fun LazyListState.clearOfFades(fade: Int): List<Int> {
     val info = layoutInfo

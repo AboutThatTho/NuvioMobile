@@ -78,7 +78,7 @@
     <string name="usenet_fetch_unlimited">Unlimited</string>
     <string name="usenet_indexer_results_auto">Auto (%1$d)</string>
     <string name="usenet_no_limit">No limit</string>
-    <string name="usenet_exclude_low_quality">Exclude CAM, telesync and screener releases</string>
+    <string name="usenet_exclude_low_quality">Exclude CAM, Telesync and Screener Releases</string>
     <string name="usenet_exclude_full_disc">Exclude Full Blu-ray and DVD Discs</string>
     <string name="usenet_exclude_full_disc_description">Hide whole disc releases. A Blu-ray disc plays from its feature clip; a DVD disc does not play. Remuxes of a disc always show.</string>
     <string name="usenet_provider_host">Server host (for example news.example.com)</string>
@@ -192,7 +192,7 @@
     <string name="usenet_indexer_tv_categories">TV categories</string>
     <string name="usenet_indexer_categories_hint">Newznab category numbers, separated by commas. Leave blank to search %1$s for movies and %2$s for TV. Add an indexer’s own categories when it files some releases outside them.</string>
     <string name="usenet_indexer_categories_invalid">Use category numbers separated by commas, such as 2000,2100.</string>
-    <string name="usenet_indexer_timeout">Request timeout</string>
+    <string name="usenet_indexer_timeout">Request Timeout</string>
     <string name="usenet_indexer_timeout_description">How long each request to this indexer may take before it counts as failed.</string>
     <string name="usenet_indexer_timeout_default">Default (%1$d s)</string>
     <string name="usenet_seconds">%1$d s</string>
@@ -262,7 +262,7 @@
     <string name="usenet_stats_sessions_failed">%1$d (%2$d failed to open)</string>
     <string name="usenet_filters">Filters</string>
     <string name="usenet_filters_hint">Choose which releases to keep, hide or prefer.</string>
-    <string name="usenet_sort_priority">Sort priority</string>
+    <string name="usenet_sort_priority">Sort Priority</string>
     <string name="usenet_sort_priority_hint">Choose what to compare first when ordering releases.</string>
     <string name="usenet_filter_required">Required</string>
     <string name="usenet_filter_required_hint">Keep releases matching any selected value.</string>
@@ -285,7 +285,7 @@
     <string name="usenet_filter_source">Source</string>
     <string name="usenet_filter_limits">Release limits</string>
     <string name="usenet_filter_configured">%1$d/4 lists set</string>
-    <string name="usenet_sort_criteria">Select criteria</string>
+    <string name="usenet_sort_criteria">Select Criteria</string>
     <string name="usenet_sort_criteria_hint">The first criterion wins. Each next criterion breaks ties. Choose preferred values in Filters to add a category here.</string>
     <string name="usenet_sort_ties">Sort remaining ties</string>
     <string name="usenet_sort_oldest">Oldest first</string>

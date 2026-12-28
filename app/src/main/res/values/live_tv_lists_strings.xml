@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_list_channels_title">List channels</string>
+    <string name="live_tv_list_channels_title">List Channels</string>
     <string name="live_tv_list_channels_description">A list channel plays the titles of the lists you tick, one after another, like live TV. Shows play their next episode.</string>
     <string name="live_tv_list_channel_new">New List Channel</string>
     <string name="live_tv_list_channel_edit">Edit list channel</string>
