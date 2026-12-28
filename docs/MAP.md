@@ -1904,7 +1904,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
 - `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
-- `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
+- `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), musicSongRow(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), +5
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
 - `MusicEmbyScreen.kt`: MusicEmbyScreen()

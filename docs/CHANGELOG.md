@@ -17,6 +17,10 @@ Everything since 1.3.0-beta.3.
 - nuTube: a live video paused for longer than YouTube keeps it goes on from now, without an error.
 - nuTube on a TV: Picture-in-Picture shrinks the video without stopping or loading it again, and Full Screen brings it straight back. Live videos too.
 - nuTube: Play Audio in Background no longer goes silent for a moment. The video keeps sounding until the background sound takes over, also when you press Back with Keep Videos Playing When You Back Out on (Settings › Music).
+- Liked Songs and playlists on an upright phone: the songs start further left, without numbers, so more of their names fits.
+- Liked Songs and History on an upright phone: where songs are from is now one Sources button, and the sort shows only in its menu, with a check mark.
+- Music on a phone: "This TV" now says "This Device", and songs no longer carry a TV tag.
+- Music: the glow behind a cover is no longer cut off at the top.
 
 ## 1.3.0-beta.3
 
