@@ -437,6 +437,17 @@ internal fun PlayerRuntimeController.updateMpvAvailableTracks() {
     }
 }
 
+internal fun formatMpvAudioCodec(codec: String?, codecProfile: String?): String? {
+    val rawCodec = codec?.trim()?.takeIf { it.isNotBlank() } ?: return null
+    val profileLower = codecProfile?.trim()?.lowercase().orEmpty()
+    val hasAtmos = profileLower.contains("atmos")
+    return when (rawCodec.lowercase()) {
+        "eac3" -> if (hasAtmos) "E-AC-3 · Dolby Atmos" else rawCodec
+        "truehd" -> if (hasAtmos) "TrueHD · Dolby Atmos" else rawCodec
+        else -> rawCodec
+    }
+}
+
 private fun PlayerRuntimeController.applyMpvTrackSnapshot(snapshot: MpvTrackSnapshot) {
     val switchPending = pendingEngineSwitchTrackPreference
         ?.takeIf { it.streamUrl == currentStreamUrl && it.sourceEngine == InternalPlayerEngine.EXOPLAYER }
@@ -450,8 +461,9 @@ private fun PlayerRuntimeController.applyMpvTrackSnapshot(snapshot: MpvTrackSnap
 
     val audioTracks = snapshot.audioTracks
         .mapIndexed { index, track ->
+            val displayCodec = formatMpvAudioCodec(track.codec, track.codecProfile)
             val codecSuffix = buildList {
-                track.codec?.takeIf { it.isNotBlank() }?.let { add(it) }
+                displayCodec?.takeIf { it.isNotBlank() }?.let { add(it) }
                 track.channelCount?.takeIf { it > 0 }?.let { add("${it}ch") }
             }.joinToString(" ")
             val displayName = if (codecSuffix.isBlank()) {
@@ -464,7 +476,7 @@ private fun PlayerRuntimeController.applyMpvTrackSnapshot(snapshot: MpvTrackSnap
                 name = displayName,
                 language = track.language,
                 trackId = track.id.toString(),
-                codec = track.codec,
+                codec = displayCodec,
                 channelCount = track.channelCount,
                 isSelected = track.isSelected
             )
