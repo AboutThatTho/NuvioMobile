@@ -1606,6 +1606,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `OneRateButtonTest.kt`: OneRateButtonTest
 - `PlaybackOrderButtonTest.kt`: PlaybackOrderButtonTest
+- `SearchBeforePlayTest.kt`: SearchBeforePlayTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
 
