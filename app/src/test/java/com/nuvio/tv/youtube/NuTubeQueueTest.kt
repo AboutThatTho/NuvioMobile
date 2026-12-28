@@ -7,7 +7,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = android.app.Application::class)
 class NuTubeQueueTest {
     private fun video(id: String, live: Boolean = false, short: Boolean = false) = YtItem(
         kind = YtKind.VIDEO, videoId = id, title = id, author = null, thumbnail = null, badge = null, isLive = live, isShorts = short,

@@ -240,7 +240,7 @@ internal fun TrackInfo.subtitleFormatBadge(): String? =
 internal fun Subtitle.subtitleFormatBadge(): String? =
     if (PlayerSubtitleUtils.mimeTypeFromUrl(url) == androidx.media3.common.MimeTypes.TEXT_SSA) "ASS" else null
 
-private fun addonSubtitleOptionId(subtitle: Subtitle): String {
+internal fun addonSubtitleOptionId(subtitle: Subtitle): String {
     return "addon:${subtitle.addonName}:${subtitle.id}:${subtitle.url}"
 }
 

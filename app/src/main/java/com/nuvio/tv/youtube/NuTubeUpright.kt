@@ -34,6 +34,7 @@ import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
+import com.nuvio.tv.mobile.VideoToTvHint
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
@@ -104,6 +105,7 @@ fun NuTubeUprightFrame(enabled: Boolean, upright: Boolean, details: @Composable 
         content()
         return
     }
+    if (!upright) Box(Modifier.fillMaxSize()) { VideoToTvHint() }
     Column(
         Modifier.fillMaxSize()
             .then(if (upright) Modifier.background(NuvioTheme.colors.Background).nuTubePageUnder() else Modifier)

@@ -268,7 +268,7 @@ private fun shareVideo(context: Context, info: YtVideoInfo) {
 }
 
 @Composable
-private fun SubscribeButton(subscribed: Boolean, onClick: () -> Unit) {
+internal fun SubscribeButton(subscribed: Boolean, onClick: () -> Unit) {
     val colors = NuvioTheme.colors
     Text(
         stringResource(if (subscribed) R.string.nutube_channel_subscribed else R.string.nutube_channel_subscribe),
@@ -284,7 +284,7 @@ private fun SubscribeButton(subscribed: Boolean, onClick: () -> Unit) {
 
 /** One of the video's buttons: only its icon, in room enough for a finger. */
 @Composable
-private fun IconAction(icon: ImageVector, label: String, onClick: () -> Unit, on: Boolean = false) {
+internal fun IconAction(icon: ImageVector, label: String, onClick: () -> Unit, on: Boolean = false) {
     Box(Modifier.size(width = ACTION_WIDTH, height = NuvioTheme.spacing.xxxl).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), Alignment.Center) {
         Icon(icon, contentDescription = label, tint = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.xl))
     }
@@ -316,6 +316,21 @@ private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx
         }
     }
 }
+
+/** A chapter on a line of its own; [on]: the one that plays. */
+@Composable
+internal fun ChapterLine(title: String, startMs: Long, picture: String?, on: Boolean, modifier: Modifier, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).then(modifier).padding(vertical = NuvioTheme.spacing.sm),
+    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically,
+) {
+    Picture(picture, formatChapterTime(startMs), Modifier.weight(CHAPTER_PICTURE))
+    Text(
+        title, Modifier.weight(1f - CHAPTER_PICTURE), style = MaterialTheme.typography.bodyMedium, fontWeight = if (on) FontWeight.Bold else null,
+        color = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+    )
+}
+
+private const val CHAPTER_PICTURE = 0.36f
 
 /** A 16:9 picture with the length or start time on its corner. */
 @Composable

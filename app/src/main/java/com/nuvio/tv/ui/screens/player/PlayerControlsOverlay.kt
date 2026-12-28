@@ -590,6 +590,8 @@ internal fun PlayerControlsOverlay(
                         )
                     }
 
+                    if (!partyActive) MoveVideoButton(progressUpTarget, onButtonsDown, onResetHideTimer)
+
                     val moreDialogRtl = isRtlLayout()
                     AnimatedVisibility(
                         visible = uiState.showMoreDialog,

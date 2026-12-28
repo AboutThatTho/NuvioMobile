@@ -19,4 +19,8 @@
     <string name="tv_link_forward">快进</string>
     <string name="tv_link_found_title">%1$s 就在附近</string>
     <string name="tv_link_found_text">可以从这里在它上面播放，也可以把这部手机当作遥控器。</string>
+    <string name="tv_link_remote">遥控器</string>
+    <string name="tv_link_add_songs">添加歌曲</string>
+    <string name="tv_link_watch_on_phone">在手机上观看</string>
+    <string name="tv_link_open_on_phone">请在手机上打开 Nuvio，然后重试。</string>
 </resources>

@@ -19,4 +19,8 @@
     <string name="tv_link_forward">Avanti veloce</string>
     <string name="tv_link_found_title">%1$s è nelle vicinanze</string>
     <string name="tv_link_found_text">Riproduci lì da qui, o usa questo telefono come telecomando.</string>
+    <string name="tv_link_remote">Telecomando</string>
+    <string name="tv_link_add_songs">Aggiungi brani</string>
+    <string name="tv_link_watch_on_phone">Guarda sul telefono</string>
+    <string name="tv_link_open_on_phone">Apri Nuvio sul telefono, poi riprova.</string>
 </resources>

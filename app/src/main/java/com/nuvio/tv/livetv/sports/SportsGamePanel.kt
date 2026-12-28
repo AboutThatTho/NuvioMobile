@@ -10,6 +10,7 @@ import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,12 +79,75 @@ internal object GamePanelTab {
  * One tab: [content] is shown whole, [rows] (long lists) a screenful at a time, so only the rows on
  * screen are built.
  */
-private class PanelTab(
+internal class PanelTab(
     val key: String,
     val label: String,
     val rows: (LazyListScope.() -> Unit)? = null,
     val content: @Composable () -> Unit = {}
 )
+
+/** What is known about a game under way. [held]: the details that Score Delay still holds back, for the names of their tabs. */
+internal class GameDetails(val extras: GameExtras? = null, val held: GameExtras? = null, val plays: List<ScoringPlay> = emptyList())
+
+/**
+ * [game]'s details, asked again every 30 seconds while they show (the summary is shared with the game page's, see
+ * SportsRepository.summaryFor). With Score Delay on, they are held back until they're as old as the delay: the tabs show
+ * straight away with "catching up" in them, and it looks again as soon as they're due.
+ */
+@Composable
+internal fun rememberGameDetails(
+    game: SportsEvent, load: suspend (SportsEvent) -> SportsRepository.HeldExtras?, loadPlays: suspend (SportsEvent) -> List<ScoringPlay>
+): GameDetails {
+    val latest = rememberUpdatedState(game)
+    var details by remember(game.id) { mutableStateOf(GameDetails()) }
+    LaunchedEffect(game.id) {
+        while (true) {
+            var next = 30_000L
+            runCatching { load(latest.value) }.getOrNull()?.let { h ->
+                details = GameDetails(h.shown ?: details.extras, if (h.shown == null && details.extras == null) h.waiting else null, details.plays)
+                if (h.shown == null && h.readyInMs > 0) next = (h.readyInMs + 1_000L).coerceIn(2_000L, 30_000L)
+            }
+            runCatching { loadPlays(latest.value) }.getOrNull()?.let { details = GameDetails(details.extras, details.held, it) }
+            if (latest.value.state != GameState.LIVE) break
+            delay(next)
+        }
+    }
+    return details
+}
+
+/** The tabs about [game], over the video and on a phone beside the TV. [live]: its league's table with the games under way counted in. */
+@Composable
+internal fun gamePanelTabs(game: SportsEvent, details: GameDetails, settings: SportsSettings, live: LiveTable?): List<PanelTab> {
+    // Held back by Score Delay: the tabs this game will have, each saying it's catching up.
+    val catchingUp = details.extras == null && details.held != null
+    val extrasTabs = gameExtrasTabs(game, details.extras ?: details.held, settings, inPanel = true)
+    return buildList {
+        if (!settings.hideScores && live != null) add(PanelTab(GamePanelTab.TABLE, sportsText(R.string.sportsui_live_table)) { LiveTableView(live, game.leagueId) })
+        val moments = details.extras?.moments.orEmpty()
+        val incidents = details.extras?.incidents.orEmpty()
+        if (!settings.hideScores && (moments.isNotEmpty() || incidents.isNotEmpty() || details.plays.isNotEmpty()))
+            add(PanelTab(GamePanelTab.EVENTS, sportsText(R.string.sportsui_events), rows = { eventRows(moments, incidents, details.plays, game.home?.team, game.away?.team) }))
+        extrasTabs.forEach { (label, panel) ->
+            // The live table already is the table; Events has its own tab here.
+            if (panel.key == "table" && live != null || panel.key == "events") return@forEach
+            add(PanelTab(panel.key, label) { if (catchingUp) CatchingUp() else panel.content() })
+        }
+    }
+}
+
+/** What is under the tabs: [tab], or a line for a game that has none (yet). */
+@Composable
+internal fun GameTabBody(tab: PanelTab?, loading: Boolean, list: LazyListState = rememberLazyListState(), padding: PaddingValues = PaddingValues(4.dp)) {
+    val rows = tab?.rows
+    LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = padding) {
+        when {
+            rows != null -> rows()
+            tab != null -> item(key = "tab:" + tab.key) { Column(Modifier.fillMaxWidth()) { tab.content() } }
+            loading -> item(key = "loading") { LiveText(stringResource(R.string.iptv_sports_loading_game_details), color = SportsLook.Dim, size = 13.sp) }
+            else -> item(key = "nothing") { LiveText(stringResource(R.string.iptv_sports_nothing_more_game), color = SportsLook.Dim, size = 13.sp) }
+        }
+    }
+}
 
 @Composable
 internal fun LiveGamePanel(
@@ -101,28 +165,7 @@ internal fun LiveGamePanel(
     val context = androidx.compose.ui.platform.LocalContext.current
     val league = SportsCatalog.league(game.leagueId)
     val sport = league?.sport
-    val latest = rememberUpdatedState(game)
-
-    // The game's details, asked again every 30 seconds while the panel is open (the summary is
-    // shared with the game page's, see SportsRepository.summaryFor). With Score Delay on, the
-    // details are held back until they're as old as the delay: the tabs show straight away with
-    // "catching up" in them ([held]), and the panel looks again as soon as they're due.
-    var extras by remember(game.id) { mutableStateOf<GameExtras?>(null) }
-    var held by remember(game.id) { mutableStateOf<GameExtras?>(null) }
-    var plays by remember(game.id) { mutableStateOf<List<ScoringPlay>>(emptyList()) }
-    LaunchedEffect(game.id) {
-        while (true) {
-            var next = 30_000L
-            runCatching { vm.heldExtras(latest.value) }.getOrNull()?.let { h ->
-                h.shown?.let { extras = it }
-                held = if (h.shown == null && extras == null) h.waiting else null
-                if (h.shown == null && h.readyInMs > 0) next = (h.readyInMs + 1_000L).coerceIn(2_000L, 30_000L)
-            }
-            runCatching { vm.scoringPlays(latest.value) }.getOrNull()?.let { plays = it }
-            if (latest.value.state != GameState.LIVE) break
-            delay(next)
-        }
-    }
+    val details = rememberGameDetails(game, vm::heldExtras, vm::scoringPlays)
 
     // The league table: asked again when a game of the league finishes (so the result is in the
     // table and not only in the live part), and when the copy we have is over ten minutes old.
@@ -140,23 +183,7 @@ internal fun LiveGamePanel(
         table?.takeIf { SportsLiveTable.supports(sport, it.kind) }?.let { SportsLiveTable.build(it, events, game, context) }
     }
 
-    val home = game.home?.team
-    val away = game.away?.team
-    // Held back by Score Delay: the tabs this game will have, each saying it's catching up.
-    val catchingUp = extras == null && held != null
-    val extrasTabs = gameExtrasTabs(game, extras ?: held, settings, inPanel = true)
-    val tabs = buildList {
-        if (!settings.hideScores && live != null) add(PanelTab(GamePanelTab.TABLE, sportsText(R.string.sportsui_live_table)) { LiveTableView(live, game.leagueId) })
-        val moments = extras?.moments.orEmpty()
-        val incidents = extras?.incidents.orEmpty()
-        if (!settings.hideScores && (moments.isNotEmpty() || incidents.isNotEmpty() || plays.isNotEmpty()))
-            add(PanelTab(GamePanelTab.EVENTS, sportsText(R.string.sportsui_events), rows = { eventRows(moments, incidents, plays, home, away) }))
-        extrasTabs.forEach { (label, panel) ->
-            // The live table already is the table; Events has its own tab here.
-            if (panel.key == "table" && live != null || panel.key == "events") return@forEach
-            add(PanelTab(panel.key, label) { if (catchingUp) CatchingUp() else panel.content() })
-        }
-    }
+    val tabs = gamePanelTabs(game, details, settings, live)
 
     var tabIndex by remember(game.id) { mutableIntStateOf(0) }
     LaunchedEffect(tabs.size) {
@@ -220,15 +247,7 @@ internal fun LiveGamePanel(
                     tabLabels = tabs.map { it.label }, tabIndex = tabIndex, zone = zone, keys = Modifier.mobileTapWithin().then(keys),
                     channelName = channelName, onTab = { zone = 0; moveTab(it - tabIndex) }, onFullPage = onOpenGamePage,
                     body = {
-                        val rows = shown?.rows
-                        LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(4.dp)) {
-                            when {
-                                rows != null -> rows()
-                                shown != null -> item(key = "tab:" + shown.key) { Column(Modifier.fillMaxWidth()) { shown.content() } }
-                                extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText(stringResource(R.string.iptv_sports_loading_game_details), color = SportsLook.Dim, size = 13.sp) }
-                                else -> item(key = "nothing") { LiveText(stringResource(R.string.iptv_sports_nothing_more_game), color = SportsLook.Dim, size = 13.sp) }
-                            }
-                        }
+                        GameTabBody(shown, loading = details.extras == null, list)
                     }
                 )
             }

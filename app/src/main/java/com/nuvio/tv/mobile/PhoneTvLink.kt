@@ -231,6 +231,9 @@ internal object PhoneTvLink {
 
     private fun rememberOn(tv: String) = prefs.edit().putString("on_tv", tv).putLong("on_tv_at", System.currentTimeMillis()).apply()
 
+    /** Whether [key] is this phone's. */
+    fun isMe(key: String): Boolean = client?.phone == key
+
     /** True when the TV was asked to play [what]. */
     fun play(what: PlayOnTvRequest): Boolean = send(PhoneSays.Play(what))
 

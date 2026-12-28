@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -102,57 +103,65 @@ internal fun sheetLines(comments: List<YtComment>, threads: Map<String, YtThread
 internal fun BoxScope.NuTubeCommentsSheet(viewModel: YouTubePlayerViewModel, state: YtPlayerState, onClose: () -> Unit, onSeekTo: (Long) -> Unit) {
     // Opened before the video's details were in: its comments follow them.
     LaunchedEffect(state.info?.videoId) { if (state.info != null) viewModel.loadComments() }
-    var answering by remember { mutableStateOf<YtComment?>(null) }
-    var menuFor by remember { mutableStateOf<YtComment?>(null) }
-
     NuTubeRisingSheet(onClose) {
         val shut = close
         SheetHeader(state, viewModel::loadComments, shut, handle)
-        Box(Modifier.weight(1f).fillMaxWidth().then(pullsSheet)) {
-            val list = rememberLazyListState()
-            val lines = remember(state.comments, state.threads) { sheetLines(state.comments, state.threads) }
-            val more by rememberUpdatedState(state.canLoadMoreComments)
-            LaunchedEffect(list, lines.size) {
-                snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= lines.size - NEAR_END }
-                    .collect { near -> if (near && more) viewModel.loadMoreComments() }
-            }
-            LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)) {
-                items(lines, key = { it.key }, contentType = { it::class }) { line ->
-                    when (line) {
-                        is SheetLine.More -> MoreRepliesRow(line.loading) { viewModel.loadMoreOfThread(line.of) }
-                        is SheetLine.Comment -> {
-                            val comment = line.row.comment
-                            CommentItemRow(
-                                line.row, selected = false, onTime = { onSeekTo(it); shut() },
-                                taps = CommentTaps(
-                                    onLike = { viewModel.toggleCommentLike(comment) },
-                                    onDislike = { viewModel.toggleCommentDislike(comment) },
-                                    onReply = if (comment.id != null) ({ answering = comment }) else null,
-                                    onMenu = { menuFor = comment },
-                                    onThread = { viewModel.toggleThread(comment) }
-                                )
+        NuTubeCommentsBody(viewModel, state, onSeekTo = { onSeekTo(it); shut() }, pullsSheet)
+    }
+}
+
+/** The comments with their replies, and the box to write in under them. [onTop] goes above the first one and scrolls with them. */
+@Composable
+internal fun ColumnScope.NuTubeCommentsBody(
+    viewModel: YouTubePlayerViewModel, state: YtPlayerState, onSeekTo: (Long) -> Unit, listModifier: Modifier = Modifier, onTop: (@Composable () -> Unit)? = null
+) {
+    var answering by remember { mutableStateOf<YtComment?>(null) }
+    var menuFor by remember { mutableStateOf<YtComment?>(null) }
+    Box(Modifier.weight(1f).fillMaxWidth().then(listModifier)) {
+        val list = rememberLazyListState()
+        val lines = remember(state.comments, state.threads) { sheetLines(state.comments, state.threads) }
+        val more by rememberUpdatedState(state.canLoadMoreComments)
+        LaunchedEffect(list, lines.size) {
+            snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= lines.size - NEAR_END }
+                .collect { near -> if (near && more) viewModel.loadMoreComments() }
+        }
+        LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)) {
+            onTop?.let { item("top") { it() } }
+            items(lines, key = { it.key }, contentType = { it::class }) { line ->
+                when (line) {
+                    is SheetLine.More -> MoreRepliesRow(line.loading) { viewModel.loadMoreOfThread(line.of) }
+                    is SheetLine.Comment -> {
+                        val comment = line.row.comment
+                        CommentItemRow(
+                            line.row, selected = false, onTime = onSeekTo,
+                            taps = CommentTaps(
+                                onLike = { viewModel.toggleCommentLike(comment) },
+                                onDislike = { viewModel.toggleCommentDislike(comment) },
+                                onReply = if (comment.id != null) ({ answering = comment }) else null,
+                                onMenu = { menuFor = comment },
+                                onThread = { viewModel.toggleThread(comment) }
                             )
-                        }
+                        )
                     }
                 }
-                if (state.commentsLoading || state.loading) item("loading") {
-                    Box(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xl), Alignment.Center) { LoadingIndicator() }
-                }
             }
-            if (state.comments.isEmpty() && !state.commentsLoading && !state.loading && state.message == null) {
-                Text(stringResource(R.string.nutube_no_comments), Modifier.align(Alignment.Center), color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.bodyMedium)
+            if (state.commentsLoading || state.loading) item("loading") {
+                Box(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.xl), Alignment.Center) { LoadingIndicator() }
             }
         }
-        state.message?.let {
-            Text(
-                it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary,
-                modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.xs)
-            )
+        if (state.comments.isEmpty() && !state.commentsLoading && !state.loading && state.message == null) {
+            Text(stringResource(R.string.nutube_no_comments), Modifier.align(Alignment.Center), color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.bodyMedium)
         }
-        // With comments off there is nothing to write under.
-        if (state.info?.commentsKey != null) WriteBox(stringResource(R.string.nutube_comment_write), state.posting, answering, { answering = null }) { words, done ->
-            viewModel.postComment(words, answering, done)
-        }
+    }
+    state.message?.let {
+        Text(
+            it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary,
+            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.xs)
+        )
+    }
+    // With comments off there is nothing to write under.
+    if (state.info?.commentsKey != null) WriteBox(stringResource(R.string.nutube_comment_write), state.posting, answering, { answering = null }) { words, done ->
+        viewModel.postComment(words, answering, done)
     }
     menuFor?.let { comment ->
         val context = LocalContext.current
@@ -170,6 +179,11 @@ internal fun BoxScope.NuTubeCommentsSheet(viewModel: YouTubePlayerViewModel, sta
 @Composable
 private fun SheetHeader(state: YtPlayerState, onSort: (Boolean) -> Unit, onClose: () -> Unit, modifier: Modifier) = Column(modifier.fillMaxWidth()) {
     SheetTitle(stringResource(R.string.nutube_comments), state.info?.commentCount, onClose)
+    CommentsOrder(state, onSort)
+}
+
+@Composable
+internal fun CommentsOrder(state: YtPlayerState, onSort: (Boolean) -> Unit) {
     if (state.info?.newestCommentsKey != null) Box(Modifier.padding(horizontal = NuvioTheme.spacing.lg)) {
         CommentsSortBar(state.commentsSort, focused = false) { onSort(it == 1) }
     }

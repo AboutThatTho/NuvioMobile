@@ -508,6 +508,12 @@ fun SearchScreen(
             submitCurrentQuery(title)
         }
     }
+    // Typed on a connected phone.
+    DisposableEffect(Unit) {
+        val typing = { words: String -> viewModel.onEvent(SearchEvent.QueryChanged(words)) }
+        com.nuvio.tv.core.tvlink.TvLinkHost.typing = typing
+        onDispose { if (com.nuvio.tv.core.tvlink.TvLinkHost.typing === typing) com.nuvio.tv.core.tvlink.TvLinkHost.typing = null }
+    }
     val handleQueryChanged: (String, Boolean) -> Unit = { nextQuery, cleared ->
         // A real edit is user intent. An IME that re-commits the same text on dismiss is not.
         if (nextQuery != uiState.query) backToFieldLatched = false

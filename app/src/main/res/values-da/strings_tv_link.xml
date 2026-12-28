@@ -19,4 +19,8 @@
     <string name="tv_link_forward">Spol frem</string>
     <string name="tv_link_found_title">%1$s er i nærheden</string>
     <string name="tv_link_found_text">Afspil på det herfra, eller brug denne telefon som fjernbetjening.</string>
+    <string name="tv_link_remote">Fjernbetjening</string>
+    <string name="tv_link_add_songs">Tilføj sange</string>
+    <string name="tv_link_watch_on_phone">Se på telefonen</string>
+    <string name="tv_link_open_on_phone">Åbn Nuvio på din telefon, og prøv igen.</string>
 </resources>

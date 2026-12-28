@@ -19,4 +19,8 @@
     <string name="tv_link_forward">Spola framåt</string>
     <string name="tv_link_found_title">%1$s är i närheten</string>
     <string name="tv_link_found_text">Spela på den härifrån, eller använd den här telefonen som fjärrkontroll.</string>
+    <string name="tv_link_remote">Fjärrkontroll</string>
+    <string name="tv_link_add_songs">Lägg till låtar</string>
+    <string name="tv_link_watch_on_phone">Titta på mobilen</string>
+    <string name="tv_link_open_on_phone">Öppna Nuvio på mobilen och försök igen.</string>
 </resources>

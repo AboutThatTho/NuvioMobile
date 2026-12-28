@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.music.bitchord.data.model.Song
@@ -22,6 +23,7 @@ import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.RadioTab
 import com.nuvio.tv.radio.prepareRadio
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.MenuPage
 import com.nuvio.tv.youtube.AccountScope
@@ -113,6 +115,18 @@ open class MusicMenusTest {
             )
         } } }
         page.check(app.getString(R.string.music_settings_content_description), "$language music settings")
+    }
+
+    @Test
+    fun `a song's menu while another song is on`() {
+        playing(Song("v1", long, "Artist 1", null))
+        var open by mutableStateOf(false)
+        page.show { MusicTextTheme { Box(Modifier.padding(40.dp)) {
+            NuvioActionButton("Song", { open = true })
+            if (open) MusicSongMenu(Song("v2", long, "Artist 2", null, localUri = "https://a.invalid/2"), {}, { open = false })
+        } } }
+        page.check("Song", "$language song menu")
+        listOf(R.string.nutube_queue_next, R.string.nutube_queue_add).forEach { compose.onNodeWithText(app.getString(it)).assertExists() }
     }
 
     @Test

@@ -102,6 +102,10 @@ object NuTubeBackground {
     /** One of the player's two buttons: the video carries on as [mode] once the player closes, which the caller does next. */
     fun carryOnAs(mode: CarryOn) { leavingAs = mode }
 
+    /** The video plays on another screen now: nothing carries on here once its player closes, which the caller does next. */
+    fun movedAway() { moved = true }
+    private var moved = false
+
     /** Back out of a playing video, with the setting that keeps it sounding: as the Background button. False when Back just closes it. */
     fun keepsOnBack(context: Context, player: com.nuvio.tv.ui.screens.player.PlayerViewModel, carryOn: ((CarryOn) -> Unit)?): Boolean {
         val time = player.playbackTimeline.value
@@ -132,7 +136,9 @@ object NuTubeBackground {
     fun onPlayerLeft(context: Context, last: Snapshot?, musicVideo: Boolean = false) {
         val pressed = leavingAs
         leavingAs = null
-        if (last == null) { sounding()?.close(); return }
+        val gone = moved
+        moved = false
+        if (last == null || gone) { sounding()?.close(); return }
         val mode = pressed ?: if (last.playing && !musicVideo && YouTubeSettings.keepPlayingOnBack(context)) CarryOn.AUDIO else return
         // Where the video actually stopped: its last reported position plus the time since (it was playing until
         // now), so the sound neither repeats nor skips what was just heard.

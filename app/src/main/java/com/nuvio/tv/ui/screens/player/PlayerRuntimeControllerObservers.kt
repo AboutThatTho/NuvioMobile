@@ -586,7 +586,7 @@ internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode:
         } else {
             watchProgressRepository.getProgress(progressContentId!!, profileId).firstOrNull()
         }
-        val progress = newerServerProgress(local)
+        val progress = movedProgress(season, episode) ?: newerServerProgress(local)
 
         progress?.let { saved ->
 
@@ -638,7 +638,7 @@ internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: In
     } else {
         watchProgressRepository.getProgress(progressContentId!!, profileId).firstOrNull()
     }
-    val progress = newerServerProgress(local)
+    val progress = movedProgress(season, episode) ?: newerServerProgress(local)
 
     progress?.let { saved ->
         if (saved.isInProgress()) {

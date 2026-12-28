@@ -19,4 +19,8 @@
     <string name="tv_link_forward">İleri Sar</string>
     <string name="tv_link_found_title">%1$s yakında</string>
     <string name="tv_link_found_text">Buradan onda oynatın veya bu telefonu kumandası olarak kullanın.</string>
+    <string name="tv_link_remote">Kumanda</string>
+    <string name="tv_link_add_songs">Şarkı Ekle</string>
+    <string name="tv_link_watch_on_phone">Telefonda İzle</string>
+    <string name="tv_link_open_on_phone">Telefonunuzda Nuvio\'yu açın ve tekrar deneyin.</string>
 </resources>

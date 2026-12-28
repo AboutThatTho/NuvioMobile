@@ -32,6 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.QueuePlace
+import com.nuvio.tv.mobile.PhoneTvLink
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -64,9 +67,23 @@ object NuTubeQueue {
 
     fun has(videoId: String?): Boolean = _items.value.any { it.videoId == videoId }
 
-    fun playNext(item: YtItem) { mine(); _items.value = listOf(item) + _items.value.filter { it.videoId != item.videoId } }
+    /** On a phone connected to a TV the queue is the TV's. */
+    private fun onTv(item: YtItem, place: QueuePlace) = PhoneTvLink.send(PhoneSays.Video(item.toWaiting(), place))
 
-    fun add(item: YtItem) { mine(); if (!has(item.videoId)) _items.value += item }
+    fun playNext(item: YtItem) {
+        if (onTv(item, QueuePlace.NEXT)) return
+        mine()
+        _items.value = listOf(item) + _items.value.filter { it.videoId != item.videoId }
+    }
+
+    fun add(item: YtItem) {
+        if (onTv(item, QueuePlace.LAST)) return
+        mine()
+        if (!has(item.videoId)) _items.value += item
+    }
+
+    /** Taken out by hand; one that starts to play leaves with [remove]. */
+    fun takeOut(item: YtItem) { if (!onTv(item, QueuePlace.OUT)) remove(item.videoId) }
 
     fun remove(videoId: String?) { _items.value = _items.value.filter { it.videoId != videoId } }
 
@@ -77,9 +94,11 @@ object NuTubeQueue {
     }
 }
 
-/** The queue of the profile in use, as it changes. */
+/** The queue of the profile in use, as it changes; on a phone connected to a TV, the TV's. */
 @Composable
 internal fun rememberNuTubeQueue(): List<YtItem> {
+    val tv by PhoneTvLink.state.collectAsState()
+    if (tv.connected) return remember(tv.now.videos) { tv.now.videos.filter { it.queued }.map { it.toItem() } }
     remember { NuTubeQueue.after("") } // Lets another profile's queue go
     val items by NuTubeQueue.items.collectAsState()
     return items
@@ -158,8 +177,8 @@ internal fun NuTubeQueueRows(item: YtItem, onDone: () -> Unit) {
         onDone()
     }
     NuvioMenuRow(stringResource(R.string.nutube_queue_next), onClick = { put(NuTubeQueue::playNext) })
-    if (NuTubeQueue.has(item.videoId)) {
-        NuvioMenuRow(stringResource(R.string.nutube_queue_remove), onClick = { NuTubeQueue.remove(item.videoId); onDone() })
+    if (rememberNuTubeQueue().any { it.videoId == item.videoId }) {
+        NuvioMenuRow(stringResource(R.string.nutube_queue_remove), onClick = { NuTubeQueue.takeOut(item); onDone() })
     } else {
         NuvioMenuRow(stringResource(R.string.nutube_queue_add), onClick = { put(NuTubeQueue::add) })
     }

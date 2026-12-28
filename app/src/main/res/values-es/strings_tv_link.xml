@@ -19,4 +19,8 @@
     <string name="tv_link_forward">Avanzar</string>
     <string name="tv_link_found_title">%1$s está cerca</string>
     <string name="tv_link_found_text">Reproduce en ella desde aquí o usa este teléfono como mando.</string>
+    <string name="tv_link_remote">Mando</string>
+    <string name="tv_link_add_songs">Añadir canciones</string>
+    <string name="tv_link_watch_on_phone">Ver en el móvil</string>
+    <string name="tv_link_open_on_phone">Abre Nuvio en tu móvil e inténtalo de nuevo.</string>
 </resources>

@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.core.tvlink.MovedVideo
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.livetv.lists.ListChannelSourcePage
 import com.nuvio.tv.livetv.ondemand.VodHomeIds
@@ -44,10 +45,13 @@ internal object PlayOnTv {
         val near = songs.subList(from, (from + SONGS).coerceAtMost(songs.size))
         return PlayOnTvRequest(
             PlayOnTvRequest.Kind.SONGS, name = picked.title,
-            songs = near.filter(::canGo).map { song -> song.copy(localUri = song.localUri?.takeIf(::isOnline), localPath = null).toStored() },
+            songs = near.mapNotNull(::songForTv).map { it.toStored() },
             startAt = near.take(startIndex - from).count(::canGo),
         )
     }
+
+    /** [song] without what only this phone has of it; null when that is all there is. */
+    fun songForTv(song: Song): Song? = song.takeIf(::canGo)?.let { it.copy(localUri = it.localUri?.takeIf(::isOnline), localPath = null) }
 
     private fun canGo(song: Song) = song.videoId.isNotBlank() && !song.videoId.startsWith("local:")
     private fun isOnline(uri: String) = uri.startsWith("http://") || uri.startsWith("https://")
@@ -80,9 +84,10 @@ internal fun playsOnTv(nav: NavHostController, entry: NavBackStackEntry): Boolea
     val went = remember(entry.id) {
         entry.savedStateHandle.get<Boolean>(WENT)?.let { return@remember it }
         val args = entry.arguments
-        // A nuTube video growing back out of its small window, and a source being chosen for a channel, stay here.
-        val takes = if (args == null || NuTubeHandoff.growing != null || ListChannelSourcePage.choosing) false
-        else PlayOnTv.requestOf(args)?.let(PhoneTvLink::play) == true
+        // A video the TV handed over, a nuTube video growing back out of its small window, and a source being chosen for a channel, stay here.
+        val asked = args?.let(PlayOnTv::requestOf)
+        val takes = if (asked == null || MovedVideo.isComing(asked) || NuTubeHandoff.growing != null || ListChannelSourcePage.choosing) false
+        else PhoneTvLink.play(asked)
         takes.also { entry.savedStateHandle[WENT] = it }
     }
     if (went) LaunchedEffect(entry.id) { nav.popBackStack(entry.destination.id, inclusive = true) }

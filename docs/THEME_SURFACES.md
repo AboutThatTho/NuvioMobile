@@ -403,7 +403,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 32 in 19 files.
+`NuvioTab`, `NuvioTabSurface`. 34 in 20 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -413,6 +413,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SportsMyTeams.kt`
 - `livetv/ui/`
   - `LiveTvGuidePhoneList.kt`
+- `mobile/`
+  - `MobileTvCompanion.kt` ×2
 - `ui/components/`
   - `NuvioTabs.kt` ×2
 - `ui/screens/discover/`
@@ -525,7 +527,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 62 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -564,6 +566,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `MobileNuTubeCards.kt` ×3
   - `MobileNuTubeChannel.kt` ×2
   - `MobileSettingsList.kt` ×2
+  - `MobileTvFilm.kt`
 - `ui/components/`
   - `ContinueWatchingSection.kt`
   - `InstalledAppActionsDialog.kt`

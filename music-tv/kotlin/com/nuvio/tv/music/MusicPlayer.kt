@@ -466,6 +466,25 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return QueueAddResult.ADDED
     }
 
+    /** Puts [song] right after the one on, also when it waits further on already. With nothing on it plays. */
+    fun enqueueNext(song: Song) {
+        val current = _state.value
+        val on = current.queue.getOrNull(current.index)
+        if (on == null) { enqueue(song); return }
+        if (song.videoId.isBlank() || on.videoId == song.videoId) return
+        fun List<Song>.withNext() = filter { it.videoId != song.videoId }.let { rest ->
+            val at = rest.indexOfFirst { it.videoId == on.videoId } + 1
+            rest.take(at) + song + rest.drop(at)
+        }
+        val before = current.queue.take(current.index).count { it.videoId == song.videoId }
+        val index = current.index - before
+        val rest = current.queue.filter { it.videoId != song.videoId }
+        _state.update { it.copy(queue = rest.take(index + 1) + song + rest.drop(index + 1), index = index) }
+        originalQueue = originalQueue.ifEmpty { current.queue }.withNext()
+        prefetchNext()
+        persistQueue()
+    }
+
     /** Adds those of [songs] that aren't queued yet after the last one, without starting anything. */
     fun extendQueue(songs: List<Song>) {
         val queued = _state.value.queue.mapTo(HashSet()) { it.videoId }

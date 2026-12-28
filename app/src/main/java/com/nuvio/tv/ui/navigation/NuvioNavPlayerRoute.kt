@@ -351,7 +351,13 @@ internal fun NavGraphBuilder.playerDestination(
         // The same view model the player screen uses, so the card can follow the playback position.
         val upNextPlayerVm: com.nuvio.tv.ui.screens.player.PlayerViewModel =
             androidx.hilt.navigation.compose.hiltViewModel()
-        com.nuvio.tv.ui.screens.player.TvLinkPlayerHook(upNextPlayerVm)
+        com.nuvio.tv.ui.screens.player.TvLinkPlayerHook(upNextPlayerVm, backStackEntry.arguments) {
+            navController.popBackStack(backStackEntry.destination.id, inclusive = true)
+            if (navController.currentDestination?.route == Screen.Stream.route) navController.popBackStack()
+        }
+        if (upNextVideoId != null && youtubeVm != null) com.nuvio.tv.youtube.TvLinkPlaylistHook(upNextVideoId, youtubeVm) { picked ->
+            navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
+        }
 
         val ytPlayerVm: com.nuvio.tv.youtube.YouTubePlayerViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 

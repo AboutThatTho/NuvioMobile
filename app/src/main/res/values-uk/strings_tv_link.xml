@@ -19,4 +19,8 @@
     <string name="tv_link_forward">Перемотати вперед</string>
     <string name="tv_link_found_title">%1$s поруч</string>
     <string name="tv_link_found_text">Запускайте на ньому відео звідси або використовуйте цей телефон як пульт.</string>
+    <string name="tv_link_remote">Пульт</string>
+    <string name="tv_link_add_songs">Додати пісні</string>
+    <string name="tv_link_watch_on_phone">Дивитися на телефоні</string>
+    <string name="tv_link_open_on_phone">Відкрийте Nuvio на телефоні й спробуйте ще раз.</string>
 </resources>
