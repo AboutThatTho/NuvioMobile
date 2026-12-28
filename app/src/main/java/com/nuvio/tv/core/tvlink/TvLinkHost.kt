@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
+import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.media.NowPlaying
@@ -22,7 +23,10 @@ import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvPip
+import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.NuTubeQueue
 import com.nuvio.tv.youtube.toItem
 import com.nuvio.tv.youtube.toWaiting
@@ -79,6 +83,8 @@ internal object TvLinkHost : TvLinkOwner {
     val wanted = MutableStateFlow<Wanted?>(null)
     var player by mutableStateOf<WatchedOnTv?>(null)
     var playlist: PlaylistOnTv? = null
+    /** The open search page, which shows what a phone types. */
+    var typing: ((String) -> Unit)? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val keys = TvKeyPresses(onHome = { AndroidButtonActionPlatformBridge(context).startNuvioWithAction(ButtonAction.GoToTopOfHome) })
@@ -87,6 +93,7 @@ internal object TvLinkHost : TvLinkOwner {
     private var server: TvLinkServer? = null
     private var advert: NsdManager.RegistrationListener? = null
     private var watching: Job? = null
+    private val searches by lazy { TvSearches(context, scope) }
     /** After a no, nobody is asked for a while: a neighbour's phone can't keep putting the question up. */
     private var quietUntil = 0L
 
@@ -187,6 +194,7 @@ internal object TvLinkHost : TvLinkOwner {
             phones += phone
             _canGive.value = true
             if (watching?.isActive != true) watching = scope.launch {
+                launch { searches.watch() }
                 while (isActive) { tell(); delay(1_000) }
             }
         }
@@ -207,8 +215,12 @@ internal object TvLinkHost : TvLinkOwner {
             when (message) {
                 is PhoneSays.Key -> return@launch keys.press(phone, message.key, message.phase)
                 is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || message.what.movedAtMs >= 0L || !inFront() || playlist?.play(message.what.id) != true) {
-                    wanted.value = Wanted(message.what)
-                    if (!inFront()) bringUp()
+                    open(message.what)
+                }
+                is PhoneSays.Type -> return@launch typing?.invoke(message.words) ?: Unit
+                is PhoneSays.Search -> {
+                    open(PlayOnTvRequest(PlayOnTvRequest.Kind.SEARCH, name = message.words, type = message.area.name))
+                    searches.searched(message.area)
                 }
                 is PhoneSays.Took -> if (given?.number == message.number) {
                     given = null
@@ -233,8 +245,24 @@ internal object TvLinkHost : TvLinkOwner {
         }
     }
 
+    private fun open(what: PlayOnTvRequest) {
+        wanted.value = Wanted(what)
+        if (!inFront()) bringUp()
+    }
+
+    /** Where a search would look: in the part of Nuvio that is open. */
+    private fun area(now: TvState): Area = when (NuTubeBackground.currentRoute) {
+        Screen.YouTube.route -> Area.NUTUBE
+        Screen.Music.route -> Area.MUSIC
+        Screen.LiveTv.route, Screen.LiveTvPlayer.route -> Area.LIVE_TV
+        Screen.Search.route -> if (LiveTvSearchBridge.origin.value == LiveTvSearchBridge.LIVE_TV) Area.LIVE_TV else Area.MAIN
+        else -> if (player != null && now.nuTube.isNotEmpty()) Area.NUTUBE else Area.MAIN
+    }
+
     private fun tell() {
-        state.value = look().copy(given = given, queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        val now = look()
+        val area = area(now)
+        state.value = now.copy(given = given, search = TvSearch(area, searches.of(area)), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null
@@ -249,7 +277,7 @@ internal object TvLinkHost : TvLinkOwner {
 
     /** Live TV's player while a channel is what is being watched, not only waiting behind another page. */
     private fun liveTv(): LiveTvPlaybackController? {
-        if (!LiveTvFullscreen.active.value && !LiveTvPip.active.value && com.nuvio.tv.youtube.NuTubeBackground.currentRoute != com.nuvio.tv.ui.navigation.Screen.LiveTv.route) return null
+        if (!LiveTvFullscreen.active.value && !LiveTvPip.active.value && NuTubeBackground.currentRoute != Screen.LiveTv.route) return null
         return EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java).sportsPlayback().takeIf { it.playingChannel != null }
     }
 

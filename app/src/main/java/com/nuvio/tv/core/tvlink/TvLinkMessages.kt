@@ -6,6 +6,7 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
 import androidx.compose.runtime.Immutable
+import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
@@ -41,6 +42,10 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("waiting_song") data class PickSong(val id: String, val at: Int, val remove: Boolean) : PhoneSays
     /** The video of [TvState.given] opens on the phone, so the TV closes it. */
     @Serializable @SerialName("took") data class Took(val number: Long) : PhoneSays
+    /** The search as it is being typed, shown on the TV while its search page is open. */
+    @Serializable @SerialName("type") data class Type(val words: String) : PhoneSays
+    /** Searches for [words] on the TV, in [TvSearch.area]. */
+    @Serializable @SerialName("search") data class Search(val words: String, val area: Area = Area.MAIN) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -109,12 +114,18 @@ internal data class PlayOnTvRequest(
     /** The video was playing on the other screen, up to here; -1 for one that starts anew. */
     val movedAtMs: Long = -1L,
 ) {
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED }
+    /** [SEARCH]: for [name], in the area [type]. */
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, SEARCH }
 }
 
 /** A video the TV hands to the phone with the key [to]. [number]: a new one each time. */
 @Serializable
 internal data class GivenVideo(val number: Long, val to: String, val what: PlayOnTvRequest)
+
+/** Where a search from the phone looks: in what the TV has open. [recent]: what was searched for there, newest first. */
+@Serializable
+@Immutable
+internal data class TvSearch(val area: Area = Area.MAIN, val recent: List<String> = emptyList())
 
 /** What the TV is doing, for the phone's bar and remote. */
 @Serializable
@@ -143,6 +154,8 @@ internal data class TvState(
     val videos: List<WaitingVideo> = emptyList(),
     val songs: List<WaitingSong> = emptyList(),
     val given: GivenVideo? = null,
+    /** Null from a TV that can't be searched from a phone. */
+    val search: TvSearch? = null,
 ) {
     @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
 }

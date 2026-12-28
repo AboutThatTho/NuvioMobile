@@ -319,11 +319,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/tvlink
 
 - `KnownDevices.kt`: KnownDevices
+- `MovedVideo.kt`: MovedVideo
 - `TvKeyPresses.kt`: TvKeyPresses
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, GivenVideo, +5
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, GivenVideo, +6
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
 
 ## tv/core/util
@@ -410,6 +411,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
+- `TvArrivingVideo.kt`: TvArrivingVideo(), ArrivingPicture()
 - `TvLinkEffect.kt`: TvLinkEffect(), openAsked(), TvLinkQuestion()
 
 ## tv/livetv/calendar
@@ -694,6 +696,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayOnTv.kt`: PlayOnTv, playsOnTv()
 - `SameMenuRow.kt`: SameMenuRow()
 - `SignInPage.kt`: SignInPage
+- `VideoToTv.kt`: VideoToTv, VideoMovesEffect(), VideoToTvHint()
 
 ## tv/ui/components
 
@@ -930,6 +933,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerHeldSpeed.kt`: HELD_SPEED, startHeldSpeed(), endHeldSpeed(), fillScreen()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
 - `PlayerMediaKeys.kt`: handleRemoteMediaKey()
+- `PlayerMoveVideo.kt`: moveRequest(), movedProgress(), MoveVideoButton()
 - `PlayerNuTubeActions.kt`: NuTubeMoreActions, PlayerNuTubeActions()
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
@@ -1542,6 +1546,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
+- `VideoMovesTest.kt`: VideoMovesTest
 
 ## app/src/test/java/com/nuvio/tv/radio
 
@@ -2458,7 +2463,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/tvlink
 
-- `MovedVideo.kt`: MovedVideo
+- `TvSearches.kt`: TvSearchesEntryPoint, TvSearches
 
 ## tv/core/usenet
 
@@ -2913,7 +2918,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
-- `TvArrivingVideo.kt`: TvArrivingVideo(), ArrivingPicture()
 
 ## tv/livetv/branding
 
@@ -3446,7 +3450,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `VideoToTv.kt`: VideoToTv, VideoMovesEffect(), VideoToTvHint()
+- `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
 
 ## tv/settings/sharing
 
@@ -3791,7 +3795,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerMediaInfo.kt`: PlayerMediaInfo, playerMediaInfo(), mpvMediaInfo(), exoAudioProfiles()
 - `PlayerMediaSessionMetadata.kt`: buildMediaSessionMetadata(), updateMediaSessionMetadata(), releaseMediaSession(), installExoMediaSession(), installMpvMediaSession(), refreshMpvMediaSession()
 - `PlayerMediaSourceFactory.kt`: PlayerMediaSourceFactory, shouldPreferAlternativeHlsTrack()
-- `PlayerMoveVideo.kt`: moveRequest(), movedProgress(), MoveVideoButton()
 - `PlayerNavigationArgs.kt`: PlayerNavigationArgs
 - `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
 - `PlayerOverlayScaffold.kt`: PlayerOverlayScaffold()

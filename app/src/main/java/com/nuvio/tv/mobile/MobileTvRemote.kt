@@ -88,6 +88,8 @@ import kotlinx.coroutines.launch
 internal object PhoneTvPages {
     var isOpen by mutableStateOf(false)
         private set
+    /** The page shows [TvSearchPage] over the remote. */
+    var searching by mutableStateOf(false)
 
     /** With one TV around there is nothing to pick. */
     fun open() {
@@ -98,6 +100,7 @@ internal object PhoneTvPages {
 
     fun close() {
         isOpen = false
+        searching = false
         // Closed before the TV said yes: the phone stops waiting.
         PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }
     }
@@ -120,7 +123,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     }
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
-    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && state.now.about() != null) { close ->
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || state.now.about() != null)) { close ->
         TvPages(state, onOpenMusic = { close(onOpenMusic) }, close)
     }
     // The TV went away while something else was open here.
@@ -217,7 +220,11 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
     when {
         state.connected && tv != null -> {
             val remote = @Composable { named: Boolean -> TvRemote(tv.name.takeIf { named }, state, PhoneTvLink::send) { close(PhoneTvLink::disconnect) } }
-            if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic) { remote(false) }
+            // After a search the remote is what is needed, to choose a result.
+            var searched by remember { mutableStateOf(false) }
+            val search = state.now.search
+            if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
+            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched) { remote(false) }
         }
         tv != null && state.problem == null -> {
             Heading(tv.name)
@@ -265,6 +272,7 @@ private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Un
     val now = state.now
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         name?.let { Heading(it) }
+        now.search?.let { TvSearchButton(it) { PhoneTvPages.searching = true } }
         Line(
             when {
                 !now.inFront -> stringResource(R.string.tv_link_other_app)

@@ -21,13 +21,19 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.player.WatchQueue
+import com.nuvio.tv.core.deeplink.AreaLink.Area
+import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.TvSearch
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MDBListRatings
@@ -100,6 +106,37 @@ class MobileTvRemoteTest {
     @Test @Config(qualifiers = "ru-w360dp-h640dp-port-xhdpi") fun `the remote in Russian`() = remote("russian", film.copy(inFront = false))
     @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `the remote on a tablet`() = remote("tablet")
     @Test fun `the remote with nothing playing`() = remote("nothing", TvState())
+
+    private val searched = TvSearch(Area.MAIN, listOf("The Lord of the Rings: The Fellowship of the Ring Extended Edition", "breaking bad", "Heat", "severance", "The Bear", "Dune", "Andor", "Shogun"))
+
+    @Test fun `the remote with the search box`() = remote("search-box", film.copy(search = searched))
+    @Test @Config(qualifiers = "hu-w360dp-h640dp-port-xhdpi") fun `the search box on a small phone`() = remote("search-box-small", film.copy(search = searched.copy(area = Area.LIVE_TV)))
+
+    private fun search(name: String, search: TvSearch = searched) {
+        val said = mutableListOf<PhoneSays>()
+        var closed = 0
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { TvSearchPage(search, { said += it }) { closed++ } } } }
+        settle()
+        touch.picture(compose, "tv-search-$name")
+        compose.assertTapsFit()
+        if (search.recent.isEmpty()) return
+        compose.onNode(hasSetTextAction()).performTextInput("bRe")
+        settle()
+        assertEquals(listOf<PhoneSays>(PhoneSays.Type("bRe")), said)
+        compose.onNodeWithText("Heat").assertDoesNotExist()
+        compose.onNode(hasSetTextAction()).performImeAction()
+        assertEquals(PhoneSays.Search("bRe", search.area), said.last())
+        compose.onNodeWithText("breaking bad").performClick()
+        assertEquals(PhoneSays.Search("breaking bad", search.area), said.last())
+        assertEquals(2, closed)
+    }
+
+    @Test fun `searching the TV`() = search("phone")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `searching Live TV in Tamil`() = search("tamil", searched.copy(area = Area.LIVE_TV))
+    @Test @Config(qualifiers = "iw-w360dp-h640dp-port-xhdpi") fun `searching nuTube in Hebrew`() = search("hebrew", searched.copy(area = Area.NUTUBE))
+    @Test @Config(qualifiers = "w924dp-h411dp-land-xhdpi") fun `searching Music sideways`() = search("sideways", searched.copy(area = Area.MUSIC))
+    @Test fun `nothing searched yet`() = search("empty", TvSearch())
 
     private val queue = listOf(
         QueuedTitle("tt1", "movie", "The Lord of the Rings: The Return of the King"),

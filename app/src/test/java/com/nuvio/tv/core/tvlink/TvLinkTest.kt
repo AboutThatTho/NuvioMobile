@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.tvlink
 
+import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.music.StoredSong
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -97,11 +98,11 @@ class TvLinkTest {
         val seen = CopyOnWriteArrayList<TvState>()
         thread { link.listen { seen += it } }
         val video = WaitingVideo("v2", "Next Up", "A Channel", "3 days ago", "12:01", "UC1")
-        val now = TvState("Rain", kind = TvState.Kind.VIDEO, durationMs = 100, canSeek = true, nuTube = "v1", videos = listOf(video), song = "s1", songs = listOf(WaitingSong("s2", "Song", "Artist")), given = GivenVideo(7, link.phone, PlayOnTvRequest(PlayOnTvRequest.Kind.NUTUBE, "v1", movedAtMs = 50)))
+        val now = TvState("Rain", kind = TvState.Kind.VIDEO, durationMs = 100, canSeek = true, nuTube = "v1", videos = listOf(video), song = "s1", songs = listOf(WaitingSong("s2", "Song", "Artist")), given = GivenVideo(7, link.phone, PlayOnTvRequest(PlayOnTvRequest.Kind.NUTUBE, "v1", movedAtMs = 50)), search = TvSearch(Area.MUSIC, listOf("rain")))
         tv.state.value = now
         until { seen.lastOrNull() == now }
         val asked = listOf(
-            PhoneSays.Seek(50), PhoneSays.Video(video, QueuePlace.NEXT), PhoneSays.QueueSong(StoredSong("s3", "Third", "Artist", null), next = false), PhoneSays.PickSong("s2", 0, remove = true), PhoneSays.Took(7)
+            PhoneSays.Seek(50), PhoneSays.Video(video, QueuePlace.NEXT), PhoneSays.QueueSong(StoredSong("s3", "Third", "Artist", null), next = false), PhoneSays.PickSong("s2", 0, remove = true), PhoneSays.Took(7), PhoneSays.Type("ra"), PhoneSays.Search("rain", Area.MUSIC)
         )
         asked.forEach { link.send(it) }
         until { tv.heard == asked }

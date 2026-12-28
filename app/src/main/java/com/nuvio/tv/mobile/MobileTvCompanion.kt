@@ -70,10 +70,11 @@ internal fun TvState.about(): AboutTv? = when {
 internal fun ColumnScope.TvCompanion(
     name: String, state: PhoneTvState, send: (PhoneSays) -> Unit, onOpenMusic: () -> Unit,
     aboutVideo: @Composable () -> YouTubePlayerViewModel = { hiltViewModel(key = "nutube on tv") }, // theme-check: ok: a key
+    openOnRemote: Boolean = false,
     remote: @Composable () -> Unit,
 ) {
     val about = state.now.about() ?: return
-    var onRemote by remember { mutableStateOf(false) }
+    var onRemote by remember { mutableStateOf(openOnRemote) }
     Text(
         name, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary,
         textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis
