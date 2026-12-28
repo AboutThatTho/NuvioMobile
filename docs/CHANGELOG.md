@@ -25,6 +25,8 @@ Everything since 1.3.0-beta.3.
 - Music on a phone: "This TV" now says "This Device", and songs no longer carry a TV tag.
 - Music: the glow behind a cover is no longer cut off at the top.
 - Music: the heart is filled in for every song in Liked Songs, also the ones you liked in YouTube Music. Pressing it takes such a song out of Liked Songs.
+- Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
+- Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.
 
 ## 1.3.0-beta.3
 

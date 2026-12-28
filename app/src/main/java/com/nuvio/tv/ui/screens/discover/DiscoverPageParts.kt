@@ -236,7 +236,7 @@ internal fun DiscoverCircle(
             modifier = Modifier
                 .width(size)
                 .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true)
-                .widthIn(max = size + NuvioTheme.spacing.lg)
+                .widthIn(max = size + NuvioTheme.spacing.xl - NuvioTheme.spacing.xs)
                 .clearAndSetSemantics { }
         )
     }

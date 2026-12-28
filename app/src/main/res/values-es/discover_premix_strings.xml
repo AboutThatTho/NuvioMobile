@@ -3,7 +3,6 @@
     <string name="discover_premix_word">Mezclas</string>
     <string name="discover_premix_kind">Mezcla prediseñada</string>
     <string name="discover_premix_own">Crea tu propia mezcla</string>
-    <string name="discover_premix_save">Guardar en mis mezclas</string>
     <string name="discover_premix_saved">Guardada en mis mezclas</string>
     <string name="discover_premix_adjust">Ajustar esta mezcla</string>
     <string name="discover_premix_and_more">%1$s y más</string>
