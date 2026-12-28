@@ -56,8 +56,8 @@
     <string name="usenet_ranking_export">Export</string>
     <string name="usenet_ranking_import">Import</string>
     <string name="usenet_ranking_imported">Profile imported as a draft. Preview or Save to apply it.</string>
-    <string name="usenet_ranking_up">Move up</string>
-    <string name="usenet_ranking_down">Move down</string>
+    <string name="usenet_ranking_up">Move Up</string>
+    <string name="usenet_ranking_down">Move Down</string>
     <string name="usenet_ranking_remove">Remove</string>
     <string name="usenet_ranking_enabled">Enabled</string>
     <string name="usenet_ranking_all">Match all conditions</string>
@@ -82,7 +82,7 @@
     <string name="usenet_ranking_key_quality">Source quality</string>
     <string name="usenet_ranking_key_size">Size</string>
     <string name="usenet_ranking_key_age">Posted date</string>
-    <string name="usenet_ranking_key_indexer">Indexer priority</string>
+    <string name="usenet_ranking_key_indexer">Indexer Priority</string>
     <string name="usenet_ranking_key_size_preference">Within preferred size</string>
     <string name="usenet_ranking_field_title">Release name</string>
     <string name="usenet_ranking_field_group">Release group</string>

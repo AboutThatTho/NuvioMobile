@@ -28,11 +28,11 @@
     <string name="iptv_manual_recording_repeat_weekdays">Weekdays</string>
     <string name="iptv_manual_recording_repeat_weekends">Weekends</string>
     <string name="iptv_manual_recording_repeat_custom">Custom</string>
-    <string name="iptv_manual_recording_pick_days">Pick days</string>
+    <string name="iptv_manual_recording_pick_days">Pick Days</string>
     <string name="iptv_manual_recording_day">Day</string>
     <string name="iptv_manual_recording_today">Today</string>
     <string name="iptv_manual_recording_tomorrow">Tomorrow</string>
-    <string name="iptv_manual_recording_start_time">Start time</string>
+    <string name="iptv_manual_recording_start_time">Start Time</string>
     <string name="iptv_manual_recording_length">Length</string>
     <string name="iptv_manual_recording_length_min">%1$d min</string>
     <string name="iptv_manual_recording_length_h">%1$d h</string>
@@ -49,7 +49,7 @@
     <string name="iptv_manual_recording_time_hint_24h">20:30</string>
     <string name="iptv_manual_recording_time_hint_12h">8:30 PM</string>
     <string name="iptv_manual_recording_set">Set</string>
-    <string name="iptv_manual_recording_name_title">Recording name</string>
+    <string name="iptv_manual_recording_name_title">Recording Name</string>
     <string name="iptv_manual_recording_repeat_on">Repeat on</string>
     <string name="iptv_manual_recording_ok_ticks_day">OK ticks a day</string>
     <string name="iptv_manual_recording_done">Done</string>

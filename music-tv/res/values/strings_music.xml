@@ -27,7 +27,7 @@
     <string name="music_action_play_all">Play all</string>
     <string name="music_action_open_downloads">Open downloads</string>
     <string name="music_action_clear_finished">Clear finished</string>
-    <string name="music_action_remove_download">Remove download</string>
+    <string name="music_action_remove_download">Remove Download</string>
     <string name="music_downloads_title">Downloads</string>
     <string name="music_downloads_downloading">Downloading</string>
     <string name="music_downloads_needs_attention">Needs attention</string>
@@ -38,7 +38,7 @@
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Sign in</string>
     <string name="music_account_sign_out">Sign Out</string>
-    <string name="music_account_add">Add another account</string>
+    <string name="music_account_add">Add Another Account</string>
     <string name="music_account_manage">Manage</string>
     <string name="music_account_tv_code">Sign in with a TV code</string>
     <string name="music_account_close">Close account panel</string>

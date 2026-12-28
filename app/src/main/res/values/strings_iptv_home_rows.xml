@@ -13,13 +13,13 @@
     <string name="home_rows_hidden_empty">Nothing to show right now – hidden on Home</string>
 
     <!-- Add a row -->
-    <string name="home_rows_add_title">Add a row</string>
+    <string name="home_rows_add_title">Add a Row</string>
     <string name="home_rows_add_subtitle">It goes at the top of Home. Move it from this list like any other row.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Sports</string>
     <string name="home_rows_pick_favorites">Favorites</string>
     <string name="home_rows_pick_favorites_hint">Your favorite channels with what\'s on now.</string>
-    <string name="home_rows_pick_recent">Recently watched</string>
+    <string name="home_rows_pick_recent">Recently Watched</string>
     <string name="home_rows_pick_recent_hint">The channels you watched last, newest first.</string>
     <string name="home_rows_pick_playlist_group">A playlist group</string>
     <string name="home_rows_pick_playlist_group_title">Pick a playlist group</string>
@@ -71,8 +71,8 @@
     <string name="home_rows_option_sports">Sports &amp; Leagues</string>
     <string name="home_rows_option_sort">Order</string>
     <string name="home_rows_sort_yours">Same as the guide</string>
-    <string name="home_rows_sort_number">Channel number</string>
-    <string name="home_rows_sort_ending">Ending soonest</string>
+    <string name="home_rows_sort_number">Channel Number</string>
+    <string name="home_rows_sort_ending">Ending Soonest</string>
     <string name="home_rows_option_next">Show What\'s on Next</string>
     <string name="home_rows_option_hide_empty">Hide Channels with No Guide</string>
     <string name="home_rows_option_hide_empty_hint">Leaves out channels showing \"No information\"</string>

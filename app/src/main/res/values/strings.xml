@@ -233,7 +233,7 @@
     <string name="cast_role_director">Director</string>
     <string name="cast_role_writer">Writer</string>
     <string name="detail_tab_ratings">Ratings</string>
-    <string name="detail_tab_more_like_this">More like this</string>
+    <string name="detail_tab_more_like_this">More Like This</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Powered by TMDB</string>
     <string name="detail_more_like_this_powered_by_trakt">Powered by Trakt</string>
@@ -313,7 +313,7 @@
     <string name="action_save">Save</string>
     <string name="iptv_rec_rename_title">Rename recording</string>
     <string name="iptv_rec_rename">Rename</string>
-    <string name="iptv_rec_rename_hint">Recording name</string>
+    <string name="iptv_rec_rename_hint">Recording Name</string>
     <string name="iptv_rec_rename_saving">Saving…</string>
     <string name="action_saving">Saving…</string>
     <string name="appearance_language">App Language</string>
@@ -1356,9 +1356,9 @@
     <string name="debrid_stream_sort_title">Sort Results</string>
     <string name="debrid_stream_sort_subtitle">Choose how results are ordered.</string>
     <string name="debrid_stream_sort_original">Original order</string>
-    <string name="debrid_stream_sort_best_quality">Best quality first</string>
-    <string name="debrid_stream_sort_largest">Largest first</string>
-    <string name="debrid_stream_sort_smallest">Smallest first</string>
+    <string name="debrid_stream_sort_best_quality">Best Quality First</string>
+    <string name="debrid_stream_sort_largest">Largest First</string>
+    <string name="debrid_stream_sort_smallest">Smallest First</string>
     <string name="debrid_stream_sort_best_audio">Best audio first</string>
     <string name="debrid_stream_sort_language">Language first</string>
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -2409,7 +2409,7 @@
     <string name="cd_trakt_qr">Trakt activation QR</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Open discover</string>
-    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_clear_search">Clear Search</string>
     <string name="cd_voice_search">Voice search</string>
     <string name="cd_contributor_qr">Contributor support QR code</string>
     <string name="cd_expand">Expand %1$s</string>
@@ -2581,7 +2581,7 @@
     <string name="collections_editor_tmdb_rating_helper">TMDB rating from 0 to 10. Example: 7.0.</string>
     <string name="collections_editor_tmdb_votes_min">Minimum votes</string>
     <string name="collections_editor_tmdb_votes_helper">Use this to avoid obscure low-vote titles. Example: 100.</string>
-    <string name="collections_editor_tmdb_language">Original language</string>
+    <string name="collections_editor_tmdb_language">Original Language</string>
     <string name="collections_editor_tmdb_language_helper">Use two-letter language codes, for example en, ko, ja, hi.</string>
     <string name="collections_editor_tmdb_country">Origin country</string>
     <string name="collections_editor_tmdb_country_helper">Use two-letter country codes, for example US, KR, JP, IN.</string>
@@ -3389,9 +3389,9 @@
     <string name="debrid_invalid_torbox_api_key">Could not validate this API key.</string>
     <string name="debrid_invalid_real_debrid_api_key">Could not validate this API key.</string>
     <string name="debrid_stream_sort_default">Original order</string>
-    <string name="debrid_stream_sort_quality">Best quality first</string>
-    <string name="debrid_stream_sort_size_desc">Largest first</string>
-    <string name="debrid_stream_sort_size_asc">Smallest first</string>
+    <string name="debrid_stream_sort_quality">Best Quality First</string>
+    <string name="debrid_stream_sort_size_desc">Largest First</string>
+    <string name="debrid_stream_sort_size_asc">Smallest First</string>
     <string name="debrid_stream_min_quality_subtitle">Hide sources below the selected resolution.</string>
     <string name="debrid_stream_min_quality_any">Any quality</string>
     <string name="debrid_stream_min_quality_720">720p and above</string>

@@ -23,7 +23,7 @@
     <string name="sharing_sync_performance_note">Turning this on shares the current value with your other devices. It may affect playback or performance.</string>
     <string name="sharing_sync_note">This switch syncs across devices. Turn it on to share the current value from this device.</string>
     <string name="sharing_sync_follows_part">Follows the %1$s switch until you change it here.</string>
-    <string name="sharing_search">Search settings</string>
+    <string name="sharing_search">Search Settings</string>
     <string name="sharing_search_summary">Find a setting by name.</string>
     <string name="sharing_search_hint">Setting name</string>
     <string name="sharing_search_confirm">Search</string>
@@ -221,7 +221,7 @@
     <string name="sharing_f_live_favorite_groups">Favorite groups</string>
     <string name="sharing_f_live_favorites">Favorite channels</string>
     <string name="sharing_f_live_fullscreen_on_select">Full screen when a channel is picked</string>
-    <string name="sharing_f_live_group_duplicate_channels">Group duplicate channels</string>
+    <string name="sharing_f_live_group_duplicate_channels">Group Duplicate Channels</string>
     <string name="sharing_f_live_group_names">Renamed groups</string>
     <string name="sharing_f_live_group_order">@string/iptv_settings_group_order</string>
     <string name="sharing_f_live_group_playlist_headings">Playlist headings in groups</string>
@@ -372,7 +372,7 @@
     <string name="sharing_f_live_home_row_limit">Live TV row length</string>
     <string name="sharing_f_live_home_row_opens_guide">Live TV row opens the guide</string>
     <string name="sharing_f_live_home_row_playlist_names">Playlist names on Live TV row</string>
-    <string name="sharing_f_live_home_row_show_next">Show what\'s on next</string>
+    <string name="sharing_f_live_home_row_show_next">Show What\'s on Next</string>
     <string name="sharing_f_live_home_row_sort">Live TV row order</string>
     <string name="sharing_f_live_home_row_source">Live TV row source</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>

@@ -60,7 +60,7 @@
     
 <string name="appearance_icon_pack_empty">No icon packs found on this device. Install an Android TV or Projectivy compatible icon pack to use it here.</string>
     
-<string name="appearance_icon_pack_system_default">System default</string>
+<string name="appearance_icon_pack_system_default">System Default</string>
     
 <string name="appearance_icon_pack_system_default_subtitle">Use each app\'s own TV banner or icon</string>
     

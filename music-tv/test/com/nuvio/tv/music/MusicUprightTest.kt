@@ -288,7 +288,7 @@ open class MusicUprightTest {
         look("liked")
         listOf("TV", "YouTube Music", "This TV", "Sorted by Recently Added", "1").forEach { assertEquals(it, 0, compose.onAllNodesWithText(it).fetchSemanticsNodes().size) }
         assertTrue("The songs start at the page's margin", compose.onAllNodesWithText("Let It Happen 1").onFirst().place().left <= compose.onNodeWithText("Play").place().left)
-        listOf("Shuffle", "Download All", "Search in this list", "Sort", "Sources").forEach {
+        listOf("Shuffle", "Download All", "Search in This List", "Sort", "Sources").forEach {
             assertEquals("$it is beside Play", compose.onNodeWithText("Play").place().run { top + bottom }.value, compose.onNodeWithContentDescription(it).place().run { top + bottom }.value, 2f)
         }
         tap("Sort")

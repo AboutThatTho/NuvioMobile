@@ -5,7 +5,7 @@
     <string name="mui_play_next">Play Next</string>
     <string name="mui_rec_recorded_from">Recorded from %1$s · %2$s</string>
     <string name="mui_rec_recorded_episodes">Recorded episodes (%1$d)</string>
-    <string name="mui_rec_coming_up">Coming up</string>
+    <string name="mui_rec_coming_up">Coming Up</string>
     <string name="mui_rec_tile_channel">Channel</string>
     <string name="mui_rec_tile_extra">Extra time</string>
     <string name="mui_rec_nothing_coming">Nothing set to record yet. New airings are added as the guide gets them.</string>

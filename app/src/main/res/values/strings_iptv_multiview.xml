@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_multiview_search_channels">"Search channels"</string>
+    <string name="iptv_multiview_search_channels">"Search Channels"</string>
     <string name="iptv_multiview_no_streams_available_for_this_game">"No streams available for this game."</string>
     <string name="iptv_multiview_loading_games">"Loading games…"</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Fetching today's games and finding their channels. The first time can take a moment."</string>
@@ -41,7 +41,7 @@
     <string name="iptv_multiview_layout_2_screens">"2 screens"</string>
     <string name="iptv_multiview_layout_3_screens">"3 screens"</string>
     <string name="iptv_multiview_layout_4_screens">"4 screens"</string>
-    <string name="iptv_multiview_layout_one_hint">"Full screen"</string>
+    <string name="iptv_multiview_layout_one_hint">"Full Screen"</string>
     <string name="iptv_multiview_layout_two_hint">"Side by side"</string>
     <string name="iptv_multiview_layout_two_stacked_hint">"Stacked"</string>
     <string name="iptv_multiview_layout_three_hint">"2 on top, 1 wide below"</string>

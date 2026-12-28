@@ -40,7 +40,7 @@
     <string name="sharing_nutube_sponsorblock_enabled">Enable SponsorBlock</string>
     <string name="sharing_nutube_sponsorblock_categories">Categories to skip</string>
     <string name="sharing_nutube_sponsorblock_notice">Show skip notice</string>
-    <string name="sharing_nutube_sponsorblock_ask">Ask before skipping</string>
+    <string name="sharing_nutube_sponsorblock_ask">Ask Before Skipping</string>
     <string name="sharing_media_live_chat">Live chat</string>
     <string name="sharing_nutube_chat_position">Position</string>
     <string name="sharing_nutube_chat_size">Size</string>

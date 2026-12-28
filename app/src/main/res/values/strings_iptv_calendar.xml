@@ -22,7 +22,7 @@
     <string name="iptv_calendar_bell_show_on">"Ring the bell: follow this show"</string>
     <string name="iptv_calendar_live_watch_live_on">"Watch live on %1$s"</string>
     <string name="iptv_calendar_live_or_choose_below">"Or choose the channel below"</string>
-    <string name="iptv_calendar_live_watch_from_start">"Watch from the start"</string>
+    <string name="iptv_calendar_live_watch_from_start">"Watch from the Start"</string>
     <string name="iptv_calendar_live_through_catchup">"Through %1$s\'s catch-up"</string>
     <string name="iptv_calendar_live_play_recording">"Play the recording"</string>
     <string name="iptv_calendar_live_cancel_recording">"Cancel the recording"</string>
@@ -52,7 +52,7 @@
     <string name="iptv_calendar_live_wait_remind_off">"Don\'t remind me when it\'s in my guide"</string>
     <string name="iptv_calendar_live_wait_remind">"Remind me when it\'s in my guide"</string>
     <string name="iptv_calendar_menu_open_movie_page">"Open movie page"</string>
-    <string name="iptv_calendar_menu_show_page">"Show page"</string>
+    <string name="iptv_calendar_menu_show_page">"Show Page"</string>
     <string name="iptv_calendar_menu_show_page_hint">"Episodes, and your sources to watch on demand"</string>
     <string name="iptv_calendar_menu_open_in_sports">"Open in Sports"</string>
     <string name="iptv_calendar_menu_find_sources">"Find sources for this episode"</string>

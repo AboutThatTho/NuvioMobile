@@ -55,7 +55,7 @@
     <string name="mui_back_to_the_automatic_match">Back to the automatic match</string>
     <string name="mui_empty_puts_the_original_name_back">Empty puts the original name back</string>
     <string name="mui_empty_puts_the_playlist_s_number_back">Empty puts the playlist\'s number back</string>
-    <string name="mui_change_the_words">Change the words</string>
+    <string name="mui_change_the_words">Change the Words</string>
     <string name="mui_rename_channel">Rename Channel</string>
     <string name="mui_channel_number">Channel Number</string>
     <string name="mui_category_options">Category options</string>
@@ -88,7 +88,7 @@
     <string name="mui_tomorrow">Tomorrow</string>
     <string name="mui_yesterday">Yesterday</string>
     <string name="mui_live_matches">Live matches</string>
-    <string name="mui_this_week">This week</string>
+    <string name="mui_this_week">This Week</string>
     <string name="mui_upcoming_events">Upcoming events</string>
     <string name="mui_finished">Finished</string>
     <string name="mui_see_all">See all</string>

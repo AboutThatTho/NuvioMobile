@@ -2,7 +2,7 @@
 <resources>
     <string name="mui7_already_first">Already first</string>
     <string name="mui7_already_last">Already last</string>
-    <string name="mui7_archive">Play from archive</string>
+    <string name="mui7_archive">Play from Archive</string>
     <string name="mui7_archive_hint">Replay a show that already aired</string>
     <string name="mui7_archive_none">No past shows to replay</string>
     <string name="mui7_archive_title">Past Shows</string>
@@ -57,14 +57,14 @@
     <string name="mui7_shown">Shown</string>
     <string name="mui7_sort_ch_name">By name</string>
     <string name="mui7_sort_ch_number">By number</string>
-    <string name="mui7_sort_ch_playlist">Playlist order</string>
+    <string name="mui7_sort_ch_playlist">Playlist Order</string>
     <string name="mui7_sort_channels">Sort Channels</string>
     <string name="mui7_sort_current">In use</string>
     <string name="mui7_sort_custom">My order (manual)</string>
     <string name="mui7_sort_manual_hint">Use Move up / Move down to set it</string>
     <string name="mui7_sort_name">Name A–Z</string>
     <string name="mui7_sort_name_desc">Name Z–A</string>
-    <string name="mui7_sort_playlist">Playlist order</string>
+    <string name="mui7_sort_playlist">Playlist Order</string>
     <string name="mui7_sort_region">Region (country)</string>
     <string name="mui7_sort_size">Most channels first</string>
     <string name="mui7_sort_size_asc">Fewest channels first</string>

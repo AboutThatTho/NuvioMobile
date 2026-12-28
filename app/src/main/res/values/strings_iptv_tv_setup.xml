@@ -54,7 +54,7 @@
     <string name="tv_setup_dv7_dv_screen">This screen shows Dolby Vision: Auto converts Profile 7 so it plays as Dolby Vision.</string>
     <string name="tv_setup_dv7_hdr_screen">This screen shows HDR but not Dolby Vision: Auto plays Profile 7 as HDR10.</string>
     <string name="tv_setup_dv7_sdr_screen">This screen has no HDR: Auto plays Profile 7 as plain HDR10 for the box to convert.</string>
-    <string name="tv_setup_dv7_hdr10">HDR10 base layer</string>
+    <string name="tv_setup_dv7_hdr10">HDR10 Base Layer</string>
     <string name="tv_setup_dv7_convert">Convert to 8.1</string>
     <string name="tv_setup_dv7_strip">Remove Dolby Vision</string>
     <string name="tv_setup_hdr10plus_title">Remove HDR10+ data</string>

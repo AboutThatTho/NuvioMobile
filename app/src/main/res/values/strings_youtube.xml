@@ -15,7 +15,7 @@
 
     <string name="nutube_search">Search</string>
     <string name="nutube_voice_search">Voice Search</string>
-    <string name="nutube_clear_search">Clear search</string>
+    <string name="nutube_clear_search">Clear Search</string>
 
     <string name="nutube_account">Account</string>
     <string name="nutube_sign_in">Sign in</string>
@@ -38,7 +38,7 @@
     <string name="nutube_settings_title">nuTube Settings</string>
     <string name="nutube_pinned">Pinned</string>
     <string name="nutube_check_connection">Check your connection and try again.</string>
-    <string name="nutube_try_again">Try again</string>
+    <string name="nutube_try_again">Try Again</string>
     <string name="nutube_home_picked">Your Home needs an account</string>
     <string name="nutube_home_picked_sub">YouTube only personalises Home once you\'re signed in. Live, Music and Gaming work without it.</string>
     <string name="nutube_nothing_here">Nothing to show</string>
@@ -50,7 +50,7 @@
     <string name="nutube_whos_watching">Who\'s watching?</string>
     <string name="nutube_new_playlist">New Playlist</string>
     <string name="nutube_video_added">This video goes in it</string>
-    <string name="nutube_playlist_name">Playlist name</string>
+    <string name="nutube_playlist_name">Playlist Name</string>
     <string name="nutube_save_to_new_playlist">Create and Add</string>
     <string name="nutube_delete_playlist">Delete Playlist</string>
     <string name="nutube_looking_up_channel">Finding the channel…</string>
@@ -115,7 +115,7 @@
     <string name="nutube_background">Background</string>
     <string name="nutube_pos_top_left">Top left</string>
     <string name="nutube_pos_top_center">Top middle</string>
-    <string name="nutube_pos_top_right">Top right</string>
+    <string name="nutube_pos_top_right">Top Right</string>
     <string name="nutube_pos_middle_left">Middle left</string>
     <string name="nutube_pos_center">Center</string>
     <string name="nutube_pos_middle_right">Middle right</string>

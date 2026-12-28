@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.LauncherMenuLogo
+import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LocalSideMenuFit
 import com.nuvio.tv.mobile.LocalPhonePages
 import com.nuvio.tv.ui.testing.TabletPill
@@ -30,6 +31,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,6 +63,13 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
     private val remote = object : InputModeManager {
         override val inputMode = InputMode.Keyboard
         override fun requestInputMode(inputMode: InputMode) = true
+    }
+
+    /** The menu hides for full screen Live TV, which a test before this one may have left on. */
+    @Before
+    fun leaveFullScreen() {
+        LiveTvFullscreen.active.value = false
+        LiveTvFullscreen.pending = false
     }
 
     @After
