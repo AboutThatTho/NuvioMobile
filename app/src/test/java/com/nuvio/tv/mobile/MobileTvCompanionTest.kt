@@ -144,7 +144,7 @@ class MobileTvCompanionTest {
         show("nutube-$name", video)
         verify { about.load("v1"); about.loadRelated() }
         compose.onNodeWithText("@viewer0", substring = true).assertIsDisplayed()
-        tap(text(R.string.nutube_chapters)); picture("nutube-$name-chapters")
+        tap(text(R.string.player_chapters)); picture("nutube-$name-chapters")
         tap("Opening")
         assertEquals(PhoneSays.Seek(0), sent.last())
         tap(text(R.string.playback_section_up_next)); picture("nutube-$name-next")
@@ -224,7 +224,7 @@ class MobileTvCompanionTest {
         details.value = details.value.copy(info = info.copy(liveChatKey = "live", chapters = emptyList()), comments = emptyList())
         show("live", video.copy(durationMs = 0, canSeek = false, canSkip = false))
         compose.onNodeWithText("Message 29", substring = true).assertIsDisplayed()
-        compose.onNodeWithText(text(R.string.nutube_chapters)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.player_chapters)).assertDoesNotExist()
     }
 
     @Test fun `its comments are looked up as it starts`() {

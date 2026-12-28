@@ -36,7 +36,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.input.key.Key
+import com.nuvio.tv.ui.testing.phoneClock
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.test.hasText
@@ -151,6 +156,38 @@ class DropDownMenusTest {
             settle()
             assertEquals("closed", 0, compose.onAllNodesWithText("Choice 1").fetchSemanticsNodes().size)
         }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-port-xhdpi")
+    fun `a long list that drops up on a phone stays under the clock, with its rows clear of the name`() {
+        MobileMode.touchscreen = true
+        MobileMode.phoneDevice = true
+        show { Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomEnd) { Sort(60) } }
+        press("Open")
+        val clock = 90
+        compose.phoneClock(clock)
+        settle()
+        compose.onAllNodes(isRoot()).onLast().performTouchInput { swipeUp(centerY, centerY - 333f) }
+        settle()
+        compose.picture("phone long list up")
+        val name = compose.onNodeWithText("Sort").fetchSemanticsNode().boundsInRoot
+        assertTrue("$name", name.top > clock)
+        val rows = compose.onAllNodesWithText("Choice", substring = true).fetchSemanticsNodes().filter { it.boundsInRoot.height > 0f }
+        assertTrue("$name", rows.isNotEmpty() && rows.all { it.boundsInRoot.top >= name.bottom + 12f })
+        compose.assertTapsFit()
+    }
+
+    @Test fun `the highlighted row of a long list that has scrolled is whole`() {
+        show { Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.BottomEnd) { Sort(60) } }
+        press("Open")
+        repeat(14) {
+            compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(Key.DirectionDown) }
+            settle()
+        }
+        compose.picture("long list scrolled")
+        compose.onNodeWithText("Choice 15").assertIsFocused()
+        compose.assertNothingCutOff { settle() }
     }
 
     @Test fun `it goes where there is room and never off the screen`() {

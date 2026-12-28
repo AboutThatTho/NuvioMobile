@@ -14,6 +14,7 @@ before touching it.
 - On the video itself: hold OK or a finger for 2x, tap on to skip more, pinch to fill: `NuTubeTouch` (speed `PlayerHeldSpeed`, which never saves it).
 - Play queue: `NuTubeQueue` (kept until the app closes, per profile); goes before a playlist and Autoplay's pick in `pickNext`; first row on Home with Play Queue (`withQueue`).
 - Times in descriptions and comments: `NuTubeTimes`.
+- A video's description over the player: `NuTubeDescriptionSheet`.
 - Comments: `NuTubeComments` (one comment, both layouts); the TV reads them in `YouTubePlayerPanel`, a phone in `NuTubeCommentsSheet` (also the card under the video) (the sheet itself: `NuTubeRisingSheet`) with threads, dislikes and posting in `YouTubeCommentThreads`. Posting, a channel's introduction, its tabs and posts: the engine's `community/YouTubeCommunity` (ours).
 - Channel page: `NuTubeChannelPage` (TV header, details), `mobile/MobileNuTubeChannel` (phone) and its tabs `NuTubeChannelTabs`.
 - The Library tab `NuTubeLibrary` (rows from `NuTubeYours`; an upright phone draws it as the You page), in place of History and Playlists tabs; TV: the row of other videos under the player's buttons `NuTubePlayerRow`, and the page of them Down opens `NuTubeRelatedPage`; phone: sideways swipe between tabs `mobile/MobileTabSwipe`.

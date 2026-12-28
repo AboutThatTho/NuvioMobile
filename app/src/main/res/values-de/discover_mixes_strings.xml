@@ -23,7 +23,7 @@
     <string name="discover_mixes_about">Zufällige Folgen aus %1$s, eine nach der anderen.</string>
     <string name="discover_mixes_fits">Serien, die zu diesem Mix passen</string>
     <string name="discover_mixes_add_show">Hinzufügen</string>
-    <string name="discover_mixes_watch_again">Noch einmal ansehen</string>
+    <string name="discover_mixes_watch_again">Erneut ansehen</string>
     <string name="discover_mixes_find_show">Serie suchen</string>
     <string name="discover_mixes_up_next">Als Nächstes</string>
     <string name="discover_mixes_episode">S%1$d E%2$d • %3$s</string>

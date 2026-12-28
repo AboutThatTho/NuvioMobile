@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"KANALI"</string>
     <string name="nutube_comments">"Komentet"</string>
     <string name="nutube_up_next">"Tjetra"</string>
-    <string name="nutube_chapters">"Kapitujt"</string>
     <string name="nutube_top">"Sipër"</string>
     <string name="nutube_size">"Madhësia"</string>
     <string name="nutube_background">"Sfondi"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"Hiq pëlqimin"</string>
     <string name="nutube_label_dislike">"Nuk më pëlqen"</string>
     <string name="nutube_label_undislike">"Hiq mospëlqimin"</string>
-    <string name="nutube_label_related">"Kapitujt dhe të ngjashmet"</string>
     <string name="nutube_label_chat_show">"Shfaq bisedën e drejtpërdrejtë"</string>
     <string name="nutube_label_chat_hide">"Fshih bisedën e drejtpërdrejtë"</string>
     <string name="nutube_label_channel_hide">"Fshih këtë kanal"</string>
@@ -213,11 +211,9 @@
     <string name="nutube_phone_code_hint">"Hap %1$s në telefon ose kompjuter dhe shkruaj këtë kod:"</string>
     <string name="nutube_phone_code_copied">Kodi u kopjua. Ngjite në faqen e %1$s dhe miratoje. Do të kthehesh këtu kur të përfundojë.</string>
     <string name="nutube_delete_video_confirm">"Të fshihet \"%1$s\" nga llogaria jote YouTube? Kjo nuk mund të zhbëhet."</string>
-    <string name="nutube_chapters_recommendations">"Kapitujt dhe video të tjera"</string>
     <string name="nutube_save_to_playlist">"Ruaj në listë"</string>
     <string name="nutube_related_videos">"Video të ngjashme"</string>
     <string name="nutube_replies">"Përgjigjet"</string>
-    <string name="nutube_no_chapters">"S\'ka kapituj apo video të tjera këtu."</string>
     <string name="nutube_chapters_label">"KAPITUJT"</string>
     <string name="nutube_liked">"E pëlqyer   ✓"</string>
     <string name="nutube_disliked">"Jo e pëlqyer   ✓"</string>

@@ -582,6 +582,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DriveSetupFile.kt`: DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
+- `MusicListMerge.kt`: MusicListMerge
 - `NuTubeListMerge.kt`: NuTubeListMerge
 - `SetupDevices.kt`: SetupDevice, SetupDevices
 - `SetupLock.kt`: SetupLock
@@ -932,7 +933,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
-- `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
+- `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
 - `PlayerFilmForPhone.kt`: PlayerFilmForPhone, chooseFromPhone()
@@ -988,7 +989,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
 - `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
-- `YouTubePageScrollUi.kt`: YouTubePageScrollUi
 
 ## tv/ui/screens/player/autosync
 
@@ -1145,7 +1145,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
 - `SeeThrough.kt`: faded(), solidCardColor
 - `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
-- `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), isGrey()
+- `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), seenHue(), isGrey()
 - `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
 
 ## tv/ui/util
@@ -1186,7 +1186,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
-- `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
+- `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), RelatedGrid(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
@@ -1201,7 +1201,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStreamRefresh.kt`: NuTubeStreamRefresh
 - `NuTubeSubscribedChannel.kt`: sameChannelName(), channelIdFromVideos(), openSubscribedChannel()
 - `NuTubeSubscriptions.kt`: SHORT_CARD_SHARE, NuTubeSubscriptions()
-- `NuTubeTimes.kt`: firstTime(), withTappableTimes(), DescriptionPart, descriptionParts()
+- `NuTubeTimes.kt`: firstTime(), timeIn(), withTappableTimes(), DescriptionPart, descriptionParts()
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `NuTubeTouch.kt`: NuTubeTouch, rememberNuTubeTouch(), nuTubeTouch(), NuTubeTouchHints()
 - `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightOver(), NuTubePanelPlayButton(), NuTubeUprightPanelRoom()
@@ -1683,7 +1683,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
 - `MenuPage.kt`: MenuPage
-- `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
+- `NothingCutOff.kt`: asTelevision(), phoneClock(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
 - `TabletPill.kt`: TabletPill
 
@@ -1939,6 +1939,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
+- `MusicLibrarySync.kt`: MusicLibrarySync, inOrder()
 - `MusicLikes.kt`: rememberLiked(), MusicLikes
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
@@ -2000,10 +2001,12 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/test/com/nuvio/tv/music
 
+- `LyricGapsTest.kt`: LyricGapsTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
+- `MusicLibrarySyncTest.kt`: MusicLibrarySyncTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
@@ -2016,6 +2019,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
+- `MusicSpotifySameSongTest.kt`: MusicSpotifySameSongTest
 - `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
@@ -3367,7 +3371,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
 - `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, SavedSetup, DriveStart, CloudChoice, LiveTvCloudSync
 - `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
-- `MusicListMerge.kt`: MusicListMerge
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
 - `SetupSyncProjection.kt`: SetupSyncProjection
 - `SportsFollowsSync.kt`: SportsFollowsSync
@@ -3481,6 +3484,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AvatarPickerGrid.kt`: AvatarPickerGrid()
 - `BackgroundTrailerLayer.kt`: BackgroundTrailerLayer(), BackgroundTrailerRequestEffect()
 - `BrandWordmark.kt`: BrandWordmark()
+- `ButtonNames.kt`: ButtonName(), ButtonNames, LocalButtonNames, showsName(), ButtonNameLine()
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
 - `CollectionCardGlow.kt`: rememberArtworkBackedFocusGlow(), artworkColor()
@@ -4151,6 +4155,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
+- `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()

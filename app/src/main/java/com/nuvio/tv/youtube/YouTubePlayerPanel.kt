@@ -80,7 +80,7 @@ import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
-private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES, DESCRIPTION }
+private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
 // Drawn as Nuvio draws its player side panels (ChaptersSidePanel): an elevated panel, Nuvio cards, the focus ring.
 private val RowBg: Color @Composable get() = NuvioTheme.colors.BackgroundCard
@@ -91,16 +91,13 @@ private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(
 @Composable private fun focusBorder(focused: Boolean): BorderStroke =
     if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
-/** The side panel with a video's playlists or its description. */
+/** The side panel with a video's playlists. */
 internal val PANEL_WIDTH = 520.dp
 
 /** One row in the panel's lists. */
 private class PanelEntry(
     val title: String,
     val detail: String?,
-    val titleLines: Int = 2,
-    val thumbnail: String? = null,
-    val extraDetail: String? = null,
     /** A comment or a reply ([CommentItemRow]). */
     val comment: CommentRow? = null,
     /** Holding OK on the row, when it has something to do for that. */
@@ -122,26 +119,22 @@ fun BoxScope.YouTubePlayerPanel(
     onOpenChannel: (channelId: String, name: String) -> Unit,
     onPlayVideo: (YtItem) -> Unit = {},
     onSeekTo: (Long) -> Unit = {},
-    /** Opened with Down: show chapters and recommendations first, not the action list. */
+    /** Shorts' More: other videos, rising from the bottom. */
     startWithRecommendations: Boolean = false,
     /** Opened by the player's Comments button: show the comments list first. */
     startInComments: Boolean = false,
     /** Opened by the player's Save to playlist button: show the playlists first. */
     startInPlaylists: Boolean = false,
     /** Opened by the player's Description button. */
-    startInDescription: Boolean = false,
-    /** 0 = video at full screen, 1 = recommendations fill the screen. */
-    scrollFraction: Float = 0f,
-    onScrollFractionChange: (Float) -> Unit = {}
+    startInDescription: Boolean = false
 ) {
     val state by viewModel.state.collectAsState()
     // Frosted copy of the video behind the panel, taken once when it opens.
-    var mode by remember(videoId, startWithRecommendations, startInComments, startInPlaylists, startInDescription) {
+    var mode by remember(videoId, startWithRecommendations, startInComments, startInPlaylists) {
         mutableStateOf(
             when {
                 startInComments -> PanelMode.COMMENTS
                 startInPlaylists -> PanelMode.PLAYLISTS
-                startInDescription -> PanelMode.DESCRIPTION
                 startWithRecommendations -> PanelMode.HOME
                 else -> PanelMode.COMMENTS
             }
@@ -155,9 +148,11 @@ fun BoxScope.YouTubePlayerPanel(
         viewModel.load(videoId)
         if (startInComments) viewModel.loadComments()
         if (startInPlaylists) viewModel.loadPlaylists()
-        if (com.nuvio.tv.ui.screens.player.YouTubePageScrollUi.ENABLED) {
-            viewModel.loadRelated()
-        }
+        viewModel.loadRelated()
+    }
+    if (startInDescription) {
+        NuTubeDescriptionSheet(state, onClose, onSeekTo)
+        return
     }
     // By touch: the comments rise from the bottom, as in the YouTube app, or stand beside a sideways video.
     if (startInComments && rememberIsPhoneDevice()) {
@@ -171,7 +166,7 @@ fun BoxScope.YouTubePlayerPanel(
                 viewModel.clearReplies()
                 mode = PanelMode.COMMENTS
             }
-            PanelMode.COMMENTS, PanelMode.PLAYLISTS, PanelMode.HOME, PanelMode.DESCRIPTION -> onClose()
+            PanelMode.COMMENTS, PanelMode.PLAYLISTS, PanelMode.HOME -> onClose()
         }
     }
     BackHandler { goBack() }
@@ -215,7 +210,7 @@ fun BoxScope.YouTubePlayerPanel(
             // One fluid move: the page rises from below while the video and its controls scroll up.
             var started by remember { mutableStateOf(false) }
             val pageScroll by animateFloatAsState(
-                targetValue = if (started) scrollFraction else 0f,
+                targetValue = if (started) 1f else 0f,
                 animationSpec = tween(460),
                 label = "youtube-page-scroll" // theme-check: ok (an animation label, never shown)
             )
@@ -225,7 +220,7 @@ fun BoxScope.YouTubePlayerPanel(
             LaunchedEffect(Unit) { started = true }
             // Focus goes straight onto the first card, so the remote can move down through the list. It is
             // asked again when the cards arrive, because the first one isn't on screen until then.
-            LaunchedEffect(info?.chapters?.size, state.related.size) {
+            LaunchedEffect(state.related.size) {
                 runCatching { firstItemFocus.requestFocus() }
                     .onFailure { runCatching { rootFocus.requestFocus() } }
             }
@@ -253,17 +248,11 @@ fun BoxScope.YouTubePlayerPanel(
                     )
                     RecommendationsContent(
                         title = info?.title.orEmpty(),
-                        chapters = info?.chapters.orEmpty(),
-                        chapterThumbnails = info?.chapterThumbnails.orEmpty(),
                         related = state.related,
                         loading = state.loading || state.relatedLoading,
                         firstItemFocusRequester = firstItemFocus,
                         firstItemUpFocusRequester = upToVideo,
                         onUpFromTop = onReturnToVideo,
-                        onSeekTo = { startMs ->
-                            onSeekTo(startMs)
-                            onClose()
-                        },
                         onOpenChannel = { item ->
                             item.channelId?.let { onOpenChannel(it, item.title) }
                         },
@@ -273,59 +262,24 @@ fun BoxScope.YouTubePlayerPanel(
             }
         } else {
             Column(Modifier.fillMaxSize().padding(NuvioTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                val info = state.info
-
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.nutube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.HOME -> Unit // Drawn above
                 PanelMode.PLAYLISTS -> Text(stringResource(R.string.nutube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                 PanelMode.COMMENTS -> Text(stringResource(R.string.nutube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.DESCRIPTION -> Text(stringResource(R.string.library_list_description_label), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                 PanelMode.REPLIES -> Text(stringResource(R.string.nutube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
             }
 
             val busy = when (mode) {
-                PanelMode.HOME -> state.loading && info == null || state.relatedLoading && state.related.isEmpty()
+                PanelMode.HOME -> false
                 PanelMode.PLAYLISTS -> state.playlists == null
-                PanelMode.DESCRIPTION -> state.loading && info == null
                 PanelMode.COMMENTS -> state.commentsLoading && state.comments.isEmpty()
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
             }
 
             val panelContext = androidx.compose.ui.platform.LocalContext.current
             val entries: List<PanelEntry> = when (mode) {
-                PanelMode.HOME -> buildList {
-                    val chapters = info?.chapters.orEmpty()
-                    if (chapters.isEmpty() && state.related.isEmpty() && !state.relatedLoading) {
-                        add(PanelEntry(stringResource(R.string.nutube_no_chapters), null))
-                    }
-                    if (chapters.isNotEmpty()) {
-                        add(PanelEntry(stringResource(R.string.nutube_chapters_label), null))
-                        chapters.forEach { (title, startMs) ->
-                            add(PanelEntry(title, formatChapterTime(startMs)) {
-                                onSeekTo(startMs)
-                                onClose()
-                            })
-                        }
-                    }
-                    add(PanelEntry(stringResource(R.string.nutube_related_videos), null))
-                    state.related.forEach { item ->
-                        add(PanelEntry(
-                            title = item.title,
-                            detail = item.author,
-                            extraDetail = listOfNotNull(item.meta, item.postTime, item.badge).distinct().joinToString("  ·  ").takeIf { it.isNotBlank() },
-                            thumbnail = item.thumbnail,
-                            onClick = { onPlayVideo(item) }
-                        ))
-                    }
-                }
-                PanelMode.DESCRIPTION -> buildList {
-                    if (info == null) return@buildList
-                    add(PanelEntry(info.title, listOfNotNull(info.viewCount, info.publishedDate).joinToString("  ·  "), titleLines = Int.MAX_VALUE))
-                    descriptionParts(info.description.orEmpty()).forEach { part ->
-                        add(PanelEntry(part.text, null, titleLines = Int.MAX_VALUE) { part.timeMs?.let { onSeekTo(it); onClose() } })
-                    }
-                }
+                PanelMode.HOME -> emptyList()
                 PanelMode.PLAYLISTS -> state.playlists.orEmpty().map { row ->
                     PanelEntry(if (row.contains) "${row.title}   ✓" else row.title, null) { viewModel.togglePlaylist(row) }
                 }
@@ -367,9 +321,8 @@ fun BoxScope.YouTubePlayerPanel(
             if (!busy && (entries.isEmpty() || (mode == PanelMode.REPLIES && state.replies.isEmpty()))) {
                 Text(
                     when (mode) {
-                        PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.nutube_loading_recommendations) else stringResource(R.string.nutube_no_chapters)
+                        PanelMode.HOME -> ""
                         PanelMode.PLAYLISTS -> stringResource(R.string.nutube_no_playlists)
-                        PanelMode.DESCRIPTION -> stringResource(R.string.nutube_details_failed)
                         PanelMode.COMMENTS -> stringResource(R.string.nutube_no_comments)
                         PanelMode.REPLIES -> stringResource(R.string.nutube_no_replies)
                     },
@@ -431,14 +384,11 @@ fun BoxScope.YouTubePlayerPanel(
 @Composable
 private fun RecommendationsContent(
     title: String,
-    chapters: List<Pair<String, Long>>,
-    chapterThumbnails: Map<Long, String>,
     related: List<YtItem>,
     loading: Boolean,
     firstItemFocusRequester: FocusRequester,
     firstItemUpFocusRequester: FocusRequester? = null,
     onUpFromTop: () -> Unit = {},
-    onSeekTo: (Long) -> Unit,
     onOpenChannel: (YtItem) -> Unit,
     onPlayVideo: (YtItem) -> Unit
 ) {
@@ -450,7 +400,7 @@ private fun RecommendationsContent(
     val before = remember { intArrayOf(queued.size) }
     LaunchedEffect(queued.size) {
         if (queued.size < before[0]) runCatching { firstItemFocusRequester.requestFocus() }
-        else if (before[0] == 0 && queued.isNotEmpty()) list.animateScrollToItem(if (chapters.isEmpty()) 2 else 4)
+        else if (before[0] == 0 && queued.isNotEmpty()) list.animateScrollToItem(2)
         before[0] = queued.size
     }
     // Rows are named (key): the one with the highlight stays itself when the queue comes in above it.
@@ -472,30 +422,6 @@ private fun RecommendationsContent(
             modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (chapters.isNotEmpty()) {
-                item(key = "chaptersTitle") {
-                    Text(stringResource(R.string.nutube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
-                }
-                item(key = "chapters") {
-                    val chapterRow = rememberLazyListState()
-                    LazyRow(modifier = Modifier.rowEdgeFade(chapterRow), state = chapterRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        items(chapters.size) { index ->
-                            val (chapterTitle, startMs) = chapters[index]
-                            RecommendationCard(
-                                title = chapterTitle,
-                                detail = "",
-                                badge = formatChapterTime(startMs),
-                                thumbnail = chapterThumbnails[startMs],
-                                focusRequester = if (index == 0) firstItemFocusRequester else null,
-                                upFocusRequester = if (index == 0) firstItemUpFocusRequester else null,
-                                onUpFromTop = onUpFromTop,
-                                onClick = { onSeekTo(startMs) }
-                            )
-                        }
-                    }
-                }
-            }
-
             if (queued.isNotEmpty()) {
                 item(key = "queueTitle") { Text(stringResource(R.string.iptv_od_queue), style = MaterialTheme.typography.titleSmall, color = TextMain) }
                 item(key = "queue") {
@@ -524,8 +450,8 @@ private fun RecommendationsContent(
                     LazyRow(modifier = Modifier.rowEdgeFade(relatedRow), state = relatedRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(related.size) { index ->
                             val item = related[index]
-                            val focusRequester = if (chapters.isEmpty() && index == 0) firstItemFocusRequester else null
-                            val upFocusRequester = if (chapters.isEmpty() && index == 0) firstItemUpFocusRequester else null
+                            val focusRequester = if (index == 0) firstItemFocusRequester else null
+                            val upFocusRequester = if (index == 0) firstItemUpFocusRequester else null
                             if (item.kind == YtKind.CHANNEL) {
                                 ChannelRecommendationCard(
                                     channel = item,
@@ -562,7 +488,7 @@ internal fun RecommendationCard(
     thumbnail: String?,
     /** Holding OK (or a finger) on the card. */
     onHold: (() -> Unit)? = null,
-    /** The duration (or a chapter's start), drawn on the thumbnail. */
+    /** The duration, drawn on the thumbnail. */
     badge: String? = null,
     focusRequester: FocusRequester?,
     upFocusRequester: FocusRequester? = null,
@@ -781,7 +707,7 @@ private fun NavigableList(
             .fillMaxWidth()
             .focusRequester(focus)
             .spokenCursor(
-                if (onHeader) headerSpoken else entries.getOrNull(selected)?.let { listOfNotNull(it.comment?.comment?.author, it.title, it.detail, it.extraDetail).joinToString(", ") }
+                if (onHeader) headerSpoken else entries.getOrNull(selected)?.let { listOfNotNull(it.comment?.comment?.author, it.title, it.detail).joinToString(", ") }
             )
             .focusable()
             .onPreviewKeyEvent { e ->
@@ -854,28 +780,14 @@ private fun NavigableList(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (!entry.thumbnail.isNullOrBlank()) {
-                        AsyncImage(
-                            model = entry.thumbnail,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .width(124.dp)
-                                .height(70.dp)
-                                .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.SurfaceVariant)
-                        )
-                    }
                     Column(
                         modifier
                             .weight(1f)
-                            .padding(horizontal = if (entry.thumbnail.isNullOrBlank()) 6.dp else 0.dp, vertical = 3.dp)
+                            .padding(horizontal = 6.dp, vertical = 3.dp)
                     ) {
-                        Text(entry.title, style = MaterialTheme.typography.bodyLarge, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+                        Text(entry.title, style = MaterialTheme.typography.bodyLarge, color = TextMain, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         if (!entry.detail.isNullOrBlank()) {
                             Text(entry.detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        if (!entry.extraDetail.isNullOrBlank()) {
-                            Text(entry.extraDetail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

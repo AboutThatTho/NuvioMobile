@@ -10,9 +10,12 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -74,6 +77,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.KeepStatusBar
 import com.nuvio.tv.mobile.mobileSemanticTap
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
@@ -240,7 +244,13 @@ internal fun DropDownPanel(
             val density = LocalDensity.current
             val gap = with(density) { NuvioTheme.spacing.md.roundToPx() }
             val bar = WindowInsets.navigationBars.getBottom(density)
-            val place = remember(screen, anchor, gap, bar) { DropDownPlace(anchor.translate(-screen.topLeft), screen.width.roundToInt(), screen.height.roundToInt() - bar, gap) }
+            // A phone has room to keep rows that scroll away from being cut off right against the button and the name; on a TV the longest menus just fit.
+            val phone = rememberIsPhoneDevice()
+            // A phone's clock and camera: a menu that drops up stays under them.
+            val clock = WindowInsets.statusBars.union(WindowInsets.displayCutout).getTop(density)
+            val place = remember(screen, anchor, gap, bar, clock, phone) {
+                DropDownPlace(anchor.translate(-screen.topLeft), screen.width.roundToInt(), screen.height.roundToInt() - bar, gap, clock, if (phone) gap * 2 / 3 else gap / 3)
+            }
             val shape = RoundedCornerShape(with(density) { (corner?.toPx() ?: (anchor.height / 2)).toDp() + gap.toDp() }.coerceAtMost(MOST_CORNER))
             // Stays as wide as it has been: a row whose value gets shorter ("No Sound" to "Off") must not pull the panel in.
             var widest by remember { mutableIntStateOf(0) }
@@ -287,7 +297,7 @@ internal fun DropDownPanel(
                     )
                 }
                 if (place.up) {
-                    Box(Modifier.padding(start = NuvioTheme.skin.parts.panelRoom, end = NuvioTheme.skin.parts.panelRoom, top = NuvioTheme.spacing.lg)) { name() }
+                    Box(Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom).padding(top = NuvioTheme.spacing.lg, bottom = if (phone && title.isNotBlank()) NuvioTheme.spacing.md else NuvioTheme.spacing.none)) { name() }
                     more()
                     content()
                     DropDownHead(place, false, { button(close) }, {})
@@ -337,8 +347,8 @@ private fun DropDownHead(place: DropDownPlace, beside: Boolean, button: @Composa
     }
 }
 
-/** Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it. */
-internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenHeight: Int, val gap: Int) {
+/** Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it, [clock] the height of a phone's clock and camera, [inside] the room between the button and the rows. */
+internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenHeight: Int, val gap: Int, clock: Int = 0, inside: Int = gap / 3) {
     /** The button is in the right half: the panel's right side is at the button, and it extends to the left. */
     val atRight = button.center.x > screenWidth / 2f
     private val below = screenHeight - button.bottom
@@ -347,9 +357,9 @@ internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenH
     private val edgeBottom = (button.bottom.roundToInt() + gap).coerceAtMost(screenHeight)
 
     /** The room over and under the button in its part of the panel; with the rows' own, they are as far from it as from each other. */
-    val headTop = if (up) gap / 3 else button.top.roundToInt() - edgeTop
-    val headBottom = if (up) edgeBottom - button.bottom.roundToInt() else gap / 3
-    val tallest = (if (up) edgeBottom - gap else screenHeight - edgeTop - gap).coerceAtLeast(0)
+    val headTop = if (up) inside else button.top.roundToInt() - edgeTop
+    val headBottom = if (up) edgeBottom - button.bottom.roundToInt() else inside
+    val tallest = (if (up) edgeBottom - clock - gap else screenHeight - edgeTop - gap).coerceAtLeast(0)
 
     fun left(width: Int): Int =
         (if (atRight) button.right.roundToInt() + gap - width else button.left.roundToInt() - gap).coerceIn(0, (screenWidth - width).coerceAtLeast(0))

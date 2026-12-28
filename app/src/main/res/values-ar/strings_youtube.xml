@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">على هاتفك أو جهاز الكمبيوتر، انتقل إلى %1$s وأدخل:</string>
     <string name="nutube_phone_code_copied">تم نسخ الرمز. الصقه في صفحة %1$s ثم وافق. ستعود إلى هنا عند الانتهاء.</string>
     <string name="nutube_delete_video_confirm">هل تريد حذف "%1$s" من حسابك في YouTube؟ لا يمكن التراجع عن هذا.</string>
-    <string name="nutube_chapters_recommendations">الفصول والتوصيات</string>
     <string name="nutube_save_to_playlist">حفظ في قائمة التشغيل</string>
     <string name="nutube_comments">تعليقات</string>
     <string name="nutube_related_videos">مقاطع الفيديو ذات الصلة</string>
     <string name="nutube_replies">الردود</string>
-    <string name="nutube_no_chapters">لا توجد فصول أو توصيات لإظهارها.</string>
     <string name="nutube_chapters_label">الفصول</string>
     <string name="nutube_liked">أعجبني ✓</string>
     <string name="nutube_disliked">لم يعجبني ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">قم بتسجيل الدخول على صفحة nuTube لتسجيل الإعجاب بالتعليقات.</string>
     <string name="nutube_up_next">التالي</string>
     <string name="nutube_back_return">العودة إلى الفيديو</string>
-    <string name="nutube_chapters">فصول</string>
     <string name="nutube_related_suggestions">مقاطع الفيديو والاقتراحات ذات الصلة</string>
     <string name="nutube_no_recommendations">لا توجد توصيات متاحة.</string>
     <string name="nutube_sort_by">الترتيب حسب</string>
@@ -269,7 +266,6 @@
     <string name="nutube_label_unlike">"إزالة الإعجاب"</string>
     <string name="nutube_label_dislike">"لم يعجبني"</string>
     <string name="nutube_label_undislike">"إزالة عدم الإعجاب"</string>
-    <string name="nutube_label_related">"الفصول والفيديوهات ذات الصلة"</string>
     <string name="nutube_label_chat_show">"عرض الدردشة المباشرة"</string>
     <string name="nutube_label_chat_hide">"إخفاء الدردشة المباشرة"</string>
     <string name="nutube_label_channel_hide">"إخفاء هذه القناة"</string>

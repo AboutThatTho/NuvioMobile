@@ -27,14 +27,12 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Search
@@ -56,6 +54,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -74,18 +73,19 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.core.discover.DiscoverMixRecipe
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.DiscoverMix
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.DiscoverMixPick
 import com.nuvio.tv.domain.model.DiscoverMixShow
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.mobile.mobilePageScroll
-import com.nuvio.tv.mobile.mobileRowScroll
-import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.localizedGenreLabel
@@ -98,7 +98,7 @@ private val TILE_LOWEST = 150.dp
 private val MOBILE_TILE_LOWEST = 104.dp
 private val TILE_TALLEST = 216.dp
 private const val ADD_TILE_KEY = "add"
-private const val ADJUST = "adjust"
+private const val OPTIONS = "options"
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -115,6 +115,7 @@ fun DiscoverMixScreen(
     val gone by viewModel.gone.collectAsStateWithLifecycle()
     val pickSources by viewModel.pickSources.collectAsStateWithLifecycle()
     val savedAs by viewModel.savedAs.collectAsStateWithLifecycle()
+    var choosing by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
@@ -173,55 +174,38 @@ fun DiscoverMixScreen(
                     top = NuvioTheme.spacing.md
                 )
         ) {
-            val switches: @Composable () -> Unit = {
-                if (current != null) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                    DiscoverWord(stringResource(R.string.discover_mixes_unwatched_only), { viewModel.setUnwatchedOnly(!current.unwatchedOnly) }, focus("unwatched"), on = current.unwatchedOnly)
-                    DiscoverWord(stringResource(R.string.discover_mixes_keep_playing), { viewModel.setKeepPlaying(!current.keepPlaying) }, focus("keep"), on = current.keepPlaying)
-                    DiscoverWord(stringResource(R.string.discover_mixes_pick_sources), { viewModel.setPickSources(!pickSources) }, focus("pick"), on = pickSources)
-                }
-            }
-            Row(Modifier.fillMaxWidth().padding(DiscoverRowRoom), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Shuffle, null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(NuvioTheme.spacing.lg))
-                Spacer(Modifier.width(NuvioTheme.spacing.xs))
-                Text(current?.name.orEmpty(), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                if (current != null && !ranOut && !com.nuvio.tv.mobile.rememberIsMobileView()) switches()
-            }
-            if (current != null && !ranOut && com.nuvio.tv.mobile.rememberIsMobileView()) Row(Modifier.mobileScrollX().padding(horizontal = NuvioTheme.spacing.sm)) { switches() }
-            Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().mobilePageScroll().padding(DiscoverRowRoom),
-                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-            ) {
-                if (episode != null) DiscoverHeroLogo(current?.shows?.firstOrNull { it.sameShow(episode.show) }?.logo ?: episode.meta.logo, episode.meta.name, if (compact) LOGO_SMALL else LOGO_TALL)
-                else MixMessageFor(state.loading, pick)
-                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), modifier = Modifier.focusGroup().mobileRowScroll()) {
+            // A phone held sideways has no height for the buttons under the words, so they stand beside them.
+            val beside = phone && !com.nuvio.tv.mobile.rememberIsMobileView()
+            val actions: @Composable () -> Unit = {
+                DiscoverHeroActions {
                     if (episode != null || (state.loading && !ranOut)) {
-                        MixButton(
+                        MixCircle(
                             label = stringResource(if (counting) R.string.discover_mixes_play_now else R.string.discover_mixes_play),
                             icon = Icons.Default.PlayArrow,
                             enabled = episode != null,
-                            focusRequester = primaryFocus,
+                            modifier = Modifier.focusRequester(primaryFocus),
                             onClick = { viewModel.play()?.let { onPlay(it, pickSources) } }
                         )
                     }
                     if (ranOut) {
-                        MixButton(
+                        MixCircle(
                             label = stringResource(R.string.discover_mixes_watch_again),
                             icon = Icons.Default.Replay,
-                            focusRequester = if (offers.isEmpty()) primaryFocus else null,
+                            modifier = if (offers.isEmpty()) Modifier.focusRequester(primaryFocus) else Modifier,
                             onClick = { viewModel.setUnwatchedOnly(false) }
                         )
-                        MixButton(
+                        MixCircle(
                             label = stringResource(R.string.discover_mixes_find_show),
                             icon = Icons.Default.Search,
-                            focusRequester = opener(FIND),
+                            modifier = focus(FIND),
                             onClick = { open(FIND, onFindShow) }
                         )
                     } else if (pick !is DiscoverMixPick.NoShows) {
-                        MixButton(
+                        MixCircle(
                             label = stringResource(R.string.discover_mixes_remix),
                             icon = Icons.Default.Shuffle,
                             enabled = !state.loading,
-                            focusRequester = if (pick is DiscoverMixPick.Unavailable) primaryFocus else null,
+                            modifier = if (pick is DiscoverMixPick.Unavailable) Modifier.focusRequester(primaryFocus) else Modifier,
                             onClick = {
                                 remixPressed = counting
                                 viewModel.remix()
@@ -229,46 +213,62 @@ fun DiscoverMixScreen(
                         )
                     }
                     if (counting) {
-                        MixButton(label = stringResource(R.string.discover_mixes_stop), icon = Icons.Default.Stop, onClick = viewModel::stop)
+                        MixCircle(label = stringResource(R.string.discover_mixes_stop), icon = Icons.Default.Stop, onClick = viewModel::stop)
                     } else if (current != null && current.readyMade) {
-                        MixButton(
-                            label = stringResource(if (savedAs != null) R.string.discover_premix_saved else R.string.discover_premix_save),
+                        MixCircle(
+                            label = stringResource(if (savedAs != null) R.string.library_source_saved else R.string.discover_mixes_save),
                             icon = if (savedAs != null) Icons.Default.Check else Icons.Default.Add,
-                            enabled = savedAs == null && current.shows.isNotEmpty(),
+                            enabled = current.shows.isNotEmpty(),
                             onClick = viewModel::saveToMine
                         )
-                        current.recipe?.takeIf { com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it) != null }?.let { recipe ->
-                            MixButton(
-                                label = stringResource(R.string.discover_premix_adjust),
+                    }
+                    if (current != null) {
+                        MenuButton({
+                            if (counting) returnTo = OPTIONS
+                            viewModel.stop()
+                            choosing = true
+                        }) { place, press ->
+                            MixCircle(
+                                label = stringResource(R.string.mui_options),
                                 icon = Icons.Default.Tune,
-                                focusRequester = opener(ADJUST),
-                                onClick = { open(ADJUST) { onAdjust(recipe) } }
+                                modifier = focus(OPTIONS).then(if (pick is DiscoverMixPick.NoShows) Modifier.focusRequester(primaryFocus) else Modifier),
+                                place = place,
+                                onClick = press
                             )
                         }
-                    } else if (current != null) {
-                        MixButton(
-                            label = stringResource(R.string.discover_mixes_edit),
-                            icon = Icons.Default.Edit,
-                            focusRequester = if (pick is DiscoverMixPick.NoShows) primaryFocus else null,
-                            onClick = {
-                                viewModel.stop()
-                                editing = true
-                            }
+                        if (choosing) MixOptionsMenu(
+                            mix = current,
+                            pickSources = pickSources,
+                            viewModel = viewModel,
+                            onAdjust = { recipe -> open(OPTIONS) { onAdjust(recipe) } },
+                            onEdit = { editing = true },
+                            onDismiss = { choosing = false }
                         )
                     }
                 }
-                if (episode != null) MixEpisodeText(episode, state.loading, state.countdown, compact)
-                state.noLink?.let { missed ->
-                    val name = listOfNotNull(missed.meta.name.ifBlank { missed.show.name }, missed.video.code()).joinToString(" ")
-                    Text(
-                        text = if (state.noLinkStopped) stringResource(R.string.discover_premix_no_link_stopped)
-                        else stringResource(R.string.discover_premix_no_link_skipped, name),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
+            }
+            Box(Modifier.weight(1f).fillMaxWidth().then(if (beside) Modifier else Modifier.mobilePageScroll()).padding(DiscoverRowRoom)) {
+                DiscoverHeroFit(NuvioTheme.spacing.sm) {
+                    current?.let { DiscoverArtLabel(it.name, art, Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))) }
+                    if (episode != null) {
+                        DiscoverHeroLogo(current?.shows?.firstOrNull { it.sameShow(episode.show) }?.logo ?: episode.meta.logo, episode.meta.name, if (compact) LOGO_SMALL else LOGO_TALL)
+                        MixEpisodeText(episode, state.loading, state.countdown)
+                    } else MixMessageFor(state.loading, pick)
+                    state.noLink?.let { missed ->
+                        val name = listOfNotNull(missed.meta.name.ifBlank { missed.show.name }, missed.video.code()).joinToString(" ")
+                        Text(
+                            text = if (state.noLinkStopped) stringResource(R.string.discover_premix_no_link_stopped)
+                            else stringResource(R.string.discover_premix_no_link_skipped, name),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NuvioTheme.colors.TextSecondary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
+                        )
+                    }
+                    if (!beside) actions()
                 }
+                if (beside) Box(Modifier.align(Alignment.BottomEnd)) { actions() }
             }
             if (ranOut) {
                 if (offers.isNotEmpty()) {
@@ -294,14 +294,16 @@ fun DiscoverMixScreen(
             } else if (current != null && current.shows.isNotEmpty()) {
                 val comingWord = stringResource(R.string.discover_mixes_coming_up)
                 val addWord = stringResource(R.string.discover_mixes_find_show)
+                val selectedTab = opener(state.tabShow?.let { TAB_SHOW + it } ?: TAB_COMING)
                 DiscoverTabs(
-                    selected = opener(state.tabShow?.let { TAB_SHOW + it } ?: TAB_COMING),
+                    selected = selectedTab,
                     items = buildList {
                         add(DiscoverTabItem(TAB_COMING, comingWord, state.tabShow == null))
                         current.shows.forEach { add(DiscoverTabItem(TAB_SHOW + it.id, it.name, state.tabShow == it.id)) }
                         if (!current.readyMade) add(DiscoverTabItem(ADD_TILE_KEY, addWord, false))
                     },
                     focus = ::focus,
+                    up = primaryFocus,
                     onFocused = { item ->
                         when {
                             item.key == TAB_COMING -> viewModel.focusTab(null)
@@ -318,13 +320,7 @@ fun DiscoverMixScreen(
                 val tiles = remember(state.tabShow, episode, state.coming, state.showEpisodes) {
                     if (state.tabShow == null) mixQueueTiles(episode, state.coming) else state.showEpisodes.distinctBy { it.key }
                 }
-                val row = rememberLazyListState()
-                LazyRow(
-                    state = row,
-                    modifier = Modifier.fillMaxWidth().height(tileHeight + NuvioTheme.spacing.md).rowEdgeFade(row, DiscoverFocusRoom),
-                    contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-                ) {
+                DiscoverStrip(tileHeight, up = selectedTab, first = tiles.firstOrNull()?.let { opener(it.tileKey()) }) {
                     itemsIndexed(tiles, key = { _, it -> it.meta.id + it.video.id }) { index, item ->
                         DiscoverWideTile(
                             picture = item.video.thumbnail ?: item.meta.backdropUrl ?: item.show.backdrop,
@@ -333,7 +329,7 @@ fun DiscoverMixScreen(
                             height = tileHeight,
                             onClick = { viewModel.playFrom(item)?.let { onPlay(it, pickSources) } },
                             badge = if (index == 0 && state.tabShow == null) stringResource(R.string.discover_mixes_up_next) else null,
-                            modifier = focus("tile_" + item.meta.id + item.video.id)
+                            modifier = focus(item.tileKey())
                         )
                     }
                 }
@@ -380,6 +376,8 @@ fun DiscoverMixScreen(
     }
 }
 
+private fun DiscoverMixPick.Episode.tileKey(): String = "tile_" + meta.id + video.id
+
 @Composable
 private fun MixMessageFor(loading: Boolean, pick: DiscoverMixPick?) {
     when {
@@ -391,7 +389,7 @@ private fun MixMessageFor(loading: Boolean, pick: DiscoverMixPick?) {
 }
 
 @Composable
-private fun MixEpisodeText(episode: DiscoverMixPick.Episode, loading: Boolean, countdown: Int?, compact: Boolean) {
+private fun MixEpisodeText(episode: DiscoverMixPick.Episode, loading: Boolean, countdown: Int?) {
     val context = LocalContext.current
     val status = when {
         loading -> stringResource(R.string.discover_mixes_choosing)
@@ -411,9 +409,9 @@ private fun MixEpisodeText(episode: DiscoverMixPick.Episode, loading: Boolean, c
         text = episode.video.overview?.takeIf(String::isNotBlank) ?: episode.meta.description.orEmpty(),
         style = MaterialTheme.typography.bodyMedium,
         color = NuvioTheme.colors.TextPrimary,
-        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 4 else if (compact) 1 else 2,
+        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 4 else 2,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
+        modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
     )
     val runtime = formatHeroRuntime(episode.video.runtime?.let { "$it min" } ?: episode.meta.runtime)
     val year = episode.video.released?.take(4)?.takeIf(String::isNotBlank) ?: episode.meta.releaseInfo
@@ -593,20 +591,43 @@ private fun Video.code(): String? =
     if (season == null && episode == null) null else stringResource(R.string.discover_mixes_episode_short, season ?: 0, episode ?: 0)
 
 @Composable
-private fun MixButton(
+private fun MixCircle(
     label: String,
+    icon: ImageVector,
     onClick: () -> Unit,
-    icon: ImageVector? = null,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    focusRequester: FocusRequester? = null
+    place: Modifier = Modifier
+) = DiscoverCircle(label, onClick, modifier, enabled = enabled, place = place) { DiscoverCircleIcon(icon) }
+
+/** How the channel plays, and changing what is in it. A switch stays in the menu, so several can be set at once. */
+@Composable
+private fun MixOptionsMenu(
+    mix: DiscoverMix,
+    pickSources: Boolean,
+    viewModel: DiscoverMixViewModel,
+    onAdjust: (recipe: String) -> Unit,
+    onEdit: () -> Unit,
+    onDismiss: () -> Unit
 ) {
-    DiscoverChip(
-        label = label,
-        onClick = onClick,
-        modifier = Modifier.heightIn(min = NuvioTheme.spacing.xxxl).then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
-        enabled = enabled,
-        icon = if (icon != null) ({ Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp)) }) else null
-    )
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+    val value: @Composable (Boolean) -> String = { stringResource(if (it) R.string.discover_picks_on else R.string.discover_picks_off) }
+    NuvioMenuDialog(title = stringResource(R.string.mui_options), onDismiss = onDismiss) {
+        NuvioMenuRow(
+            label = stringResource(R.string.discover_mixes_unwatched_only),
+            value = value(mix.unwatchedOnly),
+            onClick = { viewModel.setUnwatchedOnly(!mix.unwatchedOnly) },
+            modifier = Modifier.focusRequester(first)
+        )
+        NuvioMenuRow(label = stringResource(R.string.discover_mixes_keep_playing), value = value(mix.keepPlaying), onClick = { viewModel.setKeepPlaying(!mix.keepPlaying) })
+        NuvioMenuRow(label = stringResource(R.string.discover_mixes_pick_sources), value = value(pickSources), onClick = { viewModel.setPickSources(!pickSources) })
+        if (!mix.readyMade) {
+            NuvioMenuRow(label = stringResource(R.string.discover_mixes_edit), onClick = { onDismiss(); onEdit() })
+        } else mix.recipe?.takeIf { DiscoverMixRecipe.decode(it) != null }?.let { recipe ->
+            NuvioMenuRow(label = stringResource(R.string.discover_premix_adjust), onClick = { onDismiss(); onAdjust(recipe) })
+        }
+    }
 }
 
 @Composable

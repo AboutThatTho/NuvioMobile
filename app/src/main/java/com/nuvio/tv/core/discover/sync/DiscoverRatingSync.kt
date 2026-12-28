@@ -72,6 +72,8 @@ class DiscoverRatingSync @Inject constructor(
         val connected = clients.filter { it.connected() }
         if (connected.isEmpty()) return null
         val required = connected.map { it.providerId.storageId }.toSet()
+        // Nothing left to send: the only trackers signed in already have it.
+        queued.values.filter { it.done.containsAll(required) }.forEach { store.dropOut(profileId, it.title.id, it.action.stamp) }
         var retry: Long? = null
         connected.forEach { client ->
             val provider = client.providerId.storageId

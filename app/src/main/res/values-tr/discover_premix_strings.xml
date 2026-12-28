@@ -3,7 +3,6 @@
     <string name="discover_premix_word">Karışımlar</string>
     <string name="discover_premix_kind">Hazır karışım</string>
     <string name="discover_premix_own">Kendi karışımınızı yapın</string>
-    <string name="discover_premix_save">Karışımlarıma kaydet</string>
     <string name="discover_premix_saved">Karışımlarıma kaydedildi</string>
     <string name="discover_premix_adjust">Bu karışımı ayarla</string>
     <string name="discover_premix_and_more">%1$s ve daha fazlası</string>

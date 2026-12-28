@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">Ga op je telefoon of computer naar %1$s en voer het volgende in:</string>
     <string name="nutube_phone_code_copied">De code is gekopieerd. Plak hem op de pagina van %1$s en keur het goed. Daarna kom je hier terug.</string>
     <string name="nutube_delete_video_confirm">"%1$s" verwijderen uit uw YouTube-account? Dit kan niet ongedaan worden gemaakt.</string>
-    <string name="nutube_chapters_recommendations">Hoofdstukken &amp; aanbevelingen</string>
     <string name="nutube_save_to_playlist">Opslaan in afspeellijst</string>
     <string name="nutube_comments">Opmerkingen</string>
     <string name="nutube_related_videos">Gerelateerde video\'s</string>
     <string name="nutube_replies">Antwoorden</string>
-    <string name="nutube_no_chapters">Er zijn geen hoofdstukken of aanbevelingen om te laten zien.</string>
     <string name="nutube_chapters_label">HOOFDSTUKKEN</string>
     <string name="nutube_liked">Vind ik leuk ✓</string>
     <string name="nutube_disliked">Vind ik niet leuk ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Log in op de nuTube pagina om reacties leuk te vinden.</string>
     <string name="nutube_up_next">Volgende</string>
     <string name="nutube_back_return">TERUG Terug naar video</string>
-    <string name="nutube_chapters">Hoofdstukken</string>
     <string name="nutube_related_suggestions">Gerelateerde video\'s en suggesties</string>
     <string name="nutube_no_recommendations">Geen aanbevelingen beschikbaar.</string>
     <string name="nutube_sort_by">Sorteer op</string>
@@ -267,7 +264,6 @@
     <string name="nutube_label_unlike">"Vind-ik-leuk verwijderen"</string>
     <string name="nutube_label_dislike">"Niet leuk"</string>
     <string name="nutube_label_undislike">"Niet leuk verwijderen"</string>
-    <string name="nutube_label_related">"Hoofdstukken en gerelateerd"</string>
     <string name="nutube_label_chat_show">"Livechat tonen"</string>
     <string name="nutube_label_chat_hide">"Livechat verbergen"</string>
     <string name="nutube_label_channel_hide">"Dit kanaal verbergen"</string>

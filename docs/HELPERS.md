@@ -31,6 +31,12 @@ to change a line, change the KDoc.
   - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
   - `BrandWordmark()`: [LauncherLogo] in the colours picked under App Icon & Banner.
+- `ButtonNames.kt`
+  - `ButtonName()`: The highlighted icon button's name in a small pill, as under the players' buttons.
+  - `ButtonNames`: Which button of a row is highlighted, for the row's [ButtonNameLine]; its buttons say so with [showsName].
+  - `LocalButtonNames`
+  - `showsName()`: Shows [name] in the row's [ButtonNameLine] while this button is highlighted.
+  - `ButtonNameLine()`: The line under a row of icon buttons that names the highlighted one, right under it.
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
@@ -186,7 +192,7 @@ to change a line, change the KDoc.
   - `DropDownFrom()`: The menu of a [MenuButton].
   - `DropDownRows()`: The rows of a menu, as wide as the panel; they scroll when there are more than fit.
   - `DropDownPanel()`: The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels).
-  - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it.
+  - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it, [clock] the height of a phone's clock and camera, [insi...
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A menu of actions: over the page, or dropping down from the [MenuButton] that opened it.
   - `NuvioMenuWidth`: How wide every menu and pick list is, so going from one into the next never makes the window jump.
@@ -600,6 +606,7 @@ to change a line, change the KDoc.
   - `SkinToneMixer`: Works out a theme's [SkinTone]s for one accent.
   - `readable()`
   - `hue()`: 0 to 360.
+  - `seenHue()`: The hue as the eye sees it (Oklab's), 0 to 360: evenly spread, where [hue] bunches the blues and greens.
   - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`
@@ -638,7 +645,7 @@ to change a line, change the KDoc.
   - `UserTheme`: A theme someone made.
   - `ReadTheme`: What reading a file gave: the [theme], and the settings in it that were left out or pulled into range.
   - `ThemeFile`
-  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
+  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `pastel(36, 80)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
 - `Type.kt`
   - `DMSansFamily`
   - `InterFamily`

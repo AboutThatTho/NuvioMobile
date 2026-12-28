@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">"Visite %1$s num telemóvel ou computador e escreva este código:"</string>
     <string name="nutube_phone_code_copied">O código está copiado. Cole-o na página do %1$s e aprove. Volta aqui quando terminar.</string>
     <string name="nutube_delete_video_confirm">"Apagar \"%1$s\" da sua conta YouTube? Não é possível anular."</string>
-    <string name="nutube_chapters_recommendations">"Capítulos e mais vídeos"</string>
     <string name="nutube_save_to_playlist">"Guardar numa playlist"</string>
     <string name="nutube_comments">Comentários</string>
     <string name="nutube_related_videos">Vídeos relacionados</string>
     <string name="nutube_replies">Respostas</string>
-    <string name="nutube_no_chapters">"Não há capítulos nem outros vídeos."</string>
     <string name="nutube_chapters_label">CAPÍTULOS</string>
     <string name="nutube_liked">Gostei ✓</string>
     <string name="nutube_disliked">Não gostei ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">"Associe uma conta YouTube nas definições do nuTube para gostar de comentários."</string>
     <string name="nutube_up_next">A seguir</string>
     <string name="nutube_back_return">"VOLTAR  ao vídeo"</string>
-    <string name="nutube_chapters">Capítulos</string>
     <string name="nutube_related_suggestions">Vídeos e sugestões relacionados</string>
     <string name="nutube_no_recommendations">Nenhuma recomendação disponível.</string>
     <string name="nutube_sort_by">Ordenar por</string>
@@ -264,7 +261,6 @@
     <string name="nutube_label_unlike">"Remover Gostei"</string>
     <string name="nutube_label_dislike">"Não gostei"</string>
     <string name="nutube_label_undislike">"Remover Não gostei"</string>
-    <string name="nutube_label_related">"Capítulos e relacionados"</string>
     <string name="nutube_label_chat_show">"Mostrar chat ao vivo"</string>
     <string name="nutube_label_chat_hide">"Ocultar chat ao vivo"</string>
     <string name="nutube_label_channel_hide">"Ocultar este canal"</string>

@@ -13,7 +13,6 @@
     <string name="rating_failed">"%1$s-এ আপনার রেটিং আপডেট করা যায়নি"</string>
     <string name="tracking_ratings_subtitle">"আপনার রেটিং কোথায় সেভ হবে ও কোথা থেকে দেখাবে"</string>
     <string name="tracking_ratings_dialog_subtitle">"বিস্তারিত পেজ থেকে টাইটেল রেট দিন। আপনার বাছা সার্ভিসে রেটিং সেভ হয় ও সেখান থেকেই দেখায়।"</string>
-    <string name="tracking_ratings_off_description">"রেট বোতাম লুকান।"</string>
     <string name="tracking_ratings_simkl_description">"মুভি ও অনুষ্ঠান রেট দিন। Simkl তালিকায় না থাকা টাইটেল রেট দিলে তা তালিকায় যোগ হয়।"</string>
     <string name="tracking_ratings_mdblist_description">"মুভি, অনুষ্ঠান ও পর্ব রেট দিন।"</string>
     <string name="tracking_ratings_trakt_description">"মুভি, অনুষ্ঠান ও পর্ব রেট দিন।"</string>

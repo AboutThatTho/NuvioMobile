@@ -68,6 +68,16 @@ class DiscoverStoreSyncTest {
     }
 
     @Test
+    fun `a score a tracker already took is only queued for the others`() = runBlocking {
+        store.update { it.copy(sendToTrackers = true) }
+        store.setRating(arrival, DiscoverRating.LIKE, now = 5L, scoredOn = "trakt")
+        assertEquals(setOf("trakt"), store.outbox(1).getValue("tt1").done)
+        assertEquals(DiscoverRating.LIKE, store.current().rating("tt1"))
+        store.finishOut(1, "tt1", 5L, "simkl", 7.0, setOf("trakt", "simkl"))
+        assertTrue(store.outbox(1).isEmpty())
+    }
+
+    @Test
     fun `a newer press is not dropped by an older send finishing`() = runBlocking {
         store.update { it.copy(sendToTrackers = true) }
         store.setRating(arrival, DiscoverRating.LOVE, now = 3L)

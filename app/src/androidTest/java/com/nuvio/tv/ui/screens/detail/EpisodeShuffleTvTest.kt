@@ -71,7 +71,7 @@ class EpisodeShuffleTvTest {
                     if (settings.enabled) { settings = settings.copy(enabled = false); stops++ } else opens++
                 })
         }
-        compose.onNodeWithText("Stop shuffle").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+        compose.onNodeWithText("Stop Shuffle").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
         capture("shuffle-detail-controls")
         val down = SystemClock.uptimeMillis()
         instrumentation.sendKeySync(KeyEvent(down, down, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER, 0))

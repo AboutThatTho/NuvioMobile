@@ -25,7 +25,6 @@
     <string name="nutube_channel_tag">"КАНАЛ"</string>
     <string name="nutube_comments">"Коментарі"</string>
     <string name="nutube_up_next">"Далі"</string>
-    <string name="nutube_chapters">"Розділи"</string>
     <string name="nutube_top">"Зверху"</string>
     <string name="nutube_size">"Розмір"</string>
     <string name="nutube_pos_top_left">"Угорі ліворуч"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"Скасувати вподобання"</string>
     <string name="nutube_label_dislike">"Не подобається"</string>
     <string name="nutube_label_undislike">"Скасувати «Не подобається»"</string>
-    <string name="nutube_label_related">"Розділи та схожі"</string>
     <string name="nutube_label_chat_show">"Показати чат наживо"</string>
     <string name="nutube_label_chat_hide">"Приховати чат наживо"</string>
     <string name="nutube_label_channel_hide">"Приховати цей канал"</string>
@@ -214,11 +212,9 @@
     <string name="nutube_phone_code_hint">"Відкрийте %1$s на телефоні чи комп’ютері та введіть цей код:"</string>
     <string name="nutube_phone_code_copied">Код скопійовано. Вставте його на сторінці %1$s і підтвердьте. Після цього ви повернетеся сюди.</string>
     <string name="nutube_delete_video_confirm">"Видалити «%1$s» з вашого YouTube? Це не можна скасувати."</string>
-    <string name="nutube_chapters_recommendations">"Розділи та інші відео"</string>
     <string name="nutube_save_to_playlist">"Зберегти в плейлист"</string>
     <string name="nutube_related_videos">"Схожі відео"</string>
     <string name="nutube_replies">"Відповіді"</string>
-    <string name="nutube_no_chapters">"Тут немає розділів чи інших відео."</string>
     <string name="nutube_chapters_label">"РОЗДІЛИ"</string>
     <string name="nutube_liked">"Подобається   ✓"</string>
     <string name="nutube_disliked">"Не подобається   ✓"</string>

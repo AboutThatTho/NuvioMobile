@@ -21,7 +21,6 @@
     <string name="nutube_channel_tag">"KANAL"</string>
     <string name="nutube_comments">"Kommentarer"</string>
     <string name="nutube_up_next">"Neste"</string>
-    <string name="nutube_chapters">"Kapitler"</string>
     <string name="nutube_size">"Størrelse"</string>
     <string name="nutube_pos_top_left">"Øverst til venstre"</string>
     <string name="nutube_pos_top_right">"Øverst til høyre"</string>
@@ -125,7 +124,6 @@
     <string name="nutube_label_unlike">"Fjern liker"</string>
     <string name="nutube_label_dislike">"Liker ikke"</string>
     <string name="nutube_label_undislike">"Fjern liker ikke"</string>
-    <string name="nutube_label_related">"Kapitler og relatert"</string>
     <string name="nutube_label_chat_show">"Vis direktechat"</string>
     <string name="nutube_label_chat_hide">"Skjul direktechat"</string>
     <string name="nutube_label_channel_hide">"Skjul denne kanalen"</string>
@@ -224,10 +222,8 @@
     <string name="nutube_phone_code_hint">"Gå til %1$s på telefon eller datamaskin og skriv inn koden:"</string>
     <string name="nutube_phone_code_copied">Koden er kopiert. Lim den inn på siden til %1$s og godkjenn. Du kommer tilbake hit når det er gjort.</string>
     <string name="nutube_delete_video_confirm">"Slette \"%1$s\" fra YouTube-kontoen? Dette kan ikke angres."</string>
-    <string name="nutube_chapters_recommendations">"Kapitler og flere videoer"</string>
     <string name="nutube_related_videos">"Relaterte videoer"</string>
     <string name="nutube_replies">"Svar"</string>
-    <string name="nutube_no_chapters">"Ingen kapitler eller andre videoer her."</string>
     <string name="nutube_chapters_label">"KAPITLER"</string>
     <string name="nutube_liked">"Likt   ✓"</string>
     <string name="nutube_disliked">"Mislikt   ✓"</string>

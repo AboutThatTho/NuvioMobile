@@ -3556,7 +3556,6 @@
     <string name="tracking_ratings_title">Betyg</string>
     <string name="tracking_ratings_subtitle">Välj var dina betyg sparas och hämtas</string>
     <string name="tracking_ratings_dialog_subtitle">Betygsätt en titel på dess informationssida. Betygen sparas hos och hämtas från den tjänst du väljer.</string>
-    <string name="tracking_ratings_off_description">Dölj betygsknappen.</string>
     <string name="tracking_ratings_simkl_description">Betygsätt filmer och serier. När du betygsätter en titel som saknas i dina Simkl-listor läggs den till där.</string>
     <string name="tracking_ratings_mdblist_description">Betygsätt filmer, serier och avsnitt.</string>
 

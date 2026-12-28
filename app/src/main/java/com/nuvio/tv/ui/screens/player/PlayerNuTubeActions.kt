@@ -15,7 +15,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.HighQuality
@@ -80,7 +79,6 @@ internal fun PlayerNuTubeActions(
     actionsFocusRequester: FocusRequester,
     down: FocusRequester,
     onShowSpeedDialog: () -> Unit,
-    onShowYouTubeRecommendations: () -> Unit,
     onShowYouTubeDescription: () -> Unit,
     youtubeSubscribed: Boolean,
     onYouTubeSubscribe: (() -> Unit)?,
@@ -210,14 +208,6 @@ internal fun PlayerNuTubeActions(
                             icon = Icons.Default.HighQuality,
                             contentDescription = stringResource(R.string.nutube_quality),
                             onClick = quality, downFocusRequester = down, onFocused = onResetHideTimer
-                        )
-                    }
-                    if (!underVideo && YouTubePageScrollUi.ENABLED) {
-                        ControlButton(
-                            Icons.Default.Explore, contentDescription = stringResource(R.string.nutube_label_related),
-                            onClick = onShowYouTubeRecommendations,
-                            downFocusRequester = down,
-                            onFocused = onResetHideTimer
                         )
                     }
                     if (!underVideo) {

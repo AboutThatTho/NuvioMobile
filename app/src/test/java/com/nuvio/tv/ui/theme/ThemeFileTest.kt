@@ -42,6 +42,7 @@ class ThemeFileTest {
         assertEquals(SkinTone.Fixed(Color(0x80102030)), ToneWords.read("#80102030"))
         assertEquals(SkinTone.Accent, ToneWords.read(" Accent "))
         assertEquals(SkinTone.Hue(.9f, .82f), ToneWords.read("hue(90, 82)"))
+        assertEquals(SkinTone.Pastel(36f, 80f, 60f), ToneWords.read("pastel(36, 80, 60)"))
         assertEquals(SkinTone.Clear(SkinTone.Mix(SkinTone.Fixed(Color.Black), SkinTone.Ring, .5f), .25f), ToneWords.read("clear(mix(#000000, ring, 50), 25)"))
         for (wrong in listOf("", "blue", "#12345", "hue(90)", "hue(90, 820)", "mix(accent, ring)", "clear(accent, NaN)", "clear(".repeat(9) + "accent" + ", 5)".repeat(9)))
             assertNull(wrong, ToneWords.read(wrong))

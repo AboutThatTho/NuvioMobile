@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 310 in 185 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 312 in 186 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -191,7 +191,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SeasonOptionsDialog.kt`
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×2
-  - `DiscoverMixScreen.kt` ×2
+  - `DiscoverHero.kt`
+  - `DiscoverMixScreen.kt` ×3
   - `DiscoverScreenDialogs.kt`
   - `DiscoverTasteScreen.kt`
 - `ui/screens/discover/ask/`
@@ -313,7 +314,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 209 in 56 files.
+`NuvioMenuRow`. 215 in 57 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -353,7 +354,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SeasonOptionsDialog.kt` ×2
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×5
-  - `DiscoverMixScreen.kt` ×5
+  - `DiscoverHero.kt`
+  - `DiscoverMixScreen.kt` ×10
   - `DiscoverPageParts.kt`
   - `DiscoverScreenDialogs.kt`
   - `PhoneMixOwn.kt`
@@ -519,7 +521,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 62 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -599,7 +601,6 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `NuTubeCommentsSheet.kt` ×3
   - `NuTubeSubscriptions.kt`
   - `NuTubeUprightPage.kt` ×2
-  - `YouTubePlayerPanel.kt`
 - `updater/ui/`
   - `UpdateDialogs.kt`
 - `music/`
@@ -618,7 +619,7 @@ Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 37 in 14 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -640,6 +641,8 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
   - `HexColorDialog.kt` ×4
   - `SettingsDesignSystem.kt` ×2
   - `SettingsSearchField.kt` ×2
+- `youtube/`
+  - `NuTubeDescriptionSheet.kt` ×2
 
 ## Settings rows
 
@@ -691,7 +694,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 177 in 83 files.
 
 - `./`
   - `MainActivity.kt`
@@ -718,7 +721,7 @@ Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
   - `LightweightCard.kt`
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt` ×2
-  - `NuvioDropDown.kt` ×10
+  - `NuvioDropDown.kt` ×9
   - `NuvioMenu.kt` ×3
   - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3

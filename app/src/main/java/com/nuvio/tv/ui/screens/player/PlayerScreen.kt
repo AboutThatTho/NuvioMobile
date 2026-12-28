@@ -191,12 +191,6 @@ fun PlayerScreen(
     val uiState by viewModel.uiState.collectAsState()
     // Seek thumbnails (off unless turned on in Settings > Playback).
     PlayerSeekThumbsHook(viewModel)
-    // nuTube: the whole player (video and controls) scrolls up when the YouTube page opens.
-    val youtubeScroll by animateFloatAsState(
-        targetValue = if (YouTubePageScrollUi.ENABLED) uiState.youTubeScrollFraction else 0f,
-        animationSpec = tween(460),
-        label = "youtube-scroll"
-    )
     val playerBadges = rememberPlayerBadges(viewModel, uiState)
     val partyState by viewModel.party.state.collectAsState()
     val partyPlayback by viewModel.party.playback.collectAsState()
@@ -1625,7 +1619,7 @@ fun PlayerScreen(
             visible = playerControlsVisible,
             enter = fadeIn(animationSpec = tween(PLAYER_CONTROLS_FADE_DURATION_MS)),
             exit = fadeOut(animationSpec = tween(PLAYER_CONTROLS_FADE_DURATION_MS)),
-            modifier = playerControlsDim.graphicsLayer { translationY = -youtubeScroll * size.height }
+            modifier = playerControlsDim
         ) {
             // Inside AnimatedVisibility the buttons are attached. The visual fade
             // continues independently of D-pad readiness, including on panel return.
@@ -1711,7 +1705,6 @@ fun PlayerScreen(
                 },
                 onShowZoomDialog = { viewModel.onEvent(PlayerEvent.OnShowZoomDialog) },
                 onShowYouTubeDescription = { viewModel.onEvent(PlayerEvent.OnShowYouTubeDescription) },
-                onShowYouTubeRecommendations = { viewModel.onEvent(PlayerEvent.OnShowYouTubeRecommendations) },
                 showYouTubeButton = showYouTubeButton,
                 youtubeLive = youtubeLive,
                 youtubeSubscribed = youtubeSubscribed,

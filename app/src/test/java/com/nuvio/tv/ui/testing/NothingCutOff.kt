@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.testing
 
+import android.graphics.Insets
+import android.view.WindowInsets
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.isRoot
 import android.app.Application
 import android.content.pm.PackageManager
 import androidx.compose.ui.geometry.Rect
@@ -20,6 +24,13 @@ import kotlin.math.abs
 /** Makes the test's device a television, as Compose scrolls the highlighted item differently there. Call it before drawing the page. */
 fun asTelevision() = shadowOf(ApplicationProvider.getApplicationContext<Application>().packageManager)
     .setSystemFeature(PackageManager.FEATURE_LEANBACK, true)
+
+/** Gives the window opened last a phone's clock and camera at the top, [height] pixels tall, as Android tells it. */
+fun ComposeContentTestRule.phoneClock(height: Int) {
+    val view = (onAllNodes(isRoot()).fetchSemanticsNodes().last().root as ViewRootForTest).view
+    val bars = WindowInsets.Builder().setInsets(WindowInsets.Type.statusBars(), Insets.of(0, height, 0, 0)).build()
+    runOnUiThread { view.dispatchApplyWindowInsets(bars) }
+}
 
 private const val SLACK = 1.5f // Rounding, in pixels
 
