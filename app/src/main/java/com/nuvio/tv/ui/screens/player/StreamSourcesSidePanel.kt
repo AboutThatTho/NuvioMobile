@@ -62,6 +62,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @Composable
 internal fun StreamSourcesSidePanel(
@@ -444,7 +445,7 @@ internal fun StreamSourcesSidePanel(
                             end = NuvioTheme.spacing.sm,
                             bottom = NuvioTheme.spacing.sm
                         ),
-                        modifier = Modifier
+                        modifier = Modifier.listEdgeFade(streamListState)
                             .fillMaxHeight()
                             .onFocusChanged { listHasFocus = it.hasFocus }
                             .onKeyEvent { event ->

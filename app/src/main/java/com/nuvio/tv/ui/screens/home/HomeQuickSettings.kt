@@ -79,6 +79,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Bedtime
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -207,7 +208,8 @@ internal fun HomeQuickSettingsPanel(
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val scroll = rememberScrollState()
+    Column(modifier.listEdgeFade(scroll).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the time, split by a thin divider; the date under both, as wide as they are.

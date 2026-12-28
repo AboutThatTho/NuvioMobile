@@ -53,6 +53,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.abs
 import com.nuvio.tv.ui.components.NuvioPlayerCard
 import com.nuvio.tv.ui.components.PlayerCardRing
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.skinAccentFocusInk
 import com.nuvio.tv.ui.components.skinNavFill
 
@@ -302,7 +303,7 @@ private fun CueSelectionPanel(
         }
 
         LazyColumn(
-            modifier = Modifier.height(
+            modifier = Modifier.listEdgeFade(cueListState).height(
                 (CUE_ROW_HEIGHT * VISIBLE_CUE_ROWS) +
                     (CUE_ROW_SPACING * (VISIBLE_CUE_ROWS - 1)) +
                     NuvioTheme.spacing.sm

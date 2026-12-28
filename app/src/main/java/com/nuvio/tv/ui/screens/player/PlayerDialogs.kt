@@ -70,6 +70,7 @@ import kotlin.math.abs
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.ui.components.NuvioPlayerCard
 import com.nuvio.tv.ui.components.PlayerCardRing
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @Composable
 internal fun LoadingIssueReportAction(
@@ -371,6 +372,7 @@ internal fun SpeedSelectionDialog(
 
                 LazyColumn(
                     state = listState,
+                    modifier = Modifier.listEdgeFade(listState),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                     contentPadding = PaddingValues(top = NuvioTheme.spacing.xs)
                 ) {
@@ -423,7 +425,7 @@ internal fun DiscTitlesDialog(
 
                 LazyColumn(
                     // A disc can carry many titles: the list scrolls within the screen.
-                    modifier = Modifier.heightIn(max = 380.dp),
+                    modifier = Modifier.listEdgeFade(listState).heightIn(max = 380.dp),
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                     // Room for the focused card's border at either end of the list.

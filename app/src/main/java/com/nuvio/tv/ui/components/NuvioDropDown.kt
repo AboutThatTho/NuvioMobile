@@ -154,7 +154,7 @@ internal fun NuvioLongMenu(
     val list: @Composable ColumnScope.(Dp) -> Unit = { sides ->
         LazyColumn(
             state = state,
-            modifier = Modifier.weight(1f, fill = false).then(modifier),
+            modifier = Modifier.weight(1f, fill = false).listEdgeFade(state).then(modifier),
             // Room for the highlighted row, which grows a little.
             contentPadding = PaddingValues(horizontal = sides, vertical = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
@@ -189,15 +189,19 @@ internal fun DropDownFrom(
 
 /** The rows of a menu, as wide as the panel; they scroll when there are more than fit. */
 @Composable
-internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier
-        .weight(1f, fill = false)
-        .verticalScroll(rememberScrollState())
-        .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
-        .then(modifier),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
-    content = content,
-)
+internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    Column(
+        Modifier
+            .weight(1f, fill = false)
+            .listEdgeFade(scroll)
+            .verticalScroll(scroll)
+            .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
+            .then(modifier),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
+        content = content,
+    )
+}
 
 /**
  * The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels). It extends to the

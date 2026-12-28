@@ -108,6 +108,7 @@ import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.skinTabFill
 import com.nuvio.tv.ui.components.skinTabInk
 import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -448,7 +449,7 @@ private fun EpisodeStreamsView(
                 state = streamListState,
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 contentPadding = PaddingValues(top = NuvioTheme.spacing.xs),
-                modifier = Modifier
+                modifier = Modifier.listEdgeFade(streamListState)
                     .fillMaxHeight()
                     .onFocusChanged { listHasFocus = it.hasFocus }
                     .onKeyEvent { event ->
@@ -637,7 +638,7 @@ private fun EpisodesListView(
                     state = episodesListState,
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = NuvioTheme.spacing.xs),
-                    modifier = Modifier
+                    modifier = Modifier.listEdgeFade(episodesListState)
                         .fillMaxHeight()
                         .focusProperties { up = seasonTabFocusRequester }
                 ) {
@@ -768,7 +769,7 @@ private fun EpisodesSeasonTabs(
                 shape = skinControlShape(),
                 fill = if (!isSelected) NuvioTheme.colors.BackgroundCard else if (ownTab) skinTabFill() else NuvioPrimitives.neutral100,
                 themeFocusFill = if (isSelected && !ownTab) Color.White else skinAccentFocusFill(),
-                edge = BorderStroke(NuvioTheme.spacing.hairline, if (isSelected) Color.Transparent else NuvioTheme.colors.Border)
+                edge = BorderStroke(NuvioTheme.spacing.hairline, if (!isSelected) NuvioTheme.colors.Border else if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing else Color.Transparent)
             ) {
                 Text(
                     text = if (season == 0) stringResource(R.string.episodes_specials) else stringResource(R.string.episodes_season, season),

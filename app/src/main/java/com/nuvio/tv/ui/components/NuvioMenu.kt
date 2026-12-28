@@ -84,10 +84,12 @@ fun NuvioMenuDialog(
         suppressFirstKeyUp = suppressFirstKeyUp
     ) {
         details?.invoke(this)
+        val scroll = rememberScrollState()
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
+                .listEdgeFade(scroll)
+                .verticalScroll(scroll)
                 // Room for the focused button, which grows a little: the scroll clips at its edges.
                 .padding(vertical = NuvioTheme.spacing.sm)
                 .then(onKey),

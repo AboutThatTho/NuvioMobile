@@ -72,6 +72,7 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @Composable
 internal fun AudioSelectionOverlay(
@@ -275,7 +276,7 @@ private fun AudioTracksContent(
         state = listState,
         verticalArrangement = Arrangement.spacedBy(6.dp),
         contentPadding = PaddingValues(top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
-        modifier = Modifier
+        modifier = Modifier.listEdgeFade(listState)
             .heightIn(max = 620.dp)
             .fillMaxWidth()
             // A held key repeats faster than a slow box moves focus here over playback, which
@@ -491,10 +492,12 @@ private fun AudioControlsContent(
     }
 
     // Scrolls when the controls are taller than the overlay; focus brings the focused control into view.
+    val scroll = rememberScrollState()
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .listEdgeFade(scroll)
+            .verticalScroll(scroll)
             .padding(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {

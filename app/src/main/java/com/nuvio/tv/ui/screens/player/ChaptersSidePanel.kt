@@ -43,6 +43,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.listEdgeFade
 
 /**
  * The file's chapters, from the right edge like the episodes panel. Focus opens on the chapter
@@ -108,7 +109,7 @@ internal fun ChaptersSidePanel(
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs),
-                modifier = Modifier.fillMaxHeight()
+                modifier = Modifier.listEdgeFade(listState).fillMaxHeight()
             ) {
                 itemsIndexed(chapters, key = { _, chapter -> chapter.startMs }) { index, chapter ->
                     val endMs = chapters.getOrNull(index + 1)?.startMs ?: durationMs

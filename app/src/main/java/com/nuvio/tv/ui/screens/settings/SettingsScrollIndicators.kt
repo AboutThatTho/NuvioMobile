@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.nuvio.tv.ui.components.scrollArrowRoomDown
 import androidx.compose.foundation.lazy.LazyListState
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.scrollArrowRoom
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -44,14 +45,22 @@ internal fun Modifier.settingsRowArrowRoom(state: LazyListState): Modifier =
     if (com.nuvio.tv.mobile.rememberIsMobileView()) rowEdgeFade(state)
     else scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset)
 
-/** For the list under [SettingsVerticalScrollIndicators]: it fades out before its arrows, so they never lie on text. The phone has none. */
+/** For the list under [SettingsVerticalScrollIndicators]: it fades out before its arrows, so they never lie on text. A touchscreen has none: held sideways, the list just fades out. */
 @Composable
 internal fun Modifier.settingsArrowRoom(state: LazyListState): Modifier =
-    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) this else scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
+    when {
+        com.nuvio.tv.mobile.rememberIsMobileView() -> this // Runs to the end of the screen
+        com.nuvio.tv.mobile.rememberIsPhoneDevice() -> listEdgeFade(state)
+        else -> scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
+    }
 
 @Composable
 internal fun Modifier.settingsArrowRoom(state: ScrollState): Modifier =
-    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) this else scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
+    when {
+        com.nuvio.tv.mobile.rememberIsMobileView() -> this // Runs to the end of the screen
+        com.nuvio.tv.mobile.rememberIsPhoneDevice() -> listEdgeFade(state)
+        else -> scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
+    }
 
 /** The arrows and their room in one, for a list that is not in a Box of its own. */
 @Composable
