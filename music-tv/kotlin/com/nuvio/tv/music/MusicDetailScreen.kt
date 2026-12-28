@@ -53,6 +53,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.youtube.focusSoon
@@ -96,6 +97,8 @@ internal fun MusicDetailScreen(
         }
     }
     val columns = rememberTrackColumns(state.songs).takeIf { !artist }
+    // An upright phone keeps the place numbers for albums only.
+    val numbered = !rememberIsMobileView() || state.type == BrowseType.ALBUM
     val latest = remember(state.sections) { latestRelease(state.sections) }
     val popular = popularShown(latest)
     var allSongs by remember(state.browseId) { mutableStateOf(false) }
@@ -135,7 +138,7 @@ internal fun MusicDetailScreen(
                     .joinToString(" · "),
                 description = if (artist || state.type == BrowseType.ALBUM) state.description else "",
                 picture = state.thumbnailUrl,
-                glow = tint,
+                pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
                 cover = if (artist) null else ({ size -> MusicCollectionCover(size, state.title, state.thumbnailUrl, onArtColor = onArt) })
@@ -203,7 +206,10 @@ internal fun MusicDetailScreen(
                     // Not the song's id: a Spotify row gets its own while you stand on it.
                     key = { index, _ -> "song#$index" }
                 ) { index, song ->
-                    DetailTrack(song, index, columns, onPlay, Modifier.padding(horizontal = 26.dp).then(if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier))
+                    DetailTrack(
+                        song, index, columns, onPlay, musicSongRow().then(if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier),
+                        numbered = numbered, cover = if (numbered) 44.dp else 52.dp
+                    )
                 }
                 if (state.loadingMore) {
                     item(key = "detail-more") {

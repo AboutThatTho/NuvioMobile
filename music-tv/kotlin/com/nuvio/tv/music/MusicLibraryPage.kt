@@ -37,6 +37,7 @@ import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
@@ -55,6 +56,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -66,6 +68,8 @@ import androidx.compose.ui.unit.Dp
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.mui.MuiFocusBox
@@ -276,7 +280,7 @@ internal fun MusicLibraryScreen(
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
                 val pins: @Composable (Modifier) -> Unit = { width ->
                     PinCard(width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
-                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(R.string.music_lib_liked_where)) {
+                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + (if (rememberIsPhoneDevice()) "${stringResource(R.string.music_lib_youtube)} + ${stringResource(R.string.iptv_storage_this_device)}" else stringResource(R.string.music_lib_liked_where))) {
                         songList = SongListKind.LIKED
                     }
                     PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
@@ -355,8 +359,10 @@ private fun PinCard(modifier: Modifier, icon: ImageVector, color: Color, title: 
     }
 }
 
+/** Where a song or list is from. On a phone only what is from elsewhere is marked. */
 @Composable
 private fun Badge(youtube: Boolean, spotify: Boolean = false) {
+    if (!youtube && !spotify && rememberIsPhoneDevice()) return
     Box(Modifier.clip(RoundedCornerShape(4.dp)).background(MusicPalette.text.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
         MuiText(if (spotify) "Spotify" else stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = MusicPalette.background)
     }
@@ -403,6 +409,10 @@ private fun LibRow(item: LibItem, onLong: (() -> Unit)?, onClick: () -> Unit) {
 
 private enum class SongSort(val label: Int) { ADDED(R.string.music_lib_sort_added), TITLE(R.string.music_lib_sort_title), ARTIST(R.string.music_lib_sort_artist) }
 private enum class SongFilter(val label: Int) { ALL(R.string.music_lib_all), YOUTUBE(R.string.music_lib_youtube), TV(R.string.music_lib_this_tv), DOWNLOADED(R.string.music_dl_downloaded) }
+/** On a phone "This TV" is the phone itself. */
+private val SongFilter.shownLabel get() = if (this == SongFilter.TV) touchHint(label, R.string.iptv_storage_this_device) else label
+/** From this width on, in dp, a phone has room for a full Play button beside the song list's five round ones. */
+private const val ROOMY_PHONE = 400
 
 /** What you listen to, counted on this TV: the numbers over Library. */
 internal class MusicListening(val plays: Int, val artists: Int, val topArtist: MusicArtistListen?, val topSong: MusicTrackListen?) {
@@ -501,6 +511,8 @@ private fun SongListPage(
     var query by rememberSaveable { mutableStateOf("") }
     var searching by remember { mutableStateOf(false) }
     var sorting by remember { mutableStateOf(false) }
+    var filtering by remember { mutableStateOf(false) }
+    val upright = rememberIsMobileView()
     val list = remember(songs, filter, sort, query, saved) {
         val q = query.trim().lowercase()
         songs.filter { s ->
@@ -549,28 +561,31 @@ private fun SongListPage(
                     minutes.takeIf { it > 0 }?.let { if (it >= 60) "${it / 60} h ${it % 60} min" else "$it min" },
                 ).joinToString(" · "),
                 description = "",
-                glow = tint,
+                pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
                 cover = { size -> MusicCollectionCover(size, title, url = null, icon = icon, tint = tint) },
             ) {
                 if (list.isNotEmpty()) {
-                    MusicPlayButtons(playFocus, onPlay = { onPlay(list, 0) }, onShuffle = { onPlay(list.shuffled(), 0) })
+                    MusicPlayButtons(playFocus, compact = upright && LocalConfiguration.current.screenWidthDp < ROOMY_PHONE, onPlay = { onPlay(list, 0) }, onShuffle = { onPlay(list.shuffled(), 0) })
                     MusicDownloadAllButton(list)
                 }
                 MusicRoundButton(Icons.Filled.Search, stringResource(R.string.music_lib_search), named = true, active = query.isNotBlank(), onClick = { searching = true })
                 MenuButton({ sorting = true }) { place, open ->
                     MusicRoundButton(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), open, place, named = true)
                 }
+                if (upright) MenuButton({ filtering = true }) { place, open ->
+                    MusicRoundButton(Icons.Filled.FilterList, stringResource(R.string.sources_title), open, place, named = true, active = filter != SongFilter.ALL)
+                }
             }
         }
-        item(key = "filters") {
+        if (!upright) item(key = "filters") {
             MusicTextAndActions(
                 modifier = page.padding(bottom = 8.dp),
                 text = { width ->
                     Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                         SongFilter.entries.forEach { f ->
-                            MusicSubTab(stringResource(f.label), selected = filter == f, onClick = { filter = f })
+                            MusicSubTab(stringResource(f.shownLabel), selected = filter == f, onClick = { filter = f })
                         }
                     }
                 },
@@ -587,7 +602,9 @@ private fun SongListPage(
                 isPlaying = playing.running && playing.videoId == s.videoId,
                 onClick = { onPlay(list, i) },
                 columns = columns,
-                modifier = page,
+                modifier = musicSongRow(),
+                numbered = !upright,
+                cover = if (upright) 52.dp else 44.dp,
                 trailing = {
                     if (s.videoId in saved) MuiText("✓", size = 14, color = MusicPalette.accent, strong = true)
                     Badge(isYoutube(s))
@@ -600,6 +617,12 @@ private fun SongListPage(
         items = SongSort.entries.map { MuiItem(stringResource(it.label), selected = it == sort) { sort = it; sorting = false } },
         focusIndex = sort.ordinal,
         onClose = { sorting = false },
+    )
+    if (filtering) MuiMenu(
+        title = stringResource(R.string.sources_title),
+        items = SongFilter.entries.map { MuiItem(stringResource(it.shownLabel), selected = it == filter) { filter = it; filtering = false } },
+        focusIndex = filter.ordinal,
+        onClose = { filtering = false },
     )
     if (searching) MuiTextPrompt(
         title = stringResource(R.string.music_lib_search),
