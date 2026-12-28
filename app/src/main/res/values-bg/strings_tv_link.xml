@@ -19,4 +19,6 @@
     <string name="tv_link_forward">Превъртане напред</string>
     <string name="tv_link_found_title">%1$s е наблизо</string>
     <string name="tv_link_found_text">Пускайте на него оттук или използвайте този телефон като дистанционно.</string>
+    <string name="tv_link_remote">Дистанционно</string>
+    <string name="tv_link_add_songs">Добавяне на песни</string>
 </resources>

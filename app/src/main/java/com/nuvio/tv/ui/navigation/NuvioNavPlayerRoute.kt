@@ -352,6 +352,9 @@ internal fun NavGraphBuilder.playerDestination(
         val upNextPlayerVm: com.nuvio.tv.ui.screens.player.PlayerViewModel =
             androidx.hilt.navigation.compose.hiltViewModel()
         com.nuvio.tv.ui.screens.player.TvLinkPlayerHook(upNextPlayerVm)
+        if (upNextVideoId != null && youtubeVm != null) com.nuvio.tv.youtube.TvLinkPlaylistHook(upNextVideoId, youtubeVm) { picked ->
+            navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
+        }
 
         val ytPlayerVm: com.nuvio.tv.youtube.YouTubePlayerViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 

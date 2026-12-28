@@ -44,10 +44,13 @@ internal object PlayOnTv {
         val near = songs.subList(from, (from + SONGS).coerceAtMost(songs.size))
         return PlayOnTvRequest(
             PlayOnTvRequest.Kind.SONGS, name = picked.title,
-            songs = near.filter(::canGo).map { song -> song.copy(localUri = song.localUri?.takeIf(::isOnline), localPath = null).toStored() },
+            songs = near.mapNotNull(::songForTv).map { it.toStored() },
             startAt = near.take(startIndex - from).count(::canGo),
         )
     }
+
+    /** [song] without what only this phone has of it; null when that is all there is. */
+    fun songForTv(song: Song): Song? = song.takeIf(::canGo)?.let { it.copy(localUri = it.localUri?.takeIf(::isOnline), localPath = null) }
 
     private fun canGo(song: Song) = song.videoId.isNotBlank() && !song.videoId.startsWith("local:")
     private fun isOnline(uri: String) = uri.startsWith("http://") || uri.startsWith("https://")

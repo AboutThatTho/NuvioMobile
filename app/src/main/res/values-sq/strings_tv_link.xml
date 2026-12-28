@@ -19,4 +19,6 @@
     <string name="tv_link_forward">Shpejt përpara</string>
     <string name="tv_link_found_title">%1$s është afër</string>
     <string name="tv_link_found_text">Luani në të që këtu, ose përdoreni këtë telefon si telekomandë.</string>
+    <string name="tv_link_remote">Telekomanda</string>
+    <string name="tv_link_add_songs">Shto këngë</string>
 </resources>

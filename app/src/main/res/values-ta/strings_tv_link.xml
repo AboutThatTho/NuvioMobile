@@ -19,4 +19,6 @@
     <string name="tv_link_forward">வேகமாக முன்னோக்கி</string>
     <string name="tv_link_found_title">%1$s அருகில் உள்ளது</string>
     <string name="tv_link_found_text">இங்கிருந்து அதில் இயக்குங்கள், அல்லது இந்த ஃபோனை அதன் ரிமோட்டாகப் பயன்படுத்துங்கள்.</string>
+    <string name="tv_link_remote">ரிமோட்</string>
+    <string name="tv_link_add_songs">பாடல்களைச் சேர்</string>
 </resources>

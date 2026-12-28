@@ -19,4 +19,6 @@
     <string name="tv_link_forward">দ্রুত এগিয়ে নিন</string>
     <string name="tv_link_found_title">%1$s কাছেই আছে</string>
     <string name="tv_link_found_text">এখান থেকে সেটিতে চালান, অথবা এই ফোনটিকে তার রিমোট হিসেবে ব্যবহার করুন।</string>
+    <string name="tv_link_remote">রিমোট</string>
+    <string name="tv_link_add_songs">গান যোগ করুন</string>
 </resources>

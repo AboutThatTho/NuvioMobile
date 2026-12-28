@@ -1,0 +1,41 @@
+package com.nuvio.tv.music
+
+import android.widget.Toast
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.music.bitchord.data.model.Song
+import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.mobile.PhoneTvLink
+import com.nuvio.tv.mobile.PlayOnTv
+import com.nuvio.tv.radio.RadioStation
+import com.nuvio.tv.youtube.NuTubeSheetRow
+
+/**
+ * Play Next and Add to Queue in a song's menu, or Remove from Queue while it waits there. Only while something else is on
+ * to come after. On a phone connected to a TV the queue is the TV's.
+ */
+@Composable
+internal fun MusicQueueRows(song: Song, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val here by MusicPlayer.state.collectAsState()
+    val tv by PhoneTvLink.state.collectAsState()
+    val on = if (tv.connected) tv.now.song else here.song?.takeUnless(RadioStation::isRadio)?.videoId.orEmpty()
+    val sent = if (tv.connected) PlayOnTv.songForTv(song) else song
+    if (on.isEmpty() || on == song.videoId || RadioStation.isRadio(song) || sent == null) return
+    val added = stringResource(R.string.nutube_queue_added)
+    fun put(next: Boolean) {
+        if (!PhoneTvLink.send(PhoneSays.QueueSong(sent.toStored(), next))) { if (next) MusicPlayer.enqueueNext(song) else MusicPlayer.enqueue(song) }
+        Toast.makeText(context, added, Toast.LENGTH_SHORT).show()
+        onDone()
+    }
+    val waits = if (tv.connected) tv.now.songs.any { it.id == song.videoId } else here.upNext.any { it.videoId == song.videoId }
+    NuTubeSheetRow(stringResource(R.string.nutube_queue_next), onClick = { put(next = true) })
+    if (waits) NuTubeSheetRow(stringResource(R.string.nutube_queue_remove), onClick = {
+        if (!PhoneTvLink.send(PhoneSays.PickSong(song.videoId, 0, remove = true))) MusicPlayer.removeUpcoming(song.videoId)
+        onDone()
+    }) else NuTubeSheetRow(stringResource(R.string.nutube_queue_add), onClick = { put(next = false) })
+}

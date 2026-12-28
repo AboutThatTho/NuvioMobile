@@ -19,4 +19,6 @@
     <string name="tv_link_forward">Przewiń do przodu</string>
     <string name="tv_link_found_title">%1$s jest w pobliżu</string>
     <string name="tv_link_found_text">Odtwarzaj na nim stąd albo użyj tego telefonu jako pilota.</string>
+    <string name="tv_link_remote">Pilot</string>
+    <string name="tv_link_add_songs">Dodaj utwory</string>
 </resources>

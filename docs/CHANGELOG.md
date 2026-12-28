@@ -6,6 +6,11 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Your phone follows the TV: while a nuTube video plays there, the remote opens on a page with its comments (live chat for a live video), chapters, what comes next, and like, dislike and subscribe. The remote is one tap away.
+- While Music plays on the TV, the phone shows the song and its queue: play or remove a song, or tap Add Songs and pick more while the TV plays on.
+- The phone's remote has a seek bar: drag it to any point in the video or song on the TV.
+- Music: a song's menu has Play Next and Add to Queue while another song plays.
+- With your phone connected to the TV, adding a nuTube video or a song to the queue on the phone adds it to the TV's queue.
 - Settings › VPN: every setting, choice, button and pop-up title is in Title Case.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.

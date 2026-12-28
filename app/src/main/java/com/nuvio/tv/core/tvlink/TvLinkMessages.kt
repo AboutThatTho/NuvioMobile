@@ -5,6 +5,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
+import androidx.compose.runtime.Immutable
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
@@ -30,6 +31,14 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("skip") data class Skip(val forward: Boolean) : PhoneSays
     /** Adds a film, show or episode to the TV's queue, or takes it off. */
     @Serializable @SerialName("queue") data class Queue(val title: QueuedTitle, val add: Boolean) : PhoneSays
+    /** Goes to this place in what plays ([TvState.canSeek]). */
+    @Serializable @SerialName("seek") data class Seek(val positionMs: Long) : PhoneSays
+    /** A nuTube video for the TV's queue of them, or out of it. */
+    @Serializable @SerialName("video") data class Video(val video: WaitingVideo, val place: QueuePlace) : PhoneSays
+    /** A song for the queue in Music. */
+    @Serializable @SerialName("song") data class QueueSong(val song: StoredSong, val next: Boolean) : PhoneSays
+    /** One of [TvState.songs], at [at] in them: plays it now, or takes it off. */
+    @Serializable @SerialName("waiting_song") data class PickSong(val id: String, val at: Int, val remove: Boolean) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -53,6 +62,21 @@ internal enum class TvKey { UP, DOWN, LEFT, RIGHT, SELECT, BACK, HOME }
 /** A press is sent as it happens, so holding a button on the phone holds it on the TV. */
 @Serializable
 internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
+
+@Serializable
+internal enum class QueuePlace { NEXT, LAST, OUT }
+
+/** A nuTube video that plays after this one. [queued]: from the queue, not the playlist that is on. */
+@Serializable
+@Immutable
+internal data class WaitingVideo(
+    val id: String, val title: String, val channel: String? = null, val facts: String? = null, val length: String? = null, val channelId: String? = null, val queued: Boolean = true,
+)
+
+/** A song that plays after this one. */
+@Serializable
+@Immutable
+internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null)
 
 /** What the phone asks the TV to play. The TV finds its own source for it. */
 @Serializable
@@ -100,6 +124,16 @@ internal data class TvState(
     val inFront: Boolean = true,
     /** The TV's queue of films and shows, without their pictures. */
     val queue: List<QueuedTitle> = emptyList(),
+    /** [PhoneSays.Seek] works on it. */
+    val canSeek: Boolean = false,
+    /** The nuTube video that is on, also when only its sound is. */
+    val nuTube: String = "",
+    /** The song that is on in Music. */
+    val song: String = "",
+    val picture: String? = null,
+    /** What plays after a nuTube video, and after a song. */
+    val videos: List<WaitingVideo> = emptyList(),
+    val songs: List<WaitingSong> = emptyList(),
 ) {
     @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
 }

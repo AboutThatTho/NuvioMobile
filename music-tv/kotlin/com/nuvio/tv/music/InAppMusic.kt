@@ -78,6 +78,22 @@ internal object InAppMusic {
         player.playQueue(songs, start)
     }
 
+    /** Adds [song] to the queue, right after the one on when [next]; with nothing on it plays. */
+    suspend fun queue(context: Context, song: Song, next: Boolean) {
+        val player = open(context).musicPlayer
+        player.init(context)
+        if (next) player.enqueueNext(song) else player.enqueue(song)
+    }
+
+    /** The song [id] at [at] in what comes next: plays it now, or with [remove] takes it off. */
+    fun pick(id: String, at: Int, remove: Boolean) {
+        val player = player ?: return
+        if (remove) { player.removeUpcoming(id); return }
+        val now = player.state.value
+        val index = (now.index + 1 + at).takeIf { now.queue.getOrNull(it)?.videoId == id } ?: now.queue.indexOfFirst { it.videoId == id }
+        if (index >= 0) player.jumpTo(index)
+    }
+
     fun toggle() { player?.toggle() }
     fun seekTo(positionMs: Long) { player?.seekTo(positionMs) }
     fun next() { player?.next() }

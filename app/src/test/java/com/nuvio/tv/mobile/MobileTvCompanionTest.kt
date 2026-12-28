@@ -1,0 +1,210 @@
+package com.nuvio.tv.mobile
+
+import android.os.SystemClock
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.TvState
+import com.nuvio.tv.core.tvlink.WaitingSong
+import com.nuvio.tv.core.tvlink.WaitingVideo
+import com.nuvio.tv.ui.testing.TabletPill
+import com.nuvio.tv.ui.testing.assertTapsFit
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.YouTubePlayerViewModel
+import com.nuvio.tv.youtube.YtChatLine
+import com.nuvio.tv.youtube.YtComment
+import com.nuvio.tv.youtube.YtItem
+import com.nuvio.tv.youtube.YtKind
+import com.nuvio.tv.youtube.YtPlayerState
+import com.nuvio.tv.youtube.YtVideoInfo
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+private const val SMALL = "w360dp-h640dp-port-xhdpi"
+
+/** The phone's page about the nuTube video or the song on the TV. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h924dp-port-xhdpi", application = android.app.Application::class)
+class MobileTvCompanionTest {
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val touch = TabletPill(byFinger = true)
+
+    private val sent = mutableListOf<PhoneSays>()
+    private var addSongs = 0
+    private var now by mutableStateOf(TvState())
+    private fun text(id: Int, vararg with: Any) = RuntimeEnvironment.getApplication().getString(id, *with)
+
+    /** A mock runs none of the class's own set-up, and its default arguments read this. */
+    @Before fun setUp() {
+        touch.touch()
+        YouTubePlayerViewModel::class.java.getDeclaredField("_state").apply { isAccessible = true }.set(about, details)
+    }
+
+    private val long = "We Restored a Hundred Year Old Clock That Nobody Else Would Touch, and Then It Rang for the First Time"
+    private val video = TvState(
+        long, "The Workshop", TvState.Kind.VIDEO, playing = false, positionMs = 310_000, durationMs = 4_000_000, canSkip = true, canSeek = true, nuTube = "v1",
+        videos = listOf(WaitingVideo("q1", "Queued: $long", "A Channel With Quite a Long Name", "3 days ago", "12:00:00"), WaitingVideo("p1", "From the Playlist", "The Workshop", null, "9:12", queued = false))
+    )
+    private val song = TvState(
+        "The Long Way Home After Midnight, Live From the Old Harbour Hall", "The Workshop Band and Friends", TvState.Kind.MUSIC, playing = true, positionMs = 61_000, durationMs = 240_000,
+        canSkip = true, canSeek = true, song = "s0", songs = List(12) { WaitingSong("s${it + 1}", if (it == 1) long else "Song ${it + 1}", "Artist ${it + 1}") }
+    )
+
+    private val info = YtVideoInfo(
+        "v1", long, "The Workshop", "UC1", null, "1.2M", "12K", null, "316K views", null, liked = true, disliked = false, subscribed = false, commentsKey = "c", newestCommentsKey = "n", liveChatKey = null,
+        chapters = listOf("Opening" to 0L, "Taking the Whole Thing Apart Without Losing a Single One of the Many Screws" to 300_000L) + (3..12).map { "Chapter $it" to it * 300_000L }, commentCount = "2.4K"
+    )
+    private fun related(n: Int) = YtItem(kind = YtKind.VIDEO, videoId = "r$n", title = "Related $n", author = "Someone", meta = "1 day ago", thumbnail = null, badge = "4:00", isLive = false, channelId = "UC2", percentWatched = 0, source = mockk(relaxed = true))
+    private val details = MutableStateFlow(
+        YtPlayerState(
+            info, signedIn = true, related = (1..6).map(::related),
+            comments = List(12) { YtComment("@viewer$it", if (it == 0) "Look. $long" else "Comment $it", "12", "2 days ago", "k$it", if (it == 0) "3" else null, id = "c$it") }
+        )
+    )
+    private val about = mockk<YouTubePlayerViewModel>(relaxed = true) {
+        every { state } returns details
+        every { _state } returns details
+        every { chat } returns MutableStateFlow(List(30) { YtChatLine("$it", "@viewer$it", "Message $it") })
+    }
+
+    private fun show(name: String, state: TvState) {
+        now = state
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) {
+                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }) {}
+            } }
+        }
+        picture(name)
+    }
+
+    private fun settle() = repeat(12) { compose.mainClock.advanceTimeBy(100); Thread.sleep(10); compose.waitForIdle() }
+    private fun picture(name: String) { settle(); touch.picture(compose, "companion-$name"); compose.assertTapsFit() }
+    private fun tap(label: String) { compose.onNodeWithText(label).performClick(); settle() }
+
+    private fun nuTube(name: String) {
+        show("nutube-$name", video)
+        verify { about.load("v1"); about.loadRelated() }
+        compose.onNodeWithText("@viewer0", substring = true).assertIsDisplayed()
+        tap(text(R.string.nutube_chapters)); picture("nutube-$name-chapters")
+        tap("Opening")
+        assertEquals(PhoneSays.Seek(0), sent.last())
+        tap(text(R.string.playback_section_up_next)); picture("nutube-$name-next")
+        tap("From the Playlist")
+        assertEquals("p1", (sent.last() as PhoneSays.Play).what.id)
+    }
+
+    @Test fun `a nuTube video opens on its comments`() = nuTube("phone")
+    @Test @Config(qualifiers = "de-$SMALL") fun `a nuTube video on a small phone in German`() = nuTube("german")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `a nuTube video in Tamil`() = nuTube("tamil")
+    @Test @Config(qualifiers = "iw-$SMALL") fun `a nuTube video in Hebrew`() = nuTube("hebrew")
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a nuTube video on a phone held sideways`() = nuTube("sideways")
+    @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `a nuTube video on a tablet`() = nuTube("tablet")
+
+    @Test @Config(qualifiers = SMALL) fun `a live video opens on its chat`() {
+        details.value = details.value.copy(info = info.copy(liveChatKey = "live", chapters = emptyList()), comments = emptyList())
+        show("live", video.copy(durationMs = 0, canSeek = false, canSkip = false))
+        compose.onNodeWithText("Message 29", substring = true).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.nutube_chapters)).assertDoesNotExist()
+    }
+
+    @Test fun `its comments are looked up as it starts`() {
+        details.value = details.value.copy(comments = emptyList())
+        show("no-comments", video)
+        verify(exactly = 1) { about.loadComments(any()) }
+    }
+
+    @Test fun `what the last video had is not shown for the next`() {
+        show("switching", video.copy(nuTube = "v2", title = "Another Video"))
+        compose.onNodeWithText("Another Video").assertIsDisplayed()
+        compose.onNodeWithText("@viewer0", substring = true).assertDoesNotExist()
+    }
+
+    private fun music(name: String) {
+        show("music-$name", song)
+        compose.onNodeWithText("Song 1").performClick()
+        assertEquals(PhoneSays.PickSong("s1", 0, remove = false), sent.last())
+        compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_remove)).onFirst().performClick()
+        assertEquals(PhoneSays.PickSong("s1", 0, remove = true), sent.last())
+        compose.onNodeWithText(text(R.string.tv_link_add_songs)).performClick()
+        assertEquals(1, addSongs)
+        now = song.copy(songs = emptyList())
+        picture("music-$name-last")
+        compose.onNodeWithText(text(R.string.music_p2_this_is_the_last_track)).assertIsDisplayed()
+    }
+
+    @Test fun `a song has its queue`() = music("phone")
+    @Test @Config(qualifiers = "de-$SMALL") fun `a song on a small phone in German`() = music("german")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `a song in Tamil`() = music("tamil")
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a song on a phone held sideways`() = music("sideways")
+
+    @Test @Config(qualifiers = SMALL) fun `the sheet it is in goes nearly to the top`() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme { MobileSheet(onDismiss = {}, fills = true) { TvPages(PhoneTvState(tv = NearbyTv("a", "Living Room TV", "", 1), connected = true, now = song, heardAt = SystemClock.elapsedRealtime())) {} } }
+        }
+        settle()
+        touch.picture(compose, "companion-sheet")
+        compose.onNodeWithText("Song 3").assertIsDisplayed()
+        tap(text(R.string.tv_link_remote))
+        touch.picture(compose, "companion-sheet-remote")
+        compose.onNodeWithText(text(R.string.music_mx_disconnect)).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun `a tap and a drag on the seek bar go there once the finger lifts`() {
+        show("seek", song.copy(playing = false))
+        val bar = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        bar.performTouchInput { down(centerLeft); moveTo(center); moveTo(center.copy(x = width * 0.75f)) }
+        settle()
+        assertTrue(sent.isEmpty())
+        compose.onNodeWithText("3:00").assertIsDisplayed()
+        bar.performTouchInput { up() }
+        settle()
+        assertEquals(180_000f, (sent.single() as PhoneSays.Seek).positionMs.toFloat(), 2_000f)
+        bar.performTouchInput { down(center); up() }
+        settle()
+        assertEquals(120_000f, (sent.last() as PhoneSays.Seek).positionMs.toFloat(), 2_000f)
+    }
+
+    @Test fun `the remote is a tap away and stays when the song changes`() {
+        show("tabs", song)
+        tap(text(R.string.tv_link_remote))
+        compose.onNodeWithText(text(R.string.tv_link_add_songs)).assertDoesNotExist()
+        now = song.copy(song = "s1", title = "Song 1")
+        settle()
+        compose.onNodeWithText(text(R.string.tv_link_add_songs)).assertDoesNotExist()
+        tap(text(R.string.music_nav_label))
+        compose.onNodeWithText(text(R.string.tv_link_add_songs)).assertIsDisplayed()
+    }
+}

@@ -11,11 +11,16 @@ import com.nuvio.tv.MainActivity
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.media.NowPlaying
+import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvPip
+import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.youtube.NuTubeQueue
+import com.nuvio.tv.youtube.toItem
+import com.nuvio.tv.youtube.toWaiting
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -34,6 +39,15 @@ internal interface WatchedOnTv {
     fun state(): TvState
     fun setPaused(paused: Boolean)
     fun skip(forward: Boolean)
+    fun seekTo(positionMs: Long)
+}
+
+/** The playlist a nuTube video on the TV is from ([com.nuvio.tv.youtube.TvLinkPlaylistHook]). */
+internal interface PlaylistOnTv {
+    /** What plays after the video that is on. */
+    fun rest(): List<WaitingVideo>
+    /** Plays one of them, staying in the playlist. False for another video. */
+    fun play(id: String): Boolean
 }
 
 /**
@@ -54,6 +68,7 @@ internal object TvLinkHost : TvLinkOwner {
     val asking = MutableStateFlow<Asking?>(null)
     val wanted = MutableStateFlow<Wanted?>(null)
     var player: WatchedOnTv? = null
+    var playlist: PlaylistOnTv? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val keys = TvKeyPresses(onHome = { AndroidButtonActionPlatformBridge(context).startNuvioWithAction(ButtonAction.GoToTopOfHome) })
@@ -156,12 +171,22 @@ internal object TvLinkHost : TvLinkOwner {
         scope.launch {
             when (message) {
                 is PhoneSays.Key -> return@launch keys.press(phone, message.key, message.phase)
-                is PhoneSays.Play -> {
+                is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || !inFront() || playlist?.play(message.what.id) != true) {
                     wanted.value = Wanted(message.what)
                     if (!inFront()) bringUp()
                 }
                 is PhoneSays.Queue -> if (message.add) WatchQueue.add(message.title) else WatchQueue.remove(message.title)
                 is PhoneSays.Pause -> pause(message.paused)
+                is PhoneSays.Seek -> player?.seekTo(message.positionMs) ?: ownAudio()?.let { InAppMusic.seekTo(message.positionMs) }
+                is PhoneSays.Video -> message.video.toItem().let { video ->
+                    when (message.place) {
+                        QueuePlace.NEXT -> NuTubeQueue.playNext(video)
+                        QueuePlace.LAST -> NuTubeQueue.add(video)
+                        QueuePlace.OUT -> NuTubeQueue.remove(video.videoId)
+                    }
+                }
+                is PhoneSays.QueueSong -> InAppMusic.queue(context, message.song.toSong(), message.next)
+                is PhoneSays.PickSong -> InAppMusic.pick(message.id, message.at, message.remove)
                 is PhoneSays.Skip -> player?.skip(message.forward) ?: if (message.forward) NowPlaying.skipNext() else NowPlaying.skipPrevious()
                 else -> return@launch
             }
@@ -197,17 +222,37 @@ internal object TvLinkHost : TvLinkOwner {
 
     private fun look(): TvState {
         val front = inFront()
-        player?.let { return it.state().copy(inFront = front) }
+        player?.let { player -> return player.state().let { it.copy(inFront = front, videos = if (it.nuTube.isEmpty()) emptyList() else videosAfter(it.nuTube)) } }
         liveTv()?.let { live ->
             return TvState(live.playingChannel?.name.orEmpty(), live.state.value.catchupTitle.orEmpty(), TvState.Kind.LIVE, playing = !live.state.value.userPaused, inFront = front)
         }
         val music = heard() ?: return TvState(inFront = front)
-        return TvState(music.title, music.subtitle, TvState.Kind.MUSIC, music.isPlaying, canSkip = music.canSkipNext, inFront = front)
+        val state = TvState(music.title, music.subtitle, TvState.Kind.MUSIC, music.isPlaying, canSkip = music.canSkipNext, inFront = front)
+        val own = ownAudio() ?: return state
+        val timed = state.copy(positionMs = InAppMusic.currentPositionMs(), durationMs = own.durationMs, canSeek = own.durationMs > 0L, picture = music.artUrl)
+        return when (music.source) {
+            NowPlayingSource.NUTUBE -> timed.copy(nuTube = own.song?.videoId.orEmpty(), videos = videosAfter(own.song?.videoId.orEmpty()))
+            NowPlayingSource.MUSIC -> timed.copy(
+                song = own.song?.videoId.orEmpty(),
+                songs = own.upNext.map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl) }
+            )
+            else -> state // A radio station has no end and no queue
+        }
+    }
+
+    /** Nuvio's own Music player, when that is what is heard. */
+    private fun ownAudio() = heard()?.takeIf { it.source != NowPlayingSource.EXTERNAL }?.let { InAppMusic.state.value }
+
+    private fun videosAfter(id: String): List<WaitingVideo> {
+        val queued = NuTubeQueue.items.value.filter { it.videoId != id }.map { it.toWaiting() }
+        return (queued + playlist?.rest().orEmpty()).distinctBy { it.id }.take(MOST_VIDEOS)
     }
 
     /** Music, or another app's sound or video, playing or just paused. */
     private fun heard() = NowPlaying.current.value?.takeIf { it.isPlaying } ?: NowPlaying.card.value
 }
+
+private const val MOST_VIDEOS = 40
 
 /** How much of a TV's key it shows on the network, so a phone knows a TV it met before. */
 internal const val TV_ID = 16

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,24 +53,30 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 internal fun BoxScope.NuTubeChatSheet(lines: List<YtChatLine>, posting: Boolean, onSend: (String, done: () -> Unit) -> Unit, onClose: () -> Unit) {
     NuTubeRisingSheet(onClose) {
         SheetTitle(stringResource(R.string.nutube_live_chat), null, close, handle)
-        Box(Modifier.weight(1f).fillMaxWidth().then(pullsSheet)) {
-            val list = rememberLazyListState()
-            var follow by remember { mutableStateOf(true) }
-            LaunchedEffect(list) { snapshotFlow { list.isScrollInProgress }.collect { moving -> if (!moving) follow = !list.canScrollBackward } }
-            LaunchedEffect(lines) { if (follow && !list.isScrollInProgress) list.scrollToItem(0) }
-            LazyColumn(
-                Modifier.fillMaxSize(), list, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.Bottom),
-                contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md)
-            ) {
-                items(lines.asReversed(), key = { it.id }) { ChatLine(it) }
-            }
-            if (lines.isEmpty()) Text(
-                stringResource(R.string.nutube_waiting_chat), Modifier.align(Alignment.Center),
-                color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        WriteBox(stringResource(R.string.nutube_chat_write), posting, maxLength = CHAT_MESSAGE_LENGTH, onPost = onSend)
+        NuTubeChatBody(lines, posting, onSend, pullsSheet)
     }
+}
+
+/** The messages, and the box to write in under them. */
+@Composable
+internal fun ColumnScope.NuTubeChatBody(lines: List<YtChatLine>, posting: Boolean, onSend: (String, done: () -> Unit) -> Unit, listModifier: Modifier = Modifier) {
+    Box(Modifier.weight(1f).fillMaxWidth().then(listModifier)) {
+        val list = rememberLazyListState()
+        var follow by remember { mutableStateOf(true) }
+        LaunchedEffect(list) { snapshotFlow { list.isScrollInProgress }.collect { moving -> if (!moving) follow = !list.canScrollBackward } }
+        LaunchedEffect(lines) { if (follow && !list.isScrollInProgress) list.scrollToItem(0) }
+        LazyColumn(
+            Modifier.fillMaxSize(), list, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.Bottom),
+            contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md)
+        ) {
+            items(lines.asReversed(), key = { it.id }) { ChatLine(it) }
+        }
+        if (lines.isEmpty()) Text(
+            stringResource(R.string.nutube_waiting_chat), Modifier.align(Alignment.Center),
+            color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.bodyMedium
+        )
+    }
+    WriteBox(stringResource(R.string.nutube_chat_write), posting, maxLength = CHAT_MESSAGE_LENGTH, onPost = onSend)
 }
 
 /** Who wrote it, quietly, and what. */

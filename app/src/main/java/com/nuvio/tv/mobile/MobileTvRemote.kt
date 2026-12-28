@@ -1,6 +1,5 @@
 package com.nuvio.tv.mobile
 
-import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -12,9 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,7 +38,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -115,14 +111,16 @@ internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWi
 
 /** On a phone, for as long as the app shows: looks for TVs, and holds the page about them. */
 @Composable
-internal fun PhoneTvLinkEffect() {
+internal fun PhoneTvLinkEffect(onOpenMusic: () -> Unit) {
     val context = LocalContext.current
     LifecycleStartEffect(Unit) {
         PhoneTvLink.appOpened(context)
         onStopOrDispose { PhoneTvLink.appClosed() }
     }
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close) { close -> TvPages(state, close) }
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && state.now.about() != null) { close ->
+        TvPages(state, onOpenMusic = { close(onOpenMusic) }, close)
+    }
     // The TV went away while something else was open here.
     val lost = state.problem?.takeIf { !PhoneTvPages.isOpen }?.let { problemText(it, state.tv?.name.orEmpty()) }
     LaunchedEffect(lost) {
@@ -212,10 +210,13 @@ internal fun OnTvBar(state: PhoneTvState) {
 
 /** Picking a TV, waiting for its yes, then the remote. */
 @Composable
-internal fun ColumnScope.TvPages(state: PhoneTvState, close: (then: () -> Unit) -> Unit) {
+internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = {}, close: (then: () -> Unit) -> Unit) {
     val tv = state.tv
     when {
-        state.connected && tv != null -> TvRemote(tv.name, state, PhoneTvLink::send) { close(PhoneTvLink::disconnect) }
+        state.connected && tv != null -> {
+            val remote = @Composable { named: Boolean -> TvRemote(tv.name.takeIf { named }, state, PhoneTvLink::send) { close(PhoneTvLink::disconnect) } }
+            if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic) { remote(false) }
+        }
         tv != null && state.problem == null -> {
             Heading(tv.name)
             val code = state.code
@@ -256,12 +257,12 @@ private fun Line(text: String, maxLines: Int = 4) = Text(
     color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center, maxLines = maxLines, overflow = TextOverflow.Ellipsis
 )
 
-/** The remote: the TV's own buttons, held as long as they are held here, and pause and skip for what plays. */
+/** The remote: the TV's own buttons, held as long as they are held here, and pause and skip for what plays. [name]: none where the page has it already. */
 @Composable
-private fun TvRemote(name: String, state: PhoneTvState, send: (PhoneSays) -> Unit, onDisconnect: () -> Unit) {
+private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Unit, onDisconnect: () -> Unit) {
     val now = state.now
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Heading(name)
+        name?.let { Heading(it) }
         Line(
             when {
                 !now.inFront -> stringResource(R.string.tv_link_other_app)
@@ -269,7 +270,7 @@ private fun TvRemote(name: String, state: PhoneTvState, send: (PhoneSays) -> Uni
                 else -> now.title
             }, maxLines = if (now.inFront) 2 else 4
         )
-        if (now.durationMs > 0L) Progress(state)
+        TvSeekBar(state, send, Modifier.padding(horizontal = NuvioTheme.spacing.xl))
         fun press(key: TvKey) = { phase: KeyPhase -> send(PhoneSays.Key(key, phase)) }
         Box(Modifier.padding(vertical = NuvioTheme.spacing.md).size(232.dp).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f), CircleShape)) {
             HeldButton(Icons.Default.KeyboardArrowUp, stringResource(R.string.tv_link_up), Modifier.align(Alignment.TopCenter), press(TvKey.UP))
@@ -284,10 +285,9 @@ private fun TvRemote(name: String, state: PhoneTvState, send: (PhoneSays) -> Uni
         Row(Modifier.widthIn(max = 400.dp).fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             HeldButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onPress = press(TvKey.BACK))
             if (now.kind != TvState.Kind.NOTHING) {
-                val music = now.kind == TvState.Kind.MUSIC
-                if (now.canSkip) TapButton(if (music) Icons.Default.SkipPrevious else Icons.Default.FastRewind, stringResource(if (music) R.string.now_playing_previous else R.string.tv_link_rewind)) { send(PhoneSays.Skip(forward = false)) }
+                SkipButton(now, forward = false, send)
                 PlayPause(now, send = send)
-                if (now.canSkip) TapButton(if (music) Icons.Default.SkipNext else Icons.Default.FastForward, stringResource(if (music) R.string.now_playing_next else R.string.tv_link_forward)) { send(PhoneSays.Skip(forward = true)) }
+                SkipButton(now, forward = true, send)
             }
             HeldButton(Icons.Default.Home, stringResource(R.string.nav_home), onPress = press(TvKey.HOME))
         }
@@ -321,27 +321,23 @@ private fun QueuedTitle.label(): String {
     return if (episode == null) name else "$name  •  ${stringResource(R.string.season_episode_format, season ?: 0, episode)}"
 }
 
-/** How far the video is, counted on between the TV's messages. */
+/** Back or on: to the song beside this one, or some seconds in a video. */
 @Composable
-private fun Progress(state: PhoneTvState) {
-    val now = state.now
-    val at by produceState(now.positionMs, now, state.heardAt) {
-        while (true) {
-            value = now.positionMs + if (now.playing) SystemClock.elapsedRealtime() - state.heardAt else 0L
-            delay(1_000)
-        }
+internal fun SkipButton(now: TvState, forward: Boolean, send: (PhoneSays) -> Unit) {
+    if (!now.canSkip) return
+    val (icon, label) = when {
+        now.kind == TvState.Kind.MUSIC -> if (forward) Icons.Default.SkipNext to R.string.now_playing_next else Icons.Default.SkipPrevious to R.string.now_playing_previous
+        else -> if (forward) Icons.Default.FastForward to R.string.tv_link_forward else Icons.Default.FastRewind to R.string.tv_link_rewind
     }
-    Box(Modifier.padding(horizontal = NuvioTheme.spacing.xl).fillMaxWidth().height(3.dp).clip(CircleShape).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.2f))) {
-        Box(Modifier.fillMaxWidth((at.toFloat() / now.durationMs).coerceIn(0f, 1f)).fillMaxHeight().background(NuvioTheme.colors.Secondary))
-    }
+    TapButton(icon, stringResource(label)) { send(PhoneSays.Skip(forward)) }
 }
 
 @Composable
-private fun PlayPause(now: TvState, size: Dp = BUTTON, send: (PhoneSays) -> Unit = { PhoneTvLink.send(it) }) =
+internal fun PlayPause(now: TvState, size: Dp = BUTTON, send: (PhoneSays) -> Unit = { PhoneTvLink.send(it) }) =
     TapButton(if (now.playing) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (now.playing) R.string.now_playing_pause else R.string.now_playing_play), size) { send(PhoneSays.Pause(now.playing)) }
 
 @Composable
-private fun TapButton(icon: ImageVector, label: String, size: Dp = BUTTON, onClick: () -> Unit) =
+internal fun TapButton(icon: ImageVector, label: String, size: Dp = BUTTON, onClick: () -> Unit) =
     Box(Modifier.size(size).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) { Icon(icon, label, tint = NuvioTheme.colors.TextPrimary) }
 
 /** A button of the TV's remote: down as the finger lands and up as it lifts, repeating while it stays. No [icon]: its name shows. */

@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,11 +37,12 @@ import kotlinx.coroutines.launch
 
 /**
  * A phone's menu that slides up from the bottom, in the theme's panel; dragging it down, a tap beside it or Back closes
- * it. [content] gets a `close` that slides it away and then does what was chosen.
+ * it. [content] gets a `close` that slides it away and then does what was chosen. [fills]: it takes nearly the whole
+ * height, stands over the keyboard, and [content] scrolls by itself.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun MobileSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit) {
+internal fun MobileSheet(onDismiss: () -> Unit, fills: Boolean = false, content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val barShown = rememberStatusBarShown()
@@ -55,8 +58,10 @@ internal fun MobileSheet(onDismiss: () -> Unit, content: @Composable ColumnScope
         Column(
             Modifier
                 .fillMaxWidth()
+                .then(if (fills) Modifier.fillMaxHeight(FILLED) else Modifier)
                 .mobileSemanticTap() // A window of its own: the page's doesn't reach it
                 .skinPanel(RoundedCornerShape(topStart = NuvioTheme.radii.xl, topEnd = NuvioTheme.radii.xl), border = null)
+                .then(if (fills) Modifier.imePadding() else Modifier)
                 .navigationBarsPadding()
                 .padding(bottom = NuvioTheme.spacing.sm)
         ) {
@@ -64,12 +69,14 @@ internal fun MobileSheet(onDismiss: () -> Unit, content: @Composable ColumnScope
                 Modifier.align(Alignment.CenterHorizontally).padding(vertical = NuvioTheme.spacing.md).size(width = 36.dp, height = 4.dp)
                     .background(NuvioTheme.colors.TextTertiary, RoundedCornerShape(NuvioTheme.radii.full))
             )
-            Column(Modifier.verticalScroll(rememberScrollState())) {
+            Column(if (fills) Modifier.weight(1f) else Modifier.verticalScroll(rememberScrollState())) {
                 content { then -> scope.launch { state.hide() }.invokeOnCompletion { onDismiss(); then() } }
             }
         }
     }
 }
+
+private const val FILLED = 0.92f
 
 /** A row of a [MobileSheet]: [icon], then [label], with [above] over it when the row has a name of its own. */
 @Composable

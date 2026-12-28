@@ -91,6 +91,23 @@ class TvLinkTest {
         assertTrue(runCatching { TvLinkWire.fromPhone(DataInputStream(wire.inputStream())) }.isFailure)
     }
 
+    @Test fun `what the page about a video or a song needs goes both ways`() {
+        val tv = Tv()
+        val link = (connect(serve(tv)) as TvLinkAnswer.Connected).link
+        val seen = CopyOnWriteArrayList<TvState>()
+        thread { link.listen { seen += it } }
+        val video = WaitingVideo("v2", "Next Up", "A Channel", "3 days ago", "12:01", "UC1")
+        val now = TvState("Rain", kind = TvState.Kind.VIDEO, durationMs = 100, canSeek = true, nuTube = "v1", videos = listOf(video), song = "s1", songs = listOf(WaitingSong("s2", "Song", "Artist")))
+        tv.state.value = now
+        until { seen.lastOrNull() == now }
+        val asked = listOf(
+            PhoneSays.Seek(50), PhoneSays.Video(video, QueuePlace.NEXT), PhoneSays.QueueSong(StoredSong("s3", "Third", "Artist", null), next = false), PhoneSays.PickSong("s2", 0, remove = true)
+        )
+        asked.forEach { link.send(it) }
+        until { tv.heard == asked }
+        link.close()
+    }
+
     @Test fun `a phone turned down is told so and reaches nothing`() {
         val tv = Tv(says = false)
         assertEquals(Refusal.DENIED, (connect(serve(tv)) as TvLinkAnswer.Refused).why)

@@ -19,4 +19,6 @@
     <string name="tv_link_forward">Derulare înainte</string>
     <string name="tv_link_found_title">%1$s este în apropiere</string>
     <string name="tv_link_found_text">Redă pe el de aici sau folosește acest telefon ca telecomandă.</string>
+    <string name="tv_link_remote">Telecomandă</string>
+    <string name="tv_link_add_songs">Adaugă melodii</string>
 </resources>

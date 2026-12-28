@@ -19,4 +19,6 @@
     <string name="tv_link_forward">تقديم سريع</string>
     <string name="tv_link_found_title">%1$s بالقرب منك</string>
     <string name="tv_link_found_text">شغّل عليه من هنا، أو استخدم هذا الهاتف كجهاز تحكم له.</string>
+    <string name="tv_link_remote">جهاز التحكم</string>
+    <string name="tv_link_add_songs">إضافة أغانٍ</string>
 </resources>

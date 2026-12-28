@@ -19,4 +19,6 @@
     <string name="tv_link_forward">Vooruitspoelen</string>
     <string name="tv_link_found_title">%1$s is in de buurt</string>
     <string name="tv_link_found_text">Speel er vanaf hier op af, of gebruik deze telefoon als afstandsbediening.</string>
+    <string name="tv_link_remote">Afstandsbediening</string>
+    <string name="tv_link_add_songs">Nummers toevoegen</string>
 </resources>
