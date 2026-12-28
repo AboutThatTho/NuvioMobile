@@ -633,7 +633,7 @@ private fun AudioControlsContent(
                             down = persistFocusRequester
                         },
                     selected = nightModeOn,
-                    edge = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f))
+                    edge = quietEdge()
                 ) {
                     Text(
                         text = stringResource(R.string.audio_night_mode_value, nightModeLevelLabel(nightMode)),
@@ -661,7 +661,7 @@ private fun AudioControlsContent(
                         up = if (isNightModeAvailable) nightModeFocusRequester else persistUpFocusRequester
                     },
                 selected = persistAmplification,
-                edge = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f))
+                edge = quietEdge()
             ) {
                 Text(
                     text = if (persistAmplification) {
@@ -867,3 +867,7 @@ private fun formatAudioDelay(delayMs: Int): String {
         String.format(Locale.US, "%+.3fs", delayMs / 1000f)
     }
 }
+
+/** The thin outline of a switch in this panel that is off. */
+@Composable
+private fun quietEdge() = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f))

@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 /** How dark the corner is behind the clock and weather: white words read on a white picture (4.5:1). */
 internal const val TOP_BAR_SHADE = 0.58f
 
+private val Shade = Color.Black // theme-check: ok: a shadow over any picture, as the bar's text has
 private val SHADE_WIDTH = 400.dp
 private val SHADE_HEIGHT = 160.dp
 /** From the bar's end and top to the corner of the page, about. */
@@ -30,9 +31,9 @@ internal fun Modifier.topBarShade(ink: Color, shown: () -> Float): Modifier = if
     val ltr = layoutDirection == LayoutDirection.Ltr
     val corner = Offset(if (ltr) size.width + TO_CORNER.toPx() else -TO_CORNER.toPx(), -TO_CORNER.toPx())
     val brush = Brush.radialGradient(
-        0f to Color.Black.copy(alpha = dark),
-        0.62f to Color.Black.copy(alpha = dark),
-        0.82f to Color.Black.copy(alpha = dark * 0.4f),
+        0f to Shade.copy(alpha = dark),
+        0.62f to Shade.copy(alpha = dark),
+        0.82f to Shade.copy(alpha = dark * 0.4f),
         1f to Color.Transparent,
         center = corner, radius = radius,
     )

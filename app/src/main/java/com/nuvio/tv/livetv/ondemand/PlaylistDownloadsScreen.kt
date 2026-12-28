@@ -73,6 +73,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.nuvio.tv.livetv.mui.muiPageFrame
+import com.nuvio.tv.ui.components.pageBackground
 
 /**
  * Downloads, laid out like Recordings: what's downloading now in a strip at the top, then the titles with the
@@ -191,7 +192,7 @@ internal fun PlaylistDownloadsScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(com.nuvio.tv.livetv.mui.Mui.Bg)
+                .pageBackground()
                 .menuReturn()
                 // While a show's folder is open the page underneath can't take the highlight.
                 .focusProperties { enter = { if (openShow != null) FocusRequester.Cancel else FocusRequester.Default } }
@@ -690,7 +691,7 @@ internal fun DownloadShowPage(
     }
     val page = Modifier
         .fillMaxSize()
-        .background(colors.Background)
+        .pageBackground()
         // The highlight stays in the folder (the page underneath sits in the same places).
         .focusProperties { exit = { FocusRequester.Cancel } }
         .focusGroup()
