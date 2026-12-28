@@ -76,6 +76,7 @@ import com.nuvio.tv.livetv.ui.spokenCursor
 import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -276,12 +277,14 @@ fun BoxScope.YouTubePlayerPanel(
                 val info = state.info
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
+            // An upright phone's Back button is over the panel's corner: the heading starts after it.
+            val heading = Modifier.padding(start = if (rememberIsMobileView()) NuvioTheme.spacing.xxxl else NuvioTheme.spacing.none).spokenHeading()
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.nutube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.PLAYLISTS -> Text(stringResource(R.string.nutube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.COMMENTS -> Text(stringResource(R.string.nutube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.DESCRIPTION -> Text(stringResource(R.string.library_list_description_label), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.REPLIES -> Text(stringResource(R.string.nutube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.HOME -> Text(stringResource(R.string.nutube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = heading)
+                PanelMode.PLAYLISTS -> Text(stringResource(R.string.nutube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = heading)
+                PanelMode.COMMENTS -> Text(stringResource(R.string.nutube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = heading)
+                PanelMode.DESCRIPTION -> Text(stringResource(R.string.library_list_description_label), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = heading)
+                PanelMode.REPLIES -> Text(stringResource(R.string.nutube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = heading)
             }
 
             val busy = when (mode) {

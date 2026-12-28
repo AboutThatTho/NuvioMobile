@@ -1,0 +1,122 @@
+package com.nuvio.tv.youtube
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Comment
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.DownloadDone
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.LocalGlassButtons
+import com.nuvio.tv.ui.components.NuvioButtonLook
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
+
+/* The Shorts screen's buttons and its More menu (ShortsPlayer.kt has the screen). */
+
+/** The least room the row of buttons gets at the bottom of an upright phone. */
+internal val SHORTS_BUTTONS_ROOM = 88.dp
+
+@Composable
+internal fun ShortsSubscribe(about: YtVideoInfo?, spot: ShortsSpot, onPress: (ShortsSpot) -> Unit) {
+    val subscribed = about?.subscribed == true
+    ShortsButton(
+        icon = if (subscribed) null else Icons.Default.Add,
+        label = stringResource(if (subscribed) R.string.nutube_subscribed else R.string.nutube_subscribe),
+        onPress = { onPress(ShortsSpot.SUBSCRIBE) }, focused = spot == ShortsSpot.SUBSCRIBE
+    )
+}
+
+/** Like, Comments, Download and More. Without [all], Download is in the More menu instead. */
+@Composable
+internal fun ShortsButtons(videoId: String, about: YtVideoInfo?, spot: ShortsSpot, all: Boolean, onPress: (ShortsSpot) -> Unit) {
+    val liked = about?.liked == true
+    ShortsButton(
+        icon = if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+        label = about?.likeCount?.takeIf { it.isNotBlank() } ?: stringResource(R.string.nutube_like),
+        onPress = { onPress(ShortsSpot.LIKE) }, focused = spot == ShortsSpot.LIKE,
+        on = liked,
+        iconOnly = about?.likeCount.isNullOrBlank()
+    )
+    ShortsButton(
+        icon = Icons.AutoMirrored.Filled.Comment,
+        label = stringResource(R.string.nutube_comments),
+        onPress = { onPress(ShortsSpot.COMMENTS) }, focused = spot == ShortsSpot.COMMENTS,
+        iconOnly = true
+    )
+    if (all) {
+        val saved = rememberVideoDownloaded(videoId)
+        ShortsButton(
+            icon = if (saved) Icons.Default.DownloadDone else Icons.Default.Download,
+            label = stringResource(if (saved) R.string.nutube_downloaded else R.string.nutube_download),
+            onPress = { onPress(ShortsSpot.DOWNLOAD) }, focused = spot == ShortsSpot.DOWNLOAD,
+            on = saved,
+            iconOnly = true
+        )
+    }
+    ShortsButton(
+        icon = Icons.Default.MoreVert,
+        label = stringResource(R.string.nutube_video_actions),
+        onPress = { onPress(ShortsSpot.MORE) }, focused = spot == ShortsSpot.MORE,
+        iconOnly = true
+    )
+}
+
+/** What More opens: the rest of what can be done with a Short. */
+@Composable
+internal fun ShortsMoreMenu(
+    title: String,
+    downloaded: Boolean,
+    info: YtVideoInfo?,
+    channelHidden: Boolean,
+    onDownload: (() -> Unit)?,
+    onPlaylists: () -> Unit,
+    onDislike: () -> Unit,
+    onChannel: (id: String, name: String) -> Unit,
+    onHideChannel: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    NuvioMenuDialog(title = title, onDismiss = onDismiss, suppressFirstKeyUp = false) {
+        if (onDownload != null) {
+            NuvioMenuRow(stringResource(if (downloaded) R.string.nutube_downloaded else R.string.nutube_download), onClick = onDownload)
+        }
+        NuvioMenuRow(stringResource(R.string.nutube_save_to_playlist), onClick = onPlaylists, enabled = info != null)
+        NuvioMenuRow(
+            stringResource(if (info?.disliked == true) R.string.nutube_label_undislike else R.string.nutube_label_dislike),
+            onClick = onDislike, enabled = info != null,
+        )
+        info?.channelId?.let { id ->
+            NuvioMenuRow(stringResource(R.string.nutube_open_channel), onClick = { onChannel(id, info.author) })
+            if (!channelHidden) NuvioMenuRow(stringResource(R.string.nutube_block_channel), onClick = onHideChannel)
+        }
+        if (info != null && rememberIsPhoneDevice()) {
+            NuvioMenuRow(stringResource(R.string.nutube_share), onClick = { onDismiss(); shareVideo(context, info) })
+        }
+    }
+}
+
+/** A Shorts button over the video: the shared button, drawn only, as the page moves the highlight. Its name unless [iconOnly]. */
+@Composable
+internal fun ShortsButton(icon: ImageVector?, label: String, onPress: () -> Unit, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false) =
+    CompositionLocalProvider(LocalGlassButtons provides true) {
+        NuvioButtonLook(
+            label.takeUnless { iconOnly }, focused,
+            Modifier.mobileTap(onClick = onPress).spokenTap(Role.Button, onTap = onPress),
+            icon = icon, iconTint = if (on) Mui.Live else null, spoken = label.takeIf { iconOnly }
+        )
+    }
