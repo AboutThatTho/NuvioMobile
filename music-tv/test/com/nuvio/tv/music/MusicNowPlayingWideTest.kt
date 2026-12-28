@@ -29,6 +29,7 @@ import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
 import coil3.request.allowHardware
+import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.radio.RadioStation
@@ -40,6 +41,7 @@ import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkAll
@@ -94,7 +96,8 @@ class MusicNowPlayingWideTest {
         repeat(100) { if (opening.isActive) { Thread.sleep(20); ShadowLooper.idleMainLooper() } }
         assertTrue(opening.isCompleted)
         prepareRadio(ApplicationProvider.getApplicationContext())
-        mockkObject(MusicLyricsRepository)
+        mockkObject(MusicLyricsRepository, YtMusicRepository)
+        coEvery { YtMusicRepository.resolveVideo(any()) } answers { song(2) } // Not asked online: a late answer took Music Video away again
         every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
     }
 
