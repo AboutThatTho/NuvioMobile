@@ -184,7 +184,7 @@ internal object TvLinkHost : TvLinkOwner {
         scope.launch {
             tell()
             delay(TAKE_MS)
-            if (given != giving) return@launch
+            if (given !== giving) return@launch // This very one: two in the same millisecond are equal
             given = null
             player.setPaused(false)
             tell()
