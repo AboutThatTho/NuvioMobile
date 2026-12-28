@@ -18,6 +18,7 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 - Delete code your change made unused. Don't leave old and new side by side.
 
 ## Hard rules
+- Every new setting, and every choice a person would miss on another device (a pin, a sort order), syncs across devices through the sync server and goes into the backup file and the Google Drive backup: list it in `settings/sharing/SharingCatalog.kt` and `SharingStrings.kt`, and a Live TV one also in `livetv/sync/SyncParts.kt`. It syncs by default (`performance = false`) unless its value only makes sense on one device (decoder, sound output, storage). `python scripts/check_synced_settings.py` checks it (CI runs it); never raise its baseline to let a new one in.
 - Code from another branch or app (a merge, a port) is restyled to our theme, menus and card sizes before it lands: `docs/THEME.md` sections 8 and 9.
 - This is a hard fork (`docs/LAUNCHER_RULES.md` section 0). We don't merge upstream releases, so all code here is ours to change, upstream bugs included: fix them here. To take a fix from NuvioPlusIPTV (or Nuvio One for nuTube/Music), copy it over by hand and name its tag in the commit message.
 - Files allowed over 1,500 lines, gotchas and open notes: `docs/LAUNCHER_RULES.md` sections 4 to 6.

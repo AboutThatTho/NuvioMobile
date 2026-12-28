@@ -38,7 +38,8 @@ jobs:
           python3 scripts/check_hardcoded.py
           python3 scripts/check_clipping.py
           python3 scripts/check_shared_parts.py
-          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping scripts.tests.test_check_shared_parts
+          python3 scripts/check_synced_settings.py
+          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping scripts.tests.test_check_shared_parts scripts.tests.test_check_synced_settings
           python3 scripts/gen_theme_surfaces.py --check
 
       # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.

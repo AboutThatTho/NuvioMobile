@@ -35,6 +35,7 @@ Everything since 1.3.0-beta.3.
 - Button Mapper: a remote button can show your camera in a small window, and close it with the next press. With more than one camera it opens the one you watched last.
 - Continue Watching: hold OK on a title and choose Pin to First Position. It stays first whatever else you watch, until you unpin it, remove it or finish the movie. Your pin syncs to your other devices.
 - Play From On Demand First (Settings › Live TV › Integration): Play starts your provider's copy of a movie or episode when it has one, and your other sources are the backup.
+- Live TV: Fast Channel Changes now syncs to your other devices like the other playback settings.
 - Cards are the same size on every page as on Modern Home, at each size in Settings › Layout: nuTube, Library, Search, See All, Discover, Music covers, On Demand's Tidy View, and the rows on details, cast and studio pages.
 - Music: lyrics made for another version of a song, such as a live one, no longer go before lyrics that fit its length.
 - Music: the lyrics show which source they come from. If they don't match the song, Try Another Source goes to the next one that has lyrics, and your choice is kept for that song.

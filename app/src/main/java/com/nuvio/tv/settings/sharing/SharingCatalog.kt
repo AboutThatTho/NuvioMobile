@@ -397,7 +397,7 @@ internal object SharingCatalog {
         SharingField("live","buffer_size","Buffer size",SharingCategory.PLAYBACK,"Live TV playback",true,true,null,emptyList(),true,null,"str",false),
         SharingField("live","captions_by_default","Captions on by default",SharingCategory.PLAYBACK,"Live TV playback",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","channel_captions","Captions per channel",SharingCategory.PLAYBACK,"Live TV playback",true,false,null,emptyList(),true,null,"str",false),
-        SharingField("live","channels_ahead","Fast Channel Changes",SharingCategory.PLAYBACK,"Live TV playback",true,true,null,emptyList(),true,null,"i",false),
+        SharingField("live","channels_ahead","Fast Channel Changes",SharingCategory.PLAYBACK,"Live TV playback",true,false,null,emptyList(),true,null,"i",false),
         SharingField("live","frame_rate_mode","Frame rate mode",SharingCategory.PLAYBACK,"Live TV playback",true,true,null,emptyList(),true,null,"str",false),
         SharingField("live","match_frame_rate","Match frame rate",SharingCategory.PLAYBACK,"Live TV playback",true,true,null,emptyList(),true,null,"b",false),
         SharingField("live","rewind_always","Rewind Anytime",SharingCategory.PLAYBACK,"Live TV playback",true,true,null,emptyList(),true,null,"b",false),
