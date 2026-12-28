@@ -13,7 +13,6 @@
     <string name="rating_failed">"Din vurdering kunne ikke opdateres på %1$s"</string>
     <string name="tracking_ratings_subtitle">"Hvor dine vurderinger gemmes og vises fra"</string>
     <string name="tracking_ratings_dialog_subtitle">"Vurder titler fra deres detaljesider. Dine vurderinger gemmes i og vises fra den tjeneste, du vælger."</string>
-    <string name="tracking_ratings_off_description">"Skjul vurderingsknappen."</string>
     <string name="tracking_ratings_simkl_description">"Vurder film og serier. Vurderer du en titel, der ikke er på dine Simkl-lister, føjes den til dem."</string>
     <string name="tracking_ratings_mdblist_description">"Vurder film, serier og afsnit."</string>
     <string name="tracking_ratings_trakt_description">"Vurder film, serier og afsnit."</string>

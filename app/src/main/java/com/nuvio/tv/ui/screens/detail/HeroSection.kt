@@ -434,19 +434,22 @@ fun HeroContentSection(
                             )
                         }
 
+                        // One Rate button: a score out of 10 where a tracker keeps the ratings (the thumb follows it), else the thumbs.
+                        val discoverTitle = DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster)
                         if (ratingState.isAvailable) {
                             RatingActionButton(
                                 rating = ratingState.rating,
+                                thumb = rememberDetailRate(discoverTitle, openedWithId)?.rating,
                                 onClick = onRateClick,
                                 onFocused = onHeroActionFocused
                             )
+                        } else {
+                            DiscoverDetailRating(
+                                title = discoverTitle,
+                                aliasId = openedWithId,
+                                onFocused = onHeroActionFocused
+                            )
                         }
-
-                        DiscoverDetailRating(
-                            title = DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster),
-                            aliasId = openedWithId,
-                            onFocused = onHeroActionFocused
-                        )
 
                         if (trailerAvailable) {
                             ActionIconButtonPainter(

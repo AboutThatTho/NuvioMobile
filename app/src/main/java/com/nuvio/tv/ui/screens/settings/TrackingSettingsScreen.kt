@@ -460,7 +460,7 @@ fun TrackingSettingsContent(
                 SettingsPickerOption<TrackingProviderId?>(
                     null,
                     ratingSourceLabel(null),
-                    description = stringResource(R.string.tracking_ratings_off_description)
+                    description = stringResource(R.string.tracking_ratings_off_thumbs)
                 )
             ) + trackingState.availableRatingSources.map { source ->
                 SettingsPickerOption<TrackingProviderId?>(

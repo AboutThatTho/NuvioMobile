@@ -40,6 +40,8 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.IconButton
 import androidx.tv.material3.IconButtonDefaults
 import com.nuvio.tv.R
+import com.nuvio.tv.core.discover.sync.discoverRatingFromTracker
+import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.domain.model.DiscoverFeature
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverTitle
@@ -63,7 +65,15 @@ internal fun DiscoverDetailRating(
 }
 
 /** A title's Discover rating, and setting it. */
-internal class DetailRate(val rating: DiscoverRating?, val set: (DiscoverRating?) -> Unit)
+internal class DetailRate(val rating: DiscoverRating?, private val save: (DiscoverRating?, TrackingProviderId?) -> Unit) {
+    val set: (DiscoverRating?) -> Unit = { save(it, null) }
+
+    /** Keeps the thumb in step with a score out of 10 that [provider] just took; null when the score was removed. */
+    fun scored(score: Int?, provider: TrackingProviderId?) {
+        val thumb = score?.let { discoverRatingFromTracker(it.toDouble()) }
+        if (thumb != null || rating != null) save(thumb, provider)
+    }
+}
 
 /** [DetailRate] for [title], also kept under [aliasId]; null when rating is off. */
 @Composable
@@ -72,7 +82,9 @@ internal fun rememberDetailRate(title: DiscoverTitle, aliasId: String?, viewMode
     val profile = viewModel.profile.collectAsStateWithLifecycle().value
     if (!profile.settings.ratingsEnabled) return null
     val aliases = setOfNotNull(aliasId?.takeIf(String::isNotBlank)) - title.id
-    return DetailRate(profile.rating(title.id) ?: aliases.firstNotNullOfOrNull(profile::rating)) { viewModel.setRatingMerging(title, aliases, it) }
+    return DetailRate(profile.rating(title.id) ?: aliases.firstNotNullOfOrNull(profile::rating)) { rating, scoredOn ->
+        viewModel.setRatingMerging(title, aliases, rating, scoredOn)
+    }
 }
 
 private enum class RatePhase { CLOSED, OPENING, OPEN, CLOSING }

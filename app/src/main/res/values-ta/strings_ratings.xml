@@ -13,7 +13,6 @@
     <string name="rating_failed">"%1$s இல் உங்கள் மதிப்பீட்டைப் புதுப்பிக்க முடியவில்லை"</string>
     <string name="tracking_ratings_subtitle">"உங்கள் மதிப்பீடுகள் எங்கு சேமிக்கப்பட்டு, எங்கிருந்து காட்டப்படுகின்றன"</string>
     <string name="tracking_ratings_dialog_subtitle">"விவரப் பக்கங்களில் தலைப்புகளை மதிப்பிடவும். நீங்கள் தேர்ந்த சேவையில் மதிப்பீடுகள் சேமிக்கப்பட்டு, அதிலிருந்து காட்டப்படும்."</string>
-    <string name="tracking_ratings_off_description">"மதிப்பீட்டுப் பொத்தானை மறை."</string>
     <string name="tracking_ratings_simkl_description">"திரைப்படங்கள், நிகழ்ச்சிகளை மதிப்பிடவும். Simkl பட்டியல்களில் இல்லாத தலைப்பை மதிப்பிட்டால் அது சேர்க்கப்படும்."</string>
     <string name="tracking_ratings_mdblist_description">"திரைப்படங்கள், நிகழ்ச்சிகள், எபிசோடுகளை மதிப்பிடவும்."</string>
     <string name="tracking_ratings_trakt_description">"திரைப்படங்கள், நிகழ்ச்சிகள், எபிசோடுகளை மதிப்பிடவும்."</string>

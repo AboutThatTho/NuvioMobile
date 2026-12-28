@@ -51,6 +51,9 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.ui.discover.DiscoverRatingIcon
+import com.nuvio.tv.ui.discover.labelRes
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.PI
 import kotlin.math.sin
@@ -59,6 +62,8 @@ import kotlin.math.sin
 @Composable
 internal fun RatingActionButton(
     rating: Double?,
+    /** The title's Discover thumb, shown while it has no score. */
+    thumb: DiscoverRating? = null,
     onClick: () -> Unit,
     onFocused: () -> Unit = {}
 ) {
@@ -68,7 +73,7 @@ internal fun RatingActionButton(
     var focused by remember { mutableStateOf(false) }
     val shape = skinControlShape()
     val label = rating?.let { stringResource(R.string.rating_value, formatRating(it)) }
-        ?: stringResource(R.string.rating_rate)
+        ?: stringResource(thumb?.labelRes() ?: R.string.rating_rate)
     val description = "${stringResource(R.string.rating_your_rating)}, $label"
 
     LaunchedEffect(rating) {
@@ -118,7 +123,7 @@ internal fun RatingActionButton(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            Icon(
+            if (!rated && thumb != null) DiscoverRatingIcon(thumb, 20.dp) else Icon(
                 imageVector = if (rated) Icons.Rounded.Star else Icons.Rounded.StarOutline,
                 contentDescription = null,
                 tint = if (rated && !focused) NuvioTheme.colors.Secondary else LocalContentColor.current,

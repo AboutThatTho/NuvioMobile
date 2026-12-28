@@ -13,7 +13,6 @@
     <string name="tracking_ratings_title">Calificaciones</string>
     <string name="tracking_ratings_subtitle">Dónde se guardan y desde dónde se muestran tus calificaciones</string>
     <string name="tracking_ratings_dialog_subtitle">Califica títulos desde su página de detalles. Tus calificaciones se guardan en el servicio que elijas y se muestran desde él.</string>
-    <string name="tracking_ratings_off_description">Oculta el botón de calificar.</string>
     <string name="tracking_ratings_simkl_description">Califica películas y series. Calificar un título que no está en tus listas de Simkl lo añade a ellas.</string>
     <string name="tracking_ratings_mdblist_description">Califica películas, series y episodios.</string>
     <string name="tracking_ratings_trakt_description">Califica películas, series y episodios.</string>

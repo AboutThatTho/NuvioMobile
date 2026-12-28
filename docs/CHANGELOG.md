@@ -30,6 +30,7 @@ Everything since 1.3.0-beta.3.
 - nuTube on a TV: the Chapters and Related button is gone. Related videos are under the player's buttons, and chapters are gaps in the seek bar with the chapter's name above it; the Chapters button beside Pause lists them.
 - nuTube on a TV: the page of related videos has three in every row from the first on, without a gap.
 - nuTube Shorts: More shows its related videos again. It opened off the screen.
+- Movie and show pages: one Rate button instead of a star and a thumb. With your ratings kept on Trakt, Simkl or MDBList it is the star, and your score sets the thumb Discover learns from too; without one it is the thumbs. Ratings you already gave stay.
 
 ## 1.3.0-beta.3
 

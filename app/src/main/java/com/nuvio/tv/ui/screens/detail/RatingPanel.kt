@@ -40,6 +40,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.discover.sync.trackerValue
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRatingState
@@ -59,7 +60,8 @@ internal fun RatingDialog(
     title: String,
     state: TrackingRatingState,
     onDismiss: () -> Unit,
-    subtitle: String? = null
+    subtitle: String? = null,
+    thumb: DetailRate? = null
 ) {
     NuvioDialog(
         onDismiss = onDismiss,
@@ -99,12 +101,14 @@ internal fun RatingDialog(
             RatingPanel(
                 media = media,
                 state = state,
-                onFinished = onDismiss
+                onFinished = onDismiss,
+                thumb = thumb
             )
         }
     }
 }
 
+/** The score out of 10. A title's Discover [thumb] follows it, and gives it a start when there is no score yet. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 internal fun RatingPanel(
@@ -112,10 +116,11 @@ internal fun RatingPanel(
     state: TrackingRatingState,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier,
+    thumb: DetailRate? = null,
     viewModel: RatingViewModel = hiltViewModel()
 ) {
     val current = state.rating
-    var value by remember { mutableIntStateOf(current?.roundToInt()?.coerceIn(0, TrackingRatings.MAX) ?: 0) }
+    var value by remember { mutableIntStateOf((current ?: thumb?.rating?.trackerValue())?.roundToInt()?.coerceIn(0, TrackingRatings.MAX) ?: 0) }
     var saving by remember { mutableStateOf(false) }
     val provider = state.provider?.let { trackingProviderName(it) }.orEmpty()
     val starsFocusRequester = remember { FocusRequester() }
@@ -123,8 +128,14 @@ internal fun RatingPanel(
 
     fun submit(rating: Int?) {
         if (saving) return
+        if (rating == null && current == null) { // Only a thumb to take away
+            thumb?.set?.invoke(null)
+            onFinished()
+            return
+        }
         saving = true
-        viewModel.rate(media, rating, state.provider) {
+        viewModel.rate(media, rating, state.provider) { saved ->
+            if (saved) thumb?.scored(rating, state.provider)
             saving = false
             onFinished()
         }
@@ -158,7 +169,7 @@ internal fun RatingPanel(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            if (current != null) {
+            if (current != null || thumb?.rating != null) {
                 SettingsDialogActionButton(
                     text = stringResource(R.string.rating_remove),
                     onClick = { submit(null) },

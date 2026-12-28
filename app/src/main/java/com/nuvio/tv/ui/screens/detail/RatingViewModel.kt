@@ -44,13 +44,14 @@ class RatingViewModel @Inject constructor(
         media: TrackingMediaReference,
         rating: Int?,
         provider: TrackingProviderId?,
-        onFinished: () -> Unit
+        onFinished: (saved: Boolean) -> Unit
     ) {
         viewModelScope.launch {
-            val saved = try {
-                ratings.rate(media, rating)
+            var saved = false
+            try {
+                saved = ratings.rate(media, rating)
             } finally {
-                onFinished()
+                onFinished(saved)
             }
             _results.emit(RatingResult(saved = saved, removed = rating == null, provider = provider))
         }
