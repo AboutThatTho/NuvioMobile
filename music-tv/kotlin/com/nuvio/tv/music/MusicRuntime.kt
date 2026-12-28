@@ -78,6 +78,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)
         }
+        musicAccountRepository.openLikes(app)
     }
 
     fun close(app: Context) {
