@@ -668,16 +668,7 @@ internal fun NavGraphBuilder.playerDestination(
                         YouTubePlayerPanel(
                             videoId = upNextVideoId,
                             viewModel = ytPlayerVm,
-                            onClose = {
-                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(0f))
-                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnDismissTransientOverlay)
-                            },
-                            // Up from the related list: back to the video. Same as Back, which keeps the controls
-                            // showing; toggling them here would hide the controls and drop focus.
-                            onReturnToVideo = {
-                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(0f))
-                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnDismissTransientOverlay)
-                            },
+                            onClose = closePanel,
                             onOpenChannel = { channelId, name ->
                                 youtubeVm.openChannel(channelId, name)
                                 navController.popBackStack()
@@ -693,14 +684,9 @@ internal fun NavGraphBuilder.playerDestination(
                             onSeekTo = { positionMs ->
                                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(positionMs))
                             },
-                            startWithRecommendations = playerUi.youTubePanelStartWithRecommendations,
                             startInComments = playerUi.youTubePanelStartWithComments,
                             startInPlaylists = playerUi.youTubePanelStartWithPlaylists,
-                            startInDescription = playerUi.youTubePanelStartWithDescription,
-                            scrollFraction = playerUi.youTubeScrollFraction,
-                            onScrollFractionChange = { fraction ->
-                                upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(fraction))
-                            }
+                            startInDescription = playerUi.youTubePanelStartWithDescription
                         )
                     }
                 }

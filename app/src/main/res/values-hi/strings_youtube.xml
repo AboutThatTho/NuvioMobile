@@ -20,7 +20,6 @@
     <string name="nutube_resume">"जारी रखें"</string>
     <string name="nutube_channel_tag">"चैनल"</string>
     <string name="nutube_up_next">"अगला"</string>
-    <string name="nutube_chapters">"चैप्टर"</string>
     <string name="nutube_size">"आकार"</string>
     <string name="nutube_pos_top_left">"ऊपर बाएँ"</string>
     <string name="nutube_pos_top_right">"ऊपर दाएँ"</string>
@@ -121,7 +120,6 @@
     <string name="nutube_label_unlike">"पसंद हटाएँ"</string>
     <string name="nutube_label_dislike">"नापसंद"</string>
     <string name="nutube_label_undislike">"नापसंद हटाएँ"</string>
-    <string name="nutube_label_related">"चैप्टर और मिलते-जुलते"</string>
     <string name="nutube_label_chat_show">"लाइव चैट दिखाएँ"</string>
     <string name="nutube_label_chat_hide">"लाइव चैट छिपाएँ"</string>
     <string name="nutube_label_channel_hide">"यह चैनल छिपाएँ"</string>
@@ -223,10 +221,8 @@
     <string name="nutube_phone_code_hint">"फ़ोन या कंप्यूटर पर %1$s पर जाएँ और यह कोड लिखें:"</string>
     <string name="nutube_phone_code_copied">कोड कॉपी हो गया है। इसे %1$s के पेज पर पेस्ट करके मंज़ूरी दें। पूरा होने पर आप यहाँ लौट आएँगे।</string>
     <string name="nutube_delete_video_confirm">"अपने YouTube अकाउंट से \"%1$s\" मिटाएँ? इसे वापस नहीं किया जा सकता।"</string>
-    <string name="nutube_chapters_recommendations">"चैप्टर और अन्य वीडियो"</string>
     <string name="nutube_related_videos">"मिलते-जुलते वीडियो"</string>
     <string name="nutube_replies">"जवाब"</string>
-    <string name="nutube_no_chapters">"यहाँ कोई चैप्टर या अन्य वीडियो नहीं।"</string>
     <string name="nutube_chapters_label">"चैप्टर"</string>
     <string name="nutube_liked">"लाइक किया   ✓"</string>
     <string name="nutube_disliked">"डिसलाइक किया   ✓"</string>

@@ -26,6 +26,10 @@ Everything since 1.3.0-beta.3.
 - Music: the glow behind a cover is no longer cut off at the top.
 - Music: the heart is filled in for every song in Liked Songs, also the ones you liked in YouTube Music. Pressing it takes such a song out of Liked Songs.
 - Material theme: soft pastel colours in place of grey, after Android's own Material design. The pages, cards, menus and side menu all take on the colour picked in Settings; with white picked they are violet.
+- nuTube on a TV: a video's description comes up from the bottom, over a dark fade that runs into the video. Up and Down read through it, and OK on a line with a time jumps there.
+- nuTube on a TV: the Chapters and Related button is gone. Related videos are under the player's buttons, and chapters are gaps in the seek bar with the chapter's name above it; the Chapters button beside Pause lists them.
+- nuTube on a TV: the page of related videos has three in every row from the first on, without a gap.
+- nuTube Shorts: More shows its related videos again. It opened off the screen.
 
 ## 1.3.0-beta.3
 

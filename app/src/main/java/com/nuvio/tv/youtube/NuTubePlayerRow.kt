@@ -33,7 +33,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 class NuTubePlayerRowSource(
     val videos: List<YtItem>,
     val onLoad: () -> Unit,
-    /** The same videos and more, row by row, for the page Down opens (NuTubeRelatedPage.kt). */
+    /** The same videos and more, in YouTube's lists, for the page Down opens (NuTubeRelatedPage.kt). */
     val rows: List<YtRow> = emptyList(),
     val onLoadMore: (YtRow) -> Unit = {},
     val onPlay: (YtItem) -> Unit

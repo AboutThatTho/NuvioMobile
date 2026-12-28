@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">Sur votre téléphone ou votre ordinateur, accédez à %1$s et saisissez :</string>
     <string name="nutube_phone_code_copied">Le code est copié. Collez-le sur la page de %1$s et validez. Vous reviendrez ici une fois terminé.</string>
     <string name="nutube_delete_video_confirm">Supprimer « %1$s » de votre compte YouTube ? Cela ne peut pas être annulé.</string>
-    <string name="nutube_chapters_recommendations">Chapitres et recommandations</string>
     <string name="nutube_save_to_playlist">Enregistrer dans la playlist</string>
     <string name="nutube_comments">Commentaires</string>
     <string name="nutube_related_videos">Vidéos associées</string>
     <string name="nutube_replies">Réponses</string>
-    <string name="nutube_no_chapters">Aucun chapitre ou recommandation à afficher.</string>
     <string name="nutube_chapters_label">CHAPITRES</string>
     <string name="nutube_liked">J\'aime ✓</string>
     <string name="nutube_disliked">Je n\'aime pas ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Connectez-vous sur la page nuTube pour aimer les commentaires.</string>
     <string name="nutube_up_next">À suivre</string>
     <string name="nutube_back_return">RETOUR Retour à la vidéo</string>
-    <string name="nutube_chapters">Chapitres</string>
     <string name="nutube_related_suggestions">Vidéos et suggestions connexes</string>
     <string name="nutube_no_recommendations">Aucune recommandation disponible.</string>
     <string name="nutube_sort_by">Trier par</string>
@@ -267,7 +264,6 @@
     <string name="nutube_label_unlike">"Retirer le j\'aime"</string>
     <string name="nutube_label_dislike">"Je n\'aime pas"</string>
     <string name="nutube_label_undislike">"Retirer le je n\'aime pas"</string>
-    <string name="nutube_label_related">"Chapitres et suggestions"</string>
     <string name="nutube_label_chat_show">"Afficher le chat en direct"</string>
     <string name="nutube_label_chat_hide">"Masquer le chat en direct"</string>
     <string name="nutube_label_channel_hide">"Masquer cette chaîne"</string>

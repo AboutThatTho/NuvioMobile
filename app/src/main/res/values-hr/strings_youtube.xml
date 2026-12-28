@@ -24,7 +24,6 @@
     <string name="nutube_channel_tag">"KANAL"</string>
     <string name="nutube_comments">"Komentari"</string>
     <string name="nutube_up_next">"Sljedeće"</string>
-    <string name="nutube_chapters">"Poglavlja"</string>
     <string name="nutube_top">"Gore"</string>
     <string name="nutube_size">"Veličina"</string>
     <string name="nutube_background">"Pozadina"</string>
@@ -130,7 +129,6 @@
     <string name="nutube_label_unlike">"Ukloni Sviđa mi se"</string>
     <string name="nutube_label_dislike">"Ne sviđa mi se"</string>
     <string name="nutube_label_undislike">"Ukloni Ne sviđa mi se"</string>
-    <string name="nutube_label_related">"Poglavlja i povezano"</string>
     <string name="nutube_label_chat_show">"Prikaži chat uživo"</string>
     <string name="nutube_label_chat_hide">"Sakrij chat uživo"</string>
     <string name="nutube_label_channel_hide">"Sakrij ovaj kanal"</string>
@@ -212,11 +210,9 @@
     <string name="nutube_phone_code_hint">"Posjeti %1$s na mobitelu ili računalu i upiši ovaj kod:"</string>
     <string name="nutube_phone_code_copied">Kod je kopiran. Zalijepi ga na stranici %1$s i odobri. Vratit ćeš se ovdje kad završi.</string>
     <string name="nutube_delete_video_confirm">"Izbrisati „%1$s“ s tvog YouTube računa? To se ne može poništiti."</string>
-    <string name="nutube_chapters_recommendations">"Poglavlja i još videozapisa"</string>
     <string name="nutube_save_to_playlist">"Spremi na popis"</string>
     <string name="nutube_related_videos">"Slični videozapisi"</string>
     <string name="nutube_replies">"Odgovori"</string>
-    <string name="nutube_no_chapters">"Ovdje nema poglavlja ni drugih videozapisa."</string>
     <string name="nutube_chapters_label">"POGLAVLJA"</string>
     <string name="nutube_liked">"Sviđa mi se   ✓"</string>
     <string name="nutube_disliked">"Ne sviđa mi se   ✓"</string>

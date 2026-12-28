@@ -126,7 +126,7 @@ data class YtPlayerState(
     /** YouTube's suggestions for the video on now, for the panel's Related list. */
     val related: List<YtItem> = emptyList(),
     val relatedLoading: Boolean = false,
-    /** The same videos in the rows YouTube sent them in, for the TV's page of them (NuTubeRelatedPage.kt). */
+    /** The same videos in the lists YouTube sent them in, for the TV's page of them (NuTubeRelatedPage.kt). */
     val relatedRows: List<YtRow> = emptyList()
 )
 
@@ -488,7 +488,7 @@ class YouTubePlayerViewModel @Inject constructor(
         _state.update { it.copy(related = emptyList(), relatedRows = emptyList(), relatedLoading = false) }
     }
 
-    /** The next page of the related page's [row], when the remote gets near its end. */
+    /** What follows [row]'s videos, for the end of the related page, when the remote gets near it. */
     fun loadMoreRelated(row: YtRow) {
         val group = row.group ?: return
         if (!row.canLoadMore || !relatedAsked.add(group)) return

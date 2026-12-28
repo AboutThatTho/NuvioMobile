@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">En un teléfono u ordenador, entra en %1$s y escribe este código:</string>
     <string name="nutube_phone_code_copied">El código está copiado. Pégalo en la página de %1$s y apruébalo. Volverás aquí cuando termine.</string>
     <string name="nutube_delete_video_confirm">¿Eliminar "%1$s" de su cuenta YouTube? Esto no se puede deshacer.</string>
-    <string name="nutube_chapters_recommendations">Capítulos y recomendaciones</string>
     <string name="nutube_save_to_playlist">Guardar en lista de reproducción</string>
     <string name="nutube_comments">Comentarios</string>
     <string name="nutube_related_videos">Vídeos relacionados</string>
     <string name="nutube_replies">Respuestas</string>
-    <string name="nutube_no_chapters">No hay capítulos ni recomendaciones para mostrar.</string>
     <string name="nutube_chapters_label">CAPÍTULOS</string>
     <string name="nutube_liked">Me gusta ✓</string>
     <string name="nutube_disliked">No me gusta ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Vincula una cuenta de YouTube en los ajustes de nuTube para dar me gusta a comentarios.</string>
     <string name="nutube_up_next">A continuación</string>
     <string name="nutube_back_return">ATRÁS  al vídeo</string>
-    <string name="nutube_chapters">Capítulos</string>
     <string name="nutube_related_suggestions">Vídeos y sugerencias relacionados</string>
     <string name="nutube_no_recommendations">No hay recomendaciones disponibles.</string>
     <string name="nutube_sort_by">Ordenar por</string>
@@ -269,7 +266,6 @@
     <string name="nutube_label_unlike">"Quitar me gusta"</string>
     <string name="nutube_label_dislike">"No me gusta"</string>
     <string name="nutube_label_undislike">"Quitar no me gusta"</string>
-    <string name="nutube_label_related">"Capítulos y relacionados"</string>
     <string name="nutube_label_chat_show">"Mostrar el chat en directo"</string>
     <string name="nutube_label_chat_hide">"Ocultar el chat en directo"</string>
     <string name="nutube_label_channel_hide">"Ocultar este canal"</string>
