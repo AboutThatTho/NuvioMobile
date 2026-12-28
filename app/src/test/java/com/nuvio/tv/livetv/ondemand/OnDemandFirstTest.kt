@@ -88,7 +88,7 @@ class OnDemandFirstTest {
 
     @Test fun `both Live TV switches leave this device and arrive on another`() {
         com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
-        val parts = com.nuvio.tv.livetv.sync.SyncParts(io.mockk.mockk { io.mockk.every { getBoolean(any(), any()) } answers { secondArg() } })
+        val parts = com.nuvio.tv.livetv.sync.SyncParts(io.mockk.mockk(relaxed = true) { io.mockk.every { getBoolean(any(), any()) } answers { secondArg() } })
         fun setup(on: Boolean) = org.json.JSONObject().apply {
             for (key in listOf("on_demand_first", "channels_ahead")) put(key, org.json.JSONObject().put("t", "b").put("v", on))
         }
