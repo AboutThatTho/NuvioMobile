@@ -51,7 +51,7 @@
     <string name="iptv_multiview_layout_four_wide_top_hint">"1 wide on top, 3 below"</string>
     <string name="iptv_multiview_stream_unavailable">"Stream unavailable"</string>
     <string name="iptv_multiview_loading">"Loading…"</string>
-    <string name="iptv_multiview_add_a_channel">"Add a channel"</string>
+    <string name="iptv_multiview_add_a_channel">"Add a Channel"</string>
     <string name="iptv_multiview_replace_or_retry">"OK to replace or retry this pane"</string>
     <string name="iptv_multiview_channel">"Channel"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>

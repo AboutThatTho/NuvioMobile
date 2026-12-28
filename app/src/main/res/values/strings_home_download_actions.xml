@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_action_download_movie">Download Movie</string>
-    <string name="home_action_download_episodes">Download episodes</string>
+    <string name="home_action_download_episodes">Download Episodes</string>
     <string name="home_action_download_episode">Download Episode</string>
     <string name="home_download_choose_season">Choose a Season</string>
     <string name="home_download_choose_episode">Choose an Episode</string>

@@ -85,7 +85,7 @@
     <string name="home_rows_option_ok_plays_game_hint">Hold OK for the game page</string>
     <string name="home_rows_option_soon">Show Games Starting Soon</string>
     <string name="home_rows_option_soon_hint">After the live games, games starting in the next half hour</string>
-    <string name="home_rows_option_limit">Most cards in the row</string>
+    <string name="home_rows_option_limit">Most Cards in the Row</string>
     <string name="home_rows_option_shape">Card Shape</string>
     <string name="home_rows_shape_auto">Same as your Home layout</string>
     <string name="home_rows_shape_portrait">Portrait</string>

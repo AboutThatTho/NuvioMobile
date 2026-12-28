@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">"Add to favorite groups"</string>
-    <string name="iptv_guide_remove_favorite_group">"Remove from favorite groups"</string>
+    <string name="iptv_guide_add_favorite_group">"Add to Favorite Groups"</string>
+    <string name="iptv_guide_remove_favorite_group">"Remove from Favorite Groups"</string>
     <string name="iptv_guide_sort_a_z">"Sort by Name (A–Z)"</string>
     <string name="iptv_guide_no_description">"No description available."</string>
     <string name="iptv_guide_no_playlists_yet">"No playlists yet"</string>
     <string name="iptv_guide_no_channels_in_this_group">"No channels in this group"</string>
-    <string name="iptv_guide_manage_group_visibility">"Manage group visibility"</string>
+    <string name="iptv_guide_manage_group_visibility">"Manage Group Visibility"</string>
     <string name="iptv_guide_ok_show_or_hide_group">"OK: show or hide group"</string>
     <string name="iptv_guide_left_hide_all">"Left: hide all"</string>
     <string name="iptv_guide_right_show_all">"Right: show all"</string>
@@ -93,7 +93,7 @@
     <string name="iptv_menu_add_to_multiview">"Add to Multiview"</string>
     <string name="iptv_menu_program_info">"Program Info"</string>
     <string name="iptv_menu_record_new_episodes_only">"Record New Episodes Only"</string>
-    <string name="iptv_menu_schedule_a_recording">"Schedule a recording…"</string>
+    <string name="iptv_menu_schedule_a_recording">"Schedule a Recording…"</string>
     <string name="iptv_menu_remove_from_recently_watched">"Remove from Recently Watched"</string>
     <string name="iptv_menu_pick_favorites_in_this_group">"Pick favorites in this group…"</string>
     <string name="iptv_menu_move_up_in_favorites">"Move Up in Favorites"</string>

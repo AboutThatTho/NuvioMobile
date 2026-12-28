@@ -18,7 +18,7 @@
     <string name="music_spotify_waiting">"Waiting for Spotify sign-in."</string>
     <string name="music_spotify_reading_library">"Reading your Spotify library…"</string>
     <string name="music_youtube_music_busy">"YouTube Music is busy; waiting 20 seconds."</string>
-    <string name="music_gemini_title">"Gemini suggestions"</string>
+    <string name="music_gemini_title">"Gemini Suggestions"</string>
     <string name="music_gemini_subtitle">"Use your own Gemini key for album and track suggestions. Gemini never chooses the playback source."</string>
     <string name="music_gemini_key">"Gemini API key"</string>
     <string name="music_gemini_key_placeholder">"Paste your Gemini API key"</string>
@@ -30,7 +30,7 @@
     <string name="music_gemini_generating">"Asking Gemini…"</string>
     <string name="music_gemini_clear">"Clear Suggestions"</string>
     <string name="music_gemini_model">"Model"</string>
-    <string name="music_gemini_share_title">"Taste sent to Gemini"</string>
+    <string name="music_gemini_share_title">"Taste Sent to Gemini"</string>
     <string name="music_gemini_top_artists">"Top artists"</string>
     <string name="music_gemini_liked">"Liked songs"</string>
     <string name="music_gemini_recents">"Recently played"</string>
@@ -39,5 +39,5 @@
     <string name="music_gemini_no_key">"Add a Gemini key to enable suggestions for this profile."</string>
     <string name="music_gemini_picks_title">"Picked by Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Suggestions shaped by this profile's listening"</string>
-    <string name="music_gemini_albums_title">"Gemini album picks"</string>
+    <string name="music_gemini_albums_title">"Gemini Album Picks"</string>
 </resources>

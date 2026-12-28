@@ -3,9 +3,9 @@
     <string name="sportsui_a_game">A game</string>
     <string name="sportsui_a_team_id">A team (id %1$s)</string>
     <string name="sportsui_add_a_title">Add a title…</string>
-    <string name="sportsui_add_pane">Add pane</string>
+    <string name="sportsui_add_pane">Add Pane</string>
     <string name="sportsui_addon_stream">Add-on stream · %1$s</string>
-    <string name="sportsui_addon_stream_plain">Add-on stream</string>
+    <string name="sportsui_addon_stream_plain">Add-On Stream</string>
     <string name="sportsui_age">Age %1$s</string>
     <string name="sportsui_age_days">%1$d days</string>
     <string name="sportsui_age_hours">%1$d h</string>
@@ -109,10 +109,10 @@
     <string name="sportsui_event_listings">Event listings</string>
     <string name="sportsui_events">Events</string>
     <string name="sportsui_everything_soonest">Everything you follow, soonest first</string>
-    <string name="sportsui_exclude_a_title">Exclude a title</string>
+    <string name="sportsui_exclude_a_title">Exclude a Title</string>
     <string name="sportsui_exclude_titles">Exclude titles…</string>
     <string name="sportsui_excluded_help">Hide Sports Hub listings whose guide title contains one of these phrases.</string>
-    <string name="sportsui_excluded_titles">Excluded guide titles</string>
+    <string name="sportsui_excluded_titles">Excluded Guide Titles</string>
     <string name="sportsui_extra_time">Extra time</string>
     <string name="sportsui_fight_card">FIGHT CARD</string>
     <string name="sportsui_final">Final</string>
@@ -248,7 +248,7 @@
     <string name="sportsui_live_games_appear">Your Sports games appear here when they are live or about to start.</string>
     <string name="sportsui_live_now">LIVE NOW</string>
     <string name="sportsui_live_now_title">Live Now</string>
-    <string name="sportsui_live_table">Live table</string>
+    <string name="sportsui_live_table">Live Table</string>
     <string name="sportsui_live_table_row">Live table: %1$s</string>
     <string name="sportsui_live_word">Live</string>
     <string name="sportsui_looking_channel">Looking for a channel for %1$s…</string>
@@ -344,7 +344,7 @@
     <string name="sportsui_on_tv">On TV: %1$s</string>
     <string name="sportsui_on_your_channels">ON YOUR CHANNELS</string>
     <string name="sportsui_only_region">Only %1$s channels</string>
-    <string name="sportsui_open_full_page">Open full game page</string>
+    <string name="sportsui_open_full_page">Open Full Game Page</string>
     <string name="sportsui_open_in_sports">Open in Sports</string>
     <string name="sportsui_opening_video">Opening the video…</string>
     <string name="sportsui_origin_calendar">Calendar</string>
@@ -419,7 +419,7 @@
     <string name="sportsui_reminder_set">Reminder set</string>
     <string name="sportsui_reminder_will">We\'ll remind you before it starts</string>
     <string name="sportsui_remove">Remove</string>
-    <string name="sportsui_remove_pane">Remove pane</string>
+    <string name="sportsui_remove_pane">Remove Pane</string>
     <string name="sportsui_replay_start">Replay from the start</string>
     <string name="sportsui_replays_added_later">They\'re often added a few hours after the game ends.</string>
     <string name="sportsui_replays_highlights">REPLAYS &amp; HIGHLIGHTS</string>

@@ -333,7 +333,7 @@
     <string name="appearance_amoled_mode_subtitle">Reines Schwarz für App-Hintergründe verwenden</string>
     <string name="appearance_amoled_surfaces_mode">Oberflächen in komplett Schwarz</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Stellen außerdem Karten, Paneele und Behälter komplett schwarz dar</string>
-    <string name="appearance_font_and_language">Schriftart und Farbe</string>
+    <string name="appearance_font_and_language">Schriftart und Sprache</string>
     <string name="appearance_font_and_language_subtitle">Schriftart für die gesamte App auswählen</string>
     <string name="cd_selected">Ausgewählt</string>
 
@@ -1433,7 +1433,7 @@
     <string name="nav_addons">Addons</string>
     <string name="nav_movies">Filme</string>
     <string name="nav_series">Serien</string>
-    <string name="nav_settings">Optionen</string>
+    <string name="nav_settings">Einstellungen</string>
     <string name="action_select">Auswählen</string>
 
     <string name="update_download_complete">Update heruntergeladen. Bereit zum Installieren.</string>

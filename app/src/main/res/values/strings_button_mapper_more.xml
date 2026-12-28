@@ -45,7 +45,7 @@
     <string name="button_mapper_x_browse">Browse</string>
     <string name="button_mapper_x_sec_media">Media</string>
     <string name="button_mapper_x_sec_android">Android</string>
-    <string name="button_mapper_x_refresh_apps">Refresh installed applications</string>
+    <string name="button_mapper_x_refresh_apps">Refresh Installed Applications</string>
     <string name="button_mapper_x_loading_apps">Loading installed applications…</string>
     <string name="button_mapper_x_no_apps_match">No installed applications match \"%1$s\".</string>
     <string name="button_mapper_x_home_removed">Home mapping was removed. Select to restore default Home button assignments.</string>

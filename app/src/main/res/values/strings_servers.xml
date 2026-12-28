@@ -2,7 +2,7 @@
     <string name="settings_media_servers">Media Servers</string>
     <string name="settings_media_servers_subtitle">Connect Jellyfin, Emby, Plex or Silo to browse and play your own library.</string>
     <string name="servers_section_connected">Servers</string>
-    <string name="servers_section_add">Add server</string>
+    <string name="servers_section_add">Add Server</string>
     <string name="servers_empty">No servers connected yet.</string>
     <string name="servers_add_description">Sign in with your server address and %1$s user.</string>
     <string name="servers_sign_in_title">Sign In to %1$s</string>
@@ -81,7 +81,7 @@
     <string name="plex_users_title">Choose a Plex Home User</string>
     <string name="plex_users_subtitle">Who is watching on %1$s?</string>
     <string name="plex_user_admin">Admin</string>
-    <string name="plex_user_managed">Managed user</string>
+    <string name="plex_user_managed">Managed User</string>
     <string name="servers_has_pin">PIN</string>
     <string name="servers_pin_title">PIN for %1$s</string>
     <string name="servers_pin_hint">PIN</string>

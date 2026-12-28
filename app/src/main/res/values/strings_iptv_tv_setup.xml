@@ -46,8 +46,8 @@
     <string name="tv_setup_afr_on_reason">This screen can switch refresh rate (%1$s Hz), so films play at their own rate without judder.</string>
     <string name="tv_setup_afr_already">Already on. This screen can switch refresh rate (%1$s Hz).</string>
     <string name="tv_setup_afr_single">This screen offers only %1$s Hz, so switching does nothing but can blank the picture.</string>
-    <string name="tv_setup_live_afr_title">Frame rate matching (Live TV)</string>
-    <string name="tv_setup_res_title">Resolution matching</string>
+    <string name="tv_setup_live_afr_title">Frame Rate Matching (Live TV)</string>
+    <string name="tv_setup_res_title">Resolution Matching</string>
     <string name="tv_setup_res_choice">Decides whether the TV or this device upscales lower resolutions. Which looks better depends on your TV, so it\'s up to you.</string>
     <string name="tv_setup_res_inert">This screen has one resolution, so this does nothing.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
@@ -57,7 +57,7 @@
     <string name="tv_setup_dv7_hdr10">HDR10 Base Layer</string>
     <string name="tv_setup_dv7_convert">Convert to 8.1</string>
     <string name="tv_setup_dv7_strip">Remove Dolby Vision</string>
-    <string name="tv_setup_hdr10plus_title">Remove HDR10+ data</string>
+    <string name="tv_setup_hdr10plus_title">Remove HDR10+ Data</string>
     <string name="tv_setup_hdr10plus_supported">This screen shows HDR10+, so keep it.</string>
     <string name="tv_setup_hdr10plus_unsupported">This screen shows HDR but not HDR10+. Removing the extra data avoids flicker on some TVs.</string>
     <string name="tv_setup_hdr10plus_sdr">This screen has no HDR, so this changes nothing.</string>
@@ -66,10 +66,10 @@
     <string name="tv_setup_ac3_unknown">Sound doesn\'t go over HDMI (or can\'t be read). Keep it on only if you use an optical cable.</string>
     <string name="tv_setup_managed_title">Let the app size the buffer</string>
     <string name="tv_setup_managed_reason">Sized from this device\'s %1$s GB of memory, so it never runs out.</string>
-    <string name="tv_setup_large_title">Allow a large buffer</string>
+    <string name="tv_setup_large_title">Allow a Large Buffer</string>
     <string name="tv_setup_large_small_box">This device has %1$s GB of memory, too little for a large buffer.</string>
     <string name="tv_setup_large_ok">This device has %1$s GB of memory, enough either way.</string>
-    <string name="tv_setup_tunneling_title">Tunneled playback</string>
+    <string name="tv_setup_tunneling_title">Tunneled Playback</string>
     <string name="tv_setup_tunneling_reason">Some boxes have seek or sound sync problems with it, and that can\'t be read in advance. Turn it off if you see them.</string>
     <plurals name="tv_setup_apply_count">
         <item quantity="one">%d setting to change.</item>

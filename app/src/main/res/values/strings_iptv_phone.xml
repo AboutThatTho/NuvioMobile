@@ -5,14 +5,14 @@
     <string name="iptv_phone_connected_to">Connected to %1$s</string>
     <string name="iptv_phone_heading">Add to your TV</string>
     <string name="iptv_phone_instructions">Fill this in and tap Send to TV. It shows up on your TV right away.</string>
-    <string name="iptv_phone_what_to_add">What to add</string>
-    <string name="iptv_phone_m3u_tab">M3U link</string>
+    <string name="iptv_phone_what_to_add">What to Add</string>
+    <string name="iptv_phone_m3u_tab">M3U Link</string>
     <string name="iptv_phone_xtream_tab" translatable="false">Xtream</string>
     <string name="iptv_phone_stalker_tab" translatable="false">Stalker</string>
-    <string name="iptv_phone_epg_tab">EPG only</string>
+    <string name="iptv_phone_epg_tab">EPG Only</string>
     <string name="iptv_phone_name_label">Name (optional)</string>
     <string name="iptv_phone_provider_placeholder">My provider</string>
-    <string name="iptv_phone_playlist_label">Playlist link</string>
+    <string name="iptv_phone_playlist_label">Playlist Link</string>
     <string name="iptv_phone_playlist_placeholder" translatable="false">http://…/playlist.m3u</string>
     <string name="iptv_phone_epg_optional_label">EPG link (optional)</string>
     <string name="iptv_phone_epg_placeholder" translatable="false">http://…/epg.xml.gz</string>
@@ -24,7 +24,7 @@
     <string name="iptv_phone_password_label">Password</string>
     <string name="iptv_phone_include_live">Include TV channels</string>
     <string name="iptv_phone_include_vod">Include movies &amp; series (On Demand)</string>
-    <string name="iptv_phone_epg_label">EPG link</string>
+    <string name="iptv_phone_epg_label">EPG Link</string>
     <string name="iptv_phone_send">Send to TV</string>
     <string name="iptv_phone_network_note">Only works on the same Wi‑Fi as your TV. This page stops working when you close the screen on your TV.</string>
     <string name="iptv_phone_guide_placeholder">Guide</string>

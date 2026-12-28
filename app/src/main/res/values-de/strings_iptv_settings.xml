@@ -732,7 +732,7 @@
     <string name="iptv_gear_close">Schließen</string>
     <string name="iptv_gear_applies_to_every_channel">Gilt für alle Sender</string>
     <string name="iptv_gear_play_bar_layout">Layout der Wiedergabeleiste</string>
-    <string name="iptv_gear_settings">Optionen</string>
+    <string name="iptv_gear_settings">Einstellungen</string>
     <string name="iptv_gear_the_bar_changes_as_you_go">Die Leiste passt sich beim Abspielen an</string>
     <string name="iptv_gear_reset_to_default">Auf Standard zurücksetzen</string>
     <string name="iptv_gear_bar_darkness">Dunkelheit der Leiste</string>

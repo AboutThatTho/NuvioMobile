@@ -183,7 +183,7 @@
     <string name="iptv_od_move_stopped">Stopped moving. Moved %1$d of %2$d to %3$s; the rest are where they were.</string>
     <string name="iptv_od_move_done_one">Moved \"%1$s\" to %2$s.</string>
     <string name="iptv_od_move_done_n">Moved %1$d downloads to %2$s.</string>
-    <string name="iptv_od_moving_title">Moving downloads</string>
+    <string name="iptv_od_moving_title">Moving Downloads</string>
     <string name="iptv_od_moving_stopping">Stopping</string>
     <string name="iptv_od_moving_to">To %1$s · %2$d of %3$d</string>
     <string name="iptv_od_moving_hint">To stop, choose Move To again</string>

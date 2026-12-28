@@ -41,7 +41,7 @@
 
     <!-- Emby and Jellyfin music -->
     <string name="music_emby_name" translatable="false">Emby / Jellyfin</string>
-    <string name="music_emby_page_title">Emby music</string>
+    <string name="music_emby_page_title">Emby Music</string>
     <string name="music_emby_reading_albums">Reading your albums…</string>
     <string name="music_emby_reading_tracks">Reading the tracks…</string>
     <string name="music_emby_albums_error">Couldn\'t read the albums.</string>

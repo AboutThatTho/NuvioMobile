@@ -46,7 +46,7 @@
     <string name="nutube_waiting_approval">Waiting for approval…</string>
     <string name="nutube_recent_searches">Your recent searches</string>
     <string name="nutube_suggestions">Suggestions</string>
-    <string name="nutube_clear_search_history">Forget recent searches</string>
+    <string name="nutube_clear_search_history">Forget Recent Searches</string>
     <string name="nutube_whos_watching">Who\'s watching?</string>
     <string name="nutube_new_playlist">New Playlist</string>
     <string name="nutube_video_added">This video goes in it</string>
@@ -266,7 +266,7 @@
     <string name="nutube_label_channel_show">Show This Channel</string>
     <string name="nutube_skip_sponsor">"Sponsor"</string>
     <string name="nutube_skip_selfpromo">"Self-promotion"</string>
-    <string name="nutube_skip_interaction">"Like and subscribe reminders"</string>
+    <string name="nutube_skip_interaction">"Like and Subscribe Reminders"</string>
     <string name="nutube_skip_intro">"Intros"</string>
     <string name="nutube_skip_outro">"Outros and end cards"</string>
     <string name="nutube_skip_preview">"Previews and recaps"</string>
