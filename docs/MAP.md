@@ -759,6 +759,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
+- `StartScrim.kt`: startScrim(), fadeSide()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 - `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
@@ -1179,6 +1180,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), tapBehind(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), +1
 - `HeldLeftModifier.kt`: stopHeldLeft()
 - `IgnoreHeldSelect.kt`: ignoreHeldSelect()
+- `PageStartTextAlign.kt`: pageStartTextAlign()
 - `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
 - `TextBoxKeys.kt`: textBoxKeys()
@@ -1610,10 +1612,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SharingTransactionsTest.kt`: SharingTransactionsTest
 
-## app/src/test/java/com/nuvio/tv/ui
-
-- `PageEdgesTest.kt`: PageEdgesTest
-
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
@@ -1638,6 +1636,11 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/navigation
 
 - `NavSessionViewModelStoreTest.kt`: NavSessionViewModelStoreTest
+
+## app/src/test/java/com/nuvio/tv/ui/pages
+
+- `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SearchTabsOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
+- `PageEdgesTest.kt`: PageEdgesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
@@ -1740,9 +1743,12 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
 - `Alignment.kt`: Screens, assertSameStart()
+- `EveryScreen.kt`: LONG_NAME, EveryScreen
 - `MenuPage.kt`: MenuPage
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
+- `RemoteWalk.kt`: assertRemoteReachesAll()
+- `SavedPicture.kt`: assertLooksAsSaved()
 - `TabletPill.kt`: TabletPill
 
 ## app/src/test/java/com/nuvio/tv/ui/theme

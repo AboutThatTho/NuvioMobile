@@ -363,6 +363,9 @@ to change a line, change the KDoc.
   - `SourceChipStatus`
   - `SourceChipItem`
   - `SourceStatusFilterChip()`
+- `StartScrim.kt`
+  - `startScrim()`: Shades a picture sideways for the words on it: 0 is the page's start, 1 its end.
+  - `fadeSide()`: Fades what is drawn away over [length] pixels at the page's start or [end]; the caller draws on its own layer.
 - `StartupLoadingPolicy.kt`
   - `StartupDestination`
   - `startupDestinationForRoute()`
@@ -474,6 +477,8 @@ to change a line, change the KDoc.
 - `LongPressKeyTracker.kt`
   - `rememberLongPressKeyTracker()`
   - `LongPressKeyTracker`
+- `PageStartTextAlign.kt`
+  - `pageStartTextAlign()`: Keeps a line that is wider than its words at the page's own start: an English title on an Arabic page stands at the right, like the rest of the page.
 - `RawSvgPainter.kt`
   - `rememberRawSvgPainter()`: Loads a raw resource (typically an SVG) as a [Painter], rasterised at [targetSize].
 - `RecompositionHighlighter.kt`
