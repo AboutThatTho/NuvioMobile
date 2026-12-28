@@ -123,6 +123,7 @@ internal fun ModernHomeRowsList(
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onContinueWatchingOptions: (ContinueWatchingItem) -> Unit,
     onRequestLazyCatalogLoad: (String) -> Unit,
+    onRowsShown: ((first: String, last: String) -> Unit)? = null,
     onBackdropInteraction: () -> Unit,
     onExpandedCatalogFocusKeyChange: (String?) -> Unit,
     isCatalogItemWatched: (MetaPreview) -> Boolean,
@@ -252,6 +253,11 @@ internal fun ModernHomeRowsList(
                     }
                 }
             }
+    }
+
+    if (onRowsShown != null) {
+        val catalogIds = remember(carouselRows) { carouselRows.list.withIndex().mapNotNull { (index, row) -> row.catalogId?.let { "${row.key}_$index" to it } }.toMap() }
+        ReportRowsShown({ verticalRowListState.layoutInfo.visibleItemsInfo.map { it.key } }, catalogIds, onRowsShown)
     }
 
     val latestOnRequestLazyCatalogLoad = rememberUpdatedState(onRequestLazyCatalogLoad)

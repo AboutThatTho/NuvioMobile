@@ -122,7 +122,9 @@ fun ClassicHomeContent(
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onFocusedRowKeyChanged: (String?) -> Unit = {},
     scrollToTopTrigger: Int = 0,
-    onRequestLazyCatalogLoad: (String) -> Unit = {}
+    onRequestLazyCatalogLoad: (String) -> Unit = {},
+    /** The first and last catalog on screen, when the page is scrolled by finger (see [ReportRowsShown]). */
+    onRowsShown: ((first: String, last: String) -> Unit)? = null
 ) {
     // The Live TV row is a drawer over the page's first row (LiveTvHomeDrawer.kt).
     val liveTvRowOn = rememberLiveTvHomeRowOn()
@@ -524,6 +526,13 @@ fun ClassicHomeContent(
             }
         }
         return
+    }
+
+    if (onRowsShown != null) {
+        val catalogIds = remember(visibleHomeRows) {
+            visibleHomeRows.withIndex().mapNotNull { (index, row) -> (row as? HomeRow.Catalog)?.row?.let { "${it.stableKey()}_$index" to it.catalogId } }.toMap()
+        }
+        ReportRowsShown({ columnListState.layoutInfo.visibleItemsInfo.map { it.key } }, catalogIds, onRowsShown)
     }
 
     // Lazy catalog loading: trigger load when rows approach visibility

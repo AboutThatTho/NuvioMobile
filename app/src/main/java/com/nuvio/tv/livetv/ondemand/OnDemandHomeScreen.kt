@@ -235,6 +235,7 @@ fun OnDemandHomeScreen(
             viewModel.focusHomeRow(uid)
         }
     }
+    val rowsShown: (String, String) -> Unit = { first, last -> viewModel.showHomeRows(first, last) }
     fun switchTo(k: VodKind) {
         if (k == kind) return
         kind = k
@@ -587,7 +588,8 @@ fun OnDemandHomeScreen(
                     },
                     onFocusedRowKeyChanged = rowFocused,
                     scrollToTopTrigger = 0,
-                    onRequestLazyCatalogLoad = {}
+                    onRequestLazyCatalogLoad = {},
+                    onRowsShown = rowsShown
                 )
                 HomeLayout.GRID -> GridHomeContent(
                     uiState = ui,
@@ -617,7 +619,8 @@ fun OnDemandHomeScreen(
                       }
                     },
                     onFocusedRowKeyChanged = rowFocused,
-                    scrollToTopTrigger = 0
+                    scrollToTopTrigger = 0,
+                    onRowsShown = rowsShown
                 )
                 HomeLayout.MODERN -> ModernHomeContent(
                     uiState = ui,
@@ -661,7 +664,8 @@ fun OnDemandHomeScreen(
                     },
                     onFocusedRowKeyChanged = rowFocused,
                     scrollToTopTrigger = 0,
-                    onRequestLazyCatalogLoad = {}
+                    onRequestLazyCatalogLoad = {},
+                    onRowsShown = rowsShown
                 )
             } } }
         }
