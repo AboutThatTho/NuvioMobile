@@ -25,6 +25,7 @@ Everything since 1.3.0-beta.3.
 - Music on a phone: "This TV" now says "This Device", and songs no longer carry a TV tag.
 - Music: the glow behind a cover is no longer cut off at the top.
 - Music: the heart is filled in for every song in Liked Songs, also the ones you liked in YouTube Music. Pressing it takes such a song out of Liked Songs.
+- Material theme: soft pastel colours in place of grey, after Android's own Material design. The pages, cards, menus and side menu all take on the colour picked in Settings; with white picked they are violet.
 
 ## 1.3.0-beta.3
 

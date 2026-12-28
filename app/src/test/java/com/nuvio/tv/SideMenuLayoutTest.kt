@@ -50,7 +50,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "modern {0}, logo {1}, {2}")
         fun menus() = listOf(true, false).flatMap { modern ->
-            listOf(true, false).flatMap { logo -> listOfNotNull(AppSkin.CLASSIC, AppSkin.GLASS.takeIf { modern }).map { arrayOf<Any>(modern, logo, it) } }
+            listOf(true, false).flatMap { logo -> listOfNotNull(AppSkin.CLASSIC, AppSkin.GLASS.takeIf { modern }, AppSkin.MATERIAL).map { arrayOf<Any>(modern, logo, it) } }
         }
     }
 
@@ -90,6 +90,7 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
     @Test
     fun `every page in the open menu is in full view`() {
         open()
+        TabletPill().picture(compose, "tv-menu-$modern-$logo-$skin")
         compose.assertNothingCutOff { settle() }
     }
 

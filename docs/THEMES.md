@@ -2,7 +2,7 @@
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
 There are three: **Classic** (the look the app always had), **Glass** (dark, neutral see-through panels with a soft
-rim, after Apple TV's side menu) and **Material** (solid tones of the accent, bolder headings, after m3-home). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
+rim, after Apple TV's side menu) and **Material** (soft pastels of the accent, bolder headings, after Android). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
 other. Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two
@@ -39,7 +39,7 @@ Screens never ask which theme is on. They read `NuvioTheme.colors` and draw with
 A `SkinSpec` holds values only, never code, so a theme someone made is read from a file (`docs/THEME_FILES.md`), and is a `MyTheme` beside the built-in `AppSkin`s:
 
 - **Colours** are a `SkinTone`: typed in (`Fixed`), the accent (`Accent`) or its ring (`Ring`), a tone of its hue
-  (`Hue`), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one
+  (`Hue`, or `Pastel` as Android's Material mixes it), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one
   tone, or a few running into each other.
 - **Corners, rings and growth** are its `SkinParts`: buttons and tabs, rows, text boxes, dialogs, tiles. The shared
   parts (`docs/THEME.md`) read them, so no page changes. `ThemeSamplePageTest` draws a trial theme with all of them
@@ -110,10 +110,20 @@ The frost follows the approach of [VesperTV](https://github.com/NoXqc/VesperTV);
 
 ## Where Material comes from
 
-The colour recipe, the filled highlight and the heading font (Roboto Flex, OFL 1.1) are from
-[m3-home](https://github.com/saranshma/m3-home) (MIT). The colours follow the accent picked in Settings, not the artwork on
-screen as they can there: changing every colour in the app with each picture would redraw every screen. A white or grey
-accent gives m3-home's own violet. Material has nothing see-through and nothing blurred.
+It follows Android's Material 3 Expressive, dark. The colours are written as `SkinTone.Pastel`, in Google's own terms: a
+chroma (how colourful) and a tone (how light) of the accent's hue, equally strong to the eye for every accent. Tones and
+chroma start from the Expressive scheme of Google's 2025 colour spec (material-color-utilities), a little lighter, as a TV
+shows the darkest tones as black. Rules for changing it:
+
+- **Never plain grey.** Page, cards, panels and quiet text all carry the accent's hue; `NuvioSkinTest` checks it.
+- **Muted, not vivid.** Surfaces stay at a chroma of 12 to 24; the light pastel is only for the highlight and the accent.
+- **The side menu is coloured**, like Material's vibrant floating toolbar: a pill of the accent's container colour, the
+  same open and closed (`fillResting`, `SkinPanelKind.SIDE_MENU`), with a lighter spot on the page you are on.
+
+The colours follow the accent picked in Settings, not the artwork on screen: changing every colour in the app with each
+picture would redraw every screen. A white or grey accent gives a soft violet, as [m3-home](https://github.com/saranshma/m3-home)
+(MIT) does; the filled highlight and the heading font (Roboto Flex, OFL 1.1) are from there too. Material has nothing
+see-through and nothing blurred.
 
 ## See-through colours
 

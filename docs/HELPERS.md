@@ -600,6 +600,7 @@ to change a line, change the KDoc.
   - `SkinToneMixer`: Works out a theme's [SkinTone]s for one accent.
   - `readable()`
   - `hue()`: 0 to 360.
+  - `seenHue()`: The hue as the eye sees it (Oklab's), 0 to 360: evenly spread, where [hue] bunches the blues and greens.
   - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`
@@ -638,7 +639,7 @@ to change a line, change the KDoc.
   - `UserTheme`: A theme someone made.
   - `ReadTheme`: What reading a file gave: the [theme], and the settings in it that were left out or pulled into range.
   - `ThemeFile`
-  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
+  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `pastel(36, 80)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
 - `Type.kt`
   - `DMSansFamily`
   - `InterFamily`

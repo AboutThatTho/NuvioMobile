@@ -65,6 +65,7 @@ import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.theme.NuvioStrokes
 import com.nuvio.tv.ui.components.listEdgeFade
+import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -166,7 +167,7 @@ internal fun ModernSidebarBlurPanel(
                 transformOrigin = TransformOrigin(0f, 0f)
             }
             .then(
-                if (NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape)
+                if (NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.SIDE_MENU)
                 else Modifier
                     .clip(panelShape)
                     .then(expandedPanelBlurModifier)
