@@ -39,15 +39,16 @@ private fun audioTokens(codec: String?, profiles: List<String>): List<String> {
             label.startsWith("E-AC-3") -> addAll(listOf("DD+", "DDP", "EAC3"))
             label == "AC-3" -> addAll(listOf("DD", "AC3"))
             label == "AC-4" -> addAll(listOf("AC-4", "AC4"))
+            label.startsWith("TRUEHD") -> add("TrueHD")
             label.startsWith("DTS") -> {
                 add("DTS")
                 if (label.contains("HD") || profileLabels.any { it.contains("DTS-HD") }) add("DTS-HD")
-                if (profileLabels.any { it.contains("MA") }) add("DTS-HD MA")
-                if (profileLabels.any { it.contains("DTS:X") }) add("DTS:X")
+                if (label.contains("MA") || profileLabels.any { it.contains("MA") }) add("DTS-HD MA")
+                if (label.contains("DTS:X") || profileLabels.any { it.contains("DTS:X") }) add("DTS:X")
             }
             else -> add(codec)
         }
-        if (label.endsWith("JOC") || profileLabels.any { it.contains("ATMOS") }) add("Atmos")
+        if (label.endsWith("JOC") || label.contains("ATMOS") || profileLabels.any { it.contains("ATMOS") }) add("Atmos")
     }
 }
 

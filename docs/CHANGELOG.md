@@ -7,6 +7,8 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.3.
 
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
+- Player: Dolby Atmos is recognised from the sound itself in MKV files, Blu-ray files and MPV, also when the track's name doesn't say so (#141).
+- Player: DTS-HD tracks say which kind they are, such as DTS-HD MA or DTS:X.
 - Phone: a menu that opens near the side of the screen no longer touches the edge, such as Rate on Discover.
 - nuTube on a phone: the Chapters heading on a video's page is written like the other headings.
 - Discover, Liked Songs and albums: the picture or colour at the top fades into the page without a visible line.
