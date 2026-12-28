@@ -185,7 +185,7 @@ open class PageMenusTest {
     @Test
     fun `a game's Follow`() {
         game(GameState.LIVE)
-        page.check(text(R.string.mui_follow), "$language game follow", saved = language == "en")
+        page.check(text(R.string.mui_follow), "$language game follow")
     }
 
     @Test
@@ -203,7 +203,7 @@ open class PageMenusTest {
             }
             if (open) RegionDialog(listOf("UK", "UK", "US", "CA", "AU", "DE", "FR", "ES", "NL", null), "UK", { open = false }, { open = false })
         }
-        page.check(text(R.string.iptv_sports_region_uk_short), "$language region")
+        page.check(text(R.string.iptv_sports_region_uk_short), "$language region", saved = language == "en")
     }
 
     @Test
