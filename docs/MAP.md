@@ -686,6 +686,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
+- `MobileTvFilm.kt`: TvFilmPage()
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage()
 - `MobileTvNuTube.kt`: TvNuTubePage()
@@ -933,6 +934,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
+- `PlayerFilmForPhone.kt`: PlayerFilmForPhone, chooseFromPhone()
 - `PlayerHeldSpeed.kt`: HELD_SPEED, startHeldSpeed(), endHeldSpeed(), fillScreen()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
 - `PlayerMediaKeys.kt`: handleRemoteMediaKey()
@@ -1642,6 +1644,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
+- `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
@@ -3447,10 +3450,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileTvFilm.kt`: TvFilmPage()
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3785,7 +3784,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsBrightness.kt`: playerControlsBrightness()
 - `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay(), DebugStatsPanel()
 - `PlayerDisplayModeUtils.kt`: PlayerDisplayModeUtils
-- `PlayerFilmForPhone.kt`: PlayerFilmForPhone, chooseFromPhone()
 - `PlayerFirstFrameCodecRecoveryPolicy.kt`: PlayerFirstFrameCodecRecoveryPolicy
 - `PlayerFirstFrameWatchdogPolicy.kt`: PlayerFirstFrameWatchdogPolicy
 - `PlayerFrameRateHeuristics.kt`: PlayerFrameRateHeuristics

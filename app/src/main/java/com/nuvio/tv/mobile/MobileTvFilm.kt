@@ -1,6 +1,5 @@
 package com.nuvio.tv.mobile
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +32,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -45,6 +43,7 @@ import com.nuvio.tv.core.tvlink.OnTvPerson
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.NuvioSubTab
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.screens.player.formatTime
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -94,7 +93,7 @@ private fun Person(who: OnTvPerson, onOpen: (Int, String) -> Unit) = Row(
         .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
     Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically
 ) {
-    Box(Modifier.size(56.dp).clip(CircleShape).background(NuvioTheme.colors.SurfaceVariant), Alignment.Center) {
+    Box(Modifier.size(56.dp).skinCard(CircleShape, NuvioTheme.colors.SurfaceVariant), Alignment.Center) {
         Icon(Icons.Default.Person, null, tint = NuvioTheme.colors.TextTertiary)
         if (!who.photo.isNullOrBlank()) AsyncImage(who.photo, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
     }
