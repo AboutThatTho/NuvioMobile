@@ -34,9 +34,17 @@ jobs:
           python3 scripts/check_clipping.py
           python3 scripts/check_shared_parts.py
           python3 scripts/check_synced_settings.py
-          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping scripts.tests.test_check_shared_parts scripts.tests.test_check_synced_settings scripts.tests.test_check_page_tests
+          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping scripts.tests.test_check_shared_parts scripts.tests.test_check_synced_settings scripts.tests.test_check_page_tests scripts.tests.test_check_baselines
           python3 scripts/gen_theme_surfaces.py --check
           python3 scripts/check_page_tests.py
+
+      # The lists of old exceptions may only shrink, against the branch a pull request goes into or the push before this one.
+      - name: No growing baselines
+        env:
+          AGAINST: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$AGAINST" ] || ! git fetch --depth=1 origin "$AGAINST"; then echo "Nothing to compare with (a new branch, or a run by hand)."; exit 0; fi
+          python3 scripts/check_baselines.py "$AGAINST"
 
   pages:
     name: Page tests (${{ matrix.group }})
@@ -50,13 +58,13 @@ jobs:
         # Together these hold every page test: scripts/check_page_tests.py fails when one is left out.
         include:
           - group: settings and shared parts
-            tests: com.nuvio.tv.ui.screens.settings.* com.nuvio.tv.ui.components.* com.nuvio.tv.ui.testing.* com.nuvio.tv.ui.theme.*
+            tests: com.nuvio.tv.ui.screens.settings.* com.nuvio.tv.ui.components.* com.nuvio.tv.ui.testing.* com.nuvio.tv.ui.pages.* com.nuvio.tv.ui.theme.*
           - group: pages
             tests: com.nuvio.tv.ui.screens.home.* com.nuvio.tv.ui.screens.discover.* com.nuvio.tv.ui.screens.detail.* com.nuvio.tv.ui.screens.player.* com.nuvio.tv.ui.screens.stream.* com.nuvio.tv.ui.screens.setup.*
           - group: live
             tests: com.nuvio.tv.livetv.calendar.* com.nuvio.tv.livetv.home.* com.nuvio.tv.livetv.mui.* com.nuvio.tv.livetv.sync.* com.nuvio.tv.livetv.ui.*
           - group: phone and nuTube
-            tests: com.nuvio.tv.mobile.* com.nuvio.tv.youtube.* com.nuvio.tv.launcher.* com.nuvio.tv.radio.* com.nuvio.tv.SideMenu*
+            tests: com.nuvio.tv.mobile.* com.nuvio.tv.youtube.* com.nuvio.tv.launcher.* com.nuvio.tv.radio.* com.nuvio.tv.music.* com.nuvio.tv.SideMenu*
     steps:
       - uses: actions/checkout@v4
         with:
@@ -117,5 +125,7 @@ jobs:
           path: |
             app/build/reports/tests/testFullDebugUnitTest
             app/build/test-results/testFullDebugUnitTest
+            app/build/page-pictures
+            app/build/theme-pictures
           retention-days: 7
           if-no-files-found: ignore
