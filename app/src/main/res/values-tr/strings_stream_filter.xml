@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrele ve Sırala</string>
+    <string name="stream_filter_clear">Filtreleri Temizle</string>
+    <string name="stream_filter_words">Anahtar Kelimeler</string>
+    <string name="stream_filter_add_word">Anahtar Kelime Ekle</string>
+    <string name="stream_filter_words_hint">Kaynak adındaki kelimeler, örneğin Extended veya Upscaled.</string>
+    <string name="stream_filter_words_remove">Kaldırmak için anahtar kelimeyi basılı tutun.</string>
+    <string name="stream_filter_no_match">Filtrelerinize uyan kaynak yok.</string>
+    <string name="stream_filter_words_shared">Kaynak listesi anahtar kelimeleri</string>
+</resources>

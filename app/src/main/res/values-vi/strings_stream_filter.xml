@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Lọc và sắp xếp</string>
+    <string name="stream_filter_clear">Xóa bộ lọc</string>
+    <string name="stream_filter_words">Từ khóa</string>
+    <string name="stream_filter_add_word">Thêm từ khóa</string>
+    <string name="stream_filter_words_hint">Từ trong tên nguồn, chẳng hạn Extended hoặc Upscaled.</string>
+    <string name="stream_filter_words_remove">Giữ một từ khóa để xóa.</string>
+    <string name="stream_filter_no_match">Không có nguồn nào khớp với bộ lọc.</string>
+    <string name="stream_filter_words_shared">Từ khóa của danh sách nguồn</string>
+</resources>

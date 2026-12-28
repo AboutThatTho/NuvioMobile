@@ -17,6 +17,7 @@ Everything since 1.3.0-beta.3.
 - nuTube on a TV: Picture-in-Picture shrinks the video without stopping or loading it again, and Full Screen brings it straight back. Live videos too.
 - nuTube: Play Audio in Background no longer goes silent for a moment. The video keeps sounding until the background sound takes over, also when you press Back with Keep Videos Playing When You Back Out on (Settings › Music).
 - The list of sources marks the one you last played for that film or episode with a Last Used badge, also in the player's episode list.
+- The list of sources has a Filter & Sort button, also in the player's Sources panel: sort by quality or size, show only 4K, Remux, HDR and so on, and keep your own keywords (Extended, Upscaled) as buttons. Auto-play still follows your Quality rules.
 - Live TV: a channel's options have Backup Channels, where you add your own backups from any playlist (closest names first) and take out a wrong match. Your own are tried first, also in Multiview and for series recordings.
 - Live TV: in the player's Backups list, hold OK on a channel to add another backup or mark it as Not the Same Channel.
 - Live TV: a channel number in front of a name ("101 ESPN", "205 | ESPN HD") no longer keeps a channel from being found as a backup.

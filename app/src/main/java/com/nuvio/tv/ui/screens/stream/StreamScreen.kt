@@ -433,6 +433,9 @@ fun StreamScreen(
                     availableAddons = uiState.availableAddons,
                     sourceChips = uiState.sourceChips,
                     selectedAddonFilter = uiState.selectedAddonFilter,
+                    listControls = StreamListControls(uiState.listChoice, uiState.allStreams to uiState.selectedAddonFilter, viewModel::chooseList) { choice, words ->
+                        viewModel.listFilter.tally(viewModel.orderedView(uiState.allStreams, uiState.selectedAddonFilter), choice, words)
+                    },
                     showFileSizeBadges = streamBadgeSettings.showFileSizeBadges,
                     showAddonLogo = streamBadgeSettings.showAddonLogo,
                     badgePlacement = streamBadgeSettings.badgePlacement,

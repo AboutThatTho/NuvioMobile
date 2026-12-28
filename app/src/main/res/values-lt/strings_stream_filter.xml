@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtruoti ir rikiuoti</string>
+    <string name="stream_filter_clear">Išvalyti filtrus</string>
+    <string name="stream_filter_words">Raktažodžiai</string>
+    <string name="stream_filter_add_word">Pridėti raktažodį</string>
+    <string name="stream_filter_words_hint">Žodžiai šaltinio pavadinime, pvz., Extended arba Upscaled.</string>
+    <string name="stream_filter_words_remove">Palaikykite raktažodį, kad jį pašalintumėte.</string>
+    <string name="stream_filter_no_match">Nė vienas šaltinis neatitinka filtrų.</string>
+    <string name="stream_filter_words_shared">Šaltinių sąrašo raktažodžiai</string>
+</resources>

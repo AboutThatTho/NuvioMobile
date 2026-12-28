@@ -11,6 +11,9 @@ suspend fun PlayerSettingsDataStore.setStreamAutoPlayMode(mode: StreamAutoPlayMo
 suspend fun PlayerSettingsDataStore.setStreamListSort(sort: StreamListSort) {
     store().edit { prefs -> prefs[streamListSortKey] = sort.name }
 }
+suspend fun PlayerSettingsDataStore.setStreamListWords(words: List<String>) {
+    store().edit { prefs -> prefs[streamListWordsKey] = words.joinToString("\n") }
+}
 suspend fun PlayerSettingsDataStore.setStreamQualityRules(rules: com.nuvio.tv.domain.model.DebridStreamPreferences) {
     store().edit { prefs -> prefs[streamQualityRulesKey] = com.nuvio.tv.core.player.QualityRulesJson.encode(rules) }
 }

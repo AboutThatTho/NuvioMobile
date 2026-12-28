@@ -370,6 +370,8 @@ data class PlayerSettings(
     val streamAutoPlayRegex: String = "",
     // Best quality auto-play and the source list order (Quality rules apply to every source).
     val streamListSort: StreamListSort = StreamListSort.SOURCE_ORDER,
+    /** The keywords kept in the source list's Filter & Sort menu. */
+    val streamListWords: List<String> = emptyList(),
     val streamQualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences = com.nuvio.tv.core.player.QualityRules.DEFAULT,
     val streamLowQualityGroups: com.nuvio.tv.core.player.LowQualityGroups = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN,
     val postPlayRecommendationsEnabled: Boolean = true,
@@ -517,7 +519,7 @@ enum class StreamAutoPlayMode {
 
 /** Source list order: as the sources send them, or best quality first (Quality rules). */
 enum class StreamListSort {
-    SOURCE_ORDER, BEST_QUALITY_FIRST
+    SOURCE_ORDER, BEST_QUALITY_FIRST, LARGEST_FIRST, SMALLEST_FIRST
 }
 
 enum class StreamAutoPlaySource {

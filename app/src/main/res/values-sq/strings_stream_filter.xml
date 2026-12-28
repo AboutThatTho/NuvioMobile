@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtro dhe rendit</string>
+    <string name="stream_filter_clear">Pastro filtrat</string>
+    <string name="stream_filter_words">Fjalë kyçe</string>
+    <string name="stream_filter_add_word">Shto fjalë kyçe</string>
+    <string name="stream_filter_words_hint">Fjalë në emrin e një burimi, si Extended ose Upscaled.</string>
+    <string name="stream_filter_words_remove">Mbaj shtypur një fjalë kyçe për ta hequr.</string>
+    <string name="stream_filter_no_match">Asnjë burim nuk përputhet me filtrat.</string>
+    <string name="stream_filter_words_shared">Fjalët kyçe të listës së burimeve</string>
+</resources>

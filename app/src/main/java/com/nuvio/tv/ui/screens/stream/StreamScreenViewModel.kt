@@ -131,7 +131,8 @@ class StreamScreenViewModel @Inject constructor(
     internal var streamFilterExpandJob: Job? = null
     internal var streamFilterFullList: List<Stream> = emptyList()
     // Best quality first (Settings > Playback > Stream Selection > Sort sources).
-    @Volatile internal var listSortBestFirst = false
+    internal val listFilter = com.nuvio.tv.core.player.StreamListFilter()
+    @Volatile internal var listChoice = com.nuvio.tv.core.player.StreamListChoice()
     @Volatile internal var listQualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences? = null
     @Volatile internal var listLowQuality = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN
     @Volatile internal var listOrder: com.nuvio.tv.core.player.StreamListOrder? = null
@@ -448,7 +449,8 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadJob = newScope.launch {
             streamLoadCompleted = false
             val playerSettings = playerSettingsDataStore.playerSettings.first().forMixPick(pickForMe)
-            listSortBestFirst = playerSettings.streamListSort == com.nuvio.tv.data.local.StreamListSort.BEST_QUALITY_FIRST
+            listChoice = listChoice.copy(sort = playerSettings.streamListSort)
+            updateUiStateIfChanged { it.copy(listChoice = listChoice) }
             listQualityRules = playerSettings.streamQualityRules
             listLowQuality = playerSettings.streamLowQualityGroups
             listOrder = null

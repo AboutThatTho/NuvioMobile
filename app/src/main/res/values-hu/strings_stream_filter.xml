@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Szűrés és rendezés</string>
+    <string name="stream_filter_clear">Szűrők törlése</string>
+    <string name="stream_filter_words">Kulcsszavak</string>
+    <string name="stream_filter_add_word">Kulcsszó hozzáadása</string>
+    <string name="stream_filter_words_hint">Szavak a forrás nevében, például Extended vagy Upscaled.</string>
+    <string name="stream_filter_words_remove">Tarts nyomva egy kulcsszót az eltávolításához.</string>
+    <string name="stream_filter_no_match">Egy forrás sem felel meg a szűrőknek.</string>
+    <string name="stream_filter_words_shared">A forráslista kulcsszavai</string>
+</resources>

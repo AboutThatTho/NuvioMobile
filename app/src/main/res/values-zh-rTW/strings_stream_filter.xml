@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">篩選與排序</string>
+    <string name="stream_filter_clear">清除篩選</string>
+    <string name="stream_filter_words">關鍵字</string>
+    <string name="stream_filter_add_word">新增關鍵字</string>
+    <string name="stream_filter_words_hint">片源名稱中的字詞，例如 Extended 或 Upscaled。</string>
+    <string name="stream_filter_words_remove">長按關鍵字即可移除。</string>
+    <string name="stream_filter_no_match">沒有符合篩選條件的片源。</string>
+    <string name="stream_filter_words_shared">片源清單關鍵字</string>
+</resources>

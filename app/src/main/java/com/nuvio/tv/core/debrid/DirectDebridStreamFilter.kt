@@ -242,6 +242,9 @@ object DirectDebridStreamFilter {
     /** Facts for one stream, shared with the best-quality order (StreamQualityRank). */
     fun factsFor(stream: Stream, preferences: DebridStreamPreferences): StreamFacts = streamFacts(stream, preferences)
 
+    /** Every text a source has, for looking up a word in it. */
+    fun textOf(stream: Stream): String = streamSearchText(stream)
+
     fun passesExclusionFilters(facts: StreamFacts, preferences: DebridStreamPreferences): Boolean =
         facts.passesExclusions(preferences)
 

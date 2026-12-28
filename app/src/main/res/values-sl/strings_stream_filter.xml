@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtriraj in razvrsti</string>
+    <string name="stream_filter_clear">Počisti filtre</string>
+    <string name="stream_filter_words">Ključne besede</string>
+    <string name="stream_filter_add_word">Dodaj ključno besedo</string>
+    <string name="stream_filter_words_hint">Besede v imenu vira, na primer Extended ali Upscaled.</string>
+    <string name="stream_filter_words_remove">Pridržite ključno besedo, da jo odstranite.</string>
+    <string name="stream_filter_no_match">Noben vir ne ustreza filtrom.</string>
+    <string name="stream_filter_words_shared">Ključne besede seznama virov</string>
+</resources>

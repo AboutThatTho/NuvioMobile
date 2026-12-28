@@ -121,6 +121,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
     internal val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
     internal val streamListSortKey = stringPreferencesKey("stream_list_sort")
+    internal val streamListWordsKey = stringPreferencesKey("stream_list_words")
     internal val streamQualityRulesKey = stringPreferencesKey("stream_quality_rules")
     internal val streamLowQualityGroupsKey = stringPreferencesKey("stream_low_quality_groups")
     internal val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
@@ -568,6 +569,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamListSort = prefs[streamListSortKey]?.let {
                     runCatching { StreamListSort.valueOf(it) }.getOrNull()
                 } ?: StreamListSort.SOURCE_ORDER,
+                streamListWords = prefs[streamListWordsKey].orEmpty().lines().filter { it.isNotBlank() },
                 streamQualityRules = com.nuvio.tv.core.player.QualityRulesJson.decode(prefs[streamQualityRulesKey]),
                 streamLowQualityGroups = prefs[streamLowQualityGroupsKey]?.let {
                     runCatching { com.nuvio.tv.core.player.LowQualityGroups.valueOf(it) }.getOrNull()

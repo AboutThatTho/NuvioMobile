@@ -345,7 +345,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeOrderStore.kt`: EpisodeOrderStore, toJson(), toEpisodeOrder()
 - `LastUsedStreamStore.kt`: LastUsedStream, LastUsedStreamStore, lastUsedStreamKey(), streamUrlFingerprint(), encodeLastUsedStream(), decodeLastUsedStream()
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), setForceOpticalPassthrough(), setSkipSilence(), +8
-- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +26
+- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamListWords(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), +27
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
 - `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
 - `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
@@ -963,7 +963,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
 - `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, startSmoothCheck(), isConnected(), switchFromStoppingCard(), trySwitchAfterBreakdown()
-- `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
+- `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), sourceBadgeMergeKey(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), +5
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
@@ -1136,7 +1136,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamScreenBadges.kt`: updateUiStateIfChanged(), scheduleStreamBadgePresentation()
 - `StreamScreenCard.kt`: StreamCard(), PlayerChoiceDialog()
 - `StreamScreenExternal.kt`: getResumePositionMs(), launchExternalPlayer(), launchExternalPlayerPrepared(), abortExternalHandoff(), fetchSubtitlesForExternalPlayer(), buildScrobbleItem(), buildCurrentMediaScrobbleItem()
-- `StreamScreenFilter.kt`: arrangeUsenetOutcomes(), filterByAddon(), viewOf(), scheduleListOrder(), expandFilteredStreamsIfNeeded(), abandonPendingUsenetPlayback()
+- `StreamScreenFilter.kt`: arrangeUsenetOutcomes(), filterByAddon(), viewOf(), chooseList(), orderedView(), scheduleListOrder(), expandFilteredStreamsIfNeeded(), abandonPendingUsenetPlayback()
 - `StreamScreenList.kt`: LoadingState(), ErrorState(), EmptyState(), StreamsList()
 - `StreamScreenPlayback.kt`: rememberPlayedPlugin(), onInternalPlayerLaunching(), isExternalPlayerActive(), isExternalPlayerAutoLaunch(), isAutoNextContinuationAborted(), consumeAbortedAutoNextContinuation(), dismissExternalAutoNextOverlay(), onHostStopped(), prefetchTopUsenet(), stopExternalPlayerTracking(), +7
 - `StreamScreenResolve.kt`: resolveStreamForPlayback(), resolveForPlayback(), resolveAutoPlayStreamForPlayback(), prepareServerStream(), resolveYouTubeStreamForPlayback(), onPlaybackErrorShown(), preparePlayback(), preparePlaybackForStream()
@@ -1556,6 +1556,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneHomeRowsTest.kt`: PhoneHomeRowsTest
+- `PhoneLiveTurnTest.kt`: PhoneLiveTurnTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
 - `PhonePictureTest.kt`: PhonePictureTest
@@ -2306,6 +2307,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamAutoPlayPolicy.kt`: StreamAutoPlayPolicy
 - `StreamAutoPlaySelector.kt`: StreamAutoPlaySelector
 - `StreamFallbackSession.kt`: StreamFallbackSession, StreamFallbackMessages, streamFallbackMessages(), nextStreamMessage(), redacted(), StreamFallbackHandoff
+- `StreamListFilter.kt`: StreamTagGroup, StreamTag, StreamListChoice, StreamListTally, StreamListFilter
 - `StreamListOrder.kt`: StreamListOrder
 - `StreamQualityRank.kt`: StreamQualityRank
 - `SubtitleCharsetDetector.kt`: SubtitleCharsetDetector
@@ -3858,6 +3860,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerScrubRates.kt`: PlayerScrubRates
 - `PlayerSeekThumbs.kt`: PlayerSeekThumbsHook(), isHls(), isSegmented()
 - `PlayerSidecarSubtitles.kt`: canAttachAddonSubtitleViaSidecar(), canRenderLibassExternalTrack(), canAttachAddonSubtitleViaLibass(), isLibassExternalAddonSubtitleActive(), invalidateLibassOverlay(), cancelLibassAddonSubtitleLoad(), startLibassAddonSubtitle(), stopLibassAddonSubtitle(), isSidecarAddonSubtitleActive(), bindExoSubtitleView(), +11
+- `PlayerSourceListView.kt`: PlayerSourceListView, prepareSourceList(), orderedSources(), viewSources(), chooseSourceList(), rememberSourceControls()
 - `PlayerStallWatchdogPolicy.kt`: PlayerStallWatchdogPolicy
 - `PlayerStartupLoadingPolicy.kt`: PlayerStartupLoadingPolicy
 - `PlayerStartupPlaybackPolicy.kt`: PlayerStartupPlaybackPolicy
@@ -4106,6 +4109,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/stream
 
 - `DirectAutoPlayWatchdogPolicy.kt`: DirectAutoPlayWatchdogPolicy
+- `StreamListFilterMenu.kt`: StreamListWordsViewModel, StreamListControls, StreamListFilterButton(), SourceChipsRow(), StreamListFilterDialog(), NoStreamMatches(), label
 - `StreamProviderGrouping.kt`: groupStreamsByProvider(), streamProviderHeader()
 - `StreamResumeProgress.kt`: streamResumeProgress()
 - `StreamScreen.kt`: StreamScreen()

@@ -542,6 +542,7 @@ internal object SharingStrings {
         "profile:player_settings/stream_auto_play_source" to R.string.sharing_f_profile_player_settings_stream_auto_play_source,
         "profile:player_settings/stream_auto_play_timeout_seconds" to R.string.sharing_f_profile_player_settings_stream_auto_play_timeout_seconds,
         "profile:player_settings/stream_list_sort" to R.string.sharing_f_profile_player_settings_stream_list_sort,
+        "profile:player_settings/stream_list_words" to R.string.stream_filter_words_shared,
         "profile:player_settings/stream_reuse_last_link_enabled" to R.string.sharing_f_profile_player_settings_stream_reuse_last_link_enabled,
         "global:device_player/transparent_letterbox" to R.string.sharing_f_global_device_player_transparent_letterbox,
         "shared:seek_thumbnails/enabled" to R.string.sharing_f_shared_seek_thumbnails_enabled,

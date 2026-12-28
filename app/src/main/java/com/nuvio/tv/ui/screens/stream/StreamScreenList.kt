@@ -165,6 +165,7 @@ internal fun StreamsList(
     firstStreamFocusRequestId: Int = 0,
     availableAddons: List<String> = emptyList(),
     selectedAddonFilter: String? = null,
+    listChoice: com.nuvio.tv.core.player.StreamListChoice? = null,
     showFileSizeBadges: Boolean = true,
     showAddonLogo: Boolean = true,
     badgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
@@ -225,7 +226,7 @@ internal fun StreamsList(
     }
 
     // Reset scroll position to the top when the addon filter changes (#2538).
-    LaunchedEffect(selectedAddonFilter) {
+    LaunchedEffect(selectedAddonFilter, listChoice) {
         streamListState.scrollToItem(0)
     }
 

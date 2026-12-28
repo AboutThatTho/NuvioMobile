@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrovat a řadit</string>
+    <string name="stream_filter_clear">Vymazat filtry</string>
+    <string name="stream_filter_words">Klíčová slova</string>
+    <string name="stream_filter_add_word">Přidat klíčové slovo</string>
+    <string name="stream_filter_words_hint">Slova v názvu zdroje, například Extended nebo Upscaled.</string>
+    <string name="stream_filter_words_remove">Podržením klíčového slova ho odeberete.</string>
+    <string name="stream_filter_no_match">Filtrům neodpovídá žádný zdroj.</string>
+    <string name="stream_filter_words_shared">Klíčová slova seznamu zdrojů</string>
+</resources>

@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 312 in 187 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 314 in 188 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -289,6 +289,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PreflightChecklist.kt`
   - `SetupComputerSteps.kt`
   - `SetupHelpDialog.kt`
+- `ui/screens/stream/`
+  - `StreamListFilterMenu.kt` ×2
 - `youtube/`
   - `NuTubeCommentsSheet.kt`
   - `NuTubeQueue.kt`
@@ -315,7 +317,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 209 in 56 files.
+`NuvioMenuRow`. 212 in 57 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -382,6 +384,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeSettingsContent.kt` ×3
 - `ui/screens/setup/`
   - `HomeProblemDialog.kt` ×4
+- `ui/screens/stream/`
+  - `StreamListFilterMenu.kt` ×3
 - `youtube/`
   - `NuTubeCommentsSheet.kt` ×2
   - `NuTubeQueue.kt` ×3
@@ -399,7 +403,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 28 in 18 files.
+`NuvioTab`, `NuvioTabSurface`. 32 in 19 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -424,6 +428,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/settings/`
   - `LiveTvSettingsParts.kt`
   - `ThemeSamplePage.kt` ×5
+- `ui/screens/stream/`
+  - `StreamListFilterMenu.kt` ×4
 - `youtube/`
   - `YouTubeScreenChips.kt`
 - `music/`

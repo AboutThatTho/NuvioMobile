@@ -73,6 +73,7 @@ internal fun StreamSourcesSidePanel(
     onAddonFilterSelected: (String?) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     onExpandStreams: () -> Unit = {},
+    controller: PlayerRuntimeController? = null,
     modifier: Modifier = Modifier
 ) {
     val isRtl = isRtlLayout()
@@ -173,7 +174,7 @@ internal fun StreamSourcesSidePanel(
 
     // Keep focus inside the panel while waiting for the first source result.
     LaunchedEffect(firstStreamKey) {
-        if (firstStreamKey != null) return@LaunchedEffect
+        if (firstStreamKey != null || uiState.sourceListChoice.filtering) return@LaunchedEffect
         withFrameNanos { }
         val hasAddonChips = orderedAddonNames.isNotEmpty() ||
             uiState.sourceAvailableAddons.isNotEmpty() || uiState.sourceChips.isNotEmpty()
@@ -265,6 +266,12 @@ internal fun StreamSourcesSidePanel(
         onAddonFilterSelected(addon)
     }
 
+    // Filter & Sort: the list starts at its top, and doesn't take the highlight from the button
+    fun onListChosen() {
+        userMovedFromFirstResult = true
+        scope.coroutineLaunch { withFrameNanos { }; streamListState.scrollToItem(0) }
+    }
+
     // Reset scroll position to top when addon filter changes
     LaunchedEffect(uiState.sourceSelectedAddonFilter) {
         streamListState.scrollToItem(0)
@@ -351,7 +358,8 @@ internal fun StreamSourcesSidePanel(
                 exit = fadeOut(animationSpec = tween(120))
             ) {
                 Box(modifier = Modifier.onFocusChanged { chipsHasFocus = it.hasFocus }) {
-                    AddonFilterChips(
+                    com.nuvio.tv.ui.screens.stream.SourceChipsRow(controller?.let { rememberSourceControls(uiState, it, ::onListChosen) }) { toFilter -> AddonFilterChips(
+                        onStartEdge = toFilter,
                         addons = uiState.sourceAvailableAddons,
                         sourceChips = uiState.sourceChips,
                         selectedAddon = uiState.sourceSelectedAddonFilter,
@@ -377,7 +385,7 @@ internal fun StreamSourcesSidePanel(
                             if (index != 1) userMovedFromFirstResult = true
                         },
                         debugTag = "SourcesSidePanel"
-                    )
+                    ) }
                 }
             }
 
@@ -402,6 +410,8 @@ internal fun StreamSourcesSidePanel(
                         LoadingIndicator()
                     }
                 }
+
+                uiState.sourceFilteredStreams.isEmpty() && uiState.sourceListChoice.filtering -> com.nuvio.tv.ui.screens.stream.NoStreamMatches()
 
                 uiState.sourceFilteredStreams.isEmpty() -> {
                     Text(

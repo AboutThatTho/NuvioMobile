@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">फ़िल्टर और क्रम</string>
+    <string name="stream_filter_clear">फ़िल्टर हटाएँ</string>
+    <string name="stream_filter_words">कीवर्ड</string>
+    <string name="stream_filter_add_word">कीवर्ड जोड़ें</string>
+    <string name="stream_filter_words_hint">सोर्स के नाम के शब्द, जैसे Extended या Upscaled।</string>
+    <string name="stream_filter_words_remove">कीवर्ड हटाने के लिए उसे दबाए रखें।</string>
+    <string name="stream_filter_no_match">कोई सोर्स आपके फ़िल्टर से मेल नहीं खाता।</string>
+    <string name="stream_filter_words_shared">सोर्स सूची के कीवर्ड</string>
+</resources>

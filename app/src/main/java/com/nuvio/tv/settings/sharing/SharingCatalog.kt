@@ -451,6 +451,7 @@ internal object SharingCatalog {
         SharingField("profile:player_settings","stream_auto_play_source","Autoplay source",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","str",false),
         SharingField("profile:player_settings","stream_auto_play_timeout_seconds","Autoplay wait (seconds)",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","i",false),
         SharingField("profile:player_settings","stream_list_sort","Stream list order",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","str",false),
+        SharingField("profile:player_settings","stream_list_words","Source list keywords",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","str",false),
         SharingField("profile:player_settings","stream_reuse_last_link_enabled","Reuse last link",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("global:device_player","transparent_letterbox","Transparent black bars",SharingCategory.PLAYBACK,"Player preferences",false,false,null,emptyList(),false,null,"b",false),
         SharingField("shared:seek_thumbnails","enabled","Seek previews",SharingCategory.PLAYBACK,"Seek previews",false,true,null,emptyList(),false,null,"b",false),

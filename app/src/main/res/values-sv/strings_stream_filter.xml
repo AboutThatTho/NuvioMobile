@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrera och sortera</string>
+    <string name="stream_filter_clear">Rensa filter</string>
+    <string name="stream_filter_words">Nyckelord</string>
+    <string name="stream_filter_add_word">Lägg till nyckelord</string>
+    <string name="stream_filter_words_hint">Ord i en källas namn, till exempel Extended eller Upscaled.</string>
+    <string name="stream_filter_words_remove">Håll in ett nyckelord för att ta bort det.</string>
+    <string name="stream_filter_no_match">Inga källor matchar dina filter.</string>
+    <string name="stream_filter_words_shared">Nyckelord för källistan</string>
+</resources>

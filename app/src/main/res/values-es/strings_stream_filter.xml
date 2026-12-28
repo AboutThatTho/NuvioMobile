@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrar y ordenar</string>
+    <string name="stream_filter_clear">Borrar filtros</string>
+    <string name="stream_filter_words">Palabras clave</string>
+    <string name="stream_filter_add_word">Añadir palabra clave</string>
+    <string name="stream_filter_words_hint">Palabras en el nombre de una fuente, como Extended o Upscaled.</string>
+    <string name="stream_filter_words_remove">Mantén pulsada una palabra clave para quitarla.</string>
+    <string name="stream_filter_no_match">Ninguna fuente coincide con tus filtros.</string>
+    <string name="stream_filter_words_shared">Palabras clave de la lista de fuentes</string>
+</resources>
