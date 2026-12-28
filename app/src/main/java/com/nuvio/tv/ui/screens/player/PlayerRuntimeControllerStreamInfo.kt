@@ -49,6 +49,14 @@ internal fun PlayerRuntimeController.buildStreamInfoData(): StreamInfoData {
         null
     }
 
+    val activeAudioFormat = _exoPlayer?.audioFormat
+    val audioCodec = if (currentInternalPlayerEngine == InternalPlayerEngine.EXOPLAYER) {
+        activeAudioFormat?.let { CustomDefaultTrackNameProvider.formatAudioCodecName(it) }
+            ?: selectedAudio?.codec
+    } else {
+        selectedAudio?.codec
+    }
+
     return StreamInfoData(
         addonName = currentAddonName,
         addonLogo = currentAddonLogo,
@@ -66,7 +74,7 @@ internal fun PlayerRuntimeController.buildStreamInfoData(): StreamInfoData {
             currentVideoSize,
             playbackTimeline.value.duration
         ),
-        audioCodec = selectedAudio?.codec,
+        audioCodec = audioCodec,
         audioChannels = selectedAudio?.channelCount?.let {
             CustomDefaultTrackNameProvider.getChannelLayoutName(it)
         },
