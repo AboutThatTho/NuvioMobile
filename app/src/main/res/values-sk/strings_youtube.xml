@@ -25,7 +25,6 @@
     <string name="nutube_channel_tag">"KANÁL"</string>
     <string name="nutube_comments">"Komentáre"</string>
     <string name="nutube_up_next">"Nasledujúca epizóda"</string>
-    <string name="nutube_chapters">"Kapitoly"</string>
     <string name="nutube_top">"Horná časť"</string>
     <string name="nutube_size">"Veľkosť"</string>
     <string name="nutube_background">"Pozadie"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"Zrušiť páči sa mi"</string>
     <string name="nutube_label_dislike">"Nepáči sa mi"</string>
     <string name="nutube_label_undislike">"Zrušiť nepáči sa mi"</string>
-    <string name="nutube_label_related">"Kapitoly a súvisiace"</string>
     <string name="nutube_label_chat_show">"Zobraziť živý chat"</string>
     <string name="nutube_label_chat_hide">"Skryť živý chat"</string>
     <string name="nutube_label_channel_hide">"Skryť tento kanál"</string>
@@ -214,11 +212,9 @@
     <string name="nutube_phone_code_hint">"V telefóne alebo počítači navštívte %1$s a zadajte tento kód:"</string>
     <string name="nutube_phone_code_copied">Kód je skopírovaný. Vložte ho na stránke %1$s a potvrďte. Po dokončení sa vrátite sem.</string>
     <string name="nutube_delete_video_confirm">"Odstrániť „%1$s“ z vášho účtu YouTube? Nedá sa to vrátiť."</string>
-    <string name="nutube_chapters_recommendations">"Kapitoly a ďalšie videá"</string>
     <string name="nutube_save_to_playlist">"Uložiť do playlistu"</string>
     <string name="nutube_related_videos">"Súvisiace videá"</string>
     <string name="nutube_replies">"Odpovede"</string>
-    <string name="nutube_no_chapters">"Nie sú tu kapitoly ani iné videá."</string>
     <string name="nutube_chapters_label">"KAPITOLY"</string>
     <string name="nutube_liked">"Páči sa mi   ✓"</string>
     <string name="nutube_disliked">"Nepáči sa mi   ✓"</string>

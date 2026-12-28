@@ -575,12 +575,12 @@ private fun ProgressBar(
                 // Chapter marks, drawn over the fill.
                 .drawBehind {
                     if (chapters.isNotEmpty() && duration > 0) {
-                        val markWidth = 2.dp.toPx()
+                        val markWidth = 3.dp.toPx()
                         chapters.forEach { chapter ->
                             val fraction = chapter.startMs.toFloat() / duration.toFloat()
                             if (fraction <= 0f || fraction >= 1f) return@forEach
                             drawRect(
-                                color = Color.Black.copy(alpha = 0.6f),
+                                color = Color.Black.copy(alpha = 0.8f), // theme-check: ok: a gap in the bar over video
                                 topLeft = Offset(size.width * fraction - markWidth / 2f, 0f),
                                 size = Size(markWidth, size.height)
                             )

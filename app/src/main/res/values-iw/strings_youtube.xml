@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"ערוץ"</string>
     <string name="nutube_comments">"תגובות"</string>
     <string name="nutube_up_next">"הבא בתור"</string>
-    <string name="nutube_chapters">"מקטעים"</string>
     <string name="nutube_top">"למעלה"</string>
     <string name="nutube_size">"גודל"</string>
     <string name="nutube_background">"רקע"</string>
@@ -135,7 +134,6 @@
     <string name="nutube_label_unlike">"ביטול אהבתי"</string>
     <string name="nutube_label_dislike">"לא אהבתי"</string>
     <string name="nutube_label_undislike">"ביטול לא אהבתי"</string>
-    <string name="nutube_label_related">"פרקים וקשורים"</string>
     <string name="nutube_label_chat_show">"הצגת הצ׳אט החי"</string>
     <string name="nutube_label_chat_hide">"הסתרת הצ׳אט החי"</string>
     <string name="nutube_label_channel_hide">"הסתרת הערוץ הזה"</string>
@@ -216,11 +214,9 @@
     <string name="nutube_phone_code_hint">"היכנסו אל %1$s בטלפון או במחשב והקלידו את הקוד:"</string>
     <string name="nutube_phone_code_copied">הקוד הועתק. הדביקו אותו בדף של %1$s ואשרו. בסיום תחזרו לכאן.</string>
     <string name="nutube_delete_video_confirm">"למחוק את \"%1$s\" מחשבון YouTube שלך? לא ניתן לבטל זאת."</string>
-    <string name="nutube_chapters_recommendations">"פרקים וסרטונים נוספים"</string>
     <string name="nutube_save_to_playlist">"שמירה ברשימת השמעה"</string>
     <string name="nutube_related_videos">"סרטונים קשורים"</string>
     <string name="nutube_replies">"תגובות"</string>
-    <string name="nutube_no_chapters">"אין כאן פרקים או סרטונים אחרים."</string>
     <string name="nutube_chapters_label">"פרקים"</string>
     <string name="nutube_liked">"אהבתי   ✓"</string>
     <string name="nutube_disliked">"לא אהבתי   ✓"</string>

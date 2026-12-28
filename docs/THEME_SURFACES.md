@@ -517,7 +517,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 116 in 60 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -596,7 +596,6 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `NuTubeCommentsSheet.kt` ×3
   - `NuTubeSubscriptions.kt`
   - `NuTubeUprightPage.kt` ×2
-  - `YouTubePlayerPanel.kt`
 - `updater/ui/`
   - `UpdateDialogs.kt`
 - `music/`
@@ -615,7 +614,7 @@ Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 37 in 14 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -637,6 +636,8 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
   - `HexColorDialog.kt` ×4
   - `SettingsDesignSystem.kt` ×2
   - `SettingsSearchField.kt` ×2
+- `youtube/`
+  - `NuTubeDescriptionSheet.kt` ×2
 
 ## Settings rows
 

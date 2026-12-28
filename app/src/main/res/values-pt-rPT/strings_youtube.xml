@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"CANAL"</string>
     <string name="nutube_comments">"Comentários"</string>
     <string name="nutube_up_next">"A seguir"</string>
-    <string name="nutube_chapters">"Capítulos"</string>
     <string name="nutube_top">"Topo"</string>
     <string name="nutube_size">"Tamanho"</string>
     <string name="nutube_background">"Fundo"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"Remover Gosto"</string>
     <string name="nutube_label_dislike">"Não gosto"</string>
     <string name="nutube_label_undislike">"Remover Não gosto"</string>
-    <string name="nutube_label_related">"Capítulos e relacionados"</string>
     <string name="nutube_label_chat_show">"Mostrar chat em direto"</string>
     <string name="nutube_label_chat_hide">"Ocultar chat em direto"</string>
     <string name="nutube_label_channel_hide">"Ocultar este canal"</string>
@@ -213,11 +211,9 @@
     <string name="nutube_phone_code_hint">"Visite %1$s num telemóvel ou computador e escreva este código:"</string>
     <string name="nutube_phone_code_copied">O código está copiado. Cole-o na página do %1$s e aprove. Volta aqui quando terminar.</string>
     <string name="nutube_delete_video_confirm">"Apagar \"%1$s\" da sua conta YouTube? Não é possível anular."</string>
-    <string name="nutube_chapters_recommendations">"Capítulos e mais vídeos"</string>
     <string name="nutube_save_to_playlist">"Guardar numa playlist"</string>
     <string name="nutube_related_videos">"Vídeos relacionados"</string>
     <string name="nutube_replies">"Respostas"</string>
-    <string name="nutube_no_chapters">"Não há capítulos nem outros vídeos."</string>
     <string name="nutube_chapters_label">"CAPÍTULOS"</string>
     <string name="nutube_liked">"Gostei   ✓"</string>
     <string name="nutube_disliked">"Não gostei   ✓"</string>
