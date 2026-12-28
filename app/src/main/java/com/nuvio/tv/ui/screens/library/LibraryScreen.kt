@@ -282,9 +282,10 @@ fun LibraryScreen(
     BoxWithConstraints(Modifier.menuReturn()) {
     val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) com.nuvio.tv.mobile.phonePosterCell(globalLandscape) else if (globalLandscape) gridCardStyle.landscapeWidth else gridCardStyle.width // 2-3 posters across in the mobile view
-        ),
+        columns = (if (globalLandscape) gridCardStyle.landscapeWidth else gridCardStyle.width).let { card ->
+            if (rememberIsMobileView()) com.nuvio.tv.mobile.PhonePosterCells(com.nuvio.tv.mobile.phonePosterCell(globalLandscape), card) // 2-3 posters across
+            else GridCells.Adaptive(minSize = card)
+        },
         state = gridState,
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
@@ -306,7 +307,7 @@ fun LibraryScreen(
                 false
             },
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+        horizontalArrangement = com.nuvio.tv.mobile.phonePosterGaps(NuvioTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         // Fork: no page title, as on the other pages (the tabs below say where you are).

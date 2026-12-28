@@ -1,7 +1,6 @@
 package com.nuvio.tv.mobile
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -34,6 +32,7 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.PosterCardStyle
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.spokenHeading
 
 /** A phone's "see all" for a row inside a collection folder: the row's own items as a grid (the folder's rows are not Home's, so Home's list can't show them). */
@@ -52,7 +51,7 @@ fun MobileFolderSeeAll(
             .collect { near -> if (near && row.hasMore && !row.isLoading) onLoadMore() }
     }
     val style = PosterCardStyle(width = 112.dp, height = 168.dp, cornerRadius = 8.dp, focusedBorderWidth = 0.dp, focusedScale = 1f)
-    Column(Modifier.fillMaxSize().background(Color(0xFF0D0E11)).statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().pageBackground().statusBarsPadding()) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = Color.White)
@@ -61,10 +60,10 @@ fun MobileFolderSeeAll(
         }
         LazyVerticalGrid(
             state = state,
-            columns = GridCells.Adaptive(phonePosterCell(com.nuvio.tv.ui.components.LocalLandscapePosterMode.current)),
+            columns = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current.let { wide -> PhonePosterCells(phonePosterCell(wide), if (wide) style.landscapeWidth else style.width) },
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = phonePosterGaps(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             itemsIndexed(row.items, key = { i, it -> "${it.id}_$i" }) { _, item ->

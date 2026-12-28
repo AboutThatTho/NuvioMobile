@@ -67,6 +67,7 @@ import com.nuvio.tv.domain.model.legacyKey
 import com.nuvio.tv.domain.model.stableItemKeys
 import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -202,7 +203,12 @@ fun CatalogSeeAllScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(vertical = NuvioTheme.spacing.xl)
+            .pageBackground()
+            // A phone's Back button has its own room above it, and its posters run on to the foot of the page.
+            .padding(
+                top = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp),
+                bottom = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 0.dp else NuvioTheme.spacing.xl
+            )
     ) {
         com.nuvio.tv.mobile.MobileBackArrow(onBackPress) // Back arrow on the phone
         Row(
@@ -251,14 +257,15 @@ fun CatalogSeeAllScreen(
             }
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 val landscapeCards = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
-                val gridStart = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 12.dp)
-                val gridEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 12.dp)
+                val gridStart = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)
+                val gridEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 16.dp)
                 val posterCardStyle = if (com.nuvio.tv.mobile.rememberIsMobileView()) usualCardStyle else usualCardStyle.fittedTo(maxWidth - gridStart - gridEnd, NuvioTheme.spacing.md, landscapeCards)
                 LazyVerticalGrid(
                     state = gridState,
-                    columns = GridCells.Adaptive(
-                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.landscapeWidth else posterCardStyle.width, com.nuvio.tv.mobile.phonePosterCell(landscapeCards)) // Three across on a phone, two when they are wide
-                    ),
+                    columns = (if (landscapeCards) posterCardStyle.landscapeWidth else posterCardStyle.width).let { card ->
+                        if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.PhonePosterCells(com.nuvio.tv.mobile.phonePosterCell(landscapeCards), card)
+                        else GridCells.Adaptive(minSize = card)
+                    },
                     modifier = Modifier.dpadRepeatThrottle(),
                     contentPadding = PaddingValues(
                         start = gridStart,
@@ -266,7 +273,7 @@ fun CatalogSeeAllScreen(
                         top = NuvioTheme.spacing.md,
                         bottom = NuvioTheme.spacing.xxl
                     ),
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                    horizontalArrangement = com.nuvio.tv.mobile.phonePosterGaps(NuvioTheme.spacing.md),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                 ) {
                     itemsIndexed(

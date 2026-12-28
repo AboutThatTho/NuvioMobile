@@ -40,6 +40,7 @@ import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.fittedCardWidth
 import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.mobile.underMenuPill
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -114,6 +115,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     Column(
         Modifier
             .fillMaxSize()
+            .pageBackground()
             .menuReturn()
             .padding(com.nuvio.tv.mobile.appsPageEdges(PaddingValues(top = 28.dp, start = 48.dp, end = 48.dp)))
     ) {
