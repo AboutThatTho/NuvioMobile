@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music: a song from Spotify no longer plays a different one under its name and cover. Only the right song plays, and wrong ones remembered from before are looked up again.
 - Settings › VPN: every setting, choice, button and pop-up title is in Title Case.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
