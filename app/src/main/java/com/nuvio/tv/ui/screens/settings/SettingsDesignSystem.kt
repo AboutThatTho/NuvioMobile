@@ -6,6 +6,7 @@ import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -907,6 +908,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                 .heightIn(max = maxHeight)
         ) {
             LazyColumn(
+                modifier = Modifier.listEdgeFade(listState),
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)
@@ -937,7 +939,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = option.title,
-                                    color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                                    color = NuvioTheme.colors.TextPrimary,
                                     style = MaterialTheme.typography.bodyLarge,
                                     fontFamily = option.titleFontFamily // theme-check: ok: each choice in its own font
                                 )

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.nuvio.tv.ui.components.listEdgeFade
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.runtime.Composable
@@ -101,7 +102,8 @@ private fun DrawerJoin(repository: PartyRepository, busy: Boolean, onJoined: (Ac
         FocusHolder { PartyNote(stringResource(blocked.messageRes)) }
         return
     }
-    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    val scroll = rememberScrollState()
+    Column(Modifier.listEdgeFade(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         val preview = join.preview
         val media = preview?.media
         if (media != null) {

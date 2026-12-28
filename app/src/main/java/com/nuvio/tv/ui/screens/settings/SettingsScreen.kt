@@ -998,7 +998,14 @@ fun SettingsScreen(
                                         placeholder = section.title,
                                         focusRequester = railFocusRequesters.getValue(section.category),
                                         onFocused = { onRailItemFocused(section.category) },
-                                        onEdit = { selectFocusedTab(section.category) },
+                                        onEdit = {
+                                            // A tap, without a highlight: the typing box brings focus to the list, which
+                                            // would otherwise hand it on to the section last open and scroll there.
+                                            launchHold = null
+                                            if (!railHadFocus) railFallbackAttempt = railFocusAttempt
+                                            railFocusCategoryName = section.category.name
+                                            selectFocusedTab(section.category)
+                                        },
                                         onSubmit = { if (searchResults.isNotEmpty()) onSectionClick(section) }
                                     )
                                 } else {

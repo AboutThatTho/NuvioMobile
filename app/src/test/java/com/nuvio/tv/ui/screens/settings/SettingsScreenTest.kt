@@ -104,6 +104,16 @@ class SettingsScreenTest {
         compose.onNode(box).assertIsFocused()
     }
 
+    @Test fun `a tap on search types there, whatever section was open`() {
+        open(SettingsCategory.LAYOUT)
+        compose.onNode(box).performSemanticsAction(SemanticsActions.OnClick) // no key was pressed, as on a phone held sideways
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).assertIsFocused().performTextInput("accen")
+        compose.waitForIdle()
+        compose.onNode(hasText("Accent Color")).assertExists()
+    }
+
     @Test fun `search works among the tabs of the top bar style`() {
         openOnSearch(SettingsScreenHarness(SettingsUiStyle.HORIZON), pressesToRail = 0)
         press(Key.DirectionCenter)

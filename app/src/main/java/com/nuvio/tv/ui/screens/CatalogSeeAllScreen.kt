@@ -204,11 +204,8 @@ fun CatalogSeeAllScreen(
         modifier = Modifier
             .fillMaxSize()
             .pageBackground()
-            // A phone's Back button has its own room above it, and its posters run on to the foot of the page.
-            .padding(
-                top = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp),
-                bottom = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 0.dp else NuvioTheme.spacing.xl
-            )
+            // A phone's Back button has its own room above it. The posters run on to the foot of the page.
+            .padding(top = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp))
     ) {
         com.nuvio.tv.mobile.MobileBackArrow(onBackPress) // Back arrow on the phone
         Row(
@@ -258,7 +255,7 @@ fun CatalogSeeAllScreen(
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 val landscapeCards = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
                 val gridStart = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)
-                val gridEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 16.dp)
+                val gridEnd = gridStart
                 val posterCardStyle = if (com.nuvio.tv.mobile.rememberIsMobileView()) usualCardStyle else usualCardStyle.fittedTo(maxWidth - gridStart - gridEnd, NuvioTheme.spacing.md, landscapeCards)
                 LazyVerticalGrid(
                     state = gridState,

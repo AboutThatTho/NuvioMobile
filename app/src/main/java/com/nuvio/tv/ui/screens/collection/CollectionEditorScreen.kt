@@ -451,8 +451,6 @@ fun CollectionEditorScreen(
         footer = {
             Box(
                 modifier = Modifier.padding(
-                    start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.sm, 0.dp),
-                    end = NuvioTheme.spacing.sm,
                     top = if (uiState.folders.isEmpty()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg
                 )
             ) {
@@ -482,7 +480,7 @@ fun CollectionEditorScreen(
     ) { folder, isMoving, onStartMove, onConfirmMove ->
         val editFocusRequester = folderFocusRequesters.getOrPut(folder.id) { FocusRequester() }
         val deleteFocusRequester = folderDeleteFocusRequesters.getOrPut(folder.id) { FocusRequester() }
-        Box(modifier = Modifier.padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm)) {
+        Box {
             FolderListItem(
                 folder = folder,
                 isMoving = isMoving,

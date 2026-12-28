@@ -10,6 +10,7 @@ import android.content.Context
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -142,7 +143,8 @@ internal fun NotificationAccessDialog(onOpenSettings: () -> Unit, onDismiss: () 
         onDismiss = onDismiss,
         title = stringResource(R.string.notification_access_title),
         subtitle = stringResource(R.string.notification_access_prompt),
-        suppressFirstKeyUp = false
+        suppressFirstKeyUp = false,
+        usePlatformDefaultWidth = false // Android's own is too narrow for the buttons on a phone held sideways
     ) {
         Row(
             Modifier.onPreviewKeyEvent { event ->
@@ -179,7 +181,7 @@ internal fun NotificationsDrawerContent(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).spokenHeading()
             )
-            if (notifications.isNotEmpty()) ClearNotificationsButton(onClearAll, Modifier.focusRequester(initialFocusRequester))
+            if (notifications.isNotEmpty()) ClearNotificationsButton(onClearAll)
         }
         if (notifications.isEmpty()) {
             Box(
@@ -189,7 +191,8 @@ internal fun NotificationsDrawerContent(
             return@Column
         }
         val cards = remember { mutableMapOf<String, FocusRequester>() }
-        LazyColumn(Modifier.fillMaxSize()) {
+        // The list gets the highlight first: on Clear All, one press too many would empty it.
+        LazyColumn(Modifier.fillMaxSize().focusRequester(initialFocusRequester).focusGroup()) {
             itemsIndexed(notifications, key = { _, item -> item.key }) { index, item ->
                 NotificationCard(
                     item = item,

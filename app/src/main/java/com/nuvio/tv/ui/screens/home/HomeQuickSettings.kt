@@ -467,15 +467,16 @@ private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () 
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
                     // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
-                    // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value.
+                    // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value. A longer language's is drawn smaller.
                     val wraps = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1f
-                    Text(
+                    if (!wraps) com.nuvio.tv.ui.components.AutoResizeText(
+                        stringResource(tile.id.labelRes), LocalContentColor.current, style = MaterialTheme.typography.titleSmall
+                    ) else Text(
                         stringResource(tile.id.labelRes),
                         style = MaterialTheme.typography.titleSmall,
                         color = LocalContentColor.current,
-                        maxLines = if (wraps && tile.value == null) 2 else 1,
-                        softWrap = wraps,
-                        overflow = if (wraps) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip
+                        maxLines = if (tile.value == null) 2 else 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)

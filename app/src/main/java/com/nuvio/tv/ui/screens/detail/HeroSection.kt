@@ -112,6 +112,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.domain.model.DiscoverTitle
+import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.offset
@@ -849,7 +850,7 @@ private fun MetaInfoRow(
     val strStatusRumored = stringResource(if (isSeries) R.string.series_status_rumored else R.string.movie_status_rumored)
     val strStatusInProduction = stringResource(if (isSeries) R.string.series_status_in_production else R.string.movie_status_in_production)
     val strStatusPostProduction = stringResource(if (isSeries) R.string.series_status_post_production else R.string.movie_status_post_production)
-    val statusBadge = remember(meta.status, isSeries) {
+    val statusBadge = remember(meta.status, isSeries, strStatusEnded) { // The word too: another app language
         when (meta.status?.trim()?.lowercase()) {
             "ended" -> strStatusEnded.uppercase()
             "continuing", "returning series" -> strStatusContinuing.uppercase()
@@ -1086,7 +1087,7 @@ private fun heroFacts(context: android.content.Context, meta: Meta, fullDate: Bo
 
 private fun formatYearRange(releaseInfo: String?): String? {
     if (releaseInfo.isNullOrBlank()) return null
-    return releaseInfo.trim()
+    return releaseInfo.trim().keepLtr() // "2008-2013", not the other way round, in Arabic and Hebrew
 }
 
 /**

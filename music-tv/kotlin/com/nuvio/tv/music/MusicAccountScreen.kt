@@ -211,13 +211,15 @@ private fun AccountsPanel(
         Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        // The highlight starts on the account in use: a press too many changes nothing.
+        val start = account.accounts.indexOfFirst { it.selected }.coerceAtLeast(0)
         account.accounts.forEachIndexed { index, item ->
             AccountAction(
                 icon = if (item.selected) Icons.Default.Check else Icons.Default.AccountCircle,
                 label = item.name,
                 detail = item.detail,
                 selected = item.selected,
-                firstFocus = if (index == 0) firstActionFocus else null,
+                firstFocus = if (index == start) firstActionFocus else null,
                 onClick = { onSelectAccount(item.id) }
             )
         }

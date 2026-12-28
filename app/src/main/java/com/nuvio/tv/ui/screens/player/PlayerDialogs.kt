@@ -373,9 +373,10 @@ internal fun SpeedSelectionDialog(
 
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.listEdgeFade(listState),
+                    // More speeds than fit: the list scrolls, and the panel stays clear of the screen's edges.
+                    modifier = Modifier.listEdgeFade(listState).heightIn(max = 380.dp),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                    contentPadding = PaddingValues(top = NuvioTheme.spacing.xs)
+                    contentPadding = PaddingValues(vertical = NuvioTheme.spacing.sm)
                 ) {
                     itemsIndexed(PLAYBACK_SPEEDS) { index, speed ->
                         SpeedItem(
