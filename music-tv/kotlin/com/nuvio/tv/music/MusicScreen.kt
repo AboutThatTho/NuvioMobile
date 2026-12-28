@@ -93,6 +93,7 @@ import com.music.bitchord.data.model.BrowseType
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.PhoneTvLink
+import com.nuvio.tv.mobile.PhoneTvPages
 import com.nuvio.tv.core.util.KnownText
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
@@ -100,6 +101,8 @@ import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberTvNearby
+import com.nuvio.tv.mobile.rememberTvParty
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioTab
@@ -333,6 +336,12 @@ fun MusicScreen(
             MusicLaunch.nowPlaying.collect { asked ->
                 if (asked && MusicPlayer.state.value.song != null) showNowPlaying = true
                 MusicLaunch.nowPlaying.value = false
+            }
+        }
+        launch {
+            MusicLaunch.party.collect { asked ->
+                if (asked) { showNowPlaying = false; showParty = true }
+                MusicLaunch.party.value = false
             }
         }
         launch {
@@ -1017,8 +1026,11 @@ internal fun MusicTopNavigation(
     // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
     val buttons: @Composable (Boolean) -> Unit = { copy ->
         fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
-        // Party stays lit while a party is running.
-        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, to(barButtons.party), active = partyRunning)
+        // Party stays lit while a party is running. A phone has none of its own: it runs the TV's ([PhoneTvPages.openParty]).
+        if (!rememberIsPhoneDevice()) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, to(barButtons.party), active = partyRunning)
+        else if (rememberTvNearby()) MusicRoundButton(
+            Icons.Default.Groups, stringResource(R.string.music_sidebar_party), PhoneTvPages::openParty, to(barButtons.party), active = rememberTvParty()?.running == true
+        )
         MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, to(barButtons.account), picture = accountAvatar

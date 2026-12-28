@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Shto këngë</string>
     <string name="tv_link_watch_on_phone">Shiko në telefon</string>
     <string name="tv_link_open_on_phone">Hapni Nuvio në telefon dhe provoni përsëri.</string>
+    <string name="tv_link_party_open">Lejo mysafirët të shtojnë këngë</string>
+    <string name="tv_link_party_ask">Mirato këngët më parë</string>
 </resources>

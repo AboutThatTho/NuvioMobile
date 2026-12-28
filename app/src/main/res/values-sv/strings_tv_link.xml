@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Lägg till låtar</string>
     <string name="tv_link_watch_on_phone">Titta på mobilen</string>
     <string name="tv_link_open_on_phone">Öppna Nuvio på mobilen och försök igen.</string>
+    <string name="tv_link_party_open">Låt gäster lägga till låtar</string>
+    <string name="tv_link_party_ask">Godkänn låtar först</string>
 </resources>

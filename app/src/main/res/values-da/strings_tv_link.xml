@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Tilføj sange</string>
     <string name="tv_link_watch_on_phone">Se på telefonen</string>
     <string name="tv_link_open_on_phone">Åbn Nuvio på din telefon, og prøv igen.</string>
+    <string name="tv_link_party_open">Lad gæster tilføje sange</string>
+    <string name="tv_link_party_ask">Godkend sange først</string>
 </resources>

@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Dalok hozzáadása</string>
     <string name="tv_link_watch_on_phone">Megtekintés telefonon</string>
     <string name="tv_link_open_on_phone">Nyisd meg a Nuviót a telefonodon, majd próbáld újra.</string>
+    <string name="tv_link_party_open">A vendégek hozzáadhatnak dalokat</string>
+    <string name="tv_link_party_ask">Dalok előzetes jóváhagyása</string>
 </resources>

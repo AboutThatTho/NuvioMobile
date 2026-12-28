@@ -9,6 +9,7 @@ Everything since 1.3.0-beta.3.
 - The phone connects to your TV from one bar at the bottom of every page, in place of the TV buttons on Home and title pages. Connect while you're in nuTube, Music, Live TV or another section and the TV opens it too, unless a video is playing there.
 - Your phone follows the TV: while a nuTube video plays there, the remote opens on a page with its comments (live chat for a live video), chapters, what comes next, and like, dislike and subscribe. The remote is one tap away.
 - While Music plays on the TV, the phone shows the song and its queue: play or remove a song, or tap Add Songs and pick more while the TV plays on.
+- Run a Music party from your phone: while it is connected to the TV, open Party, press Start Party and let friends scan the code or send them the link. You choose who can add songs, approve requests and see who added what. The party plays on the TV, so the separate Party page on phones is gone.
 - The phone's remote has a seek bar: drag it to any point in the video or song on the TV.
 - Music: a song's menu has Play Next and Add to Queue while another song plays.
 - With your phone connected to the TV, adding a nuTube video or a song to the queue on the phone adds it to the TV's queue.

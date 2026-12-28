@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Agregar canciones</string>
     <string name="tv_link_watch_on_phone">Ver en el teléfono</string>
     <string name="tv_link_open_on_phone">Abre Nuvio en tu teléfono e inténtalo de nuevo.</string>
+    <string name="tv_link_party_open">Permitir que los invitados agreguen canciones</string>
+    <string name="tv_link_party_ask">Aprobar canciones primero</string>
 </resources>

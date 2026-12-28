@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Thêm bài hát</string>
     <string name="tv_link_watch_on_phone">Xem trên điện thoại</string>
     <string name="tv_link_open_on_phone">Mở Nuvio trên điện thoại rồi thử lại.</string>
+    <string name="tv_link_party_open">Cho phép khách thêm bài hát</string>
+    <string name="tv_link_party_ask">Duyệt bài hát trước</string>
 </resources>

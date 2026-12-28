@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Pridėti dainų</string>
     <string name="tv_link_watch_on_phone">Žiūrėti telefone</string>
     <string name="tv_link_open_on_phone">Atidarykite „Nuvio“ telefone ir bandykite dar kartą.</string>
+    <string name="tv_link_party_open">Leisti svečiams pridėti dainų</string>
+    <string name="tv_link_party_ask">Pirmiausia patvirtinti dainas</string>
 </resources>

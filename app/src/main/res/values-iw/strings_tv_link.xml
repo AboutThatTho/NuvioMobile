@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">הוספת שירים</string>
     <string name="tv_link_watch_on_phone">צפייה בטלפון</string>
     <string name="tv_link_open_on_phone">פתחו את Nuvio בטלפון ונסו שוב.</string>
+    <string name="tv_link_party_open">אורחים יכולים להוסיף שירים</string>
+    <string name="tv_link_party_ask">אישור שירים מראש</string>
 </resources>

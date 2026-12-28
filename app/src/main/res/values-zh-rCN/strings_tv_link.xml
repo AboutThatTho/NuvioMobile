@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">添加歌曲</string>
     <string name="tv_link_watch_on_phone">在手机上观看</string>
     <string name="tv_link_open_on_phone">请在手机上打开 Nuvio，然后重试。</string>
+    <string name="tv_link_party_open">允许客人添加歌曲</string>
+    <string name="tv_link_party_ask">先批准歌曲</string>
 </resources>

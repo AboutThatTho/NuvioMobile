@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Ajouter des titres</string>
     <string name="tv_link_watch_on_phone">Regarder sur le téléphone</string>
     <string name="tv_link_open_on_phone">Ouvrez Nuvio sur votre téléphone, puis réessayez.</string>
+    <string name="tv_link_party_open">Autoriser les invités à ajouter des titres</string>
+    <string name="tv_link_party_ask">Approuver les titres d\'abord</string>
 </resources>

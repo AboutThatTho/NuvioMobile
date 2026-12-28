@@ -69,6 +69,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tvlink.KeyPhase
+import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvKey
@@ -91,6 +92,8 @@ internal object PhoneTvPages {
         private set
     /** The page shows [TvSearchPage] over the remote. */
     var searching by mutableStateOf(false)
+    /** The page shows [TvPartyPage] over what plays. */
+    var party by mutableStateOf(false)
 
     /** The page the phone was on when Connect was pressed: the TV opens it too. */
     private var page: String? = null
@@ -103,6 +106,12 @@ internal object PhoneTvPages {
         isOpen = true
     }
 
+    /** The party in the TV's Music, connecting first when needed. */
+    fun openParty() {
+        open(Screen.Music.route)
+        party = true
+    }
+
     /** The TV said yes. */
     fun connected() {
         page?.let { PhoneTvLink.send(PhoneSays.Page(it)) }
@@ -113,6 +122,7 @@ internal object PhoneTvPages {
         page = null
         isOpen = false
         searching = false
+        party = false
         // Closed before the TV said yes: the phone stops waiting.
         PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }
     }
@@ -125,6 +135,10 @@ internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithL
 @Composable
 internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.connected
 
+/** The party in the connected TV's Music. */
+@Composable
+internal fun rememberTvParty(): OnTvParty? = PhoneTvLink.state.collectAsStateWithLifecycle().value.takeIf { it.connected }?.now?.party
+
 /** On a phone, for as long as the app shows: looks for TVs, and holds the page about them. */
 @Composable
 internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) {
@@ -136,7 +150,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
     LaunchedEffect(state.connected) { if (state.connected) PhoneTvPages.connected() }
-    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || state.now.about() != null)) { close ->
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
         TvPages(state, onOpenMusic = { close(onOpenMusic) }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
     }
     // The TV went away while something else was open here.
@@ -244,7 +258,9 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
             // After a search the remote is what is needed, to choose a result.
             var searched by remember { mutableStateOf(false) }
             val search = state.now.search
+            val party = state.now.party
             if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
+            else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
             else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {

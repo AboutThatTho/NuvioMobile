@@ -18,7 +18,6 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.swipe
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
@@ -60,6 +59,12 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.nuvio.tv.core.tvlink.OnTvParty
+import com.nuvio.tv.core.tvlink.PartyChange
+import com.nuvio.tv.core.tvlink.PartyRequest
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -153,6 +158,67 @@ class MobileTvCompanionTest {
     @Test @Config(qualifiers = "iw-$SMALL") fun `a nuTube video in Hebrew`() = nuTube("hebrew")
     @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a nuTube video on a phone held sideways`() = nuTube("sideways")
     @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `a nuTube video on a tablet`() = nuTube("tablet")
+
+    private val party = OnTvParty(
+        running = true, url = "http://192.168.68.66:43009/party/3968addfdd/", asksFirst = true,
+        requests = listOf(PartyRequest("r1", long, "The Workshop Band and Friends", "Maximilian"), PartyRequest("r2", "Rain", "Someone"))
+    )
+
+    /** Not performScrollTo, which waits for a clock that stands still here. */
+    private fun toEnd() { compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }; settle() }
+
+    private fun partyPage(name: String) {
+        var shown by mutableStateOf(OnTvParty(error = "Couldn't start the party."))
+        var closed = 0
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) { TvPartyPage(shown, sent::add) { closed++ } } } }
+        picture("party-$name-start")
+        toEnd()
+        tap(text(R.string.music_party_start_button))
+        shown = party
+        picture("party-$name")
+        compose.onNodeWithContentDescription(text(R.string.music_party_approve, "Rain")).performClick()
+        compose.onNodeWithContentDescription(text(R.string.music_party_decline, long)).performClick()
+        toEnd()
+        tap(text(R.string.tv_link_party_ask))
+        tap(text(R.string.tv_link_party_open))
+        picture("party-$name-end")
+        compose.onNodeWithText(text(R.string.music_party_end)).performClick()
+        assertEquals(
+            listOf<PhoneSays>(
+                PhoneSays.Party(PartyChange.START), PhoneSays.Party(PartyChange.ACCEPT, "r2"), PhoneSays.Party(PartyChange.DECLINE, "r1"),
+                PhoneSays.Party(PartyChange.ASK_NOT), PhoneSays.Party(PartyChange.LOCK), PhoneSays.Party(PartyChange.END)
+            ), sent
+        )
+        assertEquals(1, closed)
+        shown = party.copy(requests = emptyList())
+        picture("party-$name-quiet")
+    }
+
+    @Test fun `the party`() = partyPage("phone")
+    @Test @Config(qualifiers = "de-$SMALL") fun `the party on a small phone in German`() = partyPage("german")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `the party in Tamil`() = partyPage("tamil")
+    @Test @Config(qualifiers = "iw-$SMALL") fun `the party in Hebrew`() = partyPage("hebrew")
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `the party on a phone held sideways`() = partyPage("sideways")
+
+    private fun songWithParty(name: String) {
+        show("party-song-$name", song.copy(party = OnTvParty()))
+        compose.onNodeWithContentDescription(text(R.string.music_sidebar_party)).performClick()
+        assertTrue(PhoneTvPages.party)
+        PhoneTvPages.close()
+        now = song.copy(party = party, songs = song.songs.mapIndexed { at, one -> if (at < 2) one.copy(by = "Maximilian") else one })
+        picture("party-song-$name-on")
+        tap(text(R.string.music_party_notification_title))
+        assertTrue(PhoneTvPages.party)
+        PhoneTvPages.close()
+        now = TvState(party = party.copy(requests = emptyList()))
+        picture("party-song-$name-waiting")
+        compose.onNodeWithText(text(R.string.music_party_waiting_first)).assertIsDisplayed()
+    }
+
+    @Test fun `a song with a party`() = songWithParty("phone")
+    @Test @Config(qualifiers = "de-$SMALL") fun `a song with a party on a small phone in German`() = songWithParty("german")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `a song with a party in Tamil`() = songWithParty("tamil")
 
     @Test @Config(qualifiers = SMALL) fun `a live video opens on its chat`() {
         details.value = details.value.copy(info = info.copy(liveChatKey = "live", chapters = emptyList()), comments = emptyList())

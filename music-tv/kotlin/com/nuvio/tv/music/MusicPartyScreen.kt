@@ -62,8 +62,6 @@ import com.nuvio.tv.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
-import com.nuvio.tv.mobile.mobileDp
-import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.ui.draw.clip
@@ -109,7 +107,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
     }
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
             MusicPageHeader(
                 title = stringResource(R.string.music_sidebar_party),
                 subtitle = stringResource(R.string.music_party_everyone),
@@ -154,7 +152,6 @@ private fun PartyStartContent(
     startFocus: FocusRequester,
     onStart: () -> Unit
 ) {
-    val upright = rememberIsMobileView()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = 700.dp).verticalScroll(rememberScrollState()).padding(NuvioTheme.spacing.md),
@@ -193,13 +190,12 @@ private fun PartyStartContent(
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
             Spacer(Modifier.height(24.dp))
-            val steps: @Composable (Modifier) -> Unit = { width ->
+            Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val width = Modifier.weight(1f).fillMaxHeight()
                 PartyStep("1", stringResource(R.string.music_party_step_scan), stringResource(R.string.music_party_step_scan_help), width)
                 PartyStep("2", stringResource(R.string.nav_search), stringResource(R.string.music_party_step_search_help), width)
                 PartyStep("3", stringResource(R.string.music_party_step_add), stringResource(R.string.music_party_step_add_help), width)
             }
-            if (upright) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.fillMaxWidth()) }
-            else Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.weight(1f).fillMaxHeight()) }
             Spacer(Modifier.height(28.dp))
             MusicButton(
                 icon = Icons.Default.Groups,
@@ -248,7 +244,7 @@ private fun PartyActiveContent(
                         durationMs = playback.durationMs,
                         addedBy = now?.videoId?.let { MusicPartyManager.addedBy(it) },
                         // Beside the join card, as tall as it.
-                        modifier = if (rememberIsMobileView()) width else width.heightIn(min = 160.dp)
+                        modifier = width.heightIn(min = 160.dp)
                     )
                 }
             )

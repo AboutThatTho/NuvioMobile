@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">गाने जोड़ें</string>
     <string name="tv_link_watch_on_phone">फ़ोन पर देखें</string>
     <string name="tv_link_open_on_phone">अपने फ़ोन पर Nuvio खोलें, फिर दोबारा कोशिश करें।</string>
+    <string name="tv_link_party_open">मेहमानों को गाने जोड़ने दें</string>
+    <string name="tv_link_party_ask">पहले गाने मंज़ूर करें</string>
 </resources>

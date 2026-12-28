@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Προσθήκη τραγουδιών</string>
     <string name="tv_link_watch_on_phone">Προβολή στο τηλέφωνο</string>
     <string name="tv_link_open_on_phone">Ανοίξτε το Nuvio στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
+    <string name="tv_link_party_open">Οι καλεσμένοι προσθέτουν τραγούδια</string>
+    <string name="tv_link_party_ask">Έγκριση τραγουδιών πρώτα</string>
 </resources>

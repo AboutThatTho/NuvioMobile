@@ -228,6 +228,7 @@ internal object TvLinkHost : TvLinkOwner {
                 }
                 // Only while Nuvio is in front: connecting doesn't take the screen from another app.
                 is PhoneSays.Page -> if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = message.route))
+                is PhoneSays.Party -> party(message)
                 is PhoneSays.Took -> if (given?.number == message.number) {
                     given = null
                     player?.leave()
@@ -252,6 +253,13 @@ internal object TvLinkHost : TvLinkOwner {
         }
     }
 
+    private suspend fun party(message: PhoneSays.Party) {
+        if (message.change != PartyChange.START) return InAppMusic.changeParty(message.change, message.id)
+        InAppMusic.startParty(context)
+        // Its page shows the code to scan on the big screen too.
+        if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = Screen.Music.route, type = PARTY))
+    }
+
     private fun open(what: PlayOnTvRequest) {
         wanted.value = Wanted(what)
         if (!inFront()) bringUp()
@@ -269,7 +277,7 @@ internal object TvLinkHost : TvLinkOwner {
     private fun tell() {
         val now = look()
         val area = area(now)
-        state.value = now.copy(given = given, search = TvSearch(area, searches.of(area)), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        state.value = now.copy(given = given, search = TvSearch(area, searches.of(area)), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null
@@ -308,7 +316,7 @@ internal object TvLinkHost : TvLinkOwner {
             NowPlayingSource.NUTUBE -> timed.copy(nuTube = own.song?.videoId.orEmpty(), videos = videosAfter(own.song?.videoId.orEmpty()))
             NowPlayingSource.MUSIC -> timed.copy(
                 song = own.song?.videoId.orEmpty(),
-                songs = own.upNext.map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl) }
+                songs = own.upNext.map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl, InAppMusic.addedBy(it.videoId)) }
             )
             else -> state // A radio station has no end and no queue
         }
@@ -334,6 +342,8 @@ internal object TvLinkHost : TvLinkOwner {
 }
 
 private const val MOST_VIDEOS = 40
+/** A page of Music to open: its party. */
+internal const val PARTY = "party"
 /** How long the phone has to open a video handed to it. */
 private const val TAKE_MS = 4_000L
 

@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">பாடல்களைச் சேர்</string>
     <string name="tv_link_watch_on_phone">மொபைலில் பார்</string>
     <string name="tv_link_open_on_phone">உங்கள் மொபைலில் Nuvio-ஐத் திறந்து, மீண்டும் முயலவும்.</string>
+    <string name="tv_link_party_open">விருந்தினர்கள் பாடல்களைச் சேர்க்கலாம்</string>
+    <string name="tv_link_party_ask">முதலில் பாடல்களை அனுமதி</string>
 </resources>

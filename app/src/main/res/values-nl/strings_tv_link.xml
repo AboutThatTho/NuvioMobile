@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Nummers toevoegen</string>
     <string name="tv_link_watch_on_phone">Op telefoon kijken</string>
     <string name="tv_link_open_on_phone">Open Nuvio op je telefoon en probeer het opnieuw.</string>
+    <string name="tv_link_party_open">Gasten nummers laten toevoegen</string>
+    <string name="tv_link_party_ask">Nummers eerst goedkeuren</string>
 </resources>

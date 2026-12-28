@@ -25,4 +25,6 @@
     <string name="tv_link_add_songs">Add Songs</string>
     <string name="tv_link_watch_on_phone">Watch on Phone</string>
     <string name="tv_link_open_on_phone">Open Nuvio on your phone, then try again.</string>
+    <string name="tv_link_party_open">Let Guests Add Songs</string>
+    <string name="tv_link_party_ask">Approve Songs First</string>
 </resources>

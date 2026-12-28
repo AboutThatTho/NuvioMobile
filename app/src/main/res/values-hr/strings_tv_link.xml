@@ -24,4 +24,6 @@
     <string name="tv_link_add_songs">Dodaj pjesme</string>
     <string name="tv_link_watch_on_phone">Gledaj na telefonu</string>
     <string name="tv_link_open_on_phone">Otvorite Nuvio na telefonu pa pokušajte ponovno.</string>
+    <string name="tv_link_party_open">Dopusti gostima dodavanje pjesama</string>
+    <string name="tv_link_party_ask">Prvo odobri pjesme</string>
 </resources>
