@@ -365,8 +365,12 @@ internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenH
     val headBottom = if (up) edgeBottom - button.bottom.roundToInt() else inside
     val tallest = (if (up) edgeBottom - clock - gap else screenHeight - edgeTop - gap).coerceAtLeast(0)
 
-    fun left(width: Int): Int =
-        (if (atRight) button.right.roundToInt() + gap - width else button.left.roundToInt() - gap).coerceIn(0, (screenWidth - width).coerceAtLeast(0))
+    /** Round the button, and off the screen's edge on the side it extends to. */
+    fun left(width: Int): Int {
+        val room = (screenWidth - width).coerceAtLeast(0)
+        val edge = minOf(gap, room / 2)
+        return (if (atRight) (button.right.roundToInt() + gap - width).coerceAtLeast(edge) else (button.left.roundToInt() - gap).coerceAtMost(room - edge)).coerceIn(0, room)
+    }
 
     fun top(height: Int): Int = if (up) edgeBottom - height else edgeTop
 

@@ -291,6 +291,18 @@ class DiscoverPagesTest {
         tablet.assertClear(compose, "discover-regional", top = "Movies")
     }
 
+    @Test
+    @Config(qualifiers = "w914dp-h411dp-land-xhdpi")
+    fun `on a phone held sideways the names of the buttons stay clear of the tabs under them`() {
+        tablet.touch()
+        onTablet = true
+        show()
+        tablet.picture(compose, "sideways-discover")
+        val tabs = compose.onNodeWithText("For You").getUnclippedBoundsInRoot().top
+        val names = named("Library").getUnclippedBoundsInRoot().bottom + 20.dp // The gap and one line: a name itself is hidden from tests
+        assertTrue("names end at $names, tabs start at $tabs", tabs - names >= 6.dp)
+    }
+
     private var fromSearch = false
     private var onPhone = false
 

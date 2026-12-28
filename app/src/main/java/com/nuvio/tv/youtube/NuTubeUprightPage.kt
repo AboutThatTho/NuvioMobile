@@ -292,7 +292,7 @@ internal fun IconAction(icon: ImageVector, label: String, onClick: () -> Unit, o
 @Composable
 private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx.compose.ui.unit.Dp) {
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        Heading(stringResource(R.string.nutube_chapters_label), Modifier.padding(horizontal = edge))
+        Heading(stringResource(R.string.player_chapters), Modifier.padding(horizontal = edge))
         LazyRow(
             contentPadding = PaddingValues(horizontal = edge),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),

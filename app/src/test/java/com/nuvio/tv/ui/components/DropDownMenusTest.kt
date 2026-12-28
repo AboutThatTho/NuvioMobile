@@ -206,6 +206,13 @@ class DropDownMenusTest {
         }
     }
 
+    @Test fun `a menu that moves over to fit stays off the side of the screen`() {
+        // Rate on Discover, on an upright phone: neither side has room for the whole menu.
+        val place = DropDownPlace(Rect(400f, 1300f, 520f, 1420f), 1080, 2400, 32)
+        assertEquals(1080 - 32, place.left(735) + 735)
+        assertEquals(32, DropDownPlace(Rect(560f, 1300f, 680f, 1420f), 1080, 2400, 32).left(735))
+    }
+
     /** The redesigned pages draw at their own scale; their menus open from tabs, pills, round and playlist buttons. */
     private fun redesigned(at: Alignment, name: String, button: @Composable (Modifier, FocusRequester, () -> Unit) -> Unit) {
         val focus = FocusRequester()

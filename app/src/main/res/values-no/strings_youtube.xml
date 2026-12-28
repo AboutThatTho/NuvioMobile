@@ -224,7 +224,6 @@
     <string name="nutube_delete_video_confirm">"Slette \"%1$s\" fra YouTube-kontoen? Dette kan ikke angres."</string>
     <string name="nutube_related_videos">"Relaterte videoer"</string>
     <string name="nutube_replies">"Svar"</string>
-    <string name="nutube_chapters_label">"KAPITLER"</string>
     <string name="nutube_liked">"Likt   ✓"</string>
     <string name="nutube_disliked">"Mislikt   ✓"</string>
     <string name="nutube_subscribed">"Abonnerer   ✓"</string>

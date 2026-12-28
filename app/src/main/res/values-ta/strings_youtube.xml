@@ -223,7 +223,6 @@
     <string name="nutube_delete_video_confirm">"\"%1$s\" ஐ உங்கள் YouTube கணக்கிலிருந்து நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது."</string>
     <string name="nutube_related_videos">"தொடர்புடைய வீடியோக்கள்"</string>
     <string name="nutube_replies">"பதில்கள்"</string>
-    <string name="nutube_chapters_label">"அத்தியாயங்கள்"</string>
     <string name="nutube_liked">"விரும்பியது   ✓"</string>
     <string name="nutube_disliked">"விரும்பவில்லை   ✓"</string>
     <string name="nutube_subscribed">"குழுசேர்ந்தது   ✓"</string>

@@ -216,7 +216,6 @@
     <string name="nutube_save_to_playlist">"儲存到播放清單"</string>
     <string name="nutube_related_videos">"相關影片"</string>
     <string name="nutube_replies">"回覆"</string>
-    <string name="nutube_chapters_label">"章節"</string>
     <string name="nutube_liked">"已按喜歡   ✓"</string>
     <string name="nutube_disliked">"已按不喜歡   ✓"</string>
     <string name="nutube_subscribed">"已訂閱   ✓"</string>

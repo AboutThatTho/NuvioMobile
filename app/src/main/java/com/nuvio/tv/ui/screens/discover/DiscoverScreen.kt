@@ -322,7 +322,8 @@ fun DiscoverScreen(
         // A short phone keeps the words off the faces: the posters give way there.
         val posterHeight = if (upright) homePoster.coerceAtMost(this@page.maxHeight * PHONE_POSTER_SHARE) else homePoster
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
-        val heroBox = Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(vertical = NuvioTheme.spacing.sm)
+        // A phone held sideways has no height to spare round it.
+        val heroBox = Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(vertical = if (com.nuvio.tv.mobile.rememberSidewaysPhone()) NuvioTheme.spacing.none else NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
         val builtTabs = discoverTabItems(state)
         val tabs = remember(builtTabs) { builtTabs }

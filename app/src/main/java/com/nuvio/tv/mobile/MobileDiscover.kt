@@ -48,7 +48,7 @@ internal fun discoverWidth(tv: Float): Float = if (rememberIsMobileView()) 1f el
 internal fun Modifier.mobilePageScroll(): Modifier = if (rememberIsCompact()) verticalScroll(rememberScrollState()) else this
 
 /** The picture and its shade are gone at the bottom, or they would end in a line on a page with a gradient. */
-private val INTO_PAGE = Brush.verticalGradient(.75f to Color.Transparent, 1f to Color.Black)
+private val INTO_PAGE = Brush.verticalGradient(.75f to Color.Transparent, 1f to Color.Black) // theme-check: ok: a mask, only its alpha counts
 
 /**
  * The picture at the top of an upright phone's page: up behind the clock, over [share] of the height, framed on its

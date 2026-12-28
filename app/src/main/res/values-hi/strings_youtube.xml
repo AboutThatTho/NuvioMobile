@@ -223,7 +223,6 @@
     <string name="nutube_delete_video_confirm">"अपने YouTube अकाउंट से \"%1$s\" मिटाएँ? इसे वापस नहीं किया जा सकता।"</string>
     <string name="nutube_related_videos">"मिलते-जुलते वीडियो"</string>
     <string name="nutube_replies">"जवाब"</string>
-    <string name="nutube_chapters_label">"चैप्टर"</string>
     <string name="nutube_liked">"लाइक किया   ✓"</string>
     <string name="nutube_disliked">"डिसलाइक किया   ✓"</string>
     <string name="nutube_subscribed">"सब्सक्राइब किया   ✓"</string>
