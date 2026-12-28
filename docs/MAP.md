@@ -406,6 +406,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeAutoSignIn.kt`: NuTubeAutoSignIn(), NuTubeAutoSignInState
 - `PipWindow.kt`: PipSpot, PipSize, PipControl, PipWindow
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
+- `PlayerWindow.kt`: PlayerWindow, PlayerWindowPicture()
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
@@ -1420,6 +1421,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
+- `PlayerWindowTest.kt`: PlayerWindowTest
 - `TvLinkQuestionTest.kt`: TvLinkQuestionTest
 
 ## app/src/test/java/com/nuvio/tv/livetv
@@ -1925,7 +1927,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
-- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel()
+- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel(), sungShare()
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()
@@ -2901,7 +2903,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
-- `PlayerWindow.kt`: PlayerWindow, PlayerWindowPicture()
 
 ## tv/livetv/branding
 

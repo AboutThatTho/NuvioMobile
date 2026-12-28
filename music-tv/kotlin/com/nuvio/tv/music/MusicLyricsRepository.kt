@@ -14,6 +14,7 @@ import com.music.bitchord.data.lyrics.YouTubeMusicLyrics
 import com.music.bitchord.data.lyrics.YouTubeTranscriptLyrics
 import com.music.bitchord.data.lyrics.artistForLyricsSearch
 import com.music.bitchord.data.lyrics.forLyricsSearch
+import com.music.bitchord.data.lyrics.withSungEnds
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.durationMillis
 import kotlinx.coroutines.async
@@ -84,7 +85,8 @@ object MusicLyricsRepository {
                 val usable = lines?.takeIf { list ->
                     list.any { it.text.isNotBlank() }
                 } ?: return null
-                return Lyrics(source, usable).also { cache[song.videoId] = it }
+                val timed = usable.any { it.timeMs > 0L }
+                return Lyrics(source, if (timed) usable.withSungEnds() else usable).also { cache[song.videoId] = it }
             }
 
             val biniLines = bini.await()

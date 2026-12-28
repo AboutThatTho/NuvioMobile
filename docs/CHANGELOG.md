@@ -16,6 +16,7 @@ Everything since 1.3.0-beta.3.
 - nuTube: a live video paused for longer than YouTube keeps it goes on from now, without an error.
 - nuTube on a TV: Picture-in-Picture shrinks the video without stopping or loading it again, and Full Screen brings it straight back. Live videos too.
 - nuTube: Play Audio in Background no longer goes silent for a moment. The video keeps sounding until the background sound takes over, also when you press Back with Keep Videos Playing When You Back Out on (Settings › Music).
+- Music: lyrics pause for instrumental breaks. A line finishes lighting up at about the song's own pace, then the next line waits until it is sung, instead of one short line filling in through minutes of music.
 
 ## 1.3.0-beta.3
 
