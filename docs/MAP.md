@@ -693,6 +693,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSetupSync.kt`: MobileSetupSync()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
 - `MobileSheet.kt`: MobileSheet(), MobileSheetRow()
+- `MobileSideways.kt`: rememberSidewaysPhone(), SidewaysPhoneScale(), homeTopBarTop(), homeTopBarEnd(), heroTextBottom(), heroLogoHeight(), sidewaysLogoHeight(), appsPageEdges(), appsPageTop(), appsLineGap(), +3
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
@@ -1199,6 +1200,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
 - `NuTubeHistoryMenu.kt`: isHistory, isInHistoryRow(), menuRemoveFromHistory()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
+- `NuTubeLastAccount.kt`: HeaderAccount, NuTubeLastAccount, headerAccount(), rememberHeaderAccount()
 - `NuTubeLibrary.kt`: LIBRARY_LISTS, NuTubeLibraryLine(), refreshLibrary(), libraryRefreshed()
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeLiveWindow.kt`: NuTubeLiveWindow, NuTubeLivePicture()
@@ -1234,6 +1236,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
+- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsButton()
 - `TvLinkPlaylistHook.kt`: TvLinkPlaylistHook(), restOfPlaylist(), toWaiting(), toItem()
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
@@ -1572,6 +1575,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
 - `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
+- `MobileSidewaysTest.kt`: MobileSidewaysTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
 - `MobileTabSwipeQuickTest.kt`: MobileTabSwipeQuickTest
@@ -1784,6 +1788,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
 - `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
+- `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
@@ -3501,10 +3506,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileSideways.kt`: rememberSidewaysPhone(), SidewaysPhoneScale(), homeTopBarTop(), homeTopBarEnd(), heroTextBottom(), heroLogoHeight(), sidewaysLogoHeight(), appsPageEdges(), appsPageTop(), appsLineGap(), +3
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -4205,9 +4206,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
-- `NuTubeLastAccount.kt`: HeaderAccount, NuTubeLastAccount, headerAccount(), rememberHeaderAccount()
 - `PlaybackFormats.java`
-- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsButton()
 - `ShortsPlayer.kt`: ShortsMotion, ShortsSpot, ShortsPlayer()
 - `SubscriptionsPage.java`
 - `VideoDataSource.kt`: videoDataSource(), VideoSource

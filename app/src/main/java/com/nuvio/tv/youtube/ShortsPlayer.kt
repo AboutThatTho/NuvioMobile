@@ -466,7 +466,7 @@ internal fun ShortsPlayer(
             // A tall one starts at the very top, behind the clock and the Back button; a squarer one stays in the middle.
             val fromTop = upright && ratio < TALL_SHORT
             val frameShape = if (fromTop) RectangleShape else RoundedCornerShape(if (upright) NuvioTheme.radii.md else NuvioTheme.radii.xl)
-            if (fromTop) Box(Modifier.fillMaxSize().background(Color.Black))
+            if (fromTop) Box(Modifier.fillMaxSize().background(NuTubeColors.Shade))
             val frameCentre = if (upright) maxWidth / 2 else maxWidth * 0.42f
             val frameStart = frameCentre - frameWidth / 2
             val infoStart = if (upright) 16.dp else frameStart + frameWidth + 36.dp
@@ -517,7 +517,7 @@ internal fun ShortsPlayer(
                 // A tall one fades into the black under it, where the buttons are.
                 if (fromTop) Box(
                     Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.4f)
-                        .background(Brush.verticalGradient(0f to Color.Transparent, 0.6f to Color.Black.copy(alpha = 0.5f), 1f to Color.Black))
+                        .background(Brush.verticalGradient(0f to Color.Transparent, 0.6f to NuTubeColors.Shade.copy(alpha = 0.5f), 1f to NuTubeColors.Shade))
                 )
                 Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(3.dp).background(Color.White.copy(alpha = 0.25f))) {
                     Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(Color.White))

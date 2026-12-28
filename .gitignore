@@ -52,6 +52,7 @@ scripts/*
 !scripts/tests/*.py
 !scripts/check_hardcoded.py
 !scripts/check_clipping.py
+!scripts/check_page_tests.py
 !scripts/check_synced_settings.py
 !scripts/synced_settings_baseline.txt
 !scripts/hardcoded_baseline.txt
