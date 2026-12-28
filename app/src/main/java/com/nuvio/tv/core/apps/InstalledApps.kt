@@ -96,6 +96,7 @@ object AppTileImages {
 class InstalledAppsRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val iconPackManager: IconPackManager,
+    private val ownPackDownload: OwnPackDownload,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager
 ) {
     private val pm: PackageManager get() = context.packageManager
@@ -116,7 +117,12 @@ class InstalledAppsRepository @Inject constructor(
     private val savedOrder = MutableStateFlow(AppOrder.decode(prefs.getString(KEY_ORDER, null)))
     private val savedLabels = MutableStateFlow(AppLabels.decode(prefs.getString(KEY_LABELS, null)))
     // The icon pack used for every app (a package name), and icons picked for single apps.
-    private val savedPack = MutableStateFlow(prefs.getString(KEY_ICON_PACK, null)?.takeIf { it.isNotBlank() })
+    private val savedPack = MutableStateFlow(packIn(prefs))
+    private val _ownPackInstalled = MutableStateFlow(iconPackManager.isIconPackInstalled(IconPackManager.DEFAULT_PACK))
+    /** Whether Nuvio Launcher Icons is on this device. */
+    val ownPackInstalled: StateFlow<Boolean> = _ownPackInstalled.asStateFlow()
+    // Nuvio Launcher Icons was asked for in Settings, so it replaces the chosen pack once it is installed.
+    @Volatile private var useOwnPackNext = false
     private val savedIcons = MutableStateFlow(AppLabels.decode(prefs.getString(KEY_ICONS, null)))
     // Apps the user hid from the Home row (package names).
     private val savedHidden = MutableStateFlow(AppHidden.decode(prefs.getString(KEY_HIDDEN, null)))
@@ -151,12 +157,34 @@ class InstalledAppsRepository @Inject constructor(
     private fun pinnedIn(saved: android.content.SharedPreferences) = AppOrder.decode(
         com.nuvio.tv.mobile.PhoneOwnMenu.of(profileManager.activeProfileId.value)?.pinned ?: saved.getString(KEY_PINNED, null))
 
+    /** The icon pack in use: the one chosen, or Nuvio Launcher Icons when it is installed and nothing was chosen. */
+    private fun packIn(saved: android.content.SharedPreferences): String? =
+        IconChoice.pack(saved.getString(KEY_ICON_PACK, null)) { iconPackManager.isIconPackInstalled(it) }
+
+    /** Nuvio Launcher Icons can have been installed or removed: uses it, or stops using it. */
+    private fun checkOwnPack() {
+        val installed = iconPackManager.isIconPackInstalled(IconPackManager.DEFAULT_PACK)
+        _ownPackInstalled.value = installed
+        if (installed) {
+            ownPackDownload.clear()
+            if (useOwnPackNext) setIconPack(IconPackManager.DEFAULT_PACK)
+            useOwnPackNext = false
+        }
+        savedPack.value = packIn(prefs)
+    }
+
+    /** Downloads Nuvio Launcher Icons; [useForAll] also makes it the pack in use when another one was chosen. */
+    fun downloadOwnPack(useForAll: Boolean) {
+        if (useForAll) useOwnPackNext = true
+        ownPackDownload.start()
+    }
+
     private fun readSaved(next: android.content.SharedPreferences) {
         prefs = next
         images.evictAll()
         savedOrder.value = AppOrder.decode(next.getString(KEY_ORDER, null))
         savedLabels.value = AppLabels.decode(next.getString(KEY_LABELS, null))
-        savedPack.value = next.getString(KEY_ICON_PACK, null)?.takeIf { it.isNotBlank() }
+        savedPack.value = packIn(next)
         savedIcons.value = AppLabels.decode(next.getString(KEY_ICONS, null))
         savedHidden.value = AppHidden.decode(next.getString(KEY_HIDDEN, null))
         savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
@@ -244,7 +272,8 @@ class InstalledAppsRepository @Inject constructor(
     /** Uses the icon pack [packageName] for every app; null goes back to each app's own icon. Per-app picks are kept. */
     fun setIconPack(packageName: String?) {
         val clean = packageName?.takeIf { it.isNotBlank() }
-        prefs.edit().putString(KEY_ICON_PACK, clean.orEmpty()).apply() // Empty, not removed: Settings Sync would bring it back
+        // Empty, not removed: it means the apps' own icons, not "nothing chosen yet", and Settings Sync would bring it back.
+        prefs.edit().putString(KEY_ICON_PACK, clean.orEmpty()).apply()
         images.evictAll()
         savedPack.value = clean
     }
@@ -327,6 +356,7 @@ class InstalledAppsRepository @Inject constructor(
                 // An icon pack that was updated or removed must be read again.
                 iconPackManager.invalidateCache(i?.data?.schemeSpecificPart)
                 images.evictAll()
+                checkOwnPack()
                 trySend(Unit)
             }
         }
@@ -338,6 +368,7 @@ class InstalledAppsRepository @Inject constructor(
             addDataScheme("package")
         }
         context.registerReceiver(receiver, filter)
+        checkOwnPack()
         trySend(Unit)
         awaitClose { runCatching { context.unregisterReceiver(receiver) } }
     }.refreshSafely(fallback = emptyList()) { query() }.flowOn(Dispatchers.IO)
@@ -382,7 +413,7 @@ class InstalledAppsRepository @Inject constructor(
         val cacheKey = AppTileImages.key(app, tileShape)
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
-            chosenIcon(app.packageName, app.componentName)?.let { picked ->
+            chosenIcon(app.packageName, app.componentName, if (tileShape.usesIcon) PackPicture.ICON else PackPicture.BANNER)?.let { picked ->
                 val art = if (tileShape.usesIcon) AppTileArt.prepare(picked, tileShape.round) else picked
                 images.put(cacheKey, art)
                 return@withContext art
@@ -407,22 +438,22 @@ class InstalledAppsRepository @Inject constructor(
      * The icon the user chose for [packageName] in Apps: an image picked from a file, an icon picked from a pack, or
      * the icon pack's icon for it. Null for the app's own icon. Call off the main thread.
      */
-    private suspend fun chosenIcon(packageName: String, component: android.content.ComponentName?): Bitmap? {
-        val choice = savedIcons.value[packageName]
-        val pack = savedPack.value
-        IconChoice.fileName(choice)?.let { name ->
+    private suspend fun chosenIcon(packageName: String, component: ComponentName?, picture: PackPicture): Bitmap? {
+        IconChoice.fileName(savedIcons.value[packageName])?.let { name ->
             runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()?.let { return it }
         }
         return runCatching {
-            when {
-                choice == IconChoice.SYSTEM -> null
-                choice != null -> IconChoice.parse(choice)?.let { (packPackage, drawable) ->
-                    iconPackManager.loadSpecificIcon(packPackage, drawable)
-                }
-                pack != null -> iconPackManager.loadIconForApp(packageName, component, pack)
-                else -> null
-            }?.asAndroidBitmap()
+            packDrawable(packageName, component)
+                ?.let { (pack, drawable) -> iconPackManager.loadSpecificIcon(pack, drawable, picture) }?.asAndroidBitmap()
         }.getOrNull()
+    }
+
+    /** The pack and drawable [packageName] gets its icon from; null when it uses its own icon or an image. */
+    private fun packDrawable(packageName: String, component: ComponentName?): Pair<String, String>? {
+        val choice = savedIcons.value[packageName]
+        if (choice != null) return IconChoice.parse(choice)
+        val pack = savedPack.value ?: return null
+        return iconPackManager.drawableForApp(packageName, component, pack)?.let { pack to it }
     }
 
     /** Opens the app. False when it has nothing to open (for example it was just removed). */
@@ -449,7 +480,10 @@ class InstalledAppsRepository @Inject constructor(
         val key = packageName + "|" + IconChoice.key(savedPack.value, savedIcons.value[packageName])
         val icon = menuIcons.get(key) ?: runCatching {
             val component = (pm.getLeanbackLaunchIntentForPackage(packageName) ?: pm.getLaunchIntentForPackage(packageName))?.component
-            MenuIcons.load(context, pm, packageName, chosenIcon(packageName, component))
+            packDrawable(packageName, component)
+                ?.let { (pack, drawable) -> iconPackManager.loadMenuGlyph(pack, drawable) }
+                ?.let { MenuIcons.glyph(it.asAndroidBitmap()) }
+                ?: MenuIcons.load(context, pm, packageName, chosenIcon(packageName, component, PackPicture.ICON))
         }.getOrNull()?.also { menuIcons.put(key, it) }
         MenuApp(packageName, label, icon?.bitmap, icon?.glyph == true)
     }
@@ -485,6 +519,21 @@ object IconChoice {
         if (choice == null || !choice.startsWith(PREFIX)) return null
         val parts = choice.removePrefix(PREFIX).split(':', limit = 2)
         return if (parts.size == 2 && parts[0].isNotBlank() && parts[1].isNotBlank()) parts[0] to parts[1] else null
+    }
+
+    /** The pack in use for a [saved] choice: none saved yet is Nuvio Launcher Icons if it's [installed], empty is no pack. */
+    fun pack(saved: String?, installed: (String) -> Boolean): String? =
+        if (saved == null) IconPackManager.DEFAULT_PACK.takeIf(installed) else saved.takeIf { it.isNotBlank() }
+
+    /**
+     * The drawables of a pack ([every]) to offer first for an app called [label]: its [own] pictures, then those named
+     * after it.
+     */
+    fun firstFor(label: String, own: String?, every: List<String>): List<String> {
+        val square = own?.let { PackPicture.ICON.nameFor(it) }?.takeIf { it in every }
+        val name = label.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+        val named = if (name.length < 3) emptyList() else every.filter { "_${it.lowercase()}_".contains("_${name}_") }
+        return (listOfNotNull(own, square) + named).distinct()
     }
 
     /** Changes whenever the pack or this app's own choice does. */

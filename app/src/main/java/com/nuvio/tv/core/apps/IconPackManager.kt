@@ -34,6 +34,20 @@ data class IconPackData(
 )
 
 /**
+ * Which picture of an app is wanted from a pack. Nuvio Launcher Icons has three for every app: `name` (the banner), `name_icon`
+ * (square) and `name_menu` (one colour, for the side menu). A pack without the extra ones gives its only picture.
+ */
+enum class PackPicture(private val suffix: String) {
+    BANNER(""),
+    ICON("_icon"),
+    MENU("_menu");
+
+    /** The name [drawable] has as this picture. An icon picked by hand can be any of the three. */
+    fun nameFor(drawable: String): String =
+        if (this == BANNER) drawable else drawable.removeSuffix(ICON.suffix).removeSuffix(MENU.suffix) + suffix
+}
+
+/**
  * Manages discovery, parsing, and drawable resolution for standard APK-based Android TV and
  * Projectivy icon packs (structured with assets/appfilter.xml and res/ drawable resources).
  */
@@ -42,6 +56,10 @@ class IconPackManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     companion object {
+        /** Nuvio Launcher Icons, our own pack: a separate app, used for every app unless the user chose something else. */
+        const val DEFAULT_PACK = "com.nuvio.launcher.icons"
+
+        private const val NAME_KEY = "name:"
 
         /** Standard launcher and Android TV / Projectivy icon pack intent filter actions. */
         val ICON_PACK_ACTIONS = listOf(
@@ -155,7 +173,8 @@ class IconPackManager @Inject constructor(
             }
         }
 
-        result.sortedBy { it.name.lowercase() }
+        // Our own pack is the standard one, so it comes first.
+        result.sortedWith(compareBy({ it.packageName != DEFAULT_PACK }, { it.name.lowercase() }))
     }
 
     /**
@@ -182,39 +201,59 @@ class IconPackManager @Inject constructor(
     }
 
     /**
-     * Loads the icon or TV banner for a given app from the selected icon pack APK.
-     * Looks up by exact ComponentInfo key first, followed by package name fallbacks.
+     * Loads [picture] of a given app from the selected icon pack APK. Null when the pack doesn't have the app.
      */
     suspend fun loadIconForApp(
         packageName: String,
         componentName: ComponentName?,
-        iconPackPackage: String
+        iconPackPackage: String,
+        picture: PackPicture = PackPicture.BANNER
     ): ImageBitmap? = withContext(Dispatchers.Default) {
+        drawableForApp(packageName, componentName, iconPackPackage)?.let { loadSpecificIcon(iconPackPackage, it, picture) }
+    }
+
+    /**
+     * The name of an app's drawable in an icon pack: looked up by exact ComponentInfo key first, then by package name,
+     * and last by the app's own name (Nuvio Launcher Icons lists a few apps whose package isn't known by name).
+     */
+    fun drawableForApp(packageName: String, componentName: ComponentName?, iconPackPackage: String): String? {
         val appFilter = getOrLoadAppFilter(iconPackPackage)
-        if (appFilter.isEmpty()) return@withContext null
+        if (appFilter.isEmpty()) return null
 
         val exactKey = componentName?.let { "${it.packageName}/${it.className}" }
         val shortKey = componentName?.let { "${it.packageName}/${it.shortClassName}" }
 
-        val drawableName = (exactKey?.let { appFilter[it] ?: appFilter[it.lowercase()] })
+        return (exactKey?.let { appFilter[it] ?: appFilter[it.lowercase()] })
             ?: (shortKey?.let { appFilter[it] ?: appFilter[it.lowercase()] })
             ?: appFilter[packageName]
             ?: appFilter[packageName.lowercase()]
             ?: appFilter[packageName.substringAfterLast('.')]
             ?: appFilter[packageName.substringAfterLast('.').lowercase()]
-            ?: return@withContext null
-
-        loadDrawableFromPack(iconPackPackage, drawableName)
+            ?: installedName(packageName)?.let { appFilter[NAME_KEY + it.trim().lowercase()] }
     }
 
+    /** The name an installed app (or icon pack) gives itself; null when it isn't installed. */
+    fun installedName(packageName: String): String? = runCatching {
+        val pm = context.packageManager
+        pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
+    }.getOrNull()
+
     /**
-     * Loads a specific named drawable from an icon pack APK.
+     * Loads [picture] of a specific named drawable from an icon pack APK, or the drawable itself when the pack has no
+     * such picture of it.
      */
     suspend fun loadSpecificIcon(
         iconPackPackage: String,
-        drawableName: String
+        drawableName: String,
+        picture: PackPicture = PackPicture.BANNER
     ): ImageBitmap? = withContext(Dispatchers.Default) {
-        loadDrawableFromPack(iconPackPackage, drawableName)
+        listOf(picture.nameFor(drawableName), drawableName).distinct()
+            .firstNotNullOfOrNull { loadDrawableFromPack(iconPackPackage, it) }
+    }
+
+    /** The one-colour side menu picture of [drawableName]; null when the pack has none. */
+    suspend fun loadMenuGlyph(iconPackPackage: String, drawableName: String): ImageBitmap? = withContext(Dispatchers.Default) {
+        loadDrawableFromPack(iconPackPackage, PackPicture.MENU.nameFor(drawableName))
     }
 
     private val packDataCache = ConcurrentHashMap<String, IconPackData>()
@@ -222,14 +261,17 @@ class IconPackManager @Inject constructor(
 
     /**
      * Loads available icons from an icon pack for picker UI lists.
-     * Takes from both full drawable catalogs (drawable.xml) and appfilter mappings.
+     * Takes from both full drawable catalogs (drawable.xml) and appfilter mappings. [app]'s own icons come first.
      */
     suspend fun loadIconsForPack(
         iconPackPackage: String,
+        app: InstalledApp? = null,
         limit: Int = 300
     ): List<IconPackEntry> = withContext(Dispatchers.Default) {
         val packData = getOrLoadPackData(iconPackPackage)
-        val allNames = (packData.allDrawables + packData.mapping.values).distinct().take(limit)
+        val every = (packData.allDrawables + packData.mapping.values).distinct()
+        val own = app?.let { drawableForApp(it.packageName, it.componentName, iconPackPackage) }
+        val allNames = app?.let { IconChoice.firstFor(it.originalLabel, own, every) }.orEmpty().plus(every).distinct().take(limit)
         allNames.mapNotNull { name ->
             val icon = loadDrawableFromPack(iconPackPackage, name) ?: return@mapNotNull null
             IconPackEntry(drawableName = name, icon = icon)
@@ -260,9 +302,11 @@ class IconPackManager @Inject constructor(
     }
 
     private fun getOrLoadPackData(iconPackPackage: String): IconPackData {
-        return packDataCache.getOrPut(iconPackPackage) {
-            parsePackData(iconPackPackage)
-        }
+        packDataCache[iconPackPackage]?.let { return it }
+        val data = parsePackData(iconPackPackage)
+        // Nothing found is not remembered: the pack may be installed later.
+        if (data.allDrawables.isNotEmpty()) packDataCache[iconPackPackage] = data
+        return data
     }
 
     private fun getOrLoadAppFilter(iconPackPackage: String): Map<String, String> {
@@ -367,6 +411,11 @@ class IconPackManager @Inject constructor(
                             mapping[cleanPkg] = drawable
                             mapping[cleanPkg.lowercase()] = drawable
                         }
+                    }
+
+                    if (component.isNullOrBlank() && pkgAttr.isNullOrBlank()) {
+                        parser.getAttributeValue(null, "name")?.trim()?.takeIf { it.isNotEmpty() }
+                            ?.let { mapping[NAME_KEY + it.lowercase()] = drawable }
                     }
                 }
             }

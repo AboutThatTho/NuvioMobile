@@ -153,6 +153,39 @@ class IconPackManagerTest {
     }
 
     @Test
+    fun `an app the pack only knows by name is matched on its own name`() {
+        val xml = """<resources><item name="Some TV" drawable="some_tv" /><item package="com.app" drawable="app" /></resources>"""
+        val packContext = mockk<Context>(relaxed = true)
+        val assetManager = mockk<AssetManager>(relaxed = true)
+        every { context.createPackageContext("com.test.iconpack", Context.CONTEXT_IGNORE_SECURITY) } returns packContext
+        every { packContext.assets } returns assetManager
+        every { assetManager.open("appfilter.xml") } answers { ByteArrayInputStream(xml.toByteArray()) }
+        val names = mapOf("tv.some" to "Some TV", "tv.other" to "Some TV Plus", "com.app" to "Some TV")
+        names.forEach { (pkg, label) ->
+            val info = android.content.pm.ApplicationInfo().apply { packageName = pkg }
+            every { packageManager.getApplicationInfo(pkg, 0) } returns info
+            every { packageManager.getApplicationLabel(info) } returns label
+        }
+
+        assertEquals("some_tv", iconPackManager.drawableForApp("tv.some", null, "com.test.iconpack"))
+        assertNull(iconPackManager.drawableForApp("tv.other", null, "com.test.iconpack"))
+        assertEquals("the package goes first", "app", iconPackManager.drawableForApp("com.app", null, "com.test.iconpack"))
+    }
+
+    @Test
+    fun `each place gets its own picture and other packs keep their only one`() = runBlocking {
+        val spyManager = io.mockk.spyk(iconPackManager)
+        val pictures = listOf("netflix", "netflix_icon", "other").associateWith { mockk<androidx.compose.ui.graphics.ImageBitmap>() }
+        every { spyManager.loadDrawableFromPack("p", any()) } answers { pictures[secondArg()] }
+
+        assertEquals(pictures["netflix"], spyManager.loadSpecificIcon("p", "netflix"))
+        assertEquals(pictures["netflix_icon"], spyManager.loadSpecificIcon("p", "netflix", PackPicture.ICON))
+        assertEquals(pictures["other"], spyManager.loadSpecificIcon("p", "other", PackPicture.ICON))
+        assertNull(spyManager.loadMenuGlyph("p", "other"))
+        assertEquals("netflix_menu", PackPicture.MENU.nameFor("netflix_icon"))
+    }
+
+    @Test
     fun `loadDrawableFromPack returns null when resource is missing`() {
         val res = mockk<Resources>(relaxed = true)
         every { packageManager.getResourcesForApplication("com.test.iconpack") } returns res

@@ -44,6 +44,8 @@
 <string name="app_menu_icon_custom">Custom Image</string>
 <string name="app_menu_icon_custom_failed">That file could not be used as an icon. Pick a PNG, JPG or WebP image.</string>
     
+<string name="own_icon_pack_name" translatable="false">Nuvio Launcher Icons</string>
+    
 <string name="app_menu_no_icon_packs">No icon packs installed on this device.</string>
     
 <string name="app_move_hint">Use the D-pad to move it, then press OK to drop it</string>

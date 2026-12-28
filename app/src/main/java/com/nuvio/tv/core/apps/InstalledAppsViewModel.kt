@@ -14,7 +14,8 @@ import javax.inject.Inject
 @HiltViewModel
 class InstalledAppsViewModel @Inject constructor(
     private val repository: InstalledAppsRepository,
-    private val iconPackManager: IconPackManager
+    private val iconPackManager: IconPackManager,
+    private val ownPackDownload: OwnPackDownload
 ) : ViewModel() {
     // Eagerly: the Home row moves apps through this list too, but only collects [homeApps]. With WhileSubscribed this was
     // still empty on Home, so Move there did nothing at all (the row looked frozen).
@@ -54,8 +55,11 @@ class InstalledAppsViewModel @Inject constructor(
     /** What the "Change icon" dialog needs for [app]. */
     fun iconChooser(app: InstalledApp) = AppIconChooser(
         currentChoice = repository.appIconChoice(app),
+        ownPackInstalled = repository.ownPackInstalled,
+        ownPackDownload = ownPackDownload.status.takeIf { ownPackDownload.available },
+        downloadOwnPack = { repository.downloadOwnPack(useForAll = false) },
         loadPacks = { iconPackManager.getInstalledIconPacks() },
-        loadIcons = { iconPackManager.loadIconsForPack(it) },
+        loadIcons = { iconPackManager.loadIconsForPack(it, app) },
         choose = { repository.setAppIcon(app, it) },
         chooseImage = { repository.setCustomIcon(app, it) },
         setGlobalPack = { repository.setIconPack(it) }
@@ -66,7 +70,12 @@ class InstalledAppsViewModel @Inject constructor(
 class AppIconChooser(
     /** This app's own choice ([IconChoice]), or null when it follows the icon pack. */
     val currentChoice: String?,
+    /** Nuvio Launcher Icons is offered first: its icons when installed, else its download (null where that can't be done). */
+    val ownPackInstalled: StateFlow<Boolean>,
+    val ownPackDownload: StateFlow<OwnPackDownload.Status>?,
+    val downloadOwnPack: () -> Unit,
     val loadPacks: suspend () -> List<IconPackInfo>,
+    /** A pack's icons, this app's own first. */
     val loadIcons: suspend (packPackage: String) -> List<IconPackEntry>,
     /** An [IconChoice] for this app, or null to follow the icon pack again. */
     val choose: (String?) -> Unit,
