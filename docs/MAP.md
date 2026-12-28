@@ -874,6 +874,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), audioOutputPickerIntent(), activeAudioOutputName()
 - `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
+- `HomeRowsShown.kt`: ReportRowsShown()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer(), HomeSidePanel()
 - `HomeShortRows.kt`: HomeShortRows
 - `HomeSize.kt`: HomeSize, HomeSizeScope()
@@ -1478,6 +1479,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
 - `MuiTidyCardsTest.kt`: MuiTidyCardsTest
+- `OnDemandFingerScrollTest.kt`: OnDemandFingerScrollTest
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
 - `OnDemandVisibilityTest.kt`: OnDemandVisibilityTest
 - `VodTitleKeysTest.kt`: VodTitleKeysTest
