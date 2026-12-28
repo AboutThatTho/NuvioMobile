@@ -2195,24 +2195,13 @@
     <string name="ambient_slide_duration">Durasi Setiap Latar Belakang</string>
     <string name="ambient_slide_duration_subtitle">Lama setiap latar belakang tampil sebelum memudar</string>
     <string name="ambient_slide_seconds">"%1$d dtk"</string>
+    <string name="ambient_artwork_from">Gambar Diambil dari</string>
+    <string name="ambient_artwork_from_subtitle">Asal gambar film dan acara TV. Anda dapat memilih lebih dari satu.</string>
     <string name="ambient_include_catalogs">Gambar Katalog</string>
-    <string name="ambient_include_catalogs_subtitle">Sertakan gambar dari katalog terpilih bersama sumber lain</string>
     <string name="ambient_continue_watching">Gambar Lanjutkan Menonton</string>
-    <string name="ambient_continue_watching_subtitle">Tampilkan latar belakang dari tontonan Anda saat ini dan episode berikutnya yang tersedia</string>
     <string name="ambient_watchlist">Gambar Daftar Tonton</string>
-    <string name="ambient_watchlist_subtitle">Tampilkan latar belakang dari daftar tonton lokal atau pelacak yang terhubung</string>
     <string name="ambient_tmdb_movies">Film Populer TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Sertakan film populer yang telah dirilis dari TMDB</string>
     <string name="ambient_tmdb_tv">Acara TV Populer TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Sertakan acara TV populer yang telah ditayangkan dari TMDB</string>
-    <string name="ambient_trending_period">Periode Tren TMDB</string>
-    <string name="ambient_trending_period_subtitle">Pilih rentang waktu tren judul</string>
-    <string name="ambient_trending_day">Hari ini</string>
-    <string name="ambient_trending_week">Minggu Ini</string>
-    <string name="ambient_source_off">"Mati"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="other">Hingga %d judul</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">Ikon &amp; Banner Aplikasi</string>
     <string name="appearance_app_icon_and_banner_subtitle">Ubah ikon dan banner aplikasi</string>
     <string name="appearance_app_icon_picker_title">Pilih Ikon &amp; Banner Aplikasi</string>

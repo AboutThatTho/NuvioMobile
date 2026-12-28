@@ -6,7 +6,7 @@ data class AmbientModeSettings(
     val catalogKeys: List<String> = emptyList(),
     /** Keep the screensaver allowed while music plays in the background. Off by default. */
     val showDuringMusic: Boolean = false,
-    val artwork: AmbientArtworkSources = AmbientArtworkSources(),
+    val artworkFrom: Set<AmbientArtworkSource> = AmbientArtworkSource.DEFAULT,
     val slideHoldSeconds: Int = DEFAULT_SLIDE_HOLD_SECONDS,
     /** Opt in to normal system screen timeout and standby instead of holding the display awake. */
     val allowTvSleep: Boolean = false,
@@ -24,29 +24,17 @@ data class AmbientModeSettings(
     }
 }
 
-/** Counts are opt-in; zero disables a source. Existing profiles retain their catalog slideshow. */
-data class AmbientArtworkSources(
-    val includeCatalogs: Boolean = true,
-    val continueWatchingCount: Int = 0,
-    val watchlistCount: Int = 0,
-    val trendingMovieCount: Int = 0,
-    val trendingTvCount: Int = 0,
-    val trendingPeriod: AmbientTrendingPeriod = AmbientTrendingPeriod.WEEK
-) {
-    val hasPersonalSources: Boolean
-        get() = continueWatchingCount > 0 || watchlistCount > 0
+/** Where Ambient Mode's movie and TV artwork comes from. The names are saved: don't rename them. */
+enum class AmbientArtworkSource {
+    CATALOGS, CONTINUE_WATCHING, WATCHLIST, TRENDING_MOVIES, TRENDING_SHOWS;
 
     companion object {
-        val COUNT_OPTIONS = listOf(0, 3, 5, 10)
-        fun validCount(count: Int?): Int = count?.takeIf { it in COUNT_OPTIONS } ?: 0
-    }
-}
+        val DEFAULT = setOf(CATALOGS)
 
-enum class AmbientTrendingPeriod(val apiValue: String) {
-    DAY("day"), WEEK("week");
+        /** The saved names, or the catalogs when nothing (known) is chosen: the slideshow always has a source. */
+        fun decode(saved: String?): Set<AmbientArtworkSource> =
+            saved.orEmpty().split(',').mapNotNull { name -> entries.firstOrNull { it.name == name } }.toSet().ifEmpty { DEFAULT }
 
-    companion object {
-        fun fromApi(value: String?): AmbientTrendingPeriod =
-            entries.firstOrNull { it.apiValue == value } ?: WEEK
+        fun encode(sources: Iterable<AmbientArtworkSource>): String = sources.joinToString(",") { it.name }
     }
 }

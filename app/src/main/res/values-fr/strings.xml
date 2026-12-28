@@ -385,25 +385,13 @@
     <string name="ambient_slide_duration">Durée de chaque arrière-plan</string>
     <string name="ambient_slide_duration_subtitle">Durée d’affichage de chaque arrière-plan avant le fondu</string>
     <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Origine des visuels</string>
+    <string name="ambient_artwork_from_subtitle">D’où viennent les visuels de films et de séries. Vous pouvez en choisir plusieurs.</string>
     <string name="ambient_include_catalogs">Visuels des catalogues</string>
-    <string name="ambient_include_catalogs_subtitle">Inclure les visuels des catalogues sélectionnés avec les autres sources</string>
     <string name="ambient_continue_watching">Visuels de Continuer à regarder</string>
-    <string name="ambient_continue_watching_subtitle">Afficher les arrière-plans de vos titres en cours et des prochains épisodes disponibles</string>
     <string name="ambient_watchlist">Visuels de la liste de suivi</string>
-    <string name="ambient_watchlist_subtitle">Afficher les arrière-plans de votre liste de suivi locale ou de votre service de suivi connecté</string>
     <string name="ambient_tmdb_movies">Films tendance TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Inclure les films populaires déjà sortis sur TMDB</string>
     <string name="ambient_tmdb_tv">Séries tendance TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Inclure les séries populaires déjà diffusées sur TMDB</string>
-    <string name="ambient_trending_period">Période des tendances TMDB</string>
-    <string name="ambient_trending_period_subtitle">Choisir la période de popularité des titres</string>
-    <string name="ambient_trending_day">Aujourd’hui</string>
-    <string name="ambient_trending_week">Cette semaine</string>
-    <string name="ambient_source_off">"Désactivé"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Jusqu’à %d titre</item>
-        <item quantity="other">Jusqu’à %d titres</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">Icône et bannière de l’application</string>
     <string name="appearance_app_icon_and_banner_subtitle">Modifier l’icône et la bannière de l’application.</string>
     <string name="appearance_app_icon_picker_title">Choisir l’icône et la bannière de l’application</string>

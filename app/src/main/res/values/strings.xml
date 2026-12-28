@@ -390,25 +390,13 @@
     <string name="ambient_slide_duration">Show Each Background</string>
     <string name="ambient_slide_duration_subtitle">How long each background stays on screen before fading out</string>
     <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Artwork From</string>
+    <string name="ambient_artwork_from_subtitle">Where the movie and TV pictures come from. You can pick more than one.</string>
     <string name="ambient_include_catalogs">Catalog Artwork</string>
-    <string name="ambient_include_catalogs_subtitle">Include artwork from the selected catalogs alongside other sources</string>
     <string name="ambient_continue_watching">Continue Watching Artwork</string>
-    <string name="ambient_continue_watching_subtitle">Show backgrounds from your current viewing and available next episodes</string>
     <string name="ambient_watchlist">Watchlist Artwork</string>
-    <string name="ambient_watchlist_subtitle">Show backgrounds from your local or connected tracker watchlist</string>
     <string name="ambient_tmdb_movies">TMDB Trending Movies</string>
-    <string name="ambient_tmdb_movies_subtitle">Include popular released movies from TMDB</string>
     <string name="ambient_tmdb_tv">TMDB Trending TV Shows</string>
-    <string name="ambient_tmdb_tv_subtitle">Include popular aired TV shows from TMDB</string>
-    <string name="ambient_trending_period">TMDB Trending Period</string>
-    <string name="ambient_trending_period_subtitle">Choose how recently titles have been trending</string>
-    <string name="ambient_trending_day">Today</string>
-    <string name="ambient_trending_week">This Week</string>
-    <string name="ambient_source_off">Off</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Up to %d title</item>
-        <item quantity="other">Up to %d titles</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">App Icon &amp; Banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Change app icon and banner</string>
     <string name="appearance_app_icon_picker_title">Choose App Icon &amp; Banner</string>

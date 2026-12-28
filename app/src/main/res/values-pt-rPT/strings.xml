@@ -368,25 +368,13 @@
     <string name="ambient_slide_duration">Duração de cada imagem</string>
     <string name="ambient_slide_duration_subtitle">Tempo de apresentação de cada imagem de fundo antes de desaparecer gradualmente</string>
     <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Origem das imagens</string>
+    <string name="ambient_artwork_from_subtitle">De onde vêm as imagens de filmes e séries. Pode escolher mais do que uma.</string>
     <string name="ambient_include_catalogs">Imagens dos catálogos</string>
-    <string name="ambient_include_catalogs_subtitle">Inclui imagens dos catálogos selecionados juntamente com outras fontes</string>
     <string name="ambient_continue_watching">Imagens de Continuar a ver</string>
-    <string name="ambient_continue_watching_subtitle">Mostra imagens de fundo dos títulos em curso e dos próximos episódios disponíveis</string>
     <string name="ambient_watchlist">Imagens da lista de interesses</string>
-    <string name="ambient_watchlist_subtitle">Mostra imagens de fundo da lista de interesses local ou do serviço de acompanhamento associado</string>
     <string name="ambient_tmdb_movies">Filmes em destaque no TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Inclui filmes populares já estreados do TMDB</string>
     <string name="ambient_tmdb_tv">Séries em destaque no TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Inclui séries populares já emitidas do TMDB</string>
-    <string name="ambient_trending_period">Período de tendências do TMDB</string>
-    <string name="ambient_trending_period_subtitle">Escolhe o período em que os títulos têm estado em destaque</string>
-    <string name="ambient_trending_day">Hoje</string>
-    <string name="ambient_trending_week">Esta semana</string>
-    <string name="ambient_source_off">"Desativado"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Até %d título</item>
-        <item quantity="other">Até %d títulos</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">Ícone e faixa da aplicação</string>
     <string name="appearance_app_icon_and_banner_subtitle">Alterar ícone e faixa da aplicação</string>
     <string name="appearance_app_icon_picker_title">Escolher ícone e faixa da aplicação</string>

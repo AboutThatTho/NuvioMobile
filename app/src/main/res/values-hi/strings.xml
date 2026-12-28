@@ -1039,25 +1039,13 @@
     <string name="ambient_slide_duration">हर बैकग्राउंड दिखाने की अवधि</string>
     <string name="ambient_slide_duration_subtitle">धीरे-धीरे गायब होने से पहले हर बैकग्राउंड कितनी देर स्क्रीन पर रहेगा</string>
     <string name="ambient_slide_seconds">"%1$d से"</string>
+    <string name="ambient_artwork_from">तस्वीरों के स्रोत</string>
+    <string name="ambient_artwork_from_subtitle">फ़िल्मों और टीवी शो की तस्वीरें कहाँ से आएँ। आप एक से ज़्यादा चुन सकते हैं।</string>
     <string name="ambient_include_catalogs">कैटलॉग की तस्वीरें</string>
-    <string name="ambient_include_catalogs_subtitle">दूसरे स्रोतों के साथ चुने हुए कैटलॉग की तस्वीरें शामिल करें</string>
     <string name="ambient_continue_watching">देखना जारी रखें की तस्वीरें</string>
-    <string name="ambient_continue_watching_subtitle">अभी देखी जा रही सामग्री और उपलब्ध अगले एपिसोड के बैकग्राउंड दिखाएं</string>
     <string name="ambient_watchlist">वॉचलिस्ट की तस्वीरें</string>
-    <string name="ambient_watchlist_subtitle">स्थानीय या कनेक्ट किए गए ट्रैकर की वॉचलिस्ट के बैकग्राउंड दिखाएं</string>
     <string name="ambient_tmdb_movies">TMDB की ट्रेंडिंग फ़िल्में</string>
-    <string name="ambient_tmdb_movies_subtitle">TMDB की लोकप्रिय रिलीज़ हो चुकी फ़िल्में शामिल करें</string>
     <string name="ambient_tmdb_tv">TMDB के ट्रेंडिंग टीवी शो</string>
-    <string name="ambient_tmdb_tv_subtitle">TMDB के लोकप्रिय प्रसारित टीवी शो शामिल करें</string>
-    <string name="ambient_trending_period">TMDB ट्रेंडिंग अवधि</string>
-    <string name="ambient_trending_period_subtitle">चुनें कि कितने हालिया समय के लोकप्रिय शीर्षक दिखाने हैं</string>
-    <string name="ambient_trending_day">आज</string>
-    <string name="ambient_trending_week">इस सप्ताह</string>
-    <string name="ambient_source_off">"ऑफ"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">अधिकतम %d शीर्षक</item>
-        <item quantity="other">अधिकतम %d शीर्षक</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">"ऐप आइकन और बैनर"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"ऐप आइकन और बैनर बदलें"</string>
     <string name="appearance_app_icon_picker_title">"ऐप आइकन और बैनर चुनें"</string>

@@ -2770,25 +2770,13 @@
     <string name="ambient_slide_duration">প্রতিটি ব্যাকগ্রাউন্ড দেখান</string>
     <string name="ambient_slide_duration_subtitle">মিলিয়ে যাওয়ার আগে প্রতিটি ব্যাকগ্রাউন্ড কতক্ষণ স্ক্রিনে থাকবে</string>
     <string name="ambient_slide_seconds">"%1$d সে"</string>
+    <string name="ambient_artwork_from">ছবির উৎস</string>
+    <string name="ambient_artwork_from_subtitle">সিনেমা ও টিভি শোর ছবি কোথা থেকে আসবে। একাধিক বেছে নিতে পারেন।</string>
     <string name="ambient_include_catalogs">ক্যাটালগের ছবি</string>
-    <string name="ambient_include_catalogs_subtitle">অন্যান্য উৎসের পাশাপাশি নির্বাচিত ক্যাটালগের ছবি অন্তর্ভুক্ত করুন</string>
     <string name="ambient_continue_watching">দেখা চালিয়ে যাওয়ার ছবি</string>
-    <string name="ambient_continue_watching_subtitle">বর্তমানে দেখা বিষয়বস্তু ও উপলভ্য পরবর্তী পর্বের ব্যাকগ্রাউন্ড দেখান</string>
     <string name="ambient_watchlist">ওয়াচলিস্টের ছবি</string>
-    <string name="ambient_watchlist_subtitle">স্থানীয় বা সংযুক্ত ট্র্যাকারের ওয়াচলিস্টের ব্যাকগ্রাউন্ড দেখান</string>
     <string name="ambient_tmdb_movies">TMDB-এর ট্রেন্ডিং সিনেমা</string>
-    <string name="ambient_tmdb_movies_subtitle">TMDB-এর জনপ্রিয় মুক্তিপ্রাপ্ত সিনেমা অন্তর্ভুক্ত করুন</string>
     <string name="ambient_tmdb_tv">TMDB-এর ট্রেন্ডিং টিভি শো</string>
-    <string name="ambient_tmdb_tv_subtitle">TMDB-এর জনপ্রিয় সম্প্রচারিত টিভি শো অন্তর্ভুক্ত করুন</string>
-    <string name="ambient_trending_period">TMDB ট্রেন্ডিং সময়কাল</string>
-    <string name="ambient_trending_period_subtitle">কত সাম্প্রতিক সময়ের জনপ্রিয় বিষয়বস্তু দেখাবেন তা বেছে নিন</string>
-    <string name="ambient_trending_day">আজ</string>
-    <string name="ambient_trending_week">এই সপ্তাহ</string>
-    <string name="ambient_source_off">"বন্ধ"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">সর্বোচ্চ %dটি শিরোনাম</item>
-        <item quantity="other">সর্বোচ্চ %dটি শিরোনাম</item>
-    </plurals>
     <string name="about_update_auto_install_title">স্বয়ংক্রিয়ভাবে আপডেট ইনস্টল করুন</string>
     <string name="about_update_auto_install_subtitle">ব্যাকগ্রাউন্ডে নতুন সংস্করণ ডাউনলোড করুন এবং ডিভাইসটি নিষ্ক্রিয় থাকলে ইনস্টল করুন</string>
     <string name="about_update_auto_install_notice_title">স্বয়ংক্রিয় আপডেটের পর নোটিফিকেশন দিন</string>

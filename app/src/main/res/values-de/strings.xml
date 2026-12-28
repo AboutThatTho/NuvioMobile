@@ -2137,25 +2137,13 @@
     <string name="ambient_slide_duration">Anzeigedauer pro Hintergrundbild</string>
     <string name="ambient_slide_duration_subtitle">Wie lange jedes Hintergrundbild vor dem Ausblenden angezeigt wird</string>
     <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Bilder aus</string>
+    <string name="ambient_artwork_from_subtitle">Woher die Film- und Serienbilder kommen. Du kannst mehrere auswählen.</string>
     <string name="ambient_include_catalogs">Katalogbilder</string>
-    <string name="ambient_include_catalogs_subtitle">Bilder aus den ausgewählten Katalogen zusammen mit anderen Quellen anzeigen</string>
     <string name="ambient_continue_watching">Bilder aus Weiter ansehen</string>
-    <string name="ambient_continue_watching_subtitle">Hintergrundbilder zu aktuellen Titeln und verfügbaren nächsten Folgen anzeigen</string>
     <string name="ambient_watchlist">Watchlist-Bilder</string>
-    <string name="ambient_watchlist_subtitle">Hintergrundbilder aus der lokalen Watchlist oder dem verbundenen Tracker anzeigen</string>
     <string name="ambient_tmdb_movies">Beliebte Filme auf TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Beliebte bereits veröffentlichte Filme von TMDB anzeigen</string>
     <string name="ambient_tmdb_tv">Beliebte Serien auf TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Beliebte bereits ausgestrahlte Serien von TMDB anzeigen</string>
-    <string name="ambient_trending_period">TMDB-Trendzeitraum</string>
-    <string name="ambient_trending_period_subtitle">Zeitraum wählen, in dem Titel im Trend liegen</string>
-    <string name="ambient_trending_day">Heute</string>
-    <string name="ambient_trending_week">Diese Woche</string>
-    <string name="ambient_source_off">"Aus"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Bis zu %d Titel</item>
-        <item quantity="other">Bis zu %d Titel</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">"App-Symbol &amp; Banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"App-Symbol und Banner ändern"</string>
     <string name="appearance_app_icon_picker_title">"Symbol &amp; Banner wählen"</string>

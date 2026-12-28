@@ -1169,25 +1169,13 @@
     <string name="ambient_slide_duration">Varighet per bakgrunn</string>
     <string name="ambient_slide_duration_subtitle">Hvor lenge hver bakgrunn vises før den tones ut</string>
     <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Kilder til bilder</string>
+    <string name="ambient_artwork_from_subtitle">Hvor bildene fra filmer og serier kommer fra. Du kan velge flere.</string>
     <string name="ambient_include_catalogs">Katalogbilder</string>
-    <string name="ambient_include_catalogs_subtitle">Inkluder bilder fra valgte kataloger sammen med andre kilder</string>
     <string name="ambient_continue_watching">Bilder fra Fortsett å se</string>
-    <string name="ambient_continue_watching_subtitle">Vis bakgrunner fra påbegynte titler og tilgjengelige neste episoder</string>
     <string name="ambient_watchlist">Bilder fra Se senere</string>
-    <string name="ambient_watchlist_subtitle">Vis bakgrunner fra den lokale Se senere-listen eller tilknyttet sporingstjeneste</string>
     <string name="ambient_tmdb_movies">Populære filmer på TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Inkluder populære filmer fra TMDB som har blitt utgitt</string>
     <string name="ambient_tmdb_tv">Populære serier på TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Inkluder populære serier fra TMDB som har blitt sendt</string>
-    <string name="ambient_trending_period">Trendperiode for TMDB</string>
-    <string name="ambient_trending_period_subtitle">Velg perioden titlene har vært populære</string>
-    <string name="ambient_trending_day">I dag</string>
-    <string name="ambient_trending_week">Denne uken</string>
-    <string name="ambient_source_off">"Av"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Opptil %d tittel</item>
-        <item quantity="other">Opptil %d titler</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">"Appikon og banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Endre appikon og banner"</string>
     <string name="appearance_app_icon_picker_title">"Velg appikon og banner"</string>

@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AmbientModeDataStore
-import com.nuvio.tv.domain.model.AmbientArtworkSources
+import com.nuvio.tv.domain.model.AmbientArtworkSource
 import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -32,16 +32,16 @@ data class AmbientProfileSlides(val profileId: Int?, val items: List<AmbientSlid
 private data class ArtworkKey(
     val profileId: Int,
     val catalogKeys: List<String>,
-    val sources: AmbientArtworkSources,
+    val sources: Set<AmbientArtworkSource>,
     val usePhotos: Boolean,
     val photoAlbumId: String?
 ) {
     val hasPersonalSources: Boolean
-        get() = !usePhotos && sources.hasPersonalSources
+        get() = !usePhotos && (AmbientArtworkSource.CONTINUE_WATCHING in sources || AmbientArtworkSource.WATCHLIST in sources)
 }
 
 private fun AmbientModeSettings.artworkKey(profileId: Int) =
-    ArtworkKey(profileId, catalogKeys, artwork, usePhotos, photoAlbumId)
+    ArtworkKey(profileId, catalogKeys, artworkFrom, usePhotos, photoAlbumId)
 
 @HiltViewModel
 class AmbientModeViewModel @Inject constructor(
@@ -98,7 +98,7 @@ class AmbientModeViewModel @Inject constructor(
         val stale = SystemClock.elapsedRealtime() - loadedAt > REFRESH_INTERVAL_MS
         // USB drives can come or go; reread photos each time, as in dev.
         if (key != loadedKey || stale || _slides.value.items.isEmpty() || key.hasPersonalSources || key.usePhotos) {
-            val homeItems = if (!key.usePhotos && key.sources.continueWatchingCount > 0) homeContinueWatching() else null
+            val homeItems = if (!key.usePhotos && AmbientArtworkSource.CONTINUE_WATCHING in key.sources) homeContinueWatching() else null
             refresh(key, current, homeItems, force = key.hasPersonalSources || key.usePhotos)
         } else {
             _slides.value = _slides.value.copy(items = _slides.value.items.shuffled())

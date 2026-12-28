@@ -397,24 +397,13 @@
     <string name="ambient_slide_duration">各背景の表示時間</string>
     <string name="ambient_slide_duration_subtitle">フェードアウトするまで各背景を表示する時間</string>
     <string name="ambient_slide_seconds">"%1$d秒"</string>
+    <string name="ambient_artwork_from">作品画像の取得元</string>
+    <string name="ambient_artwork_from_subtitle">映画・テレビ番組の画像の取得元です。複数選べます。</string>
     <string name="ambient_include_catalogs">カタログの画像</string>
-    <string name="ambient_include_catalogs_subtitle">選択したカタログの画像を他のソースと一緒に表示します</string>
     <string name="ambient_continue_watching">視聴を続ける作品の画像</string>
-    <string name="ambient_continue_watching_subtitle">視聴中の作品や視聴可能な次のエピソードの背景を表示します</string>
     <string name="ambient_watchlist">ウォッチリストの画像</string>
-    <string name="ambient_watchlist_subtitle">ローカルまたは連携した視聴管理サービスのウォッチリストから背景を表示します</string>
     <string name="ambient_tmdb_movies">TMDBのトレンド映画</string>
-    <string name="ambient_tmdb_movies_subtitle">TMDBの公開済みの人気映画を含めます</string>
     <string name="ambient_tmdb_tv">TMDBのトレンド番組</string>
-    <string name="ambient_tmdb_tv_subtitle">TMDBの放送済みの人気テレビ番組を含めます</string>
-    <string name="ambient_trending_period">TMDBのトレンド期間</string>
-    <string name="ambient_trending_period_subtitle">作品の人気を集計する期間を選択します</string>
-    <string name="ambient_trending_day">今日</string>
-    <string name="ambient_trending_week">今週</string>
-    <string name="ambient_source_off">"オフ"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="other">最大%d作品</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">アプリアイコンとバナー</string>
     <string name="appearance_app_icon_and_banner_subtitle">アプリアイコンとバナーを変更</string>
     <string name="appearance_app_icon_picker_title">アプリアイコンとバナーを選択</string>

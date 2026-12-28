@@ -2768,25 +2768,13 @@
     <string name="ambient_slide_duration">Durata di ogni sfondo</string>
     <string name="ambient_slide_duration_subtitle">Per quanto tempo viene mostrato ogni sfondo prima della dissolvenza</string>
     <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Origine delle immagini</string>
+    <string name="ambient_artwork_from_subtitle">Da dove provengono le immagini di film e serie TV. Puoi sceglierne più di una.</string>
     <string name="ambient_include_catalogs">Immagini dei cataloghi</string>
-    <string name="ambient_include_catalogs_subtitle">Includi le immagini dei cataloghi selezionati insieme alle altre fonti</string>
     <string name="ambient_continue_watching">Immagini di Continua a guardare</string>
-    <string name="ambient_continue_watching_subtitle">Mostra gli sfondi dei titoli in visione e dei prossimi episodi disponibili</string>
     <string name="ambient_watchlist">Immagini della lista da guardare</string>
-    <string name="ambient_watchlist_subtitle">Mostra gli sfondi della lista da guardare locale o del servizio di tracciamento collegato</string>
     <string name="ambient_tmdb_movies">Film di tendenza TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Includi i film popolari già usciti da TMDB</string>
     <string name="ambient_tmdb_tv">Serie TV di tendenza TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Includi le serie TV popolari già trasmesse da TMDB</string>
-    <string name="ambient_trending_period">Periodo di tendenza TMDB</string>
-    <string name="ambient_trending_period_subtitle">Scegli il periodo in cui i titoli sono di tendenza</string>
-    <string name="ambient_trending_day">Oggi</string>
-    <string name="ambient_trending_week">Questa settimana</string>
-    <string name="ambient_source_off">"Off"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Fino a %d titolo</item>
-        <item quantity="other">Fino a %d titoli</item>
-    </plurals>
     <string name="licenses_attributions_section_ui">LIBRERIE DELL\'INTERFACCIA</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Usato per gli effetti di sfocatura dello sfondo. Creato da Chris Banes. Distribuito con licenza Apache 2.0.</string>

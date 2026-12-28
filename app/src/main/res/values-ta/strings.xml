@@ -2100,25 +2100,13 @@
     <string name="ambient_slide_duration">ஒவ்வொரு பின்னணியின் காட்சி நேரம்</string>
     <string name="ambient_slide_duration_subtitle">மறைவதற்கு முன் ஒவ்வொரு பின்னணியும் திரையில் இருக்கும் நேரம்</string>
     <string name="ambient_slide_seconds">"%1$d வி"</string>
+    <string name="ambient_artwork_from">படங்கள் எங்கிருந்து</string>
+    <string name="ambient_artwork_from_subtitle">திரைப்பட மற்றும் தொலைக்காட்சிப் படங்கள் எங்கிருந்து வருகின்றன. ஒன்றுக்கு மேற்பட்டவற்றைத் தேர்ந்தெடுக்கலாம்.</string>
     <string name="ambient_include_catalogs">பட்டியல்களின் படங்கள்</string>
-    <string name="ambient_include_catalogs_subtitle">பிற மூலங்களுடன் தேர்ந்தெடுத்த பட்டியல்களின் படங்களையும் சேர்க்கவும்</string>
     <string name="ambient_continue_watching">தொடர்ந்து பார்க்கும் படங்கள்</string>
-    <string name="ambient_continue_watching_subtitle">தற்போது பார்க்கும் உள்ளடக்கம் மற்றும் கிடைக்கும் அடுத்த அத்தியாயங்களின் பின்னணிகளைக் காட்டவும்</string>
     <string name="ambient_watchlist">பார்க்க வேண்டிய பட்டியலின் படங்கள்</string>
-    <string name="ambient_watchlist_subtitle">உள்ளூர் அல்லது இணைக்கப்பட்ட கண்காணிப்புச் சேவையின் பார்க்க வேண்டிய பட்டியலிலிருந்து பின்னணிகளைக் காட்டவும்</string>
     <string name="ambient_tmdb_movies">TMDB பிரபலமான திரைப்படங்கள்</string>
-    <string name="ambient_tmdb_movies_subtitle">TMDB இல் வெளியான பிரபலமான திரைப்படங்களைச் சேர்க்கவும்</string>
     <string name="ambient_tmdb_tv">TMDB பிரபலமான தொலைக்காட்சி நிகழ்ச்சிகள்</string>
-    <string name="ambient_tmdb_tv_subtitle">TMDB இல் ஒளிபரப்பான பிரபலமான தொலைக்காட்சி நிகழ்ச்சிகளைச் சேர்க்கவும்</string>
-    <string name="ambient_trending_period">TMDB பிரபலமான காலவரம்பு</string>
-    <string name="ambient_trending_period_subtitle">உள்ளடக்கம் பிரபலமாக இருந்த காலவரம்பைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="ambient_trending_day">இன்று</string>
-    <string name="ambient_trending_week">இந்த வாரம்</string>
-    <string name="ambient_source_off">"அணை"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">அதிகபட்சம் %d தலைப்பு</item>
-        <item quantity="other">அதிகபட்சம் %d தலைப்புகள்</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">"செயலி ஐகான் &amp; பேனர்"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"செயலி ஐகானையும் பேனரையும் மாற்று"</string>
     <string name="appearance_app_icon_picker_title">"செயலி ஐகான் &amp; பேனரைத் தேர்ந்தெடு"</string>

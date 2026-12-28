@@ -2458,25 +2458,13 @@
     <string name="ambient_slide_duration">Varaktighet per bakgrund</string>
     <string name="ambient_slide_duration_subtitle">Hur länge varje bakgrund visas innan den tonas ut</string>
     <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Bildkällor</string>
+    <string name="ambient_artwork_from_subtitle">Var bilderna från filmer och serier kommer ifrån. Du kan välja flera.</string>
     <string name="ambient_include_catalogs">Katalogbilder</string>
-    <string name="ambient_include_catalogs_subtitle">Inkludera bilder från valda kataloger tillsammans med andra källor</string>
     <string name="ambient_continue_watching">Bilder från Fortsätt titta</string>
-    <string name="ambient_continue_watching_subtitle">Visa bakgrunder från påbörjade titlar och tillgängliga nästa avsnitt</string>
     <string name="ambient_watchlist">Bilder från bevakningslistan</string>
-    <string name="ambient_watchlist_subtitle">Visa bakgrunder från din lokala bevakningslista eller anslutna spårningstjänst</string>
     <string name="ambient_tmdb_movies">Populära filmer på TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Inkludera populära filmer från TMDB som har släppts</string>
     <string name="ambient_tmdb_tv">Populära serier på TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Inkludera populära serier från TMDB som har sänts</string>
-    <string name="ambient_trending_period">Trendperiod för TMDB</string>
-    <string name="ambient_trending_period_subtitle">Välj perioden då titlarna har varit populära</string>
-    <string name="ambient_trending_day">Idag</string>
-    <string name="ambient_trending_week">Den här veckan</string>
-    <string name="ambient_source_off">"Av"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">Upp till %d titel</item>
-        <item quantity="other">Upp till %d titlar</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">Appikon och banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Ändra appens ikon och banner</string>
     <string name="appearance_app_icon_picker_title">Välj appikon och banner</string>

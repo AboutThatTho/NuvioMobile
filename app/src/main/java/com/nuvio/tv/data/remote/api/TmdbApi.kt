@@ -195,16 +195,8 @@ interface TmdbApi {
     suspend fun getTrending(
         @Path("media_type") mediaType: String,
         @Query("api_key") apiKey: String,
-        @Query("page") page: Int = 1
-    ): Response<TmdbDiscoverResponse>
-
-    /** Trending artwork with a selectable period, independent of the existing weekly catalog. */
-    @GET("trending/{media_type}/{time_window}")
-    suspend fun getAmbientTrending(
-        @Path("media_type") mediaType: String,
-        @Path("time_window") timeWindow: String,
-        @Query("api_key") apiKey: String,
-        @Query("language") language: String
+        @Query("page") page: Int = 1,
+        @Query("language") language: String? = null
     ): Response<TmdbDiscoverResponse>
 
     /** TMDB's popular or top rated movies or shows ([list] "popular" or "top_rated"). */

@@ -385,24 +385,13 @@
     <string name="ambient_slide_duration">Thời gian hiển thị mỗi hình nền</string>
     <string name="ambient_slide_duration_subtitle">Thời gian mỗi hình nền xuất hiện trên màn hình trước khi mờ dần</string>
     <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Lấy hình ảnh từ</string>
+    <string name="ambient_artwork_from_subtitle">Nơi lấy hình ảnh phim và chương trình truyền hình. Bạn có thể chọn nhiều nguồn.</string>
     <string name="ambient_include_catalogs">Hình ảnh danh mục</string>
-    <string name="ambient_include_catalogs_subtitle">Bao gồm hình ảnh từ các danh mục đã chọn cùng các nguồn khác</string>
     <string name="ambient_continue_watching">Hình ảnh Tiếp tục xem</string>
-    <string name="ambient_continue_watching_subtitle">Hiển thị hình nền từ nội dung đang xem và các tập tiếp theo hiện có</string>
     <string name="ambient_watchlist">Hình ảnh danh sách theo dõi</string>
-    <string name="ambient_watchlist_subtitle">Hiển thị hình nền từ danh sách theo dõi cục bộ hoặc dịch vụ theo dõi đã kết nối</string>
     <string name="ambient_tmdb_movies">Phim thịnh hành trên TMDB</string>
-    <string name="ambient_tmdb_movies_subtitle">Bao gồm phim phổ biến đã phát hành từ TMDB</string>
     <string name="ambient_tmdb_tv">Chương trình truyền hình thịnh hành trên TMDB</string>
-    <string name="ambient_tmdb_tv_subtitle">Bao gồm chương trình truyền hình phổ biến đã phát sóng từ TMDB</string>
-    <string name="ambient_trending_period">Khoảng thời gian thịnh hành của TMDB</string>
-    <string name="ambient_trending_period_subtitle">Chọn khoảng thời gian nội dung thịnh hành</string>
-    <string name="ambient_trending_day">Hôm nay</string>
-    <string name="ambient_trending_week">Tuần này</string>
-    <string name="ambient_source_off">"Tắt"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="other">Tối đa %d nội dung</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">Biểu tượng ứng dụng &amp; Ảnh biểu ngữ</string>
     <string name="appearance_app_icon_and_banner_subtitle">Thay đổi biểu tượng ứng dụng và ảnh biểu ngữ</string>
     <string name="appearance_app_icon_picker_title">Chọn Biểu tượng ứng dụng &amp; Ảnh biểu ngữ</string>

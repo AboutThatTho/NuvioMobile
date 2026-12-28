@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.ambient
 import android.content.Context
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.remote.api.TmdbApi
+import com.nuvio.tv.domain.model.AmbientArtworkSource
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.LibraryListTab
 import com.nuvio.tv.domain.model.LibrarySourceMode
@@ -44,6 +45,7 @@ import javax.inject.Singleton
 
 private const val ITEMS_PER_CATALOG = 10
 private const val MAX_SLIDES = 30
+private const val ITEMS_PER_SOURCE = 10
 private const val MAX_GENRES = 3
 
 @Singleton
@@ -71,9 +73,9 @@ class AmbientSlideLoader @Inject constructor(
         settings: AmbientModeSettings,
         homeContinueWatching: List<ContinueWatchingItem>? = null
     ): List<AmbientSlide> = coroutineScope {
-        val sources = settings.artwork
+        val sources = settings.artworkFrom
         val language = tmdbSettingsDataStore.settings.value.language
-        val catalogTask = if (sources.includeCatalogs) async {
+        val catalogTask = if (AmbientArtworkSource.CATALOGS in sources) async {
             try {
                 withTimeoutOrNull(15_000L) { loadCatalogArtwork(settings.catalogKeys, isolateFailures = true) }
                     ?: CatalogArtwork()
@@ -84,17 +86,17 @@ class AmbientSlideLoader @Inject constructor(
             }
         } else null
         val rows = buildList {
-            if (sources.continueWatchingCount > 0) add(async {
-                fillMissingMetadata(safely { loadContinueWatching(homeContinueWatching, sources.continueWatchingCount) })
+            if (AmbientArtworkSource.CONTINUE_WATCHING in sources) add(async {
+                fillMissingMetadata(safely { loadContinueWatching(homeContinueWatching) })
             })
-            if (sources.watchlistCount > 0) add(async {
-                fillMissingMetadata(safely { loadWatchlist(sources.watchlistCount) })
+            if (AmbientArtworkSource.WATCHLIST in sources) add(async {
+                fillMissingMetadata(safely { loadWatchlist() })
             })
-            if (sources.trendingMovieCount > 0) add(async {
-                safely { loadTrending("movie", sources.trendingPeriod.apiValue, sources.trendingMovieCount, language) }
+            if (AmbientArtworkSource.TRENDING_MOVIES in sources) add(async {
+                safely { loadTrending("movie", language) }
             })
-            if (sources.trendingTvCount > 0) add(async {
-                safely { loadTrending("tv", sources.trendingPeriod.apiValue, sources.trendingTvCount, language) }
+            if (AmbientArtworkSource.TRENDING_SHOWS in sources) add(async {
+                safely { loadTrending("tv", language) }
             })
         }.awaitAll()
         val catalogs = catalogTask?.await() ?: CatalogArtwork()
@@ -142,8 +144,7 @@ class AmbientSlideLoader @Inject constructor(
     }
 
     private suspend fun loadContinueWatching(
-        homeItems: List<ContinueWatchingItem>?,
-        count: Int
+        homeItems: List<ContinueWatchingItem>?
     ): List<MetaPreview> {
         val items = homeItems?.mapNotNull { item ->
             when (item) {
@@ -160,10 +161,10 @@ class AmbientSlideLoader @Inject constructor(
             preview(it.contentId, it.contentType, it.name, it.poster, it.backdrop, it.logo)
         }
         return items.filter { it.type == ContentType.MOVIE || it.type == ContentType.SERIES }
-            .distinctBy { "${it.apiType}:${it.id}" }.take(count)
+            .distinctBy { "${it.apiType}:${it.id}" }.take(ITEMS_PER_SOURCE)
     }
 
-    private suspend fun loadWatchlist(count: Int): List<MetaPreview> {
+    private suspend fun loadWatchlist(): List<MetaPreview> {
         val entries = combine(
             libraryRepository.sourceMode,
             libraryRepository.libraryItems,
@@ -176,13 +177,13 @@ class AmbientSlideLoader @Inject constructor(
         return entries.sortedByDescending { it.listedAt }
             .map { it.toMetaPreview() }
             .filter { it.type == ContentType.MOVIE || it.type == ContentType.SERIES }
-            .distinctBy { "${it.apiType}:${it.id}" }.take(count)
+            .distinctBy { "${it.apiType}:${it.id}" }.take(ITEMS_PER_SOURCE)
     }
 
-    private suspend fun loadTrending(mediaType: String, period: String, count: Int, language: String): List<MetaPreview> {
+    private suspend fun loadTrending(mediaType: String, language: String): List<MetaPreview> {
         if (BuildConfig.TMDB_API_KEY.isBlank()) return emptyList()
         val today = LocalDate.now()
-        return tmdbApi.getAmbientTrending(mediaType, period, BuildConfig.TMDB_API_KEY, language)
+        return tmdbApi.getTrending(mediaType, BuildConfig.TMDB_API_KEY, language = language)
             .body()?.results.orEmpty().asSequence()
             .filter { item ->
                 val date = if (mediaType == "movie") item.releaseDate else item.firstAirDate
@@ -199,7 +200,7 @@ class AmbientSlideLoader @Inject constructor(
                     genres = ambientTmdbGenreNames(item.genreIds.orEmpty()),
                     releaseInfo = if (mediaType == "movie") item.releaseDate else item.firstAirDate
                 )
-            }.take(count).toList()
+            }.take(ITEMS_PER_SOURCE).toList()
     }
 
     private fun preview(

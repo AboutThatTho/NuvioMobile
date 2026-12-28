@@ -382,25 +382,13 @@
     <string name="ambient_slide_duration">Her Arka Planın Gösterim Süresi</string>
     <string name="ambient_slide_duration_subtitle">Her arka planın solmadan önce ekranda kalacağı süre</string>
     <string name="ambient_slide_seconds">"%1$d sn"</string>
+    <string name="ambient_artwork_from">Görsellerin Kaynakları</string>
+    <string name="ambient_artwork_from_subtitle">Film ve dizi görsellerinin nereden geldiği. Birden fazla seçebilirsiniz.</string>
     <string name="ambient_include_catalogs">Katalog Görselleri</string>
-    <string name="ambient_include_catalogs_subtitle">Seçilen katalogların görsellerini diğer kaynaklarla birlikte gösterin</string>
     <string name="ambient_continue_watching">İzlemeye Devam Et Görselleri</string>
-    <string name="ambient_continue_watching_subtitle">İzlediğiniz içeriklerin ve mevcut sonraki bölümlerin arka planlarını gösterin</string>
     <string name="ambient_watchlist">İzleme Listesi Görselleri</string>
-    <string name="ambient_watchlist_subtitle">Yerel veya bağlı takip hizmetinizin izleme listesindeki arka planları gösterin</string>
     <string name="ambient_tmdb_movies">TMDB Trend Filmleri</string>
-    <string name="ambient_tmdb_movies_subtitle">TMDB\'deki yayınlanmış popüler filmleri dahil edin</string>
     <string name="ambient_tmdb_tv">TMDB Trend Dizileri</string>
-    <string name="ambient_tmdb_tv_subtitle">TMDB\'deki yayınlanmış popüler dizileri dahil edin</string>
-    <string name="ambient_trending_period">TMDB Trend Dönemi</string>
-    <string name="ambient_trending_period_subtitle">İçeriklerin hangi zaman aralığındaki popülerliğinin kullanılacağını seçin</string>
-    <string name="ambient_trending_day">Bugün</string>
-    <string name="ambient_trending_week">Bu hafta</string>
-    <string name="ambient_source_off">"Kapalı"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="one">En fazla %d içerik</item>
-        <item quantity="other">En fazla %d içerik</item>
-    </plurals>
     <string name="appearance_app_icon_and_banner">Uygulama Simgesi ve Afiş</string>
     <string name="appearance_app_icon_and_banner_subtitle">Uygulama simgesini ve afişi değiştirin</string>
     <string name="appearance_app_icon_picker_title">Uygulama Simgesi ve Afiş Seçin</string>

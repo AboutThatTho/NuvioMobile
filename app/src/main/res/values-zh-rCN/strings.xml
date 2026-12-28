@@ -2931,24 +2931,13 @@
     <string name="ambient_slide_duration">每张背景的显示时间</string>
     <string name="ambient_slide_duration_subtitle">每张背景在淡出前停留在屏幕上的时间</string>
     <string name="ambient_slide_seconds">"%1$d 秒"</string>
+    <string name="ambient_artwork_from">剧照来源</string>
+    <string name="ambient_artwork_from_subtitle">电影和电视剧图片的来源。可以选择多个。</string>
     <string name="ambient_include_catalogs">目录图片</string>
-    <string name="ambient_include_catalogs_subtitle">在其他来源之外显示所选目录的图片</string>
     <string name="ambient_continue_watching">继续观看图片</string>
-    <string name="ambient_continue_watching_subtitle">显示正在观看的内容和可观看的下一集的背景</string>
     <string name="ambient_watchlist">观看列表图片</string>
-    <string name="ambient_watchlist_subtitle">显示本地或已连接的追踪服务观看列表中的背景</string>
     <string name="ambient_tmdb_movies">TMDB 热门电影</string>
-    <string name="ambient_tmdb_movies_subtitle">包含 TMDB 中已上映的热门电影</string>
     <string name="ambient_tmdb_tv">TMDB 热门电视剧</string>
-    <string name="ambient_tmdb_tv_subtitle">包含 TMDB 中已播出的热门电视剧</string>
-    <string name="ambient_trending_period">TMDB 热门趋势时间范围</string>
-    <string name="ambient_trending_period_subtitle">选择统计作品热度的时间范围</string>
-    <string name="ambient_trending_day">今天</string>
-    <string name="ambient_trending_week">本周</string>
-    <string name="ambient_source_off">"关闭"</string>
-    <plurals name="ambient_source_count">
-        <item quantity="other">最多 %d 部作品</item>
-    </plurals>
     <string name="appearance_app_icon_launcher_colour">"“LAUNCHER”随图标颜色"</string>
     <string name="appearance_app_icon_launcher_colour_on">"开启：启动动画中的 LAUNCHER 字样采用图标颜色"</string>
     <string name="appearance_app_icon_launcher_colour_off">"关闭：启动动画中的 LAUNCHER 字样为白色"</string>

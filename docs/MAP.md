@@ -1477,6 +1477,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/domain/model
 
+- `AmbientArtworkSourceTest.kt`: AmbientArtworkSourceTest
 - `DiscoverAskOnCloseTest.kt`: DiscoverAskOnCloseTest
 - `DiscoverMixTest.kt`: DiscoverMixTest
 - `DiscoverPicksTest.kt`: DiscoverPicksTest
@@ -2962,7 +2963,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/domain/model
 
 - `Addon.kt`: Addon, enabledAddons(), CatalogDescriptor, CatalogExtra, AddonResource, AddonBehaviorHints, StremioAddonsConfig
-- `AmbientModeSettings.kt`: AmbientModeSettings, AmbientArtworkSources, AmbientTrendingPeriod
+- `AmbientModeSettings.kt`: AmbientModeSettings, AmbientArtworkSource
 - `AppFont.kt`: AppFont
 - `AppIconOption.kt`: AppIconOption
 - `AppTheme.kt`: AppTheme
