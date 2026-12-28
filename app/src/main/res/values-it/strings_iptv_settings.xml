@@ -629,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Come il tema"</string>
     <string name="iptv_settings_sync_logins">"Playlist e login"</string>
-    <string name="iptv_settings_sync_logins_description">"I tuoi link IPTV, nomi utente e password."</string>
+    <string name="iptv_settings_sync_logins_description">"I tuoi link IPTV, nomi utente e password. Anche il tuo accesso a Spotify."</string>
     <string name="iptv_settings_sync_vpn">"Profili VPN e protezione"</string>
     <string name="iptv_settings_sync_vpn_description">"Configurazioni VPN, profilo selezionato e ambito della protezione automatica."</string>
     <string name="iptv_settings_sync_favorites">"Preferiti e gruppi"</string>

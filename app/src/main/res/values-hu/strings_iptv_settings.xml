@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Téma követése"</string>
     <string name="iptv_settings_sync_logins">"Lejátszási listák és bejelentkezések"</string>
-    <string name="iptv_settings_sync_logins_description">"Az IPTV-linkjeid, felhasználóneveid és jelszavaid."</string>
+    <string name="iptv_settings_sync_logins_description">"Az IPTV-linkjeid, felhasználóneveid és jelszavaid. A Spotify-bejelentkezésed is."</string>
     <string name="iptv_settings_sync_vpn">"VPN-profilok és védelem"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN-konfigurációk, kiválasztott profil és az automatikus védelem hatóköre."</string>
     <string name="iptv_settings_sync_favorites">"Kedvencek és csoportok"</string>

@@ -107,8 +107,9 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
             return ranked.firstOrNull(::sameTitle) ?: ranked.firstOrNull(::sameLength) ?: theirs.firstOrNull { sameTitle(it) && sameLength(it) }
         }
 
+        const val FILE = "music_spotify_matches.json"
         /** Where a song's match is kept: also the sign that [MusicSpotifyStore.forgetGuesses] is done. */
-        fun file(context: Context, library: MusicRuntime) = File(context.filesDir, library.name("music_spotify_matches.json"))
+        fun file(context: Context, library: MusicRuntime) = File(context.filesDir, library.name(FILE))
 
         private const val LAST_LATIN = '\u024F'
 

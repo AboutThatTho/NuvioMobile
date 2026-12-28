@@ -11,12 +11,15 @@ Everything since 1.3.0-beta.3.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
 - Setup Sync: the recovery code is gone. Start Over moved from the pop-up to Settings, where it shows while a device is waiting.
+- Setup Sync: Music's Liked Songs and the playlists you make in Nuvio are now the same on all your devices, for each profile. Songs from your own files and servers stay on the device that has them.
+- Setup Sync: sign in to Spotify on one device and your other devices are signed in too, so your Spotify playlists show on all of them. Disconnect signs all of them out.
 - nuTube on a phone: Stream Info fits an upright screen. It starts right under the video, and nothing is squeezed or cut off.
 - nuTube on a phone: the related videos under a video look like the ones on Home, with a large picture, the channel's picture and titles of two lines at most.
 - nuTube: a live video on a phone no longer shows a time and a bar that jump back and forth. Pause it or go back, and Go Live brings you back to now; streams that keep more than a minute also show a seek bar then.
 - nuTube: a live video paused for longer than YouTube keeps it goes on from now, without an error.
 - nuTube on a TV: Picture-in-Picture shrinks the video without stopping or loading it again, and Full Screen brings it straight back. Live videos too.
 - nuTube: Play Audio in Background no longer goes silent for a moment. The video keeps sounding until the background sound takes over, also when you press Back with Keep Videos Playing When You Back Out on (Settings › Music).
+- Music: lyrics pause for instrumental breaks. A line finishes lighting up at about the song's own pace, then the next line waits until it is sung, instead of one short line filling in through minutes of music.
 - Liked Songs and playlists on an upright phone: the songs start further left, without numbers, so more of their names fits.
 - Liked Songs and History on an upright phone: where songs are from is now one Sources button, and the sort shows only in its menu, with a check mark.
 - Music on a phone: "This TV" now says "This Device", and songs no longer carry a TV tag.

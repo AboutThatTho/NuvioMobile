@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Αντιστοίχιση θέματος"</string>
     <string name="iptv_settings_sync_logins">"Λίστες αναπαραγωγής και συνδέσεις"</string>
-    <string name="iptv_settings_sync_logins_description">"Οι σύνδεσμοι IPTV, τα ονόματα χρήστη και οι κωδικοί σας."</string>
+    <string name="iptv_settings_sync_logins_description">"Οι σύνδεσμοι IPTV, τα ονόματα χρήστη και οι κωδικοί σας. Επίσης η σύνδεσή σας στο Spotify."</string>
     <string name="iptv_settings_sync_vpn">"Προφίλ VPN και προστασία"</string>
     <string name="iptv_settings_sync_vpn_description">"Διαμορφώσεις VPN, επιλεγμένο προφίλ και εύρος αυτόματης προστασίας."</string>
     <string name="iptv_settings_sync_favorites">"Αγαπημένα και ομάδες"</string>

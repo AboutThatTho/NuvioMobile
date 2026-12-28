@@ -629,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Temaya uy"</string>
     <string name="iptv_settings_sync_logins">"Oynatma listeleri ve girişler"</string>
-    <string name="iptv_settings_sync_logins_description">"IPTV bağlantıların, kullanıcı adların ve şifrelerin."</string>
+    <string name="iptv_settings_sync_logins_description">"IPTV bağlantıların, kullanıcı adların ve şifrelerin. Spotify girişin de."</string>
     <string name="iptv_settings_sync_vpn">"VPN profilleri ve koruma"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN yapılandırmaları, seçili profil ve otomatik korumanın kapsamı."</string>
     <string name="iptv_settings_sync_favorites">"Favoriler ve gruplar"</string>

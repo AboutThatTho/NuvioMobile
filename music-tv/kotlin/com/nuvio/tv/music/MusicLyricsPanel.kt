@@ -195,8 +195,7 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
     LaunchedEffect(at, focus) {
         if (light || abs(focus - at.value) > LINES_AROUND) at.snapTo(focus.toFloat()) else at.animateTo(focus.toFloat(), tween(LINE_CHANGE_MS))
     }
-    val inFocus = read[focus]
-    val share = inFocus.sungShare(positionMs, lines.getOrNull(lines.indexOf(inFocus) + 1)?.timeMs)
+    val share = read[focus].sungShare(positionMs)
     // The player reports its position a few times a second; in between, the light travels instead of stepping.
     val sweep = key(read, focus) { animateFloatAsState(share, tween(durationMillis = 200, easing = LinearEasing), label = "lyric-sweep") }
     val shown by remember(at) { derivedStateOf { floor(at.value).toInt() - LINES_AROUND..ceil(at.value).toInt() + LINES_AROUND } }
@@ -249,10 +248,10 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
     }
 }
 
-/** How much of this line has been sung: by its words where they are timed, otherwise evenly until the next line. */
-private fun LyricLine.sungShare(positionMs: Long, nextLineMs: Long?): Float {
+/** How much of this line has been sung: by its words where they are timed, otherwise evenly until its end. */
+internal fun LyricLine.sungShare(positionMs: Long): Float {
     if (isWordSynced) return (revealedChars(positionMs) / text.length.coerceAtLeast(1)).coerceIn(0f, 1f)
-    val end = sungUntilMs ?: nextLineMs ?: (timeMs + 4_000L)
+    val end = sungUntilMs ?: (timeMs + 4_000L)
     return ((positionMs - timeMs).toFloat() / (end - timeMs).coerceAtLeast(1L)).coerceIn(0f, 1f)
 }
 
