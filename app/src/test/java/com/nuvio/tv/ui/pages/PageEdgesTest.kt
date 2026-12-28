@@ -1,5 +1,12 @@
-package com.nuvio.tv.ui
+package com.nuvio.tv.ui.pages
 
+import com.nuvio.tv.livetv.mui.glowRoom
+import com.nuvio.tv.livetv.mui.GLOW_ROOM
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -145,6 +152,33 @@ class PageEdgesTest {
         assertEquals(Screen.Settings.route, menuRoute(null, Screen.Settings.route))
         assertEquals("home", menuRoute("home", "home"))
         assertNull(menuRoute(null, "detail"))
+    }
+
+    /** A plain placement or gradient isn't mirrored: in Arabic the rows started 28 dp in and lost their first letters. */
+    @Test fun `in Arabic a Sports row starts at the page's right edge`() {
+        show {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                MuiTheme { Box(Modifier.width(400.dp)) { Column(Modifier.glowRoom().padding(start = GLOW_ROOM)) { androidx.compose.material3.Text("A game") } } }
+            }
+        }
+        val word = compose.onNodeWithText("A game").fetchSemanticsNode().boundsInRoot
+        val page = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        assertEquals(with(compose.density) { 400.dp.toPx() } + page.left, word.right, 2f)
+    }
+
+    /** A page drawn at a size of its own has to keep a finger's 48 dp too (MobileTouchSize). */
+    @Test fun `every page with a size of its own keeps the size of a finger`() {
+        val without = listOf("src/main/java/com/nuvio/tv", "../music-tv/kotlin").flatMap { java.io.File(it).walkTopDown().filter { f -> f.extension == "kt" } }
+            .filter { it.name != "MainActivity.kt" && it.name != "MobileTouchSize.kt" } // MainActivity changes the text size only
+            .filter { file -> file.readText().let { Regex("LocalDensity provides").findAll(it).count() > Regex("touchSizeAt\\(").findAll(it).count() } }.map { it.name }
+        assertEquals(emptyList<String>(), without)
+    }
+
+    /** Glass's cards are see-through white: with an opacity of their own they turn nearly solid white, and light text on them can't be read. */
+    @Test fun `no card colour gets another opacity`() {
+        val made = listOf("src/main/java/com/nuvio/tv", "../music-tv/kotlin").flatMap { java.io.File(it).walkTopDown().filter { f -> f.extension == "kt" } }
+            .filter { Regex("(surfaceRaised|BackgroundCard|SurfaceVariant)\\.copy\\(alpha").containsMatchIn(it.readText()) }.map { it.name }
+        assertEquals(emptyList<String>(), made)
     }
 
     /** Live TV has its own clock setting: a page that asks the device shows 03:00 beside 3:00 AM. */

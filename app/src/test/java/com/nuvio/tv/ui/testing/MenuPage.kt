@@ -48,8 +48,8 @@ class MenuPage(private val compose: ComposeContentTestRule) {
         repeat(3) { settle() }
     }
 
-    /** Highlights and presses [button], then checks its menu; [name] is the pictures' name (MENU_SHOTS, `picture`). */
-    fun check(button: String, name: String) {
+    /** Highlights and presses [button], then checks its menu; [name] is the pictures' name (MENU_SHOTS, `picture`). [saved]: the page and its menu are compared with a saved picture (assertLooksAsSaved). */
+    fun check(button: String, name: String, saved: Boolean = false) {
         val opener = compose.onAllNodes((hasText(button, substring = true) or hasContentDescription(button, substring = true)) and hasRequestFocusAction()).onFirst()
         opener.performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
@@ -58,6 +58,7 @@ class MenuPage(private val compose: ComposeContentTestRule) {
         opener.performSemanticsAction(SemanticsActions.OnClick)
         repeat(2) { settle() }
         compose.picture("$name open")
+        if (saved) compose.assertLooksAsSaved(name)
         // The menu's own window: the last one. The button is drawn in it too, but isn't one of its rows.
         val windows = compose.onAllNodes(isRoot()).fetchSemanticsNodes()
         assertTrue("the menu of $button opened", windows.size > before)
