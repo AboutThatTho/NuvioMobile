@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.fadeSide
 import com.nuvio.tv.ui.components.PageHighlight
 import com.nuvio.tv.ui.components.outsideOutline
 import com.nuvio.tv.ui.components.LocalNuvioDensity
@@ -374,8 +375,10 @@ private fun muiFit(): Float = if (LocalMuiScaled.current) LocalMuiK.current / Mo
 @Composable
 internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 10.dp): Modifier {
     val back = com.nuvio.tv.mobile.LocalBackBesidePill.current // A phone's Back button beside the pill
+    val kept = remember { IntArray(1) } // Fork: as in [muiTopBarInset]
     return if (!enabled) this else this.layout { measurable, constraints ->
-        val inset = (maxOf(NavChrome.pillEndPx.intValue, back?.intValue ?: 0) + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)
+        if (NavChrome.pillEndPx.intValue > 0) kept[0] = NavChrome.pillEndPx.intValue
+        val inset = (maxOf(kept[0], back?.intValue ?: 0) + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)
         val placeable = measurable.measure(
             constraints.copy(
                 minWidth = (constraints.minWidth - inset).coerceAtLeast(0),
@@ -396,10 +399,11 @@ internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp =
 @Composable
 internal fun Modifier.muiTopBarInset(enabled: Boolean, fallbackTop: Dp, rowHeight: Dp): Modifier {
     var originY by remember { mutableIntStateOf(0) }
+    val kept = remember { IntArray(1) } // Fork: while the menu is open there is no pill, and the bar stays where it is
     return this
-        .onGloballyPositioned { originY = it.positionInRoot().y.roundToInt() }
         .layout { measurable, constraints ->
-            val centre = NavChrome.pillCenterYPx.intValue
+            if (NavChrome.pillCenterYPx.intValue > 0) kept[0] = NavChrome.pillCenterYPx.intValue
+            val centre = kept[0]
             val top = if (enabled && centre > 0) {
                 (centre - originY - rowHeight.roundToPx() / 2).coerceAtLeast(0)
             } else {
@@ -411,7 +415,11 @@ internal fun Modifier.muiTopBarInset(enabled: Boolean, fallbackTop: Dp, rowHeigh
                     maxHeight = (constraints.maxHeight - top).coerceAtLeast(0),
                 ),
             )
-            layout(placeable.width, placeable.height + top) { placeable.placeRelative(0, top) }
+            layout(placeable.width, placeable.height + top) {
+                // Fork: read where it is placed, which follows a page that moves (a tablet turned: its status bar goes).
+                coordinates?.let { originY = it.positionInRoot().y.roundToInt() }
+                placeable.placeRelative(0, top)
+            }
         }
 }
 
@@ -1332,19 +1340,8 @@ internal fun Modifier.muiEdgeFade(start: androidx.compose.ui.unit.Dp, end: andro
             if (w <= 0f) return@drawWithContent
             val s = start.toPx().coerceAtMost(w / 2f)
             val e = end.toPx().coerceAtMost(w / 2f)
-            if (s > 0f) {
-                drawRect(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = 0f, endX = s),
-                    size = androidx.compose.ui.geometry.Size(s, size.height), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-                )
-            }
-            if (e > 0f) {
-                drawRect(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = w - e, endX = w),
-                    topLeft = androidx.compose.ui.geometry.Offset(w - e, 0f), size = androidx.compose.ui.geometry.Size(e, size.height),
-                    blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-                )
-            }
+            fadeSide(s, end = false)
+            fadeSide(e, end = true)
         }
 
 /** The room at a main tab's sides: the TV button's own (NuvioTab). */

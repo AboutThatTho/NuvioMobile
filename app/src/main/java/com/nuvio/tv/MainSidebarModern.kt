@@ -1,6 +1,7 @@
 package com.nuvio.tv
 
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -488,6 +489,7 @@ internal fun ModernSidebarScaffold(
                         transformOrigin = TransformOrigin(0f, 0f)
                     }
                     .selectableGroup()
+                    .mobileTap(onClick = {}) // Fork: beside a page's name a tap went to what is behind the menu
                     .onFocusChanged { sidebarHasFocus = it.hasFocus }
                     .onPreviewKeyEvent { keyEvent ->
                         if (!isSidebarExpanded || keyEvent.type != KeyEventType.KeyDown) {

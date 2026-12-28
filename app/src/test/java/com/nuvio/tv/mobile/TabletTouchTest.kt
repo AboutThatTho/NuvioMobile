@@ -17,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -87,7 +89,7 @@ class TabletTouchTest {
             override fun evaluate() {
                 InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
                 MobileMode.touchscreen = true
-                try { base.evaluate() } finally { MobileMode.touchscreen = null; MobileMode.phoneDevice = false }
+                try { base.evaluate() } finally { InstrumentationRegistry.getInstrumentation().setInTouchMode(false); MobileMode.touchscreen = null; MobileMode.phoneDevice = false }
             }
         }
     }
@@ -188,6 +190,19 @@ class TabletTouchTest {
         picture("menu")
         tap("Settings")
         assertEquals(Screen.Settings.route, openedPage)
+    }
+
+    @Test
+    fun `a tap on an empty part of the open menu presses nothing behind it`() {
+        var pressed = 0
+        show { Box(Modifier.fillMaxSize().mobileSemanticTap()) { Menu(Screen.Home.route) { Box(Modifier.fillMaxSize().semantics { onClick { pressed++; true } }) } } }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle(30)
+        val home = compose.onAllNodes(hasText("Home"), useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot
+        window().performTouchInput { click(Offset(20f, home.center.y)) }
+        settle(20)
+        assertEquals("the page behind", 0, pressed)
+        assertTrue("still open", shown("Settings"))
     }
 
     @Test
