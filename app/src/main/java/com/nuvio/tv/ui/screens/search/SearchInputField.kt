@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -93,7 +94,7 @@ internal fun SearchInputField(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg))
+            .padding(horizontal = com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg))
             .besideMenuPill(NuvioTheme.spacing.lg)
             .focusGroup(),
         verticalAlignment = Alignment.CenterVertically
@@ -158,13 +159,14 @@ internal fun SearchInputField(
                 label = "rmsRing"
             )
 
+            val rings = com.nuvio.tv.mobile.mobileDp(72.dp, 48.dp) // Drawn round the button, outside its place, so it lines up with the tabs
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(72.dp, 48.dp)) // extra room for rings
+                modifier = Modifier.size(buttonSize)
             ) {
                 // Layer 1: Pulsating ring (constant rhythm)
                 if (isVoiceListening) {
-                    Canvas(modifier = Modifier.matchParentSize()) {
+                    Canvas(modifier = Modifier.requiredSize(rings)) {
                         val radius = (size.minDimension / 2f) * pulseScale
                         drawCircle(
                             color = themeAccent.copy(alpha = pulseAlpha * 0.4f),
@@ -175,7 +177,7 @@ internal fun SearchInputField(
 
                 // Layer 2: RMS level ring (voice-reactive)
                 if (isVoiceListening && animatedRms > 0.01f) {
-                    Canvas(modifier = Modifier.matchParentSize()) {
+                    Canvas(modifier = Modifier.requiredSize(rings)) {
                         val rmsRadius = (size.minDimension / 2f) * (1f + animatedRms * 0.35f)
                         drawCircle(
                             color = themeAccent.copy(alpha = 0.25f + animatedRms * 0.25f),
@@ -371,3 +373,6 @@ internal fun SearchInputField(
 }
 
 private const val IME_FOCUS_RESET_WINDOW_MS = 500L
+
+/** The page's edge: the tabs under the box and the results start there too. */
+internal val SEARCH_EDGE = 52.dp

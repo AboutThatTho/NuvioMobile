@@ -603,7 +603,6 @@ internal fun EpisodeCard(
 }
 
 internal data class EpisodeCardMetrics(
-    val rowHorizontalPadding: Dp,
     val rowVerticalPadding: Dp,
     val itemSpacing: Dp,
     val cardWidth: Dp,
@@ -635,7 +634,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
     return remember(screenWidthDp, userCornerRadius) {
         when {
             screenWidthDp >= 1300 -> EpisodeCardMetrics(
-                rowHorizontalPadding = NuvioTheme.spacing.huge,
                 rowVerticalPadding = 18.dp,
                 itemSpacing = 20.dp,
                 cardWidth = 400.dp,
@@ -661,7 +659,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
             )
 
             screenWidthDp >= 1000 -> EpisodeCardMetrics(
-                rowHorizontalPadding = 52.dp,
                 rowVerticalPadding = 18.dp,
                 itemSpacing = 18.dp,
                 cardWidth = 360.dp,
@@ -687,7 +684,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
             )
 
             screenWidthDp >= 760 -> EpisodeCardMetrics(
-                rowHorizontalPadding = NuvioTheme.spacing.xxxl,
                 rowVerticalPadding = NuvioTheme.spacing.lg,
                 itemSpacing = NuvioTheme.spacing.lg,
                 cardWidth = 320.dp,
@@ -713,7 +709,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
             )
 
             else -> EpisodeCardMetrics(
-                rowHorizontalPadding = NuvioTheme.spacing.xxl,
                 rowVerticalPadding = 14.dp,
                 itemSpacing = 14.dp,
                 cardWidth = 280.dp,

@@ -180,7 +180,7 @@ internal fun MuiSearchTabs(
     com.nuvio.tv.ui.components.TabLine { Row(
         // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
         if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp)
-        else modifier.fillMaxWidth().padding(start = 52.dp - NUVIO_TAB_LIFT_ROOM, end = 52.dp),
+        else modifier.fillMaxWidth().padding(start = com.nuvio.tv.ui.screens.search.SEARCH_EDGE - NUVIO_TAB_LIFT_ROOM, end = com.nuvio.tv.ui.screens.search.SEARCH_EDGE),
         horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {

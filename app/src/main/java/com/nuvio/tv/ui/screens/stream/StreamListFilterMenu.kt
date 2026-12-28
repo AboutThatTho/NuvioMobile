@@ -94,7 +94,7 @@ internal fun StreamListFilterButton(controls: StreamListControls, modifier: Modi
         onClick = { open = true },
         selected = choice.filtering,
         named = true,
-        modifier = modifier.padding(horizontal = NuvioTheme.spacing.xs),
+        modifier = modifier.padding(start = NuvioTheme.spacing.sm), // The source cards' edge
         content = if (choice.filtering) { { FiltersOn(choice.filters, name) } } else null
     )
     if (open) StreamListFilterMenu(controls) { open = false }

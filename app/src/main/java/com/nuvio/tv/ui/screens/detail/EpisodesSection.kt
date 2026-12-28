@@ -32,6 +32,8 @@ import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.listEpisode
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 private const val EPISODE_CARD_CONTENT_TYPE = "episode_card"
 internal const val EPISODE_SCROLL_REPEAT_THROTTLE_MS = 80L
@@ -234,7 +236,7 @@ fun EpisodesRow(
             },
         state = lazyListState,
         contentPadding = PaddingValues(
-            horizontal = cardMetrics.rowHorizontalPadding,
+            horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), // The season tabs' edge
             vertical = cardMetrics.rowVerticalPadding
         ),
         horizontalArrangement = Arrangement.spacedBy(cardMetrics.itemSpacing)

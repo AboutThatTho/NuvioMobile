@@ -895,8 +895,8 @@ internal fun shortChannelName(name: String): String {
 }
 
 @Composable
-private fun SectionTitle(text: String, modifier: Modifier = Modifier, small: Boolean = false) =
-    NuvioSectionHeading(text, modifier.padding(start = 4.dp), small = small)
+internal fun SectionTitle(text: String, modifier: Modifier = Modifier, small: Boolean = false) =
+    NuvioSectionHeading(text, modifier, small = small)
 
 @Composable
 private fun LeagueHeader(league: League, onTable: ((String) -> Unit)?) {
@@ -1555,7 +1555,7 @@ private fun MyRows(
     // The game playing in the video window says so on its card.
     val current = window.takeIf { videoOn }
     val playingId = current?.eventId
-    val topEnd = if (rememberIsMobileView()) UPRIGHT_EDGE else 48.dp
+    val topEnd = if (rememberIsMobileView()) UPRIGHT_EDGE else 28.dp // The page's own margin, where the clock above ends
     Column(Modifier.fillMaxSize()) {
     if (current != null) {
         // Board 34: the video and what's playing, with Full screen, Game page and Stop.

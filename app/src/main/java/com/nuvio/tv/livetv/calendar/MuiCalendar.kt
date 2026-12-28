@@ -645,7 +645,7 @@ internal fun MuiAgenda(
             rails.forEachIndexed { r, rail ->
                 item(key = "rail|" + rail.label) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        MuiText(rail.label, size = 16, strong = true, modifier = Modifier.padding(start = 2.dp))
+                        MuiText(rail.label, size = 16, strong = true)
                         MuiRowScroll(MuiGlowRoom) {
                             LazyRow(
                                 Modifier.fillMaxWidth().muiGlowRoom().rowEdgeFade(rowStates[r], MuiGlowRoom, end = false).keepFocusIn(right = true),
