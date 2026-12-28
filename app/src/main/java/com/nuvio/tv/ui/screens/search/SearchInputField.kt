@@ -375,4 +375,4 @@ internal fun SearchInputField(
 private const val IME_FOCUS_RESET_WINDOW_MS = 500L
 
 /** The page's edge: the tabs under the box and the results start there too. */
-internal val SEARCH_EDGE = 52.dp
+internal val SEARCH_EDGE = 48.dp

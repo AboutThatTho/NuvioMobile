@@ -859,7 +859,7 @@ fun SearchScreen(
                                 },
                                 clearHistoryFocusRequester = recentClearHistoryFocusRequester,
                                 emptyHistoryFocusRequester = searchFocusRequester,
-                                modifier = Modifier.padding(horizontal = 52.dp)
+                                modifier = Modifier.padding(horizontal = SEARCH_EDGE)
                             )
                         } else {
                             EmptyScreenState(
