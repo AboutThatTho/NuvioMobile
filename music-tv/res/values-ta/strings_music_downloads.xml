@@ -11,4 +11,6 @@
         <item quantity="one">%d பாடல்</item>
         <item quantity="other">%d பாடல்கள்</item>
     </plurals>
+    <string name="music_dl_on_this_device">இந்தச் சாதனத்தில்</string>
+    <string name="music_dl_local_subtitle_device">நீங்கள் பதிவிறக்கிய பாடல்களும் இந்தச் சாதனத்தில் உள்ள இசையும்</string>
 </resources>

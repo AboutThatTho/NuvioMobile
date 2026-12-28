@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube zprávu nepotvrdil. Tento chat může omezovat, kdo smí psát nebo jak často.</string>
     <string name="nutube_tab_posts">Příspěvky</string>
     <string name="nutube_channel_verified">Ověřeno</string>
+    <string name="nutube_settings_audio_preference">Předvolba zvuku</string>
+    <string name="nutube_audio_pref_51">Upřednostnit 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Automaticky nechá přehrávač vybrat výchozí zvukovou stopu.</string>
+    <string name="nutube_audio_pref_51_sub">Upřednostní kompatibilní stopy 5.1 (DDP, DD, pak AAC 5.1), pokud jsou k dispozici. Jinak se automaticky použije stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Upřednostní kompatibilní stopy Dolby Digital Plus (E-AC-3), jinak Dolby Digital nebo stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Upřednostní kompatibilní stopy Dolby Digital (AC-3), jinak Dolby Digital Plus nebo stereo.</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="alerts_allow_sub">Nuvio looks for news every few hours. This switch is for this device only.</string>
     <string name="alerts_blocked">Android is blocking Nuvio\'s notifications</string>
     <string name="alerts_blocked_sub">Open Android\'s settings and allow them there.</string>
-    <string name="alerts_about">What to tell you about</string>
+    <string name="alerts_about">What to Tell You About</string>
     <string name="alerts_episodes_sub">When a new episode is out of a show whose bell you rang in Calendar.</string>
     <string name="alerts_videos">New nuTube Videos</string>
     <string name="alerts_videos_sub">From the channels you subscribe to.</string>

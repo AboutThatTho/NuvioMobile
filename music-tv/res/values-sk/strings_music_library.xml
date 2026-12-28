@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Počúvaní interpreti"</string>
     <string name="music_stat_top_artist">"Najpočúvanejší interpret"</string>
     <string name="music_stat_top_song">"Najpočúvanejšia skladba"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + toto zariadenie</string>
+    <string name="music_lib_this_device">Toto zariadenie</string>
+    <string name="music_lib_badge_device">Zariadenie</string>
 </resources>

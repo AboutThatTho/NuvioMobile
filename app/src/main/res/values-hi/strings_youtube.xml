@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube ने आपके संदेश की पुष्टि नहीं की। हो सकता है कि इस चैट में कौन लिख सकता है या कितनी बार, इसकी सीमा हो।</string>
     <string name="nutube_tab_posts">पोस्ट</string>
     <string name="nutube_channel_verified">सत्यापित</string>
+    <string name="nutube_settings_audio_preference">ऑडियो प्राथमिकता</string>
+    <string name="nutube_audio_pref_51">5.1 को प्राथमिकता</string>
+    <string name="nutube_audio_pref_auto_sub">स्वचालित में प्लेयर खुद डिफ़ॉल्ट ऑडियो ट्रैक चुनता है।</string>
+    <string name="nutube_audio_pref_51_sub">उपलब्ध होने पर संगत 5.1 सराउंड ट्रैक (DDP, DD, फिर AAC 5.1) को प्राथमिकता देता है। वरना अपने-आप स्टीरियो चलता है।</string>
+    <string name="nutube_audio_pref_ddp_sub">संगत Dolby Digital Plus (E-AC-3) ट्रैक को प्राथमिकता देता है, वरना Dolby Digital या स्टीरियो।</string>
+    <string name="nutube_audio_pref_dd_sub">संगत Dolby Digital (AC-3) ट्रैक को प्राथमिकता देता है, वरना Dolby Digital Plus या स्टीरियो।</string>
 </resources>

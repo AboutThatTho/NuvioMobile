@@ -32,7 +32,7 @@
     <string name="usenet_addon_name_format">Result Label Format</string>
     <string name="usenet_addon_name_format_hint">Enter your own text or insert variables to use the indexer’s details.</string>
     <string name="usenet_addon_name_template">Result Label Template</string>
-    <string name="usenet_addon_name_insert_variable">Insert variable</string>
+    <string name="usenet_addon_name_insert_variable">Insert Variable</string>
     <string name="usenet_addon_name_preview">Example preview: %1$s</string>
     <string name="usenet_indexer_variable_custom_name">Name you entered in Nuvio</string>
     <string name="usenet_indexer_variable_name">Name reported by the indexer or NZBHydra2</string>
@@ -60,11 +60,11 @@
     <string name="usenet_language_multi">Multi</string>
     <string name="usenet_language_dubbed">Dubbed</string>
     <string name="usenet_language_original">Original</string>
-    <string name="usenet_sort_quality">Best resolution first</string>
-    <string name="usenet_sort_largest">Largest first</string>
-    <string name="usenet_sort_smallest">Smallest first</string>
-    <string name="usenet_sort_newest">Newest first</string>
-    <string name="usenet_sort_indexer">Indexer priority</string>
+    <string name="usenet_sort_quality">Best Resolution First</string>
+    <string name="usenet_sort_largest">Largest First</string>
+    <string name="usenet_sort_smallest">Smallest First</string>
+    <string name="usenet_sort_newest">Newest First</string>
+    <string name="usenet_sort_indexer">Indexer Priority</string>
     <string name="usenet_min_resolution">Minimum Resolution</string>
     <string name="usenet_max_size">Maximum Release Size</string>
     <string name="usenet_max_age">Maximum Release Age in Days</string>
@@ -74,7 +74,7 @@
     <string name="usenet_result_limit_description">Total results shown across all indexers after filtering and sorting. Does not change an explicit fetch limit.</string>
     <string name="usenet_fetch_limit">Fetch Limit</string>
     <string name="usenet_fetch_limit_description">Results fetched per query from this indexer before filtering. Unlimited reads every available page and can take longer and use more API requests. Hydra counts as one indexer.</string>
-    <string name="usenet_fetch_default">Use global setting</string>
+    <string name="usenet_fetch_default">Use Global Setting</string>
     <string name="usenet_fetch_unlimited">Unlimited</string>
     <string name="usenet_indexer_results_auto">Auto (%1$d)</string>
     <string name="usenet_no_limit">No limit</string>
@@ -92,12 +92,12 @@
     <string name="usenet_indexer_api_path">API path</string>
     <string name="usenet_indexer_key">API key</string>
     <string name="usenet_indexer_invalid">Enter a name, a valid HTTP or HTTPS URL and an API path such as /api.</string>
-    <string name="usenet_test_indexer">Test indexer</string>
+    <string name="usenet_test_indexer">Test Indexer</string>
     <string name="usenet_test_running">Checking indexer capabilities…</string>
     <string name="usenet_test_success">Indexer connection succeeded.</string>
     <string name="usenet_test_failed">Could not connect. Check the API URL, key and indexer limits.</string>
-    <string name="usenet_edit_provider">Edit NNTP provider</string>
-    <string name="usenet_edit_indexer">Edit Newznab indexer</string>
+    <string name="usenet_edit_provider">Edit NNTP Provider</string>
+    <string name="usenet_edit_indexer">Edit Newznab Indexer</string>
     <string name="usenet_priority">Priority</string>
     <string name="usenet_priority_value">Priority %1$d</string>
     <string name="usenet_priority_highest">%1$d (highest)</string>
@@ -112,7 +112,7 @@
     <string name="usenet_stream_formatter">Use Debrid Formatting</string>
     <string name="usenet_stream_formatter_description">Show each result with the templates from Connected Services → Formatting, like Debrid sources, instead of its usual details.</string>
     <string name="usenet_hide_duplicates_description">Show each release once. Prefer copies with matching languages, then the indexer with the highest priority.</string>
-    <string name="usenet_provider_test">Test provider</string>
+    <string name="usenet_provider_test">Test Provider</string>
     <string name="usenet_provider_test_running">Connecting to the provider…</string>
     <string name="usenet_provider_test_success">Connected and signed in.</string>
     <string name="usenet_provider_test_connected">Connected. No sign-in was needed.</string>
@@ -129,7 +129,7 @@
     <string name="usenet_provider_tune_stop">Stop</string>
     <string name="usenet_provider_tune_stopped">Stopped. Nothing was changed.</string>
     <string name="usenet_provider_tune_apply">Apply</string>
-    <string name="usenet_provider_tune_again">Run again</string>
+    <string name="usenet_provider_tune_again">Run Again</string>
     <string name="usenet_provider_tune_close">Close</string>
     <string name="usenet_provider_tune_preparing">Connecting to the provider…</string>
     <string name="usenet_provider_tune_limit_running">Checking the connection limit: %1$d accepted so far…</string>
@@ -283,11 +283,11 @@
     <string name="usenet_filter_size">Size</string>
     <string name="usenet_filter_age">Age</string>
     <string name="usenet_filter_source">Source</string>
-    <string name="usenet_filter_limits">Release limits</string>
+    <string name="usenet_filter_limits">Release Limits</string>
     <string name="usenet_filter_configured">%1$d/4 lists set</string>
     <string name="usenet_sort_criteria">Select Criteria</string>
     <string name="usenet_sort_criteria_hint">The first criterion wins. Each next criterion breaks ties. Choose preferred values in Filters to add a category here.</string>
-    <string name="usenet_sort_ties">Sort remaining ties</string>
-    <string name="usenet_sort_oldest">Oldest first</string>
+    <string name="usenet_sort_ties">Sort Remaining Ties</string>
+    <string name="usenet_sort_oldest">Oldest First</string>
     <string name="usenet_filter_category">Category</string>
 </resources>

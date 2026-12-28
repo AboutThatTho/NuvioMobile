@@ -13,14 +13,14 @@
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">"Playback paused. Select a pane to retry sound."</string>
     <string name="iptv_multiview_reconnecting">"Reconnecting…"</string>
     <string name="iptv_multiview_sound">"SOUND"</string>
-    <string name="iptv_multiview_all_channels">"All channels"</string>
+    <string name="iptv_multiview_all_channels">"All Channels"</string>
     <string name="iptv_multiview_playlist">"Playlist"</string>
     <string name="iptv_multiview_no_matched_channel">"No matched channel for this game. Choose a broadcast on the Sports page first."</string>
     <string name="iptv_multiview_no_available_stream">"No available stream for this game right now. Choose another game or check its broadcasts on the Sports page."</string>
     <string name="iptv_multiview_no_other_streams">"No other streams for this game right now."</string>
     <string name="iptv_multiview_title_search">"Search"</string>
     <string name="iptv_multiview_title_game">"Game"</string>
-    <string name="iptv_multiview_title_other_streams">"Other streams"</string>
+    <string name="iptv_multiview_title_other_streams">"Other Streams"</string>
     <string name="iptv_multiview_title_games">"Games"</string>
     <string name="iptv_multiview_title_channels">"Channels"</string>
     <string name="iptv_multiview_tab_sports">"Sports"</string>

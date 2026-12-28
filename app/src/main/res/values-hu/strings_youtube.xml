@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">A YouTube nem igazolta vissza az üzenetet. Ez a csevegés korlátozhatja, hogy ki és milyen gyakran írhat.</string>
     <string name="nutube_tab_posts">Bejegyzések</string>
     <string name="nutube_channel_verified">Ellenőrzött</string>
+    <string name="nutube_settings_audio_preference">Előnyben részesített hang</string>
+    <string name="nutube_audio_pref_51">5.1 előnyben</string>
+    <string name="nutube_audio_pref_auto_sub">Automatikus módban a lejátszó választja ki az alapértelmezett hangsávot.</string>
+    <string name="nutube_audio_pref_51_sub">A kompatibilis 5.1-es sávokat (DDP, DD, majd AAC 5.1) részesíti előnyben, ha vannak. Egyébként automatikusan sztereó szól.</string>
+    <string name="nutube_audio_pref_ddp_sub">A kompatibilis Dolby Digital Plus (E-AC-3) sávokat részesíti előnyben, egyébként Dolby Digital vagy sztereó.</string>
+    <string name="nutube_audio_pref_dd_sub">A kompatibilis Dolby Digital (AC-3) sávokat részesíti előnyben, egyébként Dolby Digital Plus vagy sztereó.</string>
 </resources>

@@ -3,6 +3,6 @@
     <string name="remote_screen_sports">Sports</string>
     <string name="remote_no_previous_channel">Watch another channel first.</string>
     <string name="remote_button_stop">Stop</string>
-    <string name="remote_action_next_channel">Next channel</string>
-    <string name="remote_action_previous_channel">Previous channel in the list</string>
+    <string name="remote_action_next_channel">Next Channel</string>
+    <string name="remote_action_previous_channel">Previous Channel in the List</string>
 </resources>

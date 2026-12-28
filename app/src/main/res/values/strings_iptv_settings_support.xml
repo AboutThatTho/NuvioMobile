@@ -18,7 +18,7 @@
     <string name="iptv_settings_support_report_subtitle">Since the app started. ▲ ▼ to scroll.</string>
     <string name="iptv_settings_support_report_empty">Nothing yet: open Live TV first.</string>
     <string name="iptv_settings_support_capture_start">Capture screen performance for 5 minutes</string>
-    <string name="iptv_settings_support_capture_stop">Stop performance capture</string>
+    <string name="iptv_settings_support_capture_stop">Stop Performance Capture</string>
     <string name="iptv_settings_support_capture_hint">Close this report and use Guide, Sports or Multiview. Reopen it to see frame and stall measurements. Capture stops while the app is in the background.</string>
     <string name="iptv_settings_support_report_send">Send the whole report</string>
     <string name="iptv_settings_support_report_no_network">Connect this TV to Wi-Fi to send the report from your phone.</string>

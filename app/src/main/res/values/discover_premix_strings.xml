@@ -85,7 +85,7 @@
     <string name="discover_premix_own_from">From</string>
     <string name="discover_premix_own_blend">Blend</string>
     <string name="discover_premix_mix_it">Create Channel</string>
-    <string name="discover_premix_start_over">Start over</string>
+    <string name="discover_premix_start_over">Start Over</string>
     <string name="discover_premix_finding">Finding shows…</string>
     <plurals name="discover_premix_goes_in">
         <item quantity="one">%d show goes in</item>

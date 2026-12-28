@@ -33,15 +33,15 @@
     
 <string name="app_badge_hidden_page">Hidden from the Apps page</string>
     
-<string name="app_menu_apply_pack_to_all_short">Use for all apps</string>
+<string name="app_menu_apply_pack_to_all_short">Use for All Apps</string>
     
     
-<string name="app_menu_icon_default">Default (follows the icon pack)</string>
+<string name="app_menu_icon_default">Default (Follows the Icon Pack)</string>
     
 <string name="app_menu_icon_packs">Icon packs</string>
     
 <string name="app_menu_icon_system">System icon (ignore the icon pack)</string>
-<string name="app_menu_icon_custom">Custom image</string>
+<string name="app_menu_icon_custom">Custom Image</string>
 <string name="app_menu_icon_custom_failed">That file could not be used as an icon. Pick a PNG, JPG or WebP image.</string>
     
 <string name="app_menu_no_icon_packs">No icon packs installed on this device.</string>

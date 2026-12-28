@@ -37,7 +37,7 @@
     <string name="music_integrations_sources">Music sources</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Sign in</string>
-    <string name="music_account_sign_out">Sign out</string>
+    <string name="music_account_sign_out">Sign Out</string>
     <string name="music_account_add">Add another account</string>
     <string name="music_account_manage">Manage</string>
     <string name="music_account_tv_code">Sign in with a TV code</string>
@@ -100,7 +100,7 @@
     <string name="music_p2_download_this_track">Download This Track</string>
     <string name="music_p2_downloaded">Downloaded</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Exit canvas</string>
+    <string name="music_p2_exit_canvas">Exit Canvas</string>
     <string name="music_p2_featured">Featured</string>
     <string name="music_p2_finding_the_tv_s_network">Finding the TV\'s network address…</string>
     <string name="music_p2_google_drive_connected">Google Drive connected</string>
@@ -160,7 +160,7 @@
     <string name="music_p2_scanning">Scanning…</string>
     <string name="music_p2_scanning_the_device_and_connected">Scanning the device and connected drives…</string>
     <string name="music_p2_share">Share</string>
-    <string name="music_p2_share_over_network">Share over network</string>
+    <string name="music_p2_share_over_network">Share Over Network</string>
     <string name="music_p2_share_page_qr_code">Share page QR code</string>
     <string name="music_p2_shuffle">Shuffle</string>
     <string name="music_p2_shuffle_on">Shuffle on</string>
@@ -168,7 +168,7 @@
     <string name="music_p2_songs_you_like_on_youtube">Songs you like on YouTube Music will appear here.</string>
     <string name="music_p2_songs_you_like_will_appear">Songs you like will appear here.</string>
     <string name="music_p2_stop">Stop</string>
-    <string name="music_p2_stop_sharing">Stop sharing</string>
+    <string name="music_p2_stop_sharing">Stop Sharing</string>
     <string name="music_p2_the_music_service_didn_t">The music service didn\'t send anything back. Check the connection and try again.</string>
     <string name="music_p2_the_page_lists_every_local">The page lists every local track with individual download links and a Download all (.zip) button. Keep the TV on this screen while transferring.</string>
     <string name="music_p2_the_queue_starts_over_when">The queue starts over when this ends.</string>
@@ -179,7 +179,7 @@
     <string name="music_p2_transfer_to_a_computer">Transfer to a computer</string>
     <string name="music_p2_up_next">Up Next</string>
     <string name="music_p2_upload">Upload</string>
-    <string name="music_p2_upload_local_music">Upload local music</string>
+    <string name="music_p2_upload_local_music">Upload Local Music</string>
     <string name="music_p2_uploads_local_tracks_to_a">Uploads local tracks to a “Nuvio Music” folder in your own Drive.</string>
     <string name="music_p2_waiting">Waiting…</string>
     <string name="music_p2_waiting_for_approval">Waiting for approval…</string>
@@ -202,7 +202,7 @@
     <string name="music_sources_none_help">"Add a catalog that speaks the BitChord addon protocol and its tracks will appear first in Music search."</string>
     <string name="music_sources_substitution_on">"Addon substitution is on."</string>
     <string name="music_sources_checking">"Checking..."</string>
-    <string name="music_sources_test_add">"Test &amp; add"</string>
+    <string name="music_sources_test_add">"Test &amp; Add"</string>
     <string name="music_sources_no_answer">"The addon didn't answer."</string>
     <string name="music_sources_answered_version">"%1$s answered (v%2$s)."</string>
     <string name="music_sources_none_title">"No sources yet"</string>
@@ -231,8 +231,8 @@
     <string name="music_sources_substitution_off">"Addon substitution is off."</string>
     <string name="music_sources_skipped">"This source is skipped in search and playback."</string>
     <string name="music_sources_prefer_title">"Prefer addon playback"</string>
-    <string name="music_integrations_setup_webdav">"Set up WebDAV"</string>
-    <string name="music_integrations_add_source">"Add a source"</string>
+    <string name="music_integrations_setup_webdav">"Set Up WebDAV"</string>
+    <string name="music_integrations_add_source">"Add a Source"</string>
     <string name="music_integrations_lastfm_username">"Last.fm username"</string>
     <string name="music_integrations_connected_to">"Connected to %1$s"</string>
     <string name="music_integrations_close">"Close integrations"</string>
@@ -245,9 +245,9 @@
     <string name="music_integrations_password">"Password"</string>
     <string name="music_integrations_navidrome_help">"Link a Navidrome / Subsonic music server."</string>
     <string name="music_integrations_log_in">"Log In"</string>
-    <string name="music_integrations_turn_scrobbling_on">"Turn scrobbling on"</string>
-    <string name="music_integrations_turn_scrobbling_off">"Turn scrobbling off"</string>
-    <string name="music_integrations_manage_sources">"Manage sources"</string>
+    <string name="music_integrations_turn_scrobbling_on">"Turn Scrobbling On"</string>
+    <string name="music_integrations_turn_scrobbling_off">"Turn Scrobbling Off"</string>
+    <string name="music_integrations_manage_sources">"Manage Sources"</string>
     <string name="music_integrations_lastfm_privacy">"Your password is sent once to Last.fm and never stored. Only the session key stays on this TV."</string>
     <string name="music_integrations_lastfm_unavailable">"Last.fm sign-in isn't configured in this build."</string>
     <string name="music_integrations_open_navidrome">"Open Navidrome"</string>
@@ -272,11 +272,11 @@
     <string name="music_webdav_subtitle">"Stream music from your own server."</string>
     <string name="music_server">"Server"</string>
     <string name="music_waiting_for_phone">"Waiting for your phone."</string>
-    <string name="music_play_folder">"Play folder"</string>
+    <string name="music_play_folder">"Play Folder"</string>
     <string name="music_navidrome_no_albums">"No albums on this server yet."</string>
     <string name="music_navidrome_user_placeholder">"Your Navidrome user"</string>
     <string name="music_webdav_url_error">"The server URL must start with http:// or https://."</string>
-    <string name="music_play_album">"Play album"</string>
+    <string name="music_play_album">"Play Album"</string>
     <string name="music_webdav_no_files">"No music files in this folder."</string>
     <string name="music_navidrome_no_playlists">"No playlists on this server yet."</string>
     <string name="music_server_url">"Server URL"</string>
@@ -285,11 +285,11 @@
     <string name="music_navidrome_remote_help">"Use the TV remote if you prefer. Only a token derived from your password is stored."</string>
     <string name="music_navidrome_qr">"Navidrome phone link QR code"</string>
     <string name="music_navidrome_link_subsonic">"Link your Subsonic-compatible music server."</string>
-    <string name="music_show_new_qr">"Show new QR"</string>
+    <string name="music_show_new_qr">"Show New QR"</string>
     <string name="music_connecting">"Connecting…"</string>
     <string name="music_save_to_library">"Save to Library"</string>
     <string name="music_webdav_connect">"Connect your server"</string>
-    <string name="music_webdav_save_changes">"Save changes"</string>
+    <string name="music_webdav_save_changes">"Save Changes"</string>
     <string name="music_webdav_help">"Enter the collection URL and credentials. Files stream directly from the server; nothing is uploaded."</string>
     <string name="music_collection_empty">"This collection is empty."</string>
     <string name="music_navidrome_link_server">"Link your server."</string>
@@ -370,7 +370,7 @@
         <item quantity="other">"%1$d tracks"</item>
     </plurals>
     <string name="music_error_something">"Something went wrong"</string>
-    <string name="music_error_try_again">"Try again"</string>
+    <string name="music_error_try_again">"Try Again"</string>
     <string name="music_share_no_network">"No network address was found. Connect the TV to Wi-Fi or Ethernet."</string>
     <string name="music_share_start_failed">"Couldn't start sharing."</string>
     <string name="music_share_read_failed">"Couldn't read that file."</string>
@@ -419,10 +419,10 @@
     <string name="music_link_expired">"The phone link expired. Show a new QR code."</string>
     <string name="music_no_network">"No network address found. Connect the TV to Wi-Fi or Ethernet."</string>
     <string name="music_party_added_by">"Added by %1$s"</string>
-    <string name="music_party_remove_queue">"Remove from queue"</string>
+    <string name="music_party_remove_queue">"Remove from Queue"</string>
     <string name="music_player_no_radio">"No radio tracks were found."</string>
     <string name="music_player_playback_failed">"Playback failed: %1$s"</string>
-    <string name="music_settings_content_description">"Music settings"</string>
+    <string name="music_settings_content_description">"Music Settings"</string>
     <string name="music_player_radio_failed">"Couldn't start the radio."</string>
     <string name="music_drive_cant_reach_google">"Couldn't reach Google. Try again."</string>
     <string name="music_drive_signin_not_started">"Google didn't start the sign-in."</string>

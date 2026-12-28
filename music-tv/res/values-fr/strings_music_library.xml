@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Artistes écoutés"</string>
     <string name="music_stat_top_artist">"Artiste favori"</string>
     <string name="music_stat_top_song">"Titre favori"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + cet appareil</string>
+    <string name="music_lib_this_device">Cet appareil</string>
+    <string name="music_lib_badge_device">Appareil</string>
 </resources>

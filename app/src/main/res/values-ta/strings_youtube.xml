@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube உங்கள் செய்தியை உறுதிப்படுத்தவில்லை. இந்த அரட்டையில் யார் எழுதலாம் அல்லது எவ்வளவு அடிக்கடி என்பது வரையறுக்கப்பட்டிருக்கலாம்.</string>
     <string name="nutube_tab_posts">இடுகைகள்</string>
     <string name="nutube_channel_verified">சரிபார்க்கப்பட்டது</string>
+    <string name="nutube_settings_audio_preference">ஆடியோ விருப்பம்</string>
+    <string name="nutube_audio_pref_51">5.1-க்கு முன்னுரிமை</string>
+    <string name="nutube_audio_pref_auto_sub">தானியங்கியில் இயல்பு ஆடியோ டிராக்கை பிளேயரே தேர்ந்தெடுக்கும்.</string>
+    <string name="nutube_audio_pref_51_sub">இணக்கமான 5.1 சரவுண்ட் டிராக்குகள் (DDP, DD, பின்னர் AAC 5.1) இருந்தால் அவற்றுக்கு முன்னுரிமை. இல்லையெனில் தானாகவே ஸ்டீரியோ.</string>
+    <string name="nutube_audio_pref_ddp_sub">இணக்கமான Dolby Digital Plus (E-AC-3) டிராக்குகளுக்கு முன்னுரிமை; இல்லையெனில் Dolby Digital அல்லது ஸ்டீரியோ.</string>
+    <string name="nutube_audio_pref_dd_sub">இணக்கமான Dolby Digital (AC-3) டிராக்குகளுக்கு முன்னுரிமை; இல்லையெனில் Dolby Digital Plus அல்லது ஸ்டீரியோ.</string>
 </resources>

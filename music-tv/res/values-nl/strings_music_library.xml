@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Beluisterde artiesten"</string>
     <string name="music_stat_top_artist">"Topartiest"</string>
     <string name="music_stat_top_song">"Topnummer"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + dit apparaat</string>
+    <string name="music_lib_this_device">Dit apparaat</string>
+    <string name="music_lib_badge_device">Apparaat</string>
 </resources>

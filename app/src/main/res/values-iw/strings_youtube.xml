@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube לא אישר את ההודעה. ייתכן שהצ\'אט הזה מגביל מי יכול לכתוב או באיזו תדירות.</string>
     <string name="nutube_tab_posts">פוסטים</string>
     <string name="nutube_channel_verified">מאומת</string>
+    <string name="nutube_settings_audio_preference">העדפת שמע</string>
+    <string name="nutube_audio_pref_51">העדפת 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">במצב אוטומטי הנגן בוחר את רצועת השמע המוגדרת כברירת מחדל.</string>
+    <string name="nutube_audio_pref_51_sub">מעדיף רצועות סראונד 5.1 תואמות (DDP, ‏DD ואז AAC 5.1) כשהן זמינות. אחרת עובר אוטומטית לסטריאו.</string>
+    <string name="nutube_audio_pref_ddp_sub">מעדיף רצועות Dolby Digital Plus ‏(E-AC-3) תואמות, אחרת Dolby Digital או סטריאו.</string>
+    <string name="nutube_audio_pref_dd_sub">מעדיף רצועות Dolby Digital ‏(AC-3) תואמות, אחרת Dolby Digital Plus או סטריאו.</string>
 </resources>

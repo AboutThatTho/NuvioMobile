@@ -14,7 +14,7 @@
     <string name="nutube_sb_skipped">Skipped: %1$s</string>
     <string name="nutube_sb_jump_prompt">Jump to the highlight?</string>
     <!-- SponsorBlock settings -->
-    <string name="nutube_sb_ask_title">Ask before skipping</string>
+    <string name="nutube_sb_ask_title">Ask Before Skipping</string>
     <string name="nutube_sb_ask_sub">These kinds show a card that skips when you press OK. The rest skip by themselves.</string>
     <string name="nutube_sb_ask_dialog_sub">Pick the kinds that ask first</string>
     <string name="nutube_sb_ask_none">Never</string>
@@ -43,7 +43,7 @@
     <string name="nutube_channel_pinned_toast">Pinned. It\'s in the Pinned line under the tabs.</string>
     <string name="nutube_channel_unpinned_toast">Taken off the Pinned line</string>
     <string name="nutube_pinned_unpin">Unpin</string>
-    <string name="nutube_hide_row">Hide this row</string>
+    <string name="nutube_hide_row">Hide This Row</string>
     <string name="nutube_hide_row_desc">“%1$s” stops showing on Home</string>
     <string name="nutube_hide_row_toast">Row hidden. It comes back from Settings › nuTube › Hidden Home Rows.</string>
     <string name="nutube_hidden_rows_title">Hidden Home Rows</string>
@@ -53,6 +53,6 @@
     <!-- Phone: nuTube videos upright, as in the YouTube app -->
     <string name="nutube_upright_title">Play Videos Upright</string>
     <string name="nutube_upright_sub">On a phone, the video plays at the top with its details and related videos under it, like the YouTube app. Turn the phone sideways, or tap the full-screen button, for full screen.</string>
-    <string name="nutube_full_screen">Full screen</string>
-    <string name="nutube_full_screen_exit">Leave full screen</string>
+    <string name="nutube_full_screen">Full Screen</string>
+    <string name="nutube_full_screen_exit">Leave Full Screen</string>
 </resources>

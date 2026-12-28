@@ -315,8 +315,6 @@
     <string name="nutube_channel_verified">Verificado</string>
     <string name="nutube_settings_audio_preference">Preferência de Áudio</string>
     <string name="nutube_audio_pref_51">Priorizar 5.1</string>
-    <string name="nutube_audio_pref_ddp">Dolby Digital Plus (DDP)</string>
-    <string name="nutube_audio_pref_dd">Dolby Digital (DD)</string>
     <string name="nutube_audio_pref_auto_sub">Automático deixa o player escolher a faixa de áudio padrão.</string>
     <string name="nutube_audio_pref_51_sub">Prioriza faixas 5.1 compatíveis (DDP, DD e depois AAC 5.1) quando disponíveis. Volta para estéreo automaticamente.</string>
     <string name="nutube_audio_pref_ddp_sub">Prioriza faixas Dolby Digital Plus (E-AC-3) compatíveis, com fallback para Dolby Digital ou estéreo.</string>

@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTubeでメッセージを確認できませんでした。このチャットでは、書き込める人や頻度が制限されている可能性があります。</string>
     <string name="nutube_tab_posts">投稿</string>
     <string name="nutube_channel_verified">確認済み</string>
+    <string name="nutube_settings_audio_preference">音声の優先設定</string>
+    <string name="nutube_audio_pref_51">5.1 を優先</string>
+    <string name="nutube_audio_pref_auto_sub">「自動」では、プレーヤーが既定の音声トラックを選びます。</string>
+    <string name="nutube_audio_pref_51_sub">対応する 5.1 サラウンド（DDP、DD、AAC 5.1 の順）があれば優先します。ない場合は自動でステレオになります。</string>
+    <string name="nutube_audio_pref_ddp_sub">対応する Dolby Digital Plus（E-AC-3）を優先し、ない場合は Dolby Digital かステレオを使います。</string>
+    <string name="nutube_audio_pref_dd_sub">対応する Dolby Digital（AC-3）を優先し、ない場合は Dolby Digital Plus かステレオを使います。</string>
 </resources>

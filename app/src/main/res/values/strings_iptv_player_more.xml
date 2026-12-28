@@ -30,10 +30,10 @@
     <string name="iptv_pl_si_shape_ignored">(stream\'s shape ignored: it says %1$s)</string>
     <string name="iptv_pl_si_shape_stream">(stream\'s shape)</string>
     <string name="iptv_pl_si_shape">Shape</string>
-    <string name="iptv_pl_si_frame_rate">Frame rate</string>
+    <string name="iptv_pl_si_frame_rate">Frame Rate</string>
     <string name="iptv_pl_si_video">Video</string>
     <string name="iptv_pl_si_unknown">Unknown</string>
-    <string name="iptv_pl_si_video_bitrate">Video bitrate</string>
+    <string name="iptv_pl_si_video_bitrate">Video Bitrate</string>
     <string name="iptv_pl_si_not_known">Not known yet</string>
     <string name="iptv_pl_si_audio">Audio</string>
     <string name="iptv_pl_si_captions">Captions</string>

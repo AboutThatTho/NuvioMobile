@@ -25,8 +25,8 @@
     <string name="iptv_place_network">NETWORK</string>
     <string name="iptv_place_free">%1$s free</string>
     <string name="iptv_place_folder">Folder: %1$s</string>
-    <string name="iptv_place_top_of_drive">Top of the drive</string>
-    <string name="iptv_place_app_folder">App\'s own folder</string>
+    <string name="iptv_place_top_of_drive">Top of the Drive</string>
+    <string name="iptv_place_app_folder">App\'s Own Folder</string>
     <string name="iptv_place_pick_folder">Pick a folder to use it</string>
     <string name="iptv_place_in_use">In use</string>
     <string name="iptv_place_now_saving">New recordings go to %1$s</string>

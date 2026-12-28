@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube nu a confirmat mesajul. Acest chat poate limita cine poate scrie sau cât de des.</string>
     <string name="nutube_tab_posts">Postări</string>
     <string name="nutube_channel_verified">Verificat</string>
+    <string name="nutube_settings_audio_preference">Preferință audio</string>
+    <string name="nutube_audio_pref_51">Preferă 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Automat lasă playerul să aleagă pista audio implicită.</string>
+    <string name="nutube_audio_pref_51_sub">Preferă pistele surround 5.1 compatibile (DDP, DD, apoi AAC 5.1) când există. Altfel trece automat la stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Preferă pistele Dolby Digital Plus (E-AC-3) compatibile, altfel Dolby Digital sau stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Preferă pistele Dolby Digital (AC-3) compatibile, altfel Dolby Digital Plus sau stereo.</string>
 </resources>

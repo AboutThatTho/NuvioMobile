@@ -13,4 +13,6 @@
         <item quantity="few">%d skladbe</item>
         <item quantity="other">%d skladb</item>
     </plurals>
+    <string name="music_dl_on_this_device">V tej napravi</string>
+    <string name="music_dl_local_subtitle_device">Prenesene skladbe in glasba v tej napravi</string>
 </resources>

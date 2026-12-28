@@ -55,7 +55,7 @@ class PhoneMixOwnTest {
         settle()
         touch.picture(compose, "own-$name")
         val row = compose.onNodeWithText("Decade").getUnclippedBoundsInRoot()
-        compose.onNodeWithText("Start over").assertDoesNotExist()
+        compose.onNodeWithText("Start Over").assertDoesNotExist()
         compose.onNodeWithText("Decade").performClick()
         settle()
         touch.picture(compose, "own-$name-menu")
@@ -65,7 +65,7 @@ class PhoneMixOwnTest {
         assertEquals(DiscoverMixDecade.NINETIES, state.value.recipe.decade)
         touch.picture(compose, "own-$name-chosen")
         val wide = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot().right
-        listOf("Create Channel", "Start over", "15 shows").forEach {
+        listOf("Create Channel", "Start Over", "15 shows").forEach {
             val at = compose.onNodeWithText(it, substring = true).performScrollTo().getUnclippedBoundsInRoot()
             assertTrue("$it: $at", at.left.value >= 0 && at.right <= wide)
         }

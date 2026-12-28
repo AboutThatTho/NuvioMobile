@@ -663,7 +663,7 @@
     <string name="iptv_sports_event_listings">Event-Listen</string>
     <string name="iptv_sports_scheduled_events">Geplante Events</string>
     <string name="iptv_sports_tv_guide_listings">TV-Guide-Listen</string>
-    <string name="iptv_sports_both">Both</string>
+    <string name="iptv_sports_both">Beide</string>
     <string name="iptv_sports_event_listings_hint">Wähle die Eventkarten, die für diese Liga angezeigt werden. Geplante Events kommen aus den Sport-Feeds; TV-Guide-Einträge sind zusätzliche Events aus deinem Guide. Dein Guide hilft weiterhin, Sender für geplante Events zu finden. Namen, denen du folgst, bleiben enthalten.</string>
     <string name="iptv_sports_following_count">FOLGE ICH · %1$d</string>
     <string name="iptv_sports_following_empty">Noch nichts: Wähle unten ein Team.</string>
@@ -830,7 +830,7 @@
     <string name="iptv_fix_match_year_hint">Jahr</string>
     <string name="iptv_fix_match_filter_all">Alle</string>
     <string name="iptv_fix_match_filter_shows">Serien</string>
-    <string name="iptv_fix_match_filter_movies">Movies</string>
+    <string name="iptv_fix_match_filter_movies">Filme</string>
     <string name="iptv_fix_match_no_results">Nichts gefunden. Versuch einen kürzeren Namen, ändere Alle / Sendungen / Filme, lösche das Jahr oder füge die IMDb-ID ein.</string>
     <string name="iptv_fix_match_show">Show</string>
     <string name="iptv_fix_match_movie">Film</string>
@@ -1164,7 +1164,7 @@
     <string name="iptv_sports_sport_darts">Darts</string>
     <string name="iptv_sports_sport_snooker">Snooker</string>
     <string name="iptv_sports_sport_wrestling">Wrestling</string>
-    <string name="iptv_sports_sport_aussie_rules">Aussie Rules</string>
+    <string name="iptv_sports_sport_aussie_rules">Australian Football</string>
     <string name="iptv_sports_sport_volleyball">Volleyball</string>
     <string name="iptv_sports_sport_lacrosse">Lacrosse</string>
     <string name="iptv_sports_sport_gaelic">Gälische Spiele</string>
@@ -1366,7 +1366,7 @@
     <string name="iptv_rec_hevc_bundle_ambiguous_decode_times">Das umgewandelte MP4 hat mehrdeutige Fragment-Decode-Zeiten</string>
     <string name="iptv_rec_hevc_bundle_truncated_metadata_number">Abgeschnittene umgewandelte MP4-Metadatennummer</string>
     <string name="iptv_rec_hevc_bundle_timestamp_too_large">Der Zeitstempel oder die Boxlänge des umgewandelten MP4 ist zu groß</string>
-    <string name="iptv_sports_match_guide">Guide: %1$s</string>
+    <string name="iptv_sports_match_guide">Programmführer: %1$s</string>
     <string name="iptv_sports_match_channel_name">Sendername</string>
     <string name="iptv_sports_match_listed_by_espn">%1$s von ESPN gelistet</string>
     <string name="iptv_sports_match_your_channel">Dein Sender für %1$s</string>
@@ -1431,15 +1431,15 @@
     <string name="iptv_multiview_couldnt_start">Dieses Gerät konnte diesen Stream nicht starten. Versuch einen anderen Sender.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Sender</string>
-    <string name="iptv_sports_region_us">United States</string>
-    <string name="iptv_sports_region_uk">United Kingdom</string>
+    <string name="iptv_sports_region_us">Vereinigte Staaten</string>
+    <string name="iptv_sports_region_uk">Vereinigtes Königreich</string>
     <string name="iptv_sports_region_ie">Irland</string>
     <string name="iptv_sports_region_ca">Kanada</string>
     <string name="iptv_sports_region_au">Australien &amp; Neuseeland</string>
     <string name="iptv_sports_region_other">Woanders</string>
     <string name="iptv_sports_region_english_long">Englisch (UK, USA, Irland, Kanada, Australien)</string>
-    <string name="iptv_sports_region_english_short">English</string>
-    <string name="iptv_sports_lang_es">Spanish</string>
+    <string name="iptv_sports_region_english_short">Englisch</string>
+    <string name="iptv_sports_lang_es">Spanisch</string>
     <string name="iptv_sports_lang_fr">Französisch</string>
     <string name="iptv_sports_lang_de">Deutsch</string>
     <string name="iptv_sports_lang_it">Italienisch</string>

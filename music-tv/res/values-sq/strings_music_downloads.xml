@@ -11,4 +11,6 @@
         <item quantity="one">%d këngë</item>
         <item quantity="other">%d këngë</item>
     </plurals>
+    <string name="music_dl_on_this_device">Në këtë pajisje</string>
+    <string name="music_dl_local_subtitle_device">Këngët që ke shkarkuar dhe muzika në këtë pajisje</string>
 </resources>

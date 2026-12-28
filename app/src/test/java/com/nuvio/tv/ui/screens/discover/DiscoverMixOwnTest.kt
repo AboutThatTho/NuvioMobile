@@ -124,7 +124,7 @@ class DiscoverMixOwnTest {
         press(Key.DirectionDown); press(Key.DirectionRight, 18)
         press(Key.DirectionDown); press(Key.DirectionLeft, 2); press(Key.DirectionRight, 2)
         press(Key.DirectionDown); compose.onNodeWithText("Create Channel").assertIsFocused()
-        press(Key.DirectionRight); compose.onNodeWithText("Start over").assertIsFocused()
+        press(Key.DirectionRight); compose.onNodeWithText("Start Over").assertIsFocused()
         checkPosters()
     }
 

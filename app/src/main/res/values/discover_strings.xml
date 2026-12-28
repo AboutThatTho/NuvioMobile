@@ -40,7 +40,7 @@
     </plurals>
     <string name="discover_your_thumbs_page_sub">Press OK on a title to change or clear its rating</string>
     <string name="discover_row_because_title">Because you watched %1$s</string>
-    <string name="discover_tile_surprise">Surprise me</string>
+    <string name="discover_tile_surprise">Surprise Me</string>
     <string name="discover_tile_more">More…</string>
     <string name="discover_picker_title">Find something</string>
     <string name="discover_save_row">Save as a Home row</string>

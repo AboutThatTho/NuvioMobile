@@ -81,9 +81,9 @@
     <string name="usenet_connections">Max Connections</string>
     <string name="usenet_connections_description">Automatic follows the server allowances supplied by your addon.</string>
     <string name="usenet_automatic">Automatic</string>
-    <string name="usenet_low_memory">Low memory</string>
+    <string name="usenet_low_memory">Low Memory</string>
     <string name="usenet_balanced">Balanced</string>
-    <string name="usenet_throughput">High throughput</string>
+    <string name="usenet_throughput">High Throughput</string>
     <string name="usenet_opening">Opening Usenet stream…</string>
     <string name="usenet_failed">Usenet stream could not be opened</string>
     <string name="usenet_engine_missing">Usenet engine is missing for this device\'s CPU</string>

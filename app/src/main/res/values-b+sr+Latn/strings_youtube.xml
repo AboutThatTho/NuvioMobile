@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube nije potvrdio poruku. Ovo ćaskanje možda ograničava ko može da piše ili koliko često.</string>
     <string name="nutube_tab_posts">Objave</string>
     <string name="nutube_channel_verified">Verifikovano</string>
+    <string name="nutube_settings_audio_preference">Željeni zvuk</string>
+    <string name="nutube_audio_pref_51">Prednost za 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Automatski prepušta plejeru da izabere podrazumevani zvučni zapis.</string>
+    <string name="nutube_audio_pref_51_sub">Daje prednost kompatibilnim 5.1 zapisima (DDP, DD, pa AAC 5.1) kad postoje. Inače se automatski koristi stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Daje prednost kompatibilnim Dolby Digital Plus (E-AC-3) zapisima, inače Dolby Digital ili stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Daje prednost kompatibilnim Dolby Digital (AC-3) zapisima, inače Dolby Digital Plus ili stereo.</string>
 </resources>

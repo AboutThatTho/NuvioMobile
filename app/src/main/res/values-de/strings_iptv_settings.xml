@@ -650,7 +650,7 @@
     <string name="iptv_settings_1_s_and_its_guide">"%1$s und sein Guide"</string>
     <string name="iptv_settings_guide_link_optional">"Guide-Link (EPG) (optional)"</string>
     <string name="iptv_settings_guides">"Guides"</string>
-    <string name="iptv_settings_guides_value">"Guides: %1$s"</string>
+    <string name="iptv_settings_guides_value">"Programmführer: %1$s"</string>
     <string name="iptv_settings_guides_all">"Alle"</string>
     <string name="iptv_settings_guides_count">"%1$d von %2$d"</string>
     <string name="iptv_settings_guides_description">"Aus welchen Guides %1$s seine Sendungen bezieht. „EPG zuweisen“ zeigt für seine Sender nur diese Guides."</string>

@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube nie potwierdził wiadomości. Ten czat może ograniczać, kto może pisać lub jak często.</string>
     <string name="nutube_tab_posts">Posty</string>
     <string name="nutube_channel_verified">Zweryfikowany</string>
+    <string name="nutube_settings_audio_preference">Preferowany dźwięk</string>
+    <string name="nutube_audio_pref_51">Preferuj 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">W trybie automatycznym odtwarzacz sam wybiera domyślną ścieżkę dźwiękową.</string>
+    <string name="nutube_audio_pref_51_sub">Preferuje zgodne ścieżki 5.1 (DDP, DD, potem AAC 5.1), jeśli są dostępne. W przeciwnym razie automatycznie używa stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Preferuje zgodne ścieżki Dolby Digital Plus (E-AC-3), w przeciwnym razie Dolby Digital lub stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Preferuje zgodne ścieżki Dolby Digital (AC-3), w przeciwnym razie Dolby Digital Plus lub stereo.</string>
 </resources>

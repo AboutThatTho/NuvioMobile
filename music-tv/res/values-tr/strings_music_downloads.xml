@@ -12,4 +12,6 @@
         <item quantity="one">%d şarkı</item>
         <item quantity="other">%d şarkı</item>
     </plurals>
+    <string name="music_dl_on_this_device">Bu cihazda</string>
+    <string name="music_dl_local_subtitle_device">İndirdiğin şarkılar ve bu cihazdaki müzikler</string>
 </resources>

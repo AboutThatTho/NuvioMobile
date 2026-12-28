@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">لم يؤكد YouTube رسالتك. قد تقيّد هذه الدردشة من يمكنه الكتابة أو عدد المرات.</string>
     <string name="nutube_tab_posts">المنشورات</string>
     <string name="nutube_channel_verified">تم التحقق منها</string>
+    <string name="nutube_settings_audio_preference">تفضيل الصوت</string>
+    <string name="nutube_audio_pref_51">تفضيل 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">يترك الوضع التلقائي للمشغّل اختيار المسار الصوتي الافتراضي.</string>
+    <string name="nutube_audio_pref_51_sub">يفضّل مسارات الصوت المحيطي 5.1 المتوافقة (DDP ثم DD ثم AAC 5.1) عند توفرها، ويعود إلى الستيريو تلقائيًا.</string>
+    <string name="nutube_audio_pref_ddp_sub">يفضّل مسارات Dolby Digital Plus (E-AC-3) المتوافقة، ثم Dolby Digital أو الستيريو.</string>
+    <string name="nutube_audio_pref_dd_sub">يفضّل مسارات Dolby Digital (AC-3) المتوافقة، ثم Dolby Digital Plus أو الستيريو.</string>
 </resources>

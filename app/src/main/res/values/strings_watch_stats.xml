@@ -2,7 +2,7 @@
 <resources>
     <string name="watch_stats_title">Watch Stats</string>
     <string name="watch_stats_entry_detail">Watched totals and viewing activity by profile</string>
-    <string name="watch_stats_track">Track viewing activity</string>
+    <string name="watch_stats_track">Track Viewing Activity</string>
     <string name="watch_stats_track_detail">Save play counts and viewing time on this device for all profiles. Off by default.</string>
     <string name="watch_stats_profile">Profile</string>
     <string name="watch_stats_check_access">Checking profile access…</string>

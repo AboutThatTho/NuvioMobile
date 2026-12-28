@@ -244,7 +244,7 @@ private fun DownloadedCard(shown: Downloaded, onPlay: (List<Song>, Int) -> Unit,
     val movable = complete.mapNotNull { it.file?.id }
     val title = if (shown is DownloadedAlbum) shown.name else first.song.title
     val where = songs.firstNotNullOfOrNull { it.file?.folderLabel?.takeIf { l -> l.isNotBlank() } }
-        ?: stringResource(R.string.music_dl_on_this_tv)
+        ?: stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_dl_on_this_tv, R.string.music_dl_on_this_device))
     Column(
         modifier.musicPanel(18.dp).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),

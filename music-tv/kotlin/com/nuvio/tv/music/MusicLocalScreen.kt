@@ -106,8 +106,8 @@ internal fun MusicLocalScreen(
         item(key = "local-header") {
             NuvioPageTop(
                 stringResource(R.string.music_p2_local_music),
-                Modifier.padding(horizontal = 26.dp),
-                stringResource(R.string.music_dl_local_subtitle),
+                Modifier.padding(horizontal = musicEdge()),
+                stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_dl_local_subtitle, R.string.music_dl_local_subtitle_device)),
                 actions = {
                     MusicButton(
                         icon = Icons.Default.FolderOpen,
@@ -197,7 +197,7 @@ internal fun MusicLocalScreen(
 
         // Songs downloaded from Music (files in the download folder, wherever it is): first, grouped by album.
         item(key = "local-downloaded") {
-            LocalDownloadedSection(onPlay = onPlay, modifier = Modifier.padding(horizontal = 26.dp))
+            LocalDownloadedSection(onPlay = onPlay, modifier = Modifier.padding(horizontal = musicEdge()))
         }
         if (!hasPermission) {
             item(key = "local-permission") {
@@ -209,13 +209,13 @@ internal fun MusicLocalScreen(
                     onClick = {
                         permissionLauncher.launch(LocalMusicRepository.requiredPermission())
                     },
-                    modifier = Modifier.padding(horizontal = 26.dp)
+                    modifier = Modifier.padding(horizontal = musicEdge())
                 )
             }
         } else if (scanning || !scanned) {
             item(key = "local-scanning") {
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 26.dp, vertical = 24.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = musicEdge(), vertical = 24.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
@@ -247,13 +247,13 @@ internal fun MusicLocalScreen(
                     message = stringResource(R.string.music_p2_plug_in_a_usb_drive),
                     actionLabel = stringResource(R.string.music_p2_scan_again),
                     onClick = { LocalMusicRepository.scan(context) },
-                    modifier = Modifier.padding(horizontal = 26.dp)
+                    modifier = Modifier.padding(horizontal = musicEdge())
                 )
             }
         } else {
             item(key = "local-count") {
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 26.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = musicEdge()),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -282,7 +282,7 @@ internal fun MusicLocalScreen(
                     isCurrent = playback.song?.videoId == song.videoId,
                     isPlaying = playback.isPlaying && playback.song?.videoId == song.videoId,
                     onClick = { onPlay(tracks, index) },
-                    modifier = Modifier.padding(horizontal = 26.dp)
+                    modifier = Modifier.padding(horizontal = musicEdge())
                 )
             }
         }
@@ -302,7 +302,7 @@ private fun LocalSharePanel(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 26.dp)
+            .padding(horizontal = musicEdge())
             .musicPanel(14.dp)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -412,7 +412,7 @@ private fun LocalDrivePanel(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 26.dp)
+            .padding(horizontal = musicEdge())
             .musicPanel(14.dp)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)

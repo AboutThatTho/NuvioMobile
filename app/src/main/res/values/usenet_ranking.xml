@@ -1,6 +1,6 @@
 <resources>
     <string name="usenet_ranking_title">Sorting Profile</string>
-    <string name="usenet_ranking_original">Current sorting</string>
+    <string name="usenet_ranking_original">Current Sorting</string>
     <string name="usenet_ranking_original_desc">Keep your existing sort order and search limits.</string>
     <string name="usenet_ranking_balanced">Balanced</string>
     <string name="usenet_ranking_balanced_desc">Quality tiers and trusted release groups, with a preference for movies under 30 GB and episodes under 5 GB. Larger releases remain available.</string>
@@ -12,7 +12,7 @@
     <string name="usenet_ranking_hd_sdr_desc">Prefer 1080p and 720p releases without HDR or Dolby Vision labels, with a boost for AVC video and AAC or Dolby Digital Plus audio. Keep other formats as alternatives. Release labels cannot guarantee playback compatibility.</string>
     <string name="usenet_ranking_language">Preferred Language</string>
     <string name="usenet_ranking_language_hint">Prefer releases labelled with this audio language before quality and size. Other and unlabelled releases remain available. Applies to native Usenet only.</string>
-    <string name="usenet_ranking_any_language">No language preference</string>
+    <string name="usenet_ranking_any_language">No Language Preference</string>
     <string name="usenet_ranking_multi_audio">Multiple audio languages</string>
     <string name="usenet_ranking_dual_audio">Dual audio</string>
     <string name="usenet_ranking_custom">Custom profile</string>

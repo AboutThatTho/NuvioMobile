@@ -180,7 +180,7 @@
     <string name="hero_remove_from_library">Remove from Library</string>
     <string name="hero_mark_watched">Mark as Watched</string>
     <string name="hero_mark_unwatched">Mark as Unwatched</string>
-    <string name="hero_play_trailer">Play trailer</string>
+    <string name="hero_play_trailer">Play Trailer</string>
     <string name="hero_press_back_trailer">Press back to exit trailer</string>
     <string name="hero_synopsis_read_more">Read more</string>
     <string name="hero_synopsis_dismiss_hint">Press back to close</string>
@@ -318,7 +318,7 @@
     <string name="action_saving">Saving…</string>
     <string name="appearance_language">App Language</string>
     <string name="appearance_language_subtitle">Override system language</string>
-    <string name="appearance_language_system">System default</string>
+    <string name="appearance_language_system">System Default</string>
     <string name="appearance_language_dialog_title">Choose Language</string>
     <string name="appearance_language_restart_hint">Restart the app to apply the language change.</string>
     <string name="appearance_font">App Font</string>
@@ -341,9 +341,9 @@
     <string name="theme_color_rose">Rose</string>
     <string name="theme_color_white">White</string>
     <string name="theme_color_custom">Custom</string>
-    <string name="custom_theme_title">Your custom gradient</string>
+    <string name="custom_theme_title">Your Custom Gradient</string>
     <string name="custom_theme_subtitle">Choose three colors for your theme. Select a color to edit it.</string>
-    <string name="custom_theme_solid_title">Your custom color</string>
+    <string name="custom_theme_solid_title">Your Custom Color</string>
     <string name="custom_theme_solid_subtitle">Choose a color for your theme.</string>
     <string name="custom_theme_mode_gradient">Gradient</string>
     <string name="custom_theme_mode_solid">Single color</string>
@@ -511,7 +511,7 @@
     <string name="settings_tracking_rewatch_pro_title">Rewatch tracking requires Simkl PRO or VIP.</string>
     <string name="settings_tracking_rewatch_pro_description">Simkl records rewatches only for Pro or VIP accounts. Sessions already on your Simkl account stay there if your plan changes.</string>
     <string name="settings_tracking_rewatch_pro_upgrade">Upgrade</string>
-    <string name="settings_tracking_rewatch_pro_not_now">Not now</string>
+    <string name="settings_tracking_rewatch_pro_not_now">Not Now</string>
     <string name="rewatch_prompt_title">You already finished this title.</string>
     <string name="rewatch_prompt_subtitle">Start a rewatch session on Simkl?</string>
     <string name="rewatch_prompt_confirm">Yes</string>
@@ -545,7 +545,7 @@
     <string name="stream_auto_play_smart_match">Smart match</string>
     <string name="essential_subtitle_language">Subtitle Language</string>
     <string name="essential_audio_language">Audio Language</string>
-    <string name="audio_lang_media_default">Media default</string>
+    <string name="audio_lang_media_default">Media Default</string>
     <string name="essential_playback_header_title">Playback</string>
     <string name="essential_playback_header_subtitle">Simple playback, subtitle, audio, and P2P preferences.</string>
     <string name="essential_stream_selection_subtitle">Choose manually or autoplay the first available stream.</string>
@@ -626,7 +626,7 @@
     <string name="sentry_not_sent_title">Not Sent</string>
     <string name="sentry_not_sent_body">Passwords, access tokens, refresh tokens, request bodies, response bodies, headers, cookies, screenshots, view hierarchy, session replay, raw diagnostics, and stream URL query or fragment values.</string>
     <string name="sentry_keep_enabled">Keep on</string>
-    <string name="sentry_turn_off">Turn off</string>
+    <string name="sentry_turn_off">Turn Off</string>
     <string name="sentry_turn_on">Turn on</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Startup &amp; Exit</string>
@@ -703,13 +703,13 @@
     <string name="supporters_level_supporter_plus">Supporter+</string>
     <string name="supporters_since">Supporting Nuvio since %1$s</string>
     <string name="supporters_since_unknown">Proudly supporting Nuvio</string>
-    <string name="supporters_open_donations">Open support page</string>
+    <string name="supporters_open_donations">Open Support Page</string>
     <string name="sponsors_loading">Loading sponsors…</string>
     <string name="sponsors_empty">No sponsors found yet.</string>
     <string name="sponsors_error_title">Couldn’t load sponsors</string>
     <string name="sponsors_detail_copy">Sponsors help move Nuvio forward through support across the different parts of development.</string>
     <string name="sponsors_channel_unavailable">Sponsor channel unavailable.</string>
-    <string name="sponsors_open_channel">Open sponsor channel</string>
+    <string name="sponsors_open_channel">Open Sponsor Channel</string>
     <string name="contributors_loading">Loading GitHub contributors…</string>
     <string name="contributors_empty">No contributors found yet.</string>
     <string name="contributors_error_title">Couldn’t load contributors</string>
@@ -763,7 +763,7 @@
     <string name="playback_auto_frame_rate">Auto Frame Rate &amp; Resolution</string>
     <string name="playback_player_internal">Internal</string>
     <string name="playback_player_external">External</string>
-    <string name="playback_player_ask">Ask every time</string>
+    <string name="playback_player_ask">Ask Every Time</string>
     <string name="playback_internal_player_engine">Internal Engine</string>
     <string name="playback_engine_exoplayer">ExoPlayer</string>
     <string name="playback_engine_mvplayer">Libmpv (Beta)</string>
@@ -789,9 +789,9 @@
     <string name="playback_section_subtitles_desc">Language, style, and render mode.</string>
     <string name="playback_afr_off">Off</string>
     <string name="playback_afr_off_sub">Don\'t change display refresh rate.</string>
-    <string name="playback_afr_on_start">On start</string>
+    <string name="playback_afr_on_start">On Start</string>
     <string name="playback_afr_on_start_sub">Switch when playback starts.</string>
-    <string name="playback_afr_on_start_stop">On start/stop</string>
+    <string name="playback_afr_on_start_stop">On Start/Stop</string>
     <string name="playback_afr_on_start_stop_sub">Switch on start and restore on stop.</string>
     <string name="playback_resolution_matching">Resolution Matching</string>
     <string name="playback_resolution_matching_sub">Allow display mode changes to match video resolution.</string>
@@ -804,7 +804,7 @@
     <string name="playback_afr_capability_disable_resolution_button">Disable resolution matching</string>
     <string name="playback_afr_capability_disable_both_button">Disable both</string>
     <string name="playback_player_external_desc">Always open streams in an external app</string>
-    <string name="playback_player_ask_desc">Choose the player each time</string>
+    <string name="playback_player_ask_desc">Choose the Player Each Time</string>
     <string name="playback_player_auto">Auto (Best for Content)</string>
     <string name="playback_player_auto_desc">ExoPlayer for Movies &amp; TV Shows · MPV for Anime</string>
     <string name="playback_engine_exoplayer_desc">Best compatibility with current Nuvio features.</string>
@@ -822,8 +822,8 @@
     <string name="audio_trailer_delay">Trailer Delay</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Default (media file)</string>
-    <string name="audio_lang_device">Device language</string>
-    <string name="audio_lang_original">Original language</string>
+    <string name="audio_lang_device">Device Language</string>
+    <string name="audio_lang_original">Original Language</string>
     <string name="audio_lang_original_hint">Requires TMDB enrichment to be enabled</string>
     <string name="audio_preferred_lang">Preferred Audio Language</string>
     <string name="audio_skip_silence">Skip Silence</string>
@@ -845,9 +845,9 @@
     <string name="audio_advanced_warning">These settings may cause issues on some devices. Change only if you know what you\'re doing.</string>
     <string name="audio_number_of_channels">Number of Channels</string>
     <string name="audio_number_of_channels_desc">Sets the speaker layout used for FFmpeg downmix.</string>
-    <string name="audio_decoder_device_only">Device decoders only</string>
-    <string name="audio_decoder_prefer_device">Prefer device decoders</string>
-    <string name="audio_decoder_prefer_app">Prefer app decoders (FFmpeg)</string>
+    <string name="audio_decoder_device_only">Device Decoders Only</string>
+    <string name="audio_decoder_prefer_device">Prefer Device Decoders</string>
+    <string name="audio_decoder_prefer_app">Prefer App Decoders (FFmpeg)</string>
     <string name="audio_decoder_priority">Decoder Priority</string>
     <string name="audio_enable_downmix_title">Enable Downmix</string>
     <string name="audio_enable_downmix_subtitle">Uses the FFmpeg downmix path. Requires Prefer app decoders (FFmpeg). When disabled, audio follows the previous Android/device path.</string>
@@ -860,7 +860,7 @@
     <string name="dv7_handling_dialog_subtitle">Choose how DV streams are processed at playback time.</string>
     <string name="dv7_mode_auto">Auto (recommended)</string>
     <string name="dv7_mode_auto_desc">Detects your display and picks the best mode. If playback issues occur, try HDR10 base layer.</string>
-    <string name="dv7_mode_hdr10_base_layer">HDR10 base layer</string>
+    <string name="dv7_mode_hdr10_base_layer">HDR10 Base Layer</string>
     <string name="dv7_mode_hdr10_base_layer_desc">Ignore Dolby Vision enhancement data. Can help on devices that support HDR but struggle with DV Profile 7.</string>
     <string name="dv7_mode_dv81_libdovi">Convert to DV8.1</string>
     <string name="dv7_mode_dv81_libdovi_desc">Convert DV7 to single-layer DV8.1. Requires Dolby Vision display.</string>
@@ -894,7 +894,7 @@
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Use G-NEXT software decoding when stream details identify H.264 Hi10P. Off by default; enable only if Hi10P playback freezes or fails.</string>
     <string name="audio_mpv_hwdec_title">Hardware Decoding (MPV-only)</string>
     <string name="audio_mpv_hwdec_dialog_subtitle">Select how libmpv should use hardware decoders.</string>
-    <string name="audio_mpv_hwdec_legacy_direct_copy">Legacy (direct -&gt; copy)</string>
+    <string name="audio_mpv_hwdec_legacy_direct_copy">Legacy (Direct -&gt; Copy)</string>
     <string name="audio_mpv_hwdec_legacy_direct_copy_desc">Previous default behavior: try direct hardware first, then copy-back.</string>
     <string name="audio_mpv_hwdec_auto_safe">Auto (auto-safe)</string>
     <string name="audio_mpv_hwdec_auto_safe_desc">Safer automatic mode with fallback when some hardware decoders fail.</string>
@@ -979,9 +979,9 @@
     <string name="cache_duration_day_one">%1$d day</string>
     <string name="cache_duration_day_other">%1$d days</string>
     <string name="cache_duration_days_hours">%1$dd %2$dh</string>
-    <string name="autoplay_mode_manual">Manual (choose stream)</string>
-    <string name="autoplay_mode_first">Auto-play first source</string>
-    <string name="autoplay_mode_regex">Auto-play regex match</string>
+    <string name="autoplay_mode_manual">Manual (Choose Stream)</string>
+    <string name="autoplay_mode_first">Auto-play First Source</string>
+    <string name="autoplay_mode_regex">Auto-play Regex Match</string>
     <string name="autoplay_stream_selection">Auto Stream Selection</string>
     <string name="autoplay_post_play_recommendations">Post-play Recommendations</string>
     <string name="autoplay_post_play_recommendations_sub">Show recommendations near the end of movies and series.</string>
@@ -996,14 +996,14 @@
     <string name="autoplay_reuse_binge_group">Reuse Binge Group</string>
     <string name="autoplay_reuse_binge_group_sub">Remember and reuse the last binge group across sessions (Continue Watching, Details, etc.).</string>
     <string name="autoplay_threshold_pct">Percentage</string>
-    <string name="autoplay_threshold_min">Minutes before end</string>
+    <string name="autoplay_threshold_min">Minutes Before End</string>
     <string name="autoplay_threshold_mode">Next Episode Threshold Mode</string>
     <string name="autoplay_threshold_pct_title">Threshold Percentage</string>
     <string name="autoplay_threshold_pct_sub">Fallback when no outro timestamp exists.</string>
     <string name="autoplay_threshold_min_title">Threshold Minutes</string>
-    <string name="autoplay_scope_all">All sources</string>
-    <string name="autoplay_scope_addons">Installed addons only</string>
-    <string name="autoplay_scope_plugins">Enabled plugins only</string>
+    <string name="autoplay_scope_all">All Sources</string>
+    <string name="autoplay_scope_addons">Installed Addons Only</string>
+    <string name="autoplay_scope_plugins">Enabled Plugins Only</string>
     <string name="autoplay_scope">Auto-play Source Scope</string>
     <string name="autoplay_timeout_title">Stream Selection Timeout</string>
     <string name="autoplay_timeout_sub">Wait time for addons before selecting.</string>
@@ -1126,7 +1126,7 @@
     <string name="layout_cw_sort_mode">Sort Order</string>
     <string name="layout_cw_sort_mode_sub">How Continue Watching items are arranged</string>
     <string name="layout_cw_sort_default">Default</string>
-    <string name="layout_cw_sort_default_desc">Sort all items by recency</string>
+    <string name="layout_cw_sort_default_desc">Sort All Items by Recency</string>
     <string name="layout_cw_sort_streaming">Streaming Style</string>
     <string name="layout_cw_sort_streaming_desc">Released items first, upcoming at the end</string>
     <string name="layout_cw_sort_split_upcoming">Separate Upcoming Row</string>
@@ -1230,7 +1230,7 @@
     <string name="layout_custom_poster_description">Provide a poster URL pattern from an external service. If a placeholder has no value for a given title, the original poster is used instead.</string>
     <string name="layout_custom_poster_clear">Clear</string>
     <string name="layout_custom_poster_active">✓ Custom poster source active</string>
-    <string name="layout_custom_poster_qr">Configure via Phone</string>
+    <string name="layout_custom_poster_qr">Configure Via Phone</string>
     <string name="custom_poster_qr_instruction">Scan the QR code with your phone to paste a poster URL pattern</string>
     <!-- Custom Poster URL - Screen Toggles -->
     <string name="layout_custom_poster_screen_home">Home</string>
@@ -1407,7 +1407,7 @@
     <string name="settings_stream_badges_in_player_description">Show badges for the video and audio that is playing under the player title. Needs a badge pack that matches plain text, like 2160p or Atmos.</string>
     <string name="settings_stream_player_badges_title">Player Badges</string>
     <string name="settings_stream_player_badges_description">Choose the badge pack the player uses.</string>
-    <string name="settings_stream_player_badges_same">Same as stream badges</string>
+    <string name="settings_stream_player_badges_same">Same as Stream Badges</string>
     <string name="settings_stream_addon_logo_title">Addon Logo</string>
     <string name="settings_stream_addon_logo_description">Show addon logo and name next to stream sources.</string>
     <string name="settings_stream_display_section">Display</string>
@@ -1697,7 +1697,7 @@
     <string name="addon_catalogs_types">Catalogs: %1$d - Types: %2$s</string>
     <string name="catalog_order_title">Reorder Home Catalogs</string>
     <string name="catalog_order_subtitle">This controls catalog row order on Home (Classic + Modern + Grid).</string>
-    <string name="catalog_order_follow_addons">Follow addons order</string>
+    <string name="catalog_order_follow_addons">Follow Addons Order</string>
     <string name="catalog_order_follow_addons_desc">Catalogs follow addon manifest order. Collections can still be moved between addons.</string>
     <string name="catalog_order_empty">No home catalogs available yet.</string>
     <string name="catalog_order_disabled_on_home">Disabled on Home</string>
@@ -2091,7 +2091,7 @@
     <string name="cloud_library_disabled_title">Cloud library is off</string>
     <string name="cloud_library_empty_message">No playable cloud files match the current filters.</string>
     <string name="cloud_library_empty_title">Nothing here yet</string>
-    <string name="cloud_library_file_picker_title">Choose a file to play</string>
+    <string name="cloud_library_file_picker_title">Choose a File to Play</string>
     <string name="cloud_library_no_playable_files">No playable files</string>
     <string name="cloud_library_one_playable_file">1 playable file</string>
     <string name="cloud_library_opening">Opening\u2026</string>
@@ -2100,7 +2100,7 @@
     <string name="cloud_library_playable_file_count">%1$d playable files</string>
     <string name="cloud_library_provider_all">All</string>
     <string name="cloud_library_refresh">Refresh cloud library</string>
-    <string name="cloud_library_search_clear">Clear search</string>
+    <string name="cloud_library_search_clear">Clear Search</string>
     <string name="cloud_library_search_label">Search cloud library</string>
     <string name="cloud_library_select_provider">Select provider</string>
     <string name="cloud_library_select_type">Select type</string>
@@ -2135,15 +2135,15 @@
     <string name="auth_email_sign_in">Sign In</string>
     <string name="auth_email_signing_in">Signing in\u2026</string>
     <string name="server_options_content_description">Server options</string>
-    <string name="server_options_connect_custom">Connect to custom server</string>
-    <string name="server_options_change_custom">Connect to another server</string>
-    <string name="server_options_use_official">Use official server</string>
-    <string name="custom_server_title">Connect to custom server</string>
+    <string name="server_options_connect_custom">Connect to Custom Server</string>
+    <string name="server_options_change_custom">Connect to Another Server</string>
+    <string name="server_options_use_official">Use Official Server</string>
+    <string name="custom_server_title">Connect to Custom Server</string>
     <string name="custom_server_description">Enter the Backend URL provided by your server administrator.</string>
     <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Check server</string>
+    <string name="custom_server_check">Check Server</string>
     <string name="custom_server_checking">Checking\u2026</string>
-    <string name="custom_server_review_title">Review custom server</string>
+    <string name="custom_server_review_title">Review Custom Server</string>
     <string name="custom_server_review_description">The discovery document is valid. Connecting will sign you out of the current server and restart the app. Confirm that this is a server you own or trust.</string>
     <string name="custom_server_verified_label">Discovered backend</string>
     <string name="custom_server_key_label">Client configuration</string>
@@ -2158,7 +2158,7 @@
     <string name="custom_server_switching">Switching\u2026</string>
     <string name="official_server_title">Use official server?</string>
     <string name="official_server_description">You will be signed out of the custom server and the app will restart with the official service.</string>
-    <string name="official_server_action">Use official server</string>
+    <string name="official_server_action">Use Official Server</string>
     <string name="custom_server_error_invalid_url">Enter a valid HTTP or HTTPS Backend URL.</string>
     <string name="custom_server_error_official_active">api.nuvio.tv is the official server and is already selected.</string>
     <string name="custom_server_error_official_available">api.nuvio.tv is the official server. Close this dialog and choose Use official server to switch back.</string>
@@ -2253,7 +2253,7 @@
     <string name="catalog_see_all_empty_title">No items available</string>
     <string name="catalog_see_all_empty_subtitle">Try a different catalog or check back later</string>
     <string name="layout_selection_welcome">Welcome to Nuvio</string>
-    <string name="layout_selection_subtitle">Choose your home screen layout</string>
+    <string name="layout_selection_subtitle">Choose Your Home Screen Layout</string>
     <string name="layout_selection_continue">Continue</string>
     <string name="update_title">App Update</string>
     <string name="update_available">Update available</string>
@@ -2369,7 +2369,7 @@
     <string name="cd_play">Play</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_subtitles">Subtitles</string>
-    <string name="cd_audio_tracks">Audio tracks</string>
+    <string name="cd_audio_tracks">Audio Tracks</string>
     <string name="cd_sources">Sources</string>
     <string name="cd_switch_player_engine">Switch player engine</string>
     <string name="cd_episodes">Episodes</string>
@@ -2378,17 +2378,17 @@
     <string name="player_chapters_title">Chapters (%1$d)</string>
     <string name="player_chapter_remaining">%1$s left</string>
     <string name="cd_playback_speed">Playback Speed</string>
-    <string name="cd_aspect_ratio">Aspect ratio</string>
-    <string name="cd_open_external_player">Open in external player</string>
-    <string name="cd_stream_info">Stream info</string>
+    <string name="cd_aspect_ratio">Aspect Ratio</string>
+    <string name="cd_open_external_player">Open in External Player</string>
+    <string name="cd_stream_info">Stream Info</string>
     <string name="cd_more_actions">More Actions</string>
     <string name="cd_close_more_actions">Close More Actions</string>
     <string name="cd_next_episode_thumbnail">Next episode thumbnail</string>
     <string name="cd_current">Current</string>
     <string name="cd_loading_backdrop">Loading backdrop</string>
     <string name="cd_loading_logo">Loading logo</string>
-    <string name="cd_move_up">Move up</string>
-    <string name="cd_move_down">Move down</string>
+    <string name="cd_move_up">Move Up</string>
+    <string name="cd_move_down">Move Down</string>
     <string name="cd_reorder">Reorder</string>
     <string name="cd_edit">Edit</string>
     <string name="cd_delete">Delete</string>
@@ -2524,7 +2524,7 @@
     <string name="collections_editor_trakt_ascending">Ascending</string>
     <string name="collections_editor_trakt_descending">Descending</string>
     <string name="collections_editor_tmdb_id_or_url">TMDB ID or URL</string>
-    <string name="collections_editor_tmdb_public_list">Public TMDB list</string>
+    <string name="collections_editor_tmdb_public_list">Public TMDB List</string>
     <string name="collections_editor_tmdb_network_id">Network ID</string>
     <string name="collections_editor_tmdb_collection_id">Collection ID</string>
     <string name="collections_editor_tmdb_company_search">Production company name, ID, or URL</string>
@@ -2740,7 +2740,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Use Nuvio Launcher\'s built-in player</string>
+    <string name="playback_player_internal_desc">Use Nuvio Launcher\'s Built-in Player</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s buffered · %2$s · %3$s</string>
@@ -3158,7 +3158,7 @@
     <string name="usenet_fallback">Automatic Usenet Fallback</string>
     <string name="usenet_fallback_description">If a Usenet stream fails, try following Usenet sources up to your configured attempt limit. Torrent and other streams never switch automatically.</string>
     <string name="random_episode_title">Shuffle</string>
-    <string name="shuffle_stop">Stop shuffle</string>
+    <string name="shuffle_stop">Stop Shuffle</string>
     <string name="shuffle_enabled_all">Shuffle on · All episodes</string>
     <string name="shuffle_enabled_unwatched">Shuffle on · Unwatched episodes</string>
     <string name="shuffle_disabled">Shuffle off</string>
@@ -3213,13 +3213,13 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
-    <string name="livetv_guide_filters">Channel filters</string>
+    <string name="livetv_guide_filters">Channel Filters</string>
     <string name="livetv_guide_filtered">Filtered</string>
     <string name="livetv_guide_filter_language">Language</string>
     <string name="livetv_guide_filter_listings">Provider listings</string>
     <string name="livetv_guide_filter_all">All</string>
     <string name="livetv_guide_filter_unknown">Unknown language</string>
-    <string name="livetv_guide_filter_include_unknown">Include unknown languages</string>
+    <string name="livetv_guide_filter_include_unknown">Include Unknown Languages</string>
     <string name="livetv_guide_filter_on">On</string>
     <string name="livetv_guide_filter_off">Off</string>
     <string name="livetv_guide_filter_has_listings">Has listings</string>

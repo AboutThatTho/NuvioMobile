@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"கேட்ட கலைஞர்கள்"</string>
     <string name="music_stat_top_artist">"முதன்மை கலைஞர்"</string>
     <string name="music_stat_top_song">"முதன்மை பாடல்"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + இந்தச் சாதனம்</string>
+    <string name="music_lib_this_device">இந்தச் சாதனம்</string>
+    <string name="music_lib_badge_device">சாதனம்</string>
 </resources>

@@ -12,4 +12,6 @@
         <item quantity="one">%d canción</item>
         <item quantity="other">%d canciones</item>
     </plurals>
+    <string name="music_dl_on_this_device">En este dispositivo</string>
+    <string name="music_dl_local_subtitle_device">Canciones que descargaste y música de este dispositivo</string>
 </resources>

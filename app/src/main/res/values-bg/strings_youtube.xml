@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube не потвърди съобщението. Този чат може да ограничава кой може да пише или колко често.</string>
     <string name="nutube_tab_posts">Публикации</string>
     <string name="nutube_channel_verified">Потвърден</string>
+    <string name="nutube_settings_audio_preference">Предпочитан звук</string>
+    <string name="nutube_audio_pref_51">Предпочитане на 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">При „Автоматично“ плейърът избира звуковата пътека по подразбиране.</string>
+    <string name="nutube_audio_pref_51_sub">Предпочита съвместими 5.1 пътеки (DDP, DD, после AAC 5.1), когато има такива. Иначе автоматично използва стерео.</string>
+    <string name="nutube_audio_pref_ddp_sub">Предпочита съвместими пътеки Dolby Digital Plus (E-AC-3), иначе Dolby Digital или стерео.</string>
+    <string name="nutube_audio_pref_dd_sub">Предпочита съвместими пътеки Dolby Digital (AC-3), иначе Dolby Digital Plus или стерео.</string>
 </resources>

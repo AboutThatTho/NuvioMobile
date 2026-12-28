@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube nuk e konfirmoi mesazhin. Kjo bisedë mund të kufizojë kush mund të shkruajë ose sa shpesh.</string>
     <string name="nutube_tab_posts">Postimet</string>
     <string name="nutube_channel_verified">I verifikuar</string>
+    <string name="nutube_settings_audio_preference">Preferenca e audios</string>
+    <string name="nutube_audio_pref_51">Prefero 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Automatikja e lë luajtësin të zgjedhë pistën e parazgjedhur të audios.</string>
+    <string name="nutube_audio_pref_51_sub">Preferon pistat 5.1 të përputhshme (DDP, DD, pastaj AAC 5.1) kur ka. Përndryshe kalon vetë në stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Preferon pistat Dolby Digital Plus (E-AC-3) të përputhshme, përndryshe Dolby Digital ose stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Preferon pistat Dolby Digital (AC-3) të përputhshme, përndryshe Dolby Digital Plus ose stereo.</string>
 </resources>

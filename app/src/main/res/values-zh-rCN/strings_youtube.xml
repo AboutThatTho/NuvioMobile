@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube 未确认您的消息。此聊天可能限制了谁可以发言或发言频率。</string>
     <string name="nutube_tab_posts">帖子</string>
     <string name="nutube_channel_verified">已验证</string>
+    <string name="nutube_settings_audio_preference">音频偏好</string>
+    <string name="nutube_audio_pref_51">优先 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">“自动”由播放器选择默认音轨。</string>
+    <string name="nutube_audio_pref_51_sub">有兼容的 5.1 环绕声音轨时优先使用（依次为 DDP、DD、AAC 5.1），否则自动使用立体声。</string>
+    <string name="nutube_audio_pref_ddp_sub">优先使用兼容的 Dolby Digital Plus (E-AC-3) 音轨，否则使用 Dolby Digital 或立体声。</string>
+    <string name="nutube_audio_pref_dd_sub">优先使用兼容的 Dolby Digital (AC-3) 音轨，否则使用 Dolby Digital Plus 或立体声。</string>
 </resources>

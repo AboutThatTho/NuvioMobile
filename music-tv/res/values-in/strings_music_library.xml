@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Artis Didengar"</string>
     <string name="music_stat_top_artist">"Artis Teratas"</string>
     <string name="music_stat_top_song">"Lagu Teratas"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + perangkat ini</string>
+    <string name="music_lib_this_device">Perangkat ini</string>
+    <string name="music_lib_badge_device">Perangkat</string>
 </resources>

@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"听过的歌手"</string>
     <string name="music_stat_top_artist">"最常听的歌手"</string>
     <string name="music_stat_top_song">"最常听的歌曲"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + 此设备</string>
+    <string name="music_lib_this_device">此设备</string>
+    <string name="music_lib_badge_device">设备</string>
 </resources>

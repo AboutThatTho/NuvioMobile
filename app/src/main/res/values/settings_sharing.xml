@@ -16,8 +16,8 @@
     <string name="sharing_use_for">Use This Setting For</string>
     <string name="sharing_use_for_device_wide">Already the same for every profile on this device.</string>
     <string name="sharing_use_for_note">All profiles share one value. A profile set to This profile keeps its own.</string>
-    <string name="sharing_all_profiles">All profiles</string>
-    <string name="sharing_this_profile">This profile</string>
+    <string name="sharing_all_profiles">All Profiles</string>
+    <string name="sharing_this_profile">This Profile</string>
     <string name="sharing_kept_on_device">Kept on this device</string>
     <string name="sharing_sync_devices">Sync to Other Devices</string>
     <string name="sharing_sync_performance_note">Turning this on shares the current value with your other devices. It may affect playback or performance.</string>
@@ -35,7 +35,7 @@
     <string name="sharing_copy_from">Copy from</string>
     <string name="sharing_copy_to">Copy to</string>
     <string name="sharing_choose_profiles">Choose profiles</string>
-    <string name="sharing_main_profile">Main profile</string>
+    <string name="sharing_main_profile">Main Profile</string>
     <string name="sharing_unknown_setting">Setting</string>
     <string name="sharing_group_sync">Sync to Your Other Devices</string>
     <string name="sharing_group_sync_off">Setup Sync is off. Turn it on in Live TV settings to sync between devices.</string>
@@ -71,7 +71,7 @@
     <string name="sharing_section_choices">Choices for Each Setting</string>
     <string name="sharing_section_choices_summary">Which settings profiles share, and which ones sync</string>
     <string name="sharing_more">More</string>
-    <string name="sharing_copy_choose_label">Settings to copy</string>
+    <string name="sharing_copy_choose_label">Settings to Copy</string>
     <string name="sharing_drive_disconnect">Stop Using Google Drive</string>
     <string name="live_sync_shortcut_title">Sync &amp; Backups</string>
     <string name="live_sync_shortcut_on">Sync is on</string>

@@ -20,8 +20,8 @@
     <string name="party_remove">Remove</string>
     <string name="party_remove_title">Remove %1$s?</string>
     <string name="party_remove_message">They won\'t be able to join this party again.</string>
-    <string name="party_leave">Leave party</string>
-    <string name="party_end">End for everyone</string>
+    <string name="party_leave">Leave Party</string>
+    <string name="party_end">End for Everyone</string>
     <string name="party_end_title">End the watch party?</string>
     <string name="party_end_message">Everyone will be disconnected from the party.</string>
     <string name="party_now_watching">The party is watching %1$s</string>
@@ -29,7 +29,7 @@
     <string name="party_switch_title">Switch the party?</string>
     <string name="party_switch_message">Everyone will start watching %1$s with you.</string>
     <string name="party_switch_confirm">Switch</string>
-    <string name="party_watch_with_party">Watch with the party</string>
+    <string name="party_watch_with_party">Watch with the Party</string>
     <string name="party_waiting_for">Waiting for %1$s</string>
     <string name="party_waiting">Waiting for everyone</string>
     <string name="party_reconnecting">Reconnecting</string>
@@ -49,7 +49,7 @@
     <string name="party_error_network">Couldn\'t reach the watch party. Check your connection.</string>
     <string name="party_source">Party\'s source</string>
     <string name="party_episode_format">S%1$d E%2$d</string>
-    <string name="party_host_only_title">Only I can control playback</string>
+    <string name="party_host_only_title">Only I Can Control Playback</string>
     <string name="party_host_only_description">Others can still pause or rewind for themselves.</string>
     <string name="party_host_only_note">Only the host can control playback</string>
     <string name="party_control_host_only">Only the host can control playback now</string>
@@ -65,9 +65,9 @@
     <string name="party_action_speed">%1$s changed the speed to %2$s</string>
     <string name="party_joined_title">You\'re in</string>
     <string name="party_hosted_by">Hosted by %1$s</string>
-    <string name="party_open_seat">Invite a friend</string>
+    <string name="party_open_seat">Invite a Friend</string>
     <string name="party_host_hint">To host, start a party from the player.</string>
-    <string name="party_share_title">Share my stream</string>
+    <string name="party_share_title">Share My Stream</string>
     <string name="party_share_description">Friends can play your link instead of picking their own. It can include your debrid key.</string>
     <string name="party_share_unavailable">This stream can\'t be shared.</string>
     <string name="party_shared_by">Shared by %1$s</string>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Live TV guide: menus, empty notes, hints, tags, the guide and logo pickers (and the record labels other menus share). -->
-    <string name="iptv_gx_rec_stop">Stop recording</string>
-    <string name="iptv_gx_rec_cancel">Cancel recording</string>
+    <string name="iptv_gx_rec_stop">Stop Recording</string>
+    <string name="iptv_gx_rec_cancel">Cancel Recording</string>
     <string name="iptv_gx_rec_save">Save to Recordings</string>
     <string name="iptv_gx_rec_record">Record</string>
-    <string name="iptv_gx_rec_series_stop">Stop recording series</string>
-    <string name="iptv_gx_rec_series">Record series</string>
+    <string name="iptv_gx_rec_series_stop">Stop Recording Series</string>
+    <string name="iptv_gx_rec_series">Record Series</string>
     <string name="iptv_gx_rec_still_starting">That recording is still starting — try again in a few seconds</string>
     <string name="iptv_gx_rec_cant_play">That recording can\'t be played</string>
     <string name="iptv_gx_fav_added">Added %1$d to Favorites</string>
@@ -81,15 +81,15 @@
     <string name="iptv_gx_playlist">Playlist</string>
     <string name="iptv_gx_watch_from_beginning">Watch from the beginning</string>
     <string name="iptv_gx_h_watch">Watch</string>
-    <string name="iptv_gx_h_this_show">This show</string>
+    <string name="iptv_gx_h_this_show">This Show</string>
     <string name="iptv_gx_cancel_reminder">Cancel reminder</string>
     <string name="iptv_gx_remind_me">Remind me</string>
     <string name="iptv_gx_h_record">Record</string>
-    <string name="iptv_gx_h_favorites_groups">Favorites &amp; groups</string>
-    <string name="iptv_gx_remove_favorite">Remove from favorites</string>
-    <string name="iptv_gx_add_favorite">Add to favorites</string>
-    <string name="iptv_gx_h_edit_channel">Edit channel</string>
-    <string name="iptv_gx_h_hide_arrange">Hide &amp; arrange</string>
+    <string name="iptv_gx_h_favorites_groups">Favorites &amp; Groups</string>
+    <string name="iptv_gx_remove_favorite">Remove from Favorites</string>
+    <string name="iptv_gx_add_favorite">Add to Favorites</string>
+    <string name="iptv_gx_h_edit_channel">Edit Channel</string>
+    <string name="iptv_gx_h_hide_arrange">Hide &amp; Arrange</string>
     <string name="iptv_gx_h_guide">Guide</string>
     <string name="iptv_gx_assigned">Assigned: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatic: %1$s</string>

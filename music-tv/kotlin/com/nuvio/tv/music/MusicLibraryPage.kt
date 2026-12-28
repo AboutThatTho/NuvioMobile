@@ -244,7 +244,7 @@ internal fun MusicLibraryScreen(
     val cover = rememberMusicCoverSize()
     val listening = remember(recents) { MusicListening.read() }
 
-    Column(modifier.fillMaxSize().padding(horizontal = mobileDp(26.dp, 16.dp), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         MusicTextAndActions(
             text = { width ->
                 Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
@@ -276,7 +276,7 @@ internal fun MusicLibraryScreen(
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
                 val pins: @Composable (Modifier) -> Unit = { width ->
                     PinCard(width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
-                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(R.string.music_lib_liked_where)) {
+                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device))) {
                         songList = SongListKind.LIKED
                     }
                     PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
@@ -358,7 +358,7 @@ private fun PinCard(modifier: Modifier, icon: ImageVector, color: Color, title: 
 @Composable
 private fun Badge(youtube: Boolean, spotify: Boolean = false) {
     Box(Modifier.clip(RoundedCornerShape(4.dp)).background(MusicPalette.text.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
-        MuiText(if (spotify) "Spotify" else stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = MusicPalette.background)
+        MuiText(if (spotify) "Spotify" else stringResource(if (youtube) R.string.music_lib_badge_yt else com.nuvio.tv.mobile.touchHint(R.string.music_lib_badge_tv, R.string.music_lib_badge_device)), size = 10, strong = true, color = MusicPalette.background)
     }
 }
 
@@ -533,7 +533,7 @@ private fun SongListPage(
     LaunchedEffect(Unit) {
         focusSoon(if (list.isEmpty()) backFocus else playFocus)
     }
-    val page = Modifier.padding(horizontal = 26.dp)
+    val page = Modifier.padding(horizontal = musicEdge())
     LazyColumn(
         modifier.fillMaxSize().listTopFade(listState),
         state = listState,
@@ -570,7 +570,7 @@ private fun SongListPage(
                 text = { width ->
                     Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                         SongFilter.entries.forEach { f ->
-                            MusicSubTab(stringResource(f.label), selected = filter == f, onClick = { filter = f })
+                            MusicSubTab(stringResource(if (f == SongFilter.TV) com.nuvio.tv.mobile.touchHint(f.label, R.string.music_lib_this_device) else f.label), selected = filter == f, onClick = { filter = f })
                         }
                     }
                 },

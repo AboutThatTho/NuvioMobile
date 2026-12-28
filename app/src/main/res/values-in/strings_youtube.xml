@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube tidak mengonfirmasi pesan Anda. Chat ini mungkin membatasi siapa yang bisa menulis, atau seberapa sering.</string>
     <string name="nutube_tab_posts">Postingan</string>
     <string name="nutube_channel_verified">Terverifikasi</string>
+    <string name="nutube_settings_audio_preference">Preferensi audio</string>
+    <string name="nutube_audio_pref_51">Utamakan 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Otomatis membiarkan pemutar memilih trek audio bawaan.</string>
+    <string name="nutube_audio_pref_51_sub">Mengutamakan trek surround 5.1 yang kompatibel (DDP, DD, lalu AAC 5.1) jika tersedia. Jika tidak, otomatis memakai stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Mengutamakan trek Dolby Digital Plus (E-AC-3) yang kompatibel, jika tidak Dolby Digital atau stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Mengutamakan trek Dolby Digital (AC-3) yang kompatibel, jika tidak Dolby Digital Plus atau stereo.</string>
 </resources>

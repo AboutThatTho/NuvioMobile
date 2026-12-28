@@ -335,8 +335,8 @@ class DiscoverPagesTest {
     @Test
     fun `the remote walks the picks page and Play opens the title's page`() {
         show()
-        compose.onNodeWithText("For you").assertIsFocused()
-        val moods = compose.onNodeWithText("For you").getUnclippedBoundsInRoot()
+        compose.onNodeWithText("For You").assertIsFocused()
+        val moods = compose.onNodeWithText("For You").getUnclippedBoundsInRoot()
         assertTrue("$moods", moods.top >= named("Play").getUnclippedBoundsInRoot().bottom && moods.bottom <= named("Title 0").getUnclippedBoundsInRoot().top)
         toKinds()
         press(Key.DirectionDown)
@@ -346,13 +346,13 @@ class DiscoverPagesTest {
         press(Key.DirectionRight)
         named("Add to Channel").assertIsFocused()
         press(Key.DirectionDown)
-        compose.onNodeWithText("For you").assertIsFocused()
+        compose.onNodeWithText("For You").assertIsFocused()
         press(Key.DirectionDown)
         named("Title 0").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight))
         named("Title 2").assertIsFocused()
         press(Key.DirectionUp)
-        compose.onNodeWithText("For you").assertIsFocused()
+        compose.onNodeWithText("For You").assertIsFocused()
         press(Key.DirectionUp)
         named("Play").assertIsFocused()
         press(Key.DirectionCenter)
@@ -436,7 +436,7 @@ class DiscoverPagesTest {
         compose.onNodeWithText("Series").assertIsFocused().assertIsSelected()
         compose.onNodeWithText("All").assertIsNotSelected()
         press(listOf(Key.DirectionDown, Key.DirectionDown))
-        compose.onNodeWithText("For you").assertIsFocused()
+        compose.onNodeWithText("For You").assertIsFocused()
         press(listOf(Key.DirectionUp, Key.DirectionUp))
         compose.onNodeWithText("Series").assertIsFocused()
     }
@@ -658,7 +658,7 @@ class DiscoverPagesTest {
     fun `Surprise Me goes over to the saved titles and back without losing the highlight`() {
         every { picksModel.pressFromLibrary() } answers { state.update { it.copy(fromLibrary = !it.fromLibrary) } }
         showSurprise(fromLibrary = false)
-        compose.onNodeWithText("Three more").assertIsFocused()
+        compose.onNodeWithText("Three More").assertIsFocused()
         compose.picture("surprise first")
         press(Key.DirectionRight)
         compose.onNodeWithText("From My Library").assertIsFocused().assertIsNotSelected()
@@ -707,7 +707,7 @@ class DiscoverPagesTest {
         showSurprise(fromLibrary = true)
         tablet.picture(compose, "phone-surprise-library")
         compose.onNodeWithText("From My Library").assertIsSelected()
-        wholeText("Three more", "From My Library")
+        wholeText("Three More", "From My Library")
     }
 
     @Test

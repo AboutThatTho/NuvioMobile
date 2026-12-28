@@ -11,4 +11,6 @@
         <item quantity="one">%d песен</item>
         <item quantity="other">%d песни</item>
     </plurals>
+    <string name="music_dl_on_this_device">На това устройство</string>
+    <string name="music_dl_local_subtitle_device">Изтеглени песни и музика на това устройство</string>
 </resources>

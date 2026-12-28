@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Artistas ouvidos"</string>
     <string name="music_stat_top_artist">"Artista principal"</string>
     <string name="music_stat_top_song">"Música principal"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + este dispositivo</string>
+    <string name="music_lib_this_device">Este dispositivo</string>
+    <string name="music_lib_badge_device">Dispositivo</string>
 </resources>

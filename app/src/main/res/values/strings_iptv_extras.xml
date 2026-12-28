@@ -35,11 +35,11 @@
     <string name="iptv_backup_phone_save_button">Save backup file</string>
     <string name="iptv_backup_phone_restore_heading">Restore a backup</string>
     <string name="iptv_backup_phone_restore_text">Choose a .nptv file to send to the TV. Nothing changes until you confirm on the TV.</string>
-    <string name="iptv_backup_phone_choose_file">Choose file</string>
+    <string name="iptv_backup_phone_choose_file">Choose File</string>
     <string name="iptv_backup_phone_restore_button">Send to TV</string>
 <string name="iptv_gear_page_title">‹  %1$s</string>
 <string name="iptv_gear_record">Record</string>
-<string name="iptv_gear_record_until">Record until</string>
+<string name="iptv_gear_record_until">Record Until</string>
 <string name="iptv_gear_sleep_hint">Stops playback after</string>
 <string name="iptv_gear_audio_hint">Applies to this channel</string>
 <string name="iptv_gear_record_hint">Hold Record to skip this</string>
@@ -60,7 +60,7 @@
 <string name="iptv_gear_play_bar_layout_hint">The bar changes as you go</string>
 <string name="iptv_gear_bar_darkness_hint">How dark the play bar is</string>
 <string name="iptv_gear_quick_channels_hint">What it shows and in what order</string>
-<string name="iptv_gear_add_playlist_group">Add a playlist group</string>
+<string name="iptv_gear_add_playlist_group">Add a Playlist Group</string>
 <string name="iptv_gear_ticked_in_row">Ticked = in the row</string>
 <string name="iptv_gear_lists_hint">LISTS · OK turns one on or off, the arrows move it</string>
 <string name="iptv_gear_add_playlist_group_row">+  Add a playlist group…</string>
@@ -100,7 +100,7 @@
     <string name="iptv_calendar_no_hidden_shows">No hidden shows.</string>
     <string name="iptv_calendar_show_again_hint">OK: show it on the Calendar again</string>
     <string name="iptv_calendar_open_movie_page">Open movie page</string>
-    <string name="iptv_calendar_show_page">Show page</string>
+    <string name="iptv_calendar_show_page">Show Page</string>
     <string name="iptv_calendar_episodes_sources_note">Episodes, and your sources to watch on demand</string>
     <string name="iptv_calendar_open_in_sports">Open in Sports</string>
     <string name="iptv_calendar_find_sources">Find sources for this episode</string>
@@ -121,7 +121,7 @@
     <string name="iptv_calendar_watched_badge">✓ WATCHED</string>
     <string name="iptv_calendar_out_at_home">Out to watch at home</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
-    <string name="iptv_calendar_this_week">This week</string>
+    <string name="iptv_calendar_this_week">This Week</string>
     <string name="iptv_calendar_next_week">Next week</string>
     <string name="iptv_calendar_last_week">Last week</string>
     <string name="iptv_calendar_week_prev_button">‹ Week</string>
@@ -218,7 +218,7 @@
 <string name="iptv_rec_duration_recorded">%1$s recorded</string>
 <string name="iptv_rec_watch">Watch</string>
 <string name="iptv_rec_stop">Stop</string>
-<string name="iptv_rec_settings_cd">Recording settings</string>
+<string name="iptv_rec_settings_cd">Recording Settings</string>
 <string name="iptv_rec_couldnt_record">Couldn\'t be recorded</string>
 <string name="iptv_rec_info_size">Size</string>
 <string name="iptv_rec_info_saved_on">Saved on</string>
@@ -318,7 +318,7 @@
 <string name="iptv_sports_not_found_yet">"Not found in your channels yet. It\'s checked again every minute while this page is open. "</string>
 <string name="iptv_sports_not_in_guides">"Not in your channels\' guides right now. Guides update during the day, so check back closer to the start. "</string>
 <string name="iptv_sports_know_where_on">Know where it\'s on? Pick a channel and it\'s remembered.</string>
-<string name="iptv_sports_watch_live_channel">Watch live channel</string>
+<string name="iptv_sports_watch_live_channel">Watch Live Channel</string>
 <string name="iptv_sports_from_start">⏮  From start</string>
 <string name="iptv_sports_reminder_set">🔔  Reminder set</string>
 <string name="iptv_sports_remind_me">🔔  Remind me</string>
@@ -340,7 +340,7 @@
 <string name="iptv_sports_score_unpinned">Score unpinned</string>
 <string name="iptv_sports_followed_team">★  %1$s</string>
 <string name="iptv_sports_follow_team">☆  %1$s</string>
-<string name="iptv_sports_fix_channel">Fix channel</string>
+<string name="iptv_sports_fix_channel">Fix Channel</string>
 <string name="iptv_sports_by_inning">BY INNING</string>
 <string name="iptv_sports_by_period">BY PERIOD</string>
 <string name="iptv_sports_by_half">BY HALF</string>
@@ -718,9 +718,9 @@
 <string name="iptv_sports_watch_now_arrow">▶  Watch now</string>
 <string name="iptv_sports_following_star">★  Following</string>
 <string name="iptv_sports_follow_star">☆  Follow</string>
-<string name="iptv_sports_all_their_games">All their games</string>
+<string name="iptv_sports_all_their_games">All Their Games</string>
 <string name="iptv_sports_players">Players</string>
-<string name="iptv_sports_game_info">Game info</string>
+<string name="iptv_sports_game_info">Game Info</string>
 <string name="iptv_sports_game_info_arrow">Game info ›</string>
 <string name="iptv_sports_stat_place">PLACE</string>
 <string name="iptv_sports_stat_points">POINTS</string>
@@ -1015,7 +1015,7 @@
 <string name="iptv_calendar_recording_new_episodes">Recording new episodes</string>
 <string name="iptv_calendar_record_on">Record on %1$s</string>
 <string name="iptv_calendar_records_when_in_guide">Records when it\'s in your guide</string>
-<string name="iptv_calendar_live_tv_options">Live TV options</string>
+<string name="iptv_calendar_live_tv_options">Live TV Options</string>
 <string name="iptv_calendar_live_tv_next_episode">LIVE TV · NEXT EPISODE</string>
 <string name="iptv_calendar_live_tv_this_episode">LIVE TV · THIS EPISODE</string>
 <string name="iptv_calendar_record_on_when">Record on %1$s · %2$s</string>

@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube chưa xác nhận tin nhắn của bạn. Cuộc trò chuyện này có thể giới hạn người được viết hoặc tần suất viết.</string>
     <string name="nutube_tab_posts">Bài đăng</string>
     <string name="nutube_channel_verified">Đã xác minh</string>
+    <string name="nutube_settings_audio_preference">Ưu tiên âm thanh</string>
+    <string name="nutube_audio_pref_51">Ưu tiên 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Tự động để trình phát chọn bản âm thanh mặc định.</string>
+    <string name="nutube_audio_pref_51_sub">Ưu tiên bản âm thanh vòm 5.1 tương thích (DDP, DD, rồi AAC 5.1) khi có. Nếu không, tự động dùng stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Ưu tiên bản Dolby Digital Plus (E-AC-3) tương thích, nếu không có thì dùng Dolby Digital hoặc stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Ưu tiên bản Dolby Digital (AC-3) tương thích, nếu không có thì dùng Dolby Digital Plus hoặc stereo.</string>
 </resources>

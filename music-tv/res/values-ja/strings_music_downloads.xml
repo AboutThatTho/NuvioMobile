@@ -10,4 +10,6 @@
     <plurals name="music_dl_songs">
         <item quantity="other">%d曲</item>
     </plurals>
+    <string name="music_dl_on_this_device">このデバイス内</string>
+    <string name="music_dl_local_subtitle_device">ダウンロードした曲と、このデバイスの音楽</string>
 </resources>

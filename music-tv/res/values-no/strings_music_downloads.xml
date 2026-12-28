@@ -11,4 +11,6 @@
         <item quantity="one">%d sang</item>
         <item quantity="other">%d sanger</item>
     </plurals>
+    <string name="music_dl_on_this_device">På denne enheten</string>
+    <string name="music_dl_local_subtitle_device">Nedlastede sanger og musikk på denne enheten</string>
 </resources>

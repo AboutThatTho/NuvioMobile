@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Słuchani wykonawcy"</string>
     <string name="music_stat_top_artist">"Najczęstszy wykonawca"</string>
     <string name="music_stat_top_song">"Najczęstszy utwór"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + to urządzenie</string>
+    <string name="music_lib_this_device">To urządzenie</string>
+    <string name="music_lib_badge_device">Urządzenie</string>
 </resources>

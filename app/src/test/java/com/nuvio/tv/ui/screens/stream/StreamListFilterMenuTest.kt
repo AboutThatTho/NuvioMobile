@@ -98,7 +98,7 @@ class StreamListFilterMenuTest {
     @Test fun `on a TV`() {
         asTelevision()
         show()
-        compose.onNodeWithText("Source order").assertIsFocused()
+        compose.onNodeWithText("Source Order").assertIsFocused()
         compose.picture("filter tv")
         compose.assertNothingCutOff { settle() }
         press("4K  2")
@@ -106,12 +106,12 @@ class StreamListFilterMenuTest {
         compose.onNodeWithText("2 / 5").assertExists()
         press("Extended  1")
         compose.onNodeWithText("1 / 5").assertExists()
-        press("Largest first")
+        press("Largest First")
         assertEquals(StreamListSort.LARGEST_FIRST, choice.sort)
         compose.picture("filter tv on")
         press("Clear Filters")
         assertEquals(StreamListChoice(StreamListSort.LARGEST_FIRST), choice)
-        compose.onNodeWithText("Largest first").assertIsFocused()
+        compose.onNodeWithText("Largest First").assertIsFocused()
     }
 
     @Test fun `holding a keyword removes it and its filter`() {

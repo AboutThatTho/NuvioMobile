@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">Το YouTube δεν επιβεβαίωσε το μήνυμά σας. Αυτή η συνομιλία ίσως περιορίζει ποιος μπορεί να γράφει ή πόσο συχνά.</string>
     <string name="nutube_tab_posts">Αναρτήσεις</string>
     <string name="nutube_channel_verified">Επαληθευμένο</string>
+    <string name="nutube_settings_audio_preference">Προτίμηση ήχου</string>
+    <string name="nutube_audio_pref_51">Προτίμηση 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Με το «Αυτόματο» ο παίκτης επιλέγει το προεπιλεγμένο κομμάτι ήχου.</string>
+    <string name="nutube_audio_pref_51_sub">Προτιμά συμβατά κομμάτια ήχου 5.1 (DDP, DD, μετά AAC 5.1) όταν υπάρχουν. Αλλιώς χρησιμοποιείται αυτόματα στερεοφωνικός ήχος.</string>
+    <string name="nutube_audio_pref_ddp_sub">Προτιμά συμβατά κομμάτια Dolby Digital Plus (E-AC-3), αλλιώς Dolby Digital ή στερεοφωνικό.</string>
+    <string name="nutube_audio_pref_dd_sub">Προτιμά συμβατά κομμάτια Dolby Digital (AC-3), αλλιώς Dolby Digital Plus ή στερεοφωνικό.</string>
 </resources>

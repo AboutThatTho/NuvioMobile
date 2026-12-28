@@ -78,6 +78,6 @@
     <string name="iptv_problem_net_slow">copying to it couldn\'t keep up</string>
     <string name="iptv_problem_name_save">The recording name could not be saved</string>
     <string name="iptv_problem_name_save_net">The name was saved on the network folder, but could not be updated here. Reopen Recordings</string>
-    <string name="iptv_drive_folder_save_downloads">Save downloads here</string>
+    <string name="iptv_drive_folder_save_downloads">Save Downloads Here</string>
     <string name="iptv_drive_folder_pick_for_downloads">Choose a drive and folder for downloads.</string>
 </resources>

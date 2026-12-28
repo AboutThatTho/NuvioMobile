@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Nghệ sĩ đã nghe"</string>
     <string name="music_stat_top_artist">"Nghệ sĩ hàng đầu"</string>
     <string name="music_stat_top_song">"Bài hát hàng đầu"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + thiết bị này</string>
+    <string name="music_lib_this_device">Thiết bị này</string>
+    <string name="music_lib_badge_device">Thiết bị</string>
 </resources>

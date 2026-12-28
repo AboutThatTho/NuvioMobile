@@ -10,4 +10,6 @@
     <plurals name="music_dl_songs">
         <item quantity="other">%d 首歌曲</item>
     </plurals>
+    <string name="music_dl_on_this_device">在這台裝置上</string>
+    <string name="music_dl_local_subtitle_device">你下載的歌曲，以及這台裝置上的音樂</string>
 </resources>

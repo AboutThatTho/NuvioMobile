@@ -11,8 +11,8 @@
     <string name="iptv_manual_rec_change_the_highlighted_setting">"◀ ▶ change the highlighted setting"</string>
     <string name="iptv_manual_rec_schedule">"Schedule"</string>
     <string name="iptv_manual_rec_cancel">"Cancel"</string>
-    <string name="iptv_manual_rec_start_time">"Start time"</string>
-    <string name="iptv_manual_rec_recording_name">"Recording name"</string>
+    <string name="iptv_manual_rec_start_time">"Start Time"</string>
+    <string name="iptv_manual_rec_recording_name">"Recording Name"</string>
     <string name="iptv_manual_rec_repeat_on">"Repeat on"</string>
     <string name="iptv_manual_rec_ok_ticks_a_day">"OK ticks a day"</string>
     <string name="iptv_manual_rec_new_recording">"New Recording"</string>
@@ -24,7 +24,7 @@
     <string name="iptv_manual_recording_channel_label">%1$d  %2$s</string>
     <string name="iptv_manual_recording_repeat">Repeat</string>
     <string name="iptv_manual_recording_repeat_never">Never</string>
-    <string name="iptv_manual_recording_repeat_every_day">Every day</string>
+    <string name="iptv_manual_recording_repeat_every_day">Every Day</string>
     <string name="iptv_manual_recording_repeat_weekdays">Weekdays</string>
     <string name="iptv_manual_recording_repeat_weekends">Weekends</string>
     <string name="iptv_manual_recording_repeat_custom">Custom</string>

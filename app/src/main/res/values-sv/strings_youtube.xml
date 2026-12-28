@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube bekräftade inte meddelandet. Chatten kan begränsa vem som får skriva eller hur ofta.</string>
     <string name="nutube_tab_posts">Inlägg</string>
     <string name="nutube_channel_verified">Verifierad</string>
+    <string name="nutube_settings_audio_preference">Önskat ljud</string>
+    <string name="nutube_audio_pref_51">Föredra 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Automatiskt låter spelaren välja standardljudspåret.</string>
+    <string name="nutube_audio_pref_51_sub">Föredrar kompatibla 5.1-surroundspår (DDP, DD, sedan AAC 5.1) när de finns. Annars används stereo automatiskt.</string>
+    <string name="nutube_audio_pref_ddp_sub">Föredrar kompatibla Dolby Digital Plus-spår (E-AC-3), annars Dolby Digital eller stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Föredrar kompatibla Dolby Digital-spår (AC-3), annars Dolby Digital Plus eller stereo.</string>
 </resources>

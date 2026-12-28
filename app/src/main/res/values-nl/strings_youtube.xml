@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube heeft je bericht niet bevestigd. Deze chat beperkt misschien wie er mag schrijven, of hoe vaak.</string>
     <string name="nutube_tab_posts">Posts</string>
     <string name="nutube_channel_verified">Geverifieerd</string>
+    <string name="nutube_settings_audio_preference">Audiovoorkeur</string>
+    <string name="nutube_audio_pref_51">Voorkeur voor 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Bij Automatisch kiest de speler het standaard audiospoor.</string>
+    <string name="nutube_audio_pref_51_sub">Geeft de voorkeur aan geschikte 5.1-surroundsporen (DDP, DD, dan AAC 5.1) als die er zijn. Anders wordt automatisch stereo gebruikt.</string>
+    <string name="nutube_audio_pref_ddp_sub">Geeft de voorkeur aan geschikte Dolby Digital Plus-sporen (E-AC-3), anders Dolby Digital of stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Geeft de voorkeur aan geschikte Dolby Digital-sporen (AC-3), anders Dolby Digital Plus of stereo.</string>
 </resources>

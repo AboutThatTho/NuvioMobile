@@ -171,14 +171,14 @@ class NuvioTileTest {
     fun `a highlighted gear stays a gear, and an icon that needs its name shows it`() {
         show {
             Row {
-                MuiTopRound(Icons.Default.Settings, "Calendar settings", iconOnly = true) {}
+                MuiTopRound(Icons.Default.Settings, "Calendar Settings", iconOnly = true) {}
                 MuiTopRound(Icons.Default.Star, "Follow") {}
             }
         }
-        compose.onNodeWithContentDescription("Calendar settings").performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onNodeWithContentDescription("Calendar Settings").performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
-        compose.onNodeWithContentDescription("Calendar settings").assertIsFocused()
-        compose.onNodeWithText("Calendar settings").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Calendar Settings").assertIsFocused()
+        compose.onNodeWithText("Calendar Settings").assertDoesNotExist()
         compose.onNodeWithContentDescription("Follow").performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
         compose.onNodeWithText("Follow").assertIsDisplayed()

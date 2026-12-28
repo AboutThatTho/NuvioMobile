@@ -13,4 +13,6 @@
         <item quantity="many">%d пісень</item>
         <item quantity="other">%d пісні</item>
     </plurals>
+    <string name="music_dl_on_this_device">На цьому пристрої</string>
+    <string name="music_dl_local_subtitle_device">Завантажені пісні та музика на цьому пристрої</string>
 </resources>

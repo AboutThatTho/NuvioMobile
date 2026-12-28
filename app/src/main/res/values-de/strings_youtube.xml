@@ -113,7 +113,7 @@
     <string name="nutube_pos_top_center">Oben in der Mitte</string>
     <string name="nutube_pos_top_right">Oben rechts</string>
     <string name="nutube_pos_middle_left">Mitte links</string>
-    <string name="nutube_pos_center">Center</string>
+    <string name="nutube_pos_center">Mitte</string>
     <string name="nutube_pos_middle_right">Mitte rechts</string>
     <string name="nutube_pos_bottom_left">Unten links</string>
     <string name="nutube_pos_bottom_center">Unten in der Mitte</string>
@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube hat deine Nachricht nicht bestätigt. Dieser Chat begrenzt vielleicht, wer schreiben darf oder wie oft.</string>
     <string name="nutube_tab_posts">Beiträge</string>
     <string name="nutube_channel_verified">Verifiziert</string>
+    <string name="nutube_settings_audio_preference">Bevorzugter Ton</string>
+    <string name="nutube_audio_pref_51">5.1 bevorzugen</string>
+    <string name="nutube_audio_pref_auto_sub">Bei „Automatisch“ wählt der Player die Standard-Tonspur.</string>
+    <string name="nutube_audio_pref_51_sub">Bevorzugt kompatible 5.1-Surround-Spuren (DDP, DD, dann AAC 5.1), wenn vorhanden. Sonst wird automatisch Stereo verwendet.</string>
+    <string name="nutube_audio_pref_ddp_sub">Bevorzugt kompatible Dolby-Digital-Plus-Spuren (E-AC-3), sonst Dolby Digital oder Stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Bevorzugt kompatible Dolby-Digital-Spuren (AC-3), sonst Dolby Digital Plus oder Stereo.</string>
 </resources>

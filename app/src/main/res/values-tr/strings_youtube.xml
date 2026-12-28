@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">YouTube mesajını onaylamadı. Bu sohbet kimin yazabileceğini veya ne sıklıkta yazılabileceğini sınırlıyor olabilir.</string>
     <string name="nutube_tab_posts">Gönderiler</string>
     <string name="nutube_channel_verified">Doğrulanmış</string>
+    <string name="nutube_settings_audio_preference">Ses tercihi</string>
+    <string name="nutube_audio_pref_51">5.1\'i tercih et</string>
+    <string name="nutube_audio_pref_auto_sub">Otomatik, varsayılan ses parçasını oynatıcının seçmesini sağlar.</string>
+    <string name="nutube_audio_pref_51_sub">Varsa uyumlu 5.1 surround parçalarını (DDP, DD, ardından AAC 5.1) tercih eder. Yoksa otomatik olarak stereo kullanılır.</string>
+    <string name="nutube_audio_pref_ddp_sub">Uyumlu Dolby Digital Plus (E-AC-3) parçalarını tercih eder; yoksa Dolby Digital veya stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Uyumlu Dolby Digital (AC-3) parçalarını tercih eder; yoksa Dolby Digital Plus veya stereo.</string>
 </resources>

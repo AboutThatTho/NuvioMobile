@@ -35,4 +35,7 @@
     <string name="music_stat_artists">"Hallgatott előadók"</string>
     <string name="music_stat_top_artist">"Kedvenc előadó"</string>
     <string name="music_stat_top_song">"Kedvenc dal"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + ez az eszköz</string>
+    <string name="music_lib_this_device">Ez az eszköz</string>
+    <string name="music_lib_badge_device">Eszköz</string>
 </resources>

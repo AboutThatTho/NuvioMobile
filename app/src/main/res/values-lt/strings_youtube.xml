@@ -313,4 +313,10 @@
     <string name="nutube_chat_send_failed">„YouTube“ nepatvirtino žinutės. Šiame pokalbyje gali būti ribojama, kas ir kaip dažnai gali rašyti.</string>
     <string name="nutube_tab_posts">Įrašai</string>
     <string name="nutube_channel_verified">Patvirtinta</string>
+    <string name="nutube_settings_audio_preference">Pageidaujamas garsas</string>
+    <string name="nutube_audio_pref_51">Pirmenybė 5.1</string>
+    <string name="nutube_audio_pref_auto_sub">Pasirinkus „Automatiškai“, grotuvas pats parenka numatytąjį garso takelį.</string>
+    <string name="nutube_audio_pref_51_sub">Pirmenybė teikiama suderinamiems 5.1 takeliams (DDP, DD, tada AAC 5.1), kai jų yra. Kitu atveju automatiškai naudojamas stereo.</string>
+    <string name="nutube_audio_pref_ddp_sub">Pirmenybė teikiama suderinamiems Dolby Digital Plus (E-AC-3) takeliams, kitu atveju Dolby Digital arba stereo.</string>
+    <string name="nutube_audio_pref_dd_sub">Pirmenybė teikiama suderinamiems Dolby Digital (AC-3) takeliams, kitu atveju Dolby Digital Plus arba stereo.</string>
 </resources>

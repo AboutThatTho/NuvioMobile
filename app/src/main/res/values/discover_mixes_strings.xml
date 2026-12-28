@@ -58,5 +58,5 @@
     <string name="discover_mixes_menu_subtitle">Channel actions</string>
     <string name="discover_mixes_menu_open">Open Channel</string>
     <string name="discover_mixes_menu_remove">Remove from My Channels</string>
-    <string name="discover_mixes_menu_hide">Hide until next year</string>
+    <string name="discover_mixes_menu_hide">Hide Until Next Year</string>
 </resources>
