@@ -40,3 +40,19 @@ private class StartTracker {
     var key: String? = null
     var reset = false
 }
+
+/**
+ * The Home rows the highlight has been in. Home marks its first row as the active one while the highlight is still on the
+ * big picture above it, so the row followed its old first card as Continue Watching loaded, and Down landed on the last one.
+ */
+internal class VisitedRows {
+    private val keys = HashSet<String>()
+    fun visit(rowKey: String) { keys += rowKey }
+
+    /** True for a row at its start that nobody has been in: [list] is put back on its first card. */
+    fun staysAtStart(rowKey: String, index: Int?, list: LazyListState?): Boolean {
+        if (rowKey in keys || index != 0) return false
+        if (list != null && list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0) list.requestScrollToItem(0)
+        return true
+    }
+}

@@ -212,6 +212,7 @@ fun ModernHomeContent(
 
     val focusedItemByRow = remember { HashMap<String, Int>() }
     val itemIdentitySnapshot = remember { ItemIdentitySnapshot() }
+    val visitedRows = remember { VisitedRows() } // Fork
     val stableFocusedItemByRow = remember { StableRef<MutableMap<String, Int>>(focusedItemByRow) }
     val stableRowListStates = remember { StableRef<MutableMap<String, LazyListState>>(rowListStates) }
     val stableLoadMoreRequestedTotals = remember { StableRef<MutableMap<String, Int>>(loadMoreRequestedTotals) }
@@ -453,7 +454,8 @@ fun ModernHomeContent(
             var relocatedAny = false
             currentItemIdentitiesByRow.forEach { (rowKey, currentIdentities) ->
                 val storedIndex = focusedItemByRow[rowKey]
-                val relocatedIndex = findRelocatedItemIndex(
+                // Fork: a row the highlight has never been in stays on its first card, whatever loads in front of it.
+                val relocatedIndex = if (visitedRows.staysAtStart(rowKey, storedIndex, rowListStates[rowKey])) null else findRelocatedItemIndex(
                     previousIdentities = itemIdentitySnapshot.byRow[rowKey]?.list,
                     currentIdentities = currentIdentities.list,
                     storedIndex = storedIndex
@@ -562,6 +564,7 @@ fun ModernHomeContent(
                 activeRowKey.value = resolvedRow.key
                 activeItemIndex.intValue = resolvedIndex
                 focusedItemByRow[resolvedRow.key] = resolvedIndex
+                visitedRows.visit(resolvedRow.key) // Its card is about to get the highlight back
                 pendingRowFocusKey.value = resolvedRow.key
                 pendingRowFocusIndex.value = resolvedIndex
                 pendingRowFocusNonce.intValue++
@@ -1247,6 +1250,7 @@ fun ModernHomeContent(
             }
             val onRowItemFocusedInternalLambda = remember(onRowItemFocusedPassedDown) {
                 { rowKey: String, index: Int, isCw: Boolean ->
+                    visitedRows.visit(rowKey)
                     onRowItemFocusedPassedDown.value.invoke(rowKey, index, isCw)
                 }
             }
