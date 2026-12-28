@@ -44,7 +44,9 @@ struct Scene{
   float zone[3][3],zoneT[3][3],lum=0,lumJump=0,motion=0,open=0;
   struct{float slow=.02f,last=-9,flashAt=-9,hit=0,level=0,pan=0,flash=0,puff=0,shake=0,hold=-1,offAt=-9;}fx;
   static const int GUESTS=9;Guest guest[GUESTS];V3 fwd{0,0,-1};int names=0; // names: 0 always, 1 when looked at, 2 never
-  Tablet tab[4];std::vector<Ray> rays;
+  // The controllers in the viewer's hands; raw: which buttons are down (see control.h)
+  struct PadView{bool on=false;float a=0;M4 aim,hold;float trig=0,grip=0,sx=0,sy=0;int raw=0;}pad[2];Prog padP;void pads(const M4&PV,V3 eye,const float*G,float H,float V,float b);
+  Tablet tab[5];std::vector<Ray> rays;
   GLuint picT=0;int picW=1920,picH=1080;
 
   bool init();

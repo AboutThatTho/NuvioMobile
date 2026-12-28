@@ -37,7 +37,6 @@ import com.nuvio.tv.core.party.PARTY_CODE_ALPHABET
 import com.nuvio.tv.core.party.PARTY_CODE_LENGTH
 import com.nuvio.tv.core.party.formatPartyCode
 import com.nuvio.tv.ui.navigation.Screen
-import kotlin.math.abs
 import kotlin.math.hypot
 
 /**
@@ -71,13 +70,14 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
     }
 
-    private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party) }
+    private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party), CONTROLS(R.string.quest_tab_controls) }
 
     private val main: Tablet = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
     private val menu: Tablet = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
     private val keys: Tablet = Tablet(KEYS, 1400, 560, 1.0f, ::paintKeys)
     private val hint: Tablet = Tablet(HINT, 760, 150, 0.62f, ::paintHint)
-    private val all = listOf(main, menu, keys, hint)
+    private val note: Tablet = Tablet(NOTE, 560, 110, 0.42f, ::paintNote)
+    private val all = listOf(main, menu, keys, hint, note)
     /** The seat pointed at in the room itself, or -1. */
     private var aimed = -1
     private var page = Page.PLACES
@@ -119,6 +119,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
     }
 
+    private var told = false
+    private var toldTicks = -1
+
     fun resume() {
         if (running) return
         running = true
@@ -145,6 +148,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             show(menu, open && !typing)
             show(keys, typing)
             show(hint, open && !typing && aimed in room.place.seats.indices)
+            show(note, now() - notedAt < 1_500)
+            val list = QuestVr.panelOpen?.invoke() == true
+            if (list != told || room.ticks != toldTicks) { told = list; toldTicks = room.ticks; QuestNative.pointing(if (n == 1) room.hand else -1, list, room.ticks == 1) }
             all.forEach { if (it.shown && it.stale) it.redraw() }
             handler.postDelayed(this, 100)
         }
@@ -268,47 +274,28 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         text(c, describe(aimed), 380f, 104f, 27f, if (room.view(aimed).fit.good) AMBER else GREY, false, Paint.Align.CENTER, 720f)
     }
 
-    fun button(hand: Int, button: Int, down: Boolean) {
-        if (!down) return
-        lastTouch = now()
-        if (wakeOnly()) return
-        when (button) {
-            A -> if (QuestVr.watching) activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
-            B -> if (typing) closeKeys() else activity.key(KeyEvent.KEYCODE_BACK)
-            STICK -> room.recenter(room.lying)
-            GRIP, MENU_BUTTON -> if (typing) closeKeys() else open = !open
+    val controls = QuestControls(activity, room, object : QuestControls.Host {
+        override val typing get() = this@QuestTablets.typing
+        override val trying get() = open && !this@QuestTablets.typing && page == Page.CONTROLS
+        override val overMenu get() = menu.shown && menu.hover >= 0
+        override fun touched() = this@QuestTablets.touched()
+        override fun wakeOnly() = this@QuestTablets.wakeOnly()
+        override fun closeKeys() = this@QuestTablets.closeKeys()
+        override fun toggle() { open = !open }
+        override fun scrollMenu(by: Int) { menuTop = (menuTop + by).coerceAtLeast(0); menu.stale = true }
+        override fun changeVolume(by: Int): Int {
+            volume(by)
+            return audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
         }
-    }
+        override fun note(text: String) { noted = text; notedAt = now(); note.stale = true }
+        override fun lit() { main.stale = true }
+    })
 
-    private val flicked = IntArray(4)
-    private var skippedAt = 0L
+    /** A few words below the screen, for a moment: the volume, or where the film is after a skip. */
+    private var noted = ""
+    private var notedAt = -9_000L
 
-    fun stick(hand: Int, x: Float, y: Float) {
-        if (x != 0f || y != 0f) lastTouch = now()
-        if (hand == 0) { // Left: change seat
-            flick(0, x)?.let { room.step(it, 0) }
-            flick(1, y)?.let { room.step(0, -it) }
-            return
-        }
-        if (QuestVr.watching && abs(x) > abs(y)) { // Right, in a film: skip
-            if (abs(x) > 0.7f && now() - skippedAt > 450) {
-                skippedAt = now()
-                activity.key(if (x > 0) KeyEvent.KEYCODE_MEDIA_FAST_FORWARD else KeyEvent.KEYCODE_MEDIA_REWIND)
-            }
-            return
-        }
-        if (activity.pointsAtScreen) activity.scroll(if (abs(x) > abs(y)) -x * 0.35f else 0f, if (abs(y) >= abs(x)) y * 0.35f else 0f)
-        else if (QuestVr.watching) flick(3, y)?.let { room.size = (room.size + it).coerceIn(0, 2); main.stale = true }
-        else flick(3, y)?.let { if (menu.hover >= 0) { menuTop = (menuTop - it * 3).coerceAtLeast(0); menu.stale = true } }
-    }
-
-    /** One step per push of the stick. */
-    private fun flick(slot: Int, v: Float): Int? {
-        val d = if (v > 0.7f) 1 else if (v < -0.7f) -1 else if (abs(v) < 0.4f) 0 else return null
-        if (flicked[slot] == d) return null
-        flicked[slot] = d
-        return d.takeIf { it != 0 }
-    }
+    private fun paintNote(c: Canvas) = text(c, noted, 280f, 55f, 40f, WHITE, true, Paint.Align.CENTER, 520f)
 
     // ---- drawing helpers ----
 
@@ -425,12 +412,12 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         Page.entries.forEach { p ->
             val label = s(p.title)
             paint.typeface = medium; paint.textSize = 28f
-            val wide = paint.measureText(label) + 56
+            val wide = paint.measureText(label) + 44
             val r = RectF(x, 24f, x + wide, 86f)
             val over = t.spot(r) { page = p }
             if (p == page) fill(c, r, 31f, AMBER) else if (over) fill(c, r, 31f, LIFTED)
             text(c, label, r.centerX(), r.centerY(), 28f, if (p == page) INK else WHITE, true, Paint.Align.CENTER)
-            x += wide + 8
+            x += wide + 4
         }
         var right = 1164f
         if (battery >= 0) {
@@ -446,6 +433,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             Page.PICTURE -> picture(c)
             Page.COMFORT -> comfort(c)
             Page.PARTY -> party(c)
+            Page.CONTROLS -> controlsPage(c)
         }
         // Always there: what a remote is for
         val y = 772f
@@ -673,9 +661,40 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
         t.button(c, cell(1, 0, 2, 384f, 122f), s(R.string.quest_surprise), note = s(R.string.quest_surprise_note)) { room.surprise() }
         t.slider(c, RectF(44f, 526f, 1156f, 616f), s(R.string.quest_eyes), if (room.eyes == 0) s(R.string.quest_timing_normal) else s(R.string.quest_lift_cm, room.eyes * 2), (room.eyes + 15) / 30f) { room.eyes = (it * 30 + 0.5f).toInt() - 15 }
-        val tips = listOf(R.string.quest_tip_1, R.string.quest_tip_2, R.string.quest_tip_3)
-        tips.forEachIndexed { i, id -> text(c, s(id), 600f, 652f + i * 38, 24f, GREY, false, Paint.Align.CENTER, 1140f) }
+        t.button(c, cell(0, 0, 2, 634f, 110f), pick(R.string.quest_off, R.string.quest_on, at = room.ticks), note = s(R.string.quest_ticks)) { room.ticks = 1 - room.ticks }
+        t.button(c, cell(1, 0, 2, 634f, 110f), s(R.string.quest_tab_controls), note = s(R.string.quest_controls_note)) { page = Page.CONTROLS }
         if (counting > 0) { fill(c, RectF(300f, 250f, 900f, 420f), 30f, AMBER); text(c, s(R.string.quest_lie_count, counting), 600f, 335f, 38f, INK, true, Paint.Align.CENTER, 560f) }
+    }
+
+    /** Both controllers, with what every button does; whatever is pressed lights up. */
+    private fun controlsPage(c: Canvas) {
+        for (hand in 0..1) {
+            val m = if (hand == 0) -1f else 1f
+            val x0 = if (hand == 0) 28f else 742f
+            controls.lines(hand).forEachIndexed { i, line ->
+                val r = RectF(x0, 104f + i * 82, x0 + 430f, 104f + i * 82 + 76)
+                val lit = line.part >= 0 && controls.pressed(hand, line.part)
+                fill(c, r, 18f, if (lit) AMBER else CARD)
+                text(c, s(line.name), r.left + 18, r.top + 23, 22f, if (lit) INK else AMBER, true, width = 400f)
+                text(c, line.does, r.left + 18, r.top + 53, 22f, if (lit) INK else WHITE, width = 400f)
+            }
+            val cx = 600f + m * 66f
+            val cy = 270f
+            fill(c, RectF(cx - 27, cy + 30, cx + 27, cy + 190), 27f, KEY)
+            fill(c, RectF(cx - 60, cy - 80, cx + 60, cy + 56), 58f, LIFTED)
+            QuestControls.SHAPES.forEach { (part, at) ->
+                val r = if (hand == 0) RectF(cx - at.right, cy + at.top, cx - at.left, cy + at.bottom) else RectF(cx + at.left, cy + at.top, cx + at.right, cy + at.bottom)
+                fill(c, r, minOf(r.width(), r.height()) / 2, if (controls.pressed(hand, part)) AMBER else GREY)
+                val letter = when (part) { QuestControls.UPPER -> if (hand == 0) "Y" else "B"; QuestControls.LOWER -> if (hand == 0) "X" else "A"; else -> null }
+                if (letter != null) text(c, letter, r.centerX(), r.centerY(), 21f, INK, true, Paint.Align.CENTER)
+            }
+            if (hand == 0) fill(c, RectF(cx + 4, cy + 26, cx + 24, cy + 40), 7f, if (controls.pressed(0, QuestControls.MENU_PART)) AMBER else GREY)
+        }
+        text(c, s(R.string.quest_controls_try_1), 600f, 520f, 21f, GREY, false, Paint.Align.CENTER, 270f)
+        text(c, s(R.string.quest_controls_try_2), 600f, 548f, 21f, GREY, false, Paint.Align.CENTER, 270f)
+        text(c, s(R.string.quest_controls_both), 820f, 620f, 21f, GREY, width = 350f)
+        text(c, s(R.string.quest_controls_both_2), 820f, 648f, 21f, GREY, width = 350f)
+        text(c, s(R.string.quest_controls_hand), 600f, 716f, 22f, GREY, false, Paint.Align.CENTER, 1120f)
     }
 
     private var counting = 0
@@ -801,11 +820,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         const val MENU = 1
         const val KEYS = 2
         const val HINT = 3
-        const val A = 0
-        const val B = 1
-        const val STICK = 2
-        const val GRIP = 3
-        const val MENU_BUTTON = 4
+        const val NOTE = 4
         const val PANEL = 0xF217141D.toInt()
         const val CARD = 0xFF26222E.toInt()
         const val KEY = 0xFF2B2733.toInt()

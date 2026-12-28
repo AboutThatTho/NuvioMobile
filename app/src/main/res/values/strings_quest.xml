@@ -89,9 +89,6 @@
     <string name="quest_room_sound" translatable="false">Room sound</string>
     <string name="quest_surprise" translatable="false">Surprise me</string>
     <string name="quest_surprise_note" translatable="false">A different place</string>
-    <string name="quest_tip_1" translatable="false">Grip: tablets on or off.   A: play or pause.   B: back.   Press a stick: recenter.</string>
-    <string name="quest_tip_2" translatable="false">Point at a seat and pull the trigger to sit there.   Left stick: next seat.   Right stick: scroll, or skip.</string>
-    <string name="quest_tip_3" translatable="false">Hold the trigger on a title for its menu.</string>
     <string name="quest_key_shift" translatable="false">Shift</string>
     <string name="quest_key_symbols" translatable="false">#+=</string>
     <string name="quest_key_letters" translatable="false">abc</string>
@@ -129,4 +126,33 @@
     <string name="quest_party_say_hint" translatable="false">Your message to the party</string>
     <string name="quest_party_send" translatable="false">Send</string>
     <string name="quest_party_not_sent" translatable="false">Your message couldn\'t be sent.</string>
+    <string name="quest_tab_controls" translatable="false">Controls</string>
+    <string name="quest_ticks" translatable="false">Tap in the hand on every press</string>
+    <string name="quest_controls_note" translatable="false">What every button does</string>
+    <string name="quest_note_centered" translatable="false">Centered</string>
+    <string name="quest_note_screen" translatable="false">Screen: %1$s</string>
+    <string name="quest_note_volume" translatable="false">Volume %1$d%%</string>
+    <string name="quest_note_place" translatable="false">%1$s of %2$s</string>
+    <string name="quest_part_trigger" translatable="false">Trigger</string>
+    <string name="quest_part_side" translatable="false">Side button</string>
+    <string name="quest_part_stick" translatable="false">Thumbstick</string>
+    <string name="quest_part_click" translatable="false">Thumbstick, pressed</string>
+    <string name="quest_part_a" translatable="false">A</string>
+    <string name="quest_part_b" translatable="false">B</string>
+    <string name="quest_part_x" translatable="false">X</string>
+    <string name="quest_part_y" translatable="false">Y</string>
+    <string name="quest_part_menu" translatable="false">Menu button</string>
+    <string name="quest_does_trigger" translatable="false">Pick. Hold and pull to scroll or slide</string>
+    <string name="quest_does_side" translatable="false">Tablets on or off. Hold on one: move it</string>
+    <string name="quest_does_stick" translatable="false">Scroll. In a film: skip, volume</string>
+    <string name="quest_does_stick_seat" translatable="false">Change seat</string>
+    <string name="quest_does_click" translatable="false">Hold: recenter</string>
+    <string name="quest_does_b" translatable="false">Back. Hold: Home</string>
+    <string name="quest_does_a" translatable="false">Play or pause a film, or pick</string>
+    <string name="quest_does_menu" translatable="false">Tablets on or off</string>
+    <string name="quest_controls_try_1" translatable="false">Press any button here</string>
+    <string name="quest_controls_try_2" translatable="false">to see it light up.</string>
+    <string name="quest_controls_both" translatable="false">Side button and thumbstick:</string>
+    <string name="quest_controls_both_2" translatable="false">screen size, or skip one minute.</string>
+    <string name="quest_controls_hand" translatable="false">The hand that points can be either: pull the other trigger once to switch.   Live TV: the thumbstick changes channel.</string>
 </resources>

@@ -88,6 +88,10 @@ class QuestRoom(private val context: Context) {
     var colour by Kept("colour", 10)
     var curve by Kept("curve", 0)
     var lift by Kept("lift", 0)
+    /** The hand that points: 0 left, 1 right. The other one takes over with a press of its trigger. */
+    var hand by Kept("hand", 1)
+    /** A small tap in the hand for every press. */
+    var ticks by Kept("ticks", 1)
     var lying = false
         private set
 

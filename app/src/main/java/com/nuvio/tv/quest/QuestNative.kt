@@ -62,6 +62,8 @@ object QuestNative {
     /** [curve]: 0 as the place has it, 1 flat, 2 gentle, 3 deep; [lift] raises the screen where it hangs freely. */
     @JvmStatic external fun look(contrast: Float, colour: Float, curve: Int, lift: Float)
     @JvmStatic external fun hoverSeat(index: Int)
+    /** The [hand] that points (-1: as it is); [panel]: a list is open over the film, so A picks from it; [ticks]: small taps in the hand for every press. */
+    @JvmStatic external fun pointing(hand: Int, panel: Boolean, ticks: Boolean)
 
     @SuppressLint("NewApi") // A Quest is on Android 10 or later
     @JvmStatic fun onTexture(texture: Int, width: Int, height: Int) {

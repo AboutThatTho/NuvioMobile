@@ -225,7 +225,12 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         val py = (y * HEIGHT).coerceIn(0f, HEIGHT - 1f)
         when (type) {
             HOVER -> hover(topView(), MotionEvent.ACTION_HOVER_MOVE, px, py, now)
-            LEAVE -> hover(null, MotionEvent.ACTION_HOVER_EXIT, px, py, now)
+            LEAVE -> {
+                // Let go of without pressing: the headset's own menu opened, or the other hand took over
+                pressedView?.let { touch(it, MotionEvent.ACTION_CANCEL, px, py, now) }
+                pressedView = null
+                hover(null, MotionEvent.ACTION_HOVER_EXIT, px, py, now)
+            }
             DOWN -> {
                 hover(null, MotionEvent.ACTION_HOVER_EXIT, px, py, now)
                 downAt = now
@@ -287,9 +292,9 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
     val pointsAtScreen: Boolean get() = hovering != null
 
     /** A key as if from the TV's remote. */
-    fun key(code: Int) {
+    fun key(code: Int, repeat: Int = 0) {
         val now = SystemClock.uptimeMillis()
-        val down = KeyEvent(now, now, KeyEvent.ACTION_DOWN, code, 0)
+        val down = KeyEvent(now, now, KeyEvent.ACTION_DOWN, code, repeat)
         val up = KeyEvent(now, now + 40, KeyEvent.ACTION_UP, code, 0)
         if (code == KeyEvent.KEYCODE_BACK && QuestVr.backFromSearch()) return
         QuestVr.playerKeys?.let { if (it(down)) { it(up); return } }
@@ -303,8 +308,8 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
     /** The text box being typed in, in whichever window is on top. */
     fun editor(): View? = topView()?.findFocus()?.takeIf { it.onCheckIsTextEditor() }
 
-    override fun button(hand: Int, button: Int, down: Boolean) { tablets?.button(hand, button, down) }
-    override fun stick(hand: Int, x: Float, y: Float) { tablets?.stick(hand, x, y) }
+    override fun button(hand: Int, button: Int, down: Boolean) { tablets?.controls?.button(hand, button, down) }
+    override fun stick(hand: Int, x: Float, y: Float) { tablets?.controls?.stick(hand, x, y) }
 
     override fun state(code: Int, text: String) {
         when (code) {

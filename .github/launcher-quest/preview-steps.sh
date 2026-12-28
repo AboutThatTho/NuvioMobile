@@ -1,5 +1,7 @@
 V() { adb shell am start -n $A -a android.intent.action.VIEW -d "$1" >/dev/null 2>&1; }
 look() { adb shell "echo '$*' > $R/look.new; chown \$(stat -c %u:%g $R) $R/look.new; chmod 660 $R/look.new; mv $R/look.new $R/look.txt"; }
+pads() { python3 .github/launcher-quest/pads.py "$@" > hands.txt; adb push hands.txt $R/hands.new >/dev/null 2>&1; adb shell "chown \$(stat -c %u:%g $R) $R/hands.new; chmod 660 $R/hands.new; mv $R/hands.new $R/hands.txt"; sleep "${WAIT:-1.5}"; }
+nopads() { adb shell rm -f $R/hands.txt; sleep 1; }
 adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true --es party "Maya,Leo:buffering"; sleep 35
 tap 10 0.72 0.69; sleep 20
 tap 10 0.3 0.6; sleep 10
@@ -28,3 +30,13 @@ do_ press 1 3; sleep 3; look 0 -0.45; tap 0 0.08 0.06; shot 23-tablets 3
 tap 0 0.396 0.971; sleep 6; shot 24-wound 2
 tap 0 0.693 0.384; sleep 9; look 0 0; shot 24b-kid-film 4
 tap 0 0.5 0.744; sleep 9; look 0 0; shot 25-void 5
+# The controllers themselves: pointing, pressing, grabbing and the page that explains them
+look 0 -0.5; tap 0 0.08 0.06; pads "0 -1,0,-3 0 0 0 0 0" "1 0.113,0.384 0 0 0 0 0"; shot 30-pointing 3
+pads "1 0.113,0.384 1 0 0 0 0"; pads "1 0.113,0.384 0 0 0 0 0"; sleep 9; look 0 0; shot 31-picked-palace 3
+look 0 -0.5; tap 0 0.72 0.06; pads "0 -1,0,-3 1 0 0 0 0" "1 0.5,0.62 0 1 0.9 0 1"; WAIT=1; shot 32-controls 3
+pads "0 -1,0,-3 0 0 0 0 0" "1 0.5,0.62 0 0 0 0 0"; tap 0 0.08 0.06
+pads "0 -1,0,-3 0 0 0 0 0" "1 0.5,0.2 0 1 0 0 0"; pads "0 -1,0,-3 0 0 0 0 0" "1 0.55,-0.1,-0.9 0 1 0 0 0"; look 0 -0.2; shot 33-moved 3
+pads "0 -1,0,-3 0 0 0 0 0" "1 0.55,-0.1,-0.9 0 0 0 0 0"
+WAIT=0.6; pads "1 0,2,-9 0 0 0 0 0"; pads "1 0,2,-9 0 0 0 1 0"; pads "1 0,2,-9 0 0 0 0 0"; look 0 0; WAIT=1; shot 34-stick-up 1
+pads "1 0,2,-9 0 0 0 0 4"; pads "1 0,2,-9 0 0 0 0 0"; look 0 -0.2; shot 35-centered 1
+nopads

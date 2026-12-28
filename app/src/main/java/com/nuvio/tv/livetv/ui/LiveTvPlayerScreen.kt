@@ -613,6 +613,7 @@ fun LiveTvPlayerScreen(
     fun zap(direction: Int) {
         viewModel.zap(playback.channelKey, direction)?.let { viewModel.preview(it) }
     }
+    com.nuvio.tv.quest.QuestChannelKeys { if (!playingRecording) zap(it) }
 
     fun openRecentChannels() {
         closeFull()

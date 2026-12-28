@@ -5,6 +5,7 @@
 #include <cstdio>
 #include "shaders.h"
 #include "cull.h"
+#include "pads.h"
 #include "people.h"
 #ifdef __ANDROID__
 #include <android/log.h>
@@ -21,6 +22,7 @@ static float clampf(float v,float a,float b){return v<a?a:v>b?b:v;}
 static uint32_t hsh(uint32_t x){x=(x^61)^(x>>16);x*=9;x^=x>>4;x*=0x27d4eb2d;return x^(x>>15);}
 static float headY(int pose){return pose==POSE_FLOOR?-.36f:pose==POSE_STAND?.41f:0;}
 static V3 headOf(const Guest&g){return g.at+V3{0,1.2f+headY(g.pose),0};}
+static PadMesh ball,knob;
 Prog Scene::prog(const char*v,const char*f,const char*name){
   Prog r;r.p=glCreateProgram();const char*src[2]={v,f};GLenum kind[2]={GL_VERTEX_SHADER,GL_FRAGMENT_SHADER};
   for(int i=0;i<2;i++){GLuint o=glCreateShader(kind[i]);const char*s[2]={"#version 300 es\nprecision highp float;precision highp int;\n",src[i]};glShaderSource(o,2,s,nullptr);glCompileShader(o);
@@ -43,7 +45,7 @@ static GLuint vao1(const std::vector<float>&d,int comps){GLuint a,b;glGenVertexA
 bool Scene::init(){
   world=prog(world_V,world_F,"world");leafP=prog(leafP_V,leafP_F,"leaf");skyP=prog(skyP_V,skyP_F,"sky");airP=prog(airP_V,airP_F,"air");glassP=prog(glassP_V,glassP_F,"glass");
   seatP=prog(seatP_V,seatP_F,"seat");veil=prog(veil_V,veil_F,"veil");pts=prog(pts_V,pts_F,"points");tex=prog(tex_V,tex_F,"picture");wing=prog(wing_V,wing_F,"wing");line=prog(line_V,line_F,"line");
-  copy=prog(COPY_V,COPY_F,"copy");personP=prog(person_V,person_F,"person");glUseProgram(personP.p);glUniform1i(personP["uTexA"],1);glUniform1i(personP["uTexN"],3);glUniform1i(personP["uSmall"],2);glUniform1i(personP["uWho"],6);
+  copy=prog(COPY_V,COPY_F,"copy");padP=prog(pad_V,pad_F,"pad");ball=padMesh(true);knob=padMesh(false);personP=prog(person_V,person_F,"person");glUseProgram(personP.p);glUniform1i(personP["uTexA"],1);glUniform1i(personP["uTexN"],3);glUniform1i(personP["uSmall"],2);glUniform1i(personP["uWho"],6);
 #ifdef HAVE_SKY2
   sky2P=prog(sky2P_V,sky2P_F,"sky2");
 #endif
@@ -179,6 +181,7 @@ void Scene::step(float dt){
       float k2=1-expf(-dt*4);g.yaw+=(ty-g.yaw)*k2;g.pitch+=(tp-g.pitch)*k2;}}
   if(room&&(crowdFor!=crowd*4096+seat||crowdIn!=room.get()))seatCrowd();
   if(room&&!extras.empty()){float w,h,y,z,c;screenSize(w,h,y,z,c);float k2=1-expf(-dt*2.5f);for(auto&e:extras){e.a+=(1-e.a)*(1-expf(-dt*4));uint32_t h2=hsh(e.seat*77+(uint32_t)((T+e.seat*1.37f)/(playing?9.f:5.f)));float ox=((h2&255)/255.f-.5f),oy=((h2>>8&255)/255.f-.5f);V3 d=V3{ox*w*.5f,y+oy*h*.4f,z}-(e.at+V3{0,1.2f,0});float ty=clampf(atan2f(-d.x,-d.z),-1.1f,1.1f),tp=clampf(atan2f(d.y,hypotf(d.x,d.z)),-.4f,.5f);if(!playing&&(h2>>16)%5<2)ty+=((h2>>20&1)?.9f:-.9f);if(playing&&(h2>>16)%37==0)ty+=.8f;e.yaw+=(ty-e.yaw)*k2;e.pitch+=(tp-e.pitch)*k2;}}
+  for(PadView&p:pad)p.a+=((p.on?1.f:0.f)-p.a)*(1-expf(-dt*8));
   for(Tablet&t:tab)t.a+=((t.show?1.f:0.f)-t.a)*(1-expf(-dt*12));
 }
 void Scene::screenSize(float&w,float&h,float&y,float&z,float&curve)const{
@@ -251,6 +254,33 @@ void Scene::tags(const M4&PV,V3 eye,float b){
   for(auto&g:guest){if(g.a<.05f||!g.tag)continue;V3 c=headOf(g)+V3{0,.19f,0},d=c-eye;float l=len(d);V3 dir=d*(1/std::max(l,.01f));float a=g.tagA*g.a*b;if(a<.02f)continue;float h=.24f*powf(std::max(1.f,l/1.2f),.8f),w=h*g.tw/g.th;c.y+=h*.5f;
     glUniform1f(u["uA"],a);glUniform2f(u["uSize"],w,h);glUniformMatrix4fv(u["uM"],1,0,trs(c.x,c.y,c.z,atan2f(-dir.x,-dir.z),asinf(clampf(dir.y,-1,1))).m);glBindTexture(GL_TEXTURE_2D,g.tag);glDrawArrays(GL_TRIANGLE_STRIP,0,66);}
 }
+// Lit by what lights the seat you are in. Drawn over everything else, since your hands are the nearest thing there is.
+void Scene::pads(const M4&PV,V3 eye,const float*G,float H,float V,float b){
+  if(pad[0].a<.02f&&pad[1].a<.02f)return;Room&R=*room;V3 li[3]{{.2f,.2f,.2f},{.2f,.2f,.2f},{.2f,.2f,.2f}},fi;size_t at=(size_t)seat*9*15;
+  if(at+9*15<=R.probes.size())for(int k=0;k<3;k++){const float*p=R.probes.data()+at+(k==0?0:k==1?2:4)*15;float q[3],w[3];for(int c=0;c<3;c++){w[c]=p[c]*G[c]+p[3+c]*G[3+c]+p[6+c]*G[6+c];q[c]=(w[c]+p[9+c]*H+p[12+c]*V)*eyeE*gain();}li[k]={q[0],q[1],q[2]};if(k==1)fi={w[0],w[1],w[2]};}
+  float sw,sh,sy,sz,cu;screenSize(sw,sh,sy,sz,cu);V3 q=R.seat(seat);const Prog&u=padP;glUseProgram(u.p);glEnable(GL_DEPTH_TEST);glDepthMask(GL_TRUE);glDepthRangef(0,.02f);glEnable(GL_BLEND);glBlendFunc(GL_ONE,GL_ONE_MINUS_SRC_ALPHA);
+  glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform3f(u["uUp"],li[0].x,li[0].y,li[0].z);glUniform3f(u["uFront"],li[1].x,li[1].y,li[1].z);glUniform3f(u["uBack"],li[2].x,li[2].y,li[2].z);glUniform3f(u["uFilm"],fi.x,fi.y,fi.z);glUniform3f(u["uScr"],-q.x,sy-q.y,sz-q.z);
+  for(int i=0;i<2;i++){const PadView&p=pad[i];if(p.a<.02f)continue;float m=i?1:-1;glUniform1f(u["uA"],p.a*b);
+    auto part=[&](const PadMesh&g,const M4&M,V3 s,V3 c,float gloss,bool lit){glUniformMatrix4fv(u["uM"],1,0,M.m);glUniform3f(u["uS"],s.x,s.y,s.z);glUniform3f(u["uC"],c.x,c.y,c.z);glUniform1f(u["uGloss"],gloss);glUniform1f(u["uLit"],lit?.85f:0);glBindVertexArray(g.vao);glDrawElements(GL_TRIANGLES,g.n,GL_UNSIGNED_SHORT,nullptr);};
+    auto in=[&](const M4&b2,float x,float y,float z,float ry=0,float rx=0){return mul(b2,trs(x,y,z,ry,rx));};
+    const V3 dark{.045f,.046f,.052f},soft{.10f,.10f,.115f},pale{.55f,.53f,.50f};
+    // the handle runs from the head to the palm, wherever the headset says that is
+    V3 h0=xf(p.aim,{0,-.016f,.052f}),h1=xf(p.hold,{0,0,.040f}),ax=h1-h0;float L=len(ax);if(L<.02f||L>.25f){h1=xf(p.aim,{0,-.055f,.135f});ax=h1-h0;L=len(ax);}V3 Y=ax*(1/L),X=nrm(cross(Y,rot(p.aim,{0,0,-1}))),Z=cross(X,Y),c=(h0+h1)*.5f;M4 H1;float v[16]={X.x,X.y,X.z,0,Y.x,Y.y,Y.z,0,Z.x,Z.y,Z.z,0,c.x,c.y,c.z,1};memcpy(H1.m,v,sizeof v);
+    part(ball,H1,{.0155f,L*.5f+.017f,.0185f},dark,.25f,false);
+    part(ball,in(p.aim,0,-.010f,.040f),{.027f,.0165f,.036f},dark,.35f,false);
+    part(knob,in(p.aim,0,.0015f,.040f,0,.10f),{.0225f,.0035f,.030f},soft,.3f,false);
+    // the trigger tips back under the finger; the side button sinks in
+    part(ball,in(p.aim,0,-.024f+p.trig*.003f,.022f+p.trig*.008f,0,.5f+p.trig*.35f),{.0095f,.0135f,.012f},soft,.6f,p.raw&1);
+    V3 g{-m*(.0135f-p.grip*.004f),-L*.10f,.009f};part(ball,mul(H1,trans(g)),{.007f,.017f,.009f},soft,.6f,p.raw&2);
+    // stick, A or X, B or Y, and the menu button on the left
+    M4 S=in(p.aim,-m*.0085f,.0065f,.030f);S=mul(S,trs(0,0,0,0,-p.sy*.38f));{M4 r;float a=-p.sx*.38f,cc=cosf(a),ss=sinf(a);float w[16]={cc,ss,0,0,-ss,cc,0,0,0,0,1,0,0,0,0,1};memcpy(r.m,w,sizeof w);S=mul(S,r);}
+    float dn=p.raw&16?-.0022f:0;part(knob,mul(S,trans({0,.004f+dn,0})),{.0040f,.006f,.0040f},dark,.4f,false);part(knob,mul(S,trans({0,.0115f+dn,0})),{.0082f,.0024f,.0082f},dark,.5f,p.raw&16);
+    part(knob,in(p.aim,m*.0115f,p.raw&4?.0052f:.0068f,.048f),{.0052f,.0024f,.0052f},pale,.5f,p.raw&4);
+    part(knob,in(p.aim,m*.0125f,p.raw&8?.0052f:.0068f,.0335f),{.0052f,.0024f,.0052f},pale,.5f,p.raw&8);
+    if(!i)part(knob,in(p.aim,.004f,.0058f,.058f),{.0030f,.0018f,.0030f},soft,.5f,p.raw&32);
+  }
+  glDepthRangef(0,1);glBindVertexArray(0);
+}
 void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   if(!room||fade<=0&&false)return;Room&R=*room;V3 q=R.seat(seat),eye=eye0+q;M4 PV=mul(PV0,trans(q*-1));
   float b=fade*sleep,mh=R.f("minH"),ho=mh+(1-mh)*house,ex=gain(),sw,sh,sy,sz,curve;bool W3=picture3d&&mode==3,ch=R.f("chair")>0,real=R.f("real")>0,fire=R.f("fire")>0,sk=R.has("sky"),wg=R.has("wing");
@@ -310,6 +340,7 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   glUseProgram(line.p);glUniformMatrix4fv(line["uPV"],1,0,PV0.m);glBindVertexArray(segV);
   for(auto&r:rays){V3 e=r.o+r.d*r.t,b2=r.onScreen?r.o+r.d*std::min(r.t,1.6f):e;glUniform3f(line["uA"],r.o.x,r.o.y,r.o.z);glUniform3f(line["uB"],b2.x,b2.y,b2.z);glDrawArrays(GL_LINES,0,2);
     if(r.hit){float s=.011f*(r.onScreen?std::max(1.f,r.t*.55f):1);for(int k2=0;k2<4;k2++){float a=k2*PI/4;V3 g=r.nx*(cosf(a)*s)+r.ny*(sinf(a)*s),p=e-g,w=e+g;for(int f=0;f<2;f++){V3 A=f?w:p,B=f?p:w;glUniform3f(line["uA"],A.x,A.y,A.z);glUniform3f(line["uB"],B.x,B.y,B.z);glDrawArrays(GL_LINES,0,2);}}}}
+  pads(PV0,eye0,G,ho*b,vk,b*sleep);
   // a ring round the seat being pointed at
   if(hoverSeat>=0&&hoverSeat<R.seats()&&!R.chair.empty()){V3 c=R.seat(hoverSeat)+V3{0,.80f,.30f},v=eye-c;v=v*(1/std::max(len(v),.01f));V3 x=nrm(cross(V3{0,1,0},v)),y=cross(v,x);c=c+v*.25f;float w=.36f+.012f*sinf(T*5);for(int j=0;j<3;j++)for(int i=0;i<28;i++){float r0=w+j*.008f,a0=i*2*PI/28,a1=(i+1)*2*PI/28;V3 A=c+x*(cosf(a0)*r0)+y*(sinf(a0)*r0*1.2f),B=c+x*(cosf(a1)*r0)+y*(sinf(a1)*r0*1.2f);glUniformMatrix4fv(line["uPV"],1,0,PV.m);glUniform3f(line["uA"],A.x,A.y,A.z);glUniform3f(line["uB"],B.x,B.y,B.z);glDrawArrays(GL_LINES,0,2);}}
   glDepthMask(GL_TRUE);glBindVertexArray(0);

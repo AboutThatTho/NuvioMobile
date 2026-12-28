@@ -641,8 +641,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/quest
 
 - `QuestBass.kt`: QuestBass, QuestBassProcessor
+- `QuestControls.kt`: QuestControls
 - `QuestDialog.kt`: HostDialog(), QuestDialog
-- `QuestMediaKeys.kt`: QuestMediaKeys()
+- `QuestMediaKeys.kt`: QuestMediaKeys(), QuestChannelKeys()
 - `QuestNative.kt`: QuestNative
 - `QuestParty.kt`: QuestParty
 - `QuestRoom.kt`: QuestRoom

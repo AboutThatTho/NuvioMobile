@@ -20,22 +20,42 @@ internal fun QuestMediaKeys(viewModel: PlayerViewModel) {
             val skip = event.keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD || event.keyCode == KeyEvent.KEYCODE_MEDIA_REWIND
             if (skip) {
                 val forward = event.keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD
-                if (event.action == KeyEvent.ACTION_DOWN) viewModel.onEvent(PlayerEvent.OnSeekBy(PlayerScrubRates.deltaMsForKeyRepeat(repeatCount = 0, forward = forward)))
+                if (event.action == KeyEvent.ACTION_DOWN) viewModel.onEvent(PlayerEvent.OnSeekBy(PlayerScrubRates.deltaMsForKeyRepeat(repeatCount = event.repeatCount, forward = forward)))
                 true
             } else viewModel.handleRemoteMediaKey(event, viewModel.uiState.value.showPauseOverlay)
         }
         val start: () -> Unit = { viewModel.startParty() }
         val film: () -> QuestVr.Film? = { viewModel.playbackTimeline.value.let { if (it.isLive || it.duration <= 0) null else QuestVr.Film(it.currentPosition, it.duration) } }
         val seek: (Long) -> Unit = { viewModel.onEvent(PlayerEvent.OnSeekTo(it)) }
+        val panel: () -> Boolean = {
+            viewModel.uiState.value.run {
+                showYouTubePanel || showAudioOverlay || showSubtitleOverlay || showSubtitleStylePanel || showSubtitleDelayOverlay || showSubtitleTimingDialog ||
+                    showChaptersPanel || showStreamInfoOverlay || showEpisodesPanel || showSourcesPanel || showSpeedDialog || showZoomDialog || showDiscTitlesDialog
+            }
+        }
+        QuestVr.panelOpen = panel
         QuestVr.film = film
         QuestVr.seekTo = seek
         QuestVr.playerKeys = keys
         QuestVr.startParty = start
         onDispose {
+            if (QuestVr.panelOpen === panel) QuestVr.panelOpen = null
             if (QuestVr.film === film) QuestVr.film = null
             if (QuestVr.seekTo === seek) QuestVr.seekTo = null
             if (QuestVr.playerKeys === keys) QuestVr.playerKeys = null
             if (QuestVr.startParty === start) QuestVr.startParty = null
         }
+    }
+}
+
+/** The thumbstick changes the channel, as the TV remote's up and down do. */
+@Composable
+internal fun QuestChannelKeys(zap: (Int) -> Unit) {
+    if (!QuestVr.on) return
+    val now = androidx.compose.runtime.rememberUpdatedState(zap)
+    DisposableEffect(Unit) {
+        val change: (Int) -> Unit = { now.value(it) }
+        QuestVr.channel = change
+        onDispose { if (QuestVr.channel === change) QuestVr.channel = null }
     }
 }

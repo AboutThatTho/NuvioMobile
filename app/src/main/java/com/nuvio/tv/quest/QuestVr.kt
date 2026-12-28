@@ -49,6 +49,12 @@ object QuestVr {
     var film: (() -> Film?)? = null
     var seekTo: ((Long) -> Unit)? = null
 
+    /** A list or a menu of the player is open over the film: the thumbstick scrolls it and A picks from it. */
+    var panelOpen: (() -> Boolean)? = null
+
+    /** The next or the previous channel; null when no channel is on. */
+    var channel: ((Int) -> Unit)? = null
+
     /** Opens what the party watches, and starts a party for the film that is open (null: no film, or it can't have one). */
     internal var watchParty: ((com.nuvio.tv.core.party.ActiveParty) -> Unit)? = null
     var startParty: (() -> Unit)? = null
@@ -57,6 +63,7 @@ object QuestVr {
     internal var route: String? = null
 
     fun open(item: DrawerItem) { select?.invoke(item) }
+    fun goHome() { menu.firstOrNull { it.route == Screen.Home.route }?.let(::open) }
 
     /** Search keeps Back to itself (it goes back to the text box, for a remote): here it leads Home, as on every menu page. */
     fun backFromSearch(): Boolean {
