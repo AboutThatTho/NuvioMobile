@@ -105,9 +105,9 @@ fun TmdbSourcePickerContent(
             state = tmdbPickerListState,
             modifier = Modifier.settingsArrowRoom(tmdbPickerListState).fillMaxSize(),
             contentPadding = PaddingValues(
-                top = NuvioTheme.spacing.xxxl,
-                start = NuvioTheme.spacing.xxxl,
-                end = NuvioTheme.spacing.xxxl,
+                top = collectionTop(),
+                start = collectionEdge(),
+                end = collectionEdge(),
                 bottom = NuvioTheme.spacing.xxxl
             ),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)

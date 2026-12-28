@@ -45,22 +45,16 @@ internal fun Modifier.settingsRowArrowRoom(state: LazyListState): Modifier =
     if (com.nuvio.tv.mobile.rememberIsMobileView()) rowEdgeFade(state)
     else scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset)
 
-/** For the list under [SettingsVerticalScrollIndicators]: it fades out before its arrows, so they never lie on text. A touchscreen has none: held sideways, the list just fades out. */
+/** For the list under [SettingsVerticalScrollIndicators]: it fades out before its arrows, so they never lie on text. A touchscreen has none: the list just fades out. */
 @Composable
 internal fun Modifier.settingsArrowRoom(state: LazyListState): Modifier =
-    when {
-        com.nuvio.tv.mobile.rememberIsMobileView() -> this // Runs to the end of the screen
-        com.nuvio.tv.mobile.rememberIsPhoneDevice() -> listEdgeFade(state)
-        else -> scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
-    }
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) listEdgeFade(state)
+    else scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
 
 @Composable
 internal fun Modifier.settingsArrowRoom(state: ScrollState): Modifier =
-    when {
-        com.nuvio.tv.mobile.rememberIsMobileView() -> this // Runs to the end of the screen
-        com.nuvio.tv.mobile.rememberIsPhoneDevice() -> listEdgeFade(state)
-        else -> scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
-    }
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) listEdgeFade(state)
+    else scrollArrowRoomDown(state, IndicatorIconSize + IndicatorEdgeInset)
 
 /** The arrows and their room in one, for a list that is not in a Box of its own. */
 @Composable

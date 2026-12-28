@@ -307,9 +307,9 @@ fun FolderEditorContent(
             ensureComposedKey = ensureComposedSourceKey,
             rowHeightCache = sourceRowHeightCache,
             contentPadding = PaddingValues(
-                top = NuvioTheme.spacing.xxxl,
-                start = NuvioTheme.spacing.xxxl,
-                end = NuvioTheme.spacing.xxxl,
+                top = collectionTop(),
+                start = collectionEdge(),
+                end = collectionEdge(),
                 bottom = NuvioTheme.spacing.xxxl
             ),
             header = {

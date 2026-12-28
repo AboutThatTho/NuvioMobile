@@ -80,7 +80,7 @@ fun GenrePickerContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = NuvioTheme.spacing.xxxl, start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl)
+            .padding(top = collectionTop(), start = collectionEdge(), end = collectionEdge())
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -272,7 +272,7 @@ fun EmojiPickerContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = NuvioTheme.spacing.xxxl, start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl)
+            .padding(top = collectionTop(), start = collectionEdge(), end = collectionEdge())
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

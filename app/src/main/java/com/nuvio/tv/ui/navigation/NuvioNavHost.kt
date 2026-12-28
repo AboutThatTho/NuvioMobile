@@ -84,6 +84,7 @@ import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.youtube.NuTubePageCopy
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
@@ -1313,12 +1314,14 @@ private fun PlaybackNavHost(
         }
 
         settingsComposable(Screen.Collections.route) {
-            com.nuvio.tv.ui.screens.collection.CollectionManagementScreen(
-                onNavigateToEditor = { collectionId ->
-                    navController.navigate(Screen.CollectionEditor.createRoute(collectionId))
-                },
-                onBack = { navController.popBackStack() }
-            )
+            Box(Modifier.fillMaxSize().pageBackground()) {
+                com.nuvio.tv.ui.screens.collection.CollectionManagementScreen(
+                    onNavigateToEditor = { collectionId ->
+                        navController.navigate(Screen.CollectionEditor.createRoute(collectionId))
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         settingsComposable(
@@ -1331,9 +1334,11 @@ private fun PlaybackNavHost(
                 }
             )
         ) {
-            com.nuvio.tv.ui.screens.collection.CollectionEditorScreen(
-                onBack = { navController.popBackStack() }
-            )
+            Box(Modifier.fillMaxSize().pageBackground()) {
+                com.nuvio.tv.ui.screens.collection.CollectionEditorScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         composable(

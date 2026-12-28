@@ -105,6 +105,7 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.ui.components.listEdgeFade
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -922,6 +923,7 @@ fun SettingsScreen(
                     LazyColumn(
                         state = railListState,
                         modifier = Modifier
+                            .listEdgeFade(railListState)
                             .focusRequester(railContainerFocusRequester)
                             // Lets the rail resolve its own focus enter to the item that was on it when
                             // it last lost focus. Without this the enter is resolved by stepping on from

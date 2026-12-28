@@ -204,9 +204,9 @@ fun CollectionEditorScreen(
         ensureComposedKey = ensureComposedFolderId,
         rowHeightCache = folderRowHeightCache,
         contentPadding = PaddingValues(
-            top = NuvioTheme.spacing.xxxl,
-            start = NuvioTheme.spacing.xxxl,
-            end = NuvioTheme.spacing.xxxl,
+            top = collectionTop(),
+            start = collectionEdge(),
+            end = collectionEdge(),
             bottom = NuvioTheme.spacing.xxxl
         ),
         header = {
@@ -451,7 +451,7 @@ fun CollectionEditorScreen(
         footer = {
             Box(
                 modifier = Modifier.padding(
-                    start = NuvioTheme.spacing.sm,
+                    start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.sm, 0.dp),
                     end = NuvioTheme.spacing.sm,
                     top = if (uiState.folders.isEmpty()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg
                 )
