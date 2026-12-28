@@ -44,9 +44,10 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
     /** The song for [track], or null when YouTube Music has none; fails with [SearchFailed] when it couldn't be asked. */
     suspend fun look(track: SpotifyTrack): Song? {
         val target = TrackMatcher.Target(track.title, track.artist, track.durationMs.takeIf { it > 0 }?.div(1000), track.album)
-        val query = TrackMatcher.queries(target).firstOrNull()?.takeIf { it.isNotBlank() } ?: "${track.title} ${track.artist}".trim()
-        val found = search(query)
-        val match = TrackMatcher.best(found, target) ?: found.firstOrNull { !it.isVideo } ?: found.firstOrNull() ?: return null
+        val queries = TrackMatcher.queries(target).ifEmpty { listOf("${track.title} ${track.artist}".trim()) }
+        // Some songs are only there as a video.
+        val searches = queries.take(2).map { it to SearchFilter.SONGS } + (queries.first() to SearchFilter.VIDEOS)
+        val match = searches.firstNotNullOfOrNull { (words, filter) -> sameSong(search(words, filter), target) } ?: return null
         // Spotify's names and cover stay, so a row doesn't change under you when its song is found.
         val song = match.copy(
             title = track.title,
@@ -64,9 +65,9 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         return song
     }
 
-    private suspend fun search(query: String): List<Song> {
+    private suspend fun search(query: String, filter: SearchFilter): List<Song> {
         repeat(2) { attempt ->
-            val answer = withTimeoutOrNull(SEARCH_TIMEOUT_MS) { YtMusicRepository.search(query, SearchFilter.SONGS) } ?: throw SearchFailed(false)
+            val answer = withTimeoutOrNull(SEARCH_TIMEOUT_MS) { YtMusicRepository.search(query, filter) } ?: throw SearchFailed(false)
             answer.getOrNull()?.let { rows ->
                 return rows.mapNotNull { (it as? SearchResult.TopTrack)?.song ?: (it as? SearchResult.Track)?.song }.filter { it.videoId.isNotBlank() }
             }
@@ -86,10 +87,33 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         runCatching { json.decodeFromString<Map<String, StoredSong>>(file().readText()) }.getOrDefault(emptyMap()).toMutableMap()
     ).also { known = it }
 
-    private fun file() = File(context.filesDir, library.name("music_spotify_songs.json"))
+    private fun file() = file(context, library)
 
-    private companion object {
-        const val SEARCH_TIMEOUT_MS = 8_000L
-        const val TOO_MUCH_WAIT_MS = 4_000L
+    companion object {
+        /**
+         * The one of [found] that is the song [target] names, or null. Never simply the first: it would play under the other
+         * song's name and cover. A title that only contains the other one, or names another version, has to be as long too.
+         */
+        fun sameSong(found: List<Song>, target: TrackMatcher.Target): Song? {
+            fun title(title: String, artist: String) = TrackMatcher.parseTitle(title, artist).core
+            val wanted = title(target.title, target.artist)
+            fun sameTitle(song: Song) = title(song.title, song.artist) == wanted
+            fun sameLength(song: Song) = TrackMatcher.withinSeconds(song, target, SAME_LENGTH_S)
+            // Another singer's song of the same name is not it. Names in two scripts can't be compared; the length then decides.
+            fun sameArtist(song: Song) = TrackMatcher.sharesArtist(target.artist, song.artist) ||
+                sameLength(song) && listOf(target.artist, song.artist).any { name -> name.isBlank() || name.any { it.isLetter() && it > LAST_LATIN } }
+            val theirs = found.filter(::sameArtist)
+            val ranked = TrackMatcher.ranked(theirs, target)
+            return ranked.firstOrNull(::sameTitle) ?: ranked.firstOrNull(::sameLength) ?: theirs.firstOrNull { sameTitle(it) && sameLength(it) }
+        }
+
+        /** Where a song's match is kept: also the sign that [MusicSpotifyStore.forgetGuesses] is done. */
+        fun file(context: Context, library: MusicRuntime) = File(context.filesDir, library.name("music_spotify_matches.json"))
+
+        private const val LAST_LATIN = '\u024F'
+
+        private const val SAME_LENGTH_S = 3
+        private const val SEARCH_TIMEOUT_MS = 8_000L
+        private const val TOO_MUCH_WAIT_MS = 4_000L
     }
 }

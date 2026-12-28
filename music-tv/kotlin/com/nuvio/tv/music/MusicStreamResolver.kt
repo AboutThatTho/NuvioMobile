@@ -138,14 +138,14 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         var attempts = 0
         // The start of a song from a refused client is still better than no song.
         var lastResort: MediaItemFormatInfo? = null
-        while ((!playable(info) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
-            if (playable(info)) lastResort = lastResort ?: info
+        while ((!playable(info, videoId) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
+            if (playable(info, videoId)) lastResort = lastResort ?: info
             Log.i(TAG, "client ${info.clientInfo?.clientName} gave no playable formats for $videoId; switching")
             runCatching { manager.switchNextClientNow() }
             info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         }
-        if (!playable(info) && info.hlsManifestUrl.isNullOrBlank()) lastResort?.let { info = it }
-        if (info.isUnplayable) {
+        if (!playable(info, videoId) && info.hlsManifestUrl.isNullOrBlank()) lastResort?.let { info = it }
+        if (info.isUnplayable || answersAnother(info, videoId)) {
             error(friendlyReason(info.playabilityReason))
         }
 
@@ -209,11 +209,11 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         runCatching { manager.resetPlaybackClient() }
         var info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         var attempts = 0
-        while ((!playable(info) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
+        while ((!playable(info, videoId) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
             runCatching { manager.switchNextClientNow() }
             info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         }
-        if (info.isUnplayable) error(friendlyReason(info.playabilityReason))
+        if (info.isUnplayable || answersAnother(info, videoId)) error(friendlyReason(info.playabilityReason))
         if (info.isLive) error("Live streams can't be downloaded.")
         fun com.liskovsoft.mediaserviceinterfaces.data.MediaFormat.link(): String? =
             url?.takeIf { it.startsWith("https://") && formatType == com.liskovsoft.mediaserviceinterfaces.data.MediaFormat.FORMAT_TYPE_DASH }
@@ -260,8 +260,8 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
     private fun refused(info: MediaItemFormatInfo): Boolean =
         !info.isLive && NuTubeStreamRefresh.isRefused(info.clientInfo?.clientName)
 
-    private fun playable(info: MediaItemFormatInfo): Boolean {
-        if (info.isUnplayable) return false
+    private fun playable(info: MediaItemFormatInfo, videoId: String): Boolean {
+        if (info.isUnplayable || answersAnother(info, videoId)) return false
         if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
         if (info.isLive) {
             return info.containsHlsUrl() || !info.dashManifestUrl.isNullOrBlank() || info.containsUrlFormats()
@@ -285,6 +285,9 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         // them as another client and is then refused (HTTP 403).
         return runCatching { YouTubeMpdServer.publish("$videoId$OWN_LINKS", mpd, info.visitorCookie) }.getOrNull()
     }
+
+    /** YouTube gives some clients another video than the one asked for. */
+    private fun answersAnother(info: MediaItemFormatInfo, videoId: String) = !info.videoId.isNullOrBlank() && info.videoId != videoId
 
     private fun friendlyReason(reason: String?): String {
         val r = reason.orEmpty().lowercase()

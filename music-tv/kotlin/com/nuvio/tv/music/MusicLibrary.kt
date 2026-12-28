@@ -159,6 +159,16 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         }
     }
 
+    /** Passes every song kept here through [change], and drops those from Recently Played that aren't [known] after it. */
+    internal fun changeAll(change: (StoredSong) -> StoredSong, known: (StoredSong) -> Boolean) {
+        fun List<StoredSong>.changed() = map(change).distinctBy { it.videoId }
+        changeLiked { it.changed() }
+        _recents.value = _recents.value.changed().filter(known)
+        persist(KEY_RECENTS, _recents.value)
+        _playlists.value = _playlists.value.map { list -> list.copy(songs = list.songs.changed()) }
+        persist(KEY_PLAYLISTS, _playlists.value)
+    }
+
     /** Moves [song] to the front of Recently Played, keeping one entry per video. */
     fun recordPlayed(song: Song) {
         if (song.videoId.isBlank()) return

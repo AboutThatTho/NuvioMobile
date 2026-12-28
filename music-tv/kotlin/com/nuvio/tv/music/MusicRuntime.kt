@@ -9,6 +9,7 @@ package com.nuvio.tv.music
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import com.music.bitchord.data.LikeState
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.innertube.Innertube
@@ -78,6 +79,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)
         }
+        runCatching { musicSpotify.forgetGuesses(app) }.onFailure { Log.w("MusicRuntime", "couldn't forget the guessed songs", it) }
         musicAccountRepository.openLikes(app)
     }
 
