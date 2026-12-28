@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Përputhu me temën"</string>
     <string name="iptv_settings_sync_logins">"Listat e kanaleve dhe hyrjet"</string>
-    <string name="iptv_settings_sync_logins_description">"Lidhjet e tua IPTV, emrat e përdoruesit dhe fjalëkalimet."</string>
+    <string name="iptv_settings_sync_logins_description">"Lidhjet e tua IPTV, emrat e përdoruesit dhe fjalëkalimet. Edhe hyrja jote në Spotify."</string>
     <string name="iptv_settings_sync_vpn">"Profilet VPN dhe mbrojtja"</string>
     <string name="iptv_settings_sync_vpn_description">"Konfigurimet VPN, profili i zgjedhur dhe fushëveprimi i mbrojtjes automatike."</string>
     <string name="iptv_settings_sync_favorites">"Të preferuarat dhe grupet"</string>

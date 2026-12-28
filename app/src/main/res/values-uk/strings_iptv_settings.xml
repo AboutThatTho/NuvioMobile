@@ -639,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"Графіт"</string>
     <string name="iptv_settings_backdrop_match_theme">"Як у темі"</string>
     <string name="iptv_settings_sync_logins">"Плейлисти й дані входу"</string>
-    <string name="iptv_settings_sync_logins_description">"Ваші посилання IPTV, імена користувачів і паролі."</string>
+    <string name="iptv_settings_sync_logins_description">"Ваші посилання IPTV, імена користувачів і паролі. Також ваш вхід у Spotify."</string>
     <string name="iptv_settings_sync_vpn">"Профілі VPN і захист"</string>
     <string name="iptv_settings_sync_vpn_description">"Конфігурації VPN, вибраний профіль і обсяг автоматичного захисту."</string>
     <string name="iptv_settings_sync_favorites">"Обране й групи"</string>

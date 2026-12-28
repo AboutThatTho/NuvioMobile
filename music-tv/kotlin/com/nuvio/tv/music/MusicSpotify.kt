@@ -234,18 +234,32 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
 
     /** A new sign-in: keeps it and brings its library in. */
     fun signedIn(context: Context, cookie: String) {
-        disconnect(context)
+        end(context)
         library.musicSpotifyWebSession.save(context, cookie)
         refresh(context, force = true)
     }
 
+    /** The sign-in changed on another device. [same]: still the same account, so what is known of it stays. */
+    internal fun signInSynced(app: Context, same: Boolean) {
+        // Not in the scope, which ending the earlier sign-in empties.
+        finding.launch {
+            if (same) spotify = null else end(app)
+            withContext(Dispatchers.IO) { library.musicSpotifyWebSession.reload(app) }
+            if (library.musicSpotifyWebSession.state.value.connected) refresh(app, force = true)
+        }
+    }
+
     fun disconnect(context: Context) {
+        end(context)
+        library.musicSpotifyWebSession.clear(context)
+    }
+
+    private fun end(context: Context) {
         scope.coroutineContext.cancelChildren()
         spotify = null
         likes = null
         readAt = 0L
         _state.value = MusicSpotifyState()
-        library.musicSpotifyWebSession.clear(context)
         SpotifyToken.clearCookies()
         synchronized(this) {
             session++
@@ -277,8 +291,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     @Serializable
     private class Saved(val at: Long, val playlists: List<SpotifyPlaylist>, val liked: Int? = null)
 
-    private fun file(context: Context) = File(context.filesDir, library.name("music_spotify.json"))
-    private fun likesFile(context: Context) = File(context.filesDir, library.name("music_spotify_likes.json"))
+    private fun file(context: Context) = File(context.filesDir, library.name(FILES[0]))
+    private fun likesFile(context: Context) = File(context.filesDir, library.name(FILES[1]))
     private fun saved(app: Context): Saved? = runCatching { json.decodeFromString<Saved>(file(app).readText()) }.getOrNull()
     private suspend fun save(app: Context, saved: Saved) = write(file(app)) { json.encodeToString(saved) }
     private suspend fun write(file: File, text: () -> String) {
@@ -290,16 +304,18 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
         }
     }
 
-    private companion object {
-        const val TAG = "MusicSpotify"
+    internal companion object {
+        /** What is kept of the account, for each profile. */
+        val FILES = listOf("music_spotify.json", "music_spotify_likes.json")
+        private const val TAG = "MusicSpotify"
         /** A like taken back at once isn't passed on. */
-        const val LIKE_WAIT_MS = 3_000L
+        private const val LIKE_WAIT_MS = 3_000L
         /** How many songs are found ahead of time, how far apart, and how long not after YouTube Music refused. */
-        const val AHEAD = 3
-        const val AHEAD_WAIT_MS = 700L
-        const val AHEAD_REST_MS = 10 * 60_000L
-        const val FRESH_MS = 30 * 60_000L
+        private const val AHEAD = 3
+        private const val AHEAD_WAIT_MS = 700L
+        private const val AHEAD_REST_MS = 10 * 60_000L
+        private const val FRESH_MS = 30 * 60_000L
         /** Spotify's own picture for Liked Songs. */
-        const val LIKED_COVER = "https://misc.scdn.co/liked-songs/liked-songs-640.png"
+        private const val LIKED_COVER = "https://misc.scdn.co/liked-songs/liked-songs-640.png"
     }
 }

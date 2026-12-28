@@ -639,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Podle motivu"</string>
     <string name="iptv_settings_sync_logins">"Playlisty a přihlášení"</string>
-    <string name="iptv_settings_sync_logins_description">"Vaše IPTV odkazy, uživatelská jména a hesla."</string>
+    <string name="iptv_settings_sync_logins_description">"Vaše IPTV odkazy, uživatelská jména a hesla. Také vaše přihlášení ke Spotify."</string>
     <string name="iptv_settings_sync_vpn">"Profily VPN a ochrana"</string>
     <string name="iptv_settings_sync_vpn_description">"Konfigurace VPN, vybraný profil a rozsah automatické ochrany."</string>
     <string name="iptv_settings_sync_favorites">"Oblíbené a skupiny"</string>

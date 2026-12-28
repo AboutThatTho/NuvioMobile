@@ -642,10 +642,18 @@ class SetupVault internal constructor(
 
     // ------------------------------------------------------------------ the saved copy
 
+    private class Held(val seat: String, val version: Long, val text: String)
+    /** The saved setup as last read or saved: it isn't downloaded again while no device has changed it. */
+    @Volatile private var held: Held? = null
+
     override suspend fun savedCopy(): DriveCopy? {
         val now = refresh()
         orNull("The list of devices") { enlist(now) } // Tried again next time: syncing doesn't wait for it
         orNull("The key in the Nuvio account") { leaveKey() }
+        val records = now.getJSONArray("records")
+        val latest = (0 until records.length()).map(records::getJSONObject).firstOrNull { it.getString("name") == SHARED }
+        val same = held?.takeIf { it.seat == seat?.device && it.version == latest?.getLong("version") }
+        if (same != null) return DriveCopy(same.version.toString(), data(same.text))
         repeat(2) {
             val last = store.getLong(KEY_SEEN, 0)
             val saved = try {
@@ -659,7 +667,9 @@ class SetupVault internal constructor(
             if (saved.getLong("epoch") == here.epoch) {
                 val version = saved.getLong("version")
                 check(version >= last) { "The server gave an older setup than before" }
-                val data = data(open(here, SHARED, saved))
+                val text = open(here, SHARED, saved)
+                val data = data(text)
+                held = Held(here.device, version, text)
                 store.edit().putLong(KEY_SEEN, version).apply()
                 return DriveCopy(version.toString(), data)
             }
@@ -686,6 +696,7 @@ class SetupVault internal constructor(
             throw e
         }
         store.edit().putLong(KEY_SEEN, before + 1).apply()
+        held = Held(here.device, before + 1, content.toString())
         return DriveSave.SAVED
     }
 

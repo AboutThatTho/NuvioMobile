@@ -506,7 +506,7 @@ class LiveTvCloudSync @Inject constructor(
         receiveSwitches(uid, remote.data)
         return if (choice == CloudChoice.UseSaved) {
             safetyBackup("using the saved setup")
-            applyShared(uid, remote.data)
+            applyShared(uid, MusicListMerge.withLocalItems(remote.data, prefs.exportForSync()))
             saved(uid, remote.data, emptySet())
             setEnabled(uid, true)
             text(R.string.iptv_status_sync_using_saved)
@@ -563,7 +563,7 @@ class LiveTvCloudSync @Inject constructor(
                     if (!prefs.syncHasSources(local) && !CloudPreferencePatch.hasChoices(parts.strip(local), false)) {
                         // A TV with nothing set up, signing in to an account that has a setup.
                         receiveSwitches(uid, remote.data)
-                        applyShared(uid, DiscoverSync.withLocalItems(remote.data, local))
+                        applyShared(uid, MusicListMerge.withLocalItems(DiscoverSync.withLocalItems(remote.data, local), local))
                         saved(uid, remote.data, emptySet())
                         setEnabled(uid, true)
                         _state.value = _state.value.copy(
@@ -752,7 +752,7 @@ class LiveTvCloudSync @Inject constructor(
         fun json(data: JSONObject) = Json.parseToJsonElement(data.toString()) as JsonObject
         val result = AccountSwitches.enabledValues(rules, json(merged), json(local), json(remote)) { SyncParts.partOf(it)?.name }
         val out = JSONObject(result.toString())
-        merged.keys().forEach { if (DiscoverSync.combines(it)) out.put(it, merged.get(it)) }
+        merged.keys().forEach { if (DiscoverSync.combines(it) || MusicListMerge.combines(it)) out.put(it, merged.get(it)) }
         return withSwitches(out)
     }
 
@@ -867,7 +867,9 @@ class LiveTvCloudSync @Inject constructor(
     private suspend fun put(uid: String, from: String?, data: JSONObject): DriveSave {
         requireAccount(uid)
         // Plain channel tags in your own groups and copies, so released apps still find them.
-        val result = place.saveCopy(from, CloudSpotTags.toCloud(data))
+        var result = place.saveCopy(from, CloudSpotTags.toCloud(data))
+        // Thousands of songs must not keep the rest from being saved.
+        if (result == DriveSave.TOO_BIG) MusicListMerge.without(data)?.let { result = place.saveCopy(from, CloudSpotTags.toCloud(it)) }
         requireAccount(uid)
         return result
     }

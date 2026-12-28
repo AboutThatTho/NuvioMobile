@@ -639,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"Than chì"</string>
     <string name="iptv_settings_backdrop_match_theme">"Theo chủ đề"</string>
     <string name="iptv_settings_sync_logins">"Danh sách phát và thông tin đăng nhập"</string>
-    <string name="iptv_settings_sync_logins_description">"Liên kết IPTV, tên người dùng và mật khẩu của bạn."</string>
+    <string name="iptv_settings_sync_logins_description">"Liên kết IPTV, tên người dùng và mật khẩu của bạn. Cả thông tin đăng nhập Spotify của bạn."</string>
     <string name="iptv_settings_sync_vpn">"Hồ sơ và bảo vệ VPN"</string>
     <string name="iptv_settings_sync_vpn_description">"Cấu hình VPN, hồ sơ đã chọn và phạm vi tự động bảo vệ."</string>
     <string name="iptv_settings_sync_favorites">"Yêu thích và nhóm"</string>

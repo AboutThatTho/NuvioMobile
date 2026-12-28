@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Uskladi s temom"</string>
     <string name="iptv_settings_sync_logins">"Popisi i prijave"</string>
-    <string name="iptv_settings_sync_logins_description">"Tvoje IPTV poveznice, korisnička imena i lozinke."</string>
+    <string name="iptv_settings_sync_logins_description">"Tvoje IPTV poveznice, korisnička imena i lozinke. I tvoja prijava na Spotify."</string>
     <string name="iptv_settings_sync_vpn">"VPN profili i zaštita"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN konfiguracije, odabrani profil i opseg automatske zaštite."</string>
     <string name="iptv_settings_sync_favorites">"Omiljeno i grupe"</string>

@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"கிராஃபைட்"</string>
     <string name="iptv_settings_backdrop_match_theme">"தீமைப் பொருத்தவும்"</string>
     <string name="iptv_settings_sync_logins">"பிளேலிஸ்ட்டுகள் மற்றும் உள்நுழைவுகள்"</string>
-    <string name="iptv_settings_sync_logins_description">"உங்கள் IPTV இணைப்புகள், பயனர்பெயர்கள் மற்றும் கடவுச்சொற்கள்."</string>
+    <string name="iptv_settings_sync_logins_description">"உங்கள் IPTV இணைப்புகள், பயனர்பெயர்கள் மற்றும் கடவுச்சொற்கள். உங்கள் Spotify உள்நுழைவும் கூட."</string>
     <string name="iptv_settings_sync_vpn">"VPN சுயவிவரங்கள் மற்றும் பாதுகாப்பு"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN உள்ளமைவுகள், தேர்ந்தெடுக்கப்பட்ட சுயவிவரம் மற்றும் தானியங்கு பாதுகாப்பு வரம்பு."</string>
     <string name="iptv_settings_sync_favorites">"பிடித்தவை மற்றும் குழுக்கள்"</string>

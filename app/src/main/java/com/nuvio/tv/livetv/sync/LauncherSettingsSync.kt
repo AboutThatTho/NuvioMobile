@@ -114,6 +114,7 @@ internal object LauncherSettingsSync {
                 data.put(wire(file, key), entry)
             }
         }
+        MusicListMerge.exportInto(context, data)
     }
 
     /** Tells [onChange] when a setting that travels changes here, also in a file that is made only later. */
@@ -127,7 +128,11 @@ internal object LauncherSettingsSync {
             prefs.registerOnSharedPreferenceChangeListener(listener)
             prefs to listener
         }
-        return AutoCloseable { registrations.forEach { (prefs, listener) -> prefs.unregisterOnSharedPreferenceChangeListener(listener) } }
+        val music = com.nuvio.tv.music.MusicLibrarySync.observe(onChange)
+        return AutoCloseable {
+            registrations.forEach { (prefs, listener) -> prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+            music.close()
+        }
     }
 
     /** The entry's file and key, when it names a store and key that travel. */
@@ -195,6 +200,7 @@ internal object LauncherSettingsSync {
             edit.commit()
         }
         if (changed) reloadStores(context)
+        MusicListMerge.restoreFrom(context, data)
     }
 
     /** The stores that read their file once and keep it in memory. */

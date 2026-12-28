@@ -63,10 +63,7 @@ data class StoredPlaylist(
  * out and does not touch the YouTube account. Account sync can be added over this later.
  */
 class MusicLibraryStore internal constructor(private val library: MusicRuntime) {
-    private val PREFS_NAME = "nuvio_music_library"
-    private val KEY_LIKED = "liked_songs"
     private val KEY_RECENTS = "recent_songs"
-    private val KEY_PLAYLISTS = "playlists"
     private val KEY_SEARCHES = "recent_searches"
     private val MAX_SEARCHES = 8
     /**
@@ -81,7 +78,9 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         encodeDefaults = true
     }
 
-    private var prefs: SharedPreferences? = null
+    @Volatile private var prefs: SharedPreferences? = null
+    /** Its lists were read. */
+    internal val isOpen: Boolean get() = prefs != null
 
     private val _liked = MutableStateFlow<List<StoredSong>>(emptyList())
     val liked: StateFlow<List<StoredSong>> = _liked.asStateFlow()
@@ -101,11 +100,11 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         if (prefs != null) return
         MusicSaver.finish() // Of this profile's last time open.
         val store = library.musicSecurePreferences.open(context, PREFS_NAME)
-        prefs = store
         _liked.value = decode(store.getString(KEY_LIKED, null), emptyList<StoredSong>())
         _recents.value = decode(store.getString(KEY_RECENTS, null), emptyList<StoredSong>())
         _playlists.value = decode(store.getString(KEY_PLAYLISTS, null), emptyList<StoredPlaylist>())
         _searches.value = decode(store.getString(KEY_SEARCHES, null), emptyList<String>())
+        prefs = store
     }
 
     fun addSearch(words: String) {
@@ -121,6 +120,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     fun isLiked(videoId: String): Boolean = _liked.value.any { it.videoId == videoId }
 
     /** Returns true when the song is liked after the toggle. */
+    @Synchronized
     fun toggleLike(song: Song): Boolean {
         if (song.videoId.isBlank()) return false
         val current = _liked.value
@@ -136,6 +136,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     }
 
     /** Changes Liked Songs in one go, for a sync. */
+    @Synchronized
     fun changeLiked(change: (List<StoredSong>) -> List<StoredSong>) {
         val next = change(_liked.value)
         if (next == _liked.value) return
@@ -143,7 +144,17 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         persist(KEY_LIKED, next)
     }
 
+    /** Changes the playlists in one go, for a sync. */
+    @Synchronized
+    internal fun changePlaylists(change: (List<StoredPlaylist>) -> List<StoredPlaylist>) {
+        val next = change(_playlists.value)
+        if (next == _playlists.value) return
+        _playlists.value = next
+        persist(KEY_PLAYLISTS, next)
+    }
+
     /** Puts [song] wherever a Spotify song stands under [pendingId]: its YouTube Music song was found. */
+    @Synchronized
     internal fun replace(pendingId: String, song: Song) {
         val stored = song.toStored()
         fun List<StoredSong>.changed() = when {
@@ -152,11 +163,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
             else -> map { if (it.videoId == pendingId) stored else it }
         }
         changeLiked { it.changed() }
-        val lists = _playlists.value.map { list -> list.copy(songs = list.songs.changed()) }
-        if (lists != _playlists.value) {
-            _playlists.value = lists
-            persist(KEY_PLAYLISTS, lists)
-        }
+        changePlaylists { lists -> lists.map { it.copy(songs = it.songs.changed()) } }
     }
 
     /** Moves [song] to the front of Recently Played, keeping one entry per video. */
@@ -168,6 +175,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         persist(KEY_RECENTS, next)
     }
 
+    @Synchronized
     fun createPlaylist(name: String? = null): StoredPlaylist {
         val title = name?.trim()?.takeIf { it.isNotBlank() }
             ?: "My Playlist ${_playlists.value.size + 1}"
@@ -181,6 +189,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         return playlist
     }
 
+    @Synchronized
     fun addToPlaylist(playlistId: String, song: Song): Boolean {
         val current = _playlists.value
         val playlist = current.firstOrNull { it.id == playlistId } ?: return false
@@ -192,6 +201,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     }
 
     /** Creates or replaces a local playlist by name; used by server imports. */
+    @Synchronized
     fun importPlaylist(name: String, songs: List<Song>): StoredPlaylist {
         val title = name.trim().takeIf { it.isNotBlank() } ?: "Imported playlist"
         val existing = _playlists.value.firstOrNull { it.name.equals(title, ignoreCase = true) }
@@ -207,6 +217,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         return playlist
     }
 
+    @Synchronized
     fun removeFromPlaylist(playlistId: String, videoId: String) {
         val current = _playlists.value
         val playlist = current.firstOrNull { it.id == playlistId } ?: return
@@ -215,11 +226,13 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         persist(KEY_PLAYLISTS, _playlists.value)
     }
 
+    @Synchronized
     fun deletePlaylist(playlistId: String) {
         _playlists.value = _playlists.value.filterNot { it.id == playlistId }
         persist(KEY_PLAYLISTS, _playlists.value)
     }
 
+    @Synchronized
     fun renamePlaylist(playlistId: String, name: String) {
         val title = name.trim().takeIf { it.isNotBlank() } ?: return
         _playlists.value = _playlists.value.map {
@@ -230,6 +243,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
 
     private inline fun <reified T> persist(key: String, value: T) {
         val prefs = prefs ?: return
+        if (key == KEY_LIKED || key == KEY_PLAYLISTS) MusicLibrarySync.changed()
         MusicSaver.save("${library.name(PREFS_NAME)}/$key") {
             if (!library.removed) prefs.edit().putString(key, json.encodeToString(value)).apply()
         }
@@ -238,6 +252,12 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     private inline fun <reified T> decode(raw: String?, fallback: T): T {
         if (raw.isNullOrBlank()) return fallback
         return runCatching { json.decodeFromString<T>(raw) }.getOrDefault(fallback)
+    }
+
+    internal companion object {
+        const val PREFS_NAME = "nuvio_music_library"
+        const val KEY_LIKED = "liked_songs"
+        const val KEY_PLAYLISTS = "playlists"
     }
 }
 
