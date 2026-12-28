@@ -313,7 +313,7 @@ internal fun CreateProfileOverlay(
                             modifier = Modifier.heightIn(max = 320.dp)
                         )
 
-                        Text(
+                        if (com.nuvio.tv.mobile.keyHintsShown || focusedAvatarName != null) Text(
                             text = focusedAvatarName ?: stringResource(R.string.profile_avatar_focus_hint),
                             modifier = Modifier.fillMaxWidth(),
                             color = if (focusedAvatarName != null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
@@ -558,9 +558,8 @@ internal fun EditProfileOverlay(
 
                     OverlayButton(
                         text = stringResource(R.string.profile_cancel),
-                        isPrimary = true,
+                        isPrimary = false,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .focusRequester(cancelFocusRequester)
                             .focusProperties {
                                 if (selectedEditorTab == ProfileEditorTab.Avatar && avatarCatalog.isNotEmpty()) {
@@ -622,7 +621,8 @@ internal fun EditProfileOverlay(
                                     modifier = Modifier.heightIn(max = 280.dp)
                                 )
 
-                                Text(
+                                // A finger highlights nothing, so there is no name to show.
+                                if (com.nuvio.tv.mobile.keyHintsShown || focusedAvatarName != null) Text(
                                     text = focusedAvatarName ?: stringResource(R.string.profile_avatar_focus_hint),
                                     modifier = Modifier.fillMaxWidth(),
                                     color = if (focusedAvatarName != null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,

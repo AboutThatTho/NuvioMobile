@@ -616,6 +616,7 @@ fun ProfileSelectionScreen(
             }
             NuvioMenuDialog(
                 title = stringResource(R.string.profile_selection_options_title),
+                subtitle = profile.name, // Delete is in here: say whose menu it is
                 onDismiss = { longPressedProfile = null },
                 suppressFirstKeyUp = suppressOptionsDialogFirstKeyUp
             ) {
