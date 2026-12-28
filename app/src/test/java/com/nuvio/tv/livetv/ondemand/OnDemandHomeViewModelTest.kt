@@ -126,6 +126,23 @@ class OnDemandHomeViewModelTest {
         withTimeout(5_000) { canceled.await() }
     }
 
+    @Test fun `a finger scroll reads the rows on screen and the next ones with nothing highlighted`() = runBlocking {
+        val movies = (0..21).map { category(VodKind.MOVIE, "$it") }
+        val fixture = fixture(movies)
+        coEvery { fixture.repository.items(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } coAnswers {
+            secondArg<VodCategory?>()?.let { listOf(item(it, "card-${it.id}")) }.orEmpty()
+        }
+        val model = onMain { fixture.model() }
+        onMain { model.loadHome() }
+        var rows = withTimeout(5_000) { model.home.first { it.rows.size == 4 } }.rows
+        while (rows.size < movies.size) {
+            val before = rows.size
+            onMain { model.showHomeRows(rows[before - 3].catalogId, rows.last().catalogId) }
+            rows = withTimeout(5_000) { model.home.first { it.rows.size >= minOf(before + 3, movies.size) } }.rows
+        }
+        assertEquals(movies.map { it.uid }, rows.map { it.catalogId })
+    }
+
     @Test fun `new focus cancels old details and canceled title can be focused again`() = runBlocking {
         val group = category(VodKind.MOVIE, "focus")
         val a = item(group, "a")

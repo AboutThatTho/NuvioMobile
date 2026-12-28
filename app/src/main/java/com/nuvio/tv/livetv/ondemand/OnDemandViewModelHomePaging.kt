@@ -17,7 +17,7 @@ internal fun OnDemandViewModel.requestHomeWindow(kind: VodKind, focused: String?
     if (!homeActive) return
     // Tidy View's folders are only read when one is opened.
     val rows = homeGroups.map { it.first }.filterNot { TidyIds.isFolder(it) }
-    vodHomeWindow(rows, kind, focused?.takeIf { f -> rows.any { it.uid == f } }, HOME_PREFETCH_ROWS).forEach { loadInitialHomeRow(it) }
+    vodHomeWindow(rows, kind, focused?.takeIf { f -> rows.any { it.uid == f } }, HOME_PREFETCH_ROWS, homeLastShownRow).forEach { loadInitialHomeRow(it) }
 }
 internal fun OnDemandViewModel.loadInitialHomeRow(category: VodCategory) {
     val uid = category.uid

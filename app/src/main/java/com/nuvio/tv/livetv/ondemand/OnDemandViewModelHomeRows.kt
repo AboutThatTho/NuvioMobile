@@ -277,7 +277,7 @@ internal fun OnDemandViewModel.enrichHome() {
         // showing the provider's picture before ones that already have a saved poster.
         val focused = homeGroups.firstOrNull { it.first.uid == homeFocusRow }?.first
         val kind = focused?.kind ?: OnDemandHomeTab.last
-        val window = vodHomeWindow(homeGroups.map { it.first }, kind, homeFocusRow, HOME_PREFETCH_ROWS)
+        val window = vodHomeWindow(homeGroups.map { it.first }, kind, homeFocusRow, HOME_PREFETCH_ROWS, homeLastShownRow)
         val queue = window.withIndex().flatMap { (row, g) ->
             homeItems[g.uid].orEmpty().take(ENRICH_PER_ROW).withIndex().map { (i, item) -> Triple(row, i, item) }
         }.sortedBy { (row, i, item) ->

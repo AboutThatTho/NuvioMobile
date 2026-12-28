@@ -119,6 +119,8 @@ fun ModernHomeContent(
     onFocusedRowKeyChanged: (String?) -> Unit = {},
     scrollToTopTrigger: Int = 0,
     onRequestLazyCatalogLoad: (String) -> Unit = {},
+    /** The first and last catalog on screen, when the page is scrolled by finger (see [ReportRowsShown]). */
+    onRowsShown: ((first: String, last: String) -> Unit)? = null,
     onRowItemFocusedCallback: (String, Int, Boolean) -> Unit = { _, _, _ -> },
     blockLeftOnFirstExpandedItem: Boolean = false,
     onTopRowUp: (() -> Boolean)? = null,
@@ -1297,6 +1299,7 @@ fun ModernHomeContent(
                 onContinueWatchingClick = onContinueWatchingClick,
                 onContinueWatchingOptions = onContinueWatchingOptionsLambda,
                 onRequestLazyCatalogLoad = stableOnRequestLazyCatalogLoad,
+                onRowsShown = onRowsShown,
                 onBackdropInteraction = onBackdropInteractionLambda,
                 onItemFocus = stableOnItemFocus,
                 onPreloadAdjacentItem = stableOnPreloadAdjacentItem,

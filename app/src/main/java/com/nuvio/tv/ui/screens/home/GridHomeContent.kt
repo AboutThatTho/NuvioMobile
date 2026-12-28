@@ -136,7 +136,9 @@ fun GridHomeContent(
      * A fixed title for the header at the top (On Demand shows "On Demand - the
      * playlist" there) instead of the name of the group scrolled to.
      */
-    stickyTitle: String? = null
+    stickyTitle: String? = null,
+    /** The first and last catalog on screen, when the page is scrolled by finger (see [ReportRowsShown]). */
+    onRowsShown: ((first: String, last: String) -> Unit)? = null
 ) {
     // The Live TV row is a drawer over the page's first row (LiveTvHomeDrawer.kt).
     val liveTvRowOn = rememberLiveTvHomeRowOn()
@@ -425,6 +427,20 @@ fun GridHomeContent(
             }
             item to key
         }
+    }
+
+    if (onRowsShown != null) {
+        val catalogIds = remember(gridItemsWithKeys) {
+            gridItemsWithKeys.mapNotNull { (item, key) ->
+                when (item) {
+                    is GridItem.SectionDivider -> item.catalogId
+                    is GridItem.Content -> item.catalogId
+                    is GridItem.SeeAll -> item.catalogId
+                    else -> null
+                }?.let { key to it }
+            }.toMap()
+        }
+        ReportRowsShown({ gridState.layoutInfo.visibleItemsInfo.map { it.key } }, catalogIds, onRowsShown)
     }
 
     // Compute the split point: items before the first section divider/collection header

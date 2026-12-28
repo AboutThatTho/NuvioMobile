@@ -141,6 +141,7 @@ Everything since 1.3.0-beta.3.
 - Movie and show pages on a TV: the highlighted icon shows its name under it, as in the nuTube player.
 - Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
 - Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.
+- On Demand on phones and tablets: all your groups show as you scroll down. Before, only the first 4 loaded, because more came only when a remote's highlight moved down.
 
 ## 1.3.0-beta.3
 

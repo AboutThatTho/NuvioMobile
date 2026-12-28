@@ -57,7 +57,8 @@ internal fun OnDemandViewModel.homeWorkingRowKeys(): Set<String> {
     if (homeActive) for (kind in listOf(focusedKind) + VodKind.entries.filter { it != focusedKind }) {
         val groups = homeGroups.filter { it.first.kind == kind }
         val at = groups.indexOfFirst { it.first.uid == homeFocusRow }.coerceAtLeast(0)
-        groups.subList((at - 2).coerceAtLeast(0), (at + HOME_PREFETCH_ROWS).coerceAtMost(groups.size))
+        val last = maxOf(at, groups.indexOfFirst { it.first.uid == homeLastShownRow })
+        groups.subList((at - 2).coerceAtLeast(0), (last + HOME_PREFETCH_ROWS).coerceAtMost(groups.size))
             .forEach { rows += it.first.uid }
     }
     if (!homeActive && homeScreenRowsActive && homeRowSpecs.isNotEmpty()) {
@@ -102,8 +103,20 @@ internal fun OnDemandViewModel.warmHomeWorkingSet() {
 fun OnDemandViewModel.focusHomeRow(row: String?) {
     if (row == null || row == homeFocusRow) return
     homeFocusRow = row
+    homeLastShownRow = null
     homeWarmAnchor = null
     homeGroups.firstOrNull { it.first.uid == row }?.first?.let { requestHomeWindow(it.kind, row) }
+    enrichHome()
+}
+/** The rows a finger scrolled to: a finger moves no highlight, so these are read (and the next few) as [focusHomeRow] does for a remote. */
+fun OnDemandViewModel.showHomeRows(first: String, last: String) {
+    if (first == homeFocusRow && last == homeLastShownRow) return
+    val kind = homeGroups.firstOrNull { it.first.uid == first }?.first?.kind ?: return
+    homeFocusRow = first
+    homeLastShownRow = last
+    homeWarmAnchor = null
+    requestHomeWindow(kind, first)
+    warmHomeWorkingSet()
     enrichHome()
 }
 internal fun OnDemandViewModel.homeReadStamp() = HomeReadStamp(repository.version.value, homeGeneration, homeRowsGeneration)
