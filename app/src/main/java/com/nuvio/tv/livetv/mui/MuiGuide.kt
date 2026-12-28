@@ -389,12 +389,17 @@ internal fun MuiGuide(
     }
 
     var guideOpened by remember { mutableStateOf(false) }
+    var seenDay by remember { mutableStateOf(day to pickedDate) }
     var seenGroup by remember { mutableStateOf(groupId) }
     // The first layout can be empty. Wait for a real, placed row, not a timer that
     // can expire before the saved channels arrive or after the first remote press.
     LaunchedEffect(wPx > 0, day, channels.isNotEmpty()) {
         if (wPx == 0 || channels.isEmpty()) return@LaunchedEffect
         hScroll.scrollTo(slotScrollPx(focusTime, windowStart))
+        // Midnight passed while looking at today: the highlight stays where it is.
+        val midnight = guideOpened && pickedDate == null && seenDay.second == null && seenDay.first != day
+        seenDay = day to pickedDate
+        if (midnight) return@LaunchedEffect
         // Selecting a date keeps the highlight on its toolbar control.
         if (guideOpened && pickedDate != null) return@LaunchedEffect
         guideOpened = true

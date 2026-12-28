@@ -74,7 +74,9 @@ class GuideSideMenuTest(private val modern: Boolean, private val names: Boolean)
     }
 
     private val hour = 3_600_000L
-    private val start = System.currentTimeMillis()
+    private val midnight = java.time.LocalDate.now().plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+    /** Now, but far enough from midnight that no test but the one about it crosses that. */
+    private var start = System.currentTimeMillis().coerceAtMost(midnight - hour)
     private var now by mutableLongStateOf(start)
     private var on = ""
     private val group = MutableStateFlow<String?>("g0")
@@ -86,9 +88,10 @@ class GuideSideMenuTest(private val modern: Boolean, private val names: Boolean)
             catchup = if (it % 2 == 0) CatchupInfo("default", null, 3) else null,
         )
     }
-    private var programs by mutableStateOf(channels.associate { ch ->
+    private fun listings() = channels.associate { ch ->
         ch.key to (-6..6).map { EpgProgram(start - hour / 2 + it * hour, start + hour / 2 + it * hour, "Show $it on ${ch.key}") }
-    })
+    }
+    private var programs by mutableStateOf(listings())
     private val pages = listOf("Home", "Live TV", "Sports").map { DrawerItem(it, it, icon = Icons.Default.Settings) }
     private val remote = object : InputModeManager {
         override val inputMode = InputMode.Keyboard
@@ -186,6 +189,12 @@ class GuideSideMenuTest(private val modern: Boolean, private val names: Boolean)
     @Test fun `Back goes back to the first row`() = checkReturn(0, back = true)
     @Test fun `a minute passing under the menu`() = checkReturn(12, back = true) { now += 60_000L; settle() }
     @Test fun `the clock passing the half hour under the menu`() = checkReturn(12, back = true) { now += hour / 2 - 60_000L; settle() }
+    @Test fun `midnight passing under the menu`() {
+        start = midnight - hour / 6
+        now = start
+        programs = listings()
+        checkReturn(12, back = true) { now += hour / 4; settle() }
+    }
     @Test fun `new listings under the menu`() = checkReturn(12, back = true) {
         programs = programs.mapValues { (_, list) -> list.map { it.copy() } }; settle()
     }
