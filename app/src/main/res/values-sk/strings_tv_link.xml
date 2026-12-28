@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Prehrávajte na ňom odtiaľto alebo použite tento telefón ako ovládač.</string>
     <string name="tv_link_remote">Ovládač</string>
     <string name="tv_link_add_songs">Pridať skladby</string>
+    <string name="tv_link_watch_on_phone">Sledovať v telefóne</string>
+    <string name="tv_link_open_on_phone">Otvorte Nuvio v telefóne a skúste to znova.</string>
 </resources>

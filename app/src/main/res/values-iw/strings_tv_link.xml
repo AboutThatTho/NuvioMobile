@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">אפשר להפעיל עליו מכאן, או להשתמש בטלפון הזה כשלט.</string>
     <string name="tv_link_remote">שלט</string>
     <string name="tv_link_add_songs">הוספת שירים</string>
+    <string name="tv_link_watch_on_phone">צפייה בטלפון</string>
+    <string name="tv_link_open_on_phone">פתחו את Nuvio בטלפון ונסו שוב.</string>
 </resources>

@@ -4,6 +4,8 @@ import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -19,6 +21,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink
 import com.nuvio.tv.core.player.WatchQueue
+import com.nuvio.tv.core.tvlink.MovedVideo
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -37,19 +40,24 @@ import kotlinx.coroutines.flow.first
 internal fun TvLinkEffect(navController: NavHostController) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var arriving by remember { mutableStateOf<PlayOnTvRequest?>(null) }
     LaunchedEffect(navController) {
         TvLinkHost.start(context)
         TvLinkHost.wanted.filterNotNull().collect { wanted ->
             lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) } // Another app was in front
             TvLinkHost.wanted.compareAndSet(wanted, null)
-            if (wanted.isFresh()) open(context, navController, wanted.what)
+            if (!wanted.isFresh()) return@collect
+            if (wanted.what.movedAtMs >= 0L) { MovedVideo.comes(wanted.what); arriving = wanted.what }
+            openAsked(context, navController, wanted.what)
         }
     }
+    arriving?.let { TvArrivingVideo(it) { arriving = null } }
     val asking by TvLinkHost.asking.collectAsStateWithLifecycle()
     asking?.let { TvLinkQuestion(it.name, it.code, onAnswer = TvLinkHost::answer) }
 }
 
-private suspend fun open(context: android.content.Context, nav: NavHostController, what: PlayOnTvRequest) {
+/** Opens what the other screen asked for or handed over. */
+internal suspend fun openAsked(context: android.content.Context, nav: NavHostController, what: PlayOnTvRequest) {
     when (what.kind) {
         PlayOnTvRequest.Kind.CHANNEL -> AreaLinks.open(context, nav, AreaLink.LiveTv("nuvio://livetv/channel/${Uri.encode(what.id)}?name=${Uri.encode(what.name)}"))
         PlayOnTvRequest.Kind.QUEUED -> WatchQueue.take(what.id)?.let { title ->

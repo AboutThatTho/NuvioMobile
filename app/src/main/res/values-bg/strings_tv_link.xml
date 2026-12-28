@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Пускайте на него оттук или използвайте този телефон като дистанционно.</string>
     <string name="tv_link_remote">Дистанционно</string>
     <string name="tv_link_add_songs">Добавяне на песни</string>
+    <string name="tv_link_watch_on_phone">Гледане на телефона</string>
+    <string name="tv_link_open_on_phone">Отворете Nuvio на телефона си и опитайте отново.</string>
 </resources>

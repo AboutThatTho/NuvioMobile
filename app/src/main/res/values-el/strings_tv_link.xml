@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Παίξτε σε αυτήν από εδώ ή χρησιμοποιήστε αυτό το τηλέφωνο ως τηλεχειριστήριο.</string>
     <string name="tv_link_remote">Τηλεχειριστήριο</string>
     <string name="tv_link_add_songs">Προσθήκη τραγουδιών</string>
+    <string name="tv_link_watch_on_phone">Προβολή στο τηλέφωνο</string>
+    <string name="tv_link_open_on_phone">Ανοίξτε το Nuvio στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
 </resources>

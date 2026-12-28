@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.launcher.PipWindow
 import com.nuvio.tv.mobile.LocalMobileBarRoom
+import com.nuvio.tv.mobile.VideoToTv
 import com.nuvio.tv.mobile.mobilePipFraction
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
@@ -46,14 +47,16 @@ fun Modifier.nuTubeBackdrop(): Modifier = drawBehind { if (NuTubeShrink.amount =
 /**
  * Phone, as in the YouTube app. On an upright nuTube video: drag up for full screen, or down to send it to the small
  * window at the bottom right ([onSmall], only when [canShrink]); it follows the finger there and springs back if it's
- * let go too soon ([onReady] as such a drag starts). On a full-screen one: drag down to leave full screen. Works with the finger resting on the video
+ * let go too soon ([onReady] as such a drag starts). On a full-screen one: drag down to leave full screen, or up to send
+ * it to the TV ([toTv]: one is around). Works with the finger resting on the video
  * first ([onDrag] ends what the resting did). Back does the same as the drag down. Goes after the player's tap handling, so a drag is seen before a hold.
  */
 @Composable
-fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink: () -> Boolean, onDrag: () -> Unit, onReady: () -> Unit = {}, onSmall: () -> Unit): Modifier {
-    DisposableEffect(Unit) { onDispose { NuTubeShrink.amount = 0f } }
+fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink: () -> Boolean, onDrag: () -> Unit, toTv: Boolean = false, onReady: () -> Unit = {}, onSmall: () -> Unit): Modifier {
+    DisposableEffect(Unit) { onDispose { NuTubeShrink.amount = 0f; VideoToTv.lift = 0f } }
     if (!enabled) return this
     val uprightNow = rememberUpdatedState(upright)
+    val lifts by rememberUpdatedState(toTv)
     val shrinks by rememberUpdatedState(canShrink)
     val dragged by rememberUpdatedState(onDrag)
     val small by rememberUpdatedState(onSmall)
@@ -109,7 +112,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
                     then()
                 }
             }
-            fun rest() { total = 0f; scope.launch { shift.animateTo(0f) }; if (NuTubeShrink.amount > 0f) settle(0f) }
+            fun rest() { total = 0f; if (VideoToTv.lift > 0f) scope.launch { animate(VideoToTv.lift, 0f) { value, _ -> VideoToTv.lift = value } }; scope.launch { shift.animateTo(0f) }; if (NuTubeShrink.amount > 0f) settle(0f) }
             detectVerticalDragGestures(
                 // Sideways, a drag from the top or bottom edge is Android's own (it brings back the status bar).
                 onDragStart = { at ->
@@ -124,6 +127,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
                 onDragEnd = {
                     val down = speed.calculateVelocity().y
                     when {
+                        VideoToTv.lift > LIFTED || (VideoToTv.lift > 0f && down < -FLING.toPx()) -> { total = 0f; scope.launch { VideoToTv.flyOff() } }
                         NuTubeShrink.amount > 0f && (down > FLING.toPx() || (NuTubeShrink.amount > ENOUGH && down > -FLING.toPx())) -> {
                             total = 0f
                             settle(1f) { small() }
@@ -141,6 +145,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
                         speed.addPointerInputChange(change)
                         total += delta
                         if (mayShrink) NuTubeShrink.amount = (total / room(size.height.toFloat())).coerceIn(0f, 1f)
+                        if (lifts && !uprightNow.value) VideoToTv.lift = (-total / size.height).coerceIn(0f, 1f)
                         scope.launch { shift.snapTo(progress()) }
                     }
                 }
@@ -148,7 +153,9 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
         }
         .graphicsLayer {
             val p = NuTubeShrink.amount
-            if (p > 0f) {
+            if (VideoToTv.lift > 0f) {
+                translationY = -VideoToTv.lift * size.height
+            } else if (p > 0f) {
                 scaleX = 1f - (1f - fraction) * p
                 scaleY = scaleX
                 translationX = p * (size.width / 2 - edge - fraction * size.width / 2)
@@ -166,4 +173,6 @@ private val NEEDED = 72.dp
 private val SCREEN_EDGE = 32.dp
 /** Pulled this far, the video goes on to the window by itself; a quick flick does it from anywhere. */
 private const val ENOUGH = 0.3f
+/** Pulled up this much of its height, a full-screen video goes to the TV. */
+private const val LIFTED = 0.25f
 private val FLING = 700.dp

@@ -22,4 +22,6 @@
     <string name="tv_link_found_text">Play on it from here, or use this phone as its remote.</string>
     <string name="tv_link_remote">Remote</string>
     <string name="tv_link_add_songs">Add Songs</string>
+    <string name="tv_link_watch_on_phone">Watch on Phone</string>
+    <string name="tv_link_open_on_phone">Open Nuvio on your phone, then try again.</string>
 </resources>

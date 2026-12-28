@@ -1,20 +1,33 @@
 package com.nuvio.tv.ui.screens.player
 
+import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.core.tvlink.MovedVideo
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.core.tvlink.WatchedOnTv
+import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.YouTubeProgress
+import kotlinx.coroutines.flow.first
 
-/** Lets a phone that is this TV's remote see what the player plays, pause it and skip in it ([TvLinkHost]); what plays leaves the queue. */
+/**
+ * Lets a phone that is this TV's remote see what the player plays, pause it and skip in it ([TvLinkHost]); what plays leaves the queue.
+ * [args] (what the player was opened with) and [onLeave] let the video move to the other screen.
+ */
 @Composable
-internal fun TvLinkPlayerHook(viewModel: PlayerViewModel) {
+internal fun TvLinkPlayerHook(viewModel: PlayerViewModel, args: Bundle? = null, onLeave: () -> Unit = {}) {
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel, ui.currentVideoId) { viewModel.leftQueue() }
+    LaunchedEffect(viewModel) {
+        viewModel.playbackTimeline.first { it.duration > 0L && it.currentPosition > 0L }
+        MovedVideo.arrived()
+    }
+    val leaves by rememberUpdatedState(onLeave)
     DisposableEffect(viewModel) {
         val watched = object : WatchedOnTv {
             override fun state(): TvState {
@@ -31,6 +44,12 @@ internal fun TvLinkPlayerHook(viewModel: PlayerViewModel) {
             override fun setPaused(paused: Boolean) = viewModel.setRemotePaused(paused)
             override fun skip(forward: Boolean) = viewModel.onEvent(if (forward) PlayerEvent.OnSeekForward else PlayerEvent.OnSeekBackward)
             override fun seekTo(positionMs: Long) = viewModel.onEvent(PlayerEvent.OnSeekTo(positionMs))
+            override fun request() = args?.let(viewModel::moveRequest)
+            override fun leave() {
+                if (viewModel.isYouTubePlayback()) NuTubeBackground.movedAway()
+                viewModel.stopAndRelease()
+                leaves()
+            }
         }
         TvLinkHost.player = watched
         onDispose { if (TvLinkHost.player === watched) TvLinkHost.player = null }

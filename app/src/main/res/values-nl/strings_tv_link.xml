@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Speel er vanaf hier op af, of gebruik deze telefoon als afstandsbediening.</string>
     <string name="tv_link_remote">Afstandsbediening</string>
     <string name="tv_link_add_songs">Nummers toevoegen</string>
+    <string name="tv_link_watch_on_phone">Op telefoon kijken</string>
+    <string name="tv_link_open_on_phone">Open Nuvio op je telefoon en probeer het opnieuw.</string>
 </resources>

@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Reproduza nela daqui ou use este celular como controle remoto.</string>
     <string name="tv_link_remote">Controle</string>
     <string name="tv_link_add_songs">Adicionar músicas</string>
+    <string name="tv_link_watch_on_phone">Assistir no celular</string>
+    <string name="tv_link_open_on_phone">Abra o Nuvio no celular e tente novamente.</string>
 </resources>

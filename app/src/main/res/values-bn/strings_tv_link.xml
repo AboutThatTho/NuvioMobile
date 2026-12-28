@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">এখান থেকে সেটিতে চালান, অথবা এই ফোনটিকে তার রিমোট হিসেবে ব্যবহার করুন।</string>
     <string name="tv_link_remote">রিমোট</string>
     <string name="tv_link_add_songs">গান যোগ করুন</string>
+    <string name="tv_link_watch_on_phone">ফোনে দেখুন</string>
+    <string name="tv_link_open_on_phone">আপনার ফোনে Nuvio খুলুন, তারপর আবার চেষ্টা করুন।</string>
 </resources>

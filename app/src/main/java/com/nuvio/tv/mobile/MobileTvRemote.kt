@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -111,13 +112,14 @@ internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWi
 
 /** On a phone, for as long as the app shows: looks for TVs, and holds the page about them. */
 @Composable
-internal fun PhoneTvLinkEffect(onOpenMusic: () -> Unit) {
+internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) {
     val context = LocalContext.current
     LifecycleStartEffect(Unit) {
         PhoneTvLink.appOpened(context)
         onStopOrDispose { PhoneTvLink.appClosed() }
     }
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    VideoMovesEffect(state, nav)
     if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && state.now.about() != null) { close ->
         TvPages(state, onOpenMusic = { close(onOpenMusic) }, close)
     }

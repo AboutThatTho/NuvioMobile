@@ -7,7 +7,12 @@ import android.net.Network
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.SystemClock
+import android.widget.Toast
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.nuvio.tv.MainActivity
+import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.media.NowPlaying
@@ -29,6 +34,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +46,10 @@ internal interface WatchedOnTv {
     fun setPaused(paused: Boolean)
     fun skip(forward: Boolean)
     fun seekTo(positionMs: Long)
+    /** What plays and where it is, to go on with on another screen; null for what only this device has. */
+    fun request(): PlayOnTvRequest?
+    /** Closes the player: it plays on another screen now. */
+    fun leave()
 }
 
 /** The playlist a nuTube video on the TV is from ([com.nuvio.tv.youtube.TvLinkPlaylistHook]). */
@@ -67,7 +77,7 @@ internal object TvLinkHost : TvLinkOwner {
 
     val asking = MutableStateFlow<Asking?>(null)
     val wanted = MutableStateFlow<Wanted?>(null)
-    var player: WatchedOnTv? = null
+    var player by mutableStateOf<WatchedOnTv?>(null)
     var playlist: PlaylistOnTv? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -148,11 +158,34 @@ internal object TvLinkHost : TvLinkOwner {
     fun answer(yes: Boolean) { asking.value?.answer?.complete(yes) }
 
     private val phones = mutableListOf<String>()
+    private var given: GivenVideo? = null
+    private val _canGive = MutableStateFlow(false)
+    /** A phone is connected that could go on with the video. */
+    val canGive = _canGive.asStateFlow()
+
+    /** Hands the video that plays to the phone used last. It closes here once that phone has it. */
+    fun giveToPhone() {
+        val player = player ?: return
+        val what = player.request() ?: return
+        val giving = GivenVideo(SystemClock.elapsedRealtime(), phones.lastOrNull() ?: return, what)
+        given = giving
+        player.setPaused(true)
+        scope.launch {
+            tell()
+            delay(TAKE_MS)
+            if (given != giving) return@launch
+            given = null
+            player.setPaused(false)
+            tell()
+            Toast.makeText(context, context.getString(R.string.tv_link_open_on_phone), Toast.LENGTH_LONG).show()
+        }
+    }
 
     override fun connected(phone: String) {
         known.used(phone)
         scope.launch {
             phones += phone
+            _canGive.value = true
             if (watching?.isActive != true) watching = scope.launch {
                 while (isActive) { tell(); delay(1_000) }
             }
@@ -163,17 +196,23 @@ internal object TvLinkHost : TvLinkOwner {
         scope.launch {
             keys.left(phone)
             phones -= phone
+            _canGive.value = phones.isNotEmpty()
             if (phones.isEmpty()) watching?.cancel()
         }
     }
 
     override fun act(phone: String, message: PhoneSays) {
         scope.launch {
+            if (phones.remove(phone)) phones += phone // The one used last
             when (message) {
                 is PhoneSays.Key -> return@launch keys.press(phone, message.key, message.phase)
-                is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || !inFront() || playlist?.play(message.what.id) != true) {
+                is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || message.what.movedAtMs >= 0L || !inFront() || playlist?.play(message.what.id) != true) {
                     wanted.value = Wanted(message.what)
                     if (!inFront()) bringUp()
+                }
+                is PhoneSays.Took -> if (given?.number == message.number) {
+                    given = null
+                    player?.leave()
                 }
                 is PhoneSays.Queue -> if (message.add) WatchQueue.add(message.title) else WatchQueue.remove(message.title)
                 is PhoneSays.Pause -> pause(message.paused)
@@ -195,7 +234,7 @@ internal object TvLinkHost : TvLinkOwner {
     }
 
     private fun tell() {
-        state.value = look().copy(queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        state.value = look().copy(given = given, queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null
@@ -253,6 +292,8 @@ internal object TvLinkHost : TvLinkOwner {
 }
 
 private const val MOST_VIDEOS = 40
+/** How long the phone has to open a video handed to it. */
+private const val TAKE_MS = 4_000L
 
 /** How much of a TV's key it shows on the network, so a phone knows a TV it met before. */
 internal const val TV_ID = 16

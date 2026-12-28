@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Lancez-y vos vidéos d\'ici, ou utilisez ce téléphone comme télécommande.</string>
     <string name="tv_link_remote">Télécommande</string>
     <string name="tv_link_add_songs">Ajouter des titres</string>
+    <string name="tv_link_watch_on_phone">Regarder sur le téléphone</string>
+    <string name="tv_link_open_on_phone">Ouvrez Nuvio sur votre téléphone, puis réessayez.</string>
 </resources>

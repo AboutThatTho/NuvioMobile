@@ -23,6 +23,8 @@ internal class TvLinkClient private constructor(
     /** The TV's key: how it is known next time. */
     val tv: String,
     val tvName: String,
+    /** This phone's own key. */
+    val phone: String,
 ) : Closeable {
     private val sender = Executors.newSingleThreadExecutor()
 
@@ -78,7 +80,7 @@ internal class TvLinkClient private constructor(
                         onAsk(TvLinkCode.code(identity.fingerprint, tv, number, answer.number))
                         socket.soTimeout = (ASK_MS + ANSWER_MS).toInt()
                     }
-                    is TvSays.Welcome -> { kept = true; return TvLinkAnswer.Connected(TvLinkClient(socket, input, out, tv, answer.name)) }
+                    is TvSays.Welcome -> { kept = true; return TvLinkAnswer.Connected(TvLinkClient(socket, input, out, tv, answer.name, identity.fingerprint)) }
                     is TvSays.Refused -> return TvLinkAnswer.Refused(answer.why)
                     else -> Unit
                 }

@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Phát trên đó từ đây, hoặc dùng điện thoại này làm điều khiển từ xa.</string>
     <string name="tv_link_remote">Điều khiển</string>
     <string name="tv_link_add_songs">Thêm bài hát</string>
+    <string name="tv_link_watch_on_phone">Xem trên điện thoại</string>
+    <string name="tv_link_open_on_phone">Mở Nuvio trên điện thoại rồi thử lại.</string>
 </resources>

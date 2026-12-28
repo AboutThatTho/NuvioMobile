@@ -680,7 +680,7 @@ fun PlayerScreen(
             .nuTubeFullScreenDrag( // Fork: drag up for full screen, down to leave it or for the small window
                 enabled = uprightSetting && !playerPanelOpen, upright = uprightNow,
                 canShrink = { if (viewModel.isYouTubePlayback()) onYouTubeCarryOn != null && viewModel.playbackTimeline.value.duration > 0 else com.nuvio.tv.launcher.PlayerWindow.canShrink(viewModel) },
-                onDrag = { nuTubeTouch?.slowDown() }, onReady = { if (viewModel.isYouTubePlayback()) com.nuvio.tv.youtube.NuTubeBackground.getReady(context, viewModel.youtubeVideoId()) },
+                onDrag = { nuTubeTouch?.slowDown() }, toTv = com.nuvio.tv.mobile.VideoToTv.rememberCanGo(), onReady = { if (viewModel.isYouTubePlayback()) com.nuvio.tv.youtube.NuTubeBackground.getReady(context, viewModel.youtubeVideoId()) },
                 onSmall = { if (!viewModel.isYouTubePlayback()) com.nuvio.tv.launcher.PlayerWindow.shrink(context, viewModel) else com.nuvio.tv.youtube.NuTubeHandoff.toWindow(context, activity, viewModel.youtubeVideoId(), uiState.isPlaying, onYouTubeCarryOn) }
             )
             .onPreviewKeyEvent { keyEvent ->

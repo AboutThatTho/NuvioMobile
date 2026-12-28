@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Leiskite jame iš čia arba naudokite šį telefoną kaip pultelį.</string>
     <string name="tv_link_remote">Pultelis</string>
     <string name="tv_link_add_songs">Pridėti dainų</string>
+    <string name="tv_link_watch_on_phone">Žiūrėti telefone</string>
+    <string name="tv_link_open_on_phone">Atidarykite „Nuvio“ telefone ir bandykite dar kartą.</string>
 </resources>

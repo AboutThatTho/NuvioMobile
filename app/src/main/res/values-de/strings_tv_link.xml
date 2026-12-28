@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Spiele von hier aus darauf ab oder nutze dieses Handy als Fernbedienung.</string>
     <string name="tv_link_remote">Fernbedienung</string>
     <string name="tv_link_add_songs">Songs hinzufügen</string>
+    <string name="tv_link_watch_on_phone">Auf dem Handy ansehen</string>
+    <string name="tv_link_open_on_phone">Öffne Nuvio auf deinem Handy und versuche es erneut.</string>
 </resources>

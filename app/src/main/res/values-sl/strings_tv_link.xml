@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">Predvajajte na njem od tukaj ali uporabite ta telefon kot daljinec.</string>
     <string name="tv_link_remote">Daljinec</string>
     <string name="tv_link_add_songs">Dodaj skladbe</string>
+    <string name="tv_link_watch_on_phone">Glej na telefonu</string>
+    <string name="tv_link_open_on_phone">Odprite Nuvio na telefonu in poskusite znova.</string>
 </resources>

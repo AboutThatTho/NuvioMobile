@@ -21,4 +21,6 @@
     <string name="tv_link_found_text">ここからテレビで再生したり、このスマホをリモコンとして使えます。</string>
     <string name="tv_link_remote">リモコン</string>
     <string name="tv_link_add_songs">曲を追加</string>
+    <string name="tv_link_watch_on_phone">スマホで見る</string>
+    <string name="tv_link_open_on_phone">スマホで Nuvio を開いて、もう一度お試しください。</string>
 </resources>

@@ -39,6 +39,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("song") data class QueueSong(val song: StoredSong, val next: Boolean) : PhoneSays
     /** One of [TvState.songs], at [at] in them: plays it now, or takes it off. */
     @Serializable @SerialName("waiting_song") data class PickSong(val id: String, val at: Int, val remove: Boolean) : PhoneSays
+    /** The video of [TvState.given] opens on the phone, so the TV closes it. */
+    @Serializable @SerialName("took") data class Took(val number: Long) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -104,9 +106,15 @@ internal data class PlayOnTvRequest(
     /** The songs of a [Kind.SONGS], played in turn from [startAt]. */
     val songs: List<StoredSong> = emptyList(),
     val startAt: Int = 0,
+    /** The video was playing on the other screen, up to here; -1 for one that starts anew. */
+    val movedAtMs: Long = -1L,
 ) {
     @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED }
 }
+
+/** A video the TV hands to the phone with the key [to]. [number]: a new one each time. */
+@Serializable
+internal data class GivenVideo(val number: Long, val to: String, val what: PlayOnTvRequest)
 
 /** What the TV is doing, for the phone's bar and remote. */
 @Serializable
@@ -134,6 +142,7 @@ internal data class TvState(
     /** What plays after a nuTube video, and after a song. */
     val videos: List<WaitingVideo> = emptyList(),
     val songs: List<WaitingSong> = emptyList(),
+    val given: GivenVideo? = null,
 ) {
     @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
 }
