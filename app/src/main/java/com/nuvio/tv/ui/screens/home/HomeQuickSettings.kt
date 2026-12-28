@@ -606,7 +606,7 @@ private fun QuickSettingsAllButton(modifier: Modifier = Modifier, onClick: () ->
 
 private fun formatQuickSettingsTime(context: Context, millis: Long): String {
     val pattern = if (LauncherClockFormat.is24(context)) "HH:mm" else "h:mm a"
-    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis))
+    return com.nuvio.tv.livetv.ui.inOrder(SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis)), Locale.getDefault())
 }
 
 /**

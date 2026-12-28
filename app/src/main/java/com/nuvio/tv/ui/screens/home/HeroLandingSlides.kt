@@ -61,6 +61,7 @@ import coil3.request.ImageRequest
 import com.nuvio.tv.R
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -204,7 +205,7 @@ internal fun HeroArtLabel(text: String, accent: () -> Color, modifier: Modifier 
 
 @Composable
 private fun HeroLandingText(slide: AmbientSlide, logoHeight: Dp) {
-    var logoFailed by remember(slide.logoUrl) { mutableStateOf(false) }
+    var logoFailed by remember(slide.logoUrl) { mutableStateOf(DarkLogos.known(slide.logoUrl)) }
     val showLogo = !slide.logoUrl.isNullOrBlank() && !logoFailed
     val type = localizedContentType(slide.apiType)
     val meta = remember(slide, type) { heroMetaLine(type, slide) }
@@ -217,6 +218,7 @@ private fun HeroLandingText(slide: AmbientSlide, logoHeight: Dp) {
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.BottomStart,
                 onError = { logoFailed = true },
+                onSuccess = { if (DarkLogos.check(slide.logoUrl, it.result.image)) logoFailed = true },
                 // A fixed height: the lines around it don't move when the logo arrives.
                 modifier = Modifier.height(logoHeight).widthIn(max = LOGO_MAX_WIDTH)
             )

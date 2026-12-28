@@ -198,7 +198,7 @@ internal fun MusicCollectionHeader(
             MusicActions(actions)
         }
     }
-    Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
+    Column(modifier.fillMaxWidth().padding(horizontal = musicEdge())) {
         if (!upright) MusicBackButton(onBack, Modifier.focusRequester(backFocus)) // Upright it is in the top line ([MusicPageArt.back]).
         // An artist's name stands under the face, a fifth of the way down the page.
         Spacer(Modifier.height(if (cover == null) (LocalConfiguration.current.screenHeightDp * 0.2f).dp else 14.dp))

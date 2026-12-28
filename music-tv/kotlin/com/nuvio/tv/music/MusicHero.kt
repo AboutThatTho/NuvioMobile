@@ -275,7 +275,7 @@ internal fun MusicHero(
                 .fillMaxWidth()
                 .height(with(LocalDensity.current) { heightPx.toDp() })
                 .mobileHeroSwipe { forward -> index = Math.floorMod(at + if (forward) 1 else -1, picks.size) }
-                .padding(horizontal = 26.dp)
+                .padding(horizontal = musicEdge())
                 .onFocusChanged {
                     if (it.hasFocus && !focused) onFocused()
                     focused = it.hasFocus

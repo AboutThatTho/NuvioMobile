@@ -48,28 +48,3 @@ internal fun rememberNuTubeRowScroll(default: BringIntoViewSpec, state: LazyList
     }
     return rememberRowEndEase(pinned, state)
 }
-
-/**
- * A row's right edge fades into the page while there are more cards that way, like the tab strip's. It is there from
- * the first frame and only gives way as the last card arrives: read off the row's position, never animated. Painted in the
- * page's colour, not masked as the strip is: a layer for every row on screen is too much for the slower boxes.
- */
-@Composable
-internal fun Modifier.nuTubeRowEndFade(state: LazyListState): Modifier {
-    val page = NuvioTheme.colors.Background
-    return drawWithContent {
-        drawContent()
-        val width = TAB_FADE_WIDTH.toPx().coerceAtMost(size.width)
-        val fade = (state.distanceToEnd() / width).coerceIn(0f, 1f)
-        if (fade <= 0f) return@drawWithContent
-        val clear = page.copy(alpha = 0f)
-        val edge = page.copy(alpha = page.alpha * fade)
-        val rtl = layoutDirection == LayoutDirection.Rtl
-        val left = if (rtl) 0f else size.width - width
-        drawRect(
-            Brush.horizontalGradient(if (rtl) listOf(edge, clear) else listOf(clear, edge), startX = left, endX = left + width),
-            topLeft = Offset(left, 0f),
-            size = Size(width, size.height)
-        )
-    }
-}

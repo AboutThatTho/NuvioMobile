@@ -472,5 +472,5 @@ private fun formatClock(context: Context): String {
         Locale.getDefault(),
         if (LauncherClockFormat.is24(context)) "Hm" else "hmm"
     )
-    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
+    return com.nuvio.tv.livetv.ui.inOrder(SimpleDateFormat(pattern, Locale.getDefault()).format(Date()), Locale.getDefault())
 }

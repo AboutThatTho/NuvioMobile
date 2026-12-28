@@ -47,7 +47,7 @@ import com.nuvio.tv.ui.components.pageCardShape
 /** A tab's name at the top of its page, with a line under it. */
 @Composable
 internal fun MusicTabTitle(title: String, subtitle: String) =
-    Box(Modifier.padding(horizontal = 26.dp)) { NuvioPageTop(title, subtitle = subtitle) }
+    Box(Modifier.padding(horizontal = musicEdge())) { NuvioPageTop(title, subtitle = subtitle) }
 
 /** A tall card: the cover on top, its colour running down behind the title. */
 @Composable
@@ -166,7 +166,7 @@ internal fun MusicCompactGrid(title: String, subtitle: String?, items: List<Shel
 /** [items] in [columns] equal columns; [tile] gets each one's place in the list and the modifier for its width. */
 @Composable
 internal fun <T> MusicTileGrid(items: List<T>, columns: Int, gap: Int = 12, tile: @Composable (Int, T, Modifier) -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp), verticalArrangement = Arrangement.spacedBy(gap.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = musicEdge()), verticalArrangement = Arrangement.spacedBy(gap.dp)) {
         items.chunked(columns).forEachIndexed { line, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
                 row.forEachIndexed { column, item -> tile(line * columns + column, item, Modifier.weight(1f)) }

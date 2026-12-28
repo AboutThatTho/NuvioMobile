@@ -304,7 +304,7 @@ fun ContentCard(
         } else {
             null
         }
-        var logoLoadFailed by remember(item.logo) { mutableStateOf(false) }
+        var logoLoadFailed by remember(item.logo) { mutableStateOf(DarkLogos.known(item.logo)) }
         val showExpandedLogo = !item.logo.isNullOrBlank() && !logoLoadFailed
 
         val bgCardColor = NuvioTheme.colors.BackgroundCard
@@ -529,7 +529,7 @@ fun ContentCard(
                             AsyncImage(
                                 model = logoModel,
                                 contentDescription = item.name,
-                                onError = { logoLoadFailed = true },
+                                onError = { logoLoadFailed = true }, onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) logoLoadFailed = true },
                                 modifier = Modifier
                                     .height(NuvioTheme.spacing.xxxl)
                                     .fillMaxWidth(),
@@ -575,7 +575,7 @@ fun ContentCard(
                     AsyncImage(
                         model = logoModel,
                         contentDescription = item.name,
-                        onError = { logoLoadFailed = true },
+                        onError = { logoLoadFailed = true }, onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) logoLoadFailed = true },
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .fillMaxWidth(0.62f)

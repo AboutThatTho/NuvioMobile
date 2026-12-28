@@ -256,7 +256,12 @@ internal fun MusicTag(text: String, color: Color = MusicPalette.textSecondary) {
  * The whole section runs at [MusicScreen]'s density scale, so these keep the
  * mockup's 1.5x television proportions rather than its CSS pixel values.
  */
-internal val MusicScreenPadding = PaddingValues(horizontal = 26.dp)
+internal val MusicScreenPadding: PaddingValues
+    @Composable get() = PaddingValues(horizontal = musicEdge())
+
+/** Where Music's pages start and end: on an upright phone, where every page does. */
+@Composable
+internal fun musicEdge(): androidx.compose.ui.unit.Dp = if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.phoneEdge() else 26.dp
 
 @Composable
 internal fun MusicArtwork(
@@ -412,7 +417,7 @@ internal fun MusicShelfRow(
     onItemHold: ((ShelfItem, Int) -> Unit)? = null
 ) {
     Column(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = 26.dp)) {
+        Column(Modifier.padding(horizontal = musicEdge())) {
             Text(
                 text = shelf.title,
                 color = MusicPalette.text,
@@ -664,7 +669,7 @@ internal fun MusicBrowseRow(
 @Composable
 internal fun MusicSectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null) =
     // The margin is Music's, outside the heading: inside it is laid out at Nuvio's size, a little wider than the rows'.
-    Box(modifier.fillMaxWidth().padding(horizontal = 26.dp)) { NuvioSectionHeading(title, subtitle = subtitle) }
+    Box(modifier.fillMaxWidth().padding(horizontal = musicEdge())) { NuvioSectionHeading(title, subtitle = subtitle) }
 
 @Composable
 internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)

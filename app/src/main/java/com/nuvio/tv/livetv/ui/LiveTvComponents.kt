@@ -835,6 +835,10 @@ private fun clockFormatter(pattern: String, locale: Locale, zone: java.util.Time
     return all.getOrPut(key) { SimpleDateFormat(pattern, locale).also { it.timeZone = zone } }
 }
 
+/** "7:00 PM" as it is written, also in the middle of Arabic or Hebrew, which would turn it round to "PM 7:00". */
+internal fun inOrder(clock: String, locale: Locale): String =
+    if (android.text.TextUtils.getLayoutDirectionFromLocale(locale) == android.view.View.LAYOUT_DIRECTION_RTL && clock.any { it in 'A'..'Z' }) "\u2066$clock\u2069" else clock
+
 internal fun formatClock(ms: Long, use24h: Boolean): String {
     val locale = Locale.getDefault()
     val zone = java.util.TimeZone.getDefault()
@@ -842,7 +846,7 @@ internal fun formatClock(ms: Long, use24h: Boolean): String {
     // Seconds never show, so one text per minute (and per language and time zone).
     val minute = Math.floorDiv(ms, 60_000L)
     return clockMemo.get("$minute|$pattern|$locale|${zone.id}") {
-        clockFormatter(pattern, locale, zone).format(Date(minute * 60_000L))
+        inOrder(clockFormatter(pattern, locale, zone).format(Date(minute * 60_000L)), locale)
     }
 }
 
@@ -862,7 +866,7 @@ internal fun formatRange(startMs: Long, stopMs: Long, use24h: Boolean): String =
 internal fun minutesLeftLabel(context: Context, stopMs: Long, now: Long): String {
     val min = ((stopMs - now) / 60_000L).coerceAtLeast(0)
     return if (min >= 60) context.getString(R.string.cw_hours_min_left, min / 60, min % 60)
-    else context.getString(R.string.cw_min_left, min)
+    else context.getString(R.string.mpb_min_left, min)
 }
 
 /**

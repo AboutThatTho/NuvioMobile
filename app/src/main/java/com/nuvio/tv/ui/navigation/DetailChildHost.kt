@@ -246,6 +246,7 @@ internal fun DetailChildHost(
                         playOnLoadManually = nestedArgs?.getString("manualSelection")?.toBooleanStrictOrNull() == true,
                         onDownload = { meta, video -> parentNavController.navigate(catalogDownloadRoute(meta, video)) },
                         onBackPress = { childNav.popBackStack() },
+                        onSearchPerson = parentNavController::searchFor,
                         onNavigateToCastDetail = { personId, personName, preferCrew ->
                             childNav.navigate(Screen.CastDetail.createRoute(personId, personName, preferCrew))
                         },

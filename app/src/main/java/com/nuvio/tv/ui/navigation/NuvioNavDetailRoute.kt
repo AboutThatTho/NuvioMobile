@@ -247,6 +247,7 @@ internal fun NavGraphBuilder.detailDestination(navController: NavHostController,
                     navController.popBackStack()
                 }
             },
+            onSearchPerson = navController::searchFor,
             onNavigateToCastDetail = { personId, personName, preferCrew ->
                 childNav.navigate(Screen.CastDetail.createRoute(personId, personName, preferCrew))
             },

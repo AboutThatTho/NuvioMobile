@@ -262,7 +262,7 @@ internal fun DiscoverTabs(
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
     up: FocusRequester? = null,
-    room: Dp = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.sm, NuvioTheme.spacing.md)
+    room: Dp = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioTheme.spacing.md else NuvioTheme.spacing.sm // A finger's 48 dp round the tabs
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()

@@ -310,11 +310,11 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
     }
 }
 
-private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<TeamInfo>, follows: SportsFollows, outlined: Boolean = false, onClick: (TeamInfo) -> Unit) {
+private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<TeamInfo>, follows: SportsFollows, outlined: Boolean = false, leagues: Boolean = false, onClick: (TeamInfo) -> Unit) {
     list.chunked(columns).forEach { row ->
         item(key = "$prefix:${row.first().key}") {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { t -> TeamCard(t, follows.followedTeam(t) != null, outlined, Modifier.weight(1f)) { onClick(t) } }
+                row.forEach { t -> TeamCard(t, follows.followedTeam(t) != null, outlined, Modifier.weight(1f), if (leagues) SportsCatalog.league(t.leagueId)?.name else null) { onClick(t) } }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -322,7 +322,7 @@ private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<Team
 }
 
 @Composable
-private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modifier: Modifier, /** Under the name where teams of several leagues are listed: a school has one in each. */ league: String?, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
@@ -338,7 +338,10 @@ private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modif
         ) {
             MuiTeamLogo(team, 40.dp)
             Spacer(Modifier.width(12.dp))
-            MuiText(team.name, size = 16, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.weight(1f))
+            Column(Modifier.weight(1f)) {
+                MuiText(team.name, size = 16, weight = FontWeight.SemiBold, maxLines = if (league == null) 2 else 1)
+                if (league != null) MuiText(league, size = 12, color = Mui.Dim, maxLines = 1)
+            }
             when {
                 followed -> Icon(Icons.Filled.Star, null, tint = Mui.accent, modifier = Modifier.size(20.dp))
                 outlined -> Icon(Icons.Filled.Add, null, tint = Mui.Dim, modifier = Modifier.size(20.dp))
@@ -404,7 +407,7 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
     ) {
         if (teams.isNotEmpty()) {
             item(key = "h:teams") { PaneHeading(stringResource(R.string.mfo_teams_n, teams.size), stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch))) }
-            teamGrid(columns, "f", teams, follows) { vm.repo.toggleTeam(it) }
+            teamGrid(columns, "f", teams, follows, leagues = true) { vm.repo.toggleTeam(it) }
         }
         if (leagues.isNotEmpty()) {
             item(key = "h:leagues") { PaneHeading(stringResource(R.string.mfo_leagues_n, leagues.size), if (teams.isEmpty()) stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch)) else null) }
@@ -435,7 +438,7 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
         }
         if (suggested.isNotEmpty()) {
             item(key = "h:sug") { PaneHeading(stringResource(R.string.mfo_suggested), null) }
-            teamGrid(columns, "s", suggested, follows, outlined = true) { vm.repo.toggleTeam(it) }
+            teamGrid(columns, "s", suggested, follows, outlined = true, leagues = true) { vm.repo.toggleTeam(it) }
         }
     }
 }

@@ -30,7 +30,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The page's edges at the sides. */
 @Composable
-internal fun discoverEdge(): Dp = mobileDp(NuvioTheme.spacing.screen.overscanHorizontal, 20.dp)
+internal fun discoverEdge(): Dp = mobileDp(NuvioTheme.spacing.screen.overscanHorizontal, PHONE_EDGE)
 
 /** The page's edges at the top and bottom. */
 @Composable

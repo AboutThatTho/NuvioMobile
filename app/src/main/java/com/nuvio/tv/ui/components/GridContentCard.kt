@@ -241,7 +241,7 @@ fun GridContentCard(
                 val showLandscapeClearlogo = isLandscapeBackdropCard &&
                     !item.logo.isNullOrBlank()
                 if (showLandscapeClearlogo) {
-                    var landscapeLogoFailed by remember(item.logo) { mutableStateOf(false) }
+                    var landscapeLogoFailed by remember(item.logo) { mutableStateOf(DarkLogos.known(item.logo)) }
                     if (!landscapeLogoFailed) {
                         Box(
                             modifier = Modifier
@@ -273,7 +273,8 @@ fun GridContentCard(
                                 .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.sm),
                             contentScale = ContentScale.Fit,
                             alignment = Alignment.CenterStart,
-                            onError = { landscapeLogoFailed = true }
+                            onError = { landscapeLogoFailed = true },
+                            onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) landscapeLogoFailed = true }
                         )
                     }
                 } else if (isLandscapeBackdropCard && !showLandscapeClearlogo && !showLabel) {

@@ -88,7 +88,7 @@ internal fun MusicAccountScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))
+                .padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))
                 .then(if (account.code != null && rememberIsPhoneDevice()) Modifier else Modifier.verticalScroll(rememberScrollState()))
         ) {
             MusicPageHeader(

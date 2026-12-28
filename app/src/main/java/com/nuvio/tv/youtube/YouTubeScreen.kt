@@ -84,6 +84,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlin.math.abs
@@ -347,7 +348,7 @@ fun YouTubeScreen(
     LaunchedEffect(state.channel?.id) { if (state.channel != null) scrolledDown = false }
     val channelPicture = remember(state.channel?.id) { com.nuvio.tv.mobile.ChannelPictureScroll() }
     CompositionLocalProvider(LocalDensity provides contentDensity, com.nuvio.tv.mobile.touchSizeAt(contentDensity), com.nuvio.tv.mobile.LocalChannelPictureScroll provides channelPicture) {
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().pageBackground()) {
     if (upright && !search.expanded && !search.shown) com.nuvio.tv.mobile.MobileChannelPicture(state, channelPicture) // Recent searches show there
     // Fork: a channel's picture, behind the whole top of its page (NuTubeChannelPage.kt).
     if (state.channel != null && !upright) NuTubeChannelBackdrop(state, shown = !scrolledDown, height = CHANNEL_BACKDROP_HEIGHT)

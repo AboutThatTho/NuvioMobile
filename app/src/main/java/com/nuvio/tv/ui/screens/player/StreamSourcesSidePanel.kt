@@ -290,7 +290,7 @@ internal fun StreamSourcesSidePanel(
     ) {
         Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xs), // In line with the list
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -345,6 +345,7 @@ internal fun StreamSourcesSidePanel(
             }
             Text(
                 text = contentInfoText,
+                modifier = Modifier.padding(start = NuvioTheme.spacing.xs),
                 style = MaterialTheme.typography.bodyLarge,
                 color = NuvioTheme.extendedColors.textSecondary,
                 maxLines = 1,

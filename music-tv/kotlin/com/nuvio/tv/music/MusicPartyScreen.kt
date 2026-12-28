@@ -109,7 +109,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
     }
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_sidebar_party),
                 subtitle = stringResource(R.string.music_party_everyone),

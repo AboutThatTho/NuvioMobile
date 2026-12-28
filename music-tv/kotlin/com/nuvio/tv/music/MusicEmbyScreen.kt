@@ -110,7 +110,7 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
 
     val album = openAlbum
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = album?.name ?: stringResource(R.string.music_emby_page_title),
                 subtitle = when {

@@ -193,17 +193,17 @@ internal fun MusicDetailScreen(
                     itemsIndexed(lines, key = { line, _ -> "songs#$line" }) { _, line -> ArtistSongs(line, popular, moreFocus, second = if (latest == null) 1f else RELEASE_WIDTH, onPlay) }
                 }
                 if (seeAll && state.songs.size > popular) item(key = "detail-all") {
-                    Box(Modifier.padding(horizontal = 26.dp, vertical = 6.dp)) { MusicButton(stringResource(R.string.action_see_all), onClick = { allSongs = true }) }
+                    Box(Modifier.padding(horizontal = musicEdge(), vertical = 6.dp)) { MusicButton(stringResource(R.string.action_see_all), onClick = { allSongs = true }) }
                 }
             }
             else -> {
-                if (columns != null) item(key = "detail-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = 26.dp)) }
+                if (columns != null) item(key = "detail-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = musicEdge())) }
                 itemsIndexed(
                     items = state.songs,
                     // Not the song's id: a Spotify row gets its own while you stand on it.
                     key = { index, _ -> "song#$index" }
                 ) { index, song ->
-                    DetailTrack(song, index, columns, onPlay, Modifier.padding(horizontal = 26.dp).then(if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier))
+                    DetailTrack(song, index, columns, onPlay, Modifier.padding(horizontal = musicEdge()).then(if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier))
                 }
                 if (state.loadingMore) {
                     item(key = "detail-more") {

@@ -103,7 +103,7 @@ internal fun MusicSearchScreen(
     Column(modifier.fillMaxSize()) {
         Row(
             // Up from the filters goes back to the magnifier.
-            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(),
+            Modifier.padding(start = musicEdge(), end = musicEdge(), top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -126,7 +126,7 @@ internal fun MusicSearchScreen(
             // Stations come from Radio's own search, so they show whatever YouTube Music says.
             stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ -> RadioStationRow(stations, index, onStationPlayed) }
@@ -152,7 +152,7 @@ internal fun MusicSearchScreen(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(start = 26.dp, end = 26.dp, top = 6.dp, bottom = 4.dp),
+                            .padding(start = musicEdge(), end = musicEdge(), top = 6.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -173,7 +173,7 @@ internal fun MusicSearchScreen(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.weight(1f).listTopFade(listState),
-                        contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
+                        contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         if (state.filter == SearchFilter.ALL) {

@@ -58,6 +58,7 @@ import java.util.Date
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
@@ -183,7 +184,7 @@ private fun PauseMetadataView(
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             if (!logo.isNullOrBlank()) {
-                var logoFailed by remember(logo) { mutableStateOf(false) }
+                var logoFailed by remember(logo) { mutableStateOf(DarkLogos.known(logo)) }
                 if (!logoFailed) {
                     val context = LocalContext.current
                     val logoRequest = remember(context, logo) {
@@ -199,7 +200,8 @@ private fun PauseMetadataView(
                         contentScale = ContentScale.Fit,
                         alignment = Alignment.BottomStart,
                         modifier = Modifier.height(96.dp),
-                        onError = { logoFailed = true }
+                        onError = { logoFailed = true },
+                        onSuccess = { if (DarkLogos.check(logo, it.result.image)) logoFailed = true }
                     )
                 } else {
                     Text(

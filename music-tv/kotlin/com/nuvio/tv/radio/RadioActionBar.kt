@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.music.musicEdge
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +60,7 @@ internal fun RadioActionBar(countryCode: String, playing: RadioStation?, onPickC
     var picking by remember { mutableStateOf(false) }
 
     Row(
-        Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = 26.dp),
+        Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = musicEdge()),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {

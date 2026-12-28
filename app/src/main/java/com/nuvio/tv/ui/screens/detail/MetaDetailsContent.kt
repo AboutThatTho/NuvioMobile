@@ -228,6 +228,7 @@ internal fun MetaDetailsContent(
     restoreSharedTrailerFocusToken: Int,
     onSharedTrailerFocusRestored: () -> Unit,
     onNavigateToCastDetail: (personId: Int, personName: String, preferCrew: Boolean) -> Unit = { _, _, _ -> },
+    onSearchPerson: (name: String) -> Unit = {}, // Fork: someone TMDB has no page for
     onNavigateToTmdbEntityBrowse: (entityKind: String, entityId: Int, entityName: String, sourceType: String) -> Unit = { _, _, _, _ -> },
     onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit = { _, _, _ -> },
     onPosterLongPress: (MetaPreview) -> Unit = {},
@@ -1925,7 +1926,7 @@ internal fun MetaDetailsContent(
                                                 member.character.equals("Director", ignoreCase = true) ||
                                                 member.character.equals("Writer", ignoreCase = true)
                                             onNavigateToCastDetail(id, member.name, preferCrew)
-                                        }
+                                        } ?: onSearchPerson(member.name)
                                     },
                                     modifier = Modifier.onSizeChanged { castSectionHeightPx = it.height }
                                 )

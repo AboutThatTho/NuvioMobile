@@ -86,6 +86,7 @@ import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.localizedGenreLabel
@@ -494,7 +495,7 @@ private fun MixTile(
     badge: @Composable BoxScope.(focused: Boolean) -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
-    var logoFailed by remember(logo) { mutableStateOf(false) }
+    var logoFailed by remember(logo) { mutableStateOf(DarkLogos.known(logo)) }
     MixCard(width = width, corner = corner, focusRequester = focusRequester, description = name, onClick = onClick, onFocus = { focused = it }, bare = picture == null) {
         AsyncImage(
             model = picture,
@@ -509,6 +510,7 @@ private fun MixTile(
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 onError = { logoFailed = true },
+                onSuccess = { if (DarkLogos.check(logo, it.result.image)) logoFailed = true },
                 modifier = Modifier
                     .align(logoAlignment)
                     .fillMaxWidth(.68f)

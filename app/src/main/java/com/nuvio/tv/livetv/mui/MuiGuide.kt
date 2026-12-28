@@ -131,7 +131,8 @@ import kotlinx.coroutines.delay
 
 private const val HALF_HOUR = 30 * 60_000L
 private val PPM = 5.5.dp        // width of one minute (design: 165 px per half hour)
-private val ROW_H = 64.dp
+private val ROW_H: androidx.compose.ui.unit.Dp // A finger needs 48 dp, also on a phone held sideways, where the page is drawn smaller
+    @Composable get() = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) maxOf(64.dp, com.nuvio.tv.mobile.unscaled(48.dp)) else 64.dp
 private const val GUIDE_STEP_ROWS = 3
 
 /**
@@ -243,7 +244,7 @@ internal fun MuiGuide(
     // Let LazyColumn use idle frame time to prepare nearby rows, including one for a
     // reversal. The cache is bounded in rows regardless of the size of the playlist.
     val listState = rememberLazyListState(
-        cacheWindow = remember { LazyLayoutCacheWindow(ahead = ROW_H * GUIDE_STEP_ROWS, behind = ROW_H) },
+        cacheWindow = ROW_H.let { row -> remember(row) { LazyLayoutCacheWindow(ahead = row * GUIDE_STEP_ROWS, behind = row) } },
     )
     var selected by remember { mutableStateOf<Pair<LiveChannel, EpgProgram?>?>(null) }
     // The group list on the left is showing (see openGroups below).

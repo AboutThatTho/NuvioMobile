@@ -136,14 +136,17 @@ private const val PHONE_PICTURE = .66f
 private const val PHONE_PICTURE_TASTE = .52f
 
 /** Room for the focus edge. Goes inside a scroll modifier, which clips, and comes off the padding outside it. */
-internal val DiscoverFocusRoom = 20.dp
-private val FOCUS_ROOM = DiscoverFocusRoom
+internal val DiscoverFocusRoom: Dp // Never more than the page's own edge, which it comes off
+    @Composable get() = com.nuvio.tv.mobile.mobileDp(20.dp, com.nuvio.tv.mobile.PHONE_EDGE)
+private val FOCUS_ROOM: Dp
+    @Composable get() = DiscoverFocusRoom
 
 /** [DiscoverFocusRoom] at the end of a row: only what a highlight needs, so rows fade out where the page's other parts end. */
 internal val DiscoverEndRoom = 8.dp
 
 /** Both rooms, for what stands between a page's margins. */
-internal val DiscoverRowRoom = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom)
+internal val DiscoverRowRoom: PaddingValues
+    @Composable get() = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom)
 
 /** Sentences to read at the small size, spaced like the episode card descriptions. */
 @Composable

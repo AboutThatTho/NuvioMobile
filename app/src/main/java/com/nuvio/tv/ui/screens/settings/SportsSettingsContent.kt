@@ -153,7 +153,7 @@ fun SportsSettingsContent(
             }
             item(key = "teams") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_settings_your_teams)) {
-                    val names = (f.teams.map { it.name } + f.pins.mapNotNull { SportsCatalog.league(it)?.name } + f.words.map { "\"$it\"" })
+                    val names = (f.teams.map { t -> if (f.teams.count { it.name == t.name } > 1) SportsCatalog.league(t.leagueId)?.let { "${t.name} (${it.name})" } ?: t.name else t.name } + f.pins.mapNotNull { SportsCatalog.league(it)?.name } + f.words.map { "\"$it\"" })
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_teams_and_leagues_i_follow),
                         subtitle = if (names.isEmpty()) stringResource(R.string.sportsui_sx_follow_nothing)

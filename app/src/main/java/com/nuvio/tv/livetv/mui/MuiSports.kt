@@ -850,7 +850,9 @@ internal fun MuiTeamLogo(team: TeamInfo, size: Dp, halo: Boolean = false, haloAl
                     )
                 }
             }
-            // The crest as it is: full colour, centred, nothing drawn under it.
+            // A thin light edge in the crest's own shape, on the cards in the teams' colours (MuiCrestEdge.kt).
+            if (halo) CrestEdge(url, size, crestShown)
+            // The crest as it is: full colour, centred.
             SportsLogoImage(url, size, team.name, placeholder = if (halo) com.nuvio.tv.livetv.sports.LogoSkeleton else null, onSuccess = { crestShown = true }, exactSize = true)
         } else {
             Box(Modifier.fillMaxSize().clip(CircleShape).badgeGradient(teamColor(team)), contentAlignment = Alignment.Center) {
@@ -2104,18 +2106,11 @@ private fun MovingCrests(window: SportsCrestWindow<android.graphics.Bitmap>, lef
     val first = movingCrest(window, left, px)
     val second = movingCrest(window, right, px)
     Spacer(modifier.drawBehind {
-        fun drawCrest(image: androidx.compose.ui.graphics.ImageBitmap?, center: Float) {
-            if (image == null) return
-            val scale = px.toFloat() / maxOf(image.width, image.height)
-            val w = (image.width * scale).roundToInt()
-            val h = (image.height * scale).roundToInt()
-            drawImage(image,
-                dstOffset = androidx.compose.ui.unit.IntOffset((size.width * center - w / 2f).roundToInt(),
-                    (size.height * 0.555f - h / 2f).roundToInt()),
-                dstSize = androidx.compose.ui.unit.IntSize(w, h))
+        fun crest(image: androidx.compose.ui.graphics.ImageBitmap?, center: Float) {
+            if (image != null) drawCrest(image, androidx.compose.ui.geometry.Offset(size.width * center, size.height * 0.555f), px.toFloat())
         }
-        drawCrest(first.value, 0.5f - spread)
-        drawCrest(second.value, 0.5f + spread)
+        crest(first.value, 0.5f - spread)
+        crest(second.value, 0.5f + spread)
     })
 }
 

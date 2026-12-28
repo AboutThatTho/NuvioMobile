@@ -281,7 +281,7 @@ private fun HeroCarouselSlide(
                 .build()
         }
     }
-    var logoLoadFailed by remember(item.logo) { mutableStateOf(false) }
+    var logoLoadFailed by remember(item.logo) { mutableStateOf(DarkLogos.known(item.logo)) }
     val showLogo = !item.logo.isNullOrBlank() && !logoLoadFailed
     val contentTypeText = remember(context, item.apiType) {
         localizedContentType(context, item.apiType).takeIf { it.isNotBlank() }
@@ -344,6 +344,7 @@ private fun HeroCarouselSlide(
                     model = logoModel,
                     contentDescription = item.name,
                     onError = { logoLoadFailed = true },
+                    onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) logoLoadFailed = true },
                     modifier = Modifier
                         .height(100.dp)
                         .widthIn(min = 100.dp, max = 220.dp)

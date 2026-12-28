@@ -111,6 +111,7 @@ import com.nuvio.tv.ui.util.localizedGenreLabel
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.rememberScrollState
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
@@ -185,7 +186,7 @@ fun HeroContentSection(
                 .build()
         }
     }
-    var logoLoadFailed by remember(meta.logo) { mutableStateOf(false) }
+    var logoLoadFailed by remember(meta.logo) { mutableStateOf(DarkLogos.known(meta.logo)) }
     val shouldShowLogo =
         !meta.logo.isNullOrBlank() &&
             !logoLoadFailed
@@ -274,6 +275,7 @@ fun HeroContentSection(
                     model = logoModel,
                     contentDescription = meta.name,
                     onError = { logoLoadFailed = true },
+                    onSuccess = { if (DarkLogos.check(meta.logo, it.result.image)) logoLoadFailed = true },
                     modifier = Modifier
                         .height(logoHeight)
                         .fillMaxWidth(if (mobileHero) 0.7f else logoMaxWidth)

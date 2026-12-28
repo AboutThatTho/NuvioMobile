@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -54,6 +55,7 @@ import com.liskovsoft.youtubeapi.community.ChannelPost
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.fadeIntoPage
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -210,10 +212,10 @@ internal fun MobileChannelPicture(page: YtUiState, scroll: ChannelPictureScroll)
     ) {
         AsyncImage(
             picture, error = rememberAsyncImagePainter(newest?.thumbnail), contentDescription = null,
-            contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()
+            contentScale = ContentScale.Crop,
+            // It runs out into the page.
+            modifier = Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.fadeIntoPage(Brush.verticalGradient(0.6f to Color.Transparent, 1f to colour))
         )
-        // It runs out into the page.
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to colour)))
     }
     // The clock and the top line stay readable on it, also as it goes up under them.
     Box(Modifier.fillMaxWidth().height(HEADER_ROOM * 1.3f).behindStatusBar().background(Brush.verticalGradient(0f to colour.copy(alpha = 0.75f), 0.6f to colour.copy(alpha = 0.45f), 1f to Color.Transparent)))

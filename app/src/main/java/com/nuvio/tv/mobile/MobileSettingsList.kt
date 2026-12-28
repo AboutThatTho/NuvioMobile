@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -60,7 +61,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>, state: LazyListState 
             .fillMaxSize()
             .pageBackground()
             .statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(top = 24.dp, bottom = 24.dp), // The sides are the page's own,
     ) {
         item {
             Text(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nav_settings), color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading())
@@ -131,34 +132,27 @@ object MobileSettingsTitle {
     /** The opened section's name, and how to go back from it. */
     var shown by androidx.compose.runtime.mutableStateOf<String?>(null)
     var back: (() -> Unit)? = null
-    /** The title the opened page drew itself, with the back arrow beside it ([MobileSettingsBackTitle]). */
-    var claimed by androidx.compose.runtime.mutableStateOf<Any?>(null)
+    /** What the opened pages call themselves, a page inside a section last ([MobileSettingsBackTitle]). */
+    val names = androidx.compose.runtime.mutableStateListOf<Pair<Any, String>>()
+    /** Stays when the page's first item, which names it, has scrolled away. */
+    var last by androidx.compose.runtime.mutableStateOf<String?>(null)
 }
 
 /**
- * The page's own title; in a section opened on a phone, or a page inside it, with the back arrow beside it, so there
- * is one title whatever the page calls itself.
+ * The page's own title; in a section opened on a phone, or a page inside it, [title] goes to the bar above the page
+ * ([MobileSettingsHeader]) instead, where it stays with the back arrow while the page scrolls.
  */
 @Composable
-fun MobileSettingsBackTitle(content: @Composable () -> Unit) {
-    val back = MobileSettingsTitle.back
-    if (MobileSettingsTitle.shown == null || back == null) {
+fun MobileSettingsBackTitle(title: String, content: @Composable () -> Unit) {
+    if (MobileSettingsTitle.shown == null || MobileSettingsTitle.back == null) {
         content()
         return
     }
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        val mine = Any()
-        MobileSettingsTitle.claimed = mine
-        onDispose { if (MobileSettingsTitle.claimed === mine) MobileSettingsTitle.claimed = null }
-    }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.padding(end = NuvioTheme.spacing.sm).size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = back),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = NuvioTheme.colors.TextPrimary)
-        }
-        content()
+    androidx.compose.runtime.DisposableEffect(title) {
+        val mine = Any() to title
+        MobileSettingsTitle.names += mine
+        MobileSettingsTitle.last = title
+        onDispose { MobileSettingsTitle.names -= mine }
     }
 }
 
@@ -172,23 +166,21 @@ fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
     MobileSettingsTitle.back = goBack
     androidx.compose.runtime.DisposableEffect(title) {
         MobileSettingsTitle.shown = title
+        MobileSettingsTitle.last = null
         onDispose { if (MobileSettingsTitle.shown == title) MobileSettingsTitle.shown = null }
     }
-    // Most sections draw their own title with the arrow beside it; this bar is only for one that doesn't, after
-    // giving it two frames to say so (so the bar doesn't flash on the others).
-    var waited by androidx.compose.runtime.remember(title) { androidx.compose.runtime.mutableStateOf(false) }
-    androidx.compose.runtime.LaunchedEffect(title) {
-        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
-        waited = true
-    }
-    if (!waited || MobileSettingsTitle.claimed != null) return
+    val name = MobileSettingsTitle.names.lastOrNull()?.second ?: MobileSettingsTitle.last ?: title
+    // The arrow itself, not the round space a finger has for it, starts where the page does.
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth().padding(vertical = 4.dp).offset(x = (-12).dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = goBack), contentAlignment = Alignment.Center) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = NuvioTheme.colors.TextPrimary)
         }
-        Text(title, color = NuvioTheme.colors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading().padding(start = 8.dp))
+        Text(
+            com.nuvio.tv.sidebarLabelText(name), inlineContent = com.nuvio.tv.sidebarLabelInline(NuvioTheme.colors.TextPrimary), // the nuTube page's "nu"
+            color = NuvioTheme.colors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading(),
+        )
     }
 }

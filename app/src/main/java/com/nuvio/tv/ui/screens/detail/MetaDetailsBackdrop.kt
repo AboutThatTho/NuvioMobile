@@ -463,7 +463,7 @@ private fun PeopleSectionTabButton(
                 selected -> NuvioTheme.colors.TextPrimary.copy(alpha = 0.92f)
                 else -> NuvioTheme.colors.TextPrimary.copy(alpha = 0.55f)
             },
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxs, vertical = NuvioTheme.spacing.xxs)
+            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxs, vertical = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxs, NuvioTheme.spacing.sm))
         )
     }
 }

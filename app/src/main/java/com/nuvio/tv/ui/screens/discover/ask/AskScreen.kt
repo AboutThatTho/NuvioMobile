@@ -154,7 +154,7 @@ fun AskScreen(
 
 @Composable
 internal fun pagePadding(): PaddingValues = PaddingValues(
-    horizontal = (com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 20.dp) - ASK_FOCUS_ROOM).coerceAtLeast(0.dp),
+    horizontal = (com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, com.nuvio.tv.mobile.PHONE_EDGE) - ASK_FOCUS_ROOM).coerceAtLeast(0.dp),
     vertical = (com.nuvio.tv.mobile.discoverEdgeTall() - ASK_FOCUS_ROOM).coerceAtLeast(0.dp)
 )
 

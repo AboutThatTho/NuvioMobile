@@ -241,7 +241,11 @@ private fun MusicHomeFeed(
 
     val feedTopPx = with(density) { FEED_TOP.toPx() }
     BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { hero.feedTop = it.positionInRoot().y + feedTopPx }) {
-        val heroPx = with(density) { maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx()) }
+        val tablet = com.nuvio.tv.mobile.rememberIsMobileView() && androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= 600
+        val heroPx = with(density) {
+            val left = maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx())
+            if (tablet) minOf(left, (constraints.maxHeight * TABLET_HERO).toInt()) else left // More than one row under it
+        }
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
@@ -363,7 +367,7 @@ private fun MusicHomeFeed(
                         text = stringResource(R.string.music_gemini_generating),
                         color = MusicPalette.textSecondary,
                         fontSize = MusicType.Tiny,
-                        modifier = Modifier.padding(horizontal = 26.dp)
+                        modifier = Modifier.padding(horizontal = musicEdge())
                     )
                 }
             }
@@ -373,7 +377,7 @@ private fun MusicHomeFeed(
                         text = stringResource(R.string.music_home_building),
                         color = MusicPalette.textSecondary,
                         fontSize = MusicType.Tiny,
-                        modifier = Modifier.padding(horizontal = 26.dp)
+                        modifier = Modifier.padding(horizontal = musicEdge())
                     )
                 }
             }
@@ -385,7 +389,7 @@ private fun MusicHomeFeed(
                         fontSize = MusicType.Tiny,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = MusicType.LabelSpacing,
-                        modifier = Modifier.padding(horizontal = 26.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = musicEdge(), vertical = 2.dp)
                     )
                 }
             }
@@ -549,3 +553,6 @@ private fun Song.toCuratedShelfItem(): ShelfItem = ShelfItem(
     browseId = null,
     isVideo = isVideo
 )
+
+/** The most of an upright tablet the picture takes. */
+private const val TABLET_HERO = 0.45f

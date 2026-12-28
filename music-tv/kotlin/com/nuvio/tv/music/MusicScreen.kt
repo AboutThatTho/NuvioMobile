@@ -448,7 +448,7 @@ fun MusicScreen(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 26.dp)
+                        .padding(horizontal = musicEdge())
                         .clip(RoundedCornerShape(10.dp))
                         .background(MusicPalette.error.copy(alpha = 0.2f))
                         .padding(horizontal = 16.dp, vertical = 10.dp)

@@ -75,6 +75,7 @@ import kotlinx.coroutines.launch as coroutineLaunch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileSourcesPadding
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeState
@@ -94,7 +95,7 @@ internal fun LeftContentSection(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var logoLoadFailed by remember(logo) { mutableStateOf(false) }
+    var logoLoadFailed by remember(logo) { mutableStateOf(DarkLogos.known(logo)) }
     val density = LocalDensity.current
     val logoModel = remember(context, logo) {
         logo?.let { image ->
@@ -121,6 +122,7 @@ internal fun LeftContentSection(
                     model = logoModel,
                     contentDescription = title,
                     onError = { logoLoadFailed = true },
+                    onSuccess = { if (DarkLogos.check(logo, it.result.image)) logoLoadFailed = true },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(com.nuvio.tv.mobile.mobileDp(120.dp, 72.dp)),

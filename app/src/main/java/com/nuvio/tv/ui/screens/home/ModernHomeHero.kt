@@ -68,6 +68,7 @@ import com.nuvio.tv.core.player.BackgroundTrailerRequest
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import com.nuvio.tv.ui.components.BackgroundTrailerRequestEffect
 import com.nuvio.tv.ui.components.AutoScrollingText
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.components.HeroAgeRatingStatusBadges
 import com.nuvio.tv.ui.components.heroAgeRatingBadgeText
 import com.nuvio.tv.ui.components.rememberHeroStatusBadgeText
@@ -668,13 +669,14 @@ private fun HeroTitleContent(
         verticalArrangement = Arrangement.spacedBy(titleSpacing),
         horizontalAlignment = Alignment.Start
     ) {
-        var logoLoadFailed by remember(preview.logo) { mutableStateOf(false) }
+        var logoLoadFailed by remember(preview.logo) { mutableStateOf(DarkLogos.known(preview.logo)) }
         val showLogo = !preview.logo.isNullOrBlank() && !logoLoadFailed
         if (showLogo) {
             AsyncImage(
                 model = logoModel,
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
+                onSuccess = { if (DarkLogos.check(preview.logo, it.result.image)) logoLoadFailed = true },
                 modifier = Modifier
                     .height(com.nuvio.tv.mobile.mobileHeroLogoHeight(100.dp)) // Its own size on a phone
                     .widthIn(min = 100.dp, max = 220.dp)

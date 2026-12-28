@@ -218,7 +218,7 @@ internal fun MusicMoodScreen(
     ) {
         item(key = "mood-header") {
             Row(
-                Modifier.padding(horizontal = 26.dp),
+                Modifier.padding(horizontal = musicEdge()),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {

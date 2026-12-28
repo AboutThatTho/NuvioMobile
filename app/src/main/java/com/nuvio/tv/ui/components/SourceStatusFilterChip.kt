@@ -82,7 +82,8 @@ fun SourceStatusFilterChip(
 
     val textColor = when {
         isError -> NuvioTheme.colors.Error
-        isFocused || isSelected -> NuvioTheme.colors.OnSecondary
+        isFocused -> NuvioTheme.colors.OnSecondary
+        isSelected -> skinTabInk()
         else -> NuvioTheme.colors.TextSecondary
     }
 
@@ -111,7 +112,7 @@ fun SourceStatusFilterChip(
         colors = FilterChipDefaults.colors(
             containerColor = if (shouldUseNormalColors) NuvioTheme.colors.BackgroundCard else NuvioTheme.colors.Error.copy(alpha = 0.05f),
             focusedContainerColor = if (shouldUseNormalColors) NuvioTheme.colors.Secondary else NuvioTheme.colors.Error.copy(alpha = 0.08f),
-            selectedContainerColor = if (shouldUseNormalColors) NuvioTheme.colors.Secondary else NuvioTheme.colors.Error.copy(alpha = 0.07f),
+            selectedContainerColor = if (shouldUseNormalColors) skinTabFill() else NuvioTheme.colors.Error.copy(alpha = 0.07f),
             focusedSelectedContainerColor = if (shouldUseNormalColors) NuvioTheme.colors.Secondary else NuvioTheme.colors.Error.copy(alpha = 0.09f),
             contentColor = textColor,
             focusedContentColor = textColor,
@@ -132,7 +133,7 @@ fun SourceStatusFilterChip(
                 shape = RoundedCornerShape(20.dp)
             ),
             selectedBorder = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, if (isError) NuvioTheme.colors.Error.copy(alpha = 0.75f) else NuvioTheme.colors.Primary),
+                border = BorderStroke(NuvioTheme.spacing.hairline, if (isError) NuvioTheme.colors.Error.copy(alpha = 0.75f) else if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border),
                 shape = RoundedCornerShape(20.dp)
             ),
             focusedSelectedBorder = Border(

@@ -87,7 +87,7 @@ internal fun MusicLocalPlaylistScreen(
                 )
             }
         } else {
-            if (columns != null) item(key = "local-playlist-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = 26.dp)) }
+            if (columns != null) item(key = "local-playlist-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = musicEdge())) }
             itemsIndexed(
                 items = songs,
                 key = { index, song -> "${song.videoId}#$index" }
@@ -99,7 +99,7 @@ internal fun MusicLocalPlaylistScreen(
                     isPlaying = playing.running && playing.videoId == song.videoId,
                     onClick = { onPlay(index) },
                     columns = columns,
-                    modifier = Modifier.padding(horizontal = 26.dp)
+                    modifier = Modifier.padding(horizontal = musicEdge())
                 )
             }
         }

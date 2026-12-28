@@ -89,7 +89,7 @@ internal fun MusicIntegrationsScreen(
     BackHandler(onBack = onClose)
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp)) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_title),
                 subtitle = stringResource(R.string.music_integrations_subtitle),

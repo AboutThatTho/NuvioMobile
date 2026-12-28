@@ -79,6 +79,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.stopHeldLeft
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -334,7 +335,7 @@ private fun SubsVideos(
             }
             fun row(key: String, title: String, of: List<YtItem>, tall: Boolean, first: Boolean) {
                 item(key = key, span = whole) {
-                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) rowCardWidth * SHORT_CARD_SHARE else rowCardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
+                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) rowCardWidth * SHORT_CARD_SHARE else cardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
                 }
             }
             if (relevant.isNotEmpty()) row("relevant", relevantTitle, relevant, tall = false, first = true)
@@ -379,7 +380,7 @@ private fun SubsRow(
     Column {
         SubsHeading(title)
         LazyRow(
-            modifier = Modifier.nuTubeRowEndFade(rowState),
+            modifier = Modifier.rowEdgeFade(rowState, startPadding = 0.dp),
             state = rowState,
             contentPadding = PaddingValues(vertical = FOCUS_ROOM),
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)

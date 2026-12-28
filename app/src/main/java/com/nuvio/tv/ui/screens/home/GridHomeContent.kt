@@ -885,20 +885,8 @@ fun GridHomeContent(
                         }
 
                     is GridItem.SectionDivider -> {
-                        val strTypeMovie = stringResource(R.string.type_movie)
-                        val strTypeSeries = stringResource(R.string.type_series)
-                        val typeLabel = when (gridItem.type.lowercase()) {
-                            "movie" -> strTypeMovie
-                            "series" -> strTypeSeries
-                            else -> gridItem.type.replaceFirstChar { it.uppercase() }
-                        }
-                        val displayName = if (uiState.catalogTypeSuffixEnabled && typeLabel.isNotBlank() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(gridItem.addonId)) {
-                            "${gridItem.catalogName.replaceFirstChar { it.uppercase() }} - $typeLabel"
-                        } else {
-                            gridItem.catalogName.replaceFirstChar { it.uppercase() }
-                        }
                         SectionDivider(
-                            catalogName = displayName
+                            catalogName = gridSectionName(gridItem.catalogName, gridItem.type, gridItem.addonId, uiState.catalogTypeSuffixEnabled)
                         )
                     }
 
@@ -1055,9 +1043,22 @@ fun GridHomeContent(
             gridState = gridState,
             sectionMapping = sectionMapping,
             isScrolledPastHeroState = isScrolledPastHeroState,
-            fixedTitle = stickyTitle
+            fixedTitle = stickyTitle,
+            typeSuffix = uiState.catalogTypeSuffixEnabled
         )
     }
+}
+
+/** A section's name, the same on its own line and in the heading that stays at the top. */
+@Composable
+private fun gridSectionName(name: String, type: String, addonId: String, typeSuffix: Boolean): String {
+    val shown = name.replaceFirstChar { it.uppercase() }
+    val label = when (type.lowercase()) {
+        "movie" -> stringResource(R.string.type_movie)
+        "series" -> stringResource(R.string.type_series)
+        else -> type.replaceFirstChar { it.uppercase() }
+    }
+    return if (typeSuffix && label.isNotBlank() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(addonId)) "$shown - $label" else shown
 }
 
 @Composable
@@ -1065,14 +1066,15 @@ private fun GridStickyHeader(
     gridState: androidx.compose.foundation.lazy.grid.LazyGridState,
     sectionMapping: SectionMapping,
     isScrolledPastHeroState: androidx.compose.runtime.State<Boolean>,
-    fixedTitle: String? = null
+    fixedTitle: String? = null,
+    typeSuffix: Boolean = false
 ) {
-    val sectionName by remember(gridState, sectionMapping) {
+    val section by remember(gridState, sectionMapping) {
         derivedStateOf {
-            sectionMapping.findSectionForIndex(gridState.firstVisibleItemIndex)?.catalogName
+            sectionMapping.findSectionForIndex(gridState.firstVisibleItemIndex)
         }
     }
-    val currentSectionName = fixedTitle ?: sectionName
+    val currentSectionName = fixedTitle ?: section?.let { gridSectionName(it.catalogName, it.type, it.addonId, typeSuffix) }
 
     AnimatedVisibility(
         visible = isScrolledPastHeroState.value && currentSectionName != null,

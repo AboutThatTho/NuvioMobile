@@ -98,7 +98,7 @@ internal fun MuiProviderTitle(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         MuiTheme {
             MuiScale {
-                val side = com.nuvio.tv.mobile.mobileDp(56.dp, 20.dp)
+                val side = com.nuvio.tv.mobile.mobileDp(56.dp, com.nuvio.tv.mobile.phoneEdge())
                 Box(Modifier.fillMaxSize().background(Mui.Bg)) {
                     val picture = info?.backdrop?.takeIf { it.isNotBlank() } ?: poster?.takeIf { it.isNotBlank() } ?: info?.cover?.takeIf { it.isNotBlank() }
                     if (picture != null) AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

@@ -94,7 +94,7 @@ internal fun ButtonMapperSettingsContent(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
-            title = "${stringResource(R.string.settings_remote_buttons)} — ${stringResource(R.string.button_mapper_title)}",
+            title = stringResource(R.string.settings_remote_buttons),
             subtitle = stringResource(R.string.settings_remote_buttons_subtitle)
         )
 

@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -62,6 +63,7 @@ import com.liskovsoft.youtubeapi.community.ChannelTab
 import com.liskovsoft.youtubeapi.community.YouTubeCommunity
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.fadeIntoPage
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
@@ -226,7 +228,7 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
     val thumbnail = newest?.thumbnail ?: banner ?: return
     val alpha by animateFloatAsState(if (shown) 1f else 0f, tween(220), label = "channelBackdrop") // theme-check: ok: an animation's debug name, never shown
     val page = NuvioTheme.colors.Background
-    Box(Modifier.fillMaxWidth().height(height).behindStatusBar().graphicsLayer { this.alpha = alpha }) {
+    Box(Modifier.fillMaxWidth().height(height).behindStatusBar().graphicsLayer { this.alpha = alpha; compositingStrategy = CompositingStrategy.Offscreen }.fadeIntoPage(Brush.verticalGradient(0.5f to Color.Transparent, 1f to page))) {
         AsyncImage(
             // The biggest still YouTube keeps; older videos may not have it, then the card's own picture.
             model = banner ?: newest?.videoId?.let { "https://i.ytimg.com/vi/$it/maxresdefault.jpg" } ?: thumbnail,
@@ -242,7 +244,6 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
                 else Modifier.startScrim(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
             )
         )
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to page)))
     }
 }
 
