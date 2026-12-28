@@ -61,17 +61,17 @@ internal fun findLastUsedStreamIndex(streams: List<Stream>, used: LastUsedStream
     )
 }
 
-/** The "Last Used" pill beside a source's name, in the look of the player's "Playing" pill. */
+/** The "Last Used" pill beside a source's name: solid, so it reads on a highlighted card too. */
 @Composable
 internal fun LastUsedStreamBadge() {
     Text(
         text = stringResource(R.string.stream_last_used),
         modifier = Modifier
             .clip(CircleShape)
-            .background(NuvioTheme.colors.Secondary.copy(alpha = 0.2f))
+            .background(NuvioTheme.colors.Secondary)
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs),
         style = MaterialTheme.typography.labelSmall,
-        color = NuvioTheme.colors.Secondary,
+        color = NuvioTheme.colors.OnSecondary,
         maxLines = 1
     )
 }
