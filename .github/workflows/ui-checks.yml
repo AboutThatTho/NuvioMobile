@@ -80,6 +80,27 @@ jobs:
             echo "NUVIO_RELEASE_STORE_PASSWORD=android"
           } >> "$GITHUB_ENV"
 
+      # Robolectric fetches its Android from Maven while the tests run, and a busy Maven failed whole classes.
+      - id: robolectric
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-28-33-34-i7
+
+      - name: Robolectric's Android
+        if: steps.robolectric.outputs.cache-hit != 'true'
+        run: |
+          for v in 9-robolectric-4913185-2-i7 13-robolectric-9030017-i7 14-robolectric-10818077-i7; do
+            dir=org/robolectric/android-all-instrumented/$v
+            mkdir -p "$HOME/.m2/repository/$dir"
+            for kind in pom jar; do
+              file=$dir/android-all-instrumented-$v.$kind
+              for end in "" .sha512; do
+                curl -fsSL --retry 8 --retry-all-errors --retry-delay 10 -o "$HOME/.m2/repository/$file$end" "https://repo1.maven.org/maven2/$file$end"
+              done
+            done
+          done
+
       - name: Page tests
         env:
           TESTS: ${{ matrix.tests }}
