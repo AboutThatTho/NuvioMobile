@@ -102,6 +102,22 @@ Everything since 1.3.0-beta.3.
 - Home's clock and weather can be read on a white picture, and so can "Press back to exit trailer".
 - The player's Sources: "Playing" can be read on the highlighted source.
 - Sports: a later game's guide line is easier to read, and the right edge is the same on every tab.
+- Phone: every page starts at the same distance from the edge of the screen.
+- Phone: in Settings, the page's name and the Back arrow stay at the top while you scroll.
+- Menus, buttons and headings are in Title Case, as the settings are.
+- Teams' logos have a thin light edge on their cards, so a blue logo on a blue card can be seen.
+- Teams you follow show their league under the name, so two teams called Kentucky can be told apart.
+- A title whose logo is black shows its name in plain words instead.
+- No TMDB key: OK or a tap on an actor searches for their name. It did nothing.
+- nuTube has the theme's background, and Subscriptions' two rows have cards of one size.
+- Music on an upright tablet: the big picture is smaller, so more rows fit under it.
+- The chosen source in a list of streams looks like the app's other chosen tabs.
+- Live TV on a phone held sideways, and Sports' tables: rows are tall enough for a finger.
+- Live TV's player says "12 min left", as the guide does.
+- Arabic and Hebrew: times read 7:00 PM, not PM 7:00.
+- Home in Grid View: the heading at the top is the row's whole name.
+- Music on a phone says "this device", not "this TV".
+- German: about 640 texts that were still in English. nuTube's Audio Preference is in every language.
 
 ## 1.3.0-beta.3
 
