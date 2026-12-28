@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbEnrichment
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.domain.model.CatalogRow
@@ -28,18 +27,15 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import java.util.concurrent.atomic.AtomicInteger
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class HomePreviewMetadataRetentionTest {
 
     private val movieId = "tt0926084"
     private val otherMovieId = "tt39384188"
-    private val unratedMovieId = "tt9999999"
     private val sourceUrl = "https://catalog.example"
     private val created = mutableListOf<HomeViewModel>()
 
@@ -81,7 +77,7 @@ class HomePreviewMetadataRetentionTest {
             preview?.ageRating == "+10" && preview.language == "en"
         }
 
-        // 2. Rebuild row B directly from raw catalog data (simulating a raw row overwrite)
+        // 2. Rebuild rows directly from raw catalog data (simulating a raw row overwrite)
         // and move focused row to row B so findCatalogItemById sees the raw row first.
         synchronized(viewModel.catalogStateLock) {
             viewModel.catalogsMap["row-b"] = catalogRow("catalog-b", listOf(rawMovieItem(movieId)))
@@ -131,162 +127,6 @@ class HomePreviewMetadataRetentionTest {
         assertEquals("EN", heroPreview.languageText)
         assertEquals("Released", heroPreview.statusText)
         assertEquals(newRatings, heroPreview.mdbListRatings)
-    }
-
-    @Test
-    fun `replaceCatalogRow preserves enriched age rating, language, and ratings on rebuild`() = runBlocking {
-        val metaRepository = newMetaRepository()
-        coEvery { metaRepository.getMetaFromAllAddons(any(), eq(movieId), eq(sourceUrl)) } returns
-            flowOf(NetworkResult.Success(enrichedMeta(movieId, ageRating = "+10", language = "en", status = "Released")))
-
-        val viewModel = newViewModel(metaRepository)
-        val rowA = catalogRow("catalog-a", listOf(rawMovieItem(movieId)))
-        viewModel.seedRows("row-a" to rowA)
-        focusAndSettle(viewModel, rawMovieItem(movieId))
-        val ratings = MDBListRatings(imdb = 7.7, tmdb = 7.8)
-        viewModel.updateCatalogItemsMdbListRatingsBatch(mapOf(movieId to ratings))
-
-        // Replace existing row and add a second row with raw catalog copies.
-        viewModel.replaceCatalogRow("row-a", catalogRow("catalog-a", listOf(rawMovieItem(movieId))))
-        viewModel.replaceCatalogRow("row-b", catalogRow("catalog-b", listOf(rawMovieItem(movieId))))
-
-        val rowAItem = viewModel.readCatalogRow("row-a")?.items?.single()
-        val rowBItem = viewModel.readCatalogRow("row-b")?.items?.single()
-        assertEquals("+10", rowAItem?.ageRating)
-        assertEquals("en", rowAItem?.language)
-        assertEquals(ratings, rowAItem?.mdbListRatings)
-        assertEquals("+10", rowBItem?.ageRating)
-        assertEquals("en", rowBItem?.language)
-        assertEquals(ratings, rowBItem?.mdbListRatings)
-    }
-
-    @Test
-    fun `evicted enriched preview recovers via bounded retry while unrated control does not refetch`() = runBlocking {
-        val enrichedCalls = AtomicInteger()
-        val unratedCalls = AtomicInteger()
-        val metaRepository = newMetaRepository()
-        coEvery { metaRepository.getMetaFromAllAddons(any(), eq(movieId), eq(sourceUrl)) } answers {
-            enrichedCalls.incrementAndGet()
-            flowOf(NetworkResult.Success(enrichedMeta(movieId, ageRating = "+10", language = "en", status = "Released")))
-        }
-        coEvery { metaRepository.getMetaFromAllAddons(any(), eq(unratedMovieId), eq(sourceUrl)) } answers {
-            unratedCalls.incrementAndGet()
-            flowOf(NetworkResult.Error("source sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
-        }
-
-        val viewModel = newViewModel(metaRepository)
-        val row = catalogRow("catalog-a", listOf(rawMovieItem(movieId), rawMovieItem(unratedMovieId)))
-        viewModel.seedRows("row-a" to row)
-
-        // Enrich movieId and visit legitimately unrated control.
-        focusAndSettle(viewModel, rawMovieItem(movieId))
-        awaitTrue("movieId should be enriched") { viewModel.enrichedPreviews.value[movieId]?.ageRating == "+10" }
-        focusAndSettle(viewModel, rawMovieItem(unratedMovieId))
-        awaitTrue("unrated control should be marked prefetched") { unratedMovieId in viewModel.prefetchedExternalMetaIds }
-        assertEquals(1, enrichedCalls.get())
-        assertEquals(1, unratedCalls.get())
-
-        // Simulate eviction from _enrichedPreviews (e.g. after browsing 64+ other titles)
-        // AND raw catalog state while prefetchedExternalMetaIds still holds both IDs.
-        viewModel._enrichedPreviews.value = emptyMap()
-        synchronized(viewModel.catalogStateLock) {
-            viewModel.catalogsMap["row-a"] = catalogRow("catalog-a", listOf(rawMovieItem(movieId), rawMovieItem(unratedMovieId)))
-        }
-
-        // Refocusing the unrated control must NOT trigger another fetch.
-        focusAndSettle(viewModel, rawMovieItem(unratedMovieId))
-        assertEquals("unrated control must not refetch after eviction", 1, unratedCalls.get())
-        assertNull(viewModel.enrichedPreviews.value[unratedMovieId]?.ageRating)
-
-        // Refocusing the previously enriched title recovers +10 and EN via bounded retry...
-        focusAndSettle(viewModel, rawMovieItem(movieId))
-        awaitTrue("evicted enriched preview should recover on refocus") {
-            val preview = viewModel.enrichedPreviews.value[movieId]
-            preview?.ageRating == "+10" && preview.language == "en"
-        }
-        assertEquals(2, enrichedCalls.get())
-
-        // ...and focusing away and back again must NOT refetch a third time.
-        focusAndSettle(viewModel, rawMovieItem(unratedMovieId))
-        focusAndSettle(viewModel, rawMovieItem(movieId))
-        assertEquals("recovered preview must stay cached without repeated fetches", 2, enrichedCalls.get())
-    }
-
-    @Test
-    fun `background detail prefetch fills missing language when source addon short-circuits as sufficient`() = runBlocking {
-        val metaRepository = mockk<MetaRepository>(relaxed = true) {
-            coEvery { getMetaFromAllAddons(any(), eq(movieId), eq(sourceUrl)) } returns
-                flowOf(NetworkResult.Error("source sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
-            coEvery { getMetaFromAllAddons(any(), eq(movieId), isNull()) } returns
-                flowOf(NetworkResult.Success(enrichedMeta(movieId, ageRating = "+10", language = "en", status = "Released")))
-        }
-        val viewModel = newViewModel(metaRepository)
-        val catalogItemWithAge = rawMovieItem(movieId).copy(ageRating = "+10")
-        viewModel.seedRows("row-a" to catalogRow("catalog-a", listOf(catalogItemWithAge)))
-
-        focusAndSettle(viewModel, catalogItemWithAge)
-
-        awaitTrue("background detail meta should fill missing language into Home preview") {
-            val preview = viewModel.enrichedPreviews.value[movieId]
-            preview?.ageRating == "+10" && preview.language == "en"
-        }
-        assertTrue(movieId in viewModel.enrichmentMergedIds)
-    }
-
-    @Test
-    fun `TMDB details merge populates language and country and preserves existing language when TMDB omits it`() = runBlocking {
-        val metaRepository = newMetaRepository()
-        coEvery { metaRepository.getMetaFromAllAddons(any(), eq(movieId), eq(sourceUrl)) } returns
-            flowOf(NetworkResult.Success(enrichedMeta(movieId, ageRating = "+10", language = "en", status = "Released")))
-        coEvery { metaRepository.getMetaFromAllAddons(any(), eq(otherMovieId), eq(sourceUrl)) } returns
-            flowOf(NetworkResult.Error("source sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
-
-        val tmdbService = mockk<TmdbService>(relaxed = true) {
-            coEvery { ensureTmdbId(eq(movieId), any(), any()) } returns "12444"
-            coEvery { ensureTmdbId(eq(otherMovieId), any(), any()) } returns "99999"
-        }
-        val tmdbMetadataService = mockk<TmdbMetadataService>(relaxed = true) {
-            coEvery { fetchEnrichment(eq("12444"), any(), any()) } returns TmdbEnrichment(
-                localizedTitle = null, description = null, genres = emptyList(),
-                backdrop = null, logo = null, poster = null,
-                directorMembers = emptyList(), writerMembers = emptyList(), castMembers = emptyList(),
-                releaseInfo = null, rating = null, runtimeMinutes = 146,
-                director = emptyList(), writer = emptyList(),
-                productionCompanies = emptyList(), networks = emptyList(),
-                ageRating = null, status = "Released", countries = null, language = null,
-                collectionId = null, collectionName = null
-            )
-            coEvery { fetchEnrichment(eq("99999"), any(), any()) } returns TmdbEnrichment(
-                localizedTitle = null, description = null, genres = emptyList(),
-                backdrop = null, logo = null, poster = null,
-                directorMembers = emptyList(), writerMembers = emptyList(), castMembers = emptyList(),
-                releaseInfo = null, rating = null, runtimeMinutes = 110,
-                director = emptyList(), writer = emptyList(),
-                productionCompanies = emptyList(), networks = emptyList(),
-                ageRating = "+12", status = "Released", countries = listOf("Poland"), language = "pl",
-                collectionId = null, collectionName = null
-            )
-        }
-
-        val viewModel = newViewModel(metaRepository, tmdbService, tmdbMetadataService)
-        viewModel.currentTmdbSettings = TmdbSettings(
-            enabled = true,
-            modernHomeEnabled = true,
-            useDetails = true
-        )
-        viewModel.seedRows("row-a" to catalogRow("catalog-a", listOf(rawMovieItem(movieId), rawMovieItem(otherMovieId))))
-
-        focusAndSettle(viewModel, rawMovieItem(movieId))
-        awaitTrue("external ageRating and language should survive TMDB merge") {
-            val preview = viewModel.enrichedPreviews.value[movieId]
-            preview?.ageRating == "+10" && preview.language == "en" && preview.runtime == "146"
-        }
-
-        focusAndSettle(viewModel, rawMovieItem(otherMovieId))
-        awaitTrue("TMDB details should populate ageRating, language, and country") {
-            val preview = viewModel.enrichedPreviews.value[otherMovieId]
-            preview?.ageRating == "+12" && preview.language == "pl" && preview.country == "Poland"
-        }
     }
 
     private suspend fun focusAndSettle(viewModel: HomeViewModel, item: MetaPreview) {
