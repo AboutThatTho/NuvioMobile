@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Tus mixes guardados y el mix de la fiesta de temporada</string>
     <string name="discover_ratings_enabled">Valorar títulos</string>
     <string name="discover_ratings_enabled_sub">Muestra el botón Valorar, los pulgares en el menú de pulsación larga y la pregunta tras una película</string>
-    <string name="discover_ratings_off_note">Oculta el botón Valorar con pulgares, los pulgares del menú y la pregunta tras una película. Tus valoraciones siguen contando.</string>
+    <string name="discover_ratings_off_note">Oculta los pulgares del menú, la pregunta tras una película y, salvo que un tracker guarde tus valoraciones, el botón Valorar. Tus valoraciones siguen contando.</string>
     <string name="discover_ask_enabled">Preguntar qué tal tras una película</string>
     <string name="discover_ask_enabled_sub">No es para mí, me gusta o me encanta al salir del reproductor</string>
     <string name="discover_send_ratings">Enviar mis valoraciones a los trackers</string>
-    <string name="discover_send_ratings_sub">No es para mí, Me gusta y Me encanta se envían a Trakt, Simkl y MDBList como 3, 7 y 10 sobre 10. Una valoración que hayas puesto tú en un tracker nunca se cambia. Simkl solo recibe los títulos que has visto.</string>
+    <string name="discover_send_ratings_sub">No es para mí, Me gusta y Me encanta se envían a Trakt, Simkl y MDBList como 3, 7 y 10 sobre 10. Una valoración que hayas puesto tú en un tracker nunca se cambia. Simkl solo recibe los títulos que has visto. La puntuación que das con las estrellas se envía tal cual.</string>
     <string name="discover_send_ratings_none">Ningún tracker tiene la sesión iniciada en este perfil, así que todavía no se envía nada.</string>
     <string name="discover_use_ratings">Usar mis valoraciones de los trackers</string>
-    <string name="discover_use_ratings_sub">Las valoraciones que has puesto en tus trackers se convierten aquí en pulgares: 9 o 10 es Me encanta, 6 a 8 Me gusta, 1 a 4 No es para mí. Un pulgar que pulses en Nuvio siempre tiene prioridad.</string>
+    <string name="discover_use_ratings_sub">Las valoraciones que has puesto en tus trackers se convierten aquí en pulgares: 8 a 10 es Me encanta, 4 a 7 Me gusta, 1 a 3 No es para mí. Un pulgar que pulses en Nuvio siempre tiene prioridad.</string>
     <string name="discover_thumb_from">De %1$s</string>
     <string name="discover_your_thumbs">Tus pulgares</string>
     <plurals name="discover_your_thumbs_sub">

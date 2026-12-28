@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">A mentett mixeid és az aktuális ünnepi mix</string>
     <string name="discover_ratings_enabled">Címek értékelése</string>
     <string name="discover_ratings_enabled_sub">Megjeleníti az Értékelés gombot, a hüvelykujjakat a hosszú nyomás menüben és a film utáni kérdést</string>
-    <string name="discover_ratings_off_note">Elrejti a hüvelykujjas Értékelés gombot, a menü hüvelykujjait és a film utáni kérdést. Az értékeléseid továbbra is számítanak.</string>
+    <string name="discover_ratings_off_note">Elrejti a hüvelykujjakat a menüben, a film utáni kérdést, és ha egyetlen követő sem tárolja az értékeléseidet, az Értékelés gombot is. Az értékeléseid továbbra is számítanak.</string>
     <string name="discover_ask_enabled">Rákérdezés film után</string>
     <string name="discover_ask_enabled_sub">Nem nekem való, tetszik vagy imádom, amikor kilépsz a lejátszóból</string>
     <string name="discover_send_ratings">Értékeléseim küldése a trackereknek</string>
-    <string name="discover_send_ratings_sub">A Nem nekem való, a Tetszik és az Imádom 10-ből 3, 7 és 10 pontként jut el a Trakt, Simkl és MDBList szolgáltatásba. Amit saját magad értékeltél egy trackeren, az sosem változik. A Simkl csak a már megnézett címeket kapja meg.</string>
+    <string name="discover_send_ratings_sub">A Nem nekem való, a Tetszik és az Imádom 10-ből 3, 7 és 10 pontként jut el a Trakt, Simkl és MDBList szolgáltatásba. Amit saját magad értékeltél egy trackeren, az sosem változik. A Simkl csak a már megnézett címeket kapja meg. A csillagokkal adott pontszám változatlanul megy tovább.</string>
     <string name="discover_send_ratings_none">Ezen a profilon nincs bejelentkezett tracker, így egyelőre semmi sem megy el.</string>
     <string name="discover_use_ratings">Tracker-értékeléseim használata</string>
-    <string name="discover_use_ratings_sub">A trackereken adott értékeléseid itt hüvelykujjakká válnak: a 9 vagy 10 Imádom, a 6-8 Tetszik, az 1-4 Nem nekem való. Az Nuvio alkalmazásban megnyomott hüvelykujj mindig elsőbbséget élvez.</string>
+    <string name="discover_use_ratings_sub">A trackereken adott értékeléseid itt hüvelykujjakká válnak: a 8-10 Imádom, a 4-7 Tetszik, az 1-3 Nem nekem való. Az Nuvio alkalmazásban megnyomott hüvelykujj mindig elsőbbséget élvez.</string>
     <string name="discover_thumb_from">Forrás: %1$s</string>
     <string name="discover_your_thumbs">Hüvelykujjaid</string>
     <plurals name="discover_your_thumbs_sub">

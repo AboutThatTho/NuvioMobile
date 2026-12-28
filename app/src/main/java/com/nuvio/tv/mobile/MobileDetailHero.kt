@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
-import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.rounded.Star
@@ -53,11 +52,11 @@ import com.nuvio.tv.livetv.calendar.rememberCalendarBell
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.components.rememberQueueAction
-import com.nuvio.tv.ui.discover.DiscoverRateRow
 import com.nuvio.tv.ui.screens.detail.PlaybackOrders
 import com.nuvio.tv.ui.screens.detail.SourceLine
 import com.nuvio.tv.ui.screens.detail.SourceLineRow
 import com.nuvio.tv.ui.screens.detail.formatRating
+import com.nuvio.tv.ui.screens.detail.orKept
 import com.nuvio.tv.ui.screens.detail.rememberDetailRate
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
@@ -70,8 +69,6 @@ internal class MobileAction(
     val on: Boolean = false,
     val enabled: Boolean = true,
     val onLongPress: (() -> Unit)? = null,
-    /** Shown in the menu in place of a row. */
-    val inMenu: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = null,
     val onClick: () -> Unit,
 )
 
@@ -119,7 +116,7 @@ private fun ActionRow(actions: List<MobileAction>, modifier: Modifier) {
     }
     if (more) MobileSheet(onDismiss = { more = false }) { close ->
         actions.drop(beside.size).forEach { action ->
-            action.inMenu?.invoke(close) ?: MobileSheetRow(action.name, action.on, onClick = { close(action.onClick) }) { ActionIcon(action) }
+            MobileSheetRow(action.name, action.on, onClick = { close(action.onClick) }) { ActionIcon(action) }
         }
     }
 }
@@ -163,13 +160,14 @@ internal fun mobileActions(
             stringResource(R.string.episodes_cd_watched), on = watched, enabled = !watchedPending, onClick = onWatched
         )
     )
-    if (tracker.isAvailable) {
-        val stars = tracker.rating
-        add(MobileAction(icon(if (stars != null) Icons.Rounded.Star else Icons.Rounded.StarOutline), stringResource(R.string.rating_your_rating), stars?.let(::formatRating) ?: stringResource(R.string.rating_rate), on = stars != null, onClick = onRate))
+    val kept = rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)
+    tracker.orKept(kept)?.let { state ->
+        val stars = state.rating
+        val rated = stars != null || kept?.rating != null
+        add(MobileAction(icon(if (rated) Icons.Rounded.Star else Icons.Rounded.StarOutline), stringResource(R.string.rating_your_rating), stars?.let(::formatRating) ?: stringResource(R.string.rating_rate), on = rated, onClick = onRate))
     }
     onTrailer?.let { add(MobileAction(rememberRawSvgPainter(R.raw.trailer_play_button), stringResource(R.string.hero_play_trailer), stringResource(R.string.detail_tab_trailer), onClick = it)) }
     onDownload?.let { add(MobileAction(icon(Icons.Default.GetApp), stringResource(R.string.home_action_download_movie), stringResource(R.string.iptv_od_download), onClick = it)) }
-    if (rememberTvNearby()) add(MobileAction(icon(Icons.Default.Tv), stringResource(R.string.tv_link_play_on_tv), on = rememberTvConnected(), onClick = PhoneTvPages::open))
     if (onShuffle != null && orders.orders.isNotEmpty()) add(
         MobileAction(icon(Icons.Default.FormatListNumbered), stringResource(R.string.playback_order_title), stringResource(R.string.playback_order_short), on = shuffling || orders.chosenId != null, onClick = onShuffle)
     ) else onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }
@@ -179,12 +177,6 @@ internal fun mobileActions(
     remember(meta) { QueuedTitle.of(meta) }?.let { title ->
         val (label, act) = rememberQueueAction(title)
         add(MobileAction(icon(Icons.AutoMirrored.Filled.PlaylistAdd), label, onClick = act))
-    }
-    rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)?.let { rate ->
-        // Always in the menu, where its three choices have room.
-        add(MobileAction(icon(Icons.Rounded.StarOutline), stringResource(R.string.discover_rate), inMenu = { close ->
-            DiscoverRateRow(rate.rating, { chosen -> close { rate.set(chosen) } }, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md))
-        }) {})
     }
 }
 

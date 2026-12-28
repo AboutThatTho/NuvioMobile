@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"频道"</string>
     <string name="nutube_comments">"评论"</string>
     <string name="nutube_up_next">"接下来"</string>
-    <string name="nutube_chapters">"章节"</string>
     <string name="nutube_top">"上方"</string>
     <string name="nutube_size">"大小"</string>
     <string name="nutube_background">"背景"</string>
@@ -134,7 +133,6 @@
     <string name="nutube_label_unlike">"取消点赞"</string>
     <string name="nutube_label_dislike">"不喜欢"</string>
     <string name="nutube_label_undislike">"取消不喜欢"</string>
-    <string name="nutube_label_related">"章节和相关内容"</string>
     <string name="nutube_label_chat_show">"显示直播聊天"</string>
     <string name="nutube_label_chat_hide">"隐藏直播聊天"</string>
     <string name="nutube_label_channel_hide">"隐藏此频道"</string>
@@ -215,11 +213,9 @@
     <string name="nutube_phone_code_hint">"在手机或电脑上访问 %1$s 并输入此代码："</string>
     <string name="nutube_phone_code_copied">代码已复制。请在 %1$s 页面粘贴并批准，完成后会回到这里。</string>
     <string name="nutube_delete_video_confirm">"从你的 YouTube 账户删除“%1$s”？此操作无法撤销。"</string>
-    <string name="nutube_chapters_recommendations">"章节和更多视频"</string>
     <string name="nutube_save_to_playlist">"保存到播放列表"</string>
     <string name="nutube_related_videos">"相关视频"</string>
     <string name="nutube_replies">"回复"</string>
-    <string name="nutube_no_chapters">"这里没有章节或其他视频。"</string>
     <string name="nutube_chapters_label">"章节"</string>
     <string name="nutube_liked">"已赞   ✓"</string>
     <string name="nutube_disliked">"已踩   ✓"</string>

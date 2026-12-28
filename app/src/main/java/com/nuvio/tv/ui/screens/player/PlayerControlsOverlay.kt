@@ -89,6 +89,8 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.material.icons.filled.PlaylistAdd
 
 /** How far above the controls the dark fade behind them starts. */
+/** White text over video: a soft dark shadow behind it, on top of the fade. */
+internal val OverVideoShadow = Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f) // theme-check: ok: dark behind text over video
 private val CONTROLS_FADE_LEAD = 96.dp
 
 @Composable
@@ -118,7 +120,6 @@ internal fun PlayerControlsOverlay(
     onShowDiscTitles: () -> Unit,
     onToggleAspectRatio: () -> Unit,
     onShowZoomDialog: () -> Unit,
-    onShowYouTubeRecommendations: () -> Unit,
     onShowYouTubeDescription: () -> Unit,
     showYouTubeButton: Boolean,
     youtubeLive: Boolean,
@@ -198,8 +199,6 @@ internal fun PlayerControlsOverlay(
             )
         )
     }
-    // White text over video: a soft dark shadow behind it, on top of the fade.
-    val overlayShadow = remember { Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f) }
     val progressUpTarget = if (showYouTubeButton) {
         // nuTube: its action row sits above the seek bar; Up always reaches it.
         youtubeActionsFocusRequester
@@ -300,7 +299,7 @@ internal fun PlayerControlsOverlay(
                     youtubeChannelName?.takeIf { it.isNotBlank() }?.let { channelName ->
                         Text(
                             text = youtubeSubscribers?.let { com.nuvio.tv.youtube.subscriberCountOnly(it) }?.let { androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_channel_subscribers, channelName, it) } ?: channelName,
-                            style = MaterialTheme.typography.titleSmall.copy(shadow = overlayShadow),
+                            style = MaterialTheme.typography.titleSmall.copy(shadow = OverVideoShadow),
                             color = Color.White,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -312,7 +311,7 @@ internal fun PlayerControlsOverlay(
                     Text(
                         text = displayName,
                         modifier = Modifier.reportRightEdge("name", titleRights),
-                        style = MaterialTheme.typography.headlineMedium.copy(shadow = overlayShadow),
+                        style = MaterialTheme.typography.headlineMedium.copy(shadow = OverVideoShadow),
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -329,7 +328,7 @@ internal fun PlayerControlsOverlay(
                             Text(
                                 text = videoMeta.joinToString("  •  "),
                                 modifier = Modifier.reportRightEdge("videoMeta", titleRights),
-                                style = MaterialTheme.typography.bodySmall.copy(shadow = overlayShadow),
+                                style = MaterialTheme.typography.bodySmall.copy(shadow = OverVideoShadow),
                                 color = Color.White,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -357,7 +356,7 @@ internal fun PlayerControlsOverlay(
                             text = episodeInfo,
                             modifier = Modifier.reportRightEdge("episode", titleRights),
                             style = MaterialTheme.typography.titleMedium.copy(
-                                shadow = overlayShadow,
+                                shadow = OverVideoShadow,
                                 textDirection = (localizedEpisodeTitle ?: seasonEpisodeCode).contentTextDirection()
                             ),
                             color = Color.White.copy(alpha = 0.9f),
@@ -379,7 +378,7 @@ internal fun PlayerControlsOverlay(
                         Text(
                             text = uiState.releaseYear.orEmpty(),
                             modifier = Modifier.reportRightEdge("year", titleRights),
-                            style = MaterialTheme.typography.bodyMedium.copy(shadow = overlayShadow),
+                            style = MaterialTheme.typography.bodyMedium.copy(shadow = OverVideoShadow),
                             color = Color.White.copy(alpha = 0.68f)
                         )
                     }
@@ -399,7 +398,6 @@ internal fun PlayerControlsOverlay(
                     actionsFocusRequester = youtubeActionsFocusRequester,
                     down = youtubeDown,
                     onShowSpeedDialog = onShowSpeedDialog,
-                    onShowYouTubeRecommendations = onShowYouTubeRecommendations,
                     onShowYouTubeDescription = onShowYouTubeDescription,
                     youtubeSubscribed = youtubeSubscribed,
                     onYouTubeSubscribe = onYouTubeSubscribe,

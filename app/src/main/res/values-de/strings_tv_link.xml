@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Auf dem TV abspielen</string>
     <string name="tv_link_choose_allow">Wähle am TV „Zulassen“. Er zeigt auch diese Zahl.</string>
     <string name="tv_link_playing_on">Läuft auf %1$s</string>
+    <string name="tv_link_connect_to">Mit %1$s verbinden</string>
     <string name="tv_link_connected_to">Verbunden mit %1$s</string>
     <string name="tv_link_denied">%1$s hat dieses Handy nicht zugelassen.</string>
     <string name="tv_link_not_open">Öffne Nuvio Launcher auf %1$s und versuche es noch einmal.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Songs hinzufügen</string>
     <string name="tv_link_watch_on_phone">Auf dem Handy ansehen</string>
     <string name="tv_link_open_on_phone">Öffne Nuvio auf deinem Handy und versuche es erneut.</string>
+    <string name="tv_link_party_open">Gäste dürfen Songs hinzufügen</string>
+    <string name="tv_link_party_ask">Songs zuerst freigeben</string>
 </resources>

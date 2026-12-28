@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Artist preferat"</string>
     <string name="music_stat_top_song">"Melodie preferată"</string>
     <string name="music_lib_liked_where_device">YouTube Music + acest dispozitiv</string>
-    <string name="music_lib_this_device">Acest dispozitiv</string>
-    <string name="music_lib_badge_device">Dispozitiv</string>
 </resources>

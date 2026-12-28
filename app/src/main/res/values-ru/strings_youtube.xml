@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">На телефоне или компьютере перейдите в раздел %1$s и введите:</string>
     <string name="nutube_phone_code_copied">Код скопирован. Вставьте его на странице %1$s и подтвердите. После этого вы вернётесь сюда.</string>
     <string name="nutube_delete_video_confirm">Удалить «%1$s» из своей учетной записи YouTube? Это невозможно отменить.</string>
-    <string name="nutube_chapters_recommendations">Главы и рекомендации</string>
     <string name="nutube_save_to_playlist">Сохранить в плейлист</string>
     <string name="nutube_comments">Комментарии</string>
     <string name="nutube_related_videos">Похожие видео</string>
     <string name="nutube_replies">Ответы</string>
-    <string name="nutube_no_chapters">Нет глав или рекомендаций для показа.</string>
     <string name="nutube_chapters_label">ГЛАВЫ</string>
     <string name="nutube_liked">Понравилось ✓</string>
     <string name="nutube_disliked">Не понравилось ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Войдите на страницу nuTube, чтобы поставить лайк комментариям.</string>
     <string name="nutube_up_next">Далее</string>
     <string name="nutube_back_return">НАЗАД Вернуться к видео</string>
-    <string name="nutube_chapters">Главы</string>
     <string name="nutube_related_suggestions">Похожие видео и предложения</string>
     <string name="nutube_no_recommendations">Нет доступных рекомендаций.</string>
     <string name="nutube_sort_by">Сортировать по</string>
@@ -268,7 +265,6 @@
     <string name="nutube_label_unlike">"Убрать лайк"</string>
     <string name="nutube_label_dislike">"Не нравится"</string>
     <string name="nutube_label_undislike">"Убрать дизлайк"</string>
-    <string name="nutube_label_related">"Главы и похожие"</string>
     <string name="nutube_label_chat_show">"Показать чат трансляции"</string>
     <string name="nutube_label_chat_hide">"Скрыть чат трансляции"</string>
     <string name="nutube_label_channel_hide">"Скрыть этот канал"</string>

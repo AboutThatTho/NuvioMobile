@@ -20,7 +20,9 @@ data class DiscoverRatingEntry(
     val rating: DiscoverRating,
     val ratedAt: Long,
     /** The tracker a rating was read from; null for a thumb pressed in Nuvio. */
-    val source: String? = null
+    val source: String? = null,
+    /** The score out of 10 it came from, given with the stars on the title's page; null for a thumb. */
+    val score: Int? = null
 ) {
     val imported: Boolean get() = source != null
 }
@@ -126,7 +128,8 @@ private const val FIELD = '\u001F'
 
 internal fun encodeDiscoverRating(entry: DiscoverRatingEntry): String =
     listOfNotNull(
-        entry.rating.name, entry.ratedAt.toString(), entry.title.type, entry.title.name, entry.title.poster.orEmpty(), entry.source
+        entry.rating.name, entry.ratedAt.toString(), entry.title.type, entry.title.name, entry.title.poster.orEmpty(),
+        entry.source ?: entry.score?.let { "" }, entry.score?.toString()
     ).joinToString(FIELD.toString())
 
 internal fun decodeDiscoverRating(id: String, raw: String): DiscoverRatingEntry? {
@@ -137,6 +140,7 @@ internal fun decodeDiscoverRating(id: String, raw: String): DiscoverRatingEntry?
         title = DiscoverTitle(id, parts[2], parts[3], parts[4].ifBlank { null }),
         rating = rating,
         ratedAt = parts[1].toLongOrNull() ?: 0L,
-        source = parts.getOrNull(5)?.ifBlank { null }
+        source = parts.getOrNull(5)?.ifBlank { null },
+        score = parts.getOrNull(6)?.toIntOrNull()
     )
 }

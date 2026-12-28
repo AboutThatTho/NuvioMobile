@@ -25,13 +25,13 @@ class NuTubeTvPagesTest {
         assertEquals(listOf(listOf("a", "b"), listOf("d")), rows.ids())
     }
 
-    @Test fun `a row's next page goes on its end, without what already shows`() {
-        val first = group("1"); val next = group(null)
+    @Test fun `the next page goes after everything, without what already shows`() {
+        val first = group("1"); val next = group("2")
         val rows = listOf(YtRow("Related", listOf(item("a")), first, true), YtRow("More", listOf(item("b")), group("x"), true))
         val after = rows.withMore(first, listOf(item("b"), item("c")), next)
-        assertEquals(listOf(listOf("a", "c"), listOf("b")), after.ids())
-        assertFalse(after[0].canLoadMore)
-        assertTrue(after[1].canLoadMore)
+        assertEquals(listOf(listOf("a"), listOf("b"), listOf("c")), after.ids())
+        assertEquals(listOf(false, true, true), after.map { it.canLoadMore })
+        assertTrue(after[2].group === next)
     }
 
     @Test fun `no answer ends the row where it is`() {

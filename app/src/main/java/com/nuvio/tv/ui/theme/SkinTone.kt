@@ -6,8 +6,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import kotlin.math.atan2
+import kotlin.math.cbrt
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sin
 
 /*
  * A theme's colours, written down as values (docs/THEMES.md). A colour is either typed in or worked out from the accent
@@ -28,6 +34,12 @@ sealed interface SkinTone {
 
     /** A tone of the accent's hue, [turn] degrees further round the colour wheel. */
     data class Hue(val saturation: Float, val lightness: Float, val turn: Float = 0f) : SkinTone
+
+    /**
+     * The accent's hue as Android's Material works it out: [chroma] is how colourful (0 is grey, 48 vivid) and [tone] how
+     * light (0 black, 100 white), the same to the eye for every accent. [turn] as in [Hue].
+     */
+    data class Pastel(val chroma: Float, val tone: Float, val turn: Float = 0f) : SkinTone
 
     /** [part] of the way from one colour to the other. */
     data class Mix(val from: SkinTone, val to: SkinTone, val part: Float) : SkinTone
@@ -56,12 +68,14 @@ data class SkinPageLight(val light: Color, val stops: List<Pair<Float, Float>>) 
 internal class SkinToneMixer(private val base: ThemeColorPalette) {
     // White and grey have no hue to follow.
     private val hue = if (base.secondary.isGrey()) DEFAULT_HUE else base.secondary.hue()
+    private val seenHue = (if (base.secondary.isGrey()) Color.hsl(DEFAULT_HUE, .90f, .82f) else base.secondary).seenHue()
 
     fun color(tone: SkinTone): Color = when (tone) {
         is SkinTone.Fixed -> tone.color
         SkinTone.Accent -> base.secondary.readable()
         SkinTone.Ring -> base.focusRing.readable()
         is SkinTone.Hue -> Color.hsl((hue + tone.turn) % 360f, tone.saturation, tone.lightness)
+        is SkinTone.Pastel -> pastel(seenHue + tone.turn, tone.chroma, tone.tone)
         is SkinTone.Mix -> lerp(color(tone.from), color(tone.to), tone.part)
         is SkinTone.Clear -> color(tone.tone).copy(alpha = tone.alpha)
     }
@@ -101,6 +115,38 @@ internal fun Color.hue(): Float {
         else -> (red - green) / range + 4f
     }
     return (sixth * 60f + 360f) % 360f
+}
+
+/** The hue as the eye sees it (Oklab's), 0 to 360: evenly spread, where [hue] bunches the blues and greens. */
+internal fun Color.seenHue(): Float {
+    val lab = convert(ColorSpaces.Oklab)
+    return (Math.toDegrees(atan2(lab.blue, lab.green).toDouble()).toFloat() + 360f) % 360f
+}
+
+/** Oklab's measure of one step of Material's chroma, close enough over all hues and tones. */
+private const val CHROMA_STEP = 0.0024f
+
+/** The colour of [hue] at a Material [chroma] and [tone], as colourful as a screen can show it. */
+private fun pastel(hue: Float, chroma: Float, tone: Float): Color {
+    // A tone is CIE lightness; Oklab's lightness is the cube root of the same brightness.
+    val lightness = if (tone > 8f) (tone + 16f) / 116f else cbrt(tone / 903.3f)
+    val angle = Math.toRadians(hue.toDouble()).toFloat()
+    var strength = chroma * CHROMA_STEP
+    while (true) {
+        val a = strength * cos(angle)
+        val b = strength * sin(angle)
+        val l = (lightness + 0.3963378f * a + 0.2158038f * b).pow(3)
+        val m = (lightness - 0.1055613f * a - 0.0638542f * b).pow(3)
+        val s = (lightness - 0.0894842f * a - 1.2914855f * b).pow(3)
+        val rgb = floatArrayOf(
+            4.0767417f * l - 3.3077116f * m + 0.2309699f * s,
+            -1.2684380f * l + 2.6097574f * m - 0.3413194f * s,
+            -0.0041961f * l - 0.7034186f * m + 1.7076147f * s
+        )
+        if (strength <= 0f || rgb.all { it in 0f..1f })
+            return Color(rgb[0].coerceIn(0f, 1f), rgb[1].coerceIn(0f, 1f), rgb[2].coerceIn(0f, 1f), 1f, ColorSpaces.LinearSrgb).convert(ColorSpaces.Srgb)
+        strength -= CHROMA_STEP / 2
+    }
 }
 
 /** White, black, or too grey to have a hue worth using. */

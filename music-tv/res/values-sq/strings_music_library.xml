@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Artisti kryesor"</string>
     <string name="music_stat_top_song">"Kënga kryesore"</string>
     <string name="music_lib_liked_where_device">YouTube Music + kjo pajisje</string>
-    <string name="music_lib_this_device">Kjo pajisje</string>
-    <string name="music_lib_badge_device">Pajisja</string>
 </resources>

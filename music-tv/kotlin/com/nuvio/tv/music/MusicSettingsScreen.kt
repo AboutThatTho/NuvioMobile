@@ -107,6 +107,8 @@ internal object MusicLaunch {
     /** Show Now Playing: the pill on Home, a song a link started. The Music page takes it back to false. */
     val nowPlaying = MutableStateFlow(false)
     fun openNowPlaying() { nowPlaying.value = true }
+    /** Show the party, started from a phone. The Music page takes it back to false. */
+    val party = MutableStateFlow(false)
     /** Words to search for, and an album, artist or playlist to open, on the Music page. It takes them back to null. */
     val search = MutableStateFlow<String?>(null)
     val page = MutableStateFlow<com.music.bitchord.data.model.BrowseItem?>(null)

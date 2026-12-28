@@ -130,7 +130,6 @@ internal fun MusicNowPlayingScreen(
     modifier: Modifier = Modifier
 ) {
     val state by MusicPlayer.state.collectAsState()
-    val liked by MusicLibrary.liked.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val scope = rememberCoroutineScope()
     val lyricsContext = LocalContext.current
@@ -140,7 +139,7 @@ internal fun MusicNowPlayingScreen(
     // A radio station: live, so nothing to seek, shuffle or read along to, and Like is for the song on air.
     val station = song?.takeIf { RadioStation.isRadio(it) }
     val context = LocalContext.current
-    val isLiked = if (station != null) rememberRadioLiked(station) else song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
+    val isLiked = if (station != null) rememberRadioLiked(station) else library.rememberLiked(song?.videoId)
     val download = rememberSongDownload(song)
     val sizes = rememberNowPlayingSizes()
     val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()

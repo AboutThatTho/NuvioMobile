@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Afspil på tv</string>
     <string name="tv_link_choose_allow">Vælg Tillad på tv\'et. Det viser også dette tal.</string>
     <string name="tv_link_playing_on">Afspiller på %1$s</string>
+    <string name="tv_link_connect_to">Tilslut til %1$s</string>
     <string name="tv_link_connected_to">Forbundet til %1$s</string>
     <string name="tv_link_denied">%1$s tillod ikke denne telefon.</string>
     <string name="tv_link_not_open">Åbn Nuvio Launcher på %1$s, og prøv igen.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Tilføj sange</string>
     <string name="tv_link_watch_on_phone">Se på telefonen</string>
     <string name="tv_link_open_on_phone">Åbn Nuvio på din telefon, og prøv igen.</string>
+    <string name="tv_link_party_open">Lad gæster tilføje sange</string>
+    <string name="tv_link_party_ask">Godkend sange først</string>
 </resources>

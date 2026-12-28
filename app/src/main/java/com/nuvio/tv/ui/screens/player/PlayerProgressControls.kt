@@ -82,7 +82,6 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.launch
@@ -377,22 +376,15 @@ internal fun ControlButton(
         val labelGap = NuvioTheme.spacing.xs
         val buttonHeight = size
         val labelAbove = LocalControlLabelAbove.current
-        Text(
+        com.nuvio.tv.ui.components.ButtonName(
             contentDescription,
-            style = MaterialTheme.typography.labelSmall,
-            color = NuvioTheme.colors.TextPrimary,
-            maxLines = 1,
-            modifier = Modifier
-                .clearAndSetSemantics {} // The button itself says it
+            Modifier
                 .layout { measurable, _ ->
                     val label = measurable.measure(androidx.compose.ui.unit.Constraints())
                     // Below the button, or above it for the row that sits above the seek bar.
                     val y = if (labelAbove) -(buttonHeight.roundToPx() + labelGap.roundToPx() + label.height) else labelGap.roundToPx()
                     layout(0, 0) { label.place(-label.width / 2, y) }
                 }
-                .clip(CircleShape)
-                .background(NuvioTheme.colors.Background.copy(alpha = 0.7f))
-                .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xxs)
         )
     }
     }
@@ -575,12 +567,12 @@ private fun ProgressBar(
                 // Chapter marks, drawn over the fill.
                 .drawBehind {
                     if (chapters.isNotEmpty() && duration > 0) {
-                        val markWidth = 2.dp.toPx()
+                        val markWidth = 3.dp.toPx()
                         chapters.forEach { chapter ->
                             val fraction = chapter.startMs.toFloat() / duration.toFloat()
                             if (fraction <= 0f || fraction >= 1f) return@forEach
                             drawRect(
-                                color = Color.Black.copy(alpha = 0.6f),
+                                color = Color.Black.copy(alpha = 0.8f), // theme-check: ok: a gap in the bar over video
                                 topLeft = Offset(size.width * fraction - markWidth / 2f, 0f),
                                 size = Size(markWidth, size.height)
                             )

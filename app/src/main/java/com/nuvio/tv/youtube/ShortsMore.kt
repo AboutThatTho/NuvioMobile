@@ -105,7 +105,7 @@ internal fun ShortsMoreMenu(
             if (!channelHidden) NuvioMenuRow(stringResource(R.string.nutube_block_channel), onClick = onHideChannel)
         }
         if (info != null && rememberIsPhoneDevice()) {
-            NuvioMenuRow(stringResource(R.string.nutube_share), onClick = { onDismiss(); shareVideo(context, info) })
+            NuvioMenuRow(stringResource(R.string.nutube_share), onClick = { onDismiss(); context.shareLink("https://youtu.be/${info.videoId}", info.title) })
         }
     }
 }

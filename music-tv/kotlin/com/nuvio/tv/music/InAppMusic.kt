@@ -17,6 +17,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import com.nuvio.tv.core.tvlink.OnTvParty
+import com.nuvio.tv.core.tvlink.PartyChange
+import com.nuvio.tv.core.tvlink.PartyRequest
 import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import kotlinx.coroutines.withContext
 
@@ -29,6 +32,8 @@ import kotlinx.coroutines.withContext
 internal object InAppMusic {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val opening = Mutex()
+    /** The link to a phone carries a limited amount: the rest follow as these are answered. */
+    private const val MOST_REQUESTS = 20
 
     private val player: MusicPlayerStore? get() = MusicRuntime.current?.musicPlayer
 
@@ -88,10 +93,35 @@ internal object InAppMusic {
     /** The song [id] at [at] in what comes next: plays it now, or with [remove] takes it off. */
     fun pick(id: String, at: Int, remove: Boolean) {
         val player = player ?: return
-        if (remove) { player.removeUpcoming(id); return }
+        if (remove) { if (player.removeUpcoming(id)) MusicRuntime.current?.musicPartyManager?.forgetAddition(id); return }
         val now = player.state.value
         val index = (now.index + 1 + at).takeIf { now.queue.getOrNull(it)?.videoId == id } ?: now.queue.indexOfFirst { it.videoId == id }
         if (index >= 0) player.jumpTo(index)
+    }
+
+    /** The party guests add songs to, for a phone linked to this TV. */
+    fun party(): OnTvParty = MusicRuntime.current?.musicPartyManager?.state?.value?.let { party ->
+        OnTvParty(
+            party.running, party.url, party.locked, party.requireApproval,
+            party.pending.take(MOST_REQUESTS).map { PartyRequest(it.id, it.song.title, it.song.artist, it.guestName, it.song.thumbnailUrl) }, party.error
+        )
+    } ?: OnTvParty()
+
+    /** The guest who added the song [id], while a party is on. */
+    fun addedBy(id: String): String? = MusicRuntime.current?.musicPartyManager?.addedBy(id)
+
+    suspend fun startParty(context: Context) = open(context).musicPartyManager.start(context)
+
+    fun changeParty(change: PartyChange, id: String) {
+        val party = MusicRuntime.current?.musicPartyManager ?: return
+        when (change) {
+            PartyChange.START -> Unit // [startParty]
+            PartyChange.END -> party.stop()
+            PartyChange.LOCK, PartyChange.UNLOCK -> party.setLocked(change == PartyChange.LOCK)
+            PartyChange.ASK_FIRST, PartyChange.ASK_NOT -> party.setRequireApproval(change == PartyChange.ASK_FIRST)
+            PartyChange.ACCEPT -> party.approvePending(id)
+            PartyChange.DECLINE -> party.rejectPending(id)
+        }
     }
 
     fun toggle() { player?.toggle() }

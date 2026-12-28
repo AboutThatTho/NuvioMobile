@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"KÊNH"</string>
     <string name="nutube_comments">"Bình luận"</string>
     <string name="nutube_up_next">"Tập tiếp theo"</string>
-    <string name="nutube_chapters">"Chương"</string>
     <string name="nutube_top">"Phía trên"</string>
     <string name="nutube_size">"Dung lượng"</string>
     <string name="nutube_pos_top_left">"Trên cùng bên trái"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"Bỏ thích"</string>
     <string name="nutube_label_dislike">"Không thích"</string>
     <string name="nutube_label_undislike">"Bỏ không thích"</string>
-    <string name="nutube_label_related">"Chương và nội dung liên quan"</string>
     <string name="nutube_label_chat_show">"Hiện trò chuyện trực tiếp"</string>
     <string name="nutube_label_chat_hide">"Ẩn trò chuyện trực tiếp"</string>
     <string name="nutube_label_channel_hide">"Ẩn kênh này"</string>
@@ -213,11 +211,9 @@
     <string name="nutube_phone_code_hint">"Truy cập %1$s trên điện thoại hoặc máy tính và nhập mã này:"</string>
     <string name="nutube_phone_code_copied">Đã sao chép mã. Dán mã vào trang của %1$s rồi chấp thuận. Bạn sẽ quay lại đây khi hoàn tất.</string>
     <string name="nutube_delete_video_confirm">"Xóa \"%1$s\" khỏi tài khoản YouTube của bạn? Không thể hoàn tác."</string>
-    <string name="nutube_chapters_recommendations">"Các phần và video khác"</string>
     <string name="nutube_save_to_playlist">"Lưu vào danh sách phát"</string>
     <string name="nutube_related_videos">"Video liên quan"</string>
     <string name="nutube_replies">"Câu trả lời"</string>
-    <string name="nutube_no_chapters">"Không có phần hay video nào khác."</string>
     <string name="nutube_chapters_label">"CÁC PHẦN"</string>
     <string name="nutube_liked">"Đã thích   ✓"</string>
     <string name="nutube_disliked">"Đã không thích   ✓"</string>

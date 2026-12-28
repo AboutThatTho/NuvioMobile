@@ -23,7 +23,6 @@
     <string name="nutube_channel_tag">"KANAL"</string>
     <string name="nutube_comments">"Komentarji"</string>
     <string name="nutube_up_next">"Naprej"</string>
-    <string name="nutube_chapters">"Poglavja"</string>
     <string name="nutube_size">"Velikost"</string>
     <string name="nutube_pos_top_left">"Zgoraj levo"</string>
     <string name="nutube_pos_top_right">"Zgoraj desno"</string>
@@ -128,7 +127,6 @@
     <string name="nutube_label_unlike">"Odstrani všeček"</string>
     <string name="nutube_label_dislike">"Ni mi všeč"</string>
     <string name="nutube_label_undislike">"Odstrani »Ni mi všeč«"</string>
-    <string name="nutube_label_related">"Poglavja in sorodno"</string>
     <string name="nutube_label_chat_show">"Prikaži klepet v živo"</string>
     <string name="nutube_label_chat_hide">"Skrij klepet v živo"</string>
     <string name="nutube_label_channel_hide">"Skrij ta kanal"</string>
@@ -223,10 +221,8 @@
     <string name="nutube_phone_code_hint">"V telefonu ali računalniku obiščite %1$s in vnesite to kodo:"</string>
     <string name="nutube_phone_code_copied">Koda je kopirana. Prilepite jo na strani %1$s in potrdite. Ko bo končano, se vrnete sem.</string>
     <string name="nutube_delete_video_confirm">"Izbrišem \"%1$s\" iz računa YouTube? Tega ni mogoče razveljaviti."</string>
-    <string name="nutube_chapters_recommendations">"Poglavja in več videov"</string>
     <string name="nutube_related_videos">"Sorodni videi"</string>
     <string name="nutube_replies">"Odgovori"</string>
-    <string name="nutube_no_chapters">"Tu ni poglavij ali drugih videov."</string>
     <string name="nutube_chapters_label">"POGLAVJA"</string>
     <string name="nutube_liked">"Všečkano   ✓"</string>
     <string name="nutube_disliked">"Ni všeč   ✓"</string>

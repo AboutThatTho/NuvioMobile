@@ -13,8 +13,8 @@
     <string name="rating_failed">"Hodnocení na %1$s se nepodařilo změnit"</string>
     <string name="tracking_ratings_subtitle">"Kam se hodnocení ukládají a odkud se zobrazují"</string>
     <string name="tracking_ratings_dialog_subtitle">"Tituly hodnoťte na stránce detailů. Hodnocení se ukládají do vybrané služby a zobrazují se z ní."</string>
-    <string name="tracking_ratings_off_description">"Skrýt tlačítko hodnocení."</string>
     <string name="tracking_ratings_simkl_description">"Hodnoťte filmy a seriály. Ohodnocením titulu, který není ve vašich seznamech Simkl, se do nich přidá."</string>
     <string name="tracking_ratings_mdblist_description">"Hodnoťte filmy, seriály a epizody."</string>
     <string name="tracking_ratings_trakt_description">"Hodnoťte filmy, seriály a epizody."</string>
+    <string name="tracking_ratings_off_kept">Ukládat hodnocení v Nuviu.</string>
 </resources>

@@ -57,7 +57,7 @@ Music has its own page in the side menu, with top tabs, an Up Next list and plai
 
 - **Ad-free** listening.
 - **YouTube Music:** sign in for your playlists, liked songs and a personalised home. Likes sync across your devices.
-- **Spotify:** sign in and your playlists and Liked Songs come into Music by themselves. Songs you like or unlike in either app change in the other too. No Premium needed: songs play from YouTube Music.
+- **Spotify:** sign in and your playlists and Liked Songs come into Music by themselves. Songs you like or unlike in either app change in the other too. No Premium needed: songs play from YouTube Music. With Setup Sync on, signing in on one device is enough for all of them.
 - **Navidrome and WebDAV:** connect your own music server and stream your collection.
 - **Local music:** play from the TV, a USB drive or a network share.
 - **Downloads and offline playback.**

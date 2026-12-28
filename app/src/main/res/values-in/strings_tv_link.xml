@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Putar di TV</string>
     <string name="tv_link_choose_allow">Pilih Izinkan di TV. Angka ini juga muncul di sana.</string>
     <string name="tv_link_playing_on">Diputar di %1$s</string>
+    <string name="tv_link_connect_to">Hubungkan ke %1$s</string>
     <string name="tv_link_connected_to">Terhubung ke %1$s</string>
     <string name="tv_link_denied">%1$s tidak mengizinkan ponsel ini.</string>
     <string name="tv_link_not_open">Buka Nuvio Launcher di %1$s, lalu coba lagi.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Tambah Lagu</string>
     <string name="tv_link_watch_on_phone">Tonton di Ponsel</string>
     <string name="tv_link_open_on_phone">Buka Nuvio di ponselmu, lalu coba lagi.</string>
+    <string name="tv_link_party_open">Izinkan Tamu Menambahkan Lagu</string>
+    <string name="tv_link_party_ask">Setujui Lagu Terlebih Dahulu</string>
 </resources>

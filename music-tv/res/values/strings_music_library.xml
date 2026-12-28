@@ -36,6 +36,4 @@
     <string name="music_lib_downloading_n">Downloading %d songs</string>
     <string name="music_lib_none_found">No songs found</string>
     <string name="music_lib_liked_where_device">YouTube Music + this device</string>
-    <string name="music_lib_this_device">This Device</string>
-    <string name="music_lib_badge_device">Device</string>
 </resources>

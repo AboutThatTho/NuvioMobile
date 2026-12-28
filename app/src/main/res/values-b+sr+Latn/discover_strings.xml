@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Tvoji sačuvani miksovi i praznični miks u sezoni</string>
     <string name="discover_ratings_enabled">Ocenjivanje naslova</string>
     <string name="discover_ratings_enabled_sub">Prikazuje dugme Oceni, palčeve u meniju dugog pritiska i pitanje posle filma</string>
-    <string name="discover_ratings_off_note">Skriva dugme Oceni s palčevima, palčeve u meniju i pitanje posle filma. Vaše ocene se i dalje računaju.</string>
+    <string name="discover_ratings_off_note">Skriva palčeve u meniju, pitanje posle filma i, osim ako neki servis čuva vaše ocene, dugme Oceni. Vaše ocene se i dalje računaju.</string>
     <string name="discover_ask_enabled">Pitanje kako je bilo posle filma</string>
     <string name="discover_ask_enabled_sub">Nije za mene, sviđa mi se ili obožavam pri izlasku iz plejera</string>
     <string name="discover_send_ratings">Šalji moje ocene uslugama praćenja</string>
-    <string name="discover_send_ratings_sub">Nije za mene, Sviđa mi se i Obožavam šalju se na Trakt, Simkl i MDBList kao 3, 7 i 10 od 10. Vaša ocena data direktno na usluzi praćenja nikad se ne menja. Simkl dobija samo odgledane naslove.</string>
+    <string name="discover_send_ratings_sub">Nije za mene, Sviđa mi se i Obožavam šalju se na Trakt, Simkl i MDBList kao 3, 7 i 10 od 10. Vaša ocena data direktno na usluzi praćenja nikad se ne menja. Simkl dobija samo odgledane naslove. Ocena koju date zvezdicama šalje se takva kakva je.</string>
     <string name="discover_send_ratings_none">Na ovom profilu nije prijavljena nijedna usluga praćenja, pa se još ništa ne šalje.</string>
     <string name="discover_use_ratings">Koristi moje ocene sa usluga praćenja</string>
-    <string name="discover_use_ratings_sub">Ocene sa vaših usluga praćenja ovde postaju palčevi: 9 ili 10 je Obožavam, 6 do 8 Sviđa mi se, 1 do 4 Nije za mene. Palac koji pritisnete u aplikaciji Nuvio uvek ima prednost.</string>
+    <string name="discover_use_ratings_sub">Ocene sa vaših usluga praćenja ovde postaju palčevi: 8 do 10 je Obožavam, 4 do 7 Sviđa mi se, 1 do 3 Nije za mene. Palac koji pritisnete u aplikaciji Nuvio uvek ima prednost.</string>
     <string name="discover_thumb_from">Izvor: %1$s</string>
     <string name="discover_your_thumbs">Vaši palčevi</string>
     <plurals name="discover_your_thumbs_sub">

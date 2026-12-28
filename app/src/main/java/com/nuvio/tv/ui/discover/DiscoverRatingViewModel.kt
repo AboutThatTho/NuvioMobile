@@ -10,6 +10,7 @@ import com.nuvio.tv.domain.model.DiscoverSettings
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.discoverShouldAsk
 import dagger.hilt.android.lifecycle.HiltViewModel
+import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingProviderRegistry
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -65,8 +66,8 @@ class DiscoverRatingViewModel @Inject constructor(
         return if (saved.id == title.id && saved.apiType == title.type) title else title.copy(id = saved.id, type = saved.apiType)
     }
 
-    fun setRatingMerging(saved: DiscoverTitle, aliases: Set<String>, rating: DiscoverRating?) {
-        viewModelScope.launch { store.setRating(saved, rating, aliases = aliases) }
+    fun setRatingMerging(saved: DiscoverTitle, aliases: Set<String>, rating: DiscoverRating?, scoredOn: TrackingProviderId? = null, score: Int? = null) {
+        viewModelScope.launch { store.setRating(saved, rating, aliases = aliases, scoredOn = scoredOn?.storageId, score = score) }
     }
 
     fun updateSettings(transform: (DiscoverSettings) -> DiscoverSettings) {

@@ -48,6 +48,10 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("type") data class Type(val words: String) : PhoneSays
     /** Searches for [words] on the TV, in [TvSearch.area]. */
     @Serializable @SerialName("search") data class Search(val words: String, val area: Area = Area.MAIN) : PhoneSays
+    /** Opens this page of the menu on the TV, unless something fills its screen. */
+    @Serializable @SerialName("page") data class Page(val route: String) : PhoneSays
+    /** Something about the party in Music. [id]: the song asked for, of [OnTvParty.requests]. */
+    @Serializable @SerialName("party") data class Party(val change: PartyChange, val id: String = "") : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -73,6 +77,9 @@ internal enum class TvKey { UP, DOWN, LEFT, RIGHT, SELECT, BACK, HOME }
 internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
 
 @Serializable
+internal enum class PartyChange { START, END, LOCK, UNLOCK, ASK_FIRST, ASK_NOT, ACCEPT, DECLINE }
+
+@Serializable
 internal enum class QueuePlace { NEXT, LAST, OUT }
 
 /** A nuTube video that plays after this one. [queued]: from the queue, not the playlist that is on. */
@@ -82,10 +89,10 @@ internal data class WaitingVideo(
     val id: String, val title: String, val channel: String? = null, val facts: String? = null, val length: String? = null, val channelId: String? = null, val queued: Boolean = true,
 )
 
-/** A song that plays after this one. */
+/** A song that plays after this one. [by]: the guest of the party who added it. */
 @Serializable
 @Immutable
-internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null)
+internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null, val by: String? = null)
 
 /** What the phone asks the TV to play. The TV finds its own source for it. */
 @Serializable
@@ -116,8 +123,8 @@ internal data class PlayOnTvRequest(
     /** The video was playing on the other screen, up to here; -1 for one that starts anew. */
     val movedAtMs: Long = -1L,
 ) {
-    /** [SEARCH]: for [name], in the area [type]. */
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, SEARCH }
+    /** [SEARCH]: for [name], in the area [type]. [PAGE]: the menu's page [id]. */
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, SEARCH, PAGE }
 }
 
 /** A video the TV hands to the phone with the key [to]. [number]: a new one each time. */
@@ -155,6 +162,17 @@ internal data class OnTvGame(val event: String, val delayMs: Long = 0L)
 @Immutable
 internal data class TvSearch(val area: Area = Area.MAIN, val recent: List<String> = emptyList())
 
+/** The party in the TV's Music: guests on the Wi-Fi open [url] and add songs to the queue. [asksFirst]: they wait in [requests] for a yes. */
+@Serializable
+@Immutable
+internal data class OnTvParty(
+    val running: Boolean = false, val url: String? = null, val locked: Boolean = false, val asksFirst: Boolean = false, val requests: List<PartyRequest> = emptyList(), val error: String? = null,
+)
+
+@Serializable
+@Immutable
+internal data class PartyRequest(val id: String, val title: String, val artist: String, val guest: String = "", val picture: String? = null)
+
 /** What the TV is doing, for the phone's bar and remote. */
 @Serializable
 internal data class TvState(
@@ -186,6 +204,8 @@ internal data class TvState(
     val given: GivenVideo? = null,
     /** Null from a TV that can't be searched from a phone. */
     val search: TvSearch? = null,
+    /** Null from a TV whose party can't be run from a phone. */
+    val party: OnTvParty? = null,
 ) {
     @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
 }

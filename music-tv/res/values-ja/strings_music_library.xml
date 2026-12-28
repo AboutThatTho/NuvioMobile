@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"トップアーティスト"</string>
     <string name="music_stat_top_song">"トップソング"</string>
     <string name="music_lib_liked_where_device">YouTube Music + このデバイス</string>
-    <string name="music_lib_this_device">このデバイス</string>
-    <string name="music_lib_badge_device">デバイス</string>
 </resources>

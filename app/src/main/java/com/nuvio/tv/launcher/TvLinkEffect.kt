@@ -22,9 +22,11 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.core.tvlink.MovedVideo
+import com.nuvio.tv.core.tvlink.PARTY
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
+import com.nuvio.tv.music.MusicLaunch
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.playQueued
@@ -72,6 +74,10 @@ internal suspend fun openAsked(context: android.content.Context, nav: NavHostCon
             // The search page that is open keeps what it was opened for.
             if (area == AreaLink.Area.MAIN && nav.currentDestination?.route == Screen.Search.route) LiveTvSearchBridge.pending.value = what.name
             else AreaLinks.open(context, nav, AreaLink.Search(area, what.name))
+        }
+        PlayOnTvRequest.Kind.PAGE -> {
+            AreaLinks.openPage(nav, what.id)
+            if (what.type == PARTY && nav.currentDestination?.route == Screen.Music.route) MusicLaunch.party.value = true
         }
         PlayOnTvRequest.Kind.NUTUBE -> AreaLinks.open(context, nav, AreaLink.NuTubeVideo(what.id))
         PlayOnTvRequest.Kind.TITLE -> {

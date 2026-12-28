@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">テレビで再生</string>
     <string name="tv_link_choose_allow">テレビで「許可」を選んでください。テレビにも同じ番号が出ています。</string>
     <string name="tv_link_playing_on">%1$s で再生中</string>
+    <string name="tv_link_connect_to">%1$s に接続</string>
     <string name="tv_link_connected_to">%1$s に接続中</string>
     <string name="tv_link_denied">%1$s はこのスマホを許可しませんでした。</string>
     <string name="tv_link_not_open">%1$s で Nuvio Launcher を開いてから、もう一度お試しください。</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">曲を追加</string>
     <string name="tv_link_watch_on_phone">スマホで見る</string>
     <string name="tv_link_open_on_phone">スマホで Nuvio を開いて、もう一度お試しください。</string>
+    <string name="tv_link_party_open">ゲストによる曲の追加を許可</string>
+    <string name="tv_link_party_ask">追加前に曲を承認</string>
 </resources>

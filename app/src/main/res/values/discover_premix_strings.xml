@@ -3,9 +3,8 @@
     <string name="discover_premix_word">Channels</string>
     <string name="discover_premix_kind">Premade Channel</string>
     <string name="discover_premix_own">Create Your Own Channel</string>
-    <string name="discover_premix_save">Save to My Channels</string>
     <string name="discover_premix_saved">Saved</string>
-    <string name="discover_premix_adjust">Adjust</string>
+    <string name="discover_premix_adjust">Adjust Channel</string>
     <string name="discover_premix_and_more">%1$s and more</string>
     <string name="discover_premix_desc_occasion">Episodes of %1$s and more, in a random order.</string>
     <string name="discover_premix_meta_weekly">Fresh every Monday</string>

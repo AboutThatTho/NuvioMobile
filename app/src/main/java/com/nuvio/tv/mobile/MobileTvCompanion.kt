@@ -67,6 +67,7 @@ internal fun TvState.about(): AboutTv? = when {
     song.isNotEmpty() -> AboutTv.MUSIC
     game != null -> AboutTv.GAME
     film != null -> AboutTv.FILM
+    party?.running == true && kind != TvState.Kind.VIDEO && kind != TvState.Kind.LIVE -> AboutTv.MUSIC // Waiting for its first song
     else -> null
 }
 

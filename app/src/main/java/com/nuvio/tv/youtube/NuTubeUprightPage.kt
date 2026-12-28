@@ -250,7 +250,7 @@ private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifi
                 if (info.disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
                 stringResource(if (info.disliked) R.string.nutube_label_undislike else R.string.nutube_label_dislike), actions.onDislike, on = info.disliked,
             )
-            IconAction(Icons.Outlined.Share, stringResource(R.string.nutube_share), { shareVideo(context, info) })
+            IconAction(Icons.Outlined.Share, stringResource(R.string.nutube_share), { context.shareLink("https://youtu.be/${info.videoId}", info.title) })
             IconAction(Icons.Default.MoreHoriz, stringResource(R.string.mobile_more), { more = true })
         }
     }
@@ -260,11 +260,10 @@ private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifi
     }
 }
 
-/** The phone's own share sheet, with the video's address. */
-internal fun shareVideo(context: Context, info: YtVideoInfo) {
-    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, info.title).putExtra(Intent.EXTRA_TEXT, "https://youtu.be/${info.videoId}")
-    runCatching { context.startActivity(Intent.createChooser(send, null)) }
+/** The phone's own share sheet, with the address [url]. */
+internal fun Context.shareLink(url: String, title: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, title).putExtra(Intent.EXTRA_TEXT, url)
+    runCatching { startActivity(Intent.createChooser(send, null)) }
 }
 
 @Composable

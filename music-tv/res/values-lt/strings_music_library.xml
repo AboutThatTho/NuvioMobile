@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Klausomiausias atlikėjas"</string>
     <string name="music_stat_top_song">"Klausomiausia daina"</string>
     <string name="music_lib_liked_where_device">YouTube Music + šis įrenginys</string>
-    <string name="music_lib_this_device">Šis įrenginys</string>
-    <string name="music_lib_badge_device">Įrenginys</string>
 </resources>

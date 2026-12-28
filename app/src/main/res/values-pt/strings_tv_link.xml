@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Reproduzir na TV</string>
     <string name="tv_link_choose_allow">Escolha Permitir na TV. Também mostra este número.</string>
     <string name="tv_link_playing_on">A reproduzir em %1$s</string>
+    <string name="tv_link_connect_to">Ligar a %1$s</string>
     <string name="tv_link_connected_to">Ligado a %1$s</string>
     <string name="tv_link_denied">%1$s não permitiu este telemóvel.</string>
     <string name="tv_link_not_open">Abra o Nuvio Launcher em %1$s e tente novamente.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Adicionar músicas</string>
     <string name="tv_link_watch_on_phone">Ver no telemóvel</string>
     <string name="tv_link_open_on_phone">Abra o Nuvio no telemóvel e tente novamente.</string>
+    <string name="tv_link_party_open">Permitir que os convidados adicionem músicas</string>
+    <string name="tv_link_party_ask">Aprovar músicas primeiro</string>
 </resources>

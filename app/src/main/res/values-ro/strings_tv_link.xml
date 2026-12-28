@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Redă pe TV</string>
     <string name="tv_link_choose_allow">Alege Permite pe TV. Arată și el acest număr.</string>
     <string name="tv_link_playing_on">Se redă pe %1$s</string>
+    <string name="tv_link_connect_to">Conectează-te la %1$s</string>
     <string name="tv_link_connected_to">Conectat la %1$s</string>
     <string name="tv_link_denied">%1$s nu a permis acest telefon.</string>
     <string name="tv_link_not_open">Deschide Nuvio Launcher pe %1$s, apoi încearcă din nou.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Adaugă melodii</string>
     <string name="tv_link_watch_on_phone">Vizionează pe telefon</string>
     <string name="tv_link_open_on_phone">Deschide Nuvio pe telefon, apoi încearcă din nou.</string>
+    <string name="tv_link_party_open">Permite invitaților să adauge melodii</string>
+    <string name="tv_link_party_ask">Aprobă întâi melodiile</string>
 </resources>

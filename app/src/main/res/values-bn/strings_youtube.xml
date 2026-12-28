@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"চ্যানেল"</string>
     <string name="nutube_comments">"মন্তব্য"</string>
     <string name="nutube_up_next">"পরবর্তী পর্ব"</string>
-    <string name="nutube_chapters">"চ্যাপ্টার"</string>
     <string name="nutube_top">"শীর্ষ"</string>
     <string name="nutube_size">"সাইজ"</string>
     <string name="nutube_background">"ব্যাকগ্রাউন্ড"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"লাইক সরান"</string>
     <string name="nutube_label_dislike">"অপছন্দ"</string>
     <string name="nutube_label_undislike">"অপছন্দ সরান"</string>
-    <string name="nutube_label_related">"অধ্যায় ও সম্পর্কিত"</string>
     <string name="nutube_label_chat_show">"লাইভ চ্যাট দেখান"</string>
     <string name="nutube_label_chat_hide">"লাইভ চ্যাট লুকান"</string>
     <string name="nutube_label_channel_hide">"এই চ্যানেল লুকান"</string>
@@ -213,11 +211,9 @@
     <string name="nutube_phone_code_hint">"ফোন বা কম্পিউটারে %1$s-এ গিয়ে এই কোড লিখুন:"</string>
     <string name="nutube_phone_code_copied">কোডটি কপি হয়েছে। %1$s-এর পেজে পেস্ট করে অনুমোদন দিন। শেষ হলে আপনি এখানে ফিরে আসবেন।</string>
     <string name="nutube_delete_video_confirm">"আপনার YouTube অ্যাকাউন্ট থেকে \"%1$s\" মুছবেন? এটি ফিরিয়ে নেওয়া যাবে না।"</string>
-    <string name="nutube_chapters_recommendations">"চ্যাপ্টার ও আরও ভিডিও"</string>
     <string name="nutube_save_to_playlist">"প্লেলিস্টে সেভ"</string>
     <string name="nutube_related_videos">"সম্পর্কিত ভিডিও"</string>
     <string name="nutube_replies">"উত্তর"</string>
-    <string name="nutube_no_chapters">"এখানে কোনো চ্যাপ্টার বা অন্য ভিডিও নেই।"</string>
     <string name="nutube_chapters_label">"চ্যাপ্টার"</string>
     <string name="nutube_liked">"লাইক করা   ✓"</string>
     <string name="nutube_disliked">"ডিসলাইক করা   ✓"</string>

@@ -6,8 +6,10 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- The phone connects to your TV from one bar at the bottom of every page, in place of the TV buttons on Home and title pages. Connect while you're in nuTube, Music, Live TV or another section and the TV opens it too, unless a video is playing there.
 - Your phone follows the TV: while a nuTube video plays there, the remote opens on a page with its comments (live chat for a live video), chapters, what comes next, and like, dislike and subscribe. The remote is one tap away.
 - While Music plays on the TV, the phone shows the song and its queue: play or remove a song, or tap Add Songs and pick more while the TV plays on.
+- Run a Music party from your phone: while it is connected to the TV, open Party, press Start Party and let friends scan the code or send them the link. You choose who can add songs, approve requests and see who added what. The party plays on the TV, so the separate Party page on phones is gone.
 - The phone's remote has a seek bar: drag it to any point in the video or song on the TV.
 - Music: a song's menu has Play Next and Add to Queue while another song plays.
 - With your phone connected to the TV, adding a nuTube video or a song to the queue on the phone adds it to the TV's queue.
@@ -16,10 +18,13 @@ Everything since 1.3.0-beta.3.
 - Search the TV from your phone: the remote has a search box, so you type on the phone's keyboard, with the TV's recent searches one tap away. It searches what the TV has open: movies and shows, Live TV, nuTube or Music.
 - While a channel shows a game, the phone's remote opens on its score, events, stats, line-ups, top players and table. It follows the TV's Score Delay, and shows nothing with Hide Scores on.
 - While a movie or episode plays on the TV, the phone's remote opens on its cast, chapters, subtitles and audio. Tap an actor for their page on the phone, a chapter to go there, or a language to switch to it, with no menu over the picture.
+- Music: a song from Spotify no longer plays a different one under its name and cover. Only the right song plays, and wrong ones remembered from before are looked up again.
 - Settings › VPN: every setting, choice, button and pop-up title is in Title Case.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
 - Setup Sync: the recovery code is gone. Start Over moved from the pop-up to Settings, where it shows while a device is waiting.
+- Setup Sync: Music's Liked Songs and the playlists you make in Nuvio are now the same on all your devices, for each profile. Songs from your own files and servers stay on the device that has them.
+- Setup Sync: sign in to Spotify on one device and your other devices are signed in too, so your Spotify playlists show on all of them. Disconnect signs all of them out.
 - nuTube on a phone: Stream Info fits an upright screen. It starts right under the video, and nothing is squeezed or cut off.
 - nuTube on a phone: the related videos under a video look like the ones on Home, with a large picture, the channel's picture and titles of two lines at most.
 - nuTube: a live video on a phone no longer shows a time and a bar that jump back and forth. Pause it or go back, and Go Live brings you back to now; streams that keep more than a minute also show a seek bar then.
@@ -116,8 +121,26 @@ Everything since 1.3.0-beta.3.
 - Live TV's player says "12 min left", as the guide does.
 - Arabic and Hebrew: times read 7:00 PM, not PM 7:00.
 - Home in Grid View: the heading at the top is the row's whole name.
-- Music on a phone says "this device", not "this TV".
 - German: about 640 texts that were still in English. nuTube's Audio Preference is in every language.
+- Music: lyrics pause for instrumental breaks. A line finishes lighting up at about the song's own pace, then the next line waits until it is sung, instead of one short line filling in through minutes of music.
+- Liked Songs and playlists on an upright phone: the songs start further left, without numbers, so more of their names fits.
+- Liked Songs and History on an upright phone: where songs are from is now one Sources button, and the sort shows only in its menu, with a check mark.
+- Music on a phone: "This TV" now says "This Device", and songs no longer carry a TV tag.
+- Music: the glow behind a cover is no longer cut off at the top.
+- Music: the heart is filled in for every song in Liked Songs, also the ones you liked in YouTube Music. Pressing it takes such a song out of Liked Songs.
+- Material theme: soft pastel colours in place of grey, after Android's own Material design. The pages, cards, menus and side menu all take on the colour picked in Settings; with white picked they are violet.
+- nuTube on a TV: a video's description comes up from the bottom, over a dark fade that runs into the video. Up and Down read through it, and OK on a line with a time jumps there.
+- nuTube on a TV: the Chapters and Related button is gone. Related videos are under the player's buttons, and chapters are gaps in the seek bar with the chapter's name above it; the Chapters button beside Pause lists them.
+- nuTube on a TV: the page of related videos has three in every row from the first on, without a gap.
+- nuTube Shorts: More shows its related videos again. It opened off the screen.
+- On a phone, a long menu that opens upwards, such as Discover's Choose a Country, stays below the clock and camera, and its rows no longer slide up against its title.
+- Discover on a phone: Rate opens a small menu with all three choices whole, and no longer pushes Add to Channel off the screen.
+- Discover on a phone: the line on the Your Stats button in Your Taste is shown whole.
+- Movie and show pages: one Rate button, the stars, instead of a star and a thumb. The score goes to Trakt, Simkl or MDBList if you keep your ratings there, and otherwise stays in Nuvio. Ratings you already gave stay.
+- Discover learns from your stars: 8 to 10 is love, 4 to 7 is like and 1 to 3 is not for me. The thumbs are still in Discover and in the menus.
+- Movie and show pages on a TV: the highlighted icon shows its name under it, as in the nuTube player.
+- Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
+- Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.
 
 ## 1.3.0-beta.3
 

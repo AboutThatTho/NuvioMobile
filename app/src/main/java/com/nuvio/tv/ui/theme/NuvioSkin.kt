@@ -354,25 +354,25 @@ private val GLASS = run {
 }
 
 /**
- * Material 3 Expressive, after m3-home (docs/THEMES.md): every colour is a tone of the accent's hue. Solid, with no
- * edges; the highlight is a filled shape in the light tone. The tones are M3Style.seed's, dark, from m3-home
- * (https://github.com/saranshma/m3-home, MIT, assets/licenses/m3_home_NOTICE.md).
+ * Material 3 Expressive as Android draws it (docs/THEMES.md): soft pastels on surfaces tinted with the accent's hue, never
+ * plain grey. Solid, with no edges; the highlight is a filled shape in the light pastel. The side menu is a pill of
+ * the same pastel, darker, with a lighter spot on the page you are on. Tones and chroma follow Google's 2025 colour spec, dark, Expressive.
  */
 private val MATERIAL = run {
-    val primary = SkinTone.Hue(.90f, .82f)
-    val onPrimary = SkinTone.Hue(.60f, .20f)
-    val primaryContainer = SkinTone.Hue(.42f, .32f)
-    val surface = SkinTone.Hue(.14f, .06f)
-    val surfaceContainer = SkinTone.Hue(.12f, .105f)
-    val surfaceHigh = SkinTone.Hue(.10f, .15f)
-    val surfaceHighest = SkinTone.Hue(.09f, .20f)
-    val onSurfaceVariant = SkinTone.Hue(.10f, .78f)
-    val outline = SkinTone.Hue(.06f, .58f)
+    val primary = SkinTone.Pastel(30f, 82f)
+    val onPrimary = SkinTone.Pastel(36f, 20f)
+    val primaryContainer = SkinTone.Pastel(31f, 37f)
+    val surface = SkinTone.Pastel(12f, 6f)
+    val surfaceContainer = SkinTone.Pastel(18f, 13f)
+    val surfaceHigh = SkinTone.Pastel(22f, 19f)
+    val surfaceHighest = SkinTone.Pastel(24f, 25f)
+    val onSurfaceVariant = SkinTone.Pastel(16f, 82f)
+    val outline = SkinTone.Pastel(18f, 66f)
     val line = SkinTone.Clear(outline, 0.35f)
     SkinSpec(
         palette = SkinPaletteSpec(
             accent = primary,
-            accent2 = SkinTone.Hue(.90f, .80f, turn = 60f),
+            accent2 = SkinTone.Pastel(30f, 82f, turn = 60f),
             onAccent = onPrimary,
             ring = primary,
             highlight = primaryContainer,
@@ -388,13 +388,14 @@ private val MATERIAL = run {
         textTertiary = outline,
         inset = surfaceHigh,
         softRows = true,
-        panel = SkinPanelSpec(fill = SkinPaint(surfaceContainer)),
+        // The side menu is Material's vibrant toolbar: a pill in the accent's own container colour.
+        panel = SkinPanelSpec(fill = SkinPaint(surfaceContainer), fillResting = SkinPaint(SkinTone.Pastel(30f, 32f))),
         drawerScrim = 0.6f,
         drawerCorner = 28.dp,
         navFocus = SkinNavSpec(fill = primary, content = onPrimary),
-        navSelected = SkinNavSpec(fill = SkinTone.Hue(.18f, .28f), content = SkinTone.Hue(.55f, .92f)),
+        navSelected = SkinNavSpec(fill = SkinTone.Pastel(36f, 47f), content = SkinTone.Pastel(6f, 98f)),
         sideMenuPill = true,
-        navIcon = onSurfaceVariant,
+        navIcon = SkinTone.Pastel(26f, 88f),
         overlayButton = SkinTone.Clear(surfaceContainer, 0.92f),
         controlFocusRing = primary,
         pages = SkinPagesSpec(card = surfaceHigh, raised = surfaceHighest, focus = primaryContainer, line = line, track = SkinTone.Clear(outline, 0.45f)),

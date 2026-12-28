@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Najslušaniji izvođač"</string>
     <string name="music_stat_top_song">"Najslušanija pesma"</string>
     <string name="music_lib_liked_where_device">YouTube Music + ovaj uređaj</string>
-    <string name="music_lib_this_device">Ovaj uređaj</string>
-    <string name="music_lib_badge_device">Uređaj</string>
 </resources>

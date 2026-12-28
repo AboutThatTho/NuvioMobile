@@ -25,7 +25,6 @@
     <string name="nutube_channel_tag">"CANAL"</string>
     <string name="nutube_comments">"Comentarii"</string>
     <string name="nutube_up_next">"Urmează"</string>
-    <string name="nutube_chapters">"Capitole"</string>
     <string name="nutube_top">"Sus"</string>
     <string name="nutube_size">"Dimensiune"</string>
     <string name="nutube_background">"Fundal"</string>
@@ -131,7 +130,6 @@
     <string name="nutube_label_unlike">"Elimină aprecierea"</string>
     <string name="nutube_label_dislike">"Nu-mi place"</string>
     <string name="nutube_label_undislike">"Elimină Nu-mi place"</string>
-    <string name="nutube_label_related">"Capitole și similare"</string>
     <string name="nutube_label_chat_show">"Arată chatul live"</string>
     <string name="nutube_label_chat_hide">"Ascunde chatul live"</string>
     <string name="nutube_label_channel_hide">"Ascunde acest canal"</string>
@@ -213,11 +211,9 @@
     <string name="nutube_phone_code_hint">"Accesează %1$s pe telefon sau computer și scrie acest cod:"</string>
     <string name="nutube_phone_code_copied">Codul este copiat. Lipește-l pe pagina %1$s și aprobă. Revii aici când s-a terminat.</string>
     <string name="nutube_delete_video_confirm">"Ștergi \"%1$s\" din contul tău YouTube? Acțiunea nu poate fi anulată."</string>
-    <string name="nutube_chapters_recommendations">"Capitole și alte videoclipuri"</string>
     <string name="nutube_save_to_playlist">"Salvează într-un playlist"</string>
     <string name="nutube_related_videos">"Videoclipuri similare"</string>
     <string name="nutube_replies">"Răspunsuri"</string>
-    <string name="nutube_no_chapters">"Aici nu există capitole sau alte videoclipuri."</string>
     <string name="nutube_chapters_label">"CAPITOLE"</string>
     <string name="nutube_liked">"Apreciat   ✓"</string>
     <string name="nutube_disliked">"Neapreciat   ✓"</string>

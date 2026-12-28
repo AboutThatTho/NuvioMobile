@@ -60,7 +60,7 @@ import com.nuvio.tv.youtube.stopChat
 import com.nuvio.tv.youtube.toItem
 
 private enum class NuTubePart(val label: Int) {
-    CHAT(R.string.nutube_live_chat), COMMENTS(R.string.nutube_comments), CHAPTERS(R.string.nutube_chapters), NEXT(R.string.playback_section_up_next)
+    CHAT(R.string.nutube_live_chat), COMMENTS(R.string.nutube_comments), CHAPTERS(R.string.player_chapters), NEXT(R.string.playback_section_up_next)
 }
 
 /** The nuTube video on the TV, looked up here with this phone's own nuTube account: its comments first (a live one's chat), its chapters and what comes next. */

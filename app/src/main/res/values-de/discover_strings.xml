@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Deine gespeicherten Mixe und der Feiertagsmix der Saison</string>
     <string name="discover_ratings_enabled">Titel bewerten</string>
     <string name="discover_ratings_enabled_sub">Zeigt die Bewerten-Taste, die Daumen im Menü bei langem Drücken und die Frage nach einem Film</string>
-    <string name="discover_ratings_off_note">Blendet die Daumen-Taste Bewerten, die Daumen im Menü und die Frage nach einem Film aus. Deine Bewertungen zählen weiter.</string>
+    <string name="discover_ratings_off_note">Blendet die Daumen im Menü, die Frage nach einem Film und, falls kein Tracker deine Bewertungen speichert, die Taste Bewerten aus. Deine Bewertungen zählen weiter.</string>
     <string name="discover_ask_enabled">Nach einem Film nachfragen</string>
     <string name="discover_ask_enabled_sub">Nichts für mich, gefällt mir oder liebe ich beim Verlassen des Players</string>
     <string name="discover_send_ratings">Meine Bewertungen an Tracker senden</string>
-    <string name="discover_send_ratings_sub">Nichts für mich, Gefällt mir und Liebe ich gehen als 3, 7 und 10 von 10 an Trakt, Simkl und MDBList. Eine Bewertung, die du selbst auf einem Tracker vergeben hast, wird nie geändert. Simkl erhält nur Titel, die du gesehen hast.</string>
+    <string name="discover_send_ratings_sub">Nichts für mich, Gefällt mir und Liebe ich gehen als 3, 7 und 10 von 10 an Trakt, Simkl und MDBList. Eine Bewertung, die du selbst auf einem Tracker vergeben hast, wird nie geändert. Simkl erhält nur Titel, die du gesehen hast. Eine mit den Sternen vergebene Wertung wird unverändert gesendet.</string>
     <string name="discover_send_ratings_none">In diesem Profil ist kein Tracker angemeldet, daher wird noch nichts gesendet.</string>
     <string name="discover_use_ratings">Meine Tracker-Bewertungen nutzen</string>
-    <string name="discover_use_ratings_sub">Bewertungen von deinen Trackern werden hier zu Daumen: 9 oder 10 ist Liebe ich, 6 bis 8 Gefällt mir, 1 bis 4 Nichts für mich. Ein Daumen, den du in Nuvio drückst, hat immer Vorrang.</string>
+    <string name="discover_use_ratings_sub">Bewertungen von deinen Trackern werden hier zu Daumen: 8 bis 10 ist Liebe ich, 4 bis 7 Gefällt mir, 1 bis 3 Nichts für mich. Ein Daumen, den du in Nuvio drückst, hat immer Vorrang.</string>
     <string name="discover_thumb_from">Von %1$s</string>
     <string name="discover_your_thumbs">Deine Daumen</string>
     <plurals name="discover_your_thumbs_sub">

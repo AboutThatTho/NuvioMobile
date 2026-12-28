@@ -7,6 +7,7 @@
     <string name="tv_link_play_on_tv">Play on TV</string>
     <string name="tv_link_choose_allow">Choose Allow on the TV. It shows this number too.</string>
     <string name="tv_link_playing_on">Playing on %1$s</string>
+    <string name="tv_link_connect_to">Connect to %1$s</string>
     <string name="tv_link_connected_to">Connected to %1$s</string>
     <string name="tv_link_denied">%1$s didn\'t allow this phone.</string>
     <string name="tv_link_not_open">Open Nuvio Launcher on %1$s, then try again.</string>
@@ -24,4 +25,6 @@
     <string name="tv_link_add_songs">Add Songs</string>
     <string name="tv_link_watch_on_phone">Watch on Phone</string>
     <string name="tv_link_open_on_phone">Open Nuvio on your phone, then try again.</string>
+    <string name="tv_link_party_open">Let Guests Add Songs</string>
+    <string name="tv_link_party_ask">Approve Songs First</string>
 </resources>

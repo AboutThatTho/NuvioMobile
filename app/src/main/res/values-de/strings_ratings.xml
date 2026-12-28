@@ -13,8 +13,8 @@
     <string name="rating_failed">"Bewertung bei %1$s konnte nicht geändert werden"</string>
     <string name="tracking_ratings_subtitle">"Wo deine Bewertungen gespeichert und angezeigt werden"</string>
     <string name="tracking_ratings_dialog_subtitle">"Bewerte Titel auf der Detailseite. Gespeichert und angezeigt wird im gewählten Dienst."</string>
-    <string name="tracking_ratings_off_description">"Den Bewerten-Button ausblenden."</string>
     <string name="tracking_ratings_simkl_description">"Filme und Serien bewerten. Ein bewerteter Titel, der nicht in deinen Simkl-Listen ist, wird hinzugefügt."</string>
     <string name="tracking_ratings_mdblist_description">"Filme, Serien und Folgen bewerten."</string>
     <string name="tracking_ratings_trakt_description">"Filme, Serien und Folgen bewerten."</string>
+    <string name="tracking_ratings_off_kept">Deine Bewertungen in Nuvio behalten.</string>
 </resources>

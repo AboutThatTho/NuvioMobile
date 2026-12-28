@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">在電視上播放</string>
     <string name="tv_link_choose_allow">請在電視上選擇「允許」。電視也顯示這個數字。</string>
     <string name="tv_link_playing_on">正在 %1$s 上播放</string>
+    <string name="tv_link_connect_to">連線到 %1$s</string>
     <string name="tv_link_connected_to">已連線到 %1$s</string>
     <string name="tv_link_denied">%1$s 沒有允許這支手機。</string>
     <string name="tv_link_not_open">請在 %1$s 上開啟 Nuvio Launcher，然後再試一次。</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">加入歌曲</string>
     <string name="tv_link_watch_on_phone">在手機上觀看</string>
     <string name="tv_link_open_on_phone">請在手機上開啟 Nuvio，然後再試一次。</string>
+    <string name="tv_link_party_open">允許來賓新增歌曲</string>
+    <string name="tv_link_party_ask">先核准歌曲</string>
 </resources>

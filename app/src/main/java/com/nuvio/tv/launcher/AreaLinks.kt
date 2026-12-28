@@ -10,6 +10,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink
 import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.livetv.home.LiveTvLauncherRows
+import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.music.MusicLaunch
 import com.nuvio.tv.music.MusicLinks
@@ -22,6 +23,19 @@ internal object AreaLinks {
     private val players = setOf(
         Screen.Player.route, Screen.LiveTvPlayer.route, Screen.LiveTvMultiview.route, Screen.SportsMultiview.route
     )
+
+    /** The pages a phone can open on the TV as it connects. Not Home: that says nothing about what is wanted. */
+    private val pages = setOf(
+        Screen.YouTube.route, Screen.Music.route, Screen.LiveTv.route, Screen.Sports.route, Screen.Search.route, Screen.Library.route, Screen.Calendar.route, Screen.Discover.route
+    )
+
+    /** Opens the menu's page [route], unless it is open or a video fills the screen. */
+    fun openPage(nav: NavHostController, route: String) {
+        val now = nav.currentDestination?.route
+        if (route !in pages || now == route || now in players || LiveTvFullscreen.active.value) return
+        if (route == Screen.Search.route) LiveTvSearchBridge.origin.value = LiveTvSearchBridge.HOME
+        nav.openMenuPage(route)
+    }
 
     suspend fun open(context: Context, nav: NavHostController, link: AreaLink) {
         if (link is AreaLink.LiveTv) {

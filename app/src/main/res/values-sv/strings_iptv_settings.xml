@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Matcha tema"</string>
     <string name="iptv_settings_sync_logins">"Spellistor och inloggningar"</string>
-    <string name="iptv_settings_sync_logins_description">"Dina IPTV-länkar, användarnamn och lösenord."</string>
+    <string name="iptv_settings_sync_logins_description">"Dina IPTV-länkar, användarnamn och lösenord. Även din Spotify-inloggning."</string>
     <string name="iptv_settings_sync_vpn">"VPN-profiler och skydd"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN-konfigurationer, vald profil och omfattning för automatiskt skydd."</string>
     <string name="iptv_settings_sync_favorites">"Favoriter och grupper"</string>

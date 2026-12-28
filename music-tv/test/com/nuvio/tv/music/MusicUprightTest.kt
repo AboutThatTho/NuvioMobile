@@ -31,6 +31,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -285,9 +286,32 @@ open class MusicUprightTest {
         playing(song(1))
         page { MusicLikedSongsScreen((1..9).map(::song), listOf(song(2)), { closed++ }, { _, _ -> }, it) }
         look("liked")
+        listOf("TV", "YouTube Music", "This TV", "Sorted by Recently Added", "1").forEach { assertEquals(it, 0, compose.onAllNodesWithText(it).fetchSemanticsNodes().size) }
+        assertTrue("The songs start at the page's margin", compose.onAllNodesWithText("Let It Happen 1").onFirst().place().left <= compose.onNodeWithText("Play").place().left)
+        listOf("Shuffle", "Download All", "Search in this list", "Sort", "Sources").forEach {
+            assertEquals("$it is beside Play", compose.onNodeWithText("Play").place().run { top + bottom }.value, compose.onNodeWithContentDescription(it).place().run { top + bottom }.value, 2f)
+        }
+        tap("Sort")
+        settle()
+        touch.picture(compose, "$size liked sort")
+        compose.onNodeWithText("Title A–Z").performClick()
+        settle(15)
+        tap("Sources")
+        settle()
+        touch.picture(compose, "$size liked sources")
+        compose.onNodeWithText("This Device").performClick()
+        settle(15)
+        look("liked this device")
+        assertEquals("Only what is on this phone", 0, compose.onAllNodesWithText("Let It Happen 2").fetchSemanticsNodes().size)
         assertEquals(1, compose.onAllNodesWithContentDescription("Back").fetchSemanticsNodes().size)
         tap("Back")
         assertEquals(1, closed)
+    }
+
+    @Test fun `a playlist's songs start at the page's margin`() {
+        playing(song(1))
+        page { MusicLocalPlaylistScreen(StoredPlaylist("p", long, (1..9).map { song(it).toStored() }), {}, {}, {}, {}, pageArt = it) }
+        look("playlist page")
     }
 
     @Test fun `an album and the tabs of a page that isn't left with Back`() {

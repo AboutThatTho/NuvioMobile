@@ -13,8 +13,8 @@
     <string name="rating_failed">"Ocene v %1$s ni bilo mogoče posodobiti"</string>
     <string name="tracking_ratings_subtitle">"Kje se vaše ocene shranjujejo in od kod se prikazujejo"</string>
     <string name="tracking_ratings_dialog_subtitle">"Naslove ocenite na strani s podrobnostmi. Ocene se shranjujejo in prikazujejo iz izbrane storitve."</string>
-    <string name="tracking_ratings_off_description">"Skrij gumb za ocenjevanje."</string>
     <string name="tracking_ratings_simkl_description">"Ocenjujte filme in serije. Ocena naslova, ki ga ni na vaših seznamih Simkl, ga doda nanje."</string>
     <string name="tracking_ratings_mdblist_description">"Ocenjujte filme, serije in epizode."</string>
     <string name="tracking_ratings_trakt_description">"Ocenjujte filme, serije in epizode."</string>
+    <string name="tracking_ratings_off_kept">Ohrani svoje ocene v Nuviu.</string>
 </resources>

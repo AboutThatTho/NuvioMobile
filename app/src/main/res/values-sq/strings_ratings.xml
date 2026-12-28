@@ -13,8 +13,8 @@
     <string name="rating_failed">"Vlerësimi yt në %1$s nuk u përditësua dot"</string>
     <string name="tracking_ratings_subtitle">"Ku ruhen dhe nga shfaqen vlerësimet e tua"</string>
     <string name="tracking_ratings_dialog_subtitle">"Vlerëso titujt nga faqja e detajeve. Vlerësimet ruhen dhe shfaqen nga shërbimi që zgjedh."</string>
-    <string name="tracking_ratings_off_description">"Fshih butonin e vlerësimit."</string>
     <string name="tracking_ratings_simkl_description">"Vlerëso filma dhe emisione. Vlerësimi i një titulli që s\'është në listat e tua Simkl e shton atje."</string>
     <string name="tracking_ratings_mdblist_description">"Vlerëso filma, emisione dhe episode."</string>
     <string name="tracking_ratings_trakt_description">"Vlerëso filma, emisione dhe episode."</string>
+    <string name="tracking_ratings_off_kept">Mbaji vlerësimet e tua në Nuvio.</string>
 </resources>

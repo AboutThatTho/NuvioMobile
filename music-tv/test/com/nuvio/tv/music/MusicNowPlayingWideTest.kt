@@ -50,6 +50,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -189,6 +190,29 @@ class MusicNowPlayingWideTest {
         open(song(3))
         screen.picture(compose, "tv large")
         compose.assertNothingCutOff(skip = { "all this noise" in it }) { settle() } // Lines without room are there, but not drawn
+    }
+
+    @Test fun `the heart is filled for a song liked on the YouTube account, and takes it out again`() {
+        asTelevision()
+        val account = MusicRuntime.current!!.musicAccountRepository
+        val field = account.javaClass.getDeclaredField("_liked").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        val liked = field.get(account) as MutableStateFlow<List<Song>>
+        open(song(1))
+        compose.onNodeWithContentDescription("Like").assertExists()
+        liked.value = listOf(song(1), song(2))
+        settle()
+        compose.onNodeWithContentDescription("Liked").assertExists()
+        light("Liked")
+        screen.picture(compose, "tv player liked")
+        compose.assertNothingCutOff { settle() }
+        mockkObject(account)
+        every { account.isSignedIn() } returns true
+        MusicLikes.toggle(song(1).copy(localUri = "file:///downloaded"))
+        settle()
+        compose.onNodeWithContentDescription("Like").assertExists()
+        assertEquals(listOf("v2"), liked.value.map { it.videoId })
+        assertTrue("It is not liked here instead", MusicRuntime.current!!.musicLibrary.liked.value.isEmpty())
     }
 
     @Test fun `the remote reaches everything`() {

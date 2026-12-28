@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Pusti na TV-u</string>
     <string name="tv_link_choose_allow">Odaberite Dozvoli na TV-u. I on prikazuje ovaj broj.</string>
     <string name="tv_link_playing_on">Pušta se na: %1$s</string>
+    <string name="tv_link_connect_to">Poveži s: %1$s</string>
     <string name="tv_link_connected_to">Povezano s: %1$s</string>
     <string name="tv_link_denied">%1$s nije dozvolio ovaj telefon.</string>
     <string name="tv_link_not_open">Otvorite Nuvio Launcher na uređaju %1$s, pa pokušajte ponovo.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Dodaj pjesme</string>
     <string name="tv_link_watch_on_phone">Gledaj na telefonu</string>
     <string name="tv_link_open_on_phone">Otvorite Nuvio na telefonu, pa pokušajte ponovo.</string>
+    <string name="tv_link_party_open">Dozvoli gostima da dodaju pjesme</string>
+    <string name="tv_link_party_ask">Prvo odobri pjesme</string>
 </resources>

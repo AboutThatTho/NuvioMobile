@@ -13,8 +13,8 @@
     <string name="rating_failed">"Kunne ikke oppdatere vurderingen på %1$s"</string>
     <string name="tracking_ratings_subtitle">"Hvor vurderingene dine lagres og hentes fra"</string>
     <string name="tracking_ratings_dialog_subtitle">"Vurder titler fra detaljsiden. Vurderingene lagres i og vises fra tjenesten du velger."</string>
-    <string name="tracking_ratings_off_description">"Skjul vurderingsknappen."</string>
     <string name="tracking_ratings_simkl_description">"Vurder filmer og serier. Vurderer du en tittel som ikke er i Simkl-listene dine, legges den til."</string>
     <string name="tracking_ratings_mdblist_description">"Vurder filmer, serier og episoder."</string>
     <string name="tracking_ratings_trakt_description">"Vurder filmer, serier og episoder."</string>
+    <string name="tracking_ratings_off_kept">Behold vurderingene dine i Nuvio.</string>
 </resources>

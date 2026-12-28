@@ -638,7 +638,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Match Theme"</string>
     <string name="iptv_settings_sync_logins">"Playlists and logins"</string>
-    <string name="iptv_settings_sync_logins_description">"Your IPTV links, usernames and passwords."</string>
+    <string name="iptv_settings_sync_logins_description">"Your IPTV links, usernames and passwords. Your Spotify sign-in too."</string>
     <string name="iptv_settings_sync_vpn">"VPN profiles and protection"</string>
     <string name="iptv_settings_sync_vpn_description">"Share saved VPN profiles, logins, selection and protection mode. Turning this on sends the profiles on this device."</string>
     <string name="iptv_settings_sync_favorites">"Favorites and groups"</string>

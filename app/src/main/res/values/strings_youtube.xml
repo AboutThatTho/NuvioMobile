@@ -83,12 +83,10 @@
     <string name="nutube_phone_code_hint">Visit %1$s on a phone or computer and type this code:</string>
     <string name="nutube_phone_code_copied">The code is copied. Paste it on %1$s\'s page and approve it. You come back here when it\'s done.</string>
     <string name="nutube_delete_video_confirm">Delete "%1$s" from your YouTube account? This can\'t be undone.</string>
-    <string name="nutube_chapters_recommendations">Chapters and more videos</string>
     <string name="nutube_save_to_playlist">Save to a Playlist</string>
     <string name="nutube_comments">Comments</string>
     <string name="nutube_related_videos">Related Videos</string>
     <string name="nutube_replies">Replies</string>
-    <string name="nutube_no_chapters">No chapters or other videos here.</string>
     <string name="nutube_chapters_label">CHAPTERS</string>
     <string name="nutube_liked">Liked   ✓</string>
     <string name="nutube_disliked">Disliked   ✓</string>
@@ -102,7 +100,6 @@
     <string name="nutube_sign_in_like_comments">Link a YouTube account in nuTube settings to like comments.</string>
     <string name="nutube_up_next">Up next</string>
     <string name="nutube_back_return">BACK  to the video</string>
-    <string name="nutube_chapters">Chapters</string>
     <string name="nutube_related_suggestions">More videos</string>
     <string name="nutube_no_recommendations">No other videos to suggest.</string>
     <string name="nutube_sort_by">Sort by</string>
@@ -261,7 +258,6 @@
     <string name="nutube_label_dislike">Dislike</string>
     <string name="nutube_label_undislike">Remove Dislike</string>
     <string name="nutube_label_comments">Comments</string>
-    <string name="nutube_label_related">Chapters and Related</string>
     <string name="nutube_label_subscribe">Subscribe</string>
     <string name="nutube_label_subscribed">Subscribed</string>
     <string name="nutube_label_background_audio">Play Audio in Background</string>

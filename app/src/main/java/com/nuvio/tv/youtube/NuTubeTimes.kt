@@ -20,6 +20,9 @@ private fun MatchResult.ms(): Long {
 /** The first time written in [text], in ms. */
 internal fun firstTime(text: String): Long? = TIME.find(text)?.ms()
 
+/** Where the first time written in [text] stands. */
+internal fun timeIn(text: String): IntRange? = TIME.find(text)?.range
+
 /** [text] with its times, and its web addresses, to be tapped. */
 internal fun withTappableTimes(text: String, color: Color, onTime: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
     val look = TextLinkStyles(SpanStyle(color = color))

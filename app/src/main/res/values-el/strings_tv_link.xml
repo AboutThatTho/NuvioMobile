@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Αναπαραγωγή στην τηλεόραση</string>
     <string name="tv_link_choose_allow">Επιλέξτε «Να επιτρέπεται» στην τηλεόραση. Δείχνει κι αυτή αυτόν τον αριθμό.</string>
     <string name="tv_link_playing_on">Παίζει σε %1$s</string>
+    <string name="tv_link_connect_to">Σύνδεση με %1$s</string>
     <string name="tv_link_connected_to">Συνδέθηκε με %1$s</string>
     <string name="tv_link_denied">Το %1$s δεν επέτρεψε αυτό το τηλέφωνο.</string>
     <string name="tv_link_not_open">Ανοίξτε το Nuvio Launcher στο %1$s και δοκιμάστε ξανά.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Προσθήκη τραγουδιών</string>
     <string name="tv_link_watch_on_phone">Προβολή στο τηλέφωνο</string>
     <string name="tv_link_open_on_phone">Ανοίξτε το Nuvio στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
+    <string name="tv_link_party_open">Οι καλεσμένοι προσθέτουν τραγούδια</string>
+    <string name="tv_link_party_ask">Έγκριση τραγουδιών πρώτα</string>
 </resources>

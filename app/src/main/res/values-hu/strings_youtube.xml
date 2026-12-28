@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"CSATORNA"</string>
     <string name="nutube_comments">"Hozzászólások"</string>
     <string name="nutube_up_next">"Következő"</string>
-    <string name="nutube_chapters">"Fejezetek"</string>
     <string name="nutube_top">"Felül"</string>
     <string name="nutube_size">"Méret"</string>
     <string name="nutube_background">"Háttér"</string>
@@ -133,7 +132,6 @@
     <string name="nutube_label_unlike">"Kedvelés visszavonása"</string>
     <string name="nutube_label_dislike">"Nem tetszik"</string>
     <string name="nutube_label_undislike">"Nem tetszik visszavonása"</string>
-    <string name="nutube_label_related">"Fejezetek és kapcsolódók"</string>
     <string name="nutube_label_chat_show">"Élő csevegés megjelenítése"</string>
     <string name="nutube_label_chat_hide">"Élő csevegés elrejtése"</string>
     <string name="nutube_label_channel_hide">"Csatorna elrejtése"</string>
@@ -214,11 +212,9 @@
     <string name="nutube_phone_code_hint">"Nyisd meg a(z) %1$s címet telefonon vagy számítógépen, és írd be ezt a kódot:"</string>
     <string name="nutube_phone_code_copied">A kód a vágólapon van. Illeszd be a(z) %1$s oldalán, és hagyd jóvá. Ha kész, ide térsz vissza.</string>
     <string name="nutube_delete_video_confirm">"Törlöd a(z) \"%1$s\" elemet a YouTube-fiókodból? Nem vonható vissza."</string>
-    <string name="nutube_chapters_recommendations">"Fejezetek és további videók"</string>
     <string name="nutube_save_to_playlist">"Mentés lejátszási listára"</string>
     <string name="nutube_related_videos">"Kapcsolódó videók"</string>
     <string name="nutube_replies">"Válaszok"</string>
-    <string name="nutube_no_chapters">"Itt nincsenek fejezetek vagy más videók."</string>
     <string name="nutube_chapters_label">"FEJEZETEK"</string>
     <string name="nutube_liked">"Tetszik   ✓"</string>
     <string name="nutube_disliked">"Nem tetszik   ✓"</string>

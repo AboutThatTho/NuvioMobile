@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Дивитися на ТВ</string>
     <string name="tv_link_choose_allow">Виберіть «Дозволити» на телевізорі. На ньому таке саме число.</string>
     <string name="tv_link_playing_on">Відтворюється на %1$s</string>
+    <string name="tv_link_connect_to">Підключити до %1$s</string>
     <string name="tv_link_connected_to">Підключено до %1$s</string>
     <string name="tv_link_denied">%1$s: цьому телефону відмовлено.</string>
     <string name="tv_link_not_open">Відкрийте Nuvio Launcher на %1$s і спробуйте знову.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Додати пісні</string>
     <string name="tv_link_watch_on_phone">Дивитися на телефоні</string>
     <string name="tv_link_open_on_phone">Відкрийте Nuvio на телефоні й спробуйте ще раз.</string>
+    <string name="tv_link_party_open">Гості можуть додавати пісні</string>
+    <string name="tv_link_party_ask">Спочатку схвалювати пісні</string>
 </resources>

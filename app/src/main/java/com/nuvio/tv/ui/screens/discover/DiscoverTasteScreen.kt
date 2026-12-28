@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -274,9 +275,11 @@ private fun DiscoverShapingTabs(
 private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
     val open by rememberUpdatedState(onOpen)
+    // The line about it doesn't fit beside its name there: it goes under it, whole.
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Card(
         onClick = onOpen,
-        modifier = modifier.knownToMenu().fillMaxWidth().height(STATS_BAR).onKeyEvent {
+        modifier = modifier.knownToMenu().fillMaxWidth().then(if (upright) Modifier.heightIn(min = STATS_BAR) else Modifier.height(STATS_BAR)).onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionDown) return@onKeyEvent false
             // A held Down stops here; it takes a press of its own to go on.
             if (it.nativeKeyEvent.repeatCount == 0) open()
@@ -288,13 +291,22 @@ private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
         border = discoverCardBorder(shape)
     ) {
         Row(
-            Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.lg),
+            (if (upright) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).padding(horizontal = NuvioTheme.spacing.lg),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Default.BarChart, null, Modifier.size(NuvioTheme.spacing.xl))
-            Text(stringResource(R.string.discover_stats_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text(stringResource(R.string.discover_stats_sub), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            val name = @Composable { Text(stringResource(R.string.discover_stats_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+            val about = @Composable { room: Modifier, lines: Int ->
+                Text(stringResource(R.string.discover_stats_sub), style = MaterialTheme.typography.bodySmall, maxLines = lines, overflow = TextOverflow.Ellipsis, modifier = room)
+            }
+            if (upright) Column(Modifier.weight(1f).padding(vertical = NuvioTheme.spacing.sm)) {
+                name()
+                about(Modifier, 3)
+            } else {
+                name()
+                about(Modifier.weight(1f), 1)
+            }
             if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.discover_stats_press_down), style = MaterialTheme.typography.labelLarge, maxLines = 1)
             Icon(Icons.Default.KeyboardArrowDown, null, Modifier.size(NuvioTheme.spacing.xl))
         }

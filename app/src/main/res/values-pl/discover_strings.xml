@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Twoje zapisane miksy i świąteczny miks w sezonie</string>
     <string name="discover_ratings_enabled">Oceniaj tytuły</string>
     <string name="discover_ratings_enabled_sub">Pokazuje przycisk Oceń, kciuki w menu długiego naciśnięcia i pytanie po filmie</string>
-    <string name="discover_ratings_off_note">Ukrywa przycisk Oceń z kciukami, kciuki w menu i pytanie po filmie. Twoje oceny nadal się liczą.</string>
+    <string name="discover_ratings_off_note">Ukrywa kciuki w menu, pytanie po filmie oraz przycisk Oceń, chyba że tracker przechowuje twoje oceny. Twoje oceny nadal się liczą.</string>
     <string name="discover_ask_enabled">Pytaj o wrażenia po filmie</string>
     <string name="discover_ask_enabled_sub">Nie dla mnie, podoba mi się lub uwielbiam przy wyjściu z odtwarzacza</string>
     <string name="discover_send_ratings">Wysyłaj moje oceny do trackerów</string>
-    <string name="discover_send_ratings_sub">Nie dla mnie, Podoba mi się i Uwielbiam trafiają do Trakt, Simkl i MDBList jako 3, 7 i 10 na 10. Ocena wystawiona przez ciebie bezpośrednio w trackerze nigdy nie jest zmieniana. Simkl dostaje tylko obejrzane tytuły.</string>
+    <string name="discover_send_ratings_sub">Nie dla mnie, Podoba mi się i Uwielbiam trafiają do Trakt, Simkl i MDBList jako 3, 7 i 10 na 10. Ocena wystawiona przez ciebie bezpośrednio w trackerze nigdy nie jest zmieniana. Simkl dostaje tylko obejrzane tytuły. Ocena wystawiona gwiazdkami jest wysyłana bez zmian.</string>
     <string name="discover_send_ratings_none">Na tym profilu nie zalogowano żadnego trackera, więc nic nie jest jeszcze wysyłane.</string>
     <string name="discover_use_ratings">Używaj moich ocen z trackerów</string>
-    <string name="discover_use_ratings_sub">Oceny z twoich trackerów stają się tu kciukami: 9 lub 10 to Uwielbiam, od 6 do 8 Podoba mi się, od 1 do 4 Nie dla mnie. Kciuk naciśnięty w Nuvio zawsze wygrywa.</string>
+    <string name="discover_use_ratings_sub">Oceny z twoich trackerów stają się tu kciukami: od 8 do 10 to Uwielbiam, od 4 do 7 Podoba mi się, od 1 do 3 Nie dla mnie. Kciuk naciśnięty w Nuvio zawsze wygrywa.</string>
     <string name="discover_thumb_from">Z %1$s</string>
     <string name="discover_your_thumbs">Twoje kciuki</string>
     <plurals name="discover_your_thumbs_sub">

@@ -122,4 +122,21 @@ class NuTubeCommentsTest {
         compose.onRoot().performKeyInput { keyUp(Key.DirectionCenter) }
         verify(exactly = 1) { viewModel.toggleCommentLike(any()) }
     }
+
+    @Test
+    fun `More on a Short shows its related videos on the screen`() {
+        val video = YtItem(
+            kind = YtKind.VIDEO, videoId = "r", title = "A related video", author = "A Channel", thumbnail = null, badge = null, isLive = false,
+            channelId = null, percentWatched = 0, source = io.mockk.mockk(relaxed = true)
+        )
+        state.value = state.value.copy(related = listOf(video))
+        compose.setContent {
+            NuvioTheme {
+                Box(Modifier.fillMaxSize().background(Color.DarkGray)) {
+                    YouTubePlayerPanel("v", viewModel, onClose = {}, onOpenChannel = { _, _ -> }, startWithRecommendations = true)
+                }
+            }
+        }
+        compose.onNodeWithText("A related video").assertIsDisplayed()
+    }
 }

@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Toppartist"</string>
     <string name="music_stat_top_song">"Topplåt"</string>
     <string name="music_lib_liked_where_device">YouTube Music + den här enheten</string>
-    <string name="music_lib_this_device">Den här enheten</string>
-    <string name="music_lib_badge_device">Enhet</string>
 </resources>

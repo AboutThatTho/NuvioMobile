@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Топ изпълнител"</string>
     <string name="music_stat_top_song">"Топ песен"</string>
     <string name="music_lib_liked_where_device">YouTube Music + това устройство</string>
-    <string name="music_lib_this_device">Това устройство</string>
-    <string name="music_lib_badge_device">Устройство</string>
 </resources>

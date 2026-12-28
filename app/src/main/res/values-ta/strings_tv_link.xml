@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">டிவியில் இயக்கு</string>
     <string name="tv_link_choose_allow">டிவியில் \"அனுமதி\" என்பதைத் தேர்ந்தெடுங்கள். அதிலும் இந்த எண் உள்ளது.</string>
     <string name="tv_link_playing_on">%1$s-இல் இயங்குகிறது</string>
+    <string name="tv_link_connect_to">%1$s உடன் இணை</string>
     <string name="tv_link_connected_to">%1$s உடன் இணைக்கப்பட்டது</string>
     <string name="tv_link_denied">%1$s இந்த ஃபோனை அனுமதிக்கவில்லை.</string>
     <string name="tv_link_not_open">%1$s-இல் Nuvio Launcher-ஐத் திறந்து மீண்டும் முயலுங்கள்.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">பாடல்களைச் சேர்</string>
     <string name="tv_link_watch_on_phone">மொபைலில் பார்</string>
     <string name="tv_link_open_on_phone">உங்கள் மொபைலில் Nuvio-ஐத் திறந்து, மீண்டும் முயலவும்.</string>
+    <string name="tv_link_party_open">விருந்தினர்கள் பாடல்களைச் சேர்க்கலாம்</string>
+    <string name="tv_link_party_ask">முதலில் பாடல்களை அனுமதி</string>
 </resources>

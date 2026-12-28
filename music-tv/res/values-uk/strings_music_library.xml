@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"Найкращий виконавець"</string>
     <string name="music_stat_top_song">"Найкраща пісня"</string>
     <string name="music_lib_liked_where_device">YouTube Music + цей пристрій</string>
-    <string name="music_lib_this_device">Цей пристрій</string>
-    <string name="music_lib_badge_device">Пристрій</string>
 </resources>

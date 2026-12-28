@@ -14,6 +14,7 @@ import com.music.bitchord.data.lyrics.YouTubeMusicLyrics
 import com.music.bitchord.data.lyrics.YouTubeTranscriptLyrics
 import com.music.bitchord.data.lyrics.artistForLyricsSearch
 import com.music.bitchord.data.lyrics.forLyricsSearch
+import com.music.bitchord.data.lyrics.withSungEnds
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.durationMillis
 import kotlinx.coroutines.Deferred
@@ -66,7 +67,7 @@ object MusicLyricsRepository {
         fun ask(source: String, timeoutMs: Long, get: suspend () -> Lyrics?): Deferred<Lyrics?> = async {
             withTimeoutOrNull(timeoutMs) { runCatching { get() }.getOrNull() }
                 ?.takeIf { found -> found.lines.any { it.text.isNotBlank() } }
-                ?.copy(source = source)
+                ?.let { found -> found.copy(source = source, lines = if (found.lines.any { it.timeMs > 0L }) found.lines.withSungEnds() else found.lines) }
         }
         fun plain(lines: List<LyricLine>?) = lines?.let { Lyrics("", it) }
 

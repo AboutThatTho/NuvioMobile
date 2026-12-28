@@ -41,18 +41,23 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -81,6 +86,8 @@ internal class MusicPageArt {
     var tint by mutableStateOf<Color?>(null)
     /** Leaves the open page; null while none is open. */
     var back by mutableStateOf<(() -> Unit)?>(null)
+    /** Where the page's cover is on the screen: a glow in [tint] lies behind it. */
+    var coverAt by mutableStateOf<Rect?>(null)
     /** 1 at the page's top, 0 once its header has scrolled away. */
     var shown by mutableFloatStateOf(1f)
 }
@@ -106,6 +113,7 @@ internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState
             if (this@Show.back === back) this@Show.back = null
             this@Show.photo = null
             this@Show.tint = null
+            this@Show.coverAt = null
         }
     }
 }
@@ -129,6 +137,20 @@ internal fun MusicPageBackdrop(art: MusicPageArt) {
             )
         )
     }
+    if (art.photo == null) MusicCoverGlow(art, fading)
+}
+
+/** The glow behind the page's cover. Drawn here and not in the page's list, whose top edge would cut it off. */
+@Composable
+private fun MusicCoverGlow(art: MusicPageArt, modifier: Modifier) {
+    var from by remember { mutableStateOf(Offset.Zero) }
+    Box(Modifier.fillMaxSize().behindStatusBar().onGloballyPositioned { from = it.positionInRoot() }.then(modifier).drawBehind {
+        val cover = art.coverAt ?: return@drawBehind
+        val tint = art.tint ?: return@drawBehind
+        val centre = cover.center - from
+        val radius = cover.width * 0.85f
+        drawCircle(Brush.radialGradient(listOf(tint.copy(alpha = washOf(tint)), Color.Transparent), centre, radius), radius, centre)
+    })
 }
 
 /**
@@ -141,7 +163,7 @@ internal fun MusicCollectionHeader(
     title: String,
     line: String,
     description: String,
-    glow: Color?,
+    pageArt: MusicPageArt,
     onBack: () -> Unit,
     backFocus: FocusRequester,
     modifier: Modifier = Modifier,
@@ -156,12 +178,7 @@ internal fun MusicCollectionHeader(
     if (reading) MusicNuvioSize { SynopsisOverlay(title, description, picture?.artworkAt(1080), onDismiss = { reading = false }) }
     val coverArt: @Composable () -> Unit = {
         if (cover != null) Box(
-            Modifier.size(art).drawBehind {
-                if (glow != null) drawCircle(
-                    Brush.radialGradient(listOf(glow.copy(alpha = washOf(glow)), Color.Transparent), radius = size.width * 0.85f),
-                    radius = size.width * 0.85f
-                )
-            }
+            Modifier.size(art).onGloballyPositioned { pageArt.coverAt = Rect(it.positionInRoot(), it.size.toSize()) }
         ) { cover(art) }
     }
     val words: @Composable (Modifier) -> Unit = { width ->
@@ -251,13 +268,18 @@ internal fun MusicCollectionCover(
     }
 }
 
-/** Play and Shuffle, the first buttons of a collection's page. */
+/** A song list's rows on its page. On an upright phone the covers and lengths line up with the page's own margins. */
 @Composable
-internal fun MusicPlayButtons(playFocus: FocusRequester, modifier: Modifier = Modifier, onPlay: () -> Unit, onShuffle: () -> Unit) {
+internal fun musicSongRow(): Modifier = Modifier.padding(horizontal = if (rememberIsMobileView()) musicEdge() - ARTIST_ROW_INSET else musicEdge())
+
+/** Play and Shuffle, the first buttons of a collection's page. [compact]: a narrower Play, where many stand beside it. */
+@Composable
+internal fun MusicPlayButtons(playFocus: FocusRequester, modifier: Modifier = Modifier, compact: Boolean = false, onPlay: () -> Unit, onShuffle: () -> Unit) {
     MusicButton(
         icon = Icons.Default.PlayArrow,
         label = stringResource(R.string.music_action_play),
         modifier = Modifier.focusRequester(playFocus).then(modifier),
+        compact = compact,
         onClick = onPlay
     )
     MusicShuffleButton(modifier, onShuffle)

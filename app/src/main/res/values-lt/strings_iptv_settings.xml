@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafitas"</string>
     <string name="iptv_settings_backdrop_match_theme">"Pagal temą"</string>
     <string name="iptv_settings_sync_logins">"Grojaraščiai ir prisijungimai"</string>
-    <string name="iptv_settings_sync_logins_description">"Jūsų IPTV nuorodos, vartotojų vardai ir slaptažodžiai."</string>
+    <string name="iptv_settings_sync_logins_description">"Jūsų IPTV nuorodos, vartotojų vardai ir slaptažodžiai. Taip pat jūsų „Spotify“ prisijungimas."</string>
     <string name="iptv_settings_sync_vpn">"VPN profiliai ir apsauga"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN konfigūracijos, pasirinktas profilis ir automatinės apsaugos aprėptis."</string>
     <string name="iptv_settings_sync_favorites">"Mėgstami ir grupės"</string>

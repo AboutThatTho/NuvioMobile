@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"أفضل فنان"</string>
     <string name="music_stat_top_song">"أفضل أغنية"</string>
     <string name="music_lib_liked_where_device">YouTube Music + هذا الجهاز</string>
-    <string name="music_lib_this_device">هذا الجهاز</string>
-    <string name="music_lib_badge_device">الجهاز</string>
 </resources>

@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Tvoje uložené mixy a sváteční mix v sezóně</string>
     <string name="discover_ratings_enabled">Hodnotit tituly</string>
     <string name="discover_ratings_enabled_sub">Zobrazí tlačítko Hodnotit, palce v nabídce dlouhého stisku a otázku po filmu</string>
-    <string name="discover_ratings_off_note">Skryje tlačítko Hodnotit s palci, palce v nabídce a otázku po filmu. Vaše hodnocení se dál počítají.</string>
+    <string name="discover_ratings_off_note">Skryje palce v nabídce, otázku po filmu a, pokud hodnocení neukládá některý tracker, i tlačítko Ohodnotit. Vaše hodnocení se počítají dál.</string>
     <string name="discover_ask_enabled">Po filmu se zeptat, jaký byl</string>
     <string name="discover_ask_enabled_sub">Nic pro mě, líbí se mi nebo miluju při odchodu z přehrávače</string>
     <string name="discover_send_ratings">Posílat moje hodnocení do trackerů</string>
-    <string name="discover_send_ratings_sub">Nic pro mě, Líbí se mi a Miluju se posílají do Trakt, Simkl a MDBList jako 3, 7 a 10 z 10. Hodnocení, které jste sami zadali v trackeru, se nikdy nezmění. Simkl dostává jen tituly, které jste viděli.</string>
+    <string name="discover_send_ratings_sub">Nic pro mě, Líbí se mi a Miluju se posílají do Trakt, Simkl a MDBList jako 3, 7 a 10 z 10. Hodnocení, které jste sami zadali v trackeru, se nikdy nezmění. Simkl dostává jen tituly, které jste viděli. Skóre udělené hvězdičkami se odešle beze změny.</string>
     <string name="discover_send_ratings_none">Na tomto profilu není přihlášen žádný tracker, takže se zatím nic neposílá.</string>
     <string name="discover_use_ratings">Používat moje hodnocení z trackerů</string>
-    <string name="discover_use_ratings_sub">Hodnocení z vašich trackerů se tu změní na palce: 9 nebo 10 je Miluju, 6 až 8 Líbí se mi, 1 až 4 Nic pro mě. Palec stisknutý v Nuvio má vždy přednost.</string>
+    <string name="discover_use_ratings_sub">Hodnocení z vašich trackerů se tu změní na palce: 8 až 10 je Miluju, 4 až 7 Líbí se mi, 1 až 3 Nic pro mě. Palec stisknutý v Nuvio má vždy přednost.</string>
     <string name="discover_thumb_from">Z %1$s</string>
     <string name="discover_your_thumbs">Vaše palce</string>
     <plurals name="discover_your_thumbs_sub">

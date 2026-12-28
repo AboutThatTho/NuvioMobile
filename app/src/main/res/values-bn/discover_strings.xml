@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">আপনার সংরক্ষিত চ্যানেল ও মৌসুমের ছুটির চ্যানেল</string>
     <string name="discover_ratings_enabled">শিরোনাম রেট করুন</string>
     <string name="discover_ratings_enabled_sub">রেট বোতাম, দীর্ঘ-চাপ মেনুতে থাম্ব ও সিনেমার পরের প্রশ্ন দেখায়</string>
-    <string name="discover_ratings_off_note">রেট বোতাম, মেনুর থাম্ব ও সিনেমার পরের প্রশ্ন লুকায়। আপনার রেটিং তবুও গণ্য হয়।</string>
+    <string name="discover_ratings_off_note">মেনুর থাম্ব, সিনেমার পরের প্রশ্ন এবং কোনো ট্র্যাকার আপনার রেটিং না রাখলে রেট বোতামটিও লুকায়। আপনার রেটিং তবু গণনা হয়।</string>
     <string name="discover_ask_enabled">সিনেমার পর কেমন লাগল জিজ্ঞেস করুন</string>
     <string name="discover_ask_enabled_sub">প্লেয়ার থেকে বেরোনোর সময় আমার জন্য নয়, পছন্দ বা দারুণ</string>
     <string name="discover_send_ratings">আমার রেটিং ট্র্যাকারে পাঠান</string>
-    <string name="discover_send_ratings_sub">\'আমার জন্য নয়\', পছন্দ ও দারুণ Trakt, Simkl ও MDBList-এ ১০-এ ৩, ৭ ও ১০ হিসেবে যায়। ট্র্যাকারে আপনার নিজে দেওয়া রেটিং কখনো বদলায় না। Simkl শুধু আপনার দেখা শিরোনাম পায়।</string>
+    <string name="discover_send_ratings_sub">\'আমার জন্য নয়\', পছন্দ ও দারুণ Trakt, Simkl ও MDBList-এ ১০-এ ৩, ৭ ও ১০ হিসেবে যায়। ট্র্যাকারে আপনার নিজে দেওয়া রেটিং কখনো বদলায় না। Simkl শুধু আপনার দেখা শিরোনাম পায়। তারা দিয়ে দেওয়া স্কোর যেমন আছে তেমনই পাঠানো হয়।</string>
     <string name="discover_send_ratings_none">এই প্রোফাইলে কোনো ট্র্যাকারে সাইন ইন নেই, তাই এখনো কিছু পাঠানো হয় না।</string>
     <string name="discover_use_ratings">আমার ট্র্যাকার রেটিং ব্যবহার করুন</string>
-    <string name="discover_use_ratings_sub">ট্র্যাকারে দেওয়া রেটিং এখানে থাম্ব হয়: ৯ বা ১০ দারুণ, ৬ থেকে ৮ পছন্দ, ১ থেকে ৪ আমার জন্য নয়। Nuvio-তে আপনার চাপা থাম্ব সবসময় প্রাধান্য পায়।</string>
+    <string name="discover_use_ratings_sub">ট্র্যাকারে দেওয়া রেটিং এখানে থাম্ব হয়: ৮ থেকে ১০ দারুণ, ৪ থেকে ৭ পছন্দ, ১ থেকে ৩ আমার জন্য নয়। Nuvio-তে আপনার চাপা থাম্ব সবসময় প্রাধান্য পায়।</string>
     <string name="discover_thumb_from">%1$s থেকে</string>
     <string name="discover_your_thumbs">আপনার থাম্ব</string>
     <plurals name="discover_your_thumbs_sub">

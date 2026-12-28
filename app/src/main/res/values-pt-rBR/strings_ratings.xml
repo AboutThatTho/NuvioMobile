@@ -13,8 +13,8 @@
     <string name="tracking_ratings_title">Avaliações</string>
     <string name="tracking_ratings_subtitle">Onde suas avaliações são salvas e de onde são mostradas</string>
     <string name="tracking_ratings_dialog_subtitle">Avalie títulos na página de detalhes. Suas avaliações são salvas no serviço que você escolher e mostradas a partir dele.</string>
-    <string name="tracking_ratings_off_description">Oculta o botão de avaliar.</string>
     <string name="tracking_ratings_simkl_description">Avalie filmes e séries. Avaliar um título que não está nas suas listas do Simkl o adiciona a elas.</string>
     <string name="tracking_ratings_mdblist_description">Avalie filmes, séries e episódios.</string>
     <string name="tracking_ratings_trakt_description">Avalie filmes, séries e episódios.</string>
+    <string name="tracking_ratings_off_kept">Mantenha suas avaliações no Nuvio.</string>
 </resources>

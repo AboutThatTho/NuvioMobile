@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Tavo išsaugoti miksai ir sezono šventinis miksas</string>
     <string name="discover_ratings_enabled">Vertinti pavadinimus</string>
     <string name="discover_ratings_enabled_sub">Rodo mygtuką Įvertinti, nykščius ilgo paspaudimo meniu ir klausimą po filmo</string>
-    <string name="discover_ratings_off_note">Slepia nykščių mygtuką Įvertinti, nykščius meniu ir klausimą po filmo. Jūsų įvertinimai vis tiek skaičiuojami.</string>
+    <string name="discover_ratings_off_note">Paslepia nykščius meniu, klausimą po filmo ir, jei jūsų įvertinimų nesaugo joks sekiklis, vertinimo mygtuką. Jūsų įvertinimai vis tiek skaičiuojami.</string>
     <string name="discover_ask_enabled">Paklausti po filmo</string>
     <string name="discover_ask_enabled_sub">Ne man, patinka arba dievinu išeinant iš grotuvo</string>
     <string name="discover_send_ratings">Siųsti mano įvertinimus į sekimo paslaugas</string>
-    <string name="discover_send_ratings_sub">Ne man, Patinka ir Dievinu siunčiami į Trakt, Simkl ir MDBList kaip 3, 7 ir 10 iš 10. Įvertinimas, kurį patys davėte sekimo paslaugoje, niekada nekeičiamas. Simkl gauna tik peržiūrėtus pavadinimus.</string>
+    <string name="discover_send_ratings_sub">Ne man, Patinka ir Dievinu siunčiami į Trakt, Simkl ir MDBList kaip 3, 7 ir 10 iš 10. Įvertinimas, kurį patys davėte sekimo paslaugoje, niekada nekeičiamas. Simkl gauna tik peržiūrėtus pavadinimus. Žvaigždutėmis skirtas balas siunčiamas toks, koks yra.</string>
     <string name="discover_send_ratings_none">Šiame profilyje neprisijungta prie jokios sekimo paslaugos, todėl kol kas nieko nesiunčiama.</string>
     <string name="discover_use_ratings">Naudoti mano įvertinimus iš sekimo paslaugų</string>
-    <string name="discover_use_ratings_sub">Sekimo paslaugose duoti įvertinimai čia tampa nykščiais: 9 arba 10 yra Dievinu, nuo 6 iki 8 Patinka, nuo 1 iki 4 Ne man. Nuvio programoje paspaustas nykštis visada turi pirmenybę.</string>
+    <string name="discover_use_ratings_sub">Sekimo paslaugose duoti įvertinimai čia tampa nykščiais: nuo 8 iki 10 yra Dievinu, nuo 4 iki 7 Patinka, nuo 1 iki 3 Ne man. Nuvio programoje paspaustas nykštis visada turi pirmenybę.</string>
     <string name="discover_thumb_from">Šaltinis: %1$s</string>
     <string name="discover_your_thumbs">Jūsų nykščiai</string>
     <plurals name="discover_your_thumbs_sub">

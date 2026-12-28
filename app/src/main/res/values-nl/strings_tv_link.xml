@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Afspelen op tv</string>
     <string name="tv_link_choose_allow">Kies Toestaan op de tv. Die toont ook dit nummer.</string>
     <string name="tv_link_playing_on">Speelt af op %1$s</string>
+    <string name="tv_link_connect_to">Verbinden met %1$s</string>
     <string name="tv_link_connected_to">Verbonden met %1$s</string>
     <string name="tv_link_denied">%1$s heeft deze telefoon niet toegestaan.</string>
     <string name="tv_link_not_open">Open Nuvio Launcher op %1$s en probeer het opnieuw.</string>
@@ -23,4 +24,6 @@
     <string name="tv_link_add_songs">Nummers toevoegen</string>
     <string name="tv_link_watch_on_phone">Op telefoon kijken</string>
     <string name="tv_link_open_on_phone">Open Nuvio op je telefoon en probeer het opnieuw.</string>
+    <string name="tv_link_party_open">Gasten nummers laten toevoegen</string>
+    <string name="tv_link_party_ask">Nummers eerst goedkeuren</string>
 </resources>

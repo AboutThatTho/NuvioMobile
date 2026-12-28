@@ -639,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"גרפיט"</string>
     <string name="iptv_settings_backdrop_match_theme">"לפי ערכת הנושא"</string>
     <string name="iptv_settings_sync_logins">"רשימות השמעה ופרטי התחברות"</string>
-    <string name="iptv_settings_sync_logins_description">"קישורי IPTV, שמות משתמש וסיסמאות."</string>
+    <string name="iptv_settings_sync_logins_description">"קישורי IPTV, שמות משתמש וסיסמאות. גם ההתחברות ל-Spotify."</string>
     <string name="iptv_settings_sync_vpn">"פרופילי VPN והגנה"</string>
     <string name="iptv_settings_sync_vpn_description">"תצורות VPN, הפרופיל הנבחר והיקף ההגנה האוטומטית."</string>
     <string name="iptv_settings_sync_favorites">"מועדפים וקבוצות"</string>

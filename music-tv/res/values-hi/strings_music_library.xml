@@ -36,6 +36,4 @@
     <string name="music_stat_top_artist">"टॉप कलाकार"</string>
     <string name="music_stat_top_song">"टॉप गाना"</string>
     <string name="music_lib_liked_where_device">YouTube Music + यह डिवाइस</string>
-    <string name="music_lib_this_device">यह डिवाइस</string>
-    <string name="music_lib_badge_device">डिवाइस</string>
 </resources>

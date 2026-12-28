@@ -41,7 +41,6 @@ DiscoverAskQuestion
 DiscoverTaste
 DiscoverQuickStart
 DiscoverWords
-DiscoverMix
 DiscoverMixes
 ProfileSelection
 CastDetail

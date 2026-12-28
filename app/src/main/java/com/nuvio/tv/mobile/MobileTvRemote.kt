@@ -69,6 +69,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tvlink.KeyPhase
+import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvKey
@@ -90,17 +91,37 @@ internal object PhoneTvPages {
         private set
     /** The page shows [TvSearchPage] over the remote. */
     var searching by mutableStateOf(false)
+    /** The page shows [TvPartyPage] over what plays. */
+    var party by mutableStateOf(false)
 
-    /** With one TV around there is nothing to pick. */
-    fun open() {
+    /** The page the phone was on when Connect was pressed: the TV opens it too. */
+    private var page: String? = null
+
+    /** With one TV around there is nothing to pick. [from]: the phone's page, for a TV not connected yet. */
+    fun open(from: String? = null) {
         val now = PhoneTvLink.state.value
+        page = from.takeIf { !now.connected }
         if (now.tv == null) now.tvs.singleOrNull()?.let(PhoneTvLink::connect)
         isOpen = true
     }
 
+    /** The party in the TV's Music, connecting first when needed. */
+    fun openParty() {
+        open(Screen.Music.route)
+        party = true
+    }
+
+    /** The TV said yes. */
+    fun connected() {
+        page?.let { PhoneTvLink.send(PhoneSays.Page(it)) }
+        page = null
+    }
+
     fun close() {
+        page = null
         isOpen = false
         searching = false
+        party = false
         // Closed before the TV said yes: the phone stops waiting.
         PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }
     }
@@ -113,6 +134,10 @@ internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithL
 @Composable
 internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.connected
 
+/** The party in the connected TV's Music. */
+@Composable
+internal fun rememberTvParty(): OnTvParty? = PhoneTvLink.state.collectAsStateWithLifecycle().value.takeIf { it.connected }?.now?.party
+
 /** On a phone, for as long as the app shows: looks for TVs, and holds the page about them. */
 @Composable
 internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) {
@@ -123,7 +148,8 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     }
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
-    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || state.now.about() != null)) { close ->
+    LaunchedEffect(state.connected) { if (state.connected) PhoneTvPages.connected() }
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
         TvPages(state, onOpenMusic = { close(onOpenMusic) }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
     }
     // The TV went away while something else was open here.
@@ -136,34 +162,28 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     }
 }
 
-/** The TV button at the top of Home, only there while a TV is around. */
-@Composable
-internal fun MobileTvButton(modifier: Modifier = Modifier) {
-    if (!rememberTvNearby()) return
-    Box(
-        modifier.size(MOBILE_BACK_ROW).clip(CircleShape).background(NuvioTheme.colors.Background.copy(alpha = 0.45f)).clickable(role = Role.Button, onClick = PhoneTvPages::open),
-        contentAlignment = Alignment.Center,
-    ) { TvIcon(rememberTvConnected()) }
-}
-
-/** The same in Home's top bar, on a phone or tablet held sideways. */
+/** The TV button in Home's top bar, on a phone or tablet held sideways: there is no bottom bar for [MobileOnTvBar]. */
 @Composable
 internal fun HomeTopBarTvButton() {
     if (!rememberIsPhoneDevice() || !rememberTvNearby()) return
-    NuvioOverlayButton(PhoneTvPages::open) { TvIcon(rememberTvConnected(), 18.dp) }
+    NuvioOverlayButton({ PhoneTvPages.open() }) { TvIcon(rememberTvConnected()) }
 }
 
 @Composable
-private fun TvIcon(on: Boolean, size: Dp = 24.dp) =
-    Icon(Icons.Default.Tv, stringResource(R.string.tv_link_play_on_tv), Modifier.size(size), tint = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
+private fun TvIcon(on: Boolean) =
+    Icon(Icons.Default.Tv, stringResource(R.string.tv_link_play_on_tv), Modifier.size(18.dp), tint = if (on) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
+
+/** The first TV this phone ever found, until [MobileTvFoundCard] about it is answered. */
+@Composable
+internal fun rememberNewTv(): NearbyTv? {
+    val isNew by PhoneTvLink.isNew.collectAsStateWithLifecycle()
+    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    return state.tvs.firstOrNull()?.takeIf { isNew && state.tv == null }
+}
 
 /** Shown once on Home, the first time the phone finds a TV: what it can do with it. */
 @Composable
-internal fun MobileTvFoundCard() {
-    val isNew by PhoneTvLink.isNew.collectAsStateWithLifecycle()
-    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    val tv = state.tvs.firstOrNull()
-    if (!isNew || tv == null || state.tv != null) return
+internal fun MobileTvFoundCard(tv: NearbyTv) {
     LaunchedEffect(Unit) { PhoneTvLink.told() }
     TvFoundCard(tv.name, onConnect = { PhoneTvLink.cardAnswered(); PhoneTvPages.open() }, onNotNow = PhoneTvLink::cardAnswered)
 }
@@ -188,23 +208,37 @@ internal fun TvFoundCard(name: String, onConnect: () -> Unit, onNotNow: () -> Un
     }
 }
 
-/** What the connected TV is playing, above the bottom bar. A tap opens the remote. */
+/**
+ * The one place for the TV on every page, above the bottom bar: Connect while one is around, then what it plays.
+ * [page]: the page that is open, which the TV opens too. [introduced]: the card about a new TV has its own Connect.
+ */
 @Composable
-internal fun MobileOnTvBar() {
+internal fun MobileOnTvBar(page: String?, introduced: Boolean) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    AnimatedVisibility(state.connected) { OnTvBar(state) }
+    AnimatedVisibility(rememberTvNearby() && !introduced) { OnTvBar(state) { PhoneTvPages.open(page) } }
 }
 
 @Composable
-internal fun OnTvBar(state: PhoneTvState) {
+internal fun OnTvBar(state: PhoneTvState, onOpen: () -> Unit) {
     val now = state.now
     Row(
-        Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).clickable(role = Role.Button, onClick = PhoneTvPages::open)
+        Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).clickable(role = Role.Button, onClick = onOpen)
             .heightIn(min = 56.dp).padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
-        Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.Secondary)
-        Column(Modifier.weight(1f).padding(vertical = NuvioTheme.spacing.xs)) {
+        Icon(Icons.Default.Tv, null, tint = if (state.connected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
+        if (!state.connected) {
+            // With more than one around, the next page has their names.
+            val only = state.tvs.singleOrNull()
+            Text(
+                when {
+                    state.tv != null -> stringResource(R.string.music_mx_connecting)
+                    only != null -> stringResource(R.string.tv_link_connect_to, only.name)
+                    else -> stringResource(R.string.tv_link_play_on_tv)
+                },
+                Modifier.weight(1f).padding(vertical = NuvioTheme.spacing.xs), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis
+            )
+        } else Column(Modifier.weight(1f).padding(vertical = NuvioTheme.spacing.xs)) {
             val on = stringResource(if (now.title.isEmpty()) R.string.tv_link_connected_to else R.string.tv_link_playing_on, state.tv?.name.orEmpty())
             if (now.title.isNotEmpty()) Text(now.title, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(on, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -223,7 +257,9 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
             // After a search the remote is what is needed, to choose a result.
             var searched by remember { mutableStateOf(false) }
             val search = state.now.search
+            val party = state.now.party
             if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
+            else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
             else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {
