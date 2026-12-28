@@ -96,7 +96,6 @@ import com.nuvio.tv.domain.model.PersonDetail
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.PosterCardDefaults
-import com.nuvio.tv.ui.components.LocalLandscapePosterMode
 import com.nuvio.tv.ui.components.rememberShimmerBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -223,26 +222,7 @@ private fun CastDetailContent(
     // Initial focus goes to the first poster once per screen visit, not on every filter change.
     val hasRequestedInitialFocus = remember { mutableStateOf(false) }
 
-    val globalLandscape = LocalLandscapePosterMode.current
-    val filmographyPosterStyle = remember(posterCardCornerRadiusDp, globalLandscape) {
-        if (globalLandscape) {
-            PosterCardStyle(
-                width = 112.dp,
-                height = 240.dp,
-                cornerRadius = posterCardCornerRadiusDp.dp,
-                focusedBorderWidth = PosterCardDefaults.Style.focusedBorderWidth,
-                focusedScale = PosterCardDefaults.Style.focusedScale
-            )
-        } else {
-            PosterCardStyle(
-                width = 112.dp,
-                height = 168.dp,
-                cornerRadius = posterCardCornerRadiusDp.dp,
-                focusedBorderWidth = PosterCardDefaults.Style.focusedBorderWidth,
-                focusedScale = PosterCardDefaults.Style.focusedScale
-            )
-        }
-    }
+    val filmographyPosterStyle = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle().copy(cornerRadius = posterCardCornerRadiusDp.dp)
 
     val firstPosterFocusRequester = remember { FocusRequester() }
     var isBiographyTruncated by rememberSaveable(person.tmdbId) { mutableStateOf(false) }
@@ -873,12 +853,13 @@ private fun CastDetailSkeleton(personName: String) {
                     .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = NuvioTheme.spacing.xs),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
+                val poster = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle()
                 repeat(7) {
-                    Column(modifier = Modifier.width(112.dp)) {
+                    Column(modifier = Modifier.width(poster.width)) {
                         Box(
                             modifier = Modifier
-                                .width(112.dp)
-                                .height(168.dp)
+                                .width(poster.width)
+                                .height(poster.height)
                                 .clip(RoundedCornerShape(PosterCardDefaults.Style.cornerRadius))
                                 .background(shimmerBrush)
                         )

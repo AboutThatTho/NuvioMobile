@@ -159,7 +159,8 @@ internal fun DiscoverTastePage(
             val down = nudge?.let { entry(TASTE_LEARN_KEY) }
             val room = maxHeight - NuvioTheme.spacing.xs * 2
             val tall = room.coerceAtMost(POSTER_TALLEST)
-            val poster = room.coerceAtMost(if (tablet) POSTER_TALLEST_TABLET else POSTER_TALLEST)
+            val homePoster = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle().height
+            val poster = room.coerceAtMost(if (tablet) POSTER_TALLEST_TABLET else homePoster)
             val titles = rememberLazyListState()
             when (row) {
                 DISCOVER_ROW_DIRECTORS -> DiscoverFaceRow(state.summary.directors, tall, down, focus, onOpenPerson)

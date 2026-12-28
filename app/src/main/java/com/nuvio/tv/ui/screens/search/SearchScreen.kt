@@ -67,8 +67,6 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.ui.components.CatalogRowSection
 import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.ErrorState
-import com.nuvio.tv.ui.components.PosterCardDefaults
-import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.stableKey
 import android.view.inputmethod.CompletionInfo
@@ -298,13 +296,7 @@ fun SearchScreen(
     val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
     val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
     val posterCardStyle = remember(cardWidthDp, cardCorner) {
-        PosterCardStyle(
-            width = cardWidthDp.dp,
-            height = (cardWidthDp * 3 / 2).dp,
-            cornerRadius = cardCorner,
-            focusedBorderWidth = PosterCardDefaults.Style.focusedBorderWidth,
-            focusedScale = PosterCardDefaults.Style.focusedScale
-        )
+        com.nuvio.tv.livetv.ui.homePosterCardStyle(cardWidthDp, cardCorner)
     }
 
     val trimmedQuery = remember(uiState.query) { uiState.query.trim() }

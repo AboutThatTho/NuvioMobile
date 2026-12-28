@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
 import com.nuvio.tv.livetv.modern.ModernPrefs
+import com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle
 import com.nuvio.tv.livetv.ui.rememberHomeWideCardSize
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 
@@ -16,8 +17,14 @@ import com.nuvio.tv.ui.components.LocalNuvioDensity
  * ([MuiScale]), which would draw the same number of dp smaller, so it is turned into this page's dp.
  */
 @Composable
-internal fun rememberMuiWideCardSize(): DpSize =
-    rememberHomeWideCardSize() * (LocalContext.current.resources.displayMetrics.density / LocalDensity.current.density)
+internal fun rememberMuiWideCardSize(): DpSize = rememberHomeWideCardSize() * muiCardFactor()
+
+/** Home's poster as it looks on the TV, in this page's dp ([rememberMuiWideCardSize]). */
+@Composable
+internal fun rememberMuiPosterSize(): DpSize = rememberHomePosterCardStyle().let { DpSize(it.width, it.height) } * muiCardFactor()
+
+@Composable
+private fun muiCardFactor(): Float = LocalContext.current.resources.displayMetrics.density / LocalDensity.current.density
 
 /**
  * How big the design is drawn on a page this big. Fitted both ways: a 16:10 monitor, a 4:3 or an ultrawide screen keeps

@@ -502,11 +502,7 @@ private fun TabbedGridContent(
         }
         currentTab.catalogRow != null -> {
             val items = currentTab.catalogRow.items
-            val usualCardStyle = PosterCardStyle(
-                width = uiState.posterCardWidthDp.dp,
-                height = (uiState.posterCardWidthDp * 1.5f).dp,
-                cornerRadius = uiState.posterCardCornerRadiusDp.dp
-            )
+            val usualCardStyle = com.nuvio.tv.livetv.ui.homePosterCardStyle(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp.dp)
             val itemFocusRequesters = remember(uiState.selectedTabIndex) { mutableMapOf<String, FocusRequester>() }
             var lastFocusedItemKey by remember(
                 uiState.selectedTabIndex,
@@ -601,7 +597,7 @@ private fun TabbedGridContent(
             val posterCardStyle = usualCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl * 2, NuvioTheme.spacing.lg, globalLandscape)
             LazyVerticalGrid(
                 state = gridState,
-                columns = GridCells.Adaptive(minSize = if (globalLandscape) posterCardStyle.height else posterCardStyle.width),
+                columns = GridCells.Adaptive(minSize = if (globalLandscape) posterCardStyle.landscapeWidth else posterCardStyle.width),
                 modifier = Modifier
                     .fillMaxSize()
                     .onFocusChanged { gridHasFocus = it.hasFocus }

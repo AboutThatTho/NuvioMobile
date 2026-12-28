@@ -293,11 +293,15 @@ Translations do not follow the English by themselves. After adding or rewording 
 A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
 `posterCardWidthDp`, 126 by default). Never write a card's width or height into a screen.
 
-- **Posters:** the poster size setting, through `PosterCardStyle` (`ui/components/PosterCardDefaults.kt`).
+Modern Home is the reference; Classic and Grid Home scale their own rows.
+
+- **Posters:** `rememberHomePosterCardStyle()` (`livetv/ui/HomeCardSize.kt`), or `homePosterCardStyle(width, corner)` where the
+  screen already has the setting: poster width x 0.84 x 1.08, and the wide card below with Landscape Posters on
+  (`landscapeWidth`).
 - **Wide cards** (Sports, Calendar, Live TV and the like): `rememberHomeWideCardSize()` (`livetv/ui/HomeCardSize.kt`), the
   size of Home's: poster width x 1.24 x 1.34, 16:9.
-- **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): Continue Watching's thumbnail size, or
-  nuTube's own Card Size setting.
+- **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): the wide card's size in rows and
+  grids, or nuTube's own Card Size setting.
 - **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
   `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
@@ -305,6 +309,7 @@ A card of the same kind is the same size on every page, and follows the user's p
   (`ui/components/PageCards.kt`), and the sizes above follow it by themselves. A poster page takes its width from
   `pageCardWidth()`, a grid its columns from `pageColumns()`, and every card its corners from `pageCorner()` or
   `pageCardShape()`. Home keeps the main setting. A new page gets a line in `CardPage`.
+- A grid may make its cards up to 8% smaller so one more fits in a line (`fittedCardWidth`, `fittedTo`), never bigger.
 - The gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
 

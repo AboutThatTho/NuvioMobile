@@ -78,6 +78,8 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.mui.MuiStillScroll
+import com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle
+import com.nuvio.tv.livetv.ui.rememberHomeWideCardSize
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -127,10 +129,7 @@ private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
 private const val WORD_KIND = "word_kind_"
 private val COMPACT_PAGE = 680.dp
-private const val ROW_TILES = 4
-/** The strip of tiles along the bottom, as a part of the page's height. */
-private const val STRIP_SHARE = .21f
-private val MOBILE_STRIP = 112.dp
+private const val PHONE_POSTER_SHARE = .2f
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
 /** How much of an upright phone's page the picture takes, from the top. */
 private const val PHONE_PICTURE = .66f
@@ -312,12 +311,13 @@ fun DiscoverScreen(
                 )
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsCompact()
-        val cardScale = com.nuvio.tv.ui.components.pageCardScale()
-        val stripHeight = (this@page.maxHeight * STRIP_SHARE * cardScale).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
-        // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
-        val mixTileHeight = if (phone) stripHeight else (discoverTileHeight(maxWidth, ROW_TILES) - .5.dp) * cardScale
+        val stripHeight = rememberHomeWideCardSize().width * 9f / 16f // As big as Home's
+        val homePoster = rememberHomePosterCardStyle().height
         // An upright phone has the words under the picture's subject, not over it.
-        val heroPlace = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.BottomStart else HERO_PLACE
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        val heroPlace = if (upright) Alignment.BottomStart else HERO_PLACE
+        // A short phone keeps the words off the faces: the posters give way there.
+        val posterHeight = if (upright) homePoster.coerceAtMost(this@page.maxHeight * PHONE_POSTER_SHARE) else homePoster
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
@@ -392,7 +392,7 @@ fun DiscoverScreen(
                     onTab = readyModel::focusTab,
                     onOwn = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe(family = true).encode() else null) }
                 )
-                DiscoverReadyTiles(readyState, mixTileHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
+                DiscoverReadyTiles(readyState, stripHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
                 DiscoverReadyFirstFocus(readyState, viewModel.focusKey, entry)
             } else if (countryOpen) {
                 val row = countryState.shownTab
@@ -425,7 +425,7 @@ fun DiscoverScreen(
                 })
                 DiscoverCountryTiles(
                     state = countryState,
-                    tileHeight = stripHeight,
+                    tileHeight = posterHeight,
                     focus = ::focus,
                     entry = entry,
                     onFocusTitle = countryModel::focusTitle,
@@ -505,7 +505,7 @@ fun DiscoverScreen(
                         up = entry(DISCOVER_FOCUS_PLAY)
                     )
                 }
-                DiscoverPickRow(state, saved, stripHeight, entry((tabOn ?: tabs.first()).key), ::focus, entry, viewModel, ::openPick) { pick ->
+                DiscoverPickRow(state, saved, posterHeight, entry((tabOn ?: tabs.first()).key), ::focus, entry, viewModel, ::openPick) { pick ->
                     posterOptions.controller.show(pick.toPreview(), null)
                 }
             }
@@ -546,11 +546,6 @@ fun DiscoverScreen(
 }
 
 private fun moodOf(key: String) = DiscoverMood.entries.firstOrNull { it.code == key.removePrefix(TAB_MOOD) }
-
-/** The height that makes [count] tiles fill the row exactly, each the same size. */
-@Composable
-private fun discoverTileHeight(rowWidth: Dp, count: Int): Dp =
-    (rowWidth - FOCUS_ROOM - DiscoverEndRoom - NuvioTheme.spacing.xl * (count - 1)) / count * 9f / 16f
 
 @Composable
 private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> {

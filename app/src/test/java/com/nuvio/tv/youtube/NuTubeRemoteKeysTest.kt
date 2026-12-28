@@ -400,15 +400,15 @@ class NuTubeRemoteKeysTest {
         settle(1500)
         assertEquals("Relevant 0", focused())
         assertFalse(listOpen())
-        fun right(name: String) = compose.onAllNodesWithText(name).fetchSemanticsNodes().maxOf { it.boundsInRoot.right }
         val edge = screen().right
         assertTrue("a card runs off under the row's fade", compose.onAllNodesWithText("Relevant 3").fetchSemanticsNodes().isNotEmpty())
         press(Key.DirectionDown)
         assertEquals("New 0", focused())
         val first = focusedBounds()
-        press(Key.DirectionRight, times = 3)
-        assertEquals("New 3", focused())
+        press(Key.DirectionRight, times = 2)
+        assertEquals("New 2", focused())
         assertEquals("one line", first.top, focusedBounds().top, 1f)
-        assertTrue("${focusedBounds()} $edge ${right("New 3")}", edge - focusedBounds().right <= 60f)
+        assertEquals("every card in the grid is as wide as Home's", first.width, focusedBounds().width, 1f)
+        assertTrue("room for one more: ${focusedBounds()} $edge", edge - focusedBounds().right < first.width)
     }
 }

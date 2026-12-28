@@ -69,7 +69,6 @@ import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import com.nuvio.tv.ui.screens.stream.PlayerChoiceDialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -171,11 +170,7 @@ fun LibraryScreen(
     val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
     val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
     val posterCardStyle = remember(cardWidthDp, cardCorner) {
-        PosterCardDefaults.Style.copy(
-            width = cardWidthDp.dp,
-            height = (cardWidthDp * 3 / 2).dp,
-            cornerRadius = cardCorner
-        )
+        com.nuvio.tv.livetv.ui.homePosterCardStyle(cardWidthDp, cardCorner)
     }.let { // No highlight on a phone
         it.copy(focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(it.focusedBorderWidth, 0.dp))
     }
@@ -288,7 +283,7 @@ fun LibraryScreen(
     val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) com.nuvio.tv.mobile.phonePosterCell(globalLandscape) else if (globalLandscape) gridCardStyle.height else gridCardStyle.width // 2-3 posters across in the mobile view
+            minSize = if (rememberIsMobileView()) com.nuvio.tv.mobile.phonePosterCell(globalLandscape) else if (globalLandscape) gridCardStyle.landscapeWidth else gridCardStyle.width // 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier

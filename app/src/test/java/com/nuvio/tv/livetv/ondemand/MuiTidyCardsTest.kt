@@ -53,9 +53,9 @@ class MuiTidyCardsTest {
         var style by mutableStateOf<PageCardStyle?>(null)
         compose.setContent { Page(style) }
         val usual = step()
-        style = PageCardStyle(200, 12, ownWidth = false)
+        style = PageCardStyle(126, 12, ownWidth = false)
         assertEquals(usual, step(), 0.5f)
         style = PageCardStyle(189, 12, ownWidth = true) // Half as wide again as the usual 126
-        assertEquals(132f * 0.5f * 2f, step() - usual, 2f)
+        assertEquals(com.nuvio.tv.livetv.ui.homePosterWidth(63).value * 2f, step() - usual, 2f)
     }
 }

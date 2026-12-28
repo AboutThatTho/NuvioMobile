@@ -108,10 +108,11 @@ fun MoreLikeThisSection(
         Modifier
     }
 
-    val landscapeStyle = remember(posterCardCornerRadius) {
+    val wideCard = com.nuvio.tv.livetv.ui.rememberHomeWideCardSize() // As big as Home's
+    val landscapeStyle = remember(posterCardCornerRadius, wideCard) {
         PosterCardStyle(
-            width = 260.dp,
-            height = 146.dp,
+            width = wideCard.width,
+            height = wideCard.height,
             cornerRadius = posterCardCornerRadius,
             focusedBorderWidth = NuvioTheme.spacing.xxs,
             focusedScale = 1.02f

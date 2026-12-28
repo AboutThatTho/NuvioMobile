@@ -94,9 +94,6 @@ private const val FIND = "find"
 private const val TAB_COMING = "tab_coming"
 private const val TAB_SHOW = "tab_show_"
 private val COMPACT_PAGE = 680.dp
-private val TILE_LOWEST = 150.dp
-private val MOBILE_TILE_LOWEST = 104.dp
-private val TILE_TALLEST = 216.dp
 private const val ADD_TILE_KEY = "add"
 private const val ADJUST = "adjust"
 
@@ -161,8 +158,7 @@ fun DiscoverMixScreen(
 
     BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) {
         val compact = maxHeight < COMPACT_PAGE
-        val phone = com.nuvio.tv.mobile.rememberIsCompact()
-        val tileHeight = if (phone) (maxHeight * .3f).coerceIn(MOBILE_TILE_LOWEST, TILE_LOWEST) else (maxHeight * .3f).coerceIn(TILE_LOWEST, TILE_TALLEST)
+        val tileHeight = com.nuvio.tv.livetv.ui.rememberHomeWideCardSize().width * 9f / 16f // As big as Home's
         DiscoverBackdrop(art)
         Column(
             modifier = Modifier

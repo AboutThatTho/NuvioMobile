@@ -774,11 +774,9 @@ fun ModernHomeContent(
 
     val portraitBaseWidth = uiState.posterCardWidthDp.dp
     val portraitBaseHeight = uiState.posterCardHeightDp.dp
-    val portraitModernPosterScale = 1.08f
-    val landscapeModernPosterScale = 1.34f
-    val portraitCatalogCardWidth = portraitBaseWidth * 0.84f * portraitModernPosterScale
-    val portraitCatalogCardHeight = portraitBaseHeight * 0.84f * portraitModernPosterScale
-    val landscapeCatalogCardWidth = portraitBaseWidth * 1.24f * landscapeModernPosterScale
+    val portraitCatalogCardWidth = portraitBaseWidth * com.nuvio.tv.livetv.ui.HOME_POSTER_SCALE // Every page's cards follow these two
+    val portraitCatalogCardHeight = portraitBaseHeight * com.nuvio.tv.livetv.ui.HOME_POSTER_SCALE
+    val landscapeCatalogCardWidth = portraitBaseWidth * com.nuvio.tv.livetv.ui.HOME_WIDE_SCALE
     val landscapeCatalogCardHeight = landscapeCatalogCardWidth / 1.77f
     // Poster style reuses the portrait catalog dimensions so its artwork matches the catalogs below it.
     val continueWatchingStyle = uiState.continueWatchingCardStyle

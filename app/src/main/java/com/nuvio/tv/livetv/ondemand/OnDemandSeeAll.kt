@@ -145,10 +145,10 @@ internal fun OnDemandSeeAll(
         }
 
         BoxWithConstraints {
-        val fitted = posterCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl - NuvioTheme.spacing.xl, NuvioTheme.spacing.md, landscape = false)
+        val fitted = posterCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl - NuvioTheme.spacing.xl, NuvioTheme.spacing.md, com.nuvio.tv.ui.components.LocalLandscapePosterMode.current)
         LazyVerticalGrid(
             state = gridState,
-            columns = GridCells.Adaptive(minSize = fitted.width),
+            columns = GridCells.Adaptive(minSize = if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) fitted.landscapeWidth else fitted.width),
             contentPadding = PaddingValues(
                 start = NuvioTheme.spacing.xxxl,
                 end = NuvioTheme.spacing.xl,

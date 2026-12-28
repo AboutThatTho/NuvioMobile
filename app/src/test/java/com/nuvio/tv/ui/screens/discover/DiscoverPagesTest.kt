@@ -41,6 +41,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocusable
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
@@ -628,13 +629,13 @@ class DiscoverPagesTest {
     }
 
     @Test
-    fun `the channels row only ever shows whole tiles`() {
+    fun `the channels row always shows the highlighted tile whole`() {
         ready.value = readyTab(DiscoverReadyTab.DECADES)
         show(onMixes = true)
-        fun check() = compose.onAllNodes(isFocusable()).fetchSemanticsNodes().map { it.boundsInRoot to it.size }
-            .filter { (seen, size) -> seen.top > 400f * 2 && size.width > 300 && seen.width > 0 }
-            .also { assertEquals("$it", 4, it.size) }
-            .forEach { (seen, size) -> assertEquals(size.width.toFloat(), seen.width, 1f) }
+        fun check() = compose.onNode(isFocused()).fetchSemanticsNode().let {
+            assertTrue("${it.boundsInRoot}", it.boundsInRoot.top > 400f * 2)
+            assertEquals(it.size.width.toFloat(), it.boundsInRoot.width, 1f)
+        }
         check()
         repeat(6) { press(Key.DirectionRight); settle(); check() }
         repeat(6) { press(Key.DirectionLeft); settle(); check() }

@@ -820,8 +820,9 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
                 )
             }
         }
+        val poster = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle()
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(150.dp, 100.dp)),
+            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) poster.landscapeWidth else poster.width, 100.dp)),
             state = gridState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.md, horizontal = NuvioTheme.spacing.xs),
@@ -831,6 +832,7 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
             itemsIndexed(items, key = { _, item -> item.meta.id }) { index, item ->
                 GridContentCard(
                     item = item.meta,
+                    posterCardStyle = poster,
                     isWatched = item.watched,
                     focusRequester = if (index == focusedIndex) first else null,
                     showReleaseInfo = true,

@@ -186,8 +186,9 @@ fun DiscoverQuickStartScreen(onDone: () -> Unit, viewModel: DiscoverQuickStartVi
             AskButton(stringResource(R.string.discover_picks_quick_done), { viewModel.finish(onDone) }, primary = true, enabled = state.chosen.isNotEmpty())
         }
         Text(stringResource(R.string.discover_picks_quick_sub), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+        val poster = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle()
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(150.dp, 100.dp)),
+            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) poster.landscapeWidth else poster.width, 100.dp)),
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(NuvioTheme.spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
@@ -197,6 +198,7 @@ fun DiscoverQuickStartScreen(onDone: () -> Unit, viewModel: DiscoverQuickStartVi
                 Box {
                     GridContentCard(
                         item = pick.toCard(),
+                        posterCardStyle = poster,
                         focusRequester = if (pick == state.picks.first()) first else null,
                         showReleaseInfo = true,
                         onFocused = {},

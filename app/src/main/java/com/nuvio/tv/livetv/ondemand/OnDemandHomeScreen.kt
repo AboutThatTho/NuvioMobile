@@ -532,7 +532,7 @@ fun OnDemandHomeScreen(
                     title = seeAllUid?.let { viewModel.tidyFolderTitle(it) },
                     empty = seeAllUid in state.emptyFolders,
                     row = seeAllRow,
-                    posterCardStyle = posterCardStyle,
+                    posterCardStyle = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle(),
                     showLabels = ui.posterLabelsEnabled,
                     onOpen = { open(it) },
                     onFocus = onItemFocus,

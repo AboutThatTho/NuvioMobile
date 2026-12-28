@@ -57,7 +57,6 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.components.PosterCardDefaults
-import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.HomeEvent
 import com.nuvio.tv.ui.screens.home.HomeViewModel
@@ -70,7 +69,6 @@ import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.ui.components.fittedTo
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlin.math.roundToInt
 
 /** Stable focus key for a catalog poster (survives list reloads; not a grid index). */
 private fun catalogItemFocusKey(item: MetaPreview): String = "${item.apiType}:${item.id}"
@@ -92,14 +90,8 @@ fun CatalogSeeAllScreen(
     val fullCatalogRows by viewModel.fullCatalogRows.collectAsState()
     val focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // No highlight on a phone
     val usualCardStyle = remember(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp, focusedBorderWidth) {
-        val computedHeightDp = (uiState.posterCardWidthDp * 1.5f).roundToInt()
-        PosterCardStyle(
-            width = uiState.posterCardWidthDp.dp,
-            height = computedHeightDp.dp,
-            cornerRadius = uiState.posterCardCornerRadiusDp.dp,
-            focusedBorderWidth = focusedBorderWidth,
-            focusedScale = PosterCardDefaults.Style.focusedScale
-        )
+        com.nuvio.tv.livetv.ui.homePosterCardStyle(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp.dp)
+            .copy(focusedBorderWidth = focusedBorderWidth)
     }
 
     BackHandler { onBackPress() }
@@ -265,7 +257,7 @@ fun CatalogSeeAllScreen(
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Adaptive(
-                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.height else posterCardStyle.width, com.nuvio.tv.mobile.phonePosterCell(landscapeCards)) // Three across on a phone, two when they are wide
+                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.landscapeWidth else posterCardStyle.width, com.nuvio.tv.mobile.phonePosterCell(landscapeCards)) // Three across on a phone, two when they are wide
                     ),
                     modifier = Modifier.dpadRepeatThrottle(),
                     contentPadding = PaddingValues(

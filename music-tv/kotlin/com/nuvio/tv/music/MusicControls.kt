@@ -104,7 +104,7 @@ internal fun rememberMusicVideoWidth(): Dp {
 }
 
 /** Home's wide card is this much wider than its poster (HomeCardSize.kt). */
-private const val HOME_WIDE_TO_POSTER = 1.34f
+private const val HOME_WIDE_TO_POSTER = com.nuvio.tv.livetv.ui.HOME_WIDE_SCALE / com.nuvio.tv.livetv.ui.HOME_POSTER_SCALE
 
 /** A panel that closes gives the highlight back to the button it was opened from ([MuiFocusMemory]). */
 private fun Modifier.musicReturnFocus(): Modifier = composed {

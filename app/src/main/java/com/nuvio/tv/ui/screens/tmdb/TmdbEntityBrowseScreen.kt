@@ -84,7 +84,6 @@ import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
-import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.util.spokenHeading
@@ -192,7 +191,7 @@ private fun TmdbEntityBrowseContent(
         }
     }
 
-    val posterCardStyle = PosterCardDefaults.Style.copy(
+    val posterCardStyle = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle().copy(
         cornerRadius = posterCardCornerRadiusDp.dp
     )
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current

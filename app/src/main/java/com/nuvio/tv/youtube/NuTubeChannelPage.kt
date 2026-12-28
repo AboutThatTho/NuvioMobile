@@ -200,7 +200,7 @@ private val CHANNEL_ROW_BOTTOM_ROOM = 24.dp
 /** The channel header's height: what the page has left once the top line and the whole first row of cards are on it. */
 @Composable
 private fun rememberChannelHeaderHeight(pageInsets: Dp): Dp {
-    val thumb = (rememberNuTubeCardWidth(pageInsets, inRow = true) - CARD_PADDING * 2) * 9f / 16f
+    val thumb = (rememberNuTubeCardWidth(pageInsets) - CARD_PADDING * 2) * 9f / 16f
     val type = MaterialTheme.typography
     val pageHeight = LocalWindowInfo.current.containerSize.height
     return with(LocalDensity.current) {
