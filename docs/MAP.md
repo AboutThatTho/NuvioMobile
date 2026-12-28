@@ -287,7 +287,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/player/dvmkv
 
+- `DolbyAtmosMetadata.java`
+- `DolbyAudioUtil.java`
 - `DtsStreamType.java`
+- `MatroskaEarlyAudioAnalyzer.java`
 
 ## tv/core/profile
 
@@ -1384,6 +1387,10 @@ shared helpers: `docs/HELPERS.md`.
 - `WatchQueueTest.kt`: WatchQueueTest
 - `WholeSeasonFilesTest.kt`: WholeSeasonFilesTest
 
+## app/src/test/java/com/nuvio/tv/core/player/dvmkv
+
+- `MatroskaDolbyAtmosDetectionTest.kt`: MatroskaDolbyAtmosDetectionTest
+
 ## app/src/test/java/com/nuvio/tv/core/server
 
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
@@ -1650,6 +1657,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
+- `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
@@ -3826,7 +3834,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine()
 - `PlayerRuntimeControllerLifecycle.kt`: releasePlayer(), notifyAudioSessionUpdate()
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), clearNextEpisodeAndCancelPostPlay(), applyRecomputedNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), +4
-- `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +14
+- `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +15
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
@@ -3844,7 +3852,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerSubtitleTiming.kt`: subtitleHttpClient, subtitleUnvalidatedTlsHttpClient, showSubtitleTimingDialog(), dismissSubtitleTimingDialog(), captureSubtitleAutoSyncTime(), applySubtitleAutoSyncCue(), reloadSubtitleAutoSyncCues(), resetSubtitleAutoSyncState(), downloadSubtitleBody(), playingSubtitleEpisode(), +10
 - `PlayerRuntimeControllerTorrent.kt`: startTorrentStream(), stopTorrentStream(), observeTorrentState(), launchTorrentSourceStream()
 - `PlayerRuntimeControllerTrackSelection.kt`: filterEpisodeStreamsByAddon(), showControlsTemporarily(), showSeekOverlayTemporarily(), selectAudioTrack(), rememberAudioSelection(), applyAddonSubtitleOverride(), applyAddonSubtitleOverrideByLanguage(), selectSubtitleTrack(), rememberInternalSubtitleSelection(), disableSubtitles(), +14
-- `PlayerRuntimeControllerTracks.kt`: updateAvailableTracks(), maybeAdjustLibassPipelineForTracks(), H265_NAL_UNIT_TYPE_SPS, applyPersistedTrackPreference()
+- `PlayerRuntimeControllerTracks.kt`: updateAvailableTracks(), maybeAdjustLibassPipelineForTracks(), H265_NAL_UNIT_TYPE_SPS, applyPersistedTrackPreference(), refreshSelectedAudioTrackFormat()
 - `PlayerRuntimeControllerUsenet.kt`: resolveUsenetForSwitch()
 - `PlayerScreen.kt`: PLAYER_CONTROLS_FADE_DURATION_MS, playerBackTreatsSkipAsAutoPlay(), playerBackOpensCurrentEpisodeStreams(), PlayerScreen()
 - `PlayerScrobblePolicy.kt`: trackingActionForNonPlayingState(), shouldSendPauseScrobble(), shouldSendStopScrobble(), isSessionlessStop(), shouldSendStartAboveCompletionBar()

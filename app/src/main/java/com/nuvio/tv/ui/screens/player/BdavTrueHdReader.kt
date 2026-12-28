@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import androidx.media3.common.C
 import androidx.media3.common.Format
+import androidx.media3.common.Metadata
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.ParsableByteArray
 import androidx.media3.extractor.Ac3Util
@@ -11,6 +12,8 @@ import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.extractor.ts.ElementaryStreamReader
 import androidx.media3.extractor.ts.PesReader
 import androidx.media3.extractor.ts.TsPayloadReader
+import com.nuvio.tv.core.player.dvmkv.DolbyAtmosMetadata
+import com.nuvio.tv.core.player.dvmkv.DolbyAudioUtil
 
 /**
  * Reads Blu-ray stream types the way the disc defines them. Media3's TS payload readers skip
@@ -115,7 +118,7 @@ internal class BdavTrueHdReader(
             // Each access unit starts with a check nibble and its length in 16-bit words.
             val unitLength = (((packet[position].toInt() and 0x0F) shl 8) or (packet[position + 1].toInt() and 0xFF)) * 2
             if (unitLength < 4 || position + unitLength > packetLength) break
-            if (isMajorSync(packet, position, unitLength)) onMajorSync(position)
+            if (isMajorSync(packet, position, unitLength)) onMajorSync(position, unitLength)
             if (synced && unitTimeUs != C.TIME_UNSET) {
                 appendToChunk(position, unitLength, unitTimeUs)
                 if (chunkUnits == Ac3Util.TRUEHD_RECHUNK_SAMPLE_COUNT) flushChunk()
@@ -126,21 +129,23 @@ internal class BdavTrueHdReader(
         nextUnitTimeUs = unitTimeUs
     }
 
-    private fun onMajorSync(position: Int) {
+    private fun onMajorSync(position: Int, unitLength: Int) {
         if (!formatEmitted) {
             val info = parseMajorSync(packet, position) ?: return
             sampleRate = info.sampleRate
-            output.format(
-                Format.Builder()
-                    .setId(formatId)
-                    .setContainerMimeType(MimeTypes.VIDEO_MP2T)
-                    .setSampleMimeType(MimeTypes.AUDIO_TRUEHD)
-                    .setChannelCount(info.channelCount)
-                    .setSampleRate(info.sampleRate)
-                    .setLanguage(language)
-                    .setRoleFlags(roleFlags)
-                    .build()
-            )
+            val isAtmos = DolbyAudioUtil.isTrueHdMajorSyncAtmos(packet, position, unitLength)
+            val formatBuilder = Format.Builder()
+                .setId(formatId)
+                .setContainerMimeType(MimeTypes.VIDEO_MP2T)
+                .setSampleMimeType(MimeTypes.AUDIO_TRUEHD)
+                .setChannelCount(info.channelCount)
+                .setSampleRate(info.sampleRate)
+                .setLanguage(language)
+                .setRoleFlags(roleFlags)
+            if (isAtmos) {
+                formatBuilder.setMetadata(Metadata(DolbyAtmosMetadata.INSTANCE))
+            }
+            output.format(formatBuilder.build())
             formatEmitted = true
         }
         val samples = Ac3Util.parseTrueHdSyncframeAudioSampleCount(packet.copyOfRange(position, position + Ac3Util.TRUEHD_SYNCFRAME_PREFIX_LENGTH))
