@@ -55,16 +55,18 @@ import kotlinx.coroutines.delay
 
 /*
  * The remote's other tab: a page about what the connected TV plays, so nothing has to cover the picture there. A nuTube
- * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt), a game its score and stats (MobileTvGame.kt).
+ * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt), a game its score and stats (MobileTvGame.kt), a film or
+ * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt).
  */
 
-internal enum class AboutTv { NUTUBE, MUSIC, GAME }
+internal enum class AboutTv { NUTUBE, MUSIC, GAME, FILM }
 
 /** Which page there is about what the TV plays; null for none. */
 internal fun TvState.about(): AboutTv? = when {
     nuTube.isNotEmpty() -> AboutTv.NUTUBE
     song.isNotEmpty() -> AboutTv.MUSIC
     game != null -> AboutTv.GAME
+    film != null -> AboutTv.FILM
     else -> null
 }
 
@@ -74,6 +76,7 @@ internal fun ColumnScope.TvCompanion(
     name: String, state: PhoneTvState, send: (PhoneSays) -> Unit, onOpenMusic: () -> Unit,
     aboutVideo: @Composable () -> YouTubePlayerViewModel = { hiltViewModel(key = "nutube on tv") }, // theme-check: ok: a key
     openOnRemote: Boolean = false,
+    onOpenPerson: (Int, String) -> Unit = { _, _ -> },
     gameDetails: @Composable (SportsEvent, Long) -> GameDetails = { game, delay -> rememberTvGameDetails(game, delay) },
     remote: @Composable () -> Unit,
 ) {
@@ -91,7 +94,7 @@ internal fun ColumnScope.TvCompanion(
             when (about) {
                 AboutTv.MUSIC -> R.string.music_nav_label
                 AboutTv.GAME -> R.string.iptv_panel_game
-                AboutTv.NUTUBE -> R.string.video_section
+                AboutTv.NUTUBE, AboutTv.FILM -> R.string.video_section
             }
         ), selected = !onRemote, onClick = { onRemote = false }, lift = false)
         NuvioTab(stringResource(R.string.tv_link_remote), selected = onRemote, onClick = { onRemote = true }, lift = false)
@@ -100,6 +103,7 @@ internal fun ColumnScope.TvCompanion(
         onRemote -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { remote() }
         about == AboutTv.NUTUBE -> TvNuTubePage(state, send, aboutVideo())
         about == AboutTv.GAME -> TvGamePage(state, send, gameDetails)
+        about == AboutTv.FILM -> TvFilmPage(state, send, onOpenPerson)
         else -> TvMusicPage(state, send, onOpenMusic)
     }
 }

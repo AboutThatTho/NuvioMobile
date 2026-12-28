@@ -22,7 +22,11 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.OnTvChapter
+import com.nuvio.tv.core.tvlink.OnTvChoice
+import com.nuvio.tv.core.tvlink.OnTvFilm
 import com.nuvio.tv.core.tvlink.OnTvGame
+import com.nuvio.tv.core.tvlink.OnTvPerson
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.livetv.sports.GameDetails
 import com.nuvio.tv.livetv.sports.GameExtras
@@ -121,7 +125,7 @@ class MobileTvCompanionTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) {
-                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
+                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }, onOpenPerson = { id, name -> opened = id to name }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
             } }
         }
         picture(name)
@@ -205,6 +209,39 @@ class MobileTvCompanionTest {
     @Test @Config(qualifiers = "iw-$SMALL") fun `a game in Hebrew`() = game("hebrew")
     @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a game on a phone held sideways`() = game("sideways")
     @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `a game on a tablet`() = game("tablet")
+
+    private var opened: Pair<Int, String>? = null
+
+    private fun film(name: String) {
+        show("film-$name", TvState(
+            "The Lord of the Rings: The Fellowship of the Ring Extended Edition", "Breaking Bad", TvState.Kind.VIDEO, playing = false, positionMs = 610_000, durationMs = 9_000_000, canSkip = true, canSeek = true,
+            film = OnTvFilm(
+                cast = List(14) { OnTvPerson(if (it == 1) "Christopher Longfirstname van der Longlastname-Hyphenated" else "Actor $it", if (it == 1) "Commander Jonathan Archibald Longcharacter of the Northern Watch" else "Role $it", null, it.takeIf { n -> n != 2 }) },
+                chapters = List(20) { OnTvChapter(if (it == 2) long else "Chapter ${it + 1}", it * 300_000L) },
+                audio = listOf(OnTvChoice("0", "English Dolby Atmos 7.1", "English  •  TrueHD", on = true), OnTvChoice("1", "Commentary with the director, the writers and most of the cast", "English  •  AAC")),
+                subtitles = listOf(OnTvChoice("off", "None"), OnTvChoice("internal:3", "English (SDH)", "Built-in", on = true, group = "English"), OnTvChoice("addon:x", "English", "OpenSubtitles v3  •  The.Lord.of.the.Rings.2001.EXTENDED.2160p.UHD.BluRay.x265-GROUP", group = "English"), OnTvChoice("internal:4", "Forced", "Built-in", group = "Deutsch"))
+            )
+        ))
+        tap("Actor 0")
+        assertEquals(0 to "Actor 0", opened)
+        tap("Actor 2") // Nothing to open
+        assertEquals(0 to "Actor 0", opened)
+        tap(text(R.string.player_chapters)); picture("film-$name-chapters")
+        tap("Chapter 4")
+        assertEquals(PhoneSays.Seek(900_000), sent.last())
+        tap(text(R.string.subtitle_dialog_title)); picture("film-$name-subtitles")
+        tap("None")
+        assertEquals(PhoneSays.Choose(audio = false, "off"), sent.last())
+        tap(text(R.string.audio_dialog_title)); picture("film-$name-audio")
+        tap("Commentary with the director, the writers and most of the cast")
+        assertEquals(PhoneSays.Choose(audio = true, "1"), sent.last())
+    }
+
+    @Test fun `a film has its cast, chapters, subtitles and sound`() = film("phone")
+    @Test @Config(qualifiers = "de-$SMALL") fun `a film on a small phone in German`() = film("german")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `a film in Tamil`() = film("tamil")
+    @Test @Config(qualifiers = "iw-$SMALL") fun `a film in Hebrew`() = film("hebrew")
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a film on a phone held sideways`() = film("sideways")
 
     private fun music(name: String) {
         show("music-$name", song)

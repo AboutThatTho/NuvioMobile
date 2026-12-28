@@ -324,7 +324,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, GivenVideo, +7
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, GivenVideo, +11
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
 - `TvSearches.kt`: TvSearchesEntryPoint, TvSearches
 
@@ -686,6 +686,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
+- `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage()
 - `MobileTvNuTube.kt`: TvNuTubePage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), PhoneTvLinkEffect(), MobileTvButton(), HomeTopBarTvButton(), MobileTvFoundCard(), TvFoundCard(), MobileOnTvBar(), OnTvBar(), +4
@@ -978,7 +979,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSelectionCards.kt`: SubtitleLanguageCard(), SubtitleOptionCard(), OverlayLoadingCard(), OverlayEmptyCard(), OverlaySectionCard()
 - `SubtitleSelectionControls.kt`: StepperRow(), ToggleChip(), ColorChipRow()
 - `SubtitleSelectionFocus.kt`: StyleFocusKey, OverlayFocusRail, isHdrBrightnessFocusKey(), isAssAlwaysEnabledFocusKey(), styleListIndexForFocusKey(), rememberFocusRequesterMap(), rememberStyleFocusRequesters(), preferredVisibleStartIndex()
-- `SubtitleSelectionItems.kt`: SubtitleLanguageRailItem, SubtitleOptionKind, SubtitleOptionRailItem, buildSubtitleLanguageRailItems(), buildSubtitleOptionRailItems(), selectedSubtitleLanguageKey(), selectedSubtitleOptionId(), subtitleFormatBadge(), normalizeOverlayLanguageKey()
+- `SubtitleSelectionItems.kt`: SubtitleLanguageRailItem, SubtitleOptionKind, SubtitleOptionRailItem, buildSubtitleLanguageRailItems(), buildSubtitleOptionRailItems(), selectedSubtitleLanguageKey(), selectedSubtitleOptionId(), subtitleFormatBadge(), addonSubtitleOptionId(), normalizeOverlayLanguageKey()
 - `SubtitleSelectionRails.kt`: RailFadeIn(), SubtitleLanguageRail(), SubtitleOptionsRail(), RailColumn()
 - `SubtitleSelectionStyleRail.kt`: SubtitleStyleRail()
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
@@ -3448,7 +3449,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
+- `MobileTvFilm.kt`: TvFilmPage()
 
 ## tv/settings/sharing
 
@@ -3784,6 +3785,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsBrightness.kt`: playerControlsBrightness()
 - `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay(), DebugStatsPanel()
 - `PlayerDisplayModeUtils.kt`: PlayerDisplayModeUtils
+- `PlayerFilmForPhone.kt`: PlayerFilmForPhone, chooseFromPhone()
 - `PlayerFirstFrameCodecRecoveryPolicy.kt`: PlayerFirstFrameCodecRecoveryPolicy
 - `PlayerFirstFrameWatchdogPolicy.kt`: PlayerFirstFrameWatchdogPolicy
 - `PlayerFrameRateHeuristics.kt`: PlayerFrameRateHeuristics

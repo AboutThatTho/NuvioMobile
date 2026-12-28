@@ -80,6 +80,7 @@ class VideoMovesTest {
         override fun setPaused(paused: Boolean) { still = paused }
         override fun skip(forward: Boolean) = Unit
         override fun seekTo(positionMs: Long) = Unit
+        override fun choose(audio: Boolean, id: String) = Unit
         override fun request() = what
         override fun leave() { left = true }
     }

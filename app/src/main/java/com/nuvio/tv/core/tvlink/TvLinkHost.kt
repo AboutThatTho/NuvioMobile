@@ -52,6 +52,8 @@ internal interface WatchedOnTv {
     fun setPaused(paused: Boolean)
     fun skip(forward: Boolean)
     fun seekTo(positionMs: Long)
+    /** The sound or subtitles with this id ([OnTvFilm]). */
+    fun choose(audio: Boolean, id: String)
     /** What plays and where it is, to go on with on another screen; null for what only this device has. */
     fun request(): PlayOnTvRequest?
     /** Closes the player: it plays on another screen now. */
@@ -231,6 +233,7 @@ internal object TvLinkHost : TvLinkOwner {
                 is PhoneSays.Queue -> if (message.add) WatchQueue.add(message.title) else WatchQueue.remove(message.title)
                 is PhoneSays.Pause -> pause(message.paused)
                 is PhoneSays.Seek -> player?.seekTo(message.positionMs) ?: ownAudio()?.let { InAppMusic.seekTo(message.positionMs) }
+                is PhoneSays.Choose -> player?.choose(message.audio, message.id)
                 is PhoneSays.Video -> message.video.toItem().let { video ->
                     when (message.place) {
                         QueuePlace.NEXT -> NuTubeQueue.playNext(video)

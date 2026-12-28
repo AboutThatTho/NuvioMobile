@@ -6,6 +6,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.core.tvlink.MovedVideo
 import com.nuvio.tv.core.tvlink.TvLinkHost
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.first
  */
 @Composable
 internal fun TvLinkPlayerHook(viewModel: PlayerViewModel, args: Bundle? = null, onLeave: () -> Unit = {}) {
+    val context = LocalContext.current
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel, ui.currentVideoId) { viewModel.leftQueue() }
     LaunchedEffect(viewModel) {
@@ -29,6 +31,7 @@ internal fun TvLinkPlayerHook(viewModel: PlayerViewModel, args: Bundle? = null, 
     }
     val leaves by rememberUpdatedState(onLeave)
     DisposableEffect(viewModel) {
+        val film = PlayerFilmForPhone(context.applicationContext)
         val watched = object : WatchedOnTv {
             override fun state(): TvState {
                 val ui = viewModel.uiState.value
@@ -39,8 +42,10 @@ internal fun TvLinkPlayerHook(viewModel: PlayerViewModel, args: Bundle? = null, 
                     positionMs = time.currentPosition, durationMs = if (time.isLive) 0L else time.duration, canSkip = !time.isLive && time.duration > 0L,
                     canSeek = !time.isLive && time.duration > 0L,
                     nuTube = ui.contentId?.takeIf(YouTubeProgress::isYouTubeId)?.removePrefix(YouTubeProgress.ID_PREFIX).orEmpty(),
+                    film = if (time.isLive || viewModel.isYouTubePlayback()) null else film.of(ui),
                 )
             }
+            override fun choose(audio: Boolean, id: String) = viewModel.chooseFromPhone(audio, id)
             override fun setPaused(paused: Boolean) = viewModel.setRemotePaused(paused)
             override fun skip(forward: Boolean) = viewModel.onEvent(if (forward) PlayerEvent.OnSeekForward else PlayerEvent.OnSeekBackward)
             override fun seekTo(positionMs: Long) = viewModel.onEvent(PlayerEvent.OnSeekTo(positionMs))

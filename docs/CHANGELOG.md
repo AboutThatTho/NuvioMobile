@@ -15,6 +15,7 @@ Everything since 1.3.0-beta.3.
 - Move a video from the TV to your phone: with your phone connected, the TV's player has a Watch on Phone button. The phone goes on where the TV was, and the TV closes the video.
 - Search the TV from your phone: the remote has a search box, so you type on the phone's keyboard, with the TV's recent searches one tap away. It searches what the TV has open: movies and shows, Live TV, nuTube or Music.
 - While a channel shows a game, the phone's remote opens on its score, events, stats, line-ups, top players and table. It follows the TV's Score Delay, and shows nothing with Hide Scores on.
+- While a movie or episode plays on the TV, the phone's remote opens on its cast, chapters, subtitles and audio. Tap an actor for their page on the phone, a chapter to go there, or a language to switch to it, with no menu over the picture.
 - Settings › VPN: every setting, choice, button and pop-up title is in Title Case.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.

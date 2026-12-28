@@ -77,6 +77,7 @@ import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioOverlayButton
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.home.BAR_GAP
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.coroutineScope
@@ -124,7 +125,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
     if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || state.now.about() != null)) { close ->
-        TvPages(state, onOpenMusic = { close(onOpenMusic) }, close)
+        TvPages(state, onOpenMusic = { close(onOpenMusic) }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
     }
     // The TV went away while something else was open here.
     val lost = state.problem?.takeIf { !PhoneTvPages.isOpen }?.let { problemText(it, state.tv?.name.orEmpty()) }
@@ -215,7 +216,7 @@ internal fun OnTvBar(state: PhoneTvState) {
 
 /** Picking a TV, waiting for its yes, then the remote. */
 @Composable
-internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = {}, close: (then: () -> Unit) -> Unit) {
+internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = {}, onOpenPerson: (Int, String) -> Unit = { _, _ -> }, close: (then: () -> Unit) -> Unit) {
     val tv = state.tv
     when {
         state.connected && tv != null -> {
@@ -224,7 +225,7 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
             var searched by remember { mutableStateOf(false) }
             val search = state.now.search
             if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
-            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched) { remote(false) }
+            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {
             Heading(tv.name)

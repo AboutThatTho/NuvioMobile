@@ -42,6 +42,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("waiting_song") data class PickSong(val id: String, val at: Int, val remove: Boolean) : PhoneSays
     /** The video of [TvState.given] opens on the phone, so the TV closes it. */
     @Serializable @SerialName("took") data class Took(val number: Long) : PhoneSays
+    /** One of [OnTvFilm.audio] or [OnTvFilm.subtitles], by its id. */
+    @Serializable @SerialName("choose") data class Choose(val audio: Boolean, val id: String) : PhoneSays
     /** The search as it is being typed, shown on the TV while its search page is open. */
     @Serializable @SerialName("type") data class Type(val words: String) : PhoneSays
     /** Searches for [words] on the TV, in [TvSearch.area]. */
@@ -122,6 +124,27 @@ internal data class PlayOnTvRequest(
 @Serializable
 internal data class GivenVideo(val number: Long, val to: String, val what: PlayOnTvRequest)
 
+/** What the phone shows about the film or episode that is on: who is in it, its chapters, and the sound and subtitles to choose from. */
+@Serializable
+@Immutable
+internal data class OnTvFilm(
+    val cast: List<OnTvPerson> = emptyList(), val chapters: List<OnTvChapter> = emptyList(), val audio: List<OnTvChoice> = emptyList(), val subtitles: List<OnTvChoice> = emptyList(),
+)
+
+/** [id]: TMDB's, for the page about them. */
+@Serializable
+@Immutable
+internal data class OnTvPerson(val name: String, val character: String? = null, val photo: String? = null, val id: Int? = null)
+
+@Serializable
+@Immutable
+internal data class OnTvChapter(val title: String, val startMs: Long)
+
+/** [on]: the one in use. [group]: the heading it is under. */
+@Serializable
+@Immutable
+internal data class OnTvChoice(val id: String, val name: String, val about: String = "", val on: Boolean = false, val group: String = "")
+
 /** The game on the channel: [event] as Sports saves it, with the TV's own Score Delay, so the phone never knows a score first. */
 @Serializable
 @Immutable
@@ -158,6 +181,7 @@ internal data class TvState(
     /** What plays after a nuTube video, and after a song. */
     val videos: List<WaitingVideo> = emptyList(),
     val songs: List<WaitingSong> = emptyList(),
+    val film: OnTvFilm? = null,
     val game: OnTvGame? = null,
     val given: GivenVideo? = null,
     /** Null from a TV that can't be searched from a phone. */
