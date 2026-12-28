@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Fixează pe prima poziție"</string>
+    <string name="cw_action_unpin">"Anulează fixarea"</string>
+    <string name="cw_pinned">"Fixat"</string>
+</resources>

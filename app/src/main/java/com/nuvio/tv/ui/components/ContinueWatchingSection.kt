@@ -570,6 +570,7 @@ fun ContinueWatchingCard(
     }
     val hideAiredBadge = !showAiredBadge && nextUp != null && nextUp.hasAired &&
         !nextUp.isReleaseAlert && !nextUp.isPremiere
+    val pinned = com.nuvio.tv.ui.screens.home.isPinned(item, com.nuvio.tv.ui.screens.home.LocalContinueWatchingPin.current?.contentId)
     val progressFraction = remember(progress) { progress?.progressPercentage ?: 0f }
     val imageModel = remember(item, effectiveEpisodeThumbnails, usePosterArtwork) {
         continueWatchingImageModel(item, effectiveEpisodeThumbnails, usePosterArtwork)
@@ -734,6 +735,7 @@ fun ContinueWatchingCard(
                 badgeBackground = badgeBackground,
                 showBadge = progress == null && !hideAiredBadge,
                 shufflePlayback = item.shufflePlayback,
+                pinned = pinned,
                 progressFraction = progressFraction,
                 hasProgress = progress != null,
                 onImageError = {
@@ -838,7 +840,10 @@ fun ContinueWatchingCard(
                     )
                 }
 
-                if (item.shufflePlayback) EpisodeShuffleBadge(Modifier.align(Alignment.TopStart))
+                Row(Modifier.align(Alignment.TopStart)) {
+                    if (item.shufflePlayback) EpisodeShuffleBadge()
+                    if (pinned) com.nuvio.tv.ui.screens.home.ContinueWatchingPinBadge()
+                }
 
                 // Content info at bottom
                 if (!textBelowArtwork) {
@@ -980,6 +985,7 @@ private fun WideCardContent(
     badgeBackground: Color,
     showBadge: Boolean,
     shufflePlayback: Boolean,
+    pinned: Boolean,
     progressFraction: Float,
     hasProgress: Boolean,
     onImageError: () -> Unit
@@ -1017,7 +1023,10 @@ private fun WideCardContent(
                     onError = { onImageError() }
                 )
             }
-            if (shufflePlayback) EpisodeShuffleBadge(Modifier.align(Alignment.TopStart))
+            Row(Modifier.align(Alignment.TopStart)) {
+                if (shufflePlayback) EpisodeShuffleBadge()
+                if (pinned) com.nuvio.tv.ui.screens.home.ContinueWatchingPinBadge()
+            }
         }
 
         Column(

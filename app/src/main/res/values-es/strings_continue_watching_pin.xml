@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Fijar en la primera posición"</string>
+    <string name="cw_action_unpin">"Dejar de fijar"</string>
+    <string name="cw_pinned">"Fijado"</string>
+</resources>

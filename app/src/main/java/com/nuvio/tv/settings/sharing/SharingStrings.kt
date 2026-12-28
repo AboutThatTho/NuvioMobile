@@ -102,6 +102,7 @@ internal object SharingStrings {
         "profile:layout_settings/card_depth_posters_enabled" to R.string.sharing_f_profile_layout_settings_card_depth_posters_enabled,
         "profile:layout_settings/card_depth_sheen_strength" to R.string.sharing_f_profile_layout_settings_card_depth_sheen_strength,
         "profile:layout_settings/card_depth_trailers_enabled" to R.string.sharing_f_profile_layout_settings_card_depth_trailers_enabled,
+        "profile:layout_settings/continue_watching_pinned" to R.string.cw_action_pin,
         "profile:layout_settings/continue_watching_card_style" to R.string.sharing_f_profile_layout_settings_continue_watching_card_style,
         "profile:layout_settings/custom_poster_enabled_screens" to R.string.sharing_f_profile_layout_settings_custom_poster_enabled_screens,
         "profile:layout_settings/custom_poster_url_pattern" to R.string.sharing_f_profile_layout_settings_custom_poster_url_pattern,

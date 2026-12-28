@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Pin to First Position"</string>
+    <string name="cw_action_unpin">"Unpin"</string>
+    <string name="cw_pinned">"Pinned"</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Fäst på första plats"</string>
+    <string name="cw_action_unpin">"Lossa"</string>
+    <string name="cw_pinned">"Fäst"</string>
+</resources>

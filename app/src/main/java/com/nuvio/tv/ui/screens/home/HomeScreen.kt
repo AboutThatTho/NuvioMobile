@@ -429,7 +429,7 @@ fun HomeScreen(
                         }
                     ) {
                         androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // The phone's ">" on a row
-                        CompositionLocalProvider(LocalHomeContinueWatchingDownload provides continueWatchingDownload) {
+                        CompositionLocalProvider(LocalHomeContinueWatchingDownload provides continueWatchingDownload, LocalContinueWatchingPin provides rememberContinueWatchingPin(viewModel)) {
                             when (uiState.homeLayout) {
                                 HomeLayout.CLASSIC -> ClassicHomeRoute(
                                     viewModel = viewModel,

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"প্রথম স্থানে পিন করুন"</string>
+    <string name="cw_action_unpin">"আনপিন করুন"</string>
+    <string name="cw_pinned">"পিন করা"</string>
+</resources>

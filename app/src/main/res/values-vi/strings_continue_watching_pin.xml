@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Ghim ở vị trí đầu tiên"</string>
+    <string name="cw_action_unpin">"Bỏ ghim"</string>
+    <string name="cw_pinned">"Đã ghim"</string>
+</resources>

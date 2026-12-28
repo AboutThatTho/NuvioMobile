@@ -311,6 +311,7 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
         com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(appContext, contentId)
         return
     }
+    unpinContinueWatching(contentId)
     if (isNextUp) {
         val dismissKey = nextUpDismissKey(contentId, season, episode)
         val snapshot = simklSyncRepository.state.value.snapshot

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Καρφίτσωμα στην πρώτη θέση"</string>
+    <string name="cw_action_unpin">"Ξεκαρφίτσωμα"</string>
+    <string name="cw_pinned">"Καρφιτσωμένο"</string>
+</resources>

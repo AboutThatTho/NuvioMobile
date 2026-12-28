@@ -80,6 +80,9 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
         combine(shuffled, libraryPremiereCardsFlow()) { state, premieres ->
             premiereOverlay.apply(state, premieres, continueWatchingSortMode)
         }
+    }.let { rows ->
+        val pinOverlay = ContinueWatchingPinOverlay()
+        combine(rows, pinnedContinueWatching()) { state, pinned -> pinOverlay.apply(state, pinned) }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())
 }
 

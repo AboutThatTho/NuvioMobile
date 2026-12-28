@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Fikso në vendin e parë"</string>
+    <string name="cw_action_unpin">"Hiq fiksimin"</string>
+    <string name="cw_pinned">"I fiksuar"</string>
+</resources>

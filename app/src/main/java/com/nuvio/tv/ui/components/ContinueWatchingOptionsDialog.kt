@@ -11,7 +11,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
+import com.nuvio.tv.ui.screens.home.LocalContinueWatchingPin
 import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
+import com.nuvio.tv.ui.screens.home.isPinned
 import com.nuvio.tv.ui.screens.home.canMarkWatched
 import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine
@@ -45,6 +47,10 @@ fun ContinueWatchingOptionsDialog(
     NuvioMenuDialog(title = title, onDismiss = onDismiss) {
         if (showDetails) {
             NuvioMenuRow(stringResource(R.string.cw_action_go_to_details), onClick = onDetails, modifier = Modifier.focusRequester(first))
+        }
+        if (showDetails) LocalContinueWatchingPin.current?.let { pin ->
+            val label = if (isPinned(item, pin.contentId)) R.string.cw_action_unpin else R.string.cw_action_pin
+            NuvioMenuRow(stringResource(label), onClick = { onDismiss(); pin.toggle(item) })
         }
         download?.let { action ->
             val label = if (isSeriesLikeType(item.contentType())) R.string.home_action_download_episode else R.string.home_action_download_movie

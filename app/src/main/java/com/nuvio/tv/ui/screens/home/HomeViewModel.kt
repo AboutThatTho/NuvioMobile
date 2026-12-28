@@ -401,6 +401,7 @@ class HomeViewModel @Inject constructor(
     internal var pendingPosterLibraryToggle: LibraryEntryInput? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
+    @Volatile internal var cwPinnedContentId: String? = null
     @Volatile
     internal var continueWatchingSortMode: ContinueWatchingSortMode = ContinueWatchingSortMode.DEFAULT
     internal val startupStartedAtMs: Long = SystemClock.elapsedRealtime()

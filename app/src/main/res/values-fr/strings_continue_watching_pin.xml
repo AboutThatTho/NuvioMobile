@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Épingler en première position"</string>
+    <string name="cw_action_unpin">"Désépingler"</string>
+    <string name="cw_pinned">"Épinglé"</string>
+</resources>

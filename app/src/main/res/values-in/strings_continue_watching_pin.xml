@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Sematkan di Posisi Pertama"</string>
+    <string name="cw_action_unpin">"Lepas Sematan"</string>
+    <string name="cw_pinned">"Disematkan"</string>
+</resources>

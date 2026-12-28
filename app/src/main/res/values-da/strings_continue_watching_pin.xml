@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Fastgør på førstepladsen"</string>
+    <string name="cw_action_unpin">"Frigør"</string>
+    <string name="cw_pinned">"Fastgjort"</string>
+</resources>

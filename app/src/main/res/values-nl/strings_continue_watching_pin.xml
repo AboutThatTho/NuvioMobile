@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Vastzetten op de eerste plaats"</string>
+    <string name="cw_action_unpin">"Losmaken"</string>
+    <string name="cw_pinned">"Vastgezet"</string>
+</resources>

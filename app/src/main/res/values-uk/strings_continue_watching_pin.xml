@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Закріпити на першому місці"</string>
+    <string name="cw_action_unpin">"Відкріпити"</string>
+    <string name="cw_pinned">"Закріплено"</string>
+</resources>

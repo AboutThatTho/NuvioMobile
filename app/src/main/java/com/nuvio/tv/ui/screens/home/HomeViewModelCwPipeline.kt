@@ -152,17 +152,20 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                     daysCap = daysCap,
                     nowEpochMs = System.currentTimeMillis()
                 )
+                val pinnedId = pinnedContinueWatchingId() // Stays in however long ago it was watched
+                if (pinnedId != null && pinnedFilmFinished(items, pinnedId)) unpinContinueWatching(pinnedId)
+                cwPinnedContentId = pinnedId
                 val recentItems = items
                     .asSequence()
-                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs }
-                    .sortedByDescending { it.lastWatched }
+                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs || progress.contentId == pinnedId }
+                    .sortedWith(pinnedThenNewest(pinnedId))
                     .take(CW_MAX_RECENT_PROGRESS_ITEMS)
                     .toList()
 
                 val recentNextUpSeeds = nextUpSeeds
                     .asSequence()
-                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs }
-                    .sortedByDescending { it.lastWatched }
+                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs || progress.contentId == pinnedId }
+                    .sortedWith(pinnedThenNewest(pinnedId))
                     .take(CW_MAX_RECENT_PROGRESS_ITEMS)
                     .toList()
                 val completedSeedsByContent = nextUpSeeds

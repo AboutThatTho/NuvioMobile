@@ -214,7 +214,7 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
             .filter { progress ->
                 nextUpDismissKey(progress.contentId, progress.season, progress.episode) !in dismissedNextUp
             }
-            .sortedByDescending { it.lastWatched }
+            .sortedWith(pinnedThenNewest(cwPinnedContentId))
             // Skip seeds validated as "no next-up" ONLY if the seed hasn't changed.
             // The cache key includes season+episode, so a changed seed (user watched
             // a new episode) produces a cache miss and is always processed.

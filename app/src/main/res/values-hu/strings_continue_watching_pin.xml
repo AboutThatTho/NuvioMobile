@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Rögzítés az első helyen"</string>
+    <string name="cw_action_unpin">"Rögzítés feloldása"</string>
+    <string name="cw_pinned">"Rögzítve"</string>
+</resources>
