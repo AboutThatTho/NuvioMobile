@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Luaj së pari nga On Demand"</string>
+    <string name="on_demand_first_sub">"Luajtja nis kopjen e ofruesit tënd kur e ka titullin, me burimet e tjera si rezervë. Nëse zgjedhja automatike është Manuale, e kalon te Cilësia më e mirë."</string>
+</resources>

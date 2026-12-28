@@ -273,6 +273,7 @@ internal object SharingCatalog {
         SharingField("live","on_demand_addon_posters","Posters from addons",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","on_demand_auto_play","Play On Demand automatically",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","on_demand_enabled","On Demand",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),false,null,"b",false),
+        SharingField("live","on_demand_first","Play From On Demand First",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","on_demand_in_sidebar","On Demand in the menu",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),false,null,"b",false),
         SharingField("live","on_demand_in_streams","On Demand in stream lists",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","on_demand_play_direct","Play On Demand directly",SharingCategory.ON_DEMAND,"Organization & sources",true,false,null,emptyList(),true,null,"b",false),

@@ -714,6 +714,8 @@ data class LiveTvSettings(
     val onDemandStreamsPosition: String = "LAST",
     /** Auto-play may pick your provider's copy (only when its tab is first). */
     val onDemandAutoPlay: Boolean = false,
+    /** Play starts your provider's copy when it has the title; the other sources are the backup (OnDemandFirst). */
+    val onDemandFirst: Boolean = false,
     /** Play on a title opened from On Demand goes straight to your provider's copy (no source list). */
     val onDemandPlayDirect: Boolean = false,
     /** The order of Nuvio's search results: "live", "ondemand" and "catalog", comma separated. */

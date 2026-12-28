@@ -225,6 +225,7 @@ class LiveTvPreferences @Inject internal constructor(
         val onDemandInStreams = booleanPreferencesKey("on_demand_in_streams")
         val onDemandStreamsPosition = stringPreferencesKey("on_demand_streams_position")
         val onDemandAutoPlay = booleanPreferencesKey("on_demand_auto_play")
+        val onDemandFirst = booleanPreferencesKey("on_demand_first")
         val onDemandPlayDirect = booleanPreferencesKey("on_demand_play_direct")
         val searchOrder = stringPreferencesKey("search_order")
         val searchPreview = booleanPreferencesKey("search_preview")

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Prvo reproduciraj s On Demand"</string>
+    <string name="on_demand_first_sub">"Reprodukcija pokreće kopiju tvog pružatelja ako ima naslov, a ostali su izvori pričuva. Ako je automatski odabir izvora na Ručno, prebacuje ga na Najbolju kvalitetu."</string>
+</resources>

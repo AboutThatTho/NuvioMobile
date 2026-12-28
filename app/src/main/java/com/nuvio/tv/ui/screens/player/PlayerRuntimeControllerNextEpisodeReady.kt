@@ -84,6 +84,7 @@ internal fun nextEpisodePick(
     val sameRelease = settings.streamAutoPlayPreferBingeGroupForNextEpisode
     val manual = settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL
     if (manual && !settings.streamAutoPlayNextEpisodeEnabled && !sameRelease) return null
+    com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(found, settings)?.let { return it }
     val onlySameRelease = manual && sameRelease &&
         (!settings.streamAutoPlayNextEpisodeEnabled || !settings.streamAutoPlayNextEpisodeFallbackEnabled)
     val watched = watchedAddon?.takeIf { it.isNotBlank() && sameRelease }

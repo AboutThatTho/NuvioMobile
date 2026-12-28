@@ -174,7 +174,7 @@ internal class SyncParts(private val store: SharedPreferences) {
             "guide_search_catalog", "guide_search_live", "guide_search_ondemand",
             "vod_search_catalog", "vod_search_live", "vod_search_ondemand", "search_order", "logo_sources_off",
             "clean_group_names", "clean_vod_group_names", "browse_by_channel_name",
-            "on_demand_enabled", "on_demand_auto_play", "on_demand_addon_posters", "on_demand_streams_position",
+            "on_demand_enabled", "on_demand_auto_play", "on_demand_first", "on_demand_addon_posters", "on_demand_streams_position",
             "on_demand_in_streams", "on_demand_play_direct",
             "subtitle_sync_enabled", "subtitle_sync_aggressive_mode", "subtitle_sync_tolerance_ms",
             "subtitle_sync_audio_fallback_enabled", "subtitle_sync_audio_sampling_mode"

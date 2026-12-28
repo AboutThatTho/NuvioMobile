@@ -362,6 +362,7 @@ internal object SharingStrings {
         "live/vpn_profiles_v1" to R.string.sharing_f_live_vpn_profiles_v1,
         "live/clean_vod_group_names" to R.string.sharing_f_live_clean_vod_group_names,
         "live/on_demand_addon_posters" to R.string.sharing_f_live_on_demand_addon_posters,
+        "live/on_demand_first" to R.string.on_demand_first,
         "live/on_demand_auto_play" to R.string.sharing_f_live_on_demand_auto_play,
         "live/on_demand_enabled" to R.string.sharing_f_live_on_demand_enabled,
         "live/on_demand_in_sidebar" to R.string.sharing_f_live_on_demand_in_sidebar,

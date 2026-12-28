@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"ניגון קודם מ-On Demand"</string>
+    <string name="on_demand_first_sub">"הניגון מתחיל בעותק של הספק שלך כשיש לו את הכותר, ושאר המקורות הם גיבוי. אם הבחירה האוטומטית מוגדרת כידנית, היא תשתנה לאיכות הטובה ביותר."</string>
+</resources>

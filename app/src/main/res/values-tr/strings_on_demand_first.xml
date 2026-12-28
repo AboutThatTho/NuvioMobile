@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Önce On Demand\'dan Oynat"</string>
+    <string name="on_demand_first_sub">"Sağlayıcında başlık varsa onun kopyası oynatılır, diğer kaynakların yedek kalır. Otomatik akış seçimi Manuel ise En iyi kalite olarak ayarlanır."</string>
+</resources>

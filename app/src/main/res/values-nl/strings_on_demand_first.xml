@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Eerst afspelen van On Demand"</string>
+    <string name="on_demand_first_sub">"Afspelen start de kopie van je provider als die de titel heeft, met je andere bronnen als reserve. Staat automatische streamselectie op Handmatig, dan wordt dat Beste kwaliteit."</string>
+</resources>

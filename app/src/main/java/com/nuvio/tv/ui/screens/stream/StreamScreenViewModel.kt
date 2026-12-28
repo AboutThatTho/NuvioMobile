@@ -673,7 +673,9 @@ class StreamScreenViewModel @Inject constructor(
                 // Early binge group match: if we have a persisted binge group, try to
                 // match it immediately on every emission without waiting for all addons.
                 // When a persisted filename is available, prefer binge group + filename first.
-                val earlyBingeGroupMatch = if (!autoPlayHandledForSession && !resolvedAutoPlayTarget && persistedBingeGroup != null) {
+                val earlyBingeGroupMatch = if (!autoPlayHandledForSession && !resolvedAutoPlayTarget && persistedBingeGroup != null &&
+                    com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(allStreams, playerSettings.streamAutoPlayMode, playerSettings.streamQualityRules, playerSettings.streamLowQualityGroups) == null
+                ) {
                     val nextFilename = if (persistedFilename != null) {
                         val extracted = com.nuvio.tv.core.player.FilenameEpisodeMatcher.extractSeasonEpisode(persistedFilename)
                         if (extracted != null) {

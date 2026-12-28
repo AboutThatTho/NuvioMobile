@@ -179,6 +179,7 @@ internal fun settingsSearchCatalogue(
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "search_streams") {
         row(R.string.iptv_settings_preview_channels_behind_search, R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the)
+        row(R.string.on_demand_first, R.string.on_demand_first_sub)
         row(R.string.iptv_settings_on_demand_in_streams, R.string.iptv_settings_your_provider_s_copy_offered_with_your_addon)
         row(R.string.iptv_settings_on_demand_tab_position, R.string.iptv_settings_where_its_tab_goes_in_the_stream_list)
         row(R.string.iptv_settings_let_auto_play_pick_on_demand, R.string.iptv_settings_only_when_its_tab_is_first_and_auto)

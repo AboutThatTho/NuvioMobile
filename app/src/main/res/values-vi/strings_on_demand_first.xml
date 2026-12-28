@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Phát từ On Demand trước"</string>
+    <string name="on_demand_first_sub">"Phát sẽ dùng bản của nhà cung cấp khi có nội dung, các nguồn khác làm dự phòng. Nếu tự động chọn luồng đang là Thủ công, mục này đổi sang Chất lượng tốt nhất."</string>
+</resources>

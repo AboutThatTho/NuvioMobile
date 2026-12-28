@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Pirmiausia leisti iš On Demand"</string>
+    <string name="on_demand_first_sub">"Paleidžiama tiekėjo kopija, jei jis turi šį kūrinį, o kiti šaltiniai lieka atsarginiai. Jei automatinis srauto parinkimas yra Rankinis, jis pakeičiamas į Geriausią kokybę."</string>
+</resources>

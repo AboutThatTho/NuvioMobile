@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"প্রথমে On Demand থেকে চালান"</string>
+    <string name="on_demand_first_sub">"আপনার প্রোভাইডারের কাছে শিরোনামটি থাকলে তার কপি চালু হয়, অন্য উৎসগুলো ব্যাকআপ থাকে। স্বয়ংক্রিয় স্ট্রিম নির্বাচন ম্যানুয়াল থাকলে এটি সেরা মানে বদলে দেয়।"</string>
+</resources>

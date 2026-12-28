@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Lire d\'abord depuis la VOD"</string>
+    <string name="on_demand_first_sub">"La lecture lance la copie de votre fournisseur s\'il a le titre, vos autres sources servant de secours. Si la sélection automatique du flux est sur Manuel, elle passe sur Meilleure qualité."</string>
+</resources>

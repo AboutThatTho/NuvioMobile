@@ -162,6 +162,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.onDemandInStreams] = s.onDemandInStreams
     p[Keys.onDemandStreamsPosition] = s.onDemandStreamsPosition
     p[Keys.onDemandAutoPlay] = s.onDemandAutoPlay
+    p[Keys.onDemandFirst] = s.onDemandFirst
     p[Keys.onDemandPlayDirect] = s.onDemandPlayDirect
     p[Keys.searchOrder] = s.searchOrder
     p[Keys.searchPreview] = s.searchPreview

@@ -17,7 +17,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -114,13 +117,16 @@ object OnDemandStreams {
         // in Live TV settings, last by default. The picker shows the translated group name;
         // the stable key stays GROUP_NAME for the comparisons.
         val displayName = groupDisplayName(context)
-        val onDemand = flow {
-            emit(emptyList<Stream>() to "LAST")
-            val position = runCatching { entry.liveTvPreferences().settings.first().onDemandStreamsPosition }.getOrDefault("LAST")
+        val onDemand = channelFlow {
+            // Played from first: the other sources are let through once the provider has answered (OnDemandFirst).
+            val hold = if (OnDemandFirst.on) launch { delay(OnDemandFirst.LOOK_UP_MS); send(emptyList<Stream>() to "LAST") } else null
+            if (hold == null) send(emptyList<Stream>() to "LAST")
+            val position = runCatching { entry.liveTvPreferences().settings.first().onDemandTab }.getOrDefault("LAST")
             val found = runCatching { lookup(entry, type, videoId, season, episode, title, year, displayName) }.rethrowCancel()
                 .onFailure { android.util.Log.w("OnDemand", "OnDemand left out for \"$title\": the look-up failed (${it.javaClass.simpleName})") }
                 .getOrDefault(emptyList())
-            if (found.isNotEmpty()) emit(found to position)
+            hold?.cancel()
+            if (found.isNotEmpty() || hold != null) send(found to position)
         }
         val label = SourceLookupReport.label(type, season, episode)
         return combineResults(source, onDemand, displayName) { reason ->
@@ -148,6 +154,8 @@ object OnDemandStreams {
                 extra.isEmpty() -> result
                 result is NetworkResult.Success -> NetworkResult.Success(place(result.data, AddonStreams(groupDisplayName, null, extra), position))
                 result is NetworkResult.Error -> NetworkResult.Success(listOf(AddonStreams(groupDisplayName, null, extra)))
+                // Nothing else is in yet, and nothing else is needed.
+                OnDemandFirst.on -> NetworkResult.Success(listOf(AddonStreams(groupDisplayName, null, extra)))
                 else -> result
             }
         })
@@ -163,7 +171,7 @@ object OnDemandStreams {
         year: String?,
         groupDisplayName: String = GROUP_NAME
     ): List<Stream> {
-        val show = runCatching { entry.liveTvPreferences().settings.first().let { it.onDemandInStreams && it.onDemandEnabled } }.getOrDefault(true)
+        val show = runCatching { entry.liveTvPreferences().settings.first().offersOnDemand }.getOrDefault(true)
         if (!show) return emptyList()
         val repo = entry.onDemandRepository()
         repo.start()

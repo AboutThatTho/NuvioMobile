@@ -132,6 +132,8 @@ object StreamAutoPlaySelector {
         lowQualityGroups: LowQualityGroups = LowQualityGroups.PUSH_DOWN
     ): Stream? {
         if (streams.isEmpty()) return null
+        // "Play From On Demand First": the provider's copy goes before every rule below.
+        com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(streams, mode, qualityRules, lowQualityGroups)?.let { return it }
 
         val effectiveSource = if (!AppFeaturePolicy.pluginsEnabled && source == StreamAutoPlaySource.ENABLED_PLUGINS_ONLY) {
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY

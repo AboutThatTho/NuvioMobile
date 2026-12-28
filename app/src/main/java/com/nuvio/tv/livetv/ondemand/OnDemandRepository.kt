@@ -191,7 +191,7 @@ class OnDemandRepository @Inject constructor(
         if (started) return
         started = true
         scope.launch {
-            kotlinx.coroutines.flow.combine(hasContent, prefs.settings) { has, s -> has && s.onDemandInStreams && s.onDemandEnabled }
+            kotlinx.coroutines.flow.combine(hasContent, prefs.settings) { has, s -> has && s.offersOnDemand }
                 .collect { OnDemandStreams.offeredInStreams = it }
         }
         // "Hide non-English titles": switched on, titles labelled as another language are set
@@ -217,8 +217,9 @@ class OnDemandRepository @Inject constructor(
         scope.launch {
             // Auto-play may pick your provider's copy only when that's on and its tab is first.
             prefs.settings.collect { s ->
-                OnDemandStreams.autoPlayAllowed = s.onDemandAutoPlay && s.onDemandStreamsPosition == "FIRST"
-                OnDemandStreams.tabPosition = s.onDemandStreamsPosition
+                OnDemandStreams.autoPlayAllowed = s.onDemandFirst || (s.onDemandAutoPlay && s.onDemandStreamsPosition == "FIRST")
+                OnDemandStreams.tabPosition = s.onDemandTab
+                OnDemandFirst.on = s.onDemandFirst && s.onDemandEnabled
                 OnDemandStreams.resumeDirect = s.onDemandPlayDirect && s.onDemandEnabled
             }
         }

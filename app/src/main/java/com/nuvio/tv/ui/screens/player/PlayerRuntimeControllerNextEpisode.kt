@@ -233,6 +233,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
 
             fun tryBingeGroupOnly(data: List<AddonStreams>): Stream? {
                 if (currentStreamBingeGroup == null || !playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode) return null
+                com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(data, playerSettings)?.let { return it }
                 val orderedStreams = StreamAutoPlaySelector.orderAddonStreams(
                     data.withoutAddonsWhenContinuingPlugin(currentStreamBingeGroup),
                     sourceOrder,
@@ -314,7 +315,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
 
             // A filename match from another addon must not beat the watched addon.
             fun tryFinalSelect(data: List<AddonStreams>): Stream? =
-                tryWatchedAddon(data) ?: tryFilenameOnly(data) ?: trySelectStream(data)
+                com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(data, playerSettings) ?: tryWatchedAddon(data) ?: tryFilenameOnly(data) ?: trySelectStream(data)
 
             fun selectFromResults() {
                 if (autoSelectTriggered) return

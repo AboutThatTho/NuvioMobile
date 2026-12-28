@@ -10,6 +10,7 @@ import com.nuvio.tv.domain.model.DebridStreamQuality
 import com.nuvio.tv.domain.model.DebridStreamResolution
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamDebridCacheState
+import com.nuvio.tv.livetv.ondemand.OnDemandFirst
 import com.nuvio.tv.livetv.ondemand.OnDemandStreams
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -39,6 +40,7 @@ object EarlyAutoPlay {
             delay(step)
             waited += step
             val groups = found()?.takeIf { it.isNotEmpty() } ?: continue
+            if (OnDemandFirst.pick(groups, settings) != null) return
             if (firstAt < 0) firstAt = waited
             if (waited - firstAt < HEAD_START_MS || groups === looked) continue
             looked = groups
@@ -65,7 +67,7 @@ object EarlyAutoPlay {
                 // Everything listed before its source is here too, so nothing can still come in front of it.
                 val before = order.indexOf(pick.addonName)
                 val here = groups.mapTo(HashSet()) { it.addonName }
-                !OnDemandStreams.autoPlayAllowed && before >= 0 && order.take(before).all { it in here } && !isWaiting(pick)
+                (OnDemandFirst.on || !OnDemandStreams.autoPlayAllowed) && before >= 0 && order.take(before).all { it in here } && !isWaiting(pick)
             }
             StreamAutoPlayMode.MANUAL -> false
         }

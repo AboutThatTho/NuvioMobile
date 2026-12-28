@@ -340,6 +340,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         onDemandInStreams = p[Keys.onDemandInStreams] ?: d.onDemandInStreams,
         onDemandStreamsPosition = p[Keys.onDemandStreamsPosition] ?: d.onDemandStreamsPosition,
         onDemandAutoPlay = p[Keys.onDemandAutoPlay] ?: d.onDemandAutoPlay,
+        onDemandFirst = p[Keys.onDemandFirst] ?: d.onDemandFirst,
         onDemandPlayDirect = p[Keys.onDemandPlayDirect] ?: d.onDemandPlayDirect,
         searchOrder = p[Keys.searchOrder] ?: d.searchOrder,
         searchPreview = p[Keys.searchPreview] ?: d.searchPreview,

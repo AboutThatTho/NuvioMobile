@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Putar dari On Demand Dahulu"</string>
+    <string name="on_demand_first_sub">"Putar memulai salinan penyedia Anda bila judulnya ada, dengan sumber lain sebagai cadangan. Jika pemilihan stream otomatis disetel Manual, ini mengubahnya ke Kualitas terbaik."</string>
+</resources>

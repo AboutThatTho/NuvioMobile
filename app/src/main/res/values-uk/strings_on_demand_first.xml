@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Спочатку з On Demand"</string>
+    <string name="on_demand_first_sub">"Відтворення запускає копію вашого провайдера, якщо вона є, інші джерела — запасні. Якщо автовибір потоку стоїть на «Вручну», він змінюється на «Найкраща якість»."</string>
+</resources>

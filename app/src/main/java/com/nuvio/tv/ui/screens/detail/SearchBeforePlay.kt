@@ -47,6 +47,7 @@ import com.nuvio.tv.domain.model.DebridStreamPreferences
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.repository.StreamRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.livetv.ondemand.OnDemandStreams
 import com.nuvio.tv.ui.screens.player.SourceSpeedTest
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -70,10 +71,10 @@ import okhttp3.OkHttpClient
  * Load Before Play the first seconds of the video (see [EarlyVideo]).
  */
 @Composable
-internal fun SearchBeforePlay(type: String, contentId: String, videoId: String, season: Int?, episode: Int?): State<SourceLine?> {
+internal fun SearchBeforePlay(type: String, contentId: String, videoId: String, season: Int?, episode: Int?, title: String, year: String?): State<SourceLine?> {
     val viewModel: SearchBeforePlayViewModel = hiltViewModel()
     LaunchedEffect(type, videoId, season, episode) {
-        viewModel.search(type, contentId, videoId, season, episode)
+        viewModel.search(type, contentId, videoId, season, episode, title, year)
     }
     DisposableEffect(Unit) { onDispose(EarlyVideo::leave) }
     return viewModel.line.collectAsState()
@@ -117,7 +118,7 @@ class SearchBeforePlayViewModel @Inject constructor(
     private val _line = MutableStateFlow<SourceLine?>(null)
     internal val line: StateFlow<SourceLine?> = _line
 
-    fun search(type: String, contentId: String, videoId: String, season: Int?, episode: Int?) {
+    fun search(type: String, contentId: String, videoId: String, season: Int?, episode: Int?, title: String, year: String?) {
         job?.cancel()
         _line.value = null
         job = viewModelScope.launch {
@@ -137,7 +138,9 @@ class SearchBeforePlayViewModel @Inject constructor(
             var found: List<AddonStreams> = emptyList()
             // Collecting starts the shared search; it keeps running after this page closes, so Play joins it.
             runCatching {
-                streamRepository.getStreamsFromAllAddons(type = type, videoId = videoId, season = season, episode = episode)
+                val sources = streamRepository.getStreamsFromAllAddons(type = type, videoId = videoId, season = season, episode = episode)
+                // Play may pick the provider's copy: then it is named here too, not a source Play won't use.
+                (if (OnDemandStreams.autoPlayAllowed) OnDemandStreams.withOnDemand(context, sources, type, videoId, season, episode, title, year) else sources)
                     .collect { result ->
                         if (result !is NetworkResult.Success) return@collect
                         found = result.data
@@ -167,6 +170,8 @@ class SearchBeforePlayViewModel @Inject constructor(
             lowQualityGroups = settings.streamLowQualityGroups
         )
         _line.value = pick?.let { SourceLine(searching = false, text = describeSource(it, settings.streamQualityRules)) }
+        // The provider's copy is only named: opening it early would take one of the few streams a login allows.
+        if (pick?.addonName == OnDemandStreams.GROUP_NAME) return
         // Nothing else is left when even a resting one is picked.
         if (pick == null || SourceHealth.isResting(pick) || skips < 0) return
         suspend fun next() {
