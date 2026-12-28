@@ -20,7 +20,7 @@ internal object MusicLibrarySync {
     /** One profile's list as it travels. [new] until a sync has written it here: what is missing from it was never here. */
     class Entry(val value: String, val new: String? = null, val gone: Boolean = false)
 
-    private const val NOTES = "nuvio_music_sync" // sync-check: ok: what this device has synced already, its own bookkeeping
+    private const val NOTES = "nuvio_music_sync"
     private const val LIKED = "liked"
     private const val PLAYLISTS = "playlists"
     /** The Spotify sign-in; blank once signed out. */
@@ -45,7 +45,7 @@ internal object MusicLibrarySync {
         return AutoCloseable { listeners -= onChange }
     }
 
-    private fun notes(context: Context) = context.applicationContext.getSharedPreferences(NOTES, Context.MODE_PRIVATE)
+    private fun notes(context: Context) = context.applicationContext.getSharedPreferences(NOTES, Context.MODE_PRIVATE) // sync-check: ok: what this device has synced already, its own bookkeeping
     private fun exists(context: Context, id: Int, name: String = MusicLibraryStore.PREFS_NAME) =
         File(context.applicationInfo.dataDir, "shared_prefs/${name}_p$id.xml").exists()
     private fun prefs(context: Context, id: Int, name: String = MusicLibraryStore.PREFS_NAME) =
