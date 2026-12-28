@@ -4,6 +4,7 @@ import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +34,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import coil3.compose.AsyncImage
@@ -54,6 +56,9 @@ import kotlinx.coroutines.flow.first
 
 /** The place, the crest and the name beside a table's columns on an upright phone. */
 private val UPRIGHT_NAME = 250.dp
+
+/** As wide as its [columns] need, which slides on a phone, and never narrower than the [page]: a tablet has room for whole names. */
+internal fun uprightTableWidth(columns: Int, page: Dp): Dp = maxOf(UPRIGHT_NAME + 58.dp * columns, page)
 
 @Composable
 internal fun MuiTables(
@@ -90,8 +95,10 @@ internal fun MuiTables(
     val cols = table.columns.take(8)
     // Upright on a phone the columns are wider than the screen: the table slides sideways.
     val upright = rememberIsMobileView()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val page = maxWidth
     Box(Modifier.fillMaxSize().mobileScrollX()) {
-    LazyColumn((if (upright) Modifier.fillMaxHeight().width(UPRIGHT_NAME + 58.dp * cols.size) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    LazyColumn((if (upright) Modifier.fillMaxHeight().width(uprightTableWidth(cols.size, page)) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         table.groups.forEach { g ->
             if (table.groups.size > 1) item(key = "g:${g.name}") { MuiText(g.name, size = 15, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)) }
             item(key = "c:${g.name}") {
@@ -123,6 +130,7 @@ internal fun MuiTables(
                 }
             }
         }
+    }
     }
     }
 }

@@ -243,6 +243,7 @@ internal object Mui {
     val Text: Color get() = nuvio.text
     val Dim: Color get() = nuvio.dim
     val Live = Color(0xFFFF5A5F)
+    val LivePill = Color(0xD9000000) // Under [Live] on a team's colour, however bright
     val LiveBg = Color(0xFF3F2427)
     val Star: Color get() = nuvio.star
     val Scrim = Color(0xCC000000)
@@ -1098,11 +1099,11 @@ private fun logoInitials(name: String): String {
 }
 
 @Composable
-internal fun MuiLiveTag(modifier: Modifier = Modifier, text: String = "LIVE", dot: Boolean = false, solid: Boolean = false, pill: Boolean = false) {
+internal fun MuiLiveTag(modifier: Modifier = Modifier, text: String = stringResource(R.string.mpb_live).uppercase(java.util.Locale.getDefault()), dot: Boolean = false, solid: Boolean = false, pill: Boolean = false) {
     if (pill) {
-        // The match card's tag (the design spec): a small pill, black at 68%, red text, top left.
-        Box(modifier.clip(RoundedCornerShape(50)).background(Color(0xAD000000)).padding(horizontal = 9.dp, vertical = 2.dp)) {
-            MuiText(text, size = 12, weight = FontWeight.Black, color = Color(0xFFE0262D))
+        // The match card's tag (the design spec): a small pill, near black, red text, top left.
+        Box(modifier.clip(RoundedCornerShape(50)).background(Mui.LivePill).padding(horizontal = 9.dp, vertical = 2.dp)) {
+            MuiText(text, size = 12, weight = FontWeight.Black, color = Mui.Live)
         }
         return
     }
