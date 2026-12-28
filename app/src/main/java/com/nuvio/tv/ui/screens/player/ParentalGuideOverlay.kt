@@ -168,4 +168,4 @@ fun ParentalGuideOverlay(
 }
 
 /** For words over the film itself, which may be white: the controls' own shadow. */
-internal val OverPicture = Shadow(Color.Black.copy(alpha = 0.85f), Offset(0f, 2f), blurRadius = 8f)
+internal val OverPicture = Shadow(Color.Black.copy(alpha = 0.85f), Offset(0f, 2f), blurRadius = 8f) // theme-check: ok: a shadow over the film, as the controls have
