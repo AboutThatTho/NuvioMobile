@@ -54,6 +54,7 @@ import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.ui.discover.DiscoverRatingIcon
 import com.nuvio.tv.ui.discover.labelRes
+import com.nuvio.tv.ui.components.showsName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.PI
 import kotlin.math.sin
@@ -87,6 +88,7 @@ internal fun RatingActionButton(
     Surface(
         onClick = onClick,
         modifier = Modifier
+            .showsName(if (rating != null) stringResource(R.string.rating_your_rating) else label)
             .mobileTap(onClick = onClick) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 focused = state.isFocused

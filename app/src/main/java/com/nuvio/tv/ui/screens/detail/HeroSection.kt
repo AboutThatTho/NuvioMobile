@@ -90,6 +90,11 @@ import com.nuvio.tv.domain.model.isWatchedAsOneItem
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
+import com.nuvio.tv.ui.components.ButtonNameLine
+import com.nuvio.tv.ui.components.ButtonNames
+import com.nuvio.tv.ui.components.LocalButtonNames
+import com.nuvio.tv.ui.components.showsName
+import androidx.compose.runtime.CompositionLocalProvider
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Casino
@@ -344,7 +349,8 @@ fun HeroContentSection(
                     )
                 } else Column(modifier = shown) {
                     val actionScroll = rememberScrollState()
-                    Row(
+                    val names = remember { ButtonNames() }
+                    CompositionLocalProvider(LocalButtonNames provides names) { Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically,
                         // Discover's rating choices open in the row and can run past the screen's edge.
@@ -404,6 +410,7 @@ fun HeroContentSection(
                                 icon = if (bell.on) Icons.Default.NotificationsActive
                                 else Icons.Default.NotificationsNone,
                                 contentDescription = if (bell.on) stringResource(R.string.iptv_calendar_menu_bell_off) else stringResource(R.string.detail_ring_bell_long),
+                                name = stringResource(if (bell.on) R.string.iptv_calendar_menu_bell_off else R.string.iptv_bar_bell),
                                 onClick = bell.toggle,
                                 selected = bell.on,
                                 selectedContainerColor = Color.White,
@@ -480,9 +487,9 @@ fun HeroContentSection(
                                 onFocused = onHeroActionFocused
                             )
                         }
-                    }
+                    } }
 
-                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+                    ButtonNameLine(names, Modifier.padding(vertical = NuvioTheme.spacing.sm))
 
                     // When the next episode airs (and Record, when it's in your guide).
                     com.nuvio.tv.livetv.calendar.CalendarNextLine(meta = meta, onFocused = onHeroActionFocused)
@@ -673,6 +680,7 @@ private fun ActionIconButtonPainter(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
+            .showsName(contentDescription)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
             .onFocusChanged { state ->
@@ -706,6 +714,8 @@ private fun ActionIconButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     painter: Painter? = null,
     contentDescription: String,
+    /** What shows under it while it is highlighted. */
+    name: String = contentDescription,
     onClick: () -> Unit,
     onLongPress: (() -> Unit)? = null,
     enabled: Boolean = true,
@@ -732,6 +742,7 @@ private fun ActionIconButton(
         enabled = enabled,
         modifier = modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .showsName(name)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
             .spokenMore(onLongPress)

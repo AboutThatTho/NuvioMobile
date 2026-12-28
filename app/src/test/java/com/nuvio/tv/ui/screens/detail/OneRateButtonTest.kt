@@ -17,6 +17,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRatingState
@@ -99,21 +100,48 @@ class OneRateButtonTest {
     private fun hero(name: String, state: TrackingRatingState, rate: String, gone: String) {
         page.show { Hero(state) }
         compose.onAllNodes(hasContentDescription(gone)).assertCountEquals(0)
-        highlightEach(name, "Mark as Unwatched", rate, "Play trailer")
+        highlightEach(name, "Mark as Unwatched", rate, "Play Trailer")
         compose.assertNothingCutOff { page.settle() }
     }
 
-    @Test fun `with a tracker there is only the star`() = hero("star", trakt(), "Your rating, Rate", "Rate")
+    @Test fun `with a tracker there is only the star`() = hero("star", trakt(), "Your Rating, Rate", "Rate")
 
-    @Test fun `with a tracker and a score`() = hero("scored", trakt(10.0), "Your rating, 10 out of 10", "Rate")
+    @Test fun `with a tracker and a score`() = hero("scored", trakt(10.0), "Your Rating, 10 out of 10", "Rate")
 
     @Test
     fun `a thumb given before shows on the one button`() {
         thumb(DiscoverRating.LOVE)
-        hero("thumb kept", trakt(), "Your rating, Love This", "Love This")
+        hero("thumb kept", trakt(), "Your Rating, Love This", "Love This")
     }
 
-    @Test fun `without a tracker there are only the thumbs`() = hero("thumbs", TrackingRatingState(), "Rate", "Your rating, Rate")
+    @Test fun `without a tracker there are only the thumbs`() = hero("thumbs", TrackingRatingState(), "Rate", "Your Rating, Rate")
+
+    /** Every icon of a full row in turn, with the row's own names; the last one can stand at the screen's edge. */
+    private fun names(name: String, play: String) {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        page.show {
+            CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                HeroContentSection(
+                    meta = meta.copy(type = ContentType.SERIES, director = listOf("Damien Chazelle"), description = meta.description.orEmpty().repeat(6)), nextEpisode = null,
+                    nextToWatch = com.nuvio.tv.domain.model.NextToWatch(null, true, null, 1, 3, play), onPlayClick = {}, onSourcesClick = {}, onDownloadMovie = {},
+                    isInLibrary = true, onToggleLibrary = {}, onLibraryLongPress = {}, isMovieWatched = true, isMovieWatchedPending = false, onToggleMovieWatched = {},
+                    trailerAvailable = true, ratingState = trakt(10.0), showRandomEpisodeButton = true, onRandomEpisodeClick = {}
+                )
+            }
+        }
+        listOf(R.string.cd_sources, R.string.home_action_download_movie, R.string.hero_remove_from_library, R.string.rating_your_rating, R.string.hero_play_trailer, R.string.random_episode_title).forEachIndexed { i, id ->
+            button(context.getString(id)).performSemanticsAction(SemanticsActions.RequestFocus)
+            repeat(3) { page.settle() }
+            compose.picture("$name $i")
+        }
+        // A long Play scrolls out at the start of the row.
+        compose.assertNothingCutOff(skip = { it == play }) { page.settle() }
+    }
+
+    @Test fun `the highlighted icon says its name`() = names("names", "Resume S1E3")
+
+    @Test @Config(sdk = [34], qualifiers = "de-w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
+    fun `the names in German, with the last icon at the edge`() = names("names de", "Fortsetzen: Staffel 10, Folge 103, und noch ein langer Name")
 
     private fun dialog(score: Double?, saves: Boolean = true) {
         coEvery { scores.rate(any(), any()) } returns saves

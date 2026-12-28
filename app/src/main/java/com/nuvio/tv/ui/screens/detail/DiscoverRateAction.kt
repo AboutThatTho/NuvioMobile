@@ -50,6 +50,7 @@ import com.nuvio.tv.ui.discover.DiscoverRateChip
 import com.nuvio.tv.ui.discover.DiscoverRatingIcon
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.discover.labelRes
+import com.nuvio.tv.ui.components.showsName
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Discover's Rate button on a details page. [aliasId] is the id the page was opened with. Nothing when rating is off. */
@@ -176,6 +177,7 @@ private fun DiscoverRateButton(rating: DiscoverRating?, focusRequester: FocusReq
         onClick = onClick,
         modifier = Modifier
             .focusRequester(focusRequester)
+            .showsName(label)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = onClick) // A finger tap in the mobile view
             .onFocusChanged { if (it.isFocused) onFocused() }
