@@ -242,7 +242,7 @@ private fun ReminderDialog(
 ) {
     val first = remember(ev.id) { FocusRequester() }
     LaunchedEffect(ev.id) { delay(120_000); onDismiss() }
-    val use24h = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
+    val use24h = com.nuvio.tv.livetv.ui.LiveClock.use24h
     SportsDialog(onDismiss = onDismiss, width = 480.dp, header = { GameHeaderBands(ev, hideScores = true) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SportsBadge(heading.uppercase(), NuvioTheme.colors.Secondary, NuvioTheme.colors.OnSecondary)

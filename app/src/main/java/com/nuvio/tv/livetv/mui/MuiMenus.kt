@@ -184,7 +184,7 @@ internal fun MuiChannelOptions(
     onOpenSettings: () -> Unit = {},
     onFindInNuvio: (String) -> Unit = {},
     onOpenNuvioTitle: (com.nuvio.tv.livetv.ui.NuvioTitle) -> Unit = {},
-    use24h: Boolean = true,
+    use24h: Boolean = com.nuvio.tv.livetv.ui.LiveClock.use24h,
     /** Opened from a show's own menu in the guide, which has everything about the show: this one is then only about the channel. */
     pickedShow: com.nuvio.tv.livetv.model.EpgProgram? = null,
     /** A station with several copies (Group duplicate channels): how many, and the picker for them. */

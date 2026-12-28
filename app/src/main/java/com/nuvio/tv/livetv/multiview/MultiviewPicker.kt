@@ -932,7 +932,7 @@ private fun PickerChannelRow(
     /** Extra space on the left: a channel shown under its group. */
     indent: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
-    val use24h = android.text.format.DateFormat.is24HourFormat(androidx.compose.ui.platform.LocalContext.current)
+    val use24h = com.nuvio.tv.livetv.ui.LiveClock.use24h
     val inPane = playingHere || otherPane != null
     MuiPickerChannel(
         number = option.number.toString(),

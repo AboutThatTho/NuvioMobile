@@ -44,7 +44,6 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
-import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.delay
 
@@ -73,7 +72,7 @@ internal fun MuiProgramInfoDialog(
     onCloseAll: () -> Unit,
 ) {
     val now = vm.now.value
-    val fmt = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
+    val fmt = remember { java.text.SimpleDateFormat(com.nuvio.tv.livetv.ui.LiveClock.timePattern(), java.util.Locale.getDefault()) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { muiTakeFocus(first) }
     MuiDialogFrame(title = program?.let { com.nuvio.tv.livetv.ui.titleMarks(it.title).title } ?: channel.name, subtitle = if (program == null) null else channel.name, onClose = onBack, width = 680.dp) {

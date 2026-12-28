@@ -170,7 +170,7 @@ class RecordingsViewModel @Inject constructor(
     /** "Saving from catch-up at 7:10 PM", "Not ready yet: trying again at 7:40 PM (2 of 3)". */
     fun catchupNote(s: RecordingSchedule): String {
         val at = scheduler.startsAt(s)
-        val time = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(at))
+        val time = com.nuvio.tv.livetv.ui.formatClock(at, com.nuvio.tv.livetv.ui.LiveClock.use24h)
         val context = recorder.appContext
         return when {
             s.attempts > 0 -> liveRepository.text(R.string.iptv_recui_catchup_retry, time, s.attempts + 1, LiveTvRecordingScheduler.MAX_TRIES + 1)

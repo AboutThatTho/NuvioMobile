@@ -685,7 +685,7 @@ internal fun StripGameCard(
         ) {
             com.nuvio.tv.livetv.modern.ModernMatchCard(
                 ev = event,
-                use24h = android.text.format.DateFormat.is24HourFormat(androidx.compose.ui.platform.LocalContext.current),
+                use24h = com.nuvio.tv.livetv.ui.LiveClock.use24h,
                 hideScores = hideScores,
                 focused = focused,
                 modifier = Modifier.fillMaxSize(),
