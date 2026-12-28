@@ -66,8 +66,8 @@ class DiscoverRatingViewModel @Inject constructor(
         return if (saved.id == title.id && saved.apiType == title.type) title else title.copy(id = saved.id, type = saved.apiType)
     }
 
-    fun setRatingMerging(saved: DiscoverTitle, aliases: Set<String>, rating: DiscoverRating?, scoredOn: TrackingProviderId? = null) {
-        viewModelScope.launch { store.setRating(saved, rating, aliases = aliases, scoredOn = scoredOn?.storageId) }
+    fun setRatingMerging(saved: DiscoverTitle, aliases: Set<String>, rating: DiscoverRating?, scoredOn: TrackingProviderId? = null, score: Int? = null) {
+        viewModelScope.launch { store.setRating(saved, rating, aliases = aliases, scoredOn = scoredOn?.storageId, score = score) }
     }
 
     fun updateSettings(transform: (DiscoverSettings) -> DiscoverSettings) {

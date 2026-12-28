@@ -694,7 +694,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 177 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 176 in 82 files.
 
 - `./`
   - `MainActivity.kt`
@@ -735,7 +735,6 @@ Other values of the theme (`NuvioTheme.skin`). 177 in 83 files.
   - `CollectionManagementScreen.kt`
 - `ui/screens/detail/`
   - `CastSection.kt`
-  - `DiscoverRateAction.kt`
   - `EpisodesSeasonTabs.kt`
   - `HeroSection.kt` ×5
   - `MetaDetailsScreen.kt`

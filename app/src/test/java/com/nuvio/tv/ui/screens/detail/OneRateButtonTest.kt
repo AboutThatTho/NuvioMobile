@@ -48,7 +48,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** A title's page has one Rate button: the score where a tracker keeps the ratings, with the thumb following it, else the thumbs. */
+/** A title's page has one Rate button, the stars: on the tracker that keeps the ratings or else in Nuvio. The thumb follows the score. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -76,7 +76,7 @@ class OneRateButtonTest {
         provider[RatingViewModel::class.java]
     }
 
-    private fun thumb(rating: DiscoverRating) { profile.value = DiscoverProfile(ratings = mapOf("tt1" to DiscoverRatingEntry(title, rating, 1L))) }
+    private fun thumb(rating: DiscoverRating, score: Int? = null) { profile.value = DiscoverProfile(ratings = mapOf("tt1" to DiscoverRatingEntry(title, rating, 1L, score = score))) }
 
     @Composable
     private fun Hero(state: TrackingRatingState) = CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
@@ -114,7 +114,32 @@ class OneRateButtonTest {
         hero("thumb kept", trakt(), "Your Rating, Love This", "Love This")
     }
 
-    @Test fun `without a tracker there are only the thumbs`() = hero("thumbs", TrackingRatingState(), "Rate", "Your Rating, Rate")
+    @Test fun `without a tracker it is the stars too`() = hero("kept", TrackingRatingState(), "Your Rating, Rate", "Rate")
+
+    @Test
+    fun `without a tracker the score kept in Nuvio shows`() {
+        thumb(DiscoverRating.LOVE, 8)
+        hero("kept scored", TrackingRatingState(), "Your Rating, 8 out of 10", "Rate")
+    }
+
+    @Test
+    fun `without a tracker the score is kept in Nuvio alone`() {
+        dialog(TrackingRatingState())
+        compose.picture("dialog kept")
+        compose.assertNothingCutOff { page.settle() }
+        stars(8)
+        press("Save")
+        coVerify(exactly = 0) { scores.rate(any(), any()) }
+        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), DiscoverRating.LOVE, null, 8) }
+    }
+
+    @Test
+    fun `without a tracker Remove takes the score away`() {
+        thumb(DiscoverRating.LOVE, 8)
+        dialog(TrackingRatingState(null, 8.0))
+        press("Remove")
+        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), null, null, null) }
+    }
 
     /** Every icon of a full row in turn, with the row's own names; the last one can stand at the screen's edge. */
     private fun names(name: String, play: String) {
@@ -143,11 +168,13 @@ class OneRateButtonTest {
     @Test @Config(sdk = [34], qualifiers = "de-w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
     fun `the names in German, with the last icon at the edge`() = names("names de", "Fortsetzen: Staffel 10, Folge 103, und noch ein langer Name")
 
-    private fun dialog(score: Double?, saves: Boolean = true) {
+    private fun dialog(score: Double?, saves: Boolean = true) = dialog(trakt(score), saves)
+
+    private fun dialog(state: TrackingRatingState, saves: Boolean = true) {
         coEvery { scores.rate(any(), any()) } returns saves
         page.show {
             CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
-                RatingDialog(media, meta.name, trakt(score), {}, thumb = rememberDetailRate(title, "tmdb:9"))
+                RatingDialog(media, meta.name, state, {}, thumb = rememberDetailRate(title, "tmdb:9"))
             }
         }
         repeat(3) { page.settle() }
@@ -164,30 +191,25 @@ class OneRateButtonTest {
         repeat(3) { page.settle() }
     }
 
-    private fun follows(score: Int, rating: DiscoverRating?) {
+    private fun follows(score: Int, rating: DiscoverRating) {
         dialog(null)
         stars(score)
         press("Save")
         coVerify(exactly = 1) { scores.rate(media, score) }
-        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), rating, TrackingProviderId.TRAKT) }
+        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), rating, TrackingProviderId.TRAKT, score) }
     }
 
-    @Test fun `a 9 is also love`() = follows(9, DiscoverRating.LOVE)
-    @Test fun `a 6 is also like`() = follows(6, DiscoverRating.LIKE)
-    @Test fun `a 4 is also not for me`() = follows(4, DiscoverRating.NOT_FOR_ME)
-
-    @Test
-    fun `a 5 takes an older thumb away`() {
-        thumb(DiscoverRating.LOVE)
-        follows(5, null)
-    }
+    @Test fun `an 8 is also love`() = follows(8, DiscoverRating.LOVE)
+    @Test fun `a 7 is also like`() = follows(7, DiscoverRating.LIKE)
+    @Test fun `a 4 is also like`() = follows(4, DiscoverRating.LIKE)
+    @Test fun `a 3 is also not for me`() = follows(3, DiscoverRating.NOT_FOR_ME)
 
     @Test
     fun `a score that did not save leaves the thumb alone`() {
         dialog(null, saves = false)
         stars(9)
         press("Save")
-        verify(exactly = 0) { thumbs.setRatingMerging(any(), any(), any(), any()) }
+        verify(exactly = 0) { thumbs.setRatingMerging(any(), any(), any(), any(), any()) }
     }
 
     @Test
@@ -198,7 +220,7 @@ class OneRateButtonTest {
         compose.assertNothingCutOff { page.settle() }
         press("Remove")
         coVerify(exactly = 0) { scores.rate(any(), any()) }
-        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), null, null) }
+        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), null, null, null) }
     }
 
     @Test
@@ -207,7 +229,7 @@ class OneRateButtonTest {
         dialog(8.0)
         press("Remove")
         coVerify(exactly = 1) { scores.rate(media, null) }
-        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), null, TrackingProviderId.TRAKT) }
+        verify(exactly = 1) { thumbs.setRatingMerging(title, setOf("tmdb:9"), null, TrackingProviderId.TRAKT, null) }
     }
 
     @Test

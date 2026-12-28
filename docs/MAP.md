@@ -710,6 +710,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
+- `ButtonNames.kt`: ButtonName(), ButtonNames, LocalButtonNames, showsName(), ButtonNameLine()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
 - `FocusFromStart.kt`: FocusFromStart, rememberFocusFromStart()
@@ -796,7 +797,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/detail
 
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
-- `DiscoverRateAction.kt`: DiscoverDetailRating(), DetailRate, rememberDetailRate()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
 - `HeroActionLook.kt`: heroActionFocusFill(), heroActionFocusInk(), heroActionRing()
@@ -1170,6 +1170,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
 - `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsBody(), CommentsOrder(), WriteBox(), NuTubeCommentsCard()
+- `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
 - `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
@@ -1600,6 +1601,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/detail
 
+- `OneRateButtonTest.kt`: OneRateButtonTest
 - `PlaybackOrderButtonTest.kt`: PlaybackOrderButtonTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
@@ -1607,6 +1609,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverKidsLeftoversTest.kt`: DiscoverKidsLeftoversTest
 - `DiscoverKidsMoodsTest.kt`: DiscoverKidsMoodsTest
 - `DiscoverMixOwnTest.kt`: DiscoverMixOwnTest
+- `DiscoverMixScreenTest.kt`: DiscoverMixScreenTest
 - `DiscoverMixViewModelTest.kt`: DiscoverMixViewModelTest
 - `DiscoverPagesTest.kt`: DiscoverPagesTest
 - `DiscoverPickerViewModelTest.kt`: DiscoverPickerViewModelTest
@@ -1735,6 +1738,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeTouchTest.kt`: NuTubeTouchTest
 - `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
 - `NuTubeUprightPageTest.kt`: NuTubeUprightPageTest
+- `NuTubeVideoScreenTest.kt`: NuTubeVideoScreenTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
@@ -3484,7 +3488,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AvatarPickerGrid.kt`: AvatarPickerGrid()
 - `BackgroundTrailerLayer.kt`: BackgroundTrailerLayer(), BackgroundTrailerRequestEffect()
 - `BrandWordmark.kt`: BrandWordmark()
-- `ButtonNames.kt`: ButtonName(), ButtonNames, LocalButtonNames, showsName(), ButtonNameLine()
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
 - `CollectionCardGlow.kt`: rememberArtworkBackedFocusGlow(), artworkColor()
@@ -3644,6 +3647,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DateFormat.kt`: formatReleaseDate()
 - `DetailEpisodeShuffle.kt`: applyDetailShuffle(), resolveHeroPlaybackVideo()
 - `DetailEpisodeSources.kt`: ProfileScoped, DetailEpisodeSources
+- `DetailRate.kt`: DetailRate, rememberDetailRate(), orKept()
 - `DetailRowWindowAnchor.kt`: previewRowLazyKey(), keepDetailRowWindow()
 - `EpisodeDownloadChooser.kt`: EpisodeDownloadChooser()
 - `EpisodeOptionsOverlay.kt`: EpisodeOptionsOverlay(), episodeStepForKey(), adjacentEpisode(), shouldShowEpisodeOverlayBackdrop(), shouldBlurEpisodeOverlayBackdrop(), episodeOverlayBackdropUrl(), episodeOverlayBackdropDecodeSize(), episodeOverlayBackdropMemoryCacheKey(), episodeOverlayBackdropRequest(), upgradeTmdbImageUrl()
@@ -4155,7 +4159,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
-- `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()

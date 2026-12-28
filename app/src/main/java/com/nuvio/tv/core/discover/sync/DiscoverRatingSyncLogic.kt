@@ -34,11 +34,11 @@ fun DiscoverRating.trackerValue(): Double = when (this) {
     DiscoverRating.LOVE -> 10.0
 }
 
-/** 9-10 love, 6-8 like, 1-4 not for me; a 5, or anything under 1, says nothing. */
+/** 8 and up love, 4 and up like, under 4 not for me; anything under 1 says nothing. */
 fun discoverRatingFromTracker(value: Double): DiscoverRating? = when {
-    value >= 9.0 -> DiscoverRating.LOVE
-    value >= 6.0 -> DiscoverRating.LIKE
-    value in 1.0..4.99 -> DiscoverRating.NOT_FOR_ME
+    value >= 8.0 -> DiscoverRating.LOVE
+    value >= 4.0 -> DiscoverRating.LIKE
+    value >= 1.0 -> DiscoverRating.NOT_FOR_ME
     else -> null
 }
 
@@ -60,8 +60,8 @@ fun Collection<TrackerRating>.byKey(): Map<String, TrackerRating> {
 
 fun Map<String, TrackerRating>.find(title: TrackerTitle): TrackerRating? = title.keys.firstNotNullOfOrNull { this[it] }
 
-/** What Nuvio wants a tracker to hold for one title: a value, or nothing (a cleared thumb). */
-data class OutAction(val rating: DiscoverRating?, val stamp: Long)
+/** What Nuvio wants a tracker to hold for one title: the exact [score] if there is one, else the thumb's value, or nothing (a cleared thumb). */
+data class OutAction(val rating: DiscoverRating?, val stamp: Long, val score: Int? = null)
 
 sealed interface PushStep {
     data class Write(val value: Double) : PushStep
@@ -78,7 +78,7 @@ sealed interface PushStep {
  */
 fun planPush(action: OutAction, remote: Double?, lastSent: Double?): PushStep {
     val arcOwns = remote != null && lastSent != null && sameTrackerValue(remote, lastSent)
-    val wanted = action.rating?.trackerValue()
+    val wanted = action.rating?.let { action.score?.toDouble() ?: it.trackerValue() }
     return when {
         wanted == null && remote == null -> PushStep.Done(null)
         wanted == null -> if (arcOwns) PushStep.Remove else PushStep.Keep

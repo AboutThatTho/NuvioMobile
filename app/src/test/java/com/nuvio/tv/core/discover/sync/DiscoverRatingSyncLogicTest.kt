@@ -25,13 +25,12 @@ class DiscoverRatingSyncLogicTest {
     }
 
     @Test
-    fun `tracker values map back with five left out`() {
-        assertEquals(DiscoverRating.LOVE, discoverRatingFromTracker(9.0))
-        assertEquals(DiscoverRating.LIKE, discoverRatingFromTracker(8.5))
-        assertEquals(DiscoverRating.LIKE, discoverRatingFromTracker(6.0))
-        assertNull(discoverRatingFromTracker(5.0))
-        assertNull(discoverRatingFromTracker(5.5))
-        assertEquals(DiscoverRating.NOT_FOR_ME, discoverRatingFromTracker(4.5))
+    fun `tracker values map back, eight and up as love and four and up as like`() {
+        assertEquals(DiscoverRating.LOVE, discoverRatingFromTracker(10.0))
+        assertEquals(DiscoverRating.LOVE, discoverRatingFromTracker(8.0))
+        assertEquals(DiscoverRating.LIKE, discoverRatingFromTracker(7.5))
+        assertEquals(DiscoverRating.LIKE, discoverRatingFromTracker(4.0))
+        assertEquals(DiscoverRating.NOT_FOR_ME, discoverRatingFromTracker(3.5))
         assertEquals(DiscoverRating.NOT_FOR_ME, discoverRatingFromTracker(1.0))
         assertNull(discoverRatingFromTracker(0.0))
     }
@@ -68,6 +67,11 @@ class DiscoverRatingSyncLogicTest {
     @Test
     fun `the same value already there needs no write`() {
         assertEquals(PushStep.Done(7.0), planPush(out(DiscoverRating.LIKE), remote = 7.0, lastSent = null))
+    }
+
+    @Test
+    fun `a score goes out as it is`() {
+        assertEquals(PushStep.Write(8.0), planPush(OutAction(DiscoverRating.LOVE, 5L, score = 8), remote = null, lastSent = null))
     }
 
     @Test
@@ -135,9 +139,9 @@ class DiscoverRatingSyncLogicTest {
     }
 
     @Test
-    fun `a five removes an imported thumb`() {
+    fun `a value under one removes an imported thumb`() {
         val changes = planImport(
-            TrackingProviderId.SIMKL, listOf(TrackerRating(film, 5.0, 100L, "Arrival")),
+            TrackingProviderId.SIMKL, listOf(TrackerRating(film, 0.5, 100L, "Arrival")),
             mapOf("tt1" to entry("tt1", DiscoverRating.LOVE, "simkl")), emptySet(), emptyMap(), emptySet(), 7L
         )
         assertNull(changes.single().entry)
