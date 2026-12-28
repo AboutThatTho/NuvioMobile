@@ -239,7 +239,7 @@ internal fun GuidePhoneRow(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 ChannelLogo(channel.logo, backup = channel.logoBackup, size = 44.dp)
                 // With a show on, its title has the first line, so the channel's name goes here. The box already speaks it.
-                if (on != null) LiveText(name, Modifier.padding(horizontal = 4.dp).clearAndSetSemantics { }, NuvioTheme.colors.TextSecondary, LiveType.Small, align = TextAlign.Center)
+                if (on != null) LiveText(name, Modifier.padding(start = 4.dp, end = 8.dp).clearAndSetSemantics { }, NuvioTheme.colors.TextSecondary, LiveType.Small, align = TextAlign.Center)
             }
         }
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {

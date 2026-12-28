@@ -70,6 +70,10 @@ private fun morePages(pages: List<DrawerItem>, ownOrder: Boolean): List<DrawerIt
     return pages.filter { it !in bar && it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
 }
 
+/** The menu page being shown; Settings is one even when it was taken off the menu. */
+internal fun menuRoute(selected: String?, current: String?): String? =
+    selected ?: current.takeIf { it == com.nuvio.tv.ui.navigation.Screen.Settings.route }
+
 /** The phone's replacement for the side menu: the same pages in a bottom bar, with the NavHost above it. */
 @Composable
 fun MobileScaffold(
@@ -113,10 +117,12 @@ fun MobileScaffold(
             iconRes = com.nuvio.tv.R.raw.sidebar_settings,
             pinnedBottom = true,
         )
+    // Settings is reached from More even when it was taken off the menu, so More is lit there too.
+    val menuRoute = menuRoute(selectedDrawerRoute, currentRoute)
     // A page opened from a menu page (a title, Discover from Search) belongs to it: that button stays lit.
     var lastMenuRoute by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
-    androidx.compose.runtime.LaunchedEffect(currentRoute, selectedDrawerRoute) { if (currentRoute in rootRoutes) lastMenuRoute = selectedDrawerRoute }
-    val litRoute = selectedDrawerRoute ?: lastMenuRoute
+    androidx.compose.runtime.LaunchedEffect(currentRoute, menuRoute) { if (currentRoute in rootRoutes) lastMenuRoute = menuRoute }
+    val litRoute = menuRoute ?: lastMenuRoute
     val ownMenus by PhoneOwnMenu.state.collectAsState()
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
@@ -153,8 +159,9 @@ fun MobileScaffold(
                     discoverInMenu = drawerItems.any { it.route == com.nuvio.tv.ui.navigation.Screen.Discover.route },
                 )
             }
-            // A title's page is drawn behind the clock and scrolls under it: a dark fade keeps the two apart.
-            if (baseRoute?.substringBefore('/') == "detail" && !liveFullNow) Box(
+            // A title's page and Home are drawn behind the clock and scroll under it: a dark fade keeps the two apart.
+            val underClock = baseRoute?.substringBefore('/') == "detail" || baseRoute == "home" && com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled
+            if (underClock && !liveFullNow) Box(
                 Modifier.fillMaxWidth().height(topInset * 1.6f).background(
                     androidx.compose.ui.graphics.Brush.verticalGradient(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background.let { listOf(it.copy(alpha = 0.9f), it.copy(alpha = 0.7f), it.copy(alpha = 0f)) })
                 )

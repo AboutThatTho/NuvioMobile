@@ -135,7 +135,7 @@ private fun MusicUprightHeroPicture(state: MusicHeroState, modifier: Modifier) {
                 .drawWithContent {
                     drawContent()
                     // Dark enough at the top for the clock and the tabs, whatever the picture.
-                    drawRect(Brush.verticalGradient(0f to page.copy(alpha = 0.6f), 0.35f to Color.Transparent))
+                    drawRect(Brush.verticalGradient(0f to page.copy(alpha = 0.8f), 0.14f to page.copy(alpha = 0.65f), 0.4f to Color.Transparent))
                     drawRect(Brush.verticalGradient(0.5f to Color.Black, 0.75f to Color.Black.copy(alpha = 0.5f), 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
                 },
             animationSpec = tween(300)

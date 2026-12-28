@@ -223,7 +223,7 @@ internal fun NuTubeSearchBox(
                 .width(width)
                 .focusRequester(state.iconFocus)
                 .clip(RoundedCornerShape(NuvioTheme.radii.full))
-                .background(CardBg)
+                .background(NuvioTheme.colors.Background.copy(alpha = if (state.expanded) 0.6f else 0f)).background(CardBg) // Open over Music's picture, the words stay readable
                 .border(if (boxFocused || state.editing) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(NuvioTheme.radii.full))
                 // Down from the box goes into the suggestions when they're showing.
                 .focusProperties {
