@@ -44,6 +44,7 @@ import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamLinkCacheDataStore
 import com.nuvio.tv.domain.model.DebridStreamPreferences
+import com.nuvio.tv.domain.model.DebridStreamVisualTag
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.repository.StreamRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
@@ -215,11 +216,34 @@ internal fun describeSource(stream: Stream, rules: DebridStreamPreferences?): St
     val facts = rules?.let { runCatching { DirectDebridStreamFilter.factsFor(stream, it) }.getOrNull() }
     return buildList {
         facts?.resolution?.label?.takeIf { it != "Unknown" }?.let(::add)
-        facts?.visualTags?.firstOrNull()?.label?.takeIf { it != "Unknown" && it != "SDR" }?.let(::add)
+        facts?.visualTags?.let { addAll(formatVisualTags(it)) }
         facts?.encode?.label?.takeIf { it != "Unknown" }?.let(::add)
         facts?.size?.takeIf { it > 0 }?.let { add("%.1f GB".format(it / 1_000_000_000.0)) }
         stream.addonName.takeIf { it.isNotBlank() }?.let(::add)
     }.joinToString(" · ")
+}
+
+private fun formatVisualTags(tags: List<DebridStreamVisualTag>): List<String> {
+    val specificHdr = when {
+        DebridStreamVisualTag.HDR10_PLUS in tags -> DebridStreamVisualTag.HDR10_PLUS.label
+        DebridStreamVisualTag.HDR10 in tags -> DebridStreamVisualTag.HDR10.label
+        DebridStreamVisualTag.HLG in tags -> DebridStreamVisualTag.HLG.label
+        DebridStreamVisualTag.HDR in tags -> DebridStreamVisualTag.HDR.label
+        else -> null
+    }
+    if (DebridStreamVisualTag.HDR_DV in tags) {
+        return listOf(DebridStreamVisualTag.DV.label, specificHdr ?: DebridStreamVisualTag.HDR.label)
+    }
+    if (specificHdr != null) return listOf(specificHdr)
+    val fallback = tags
+        .firstOrNull {
+            it != DebridStreamVisualTag.HDR_ONLY &&
+                it != DebridStreamVisualTag.DV_ONLY &&
+                it != DebridStreamVisualTag.UNKNOWN &&
+                it != DebridStreamVisualTag.SDR
+        }
+        ?.let { if (it == DebridStreamVisualTag.DV) "Dolby Vision" else it.label }
+    return listOfNotNull(fallback)
 }
 
 private const val BEFORE_PLAY_TAG = "SearchBeforePlay"
