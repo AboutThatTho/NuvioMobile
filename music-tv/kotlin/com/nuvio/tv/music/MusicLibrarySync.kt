@@ -50,6 +50,9 @@ internal object MusicLibrarySync {
         File(context.applicationInfo.dataDir, "shared_prefs/${name}_p$id.xml").exists()
     private fun prefs(context: Context, id: Int, name: String = MusicLibraryStore.PREFS_NAME) =
         opened.getOrPut("${name}_p$id") { MusicSecurePreferencesStore.create(context.applicationContext, "${name}_p$id") }
+    /** Songs may still have been found wrongly here, until Music opens ([MusicSpotifyStore.forgetGuesses]): nothing comes or goes before that. */
+    private fun guessed(context: Context, id: Int) =
+        File(context.filesDir, "${MusicSpotifyStore.GUESSES}_p$id").exists() && !File(context.filesDir, "${MusicSpotifyMatcher.FILE}_p$id").exists()
     private fun runtime(id: Int) = MusicRuntime.current?.takeIf { it.profile == id && !it.removed }
     private fun open(id: Int) = runtime(id)?.musicLibrary?.takeIf { it.isOpen }
 
@@ -59,6 +62,7 @@ internal object MusicLibrarySync {
         val out = LinkedHashMap<String, Entry>()
         val notes = notes(context)
         for (id in 1..ProfileManager.MAX_PROFILES) {
+            if (guessed(context, id)) continue
             if (!exists(context, id) && open(id) == null) {
                 // The number can be given to a new profile, which must not get the removed one's songs.
                 if (notes.getBoolean("$id.gone", false)) for (list in listOf(LIKED, PLAYLISTS)) out["$id.$list"] = Entry("[]", gone = true)
@@ -110,6 +114,7 @@ internal object MusicLibrarySync {
     fun restore(context: Context, key: String, value: String, inStep: Boolean) {
         val (id, list) = parse(key) ?: return
         if (list == SPOTIFY) return restoreSignIn(context, id, value)
+        if (guessed(context, id)) return
         val before = exported[key]?.second
         val there = value != "[]" || exists(context, id) || open(id) != null
         if (there && value != before) {

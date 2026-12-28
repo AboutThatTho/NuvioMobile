@@ -210,10 +210,53 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
         }
     }
 
+    /**
+     * Until 1.3.0-beta.3 a song YouTube Music's search didn't really find became whatever it listed first, and that one
+     * played under the picked song's name. Every song found then is Spotify's own again, to be found anew when it is needed.
+     * Blocking; before Music opens.
+     */
+    internal fun forgetGuesses(app: Context) {
+        val done = MusicSpotifyMatcher.file(app, library)
+        if (done.exists()) return
+        val file = File(app.filesDir, library.name(GUESSES))
+        val guesses = runCatching { json.decodeFromString<Map<String, StoredSong>>(file.readText()) }.getOrDefault(emptyMap())
+        val byVideo = guesses.entries.groupBy { it.value.videoId }
+        fun own(song: StoredSong): StoredSong {
+            val id = byVideo[song.videoId]?.firstOrNull { it.value.title == song.title && it.value.artist == song.artist }?.key ?: return song
+            // Its length was the other song's.
+            return StoredSong(pendingId(id), song.title, song.artist, song.thumbnailUrl, albumName = song.albumName)
+        }
+        library.musicLibrary.init(app)
+        // With Spotify's cover and none of ours: a phone found it and sent it here, and may have guessed.
+        library.musicLibrary.changeAll(::own) { it.toSong().isUnmatchedSpotify || "scdn.co" !in it.thumbnailUrl.orEmpty() }
+        library.musicQueueStore.restore(app)?.let { queue ->
+            val songs = queue.songs.map { song -> own(song.toStored()).takeIf { it.videoId != song.videoId }?.toSong() ?: song }
+            library.musicQueueStore.save(app, MusicPlayerStore.State(queue = songs, index = queue.index, positionMs = queue.positionMs,
+                durationMs = queue.durationMs, repeatMode = queue.repeatMode, shuffle = queue.shuffle))
+        }
+        if (likesFile(app).exists()) {
+            val record = savedLikes(app)
+            val here = library.musicLibrary.liked.value.mapTo(HashSet()) { it.videoId }
+            // Two songs could become the same one, and then only one was kept: the next sync brings the other back.
+            val links = record.links.mapNotNull { (id, video) ->
+                val now = if (guesses[id]?.videoId == video) pendingId(id).takeIf { it in here } else video
+                now?.let { id to it }
+            }.toMap()
+            likesFile(app).writeText(json.encodeToString(record.copy(links = links, waiting = record.waiting.map { it.copy(song = own(it.song)) })))
+        }
+        MusicSaver.finish()
+        done.writeText("{}")
+        file.delete()
+        MusicLibrarySync.changed() // It waited for this.
+    }
+
+    private fun savedLikes(app: Context): SpotifyLikesRecord =
+        runCatching { json.decodeFromString<SpotifyLikesRecord>(likesFile(app).readText()) }.getOrDefault(SpotifyLikesRecord())
+
     private suspend fun likes(app: Context): MusicSpotifyLikes = openingLikes.withLock {
         likes ?: withContext(Dispatchers.IO) {
             library.musicLibrary.init(app)
-            runCatching { json.decodeFromString<SpotifyLikesRecord>(likesFile(app).readText()) }.getOrDefault(SpotifyLikesRecord())
+            savedLikes(app)
         }.let { record ->
             MusicSpotifyLikes(Account(app), matcher(app), library.musicLibrary::changeLiked, record) { write(likesFile(app)) { json.encodeToString(it) } }
         }.also { likes = it }
@@ -307,6 +350,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     internal companion object {
         /** What is kept of the account, for each profile. */
         val FILES = listOf("music_spotify.json", "music_spotify_likes.json")
+        /** The songs found until 1.3.0-beta.3, some of them wrongly. */
+        const val GUESSES = "music_spotify_songs.json"
         private const val TAG = "MusicSpotify"
         /** A like taken back at once isn't passed on. */
         private const val LIKE_WAIT_MS = 3_000L

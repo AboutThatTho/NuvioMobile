@@ -212,6 +212,20 @@ class MusicLibrarySyncTest {
     }
 
     @Test
+    fun `songs an older version found wrongly wait until Music put them right`() {
+        val old = java.io.File(app.filesDir, "music_spotify_songs.json_p1")
+        old.writeText("""{"t1":${Json.encodeToString(song("bad"))}}""")
+        like(songs("bad", "mine"))
+        assertFalse(export().has(liked))
+        restore(setup("x"))
+        assertEquals("nothing is lost meanwhile", listOf("bad", "mine"), likedHere().map { it.videoId })
+        var told = 0
+        MusicLibrarySync.observe { told++ }.use { MusicRuntime(1, AccountScope.MUSIC).musicSpotify.forgetGuesses(app) }
+        assertTrue(told > 0)
+        assertEquals(setOf("sp:t1", "mine", "x"), ids(sync(setup("x"), setup("x")).getJSONObject(liked)).toSet())
+    }
+
+    @Test
     fun `more songs than fit stay here`() {
         like((1..10_001).map { song("v$it") })
         assertFalse(export().has(liked))

@@ -128,6 +128,7 @@ internal class MusicSpotifyLikes(
         val tracks = spotify.liked()
         relink(tracks)
         dropUnliked(tracks.mapTo(HashSet()) { it.id })
+        addLengths(tracks)
         val unlinked = tracks.filter { it.id !in record.links }
         // Slow for thousands of songs, so not on the main thread; and before the rest, which nothing may come between.
         val keys = withContext(Dispatchers.Default) { unlinked.associate { it.id to MusicMatchKeys.song(it.title, it.artist) } }
@@ -152,6 +153,13 @@ internal class MusicSpotifyLikes(
             id?.let { track.id to it }
         }
         if (again.isNotEmpty()) record = record.copy(links = record.links + again)
+    }
+
+    /** Songs that lost their length ([MusicSpotifyStore.forgetGuesses]) get Spotify's. */
+    private fun addLengths(tracks: List<SpotifyTrack>) = library.change { liked ->
+        if (liked.none { it.durationText == null }) return@change liked
+        val named = tracks.associateBy { pendingId(it.id) }
+        liked.map { song -> if (song.durationText != null) song else named[song.videoId]?.toPendingSong()?.toStored() ?: song }
     }
 
     /** Takes out what was liked on both sides and no longer is on Spotify, whose list is [ids]. */
