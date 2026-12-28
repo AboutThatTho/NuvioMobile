@@ -184,7 +184,7 @@ internal fun ModernPlayBar(
                         // middle, and darker at the bottom; every Bar darkness level keeps its own step.
                         if (fade) Modifier.background(Brush.verticalGradient(
                             0f to glass.copy(alpha = 0f),
-                            0.5f to glass.copy(alpha = (glass.alpha - 0.14f).coerceIn(0f, 1f)),
+                            0.3f to glass.copy(alpha = (glass.alpha - 0.14f).coerceIn(0f, 1f)),
                             1f to glass.copy(alpha = (glass.alpha + 0.18f).coerceAtMost(1f))
                         ))
                         else Modifier.background(glass, barShape).border(1.dp, NuvioTheme.skin.panel?.rim ?: SolidColor(Color.White.copy(alpha = 0.10f)), barShape)
@@ -204,14 +204,14 @@ internal fun ModernPlayBar(
                     }
                     Column(Modifier.weight(1f)) {
                         val head = if (showChannel) ((if (showNumber) "${channel.number}  " else "") + channel.name) else marks.title
-                        LiveText(head, size = 15.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 1)
+                        LiveText(head, size = 15.sp, weight = FontWeight.Bold, shadow = fade, color = colors.TextPrimary, maxLines = 1)
                         val times = timeline?.takeIf { mode == PanelMode.LIVE }?.let { it.leftLabel + " – " + it.rightLabel }
                         val second = listOfNotNull(
                             marks.title.takeIf { showChannel },
                             times,
                             meta.takeIf { it.isNotBlank() },
                         ).joinToString("  ·  ")
-                        if (second.isNotEmpty()) LiveText(second, size = 12.sp, color = colors.TextSecondary, maxLines = 1, marquee = true)
+                        if (second.isNotEmpty()) LiveText(second, size = 12.sp, shadow = fade, color = colors.TextSecondary, maxLines = 1, marquee = true)
                     }
                     if (showTags) {
                         Spacer(Modifier.width(10.dp))
@@ -231,7 +231,7 @@ internal fun ModernPlayBar(
                     }
                     if (showClock) {
                         Spacer(Modifier.width(12.dp))
-                        LiveText(clock, size = 13.sp, weight = FontWeight.SemiBold, color = colors.TextSecondary)
+                        LiveText(clock, size = 13.sp, weight = FontWeight.SemiBold, shadow = fade, color = colors.TextSecondary)
                     }
                 }
                 if (desc != null || showNext) {
@@ -243,7 +243,7 @@ internal fun ModernPlayBar(
                             Spacer(Modifier.width(12.dp))
                             LiveText(
                                 stringResource(R.string.mpb_up_next) + (nextTime?.let { " " + it.substringBefore(" –") } ?: "") + "  " + nextTitle,
-                                size = 11.sp, color = colors.TextTertiary, maxLines = 1, modifier = Modifier.widthIn(max = 260.dp)
+                                size = 11.sp, shadow = fade, color = colors.TextTertiary, maxLines = 1, modifier = Modifier.widthIn(max = 260.dp)
                             )
                         }
                     }
@@ -256,7 +256,7 @@ internal fun ModernPlayBar(
                         elapsedTime = playingRecording && timeline.liveMs == null,
                     )
                 } else if (timeline != null) {
-                    LiveText(timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status, size = 12.sp, color = colors.TextSecondary)
+                    LiveText(timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status, size = 12.sp, shadow = fade, color = colors.TextSecondary)
                 }
                 // ---- the buttons (OK, Left / Right, or paused). Every button fits on the bar: when the row is
                 // wider than the bar, the buttons that aren't highlighted show just their icon (the highlighted one
@@ -312,7 +312,7 @@ internal fun ModernPlayBar(
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
                         Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = colors.TextTertiary, modifier = Modifier.size(13.dp))
                         Spacer(Modifier.width(4.dp))
-                        LiveText(stringResource(if (touch == null) R.string.mpb_down_for_quick_channels else R.string.mpb_quick_channels), size = 10.sp, color = colors.TextTertiary)
+                        LiveText(stringResource(if (touch == null) R.string.mpb_down_for_quick_channels else R.string.mpb_quick_channels), size = 10.sp, shadow = fade, color = colors.TextTertiary)
                     }
                 }
             }

@@ -1862,8 +1862,8 @@
     <string name="audio_delay_range">Range: %1$.2fs to %2$.2fs</string>
     <string name="audio_mix_label">Amplification (PCM)</string>
     <string name="audio_mix_value_db">%1$d dB</string>
-    <string name="audio_mix_persist_on">Persist between sessions: ON</string>
-    <string name="audio_mix_persist_off">Persist between sessions: OFF</string>
+    <string name="audio_mix_persist_on">Persist between sessions: On</string>
+    <string name="audio_mix_persist_off">Persist between sessions: Off</string>
     <string name="audio_mix_range">Range: %1$d dB to %2$d dB</string>
     <string name="audio_mix_range_saved">Range: %1$d dB to %2$d dB (saved)</string>
     <string name="audio_mix_unavailable">Amplification is not available on this device</string>

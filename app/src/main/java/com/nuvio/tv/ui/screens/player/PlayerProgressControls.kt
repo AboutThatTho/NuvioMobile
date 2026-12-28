@@ -653,7 +653,7 @@ private fun SeekOverlay(
             ) {
                 Text(
                     text = "${formatTime(currentPosition)} / ${formatTime(duration)}",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(shadow = OverPicture), // No shade under it, as the controls have
                     color = Color.White.copy(alpha = 0.9f)
                 )
             }

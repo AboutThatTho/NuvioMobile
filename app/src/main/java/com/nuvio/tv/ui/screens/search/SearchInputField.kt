@@ -89,7 +89,7 @@ internal fun SearchInputField(
     var isVoiceButtonFocused by remember { mutableStateOf(false) }
     val isRtl = isRtlLayout()
     // Upright on a phone the buttons are smaller, so the box has room for a line of text.
-    val buttonSize = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.huge, 48.dp)
+    val buttonSize = NuvioTheme.spacing.huge // As tall as the box beside it
     val gap = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.md, NuvioTheme.spacing.sm)
     Row(
         modifier = modifier
@@ -159,7 +159,7 @@ internal fun SearchInputField(
                 label = "rmsRing"
             )
 
-            val rings = com.nuvio.tv.mobile.mobileDp(72.dp, 48.dp) // Drawn round the button, outside its place, so it lines up with the tabs
+            val rings = com.nuvio.tv.mobile.mobileDp(72.dp, buttonSize) // Drawn round the button, outside its place, so it lines up with the tabs
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(buttonSize)

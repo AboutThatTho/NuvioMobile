@@ -27,10 +27,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import kotlinx.coroutines.delay
 
@@ -142,17 +145,20 @@ fun ParentalGuideOverlay(
                     Text(
                         text = warning.label,
                         fontSize = 11.sp,
+                        style = LocalTextStyle.current.copy(shadow = OverPicture),
                         color = Color.White.copy(alpha = 0.85f),
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         text = " · ",
                         fontSize = 11.sp,
-                        color = Color.White.copy(alpha = 0.4f),
+                        style = LocalTextStyle.current.copy(shadow = OverPicture),
+                        color = Color.White.copy(alpha = 0.7f),
                     )
                     Text(
                         text = warning.severity,
                         fontSize = 11.sp,
+                        style = LocalTextStyle.current.copy(shadow = OverPicture),
                         color = Color.White.copy(alpha = 0.7f),
                     )
                 }
@@ -160,3 +166,6 @@ fun ParentalGuideOverlay(
         }
     }
 }
+
+/** For words over the film itself, which may be white: the controls' own shadow. */
+internal val OverPicture = Shadow(Color.Black.copy(alpha = 0.85f), Offset(0f, 2f), blurRadius = 8f)

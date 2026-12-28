@@ -1116,7 +1116,7 @@ private fun StickyCategoryHeader(
         Brush.verticalGradient(
             colorStops = arrayOf(
                 0.0f to bgColor,
-                0.7f to bgColor.copy(alpha = 0.95f),
+                0.8f to bgColor, // Past the heading: names scrolled under it showed through its letters
                 1.0f to Color.Transparent
             )
         )

@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -1858,7 +1859,7 @@ private fun GuideGroupColumn(
         // Search, level with the times (as in the classic guide).
         Box(Modifier.fillMaxWidth().height(rulerHeight), contentAlignment = Alignment.BottomStart) {
             MuiFocusBox(
-                Modifier.fillMaxWidth().padding(bottom = 6.dp).height(40.dp),
+                Modifier.fillMaxWidth().padding(top = 3.dp, bottom = 6.dp).heightIn(max = 40.dp).fillMaxHeight(), // The times' strip is lower than 46 dp
                 shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true, requester = searchReq,
                 onFocusChange = { searchFocused = it }, onClick = onSearch,
             ) { focused ->
