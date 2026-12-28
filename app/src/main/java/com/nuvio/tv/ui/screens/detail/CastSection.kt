@@ -66,6 +66,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.onClick
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -491,6 +492,7 @@ private fun CastMemberItem(
                 .clearAndSetSemantics {
                     contentDescription = cardDescription
                     role = Role.Button
+                    onClick { onClick(); true } // A phone's tap and a screen reader press it by this
                 },
             shape = CardDefaults.shape(
                 shape = CircleShape

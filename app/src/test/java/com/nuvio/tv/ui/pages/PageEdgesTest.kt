@@ -187,4 +187,12 @@ class PageEdgesTest {
             .filter { file -> file.readText().let { "is24HourFormat" in it || "getTimeInstance" in it || "use24h: Boolean = true" in it } }.map { it.name }.toList()
         assertEquals(emptyList<String>(), asks)
     }
+
+    /** `clearAndSetSemantics` on a button also wipes its press, which is all a phone's tap and a screen reader have. */
+    @Test fun `a button given a spoken name keeps its press`() {
+        val dead = listOf("src/main/java", "../music-tv/kotlin").flatMap { java.io.File(it).walkTopDown().filter { file -> file.extension == "kt" } }.flatMap { file ->
+            Regex("""clearAndSetSemantics \{([^{}]|\{[^{}]*\})*\}""").findAll(file.readText()).map { it.value }.filter { "Role.Button" in it && "onClick" !in it }.map { file.name }
+        }
+        assertEquals(emptyList<String>(), dead)
+    }
 }
