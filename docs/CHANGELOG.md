@@ -21,6 +21,7 @@ Everything since 1.3.0-beta.3.
 - Liked Songs and History on an upright phone: where songs are from is now one Sources button, and the sort shows only in its menu, with a check mark.
 - Music on a phone: "This TV" now says "This Device", and songs no longer carry a TV tag.
 - Music: the glow behind a cover is no longer cut off at the top.
+- Music: the heart is filled in for every song in Liked Songs, also the ones you liked in YouTube Music. Pressing it takes such a song out of Liked Songs.
 
 ## 1.3.0-beta.3
 

@@ -80,6 +80,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
             musicSecurePreferences.open(app, store)
         }
         runCatching { musicSpotify.forgetGuesses(app) }.onFailure { Log.w("MusicRuntime", "couldn't forget the guessed songs", it) }
+        musicAccountRepository.openLikes(app)
     }
 
     fun close(app: Context) {
