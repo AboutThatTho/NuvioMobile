@@ -62,7 +62,7 @@ class HeroLandingPictureTest {
     private fun art(name: String, color: Int): String {
         val file = File.createTempFile(name, ".png")
         file.outputStream().use { out -> Bitmap.createBitmap(1280, 720, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }.compress(Bitmap.CompressFormat.PNG, 90, out) }
-        return "file://${file.path}"
+        return "file://${file.toURI().path}" // A Windows path needs its slashes turned
     }
 
     private fun settle(times: Int = 15) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(10); compose.waitForIdle() }
