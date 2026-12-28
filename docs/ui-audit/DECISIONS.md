@@ -1,1 +1,71 @@
-# UI audit: for the owner to decide
+# UI audit: decisions for the owner
+
+Matters of taste and layout. Nothing here was changed. Pictures are in `build/ui-audit/` on the audit's computer, not in git.
+
+### D-1 How far a phone's pages sit from the screen's edge
+- Now: Live TV 12 dp, Calendar, Sports and Downloads 14, Home and Library 16, Discover 20, Music 23, the Settings list 28.
+- Pictures: `phone/home`, `phone/calendar`, `phone/discover`, `phone/music`, `phone/settings`
+- Options: (a) leave it; (b) 16 dp on every page but Live TV's guide, which needs the width.
+- Recommendation: (b). Going from page to page the first line of text jumps by up to 16 dp.
+
+### D-2 A phone's Settings heading moves away in three ways
+- Now: on some pages it scrolls away with the list, on some it stays, on some it shrinks.
+- Pictures: `phone/s_layout2`, `phone/s_live2`, `phone/s_music2`
+- Options: (a) leave it; (b) it always scrolls away; (c) it always stays.
+- Recommendation: (c). The Back arrow is in it.
+
+### D-3 The page called "Remote & Buttons — Button Mapper"
+- Now: the only page with two names in its title.
+- Options: (a) leave it; (b) "Remote & Buttons".
+- Recommendation: (b).
+
+### D-4 Guide rows on a phone held sideways
+- Now: 46 dp from row to row, 2 under what a finger should have, so that one more channel fits.
+- Pictures: `phoneland/livetv`
+- Options: (a) leave it; (b) 48 dp.
+- Recommendation: (b), if losing about a quarter of a row is fine.
+
+### D-5 Apps on a wide screen
+- Now: the grid stops short of the right edge, wider or narrower with the number of columns.
+- Pictures: `tv/apps`, `tabland/b0`
+- Options: (a) leave it; (b) stretch the tiles to fill the row.
+- Recommendation: (a) on the TV, where the tiles match Home's app row.
+
+### D-6 Capitals in menus and headings
+- Now: setting titles are in Title Case, as decided. Menus and headings are mixed: "Choose a Country", "Show On Demand From", "Find Channels" beside
+  "Choose a version", "Pick a day", "Channels for this game", "Live TV display", "Watch now", "Fix the channel".
+- Options: (a) leave it; (b) Title Case for menu rows and headings too; (c) sentence case for them.
+- Recommendation: (b). Most already are, and they sit beside setting titles.
+
+### D-7 The chosen chip over a list of sources
+- Now: filled with the accent colour. Every other chosen tab and chip has an accent outline and accent text.
+- Pictures: `tv/sources_top`, `phone/sources`
+- Options: (a) leave it, as in Nuvio; (b) the app's tab look.
+- Recommendation: (b).
+
+### D-8 The chosen row in the movie player's subtitles panel
+- Now: filled with the accent colour, with a white ring when highlighted: Nuvio's own look. The app's menus use a tick.
+- Pictures: `tv/tvpl_2`
+- Options: (a) leave it, as in Nuvio; (b) the menus' tick.
+- Recommendation: (a).
+
+### D-9 Music's big picture on an upright tablet
+- Now: it takes more than half of the screen, so only one row shows under it.
+- Pictures: `tab/music`
+- Options: (a) leave it; (b) at most 45% of the height.
+- Recommendation: (b).
+
+### D-10 Time left, in two styles
+- Now: "11m left" on the Live TV player's bar, "12 min left" in the guide.
+- Options: (a) leave it; (b) "12 min left" in both.
+- Recommendation: (b).
+
+### D-11 Cast photos that open nothing
+- Now: with TMDB off (Settings › Integrations) or not answering, a title's cast come from the add-on without a page of their own. The photos still look and act like buttons, and OK or a tap does nothing. NuvioTV does the same.
+- Options: (a) leave it; (b) search for the person's name instead; (c) say "Turn on TMDB to see this person".
+- Recommendation: (b).
+
+### D-12 Team logos on their own colour
+- Now: a game's card is painted in the two teams' colours with their logos on top. A few logos are the same colour as the card, such as Penn State and Duke, and are hard to see (Calendar, Sports, Home).
+- Options: (a) leave it; (b) a thin light edge round every logo; (c) a darker or lighter card when the logo is too close to it.
+- Recommendation: (b).

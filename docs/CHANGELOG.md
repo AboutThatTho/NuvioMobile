@@ -81,6 +81,14 @@ Everything since 1.3.0-beta.3.
 - Calendar on a TV: Month and Week no longer run to the bottom edge of the screen.
 - Arabic: Home's and Sports' rows start at the right, and shades beside a picture are on the text's side.
 - Live TV: search boxes say Search, not Save.
+- Phone and tablet: tapping an actor's photo opens their page. The − and + for opacity in the colour picker answer a tap too.
+- Phone and tablet: small round buttons side by side have more room between them, on Home, Downloads and Recordings, so you don't hit the wrong one.
+- Tablet held sideways: the top bars of Home and Music stand level with the menu button, also after turning the tablet.
+- Lists that go on past the edge fade out there instead of being cut off: the player's panels, menus, the quick panel and Settings on a sideways tablet.
+- Players: the age warnings, the time while seeking and Live TV's info bar are easier to read over a bright picture.
+- TV Guide: the Search box above the groups is no longer cut off at the bottom.
+- Home in Grid View: film names no longer show through the heading at the top.
+- Arabic and Hebrew: nuTube's name is no longer written as Tubenu.
 
 ## 1.3.0-beta.3
 

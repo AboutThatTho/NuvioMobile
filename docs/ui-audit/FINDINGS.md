@@ -320,7 +320,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Cause: `muiTopBarInset` kept the place from before the turn
 - Also affects: also: the tabs jumped 8 dp whenever the menu opened
 - Pictures: `tabland/b0`
-- Test: `MenuPillRoomTest`
+- Test: `MenuPillRoomTest` covers the jump when the menu opens (it failed before: 42 where 32 was right). The turn itself can't be drawn in a test; checked on the emulator
 
 ### UI-028 Music's page tests never ran in CI
 - Status: fixed
@@ -333,6 +333,174 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Also affects: 5 test files
 - Pictures: none
 - Test: `check_page_tests.py`
+
+### UI-029 The pause page's cast stood to the right of its heading
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: TV
+- Page and steps: play a film > pause > wait
+- Rule broken, with the measurement: 1 dp; 6 dp off
+- Expected: in line
+- Cause: `PauseOverlay.kt`: the names are tabs, with room inside them for the highlight
+- Also affects: nothing
+- Pictures: `tv/` pause page
+- Test: none; needs a film playing
+
+### UI-030 Live TV's info bar was unreadable over a bright picture
+- Status: open (fixed in code, not seen yet)
+- Severity: high
+- Seen on: TV
+- Page and steps: Live TV > a channel full screen > OK
+- Rule broken, with the measurement: contrast 4.5:1; white on a white studio
+- Expected: readable over any picture
+- Cause: `ModernPlayBar.kt`: the shade started too low and the words had no shadow
+- Also affects: nothing
+- Pictures: `tv/tvpl_1` (before)
+- Test: none; the picture behind it is live
+
+### UI-031 The gear panel cut its first row in half
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: TV
+- Page and steps: Home > gear panel > down to its last tiles
+- Rule broken, with the measurement: nothing cut off without a fade
+- Expected: fades out, as the side menu does
+- Cause: `HomeQuickSettings.kt`
+- Also affects: nothing
+- Pictures: `tv/q3` (before)
+- Test: none; a fade, checked by picture
+
+### UI-032 Search over the guide's group list lost its top
+- Status: open (fixed in code, not seen yet)
+- Severity: medium
+- Seen on: TV
+- Page and steps: Live TV > guide > Left to the groups
+- Rule broken, with the measurement: nothing cut off; a 40 dp button with 6 under it in the 36 dp strip of the times
+- Expected: whole
+- Cause: `MuiGuide.kt` `GuideGroupColumn`
+- Also affects: nothing
+- Pictures: `tv/r4` (before)
+- Test: none; needs a playlist
+
+### UI-033 Small round buttons too close for a finger
+- Status: open (fixed in code, not seen yet)
+- Severity: high
+- Seen on: phone sideways
+- Page and steps: Downloads or Recordings > a title: Play, Move To, Remove
+- Rule broken, with the measurement: 48 dp each; 35 dp from one to the next, Remove among them
+- Expected: a finger's room each
+- Cause: rows spaced for a TV on pages drawn smaller
+- Also affects: Home's bell beside the gear (45); replies under Like in nuTube's comments (34); the lyric under the artist in Music (33); Discover's Make Your Own rows (36)
+- Pictures: `phoneland/h2` (before)
+- Test: `assertTapsFit` now sees two buttons sharing more than 8 of their 48 dp: `SmallRoundButtonsTest`, `MobileTvCompanionTest`, `MusicUprightTest` and `DiscoverMixOwnTest` failed with it
+
+### UI-034 Long menus cut a row in half under their heading
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: every setup
+- Page and steps: any menu with more rows than fit
+- Rule broken, with the measurement: nothing cut off without a fade; pages and the side menu have one
+- Expected: the shared fade
+- Cause: `NuvioMenu.kt`, `NuvioDropDown.kt` (shared)
+- Also affects: every menu and pick list
+- Pictures: page test `en-region`
+- Test: saved pictures of the menus
+
+### UI-035 Home's bar was lower than the menu's button
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: tablet sideways
+- Page and steps: Home
+- Rule broken, with the measurement: lined up; middle at 46 dp against 38
+- Expected: level, as on a phone and on every other page
+- Cause: `MobileSideways.kt` `homeTopBarTop`: only a phone had its own value
+- Also affects: nothing
+- Pictures: `tabland/b1`
+- Test: `SmallRoundButtonsTest`, "Home's bar is level with a tablet's menu button" (46 before)
+
+### UI-036 Tapping an actor did nothing
+- Status: open (fixed in code, not seen yet)
+- Severity: high
+- Seen on: phone, tablet; screen readers everywhere
+- Page and steps: a title > Creator and Cast > a photo
+- Rule broken, with the measurement: everything that looks like a button works by touch
+- Expected: opens the person's page
+- Cause: `CastSection.kt`: the spoken name was set with `clearAndSetSemantics`, which also removes the press
+- Also affects: the − and + for opacity in the colour picker (`SettingsPickerDialogs.kt`)
+- Pictures: `phone/m0`
+- Test: `PageEdgesTest`, "a button given a spoken name keeps its press" finds all three in the old code
+
+### UI-037 Words over the film had no shade
+- Status: open (fixed in code, not seen yet)
+- Severity: medium
+- Seen on: TV
+- Page and steps: play a film: the age warnings at the start, and the time while seeking
+- Rule broken, with the measurement: contrast 4.5:1; white on a white sky
+- Expected: the shadow the player's other words have
+- Cause: `ParentalGuideOverlay.kt`, `PlayerProgressControls.kt`
+- Also affects: nothing
+- Pictures: `tv/r0` (before)
+- Test: none; the picture behind it is the film
+
+### UI-038 The player's lists were cut off at their ends
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: TV
+- Page and steps: play a film > sound, sources, episodes, subtitles, chapters, speed
+- Rule broken, with the measurement: nothing cut off without a fade
+- Expected: the shared fade
+- Cause: 12 lists in 9 player files
+- Also affects: nothing
+- Pictures: `tv/r0`, `tv/r1` (before)
+- Test: none; a fade, checked by picture
+
+### UI-039 Settings' list was cut off at its foot
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: tablet sideways
+- Page and steps: Launcher Settings > Layout
+- Rule broken, with the measurement: as UI-004: a touchscreen has no arrows, so it had no fade either
+- Expected: fades out
+- Cause: `SettingsScrollIndicators.kt`
+- Also affects: every Settings list sideways
+- Pictures: `tabland/b3` (before)
+- Test: none; checked by picture
+
+### UI-040 Small differences in the player and Search
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: TV; phone
+- Page and steps: the player's Episodes panel; its sound panel; Search
+- Rule broken, with the measurement: one look for one job: the season you are on had no outline; "OFF" beside "Off"; the microphone was 48 dp beside a 56 dp box
+- Expected: the same
+- Cause: `EpisodesSidePanel.kt`, `strings.xml`, `SearchInputField.kt`
+- Also affects: nothing
+- Pictures: `tv/r1`, `phone/m0` (before)
+- Test: none; looks and wording
+
+### UI-041 nuTube was called "Tubenu" in Arabic
+- Status: open (fixed in code, not seen yet)
+- Severity: medium
+- Seen on: TV, Arabic; the same words on every setup
+- Page and steps: Android set to Arabic > the side menu
+- Rule broken, with the measurement: names keep their order in a language read from the right
+- Expected: nuTube
+- Cause: `NuTubeLabel.kt`: the "nu" is a picture in the text, and a picture has no direction
+- Also affects: Hebrew; Settings' section and heading
+- Pictures: `tv/c2` (before)
+- Test: `NuTubeLabelTest`
+
+### UI-042 Film names showed through a Grid Home heading
+- Status: open (fixed in code, not seen yet)
+- Severity: low
+- Seen on: TV
+- Page and steps: Settings > Layout > Grid View; go down two rows
+- Rule broken, with the measurement: text over text: the heading that stays at the top was 95% solid behind its letters
+- Expected: solid behind the letters, fading out under them
+- Cause: `GridHomeContent.kt` `StickyCategoryHeader`
+- Also affects: On Demand's and a collection's pages, which use the same grid
+- Pictures: `tv/g2` (before)
+- Test: none; a fade, checked by picture
 
 ## Looked wrong, but isn't
 
