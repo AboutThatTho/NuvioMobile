@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -279,7 +280,7 @@ private fun PauseMetadataView(
                 CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
                     val castRow = rememberLazyListState()
                     LazyRow(
-                        modifier = Modifier.rowEdgeFade(castRow),
+                        modifier = Modifier.offset(x = -NUVIO_TAB_LIFT_ROOM).rowEdgeFade(castRow), // The first name under the heading, its room outside
                         state = castRow,
                         contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
