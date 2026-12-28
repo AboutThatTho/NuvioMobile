@@ -22,6 +22,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileTouchDialog.kt` | `MobileTouchDialog` (import it `as Dialog`: a dialog is its own window and needs its own touch), `mobileDialogMargin`, `mobileDialogScroll` |
 | `MobileFullscreen.kt` | Players sideways, and the cover that hides the app while the phone turns back (`MobileOrientationHold`, `MobileRotationCover`) |
 | `MobileHold.kt` | `mobileHold`: press and hold on a card whose menu only answered the remote's OK key |
+| `MobileSideways.kt` | A phone held sideways, short of a TV's height: Home's smaller top bar and lower hero, the menu pill as tall as the tabs, and the Apps page's edges and pills (either way up) |
 | `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), a page's top row starts beside it (`besideMenuPill`) or the page below it (`underMenuPill`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
 | `MobileHomeHero.kt` | `MobileHomeHero`: the top of Home upright, a layout of its own (picture, text, View Details, dots). What it shows comes from `PhoneHero` in `ui/screens/home/PhoneHero.kt` |
 | `MobileHeroTurn.kt` | Which title that hero shows (`MobileHeroTurn`), and turning it as a finger drags (`mobileHeroDrag`) |

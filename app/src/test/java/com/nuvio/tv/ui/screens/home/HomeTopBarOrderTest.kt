@@ -142,7 +142,7 @@ class HomeTopBarOrderTest {
         assertTrue(CLOCK !in shown())
     }
 
-    @Test fun `the time ends in line with the fourth Continue Watching card`() {
+    @Test @Config(qualifiers = "w960dp-h540dp-land-television") fun `the time ends in line with the fourth Continue Watching card`() {
         showBar(profile)
         // 52 dp to the first card, then four stock cards (126 dp posters) with 12 dp between them.
         assertEquals(52f + 4 * 126f * 1.24f * 1.34f + 3 * 12f, bounds(clock).right.value, 1f)

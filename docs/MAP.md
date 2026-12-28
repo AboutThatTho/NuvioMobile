@@ -627,7 +627,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuideGroups.kt`: GroupColumn(), groupListIndex()
 - `LiveTvGuideLogoPanel.kt`: LogoSidePanel(), LogoSourcesDialog(), LogoFromPhoneDialog()
 - `LiveTvGuidePhone.kt`: guidePhoneSwipe(), GuidePhoneGroupsButton()
-- `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch()
+- `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), groupButtonAt(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch()
 - `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
 - `LiveTvOverlayDetails.kt`: ModernDetailsCard()
 - `LiveTvPip.kt`: LiveTvPip, LiveTvPipEntryPoint, LiveTvPipSession, rememberLiveTvPip(), LiveTvPipPicture()
@@ -670,7 +670,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
-- `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
+- `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), PILL_GAP_DISCOVER, PILL_GAP_NUTUBE, besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), +1
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
 - `MobileNuTubeCards.kt`: LargeVideo(), VideoCard(), SmallVideo(), ShortCard(), ChannelLine(), ChannelCircle(), PageWideButton(), ChannelPicture(), Facts(), DOT
@@ -836,7 +836,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverAddToMix.kt`: DiscoverAddToMixViewModel, discoverMixPreview(), HideDialogWindowWhile(), DiscoverAddToMixLine(), DiscoverAddToMixDialog(), DiscoverMixNameDialog()
 - `DiscoverCountryPage.kt`: DiscoverCountryState, DiscoverCountryViewModel, discoverCountryName(), discoverCountryRowName(), discoverCountryWhy(), DiscoverCountryTabs(), discoverCountryTabKey(), DiscoverCountryTiles(), DiscoverCountryFirstFocus()
-- `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverArtLabel(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
+- `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverArtLabel(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +5
 - `DiscoverKindTabs.kt`: DiscoverKindTabs()
 - `DiscoverMixNavViewModel.kt`: DiscoverMixNavViewModel
 - `DiscoverMixOwnScreen.kt`: POSTER_HEIGHT, DiscoverMixOwnState, DiscoverMixOwnViewModel, discoverFamilyRecipe(), OwnLine, DiscoverMixOwnScreen()
@@ -896,7 +896,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeSize.kt`: HomeSize, HomeSizeScope()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
-- `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), BAR_GAP, barGap(), ScreensaverClock(), HomeTopBarClock(), +2
+- `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), barGap(), ScreensaverClock(), HomeTopBarClock(), topBarTextStyle(), +1
 - `HomeTopBarOrder.kt`: HomeProfile, LocalHomeProfile, HomeTopBarItem, HomeTopBarOrder, rememberHomeTopBarOrder()
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
@@ -1229,7 +1229,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `NuTubeTouch.kt`: NuTubeTouch, rememberNuTubeTouch(), nuTubeTouch(), NuTubeTouchHints()
 - `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightOver(), NuTubePanelPlayButton(), NuTubeUprightPanelRoom()
-- `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage(), SubscribeButton(), IconAction(), ChapterLine()
+- `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage(), shareVideo(), SubscribeButton(), IconAction(), ChapterLine()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
@@ -1633,6 +1633,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
+- `InputFieldTouchTest.kt`: InputFieldTouchTest
 - `LinkSignInWaitTest.kt`: LinkSignInWaitTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
@@ -3488,7 +3489,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnScreenClock.kt`: OnScreenClock()
 - `RemoteButtonTester.kt`: RemoteButtonTester()
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
-- `SideMenuFit.kt`: LocalSideMenuFit, sideMenuArrangement(), shrinkToFit()
+- `SideMenuFit.kt`: LocalSideMenuFit, sideMenuArrangement(), SideMenuSize, sizedAsPages(), shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
 - `StalkerGuideRows.kt`: StalkerGuideRows()
 - `UsStationAliases.kt`: isUsAffiliateGroup(), isUsNhlPackage(), normalizeNhlTeam(), usAffiliateIdentity(), normalizeUsStationLabel()
@@ -3499,6 +3500,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
+
+## tv/mobile
+
+- `MobileSideways.kt`: rememberSidewaysPhone(), SidewaysPhoneScale(), homeTopBarTop(), homeTopBarEnd(), heroTextBottom(), heroLogoHeight(), sidewaysLogoHeight(), appsPageEdges(), appsPageTop(), appsLineGap(), +3
 
 ## tv/settings/sharing
 
@@ -4200,8 +4205,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
+- `NuTubeLastAccount.kt`: HeaderAccount, NuTubeLastAccount, headerAccount(), rememberHeaderAccount()
 - `PlaybackFormats.java`
-- `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()
+- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsButton()
+- `ShortsPlayer.kt`: ShortsMotion, ShortsSpot, ShortsPlayer()
 - `SubscriptionsPage.java`
 - `VideoDataSource.kt`: videoDataSource(), VideoSource
 - `VideoNavigation.kt`: VideoNavigation, rememberVideoNavigation()

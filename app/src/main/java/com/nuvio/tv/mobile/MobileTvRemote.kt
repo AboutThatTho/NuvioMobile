@@ -78,7 +78,6 @@ import com.nuvio.tv.ui.components.NuvioOverlayButton
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.navigation.Screen
-import com.nuvio.tv.ui.screens.home.BAR_GAP
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -151,7 +150,7 @@ internal fun MobileTvButton(modifier: Modifier = Modifier) {
 @Composable
 internal fun HomeTopBarTvButton() {
     if (!rememberIsPhoneDevice() || !rememberTvNearby()) return
-    Box(Modifier.padding(end = BAR_GAP)) { NuvioOverlayButton(PhoneTvPages::open) { TvIcon(rememberTvConnected(), 18.dp) } }
+    NuvioOverlayButton(PhoneTvPages::open) { TvIcon(rememberTvConnected(), 18.dp) }
 }
 
 @Composable

@@ -603,7 +603,7 @@ internal fun ModernSidebarScaffold(
                 (selectedDrawerRoute != Screen.Search.route || com.nuvio.tv.mobile.rememberMenuPillAlways())
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
-                val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
+                val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.sm else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
                 CollapsedSidebarPill(
                     label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
                     iconRes = selectedDrawerItem.iconRes,
@@ -702,7 +702,7 @@ private fun CollapsedSidebarPill(
     ) {
         Box(
             modifier = Modifier
-                .height(NuvioTheme.sizes.player.control)
+                .height(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND) // As tall as the tabs in line with it, on every device
                 .then(
                     if (NuvioTheme.skin.panel != null) Modifier.skinPanel(pillShape, kind = SkinPanelKind.RESTING)
                     else Modifier
@@ -724,7 +724,7 @@ private fun CollapsedSidebarPill(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .fillMaxHeight()
-                    .padding(start = 5.dp, end = 5.dp),
+                    .padding(horizontal = (com.nuvio.tv.ui.components.NUVIO_TAB_ROUND - NuvioTheme.sizes.sidebar.leadingVisual) / 2),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(

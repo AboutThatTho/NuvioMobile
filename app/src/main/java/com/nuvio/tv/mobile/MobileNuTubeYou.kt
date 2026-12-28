@@ -96,8 +96,8 @@ internal fun YouCards(items: List<YtItem>, viewModel: YouTubeViewModel, onPlay: 
 
 /** The bell beside your picture, with a dot when your channels have something new since it was last opened. */
 @Composable
-internal fun NuTubeBellButton(viewModel: YouTubeViewModel, onOpen: () -> Unit) {
-    LaunchedEffect(Unit) { viewModel.checkBell() }
+internal fun NuTubeBellButton(viewModel: YouTubeViewModel, /** The account has been looked up: before that YouTube has no answer. */ ready: Boolean, onOpen: () -> Unit) {
+    LaunchedEffect(ready) { if (ready) viewModel.checkBell() }
     val new by viewModel.bellNew.collectAsState()
     Box {
         IconChip(Icons.Default.Notifications, stringResource(R.string.nutube_new_videos)) { onOpen(); viewModel.openYours(YtYours.BELL) }

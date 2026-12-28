@@ -261,7 +261,7 @@ private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifi
 }
 
 /** The phone's own share sheet, with the video's address. */
-private fun shareVideo(context: Context, info: YtVideoInfo) {
+internal fun shareVideo(context: Context, info: YtVideoInfo) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain")
         .putExtra(Intent.EXTRA_SUBJECT, info.title).putExtra(Intent.EXTRA_TEXT, "https://youtu.be/${info.videoId}")
     runCatching { context.startActivity(Intent.createChooser(send, null)) }

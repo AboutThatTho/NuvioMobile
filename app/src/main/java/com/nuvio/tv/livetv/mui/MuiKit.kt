@@ -371,7 +371,7 @@ private fun muiFit(): Float = if (LocalMuiScaled.current) LocalMuiK.current / Mo
 
 
 @Composable
-internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 14.dp): Modifier {
+internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 10.dp): Modifier {
     val back = com.nuvio.tv.mobile.LocalBackBesidePill.current // A phone's Back button beside the pill
     return if (!enabled) this else this.layout { measurable, constraints ->
         val inset = (maxOf(NavChrome.pillEndPx.intValue, back?.intValue ?: 0) + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)

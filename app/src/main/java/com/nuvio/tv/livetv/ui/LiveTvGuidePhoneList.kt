@@ -71,6 +71,7 @@ import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
+import kotlin.math.abs
 
 /*
  * Live TV on an upright phone. A TV guide squeezed into a phone's width showed two or three letters of each show, so
@@ -133,8 +134,9 @@ internal fun GuidePhoneTop(
         val row = rememberLazyListState()
         val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
         LaunchedEffect(selectedId, shown.size) {
-            val at = shown.indexOfFirst { it.id == selectedId }
-            if (at >= 0) row.animateScrollToItem(at, -fade)
+            val at = groupButtonAt(shown.indexOfFirst { it.id == selectedId }) ?: return@LaunchedEffect
+            // Only a group close by is glided to. As the guide opens, the one last watched can be hundreds along.
+            if (abs(at - row.firstVisibleItemIndex) <= GROUP_GLIDE) row.animateScrollToItem(at, -fade) else row.scrollToItem(at, -fade)
         }
         LazyRow(modifier = Modifier.rowEdgeFade(row), state = row, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item(key = "all_groups") {
@@ -155,6 +157,16 @@ internal fun GuidePhoneTop(
         onHold = { allGroups = false; onGroupMenu(it) },
         onDismiss = { allGroups = false }
     )
+}
+
+/** How many groups along the line still glides to the one chosen; further away it is there at once. */
+private const val GROUP_GLIDE = 8
+
+/** Where the group at [index] is in the line, which starts with the All Groups button; null for none. The first keeps that in view. */
+internal fun groupButtonAt(index: Int): Int? = when {
+    index < 0 -> null
+    index == 0 -> 0
+    else -> index + 1
 }
 
 /** The groups a sideways swipe goes through: the buttons' order, past the locked ones (they ask for the PIN when tapped). */

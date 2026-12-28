@@ -62,13 +62,17 @@ private fun LayoutCoordinates.startInRoot(rtl: Boolean): Int {
     return if (rtl) findRootCoordinates().size.width - x - size.width else x
 }
 
+/** Discover's and nuTube's lines bring room of their own before the first button: taken off, the gap is [besideMenuPill]'s. */
+internal val PILL_GAP_DISCOVER = (-8).dp
+internal val PILL_GAP_NUTUBE = (-4).dp
+
 /**
  * A page's top row where the menu's pill shows: it starts after the menu's pill and its middle is level with the
  * pill's, as on Music and Live TV. What comes under the row starts below the pill. [top]: how far down the page the row is
  * without it. The pill's size is kept while the menu is open, so the row doesn't move under it.
  */
 @Composable
-internal fun Modifier.besideMenuPill(top: Dp, gap: Dp = NuvioTheme.spacing.sm): Modifier {
+internal fun Modifier.besideMenuPill(top: Dp, gap: Dp = NuvioTheme.spacing.md): Modifier {
     if (!rememberPillHere()) return this
     val pill = remember { IntArray(3) } // Its end, middle and bottom
     val back = LocalBackBesidePill.current

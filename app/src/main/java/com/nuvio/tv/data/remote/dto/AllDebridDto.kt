@@ -6,6 +6,7 @@ import com.squareup.moshi.JsonClass
 import com.squareup.moshi.JsonReader
 import com.squareup.moshi.JsonWriter
 import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 @JsonClass(generateAdapter = true)
 data class AllDebridEnvelopeDto<T>(
@@ -53,9 +54,11 @@ private class AllDebridMagnetsAdapter(private val magnet: JsonAdapter<AllDebridM
     override fun toJson(writer: JsonWriter, value: AllDebridMagnetsDto?) = throw UnsupportedOperationException("Only read")
 }
 
-/** This Moshi, able to read every shape of AllDebrid's magnets. */
-internal fun Moshi.withAllDebridMagnets(): Moshi =
-    newBuilder().add(AllDebridMagnetsDto::class.java, AllDebridMagnetsAdapter(adapter(AllDebridMagnetDto::class.java))).build()
+/** A reader for every shape of AllDebrid's magnets. Built anew: added to this Moshi, its general Kotlin rule would come first and win. */
+internal fun Moshi.withAllDebridMagnets(): Moshi = Moshi.Builder()
+    .add(AllDebridMagnetsDto::class.java, AllDebridMagnetsAdapter(adapter(AllDebridMagnetDto::class.java)))
+    .add(KotlinJsonAdapterFactory())
+    .build()
 
 @JsonClass(generateAdapter = true)
 data class AllDebridMagnetDto(

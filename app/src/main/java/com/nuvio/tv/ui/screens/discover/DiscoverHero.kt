@@ -208,24 +208,34 @@ internal const val DISCOVER_FOCUS_PLAY = "hero_play"
 internal const val HERO_KIND = "hero_kind"
 internal const val HERO_REASON = "hero_reason"
 internal const val HERO_OVERVIEW = "hero_overview"
+internal const val HERO_LOGO = "hero_logo"
+/** The smallest a short page makes the title's logo. */
+internal val LOGO_LEAST = 28.dp
 private val ICON = 20.dp
 
-/** The hero's lines top to bottom. When they are taller than the room above the rows, the overview, the reason and then the list label step aside. */
+/** The hero's lines top to bottom. When they are taller than the room above the rows, the overview, the reason and then the list label step aside, and then the logo gets smaller. */
 @Composable
 internal fun DiscoverHeroFit(spacing: Dp, content: @Composable () -> Unit) {
     Layout(content) { measurables, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity)
         val gap = spacing.roundToPx()
-        var rows = measurables.map { it.layoutId to it.measure(loose) }
-        fun height() = rows.sumOf { it.second.height } + gap * (rows.size - 1).coerceAtLeast(0)
+        // The logo is measured last: on a short page it takes what the other lines leave, down to [LOGO_LEAST].
+        val logo = measurables.firstOrNull { it.layoutId == HERO_LOGO }
+        val logoFull = logo?.maxIntrinsicHeight(loose.maxWidth) ?: 0
+        var rows = measurables.map { it.layoutId to if (it === logo) null else it.measure(loose) }
+        fun others() = rows.sumOf { it.second?.height ?: 0 } + gap * (rows.size - 1).coerceAtLeast(0)
+        fun height() = others() + logoFull
         for (drop in listOf(HERO_OVERVIEW, HERO_REASON, HERO_KIND)) {
             if (!constraints.hasBoundedHeight || height() <= constraints.maxHeight) break
             rows = rows.filterNot { it.first == drop }
         }
-        val width = (rows.maxOfOrNull { it.second.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
-        layout(width, height().coerceIn(constraints.minHeight, constraints.maxHeight)) {
+        val logoRoom = if (constraints.hasBoundedHeight) (constraints.maxHeight - others()).coerceIn(minOf(LOGO_LEAST.roundToPx(), logoFull), logoFull) else logoFull
+        val placed = rows.mapNotNull { (_, row) -> row ?: logo?.measure(loose.copy(maxHeight = logoRoom)) }
+        val height = placed.sumOf { it.height } + gap * (placed.size - 1).coerceAtLeast(0)
+        val width = (placed.maxOfOrNull { it.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
+        layout(width, height.coerceIn(constraints.minHeight, constraints.maxHeight)) {
             var y = 0
-            rows.forEach { (_, row) ->
+            placed.forEach { row ->
                 row.placeRelative(0, y)
                 y += row.height + gap
             }
@@ -237,7 +247,7 @@ internal fun DiscoverHeroFit(spacing: Dp, content: @Composable () -> Unit) {
 @Composable
 internal fun DiscoverHeroLogo(logo: String?, name: String, height: Dp) {
     var failed by remember(logo) { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f)).height(height), contentAlignment = Alignment.CenterStart) {
+    Box(Modifier.layoutId(HERO_LOGO).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f)).height(height), contentAlignment = Alignment.CenterStart) {
         if (!logo.isNullOrBlank() && !failed) {
             AsyncImage(
                 model = logo,
@@ -248,7 +258,8 @@ internal fun DiscoverHeroLogo(logo: String?, name: String, height: Dp) {
                 modifier = Modifier.fillMaxHeight()
             )
         } else {
-            Text(name, style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val low = com.nuvio.tv.mobile.rememberSidewaysPhone()
+            Text(name, style = if (low) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = if (low) 1 else 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

@@ -167,6 +167,7 @@ fun YouTubeScreen(
 
     // Signing in happens on this page: the code shows here and the tab reloads when it's approved.
     val account by accountViewModel.state.collectAsState()
+    val atTop = rememberHeaderAccount(account) // Whole from the start, before the account has been looked up
     var signInStarted by remember { mutableStateOf(false) }
     val search = remember { NuTubeSearchState() }
     val suggestions by viewModel.suggestions.collectAsState()
@@ -354,7 +355,7 @@ fun YouTubeScreen(
         Column(Modifier.padding(bottom = HEADER_GAP).onFocusChanged { if (it.hasFocus) scrolledDown = false }) {
             // One line: Search, the tabs (only they scroll), then your YouTube profile on the far right.
             Row(
-                Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP).height(HEADER_LINE).padding(start = lineStart, end = CARD_EDGE - CHIP_FOCUS_GAP),
+                Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP, com.nuvio.tv.mobile.PILL_GAP_NUTUBE).height(HEADER_LINE).padding(start = lineStart, end = CARD_EDGE - CHIP_FOCUS_GAP),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
             ) {
@@ -422,11 +423,11 @@ fun YouTubeScreen(
                     }
                 }
                 if (upright) searchBox()
-                if (upright && !searching && account.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, ::collapseSearch)
+                if (upright && !searching && atTop.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, account.checked, ::collapseSearch)
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
-                val profilePicture = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
+                val profilePicture = atTop.picture
                 // Upright it opens the You page, whose line has the gear for the settings.
-                val opensYou = upright && account.signedIn && !state.isYou
+                val opensYou = upright && atTop.signedIn && !state.isYou
                 LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }

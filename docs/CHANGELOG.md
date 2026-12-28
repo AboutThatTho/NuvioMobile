@@ -55,6 +55,17 @@ Everything since 1.3.0-beta.3.
 - Channel options: the rows stand under headings, and opened from a show it no longer repeats what that show's menu has.
 - Live TV menus: Record says Stop Recording or Cancel Recording when it would do that, and Remind Me shows a reminder that is already set.
 - Live TV: a listing with a season in its title, or a block of many hours, counts as a show and not as a movie, and a long live game is not called a movie either.
+- Live TV on a phone: opening the guide goes straight to the group you last watched. The line of groups no longer races along to it.
+- Home on a phone held sideways: the bar at the top is smaller and no longer covers the title, whose logo, facts and buttons now stand just above the first row.
+- Side menu: when it shrinks to fit many pages, Settings shrinks with them.
+- Discover on a phone held sideways: the names under Play, Library and Rate are no longer covered by the row of moods.
+- The round menu button at the top left is as tall as the tabs beside it, and as far from them on every page: on a TV, a tablet and a phone held sideways.
+- Apps page on a phone: the apps fill the whole width with less room between them, two pills beside each other upright and more sideways.
+- nuTube on a phone: the bell and your picture are there as soon as the page opens.
+- Cloud Library: AllDebrid's files show for accounts where the page only said "Expected BEGIN_ARRAY but was BEGIN_OBJECT". The fix in beta 3 didn't work.
+- Live TV guide: at midnight the highlight stays where it is. It jumped back to the channel that was playing.
+- nuTube Shorts: the three dots open a menu again (save to a playlist, dislike, open or block the channel, share on a phone). It opened off the screen.
+- nuTube Shorts on an upright phone: the video fades into the black under it, the buttons are in one row there, and Download is in the three dots menu.
 
 ## 1.3.0-beta.3
 

@@ -46,6 +46,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -138,11 +139,12 @@ internal fun HeroLandingSlides(
     )
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         HeroLandingArt(slide = slide, visible = running, light = light, moving = !performance, context = context, onAccent = { pictureColor = it }, onPictureShown = onPictureShown)
+        val logoHeight = com.nuvio.tv.mobile.heroLogoHeight(LOGO_MAX_HEIGHT, maxHeight) { textBottomPx(constraints.maxHeight.toFloat()) }
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .offset { IntOffset(0, -textBottomPx(constraints.maxHeight.toFloat()).roundToInt()) }
-                .padding(start = START_PADDING, bottom = NuvioTheme.spacing.xxxl)
+                .padding(start = START_PADDING, bottom = com.nuvio.tv.mobile.heroTextBottom(NuvioTheme.spacing.xxxl))
         ) {
             val rise = with(LocalDensity.current) { TEXT_RISE.roundToPx() }
             AnimatedContent(
@@ -155,7 +157,7 @@ internal fun HeroLandingSlides(
                         fadeOut(tween(TEXT_OUT_MS)) using null
                 },
                 label = "heroLandingText" // theme-check: ok: animation debug label, not shown
-            ) { HeroLandingText(it) }
+            ) { HeroLandingText(it, logoHeight) }
             Spacer(Modifier.height(NuvioTheme.spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 HeroLandingButtons(
@@ -201,7 +203,7 @@ internal fun HeroArtLabel(text: String, accent: () -> Color, modifier: Modifier 
 }
 
 @Composable
-private fun HeroLandingText(slide: AmbientSlide) {
+private fun HeroLandingText(slide: AmbientSlide, logoHeight: Dp) {
     var logoFailed by remember(slide.logoUrl) { mutableStateOf(false) }
     val showLogo = !slide.logoUrl.isNullOrBlank() && !logoFailed
     val type = localizedContentType(slide.apiType)
@@ -216,7 +218,7 @@ private fun HeroLandingText(slide: AmbientSlide) {
                 alignment = Alignment.BottomStart,
                 onError = { logoFailed = true },
                 // A fixed height: the lines around it don't move when the logo arrives.
-                modifier = Modifier.height(LOGO_MAX_HEIGHT).widthIn(max = LOGO_MAX_WIDTH)
+                modifier = Modifier.height(logoHeight).widthIn(max = LOGO_MAX_WIDTH)
             )
         } else {
             Text(

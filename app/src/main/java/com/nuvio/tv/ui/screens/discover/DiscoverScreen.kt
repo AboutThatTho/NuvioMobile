@@ -325,7 +325,7 @@ fun DiscoverScreen(
         val tabs = remember(builtTabs) { builtTabs }
         Column(Modifier.fillMaxSize()) {
             DiscoverTopRow(
-                modifier = Modifier.besideMenuPill(top, gap = NuvioTheme.spacing.none), // The tabs keep room of their own
+                modifier = Modifier.besideMenuPill(top, gap = com.nuvio.tv.mobile.PILL_GAP_DISCOVER), // The tabs keep room of their own
                 answers = state.answers,
                 family = state.answers.family || state.kids,
                 others = state.others,

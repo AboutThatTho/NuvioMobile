@@ -154,9 +154,9 @@ fun HomeTopBarHeader(
     val barAlpha by androidx.compose.animation.core.animateFloatAsState(
         if (HomeTopBarScroll.contentScrolled && !barFocused) 0f else 1f, label = "topBarAlpha"
     )
-    Row(
+    com.nuvio.tv.mobile.SidewaysPhoneScale { Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END), top = 28.dp) // Phone edge
+            .padding(end = com.nuvio.tv.mobile.homeTopBarEnd(com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END)), top = com.nuvio.tv.mobile.homeTopBarTop(28.dp)) // Phone edge
             .graphicsLayer {
                 alpha = barAlpha
                 if (touch && barAlpha == 0f) translationY = -2f * (size.height + 28.dp.toPx()) // Out of a finger's reach too
@@ -174,7 +174,7 @@ fun HomeTopBarHeader(
         if (onDownloadsClick != null) {
             NuvioOverlayButton(
                 onDownloadsClick,
-                if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier
+                Modifier.padding(start = BAR_GAP).then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier)
             ) { BarIcon(Icons.Default.Download, stringResource(R.string.vod_downloads_title)) }
         }
 
@@ -282,7 +282,7 @@ fun HomeTopBarHeader(
 
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
         if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
-    }
+    } }
 }
 
 /** The settings button and the profile's own. */
@@ -294,7 +294,7 @@ private fun BarRoundButton(label: String, shape: Shape, onClick: () -> Unit, con
 private fun BarIcon(icon: ImageVector, label: String?) =
     Icon(icon, contentDescription = label, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(18.dp))
 
-internal val BAR_GAP = 14.dp
+private val BAR_GAP = 14.dp
 /** Ends the bar in line with the fourth Continue Watching card at the stock card size. */
 private val BAR_END = 34.dp
 /** Beside the clock or the weather, which have no button around them: the same on either side of a button. */

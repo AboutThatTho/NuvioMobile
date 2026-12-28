@@ -19,7 +19,6 @@ import com.nuvio.tv.data.remote.dto.RealDebridTorrentFileDto
 import com.nuvio.tv.data.remote.dto.RealDebridTorrentInfoDto
 import com.nuvio.tv.data.remote.dto.RealDebridUnrestrictLinkDto
 import com.nuvio.tv.data.remote.dto.withAllDebridMagnets
-import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -35,7 +34,8 @@ import retrofit2.Response
 
 /** Cloud files of Real-Debrid and AllDebrid. AllDebrid's answers are cut from its own demo account's. */
 class CloudDebridLibraryTest {
-    private val moshi = Moshi.Builder().build().withAllDebridMagnets()
+    /** The app's own reader: a bare one hid that its general rule came before AllDebrid's. */
+    private val moshi = com.nuvio.tv.core.di.NetworkModule.provideMoshi().withAllDebridMagnets()
 
     private fun <T> allDebrid(type: Type, json: String): Response<AllDebridEnvelopeDto<T>> =
         Response.success(moshi.adapter<AllDebridEnvelopeDto<T>>(Types.newParameterizedType(AllDebridEnvelopeDto::class.java, type)).fromJson(json))
