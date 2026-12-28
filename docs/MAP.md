@@ -2002,6 +2002,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
+- `MusicSpotifySameSongTest.kt`: MusicSpotifySameSongTest
 - `MusicStreamRefreshTest.kt`: MusicStreamRefreshTest
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
