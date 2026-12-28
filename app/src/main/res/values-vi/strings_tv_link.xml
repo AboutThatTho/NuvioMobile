@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Phát Trên TV</string>
     <string name="tv_link_choose_allow">Chọn Cho Phép trên TV. TV cũng hiện số này.</string>
     <string name="tv_link_playing_on">Đang phát trên %1$s</string>
+    <string name="tv_link_connect_to">Kết nối với %1$s</string>
     <string name="tv_link_connected_to">Đã kết nối với %1$s</string>
     <string name="tv_link_denied">%1$s không cho phép điện thoại này.</string>
     <string name="tv_link_not_open">Mở Nuvio Launcher trên %1$s rồi thử lại.</string>

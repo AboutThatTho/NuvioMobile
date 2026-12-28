@@ -73,6 +73,7 @@ internal suspend fun openAsked(context: android.content.Context, nav: NavHostCon
             if (area == AreaLink.Area.MAIN && nav.currentDestination?.route == Screen.Search.route) LiveTvSearchBridge.pending.value = what.name
             else AreaLinks.open(context, nav, AreaLink.Search(area, what.name))
         }
+        PlayOnTvRequest.Kind.PAGE -> AreaLinks.openPage(nav, what.id)
         PlayOnTvRequest.Kind.NUTUBE -> AreaLinks.open(context, nav, AreaLink.NuTubeVideo(what.id))
         PlayOnTvRequest.Kind.TITLE -> {
             AreaLinks.closeVideo(nav)

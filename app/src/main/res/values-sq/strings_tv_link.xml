@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Luaj në TV</string>
     <string name="tv_link_choose_allow">Zgjidhni Lejo në TV. Edhe ai tregon këtë numër.</string>
     <string name="tv_link_playing_on">Po luhet në %1$s</string>
+    <string name="tv_link_connect_to">Lidhu me %1$s</string>
     <string name="tv_link_connected_to">Lidhur me %1$s</string>
     <string name="tv_link_denied">%1$s nuk e lejoi këtë telefon.</string>
     <string name="tv_link_not_open">Hapni Nuvio Launcher në %1$s, pastaj provoni përsëri.</string>

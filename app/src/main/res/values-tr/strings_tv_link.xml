@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">TV\'de Oynat</string>
     <string name="tv_link_choose_allow">TV\'de İzin Ver\'i seçin. O da bu sayıyı gösteriyor.</string>
     <string name="tv_link_playing_on">%1$s üzerinde oynatılıyor</string>
+    <string name="tv_link_connect_to">%1$s cihazına bağlan</string>
     <string name="tv_link_connected_to">%1$s cihazına bağlı</string>
     <string name="tv_link_denied">%1$s bu telefona izin vermedi.</string>
     <string name="tv_link_not_open">%1$s üzerinde Nuvio Launcher\'ı açıp yeniden deneyin.</string>

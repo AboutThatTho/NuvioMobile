@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
-import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.rounded.Star
@@ -169,7 +168,6 @@ internal fun mobileActions(
     }
     onTrailer?.let { add(MobileAction(rememberRawSvgPainter(R.raw.trailer_play_button), stringResource(R.string.hero_play_trailer), stringResource(R.string.detail_tab_trailer), onClick = it)) }
     onDownload?.let { add(MobileAction(icon(Icons.Default.GetApp), stringResource(R.string.home_action_download_movie), stringResource(R.string.iptv_od_download), onClick = it)) }
-    if (rememberTvNearby()) add(MobileAction(icon(Icons.Default.Tv), stringResource(R.string.tv_link_play_on_tv), on = rememberTvConnected(), onClick = PhoneTvPages::open))
     if (onShuffle != null && orders.orders.isNotEmpty()) add(
         MobileAction(icon(Icons.Default.FormatListNumbered), stringResource(R.string.playback_order_title), stringResource(R.string.playback_order_short), on = shuffling || orders.chosenId != null, onClick = onShuffle)
     ) else onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }

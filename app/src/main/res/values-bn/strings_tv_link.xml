@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">টিভিতে চালান</string>
     <string name="tv_link_choose_allow">টিভিতে \"অনুমতি দিন\" বেছে নিন। সেখানেও এই সংখ্যাটি আছে।</string>
     <string name="tv_link_playing_on">%1$s-এ চলছে</string>
+    <string name="tv_link_connect_to">%1$s-এর সাথে সংযুক্ত করুন</string>
     <string name="tv_link_connected_to">%1$s-এর সাথে সংযুক্ত</string>
     <string name="tv_link_denied">%1$s এই ফোনটিকে অনুমতি দেয়নি।</string>
     <string name="tv_link_not_open">%1$s-এ Nuvio Launcher খুলে আবার চেষ্টা করুন।</string>

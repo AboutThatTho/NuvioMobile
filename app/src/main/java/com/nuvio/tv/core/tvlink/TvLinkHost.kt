@@ -226,6 +226,8 @@ internal object TvLinkHost : TvLinkOwner {
                     open(PlayOnTvRequest(PlayOnTvRequest.Kind.SEARCH, name = message.words, type = message.area.name))
                     searches.searched(message.area)
                 }
+                // Only while Nuvio is in front: connecting doesn't take the screen from another app.
+                is PhoneSays.Page -> if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = message.route))
                 is PhoneSays.Took -> if (given?.number == message.number) {
                     given = null
                     player?.leave()

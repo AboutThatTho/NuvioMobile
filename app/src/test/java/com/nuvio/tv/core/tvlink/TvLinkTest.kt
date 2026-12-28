@@ -102,7 +102,7 @@ class TvLinkTest {
         tv.state.value = now
         until { seen.lastOrNull() == now }
         val asked = listOf(
-            PhoneSays.Seek(50), PhoneSays.Video(video, QueuePlace.NEXT), PhoneSays.QueueSong(StoredSong("s3", "Third", "Artist", null), next = false), PhoneSays.PickSong("s2", 0, remove = true), PhoneSays.Took(7), PhoneSays.Choose(audio = true, "1"), PhoneSays.Type("ra"), PhoneSays.Search("rain", Area.MUSIC)
+            PhoneSays.Seek(50), PhoneSays.Video(video, QueuePlace.NEXT), PhoneSays.QueueSong(StoredSong("s3", "Third", "Artist", null), next = false), PhoneSays.PickSong("s2", 0, remove = true), PhoneSays.Took(7), PhoneSays.Choose(audio = true, "1"), PhoneSays.Type("ra"), PhoneSays.Search("rain", Area.MUSIC), PhoneSays.Page("youtube")
         )
         asked.forEach { link.send(it) }
         until { tv.heard == asked }

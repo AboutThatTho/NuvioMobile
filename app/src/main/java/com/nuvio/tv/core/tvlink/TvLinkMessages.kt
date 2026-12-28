@@ -48,6 +48,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("type") data class Type(val words: String) : PhoneSays
     /** Searches for [words] on the TV, in [TvSearch.area]. */
     @Serializable @SerialName("search") data class Search(val words: String, val area: Area = Area.MAIN) : PhoneSays
+    /** Opens this page of the menu on the TV, unless something fills its screen. */
+    @Serializable @SerialName("page") data class Page(val route: String) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -116,8 +118,8 @@ internal data class PlayOnTvRequest(
     /** The video was playing on the other screen, up to here; -1 for one that starts anew. */
     val movedAtMs: Long = -1L,
 ) {
-    /** [SEARCH]: for [name], in the area [type]. */
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, SEARCH }
+    /** [SEARCH]: for [name], in the area [type]. [PAGE]: the menu's page [id]. */
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, SEARCH, PAGE }
 }
 
 /** A video the TV hands to the phone with the key [to]. [number]: a new one each time. */

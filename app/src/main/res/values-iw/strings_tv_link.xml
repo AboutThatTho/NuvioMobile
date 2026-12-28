@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">הפעלה בטלוויזיה</string>
     <string name="tv_link_choose_allow">בחרו \"אישור\" בטלוויזיה. גם היא מציגה את המספר הזה.</string>
     <string name="tv_link_playing_on">מתנגן ב-%1$s</string>
+    <string name="tv_link_connect_to">התחברות אל %1$s</string>
     <string name="tv_link_connected_to">מחובר אל %1$s</string>
     <string name="tv_link_denied">%1$s לא אישרה את הטלפון הזה.</string>
     <string name="tv_link_not_open">פתחו את Nuvio Launcher ב-%1$s ונסו שוב.</string>

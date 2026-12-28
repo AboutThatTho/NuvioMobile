@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Lejátszás a TV-n</string>
     <string name="tv_link_choose_allow">Válaszd az Engedélyezést a TV-n. Az is ezt a számot mutatja.</string>
     <string name="tv_link_playing_on">Lejátszás itt: %1$s</string>
+    <string name="tv_link_connect_to">Csatlakozás: %1$s</string>
     <string name="tv_link_connected_to">Csatlakozva: %1$s</string>
     <string name="tv_link_denied">%1$s nem engedélyezte ezt a telefont.</string>
     <string name="tv_link_not_open">Nyisd meg a Nuvio Launchert itt: %1$s, majd próbáld újra.</string>

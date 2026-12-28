@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Reproduzir na TV</string>
     <string name="tv_link_choose_allow">Escolha Permitir na TV. Também mostra este número.</string>
     <string name="tv_link_playing_on">A reproduzir em %1$s</string>
+    <string name="tv_link_connect_to">Ligar a %1$s</string>
     <string name="tv_link_connected_to">Ligado a %1$s</string>
     <string name="tv_link_denied">%1$s não permitiu este telemóvel.</string>
     <string name="tv_link_not_open">Abra o Nuvio Launcher em %1$s e tente novamente.</string>

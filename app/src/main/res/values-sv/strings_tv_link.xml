@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Spela på TV</string>
     <string name="tv_link_choose_allow">Välj Tillåt på TV:n. Den visar också den här siffran.</string>
     <string name="tv_link_playing_on">Spelas på %1$s</string>
+    <string name="tv_link_connect_to">Anslut till %1$s</string>
     <string name="tv_link_connected_to">Ansluten till %1$s</string>
     <string name="tv_link_denied">%1$s tillät inte den här telefonen.</string>
     <string name="tv_link_not_open">Öppna Nuvio Launcher på %1$s och försök igen.</string>

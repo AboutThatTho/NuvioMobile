@@ -27,6 +27,10 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
@@ -39,7 +43,9 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MDBListRatings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.launcher.AreaLinks
 import com.nuvio.tv.ui.components.rememberQueueAction
+import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.screens.home.HeroPreview
@@ -77,7 +83,7 @@ class MobileTvRemoteTest {
         compose.setContent {
             NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
                 if (slidUp || !sheet) Column(Modifier.align(Alignment.BottomCenter)) {
-                    if (state.connected) OnTvBar(state)
+                    if (state.connected) OnTvBar(state) {}
                     MobileBottomBar(listOf(DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), "home", false, {}, {})
                 }
                 if (sheet && slidUp) MobileSheet(onDismiss = {}) { TvPages(state) {} }
@@ -218,27 +224,64 @@ class MobileTvRemoteTest {
     @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `the card in Tamil`() = found("tamil")
     @Test @Config(qualifiers = "iw-w360dp-h640dp-port-xhdpi") fun `the card in Hebrew`() = found("hebrew")
 
-    @Test fun `the button on Home`() {
+    private val bedroom = NearbyTv("b", "Bedroom", "", 1)
+
+    private fun connectBar(name: String, state: PhoneTvState, says: String) {
+        compose.mainClock.autoAdvance = false
         val title = PhoneHeroTitle(
             HeroPreview("Heat", null, "A thief and a detective.", "Movie", yearText = "1995", imdbText = "8.3", genres = listOf("Crime").asStable(), poster = null, backdrop = null, imageUrl = null),
             null, loading = false, payload = ModernPayload.Catalog("k", "tt1", "movie", "", "Heat", null, "movie")
         )
-        PhoneTvLink.pretend(PhoneTvState(listOf(living)))
+        PhoneTvLink.pretend(state)
+        var introduced by mutableStateOf(false)
         try {
             compose.setContent {
                 NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-                    MobileHomeHero(listOf(title), MobileHeroTurn().apply { count = 1 }, MobileHeroRatings(false, false, emptyList()), 560.dp, {})
-                    MobileTvButton(Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 12.dp))
+                    MobileHomeHero(listOf(title), MobileHeroTurn().apply { count = 1 }, MobileHeroRatings(false, false, emptyList()), 480.dp, {}) // Pages end above the bar (mobilePage)
+                    Column(Modifier.align(Alignment.BottomCenter)) {
+                        MobileOnTvBar("youtube", introduced)
+                        MobileBottomBar(
+                            listOf(R.string.nav_home, R.string.nav_search, R.string.nav_library, R.string.button_mapper_page_nutube).map { DrawerItem("$it", text(it), icon = Icons.Default.Home) }, "${R.string.nav_home}", false, {}, {}
+                        )
+                    }
                 } }
             }
-            compose.waitForIdle()
-            compose.onNodeWithContentDescription(text(R.string.tv_link_play_on_tv)).assertIsDisplayed()
-            touch.picture(compose, "tv-home")
+            settle()
+            compose.onNodeWithText(says).assertIsDisplayed()
+            touch.picture(compose, "tv-connect-$name")
             compose.assertTapsFit()
+            introduced = true
+            settle()
+            compose.onNodeWithText(says).assertDoesNotExist()
+            introduced = false
             PhoneTvLink.pretend(PhoneTvState())
-            compose.waitForIdle()
-            compose.onNodeWithContentDescription(text(R.string.tv_link_play_on_tv)).assertDoesNotExist()
+            settle()
+            compose.onNodeWithText(says).assertDoesNotExist()
         } finally { PhoneTvLink.pretend(PhoneTvState()) }
+    }
+
+    private fun connectTo(name: String, tv: String = living.name) = connectBar(name, PhoneTvState(listOf(living.copy(name = tv))), text(R.string.tv_link_connect_to, tv))
+
+    @Test fun `the bar offers to connect`() = connectTo("phone")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `connecting in German with a long name`() = connectTo("german", "Wohnzimmerfernseher von Johanna und Maximilian")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `connecting in Tamil`() = connectTo("tamil")
+    @Test @Config(qualifiers = "iw-w360dp-h640dp-port-xhdpi") fun `connecting in Hebrew`() = connectTo("hebrew", "Nvidia Shield")
+    @Test fun `the bar with two TVs`() = connectBar("two", PhoneTvState(listOf(bedroom, living)), text(R.string.tv_link_play_on_tv))
+    @Test fun `the bar while it connects`() = connectBar("connecting", PhoneTvState(listOf(living), living), text(R.string.music_mx_connecting))
+
+    @Test fun `the TV opens the phone's page, but not over a video`() {
+        lateinit var nav: NavHostController
+        compose.setContent {
+            nav = rememberNavController()
+            NavHost(nav, Screen.Home.route) { listOf(Screen.Home, Screen.YouTube, Screen.Music, Screen.Player, Screen.Settings).forEach { page -> composable(page.route) {} } }
+        }
+        fun opened(route: String): String? { compose.runOnUiThread { AreaLinks.openPage(nav, route) }; compose.waitForIdle(); return nav.currentDestination?.route }
+        assertEquals(Screen.Home.route, opened(Screen.Settings.route))
+        assertEquals(Screen.YouTube.route, opened(Screen.YouTube.route))
+        assertEquals(Screen.Music.route, opened(Screen.Music.route))
+        compose.runOnUiThread { nav.navigate(Screen.Player.route.replace(Regex("\\{[^}]*\\}"), "x")) }
+        compose.waitForIdle()
+        assertEquals(Screen.Player.route, opened(Screen.YouTube.route))
     }
 
     @Test fun `picking a TV`() {

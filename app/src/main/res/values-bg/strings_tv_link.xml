@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Пускане на телевизора</string>
     <string name="tv_link_choose_allow">Изберете „Разрешаване“ на телевизора. И той показва това число.</string>
     <string name="tv_link_playing_on">Възпроизвежда се на %1$s</string>
+    <string name="tv_link_connect_to">Свързване с %1$s</string>
     <string name="tv_link_connected_to">Свързан с %1$s</string>
     <string name="tv_link_denied">%1$s не разреши този телефон.</string>
     <string name="tv_link_not_open">Отворете Nuvio Launcher на %1$s и опитайте отново.</string>

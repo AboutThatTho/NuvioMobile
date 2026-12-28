@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">تشغيل على التلفاز</string>
     <string name="tv_link_choose_allow">اختر \"سماح\" على التلفاز. يعرض هذا الرقم أيضًا.</string>
     <string name="tv_link_playing_on">يعمل على %1$s</string>
+    <string name="tv_link_connect_to">الاتصال بـ %1$s</string>
     <string name="tv_link_connected_to">متصل بـ %1$s</string>
     <string name="tv_link_denied">لم يسمح %1$s لهذا الهاتف.</string>
     <string name="tv_link_not_open">افتح Nuvio Launcher على %1$s ثم حاول مرة أخرى.</string>

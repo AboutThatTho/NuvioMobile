@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Смотреть на ТВ</string>
     <string name="tv_link_choose_allow">Выберите «Разрешить» на телевизоре. На нём такое же число.</string>
     <string name="tv_link_playing_on">Воспроизводится на %1$s</string>
+    <string name="tv_link_connect_to">Подключить к %1$s</string>
     <string name="tv_link_connected_to">Подключено к %1$s</string>
     <string name="tv_link_denied">%1$s: этому телефону отказано.</string>
     <string name="tv_link_not_open">Откройте Nuvio Launcher на %1$s и попробуйте снова.</string>

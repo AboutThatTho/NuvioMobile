@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Přehrát na TV</string>
     <string name="tv_link_choose_allow">Na TV zvolte Povolit. Také ukazuje toto číslo.</string>
     <string name="tv_link_playing_on">Přehrává se na %1$s</string>
+    <string name="tv_link_connect_to">Připojit k %1$s</string>
     <string name="tv_link_connected_to">Připojeno k %1$s</string>
     <string name="tv_link_denied">%1$s tento telefon nepovolila.</string>
     <string name="tv_link_not_open">Otevřete Nuvio Launcher na %1$s a zkuste to znovu.</string>

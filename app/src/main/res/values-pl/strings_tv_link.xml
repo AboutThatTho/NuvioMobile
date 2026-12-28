@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Odtwórz na TV</string>
     <string name="tv_link_choose_allow">Wybierz Zezwól na telewizorze. On też pokazuje ten numer.</string>
     <string name="tv_link_playing_on">Odtwarzanie na %1$s</string>
+    <string name="tv_link_connect_to">Połącz z %1$s</string>
     <string name="tv_link_connected_to">Połączono z %1$s</string>
     <string name="tv_link_denied">%1$s nie zezwolił na ten telefon.</string>
     <string name="tv_link_not_open">Otwórz Nuvio Launcher na %1$s i spróbuj ponownie.</string>

@@ -6,6 +6,7 @@
     <string name="tv_link_play_on_tv">Pusti na TV-u</string>
     <string name="tv_link_choose_allow">Izaberite Dozvoli na TV-u. I on prikazuje ovaj broj.</string>
     <string name="tv_link_playing_on">Pušta se na: %1$s</string>
+    <string name="tv_link_connect_to">Poveži sa: %1$s</string>
     <string name="tv_link_connected_to">Povezano sa: %1$s</string>
     <string name="tv_link_denied">%1$s nije dozvolio ovaj telefon.</string>
     <string name="tv_link_not_open">Otvorite Nuvio Launcher na uređaju %1$s, pa pokušajte ponovo.</string>
