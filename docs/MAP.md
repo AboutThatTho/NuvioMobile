@@ -829,6 +829,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/detail
 
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
+- `DetailPageParts.kt`: DetailPeople, rememberDetailPeople(), rememberVisibleEpisodeRatings(), moreLikeThisLabel(), rememberPeopleTabItems(), rememberSeasonPosterStyle(), EntryEpisodeEffect(), SeasonOptions(), TitleRatingDialog()
+- `DetailPictures.kt`: DetailPictures, rememberDetailPictures()
 - `DetailRate.kt`: DetailRate, rememberDetailRate(), orKept()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
