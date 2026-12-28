@@ -49,7 +49,7 @@ import com.nuvio.tv.youtube.openMenu
 import com.nuvio.tv.youtube.openYours
 import com.nuvio.tv.youtube.quickLike
 import com.nuvio.tv.youtube.quickSave
-import com.nuvio.tv.youtube.rememberNuTubeCardWidth
+import com.nuvio.tv.youtube.rememberNuTubeHomeCardWidth
 
 /** The You page's top: who is signed in, and the downloads. Its settings are behind the gear in the line above. */
 @Composable
@@ -86,7 +86,7 @@ internal fun YouHeading(title: String, all: YtYours, viewModel: YouTubeViewModel
 /** Small cards in a row that scrolls sideways. */
 @Composable
 internal fun YouCards(items: List<YtItem>, viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit) {
-    val width = rememberNuTubeCardWidth(0.dp)
+    val width = rememberNuTubeHomeCardWidth()
     LazyRow(contentPadding = PaddingValues(horizontal = FOCUS_ROOM)) {
         items(items, key = { it.videoId ?: it.title }) { item ->
             ItemCard(item, viewModel, Modifier.width(width), onFocused = {}, onLongClick = { viewModel.openMenu(item) }) { onPlay(item) }

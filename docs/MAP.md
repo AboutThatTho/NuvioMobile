@@ -343,6 +343,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/local
 
 - `BadStreamLinks.kt`: BadStreamLinks
+- `ContinueWatchingPinStore.kt`: ContinueWatchingPinStore
 - `DiscoverMixStore.kt`: DiscoverMixStore, readDiscoverMixes(), encodeDiscoverMix(), decodeDiscoverMix(), discoverNoSourcesRead(), discoverNoSourcesAdd(), discoverHiddenSeasons(), discoverHideSeason()
 - `DiscoverStore.kt`: DiscoverStore, DiscoverOutItem
 - `EpisodeOrderStore.kt`: EpisodeOrderStore, toJson(), toEpisodeOrder()
@@ -513,6 +514,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandDatabaseLinks.kt`: createLinkTable(), LinkedCopy, saveLink(), removeLink(), clearPlayed(), hasPlayedLinks(), linkedCopies(), removeLinksExcept(), createTitleKeyIndexes(), fillTitleKeys(), +2
 - `OnDemandDatabasePosters.kt`: createPrefixTable(), learnPrefixes(), hasLearnedPrefixes(), loadPrefixes(), ensurePrefixes(), createPosterFixTable(), posterFix(), setPosterFix(), createPosterTable(), cachedPoster(), +3
 - `OnDemandDatabaseQueries.kt`: count(), hasAny(), categories(), inOrder(), moviesWithTmdb(), search(), versions(), tagAdultTitles(), adultMark(), categoryNames(), +3
+- `OnDemandFirst.kt`: OnDemandFirst, offersOnDemand, onDemandTab
 - `OnDemandImportState.kt`: explains(), OnDemandImportState()
 - `OnDemandRepositoryLookup.kt`: VodTitleIds, tmdbIdFor(), FoundCopies, findCopies(), rememberCopy(), copiesOf(), forgetCopy(), notePlayed(), resumeItem()
 - `OnDemandResume.kt`: OnDemandResume, rememberOnDemandResume()
@@ -879,6 +881,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
 - `HeroLandingSlides.kt`: HeroLandingSlides(), HeroArtLabel(), heroMetaLine()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
+- `HomeContinueWatchingPin.kt`: ContinueWatchingPin, LocalContinueWatchingPin, rememberContinueWatchingPin(), isPinned(), pinnedContinueWatching(), pinnedContinueWatchingId(), toggleContinueWatchingPin(), unpinContinueWatching(), pinnedFilmFinished(), pinnedThenNewest(), +2
 - `HomeGearPins.kt`: HomeGearPins
 - `HomeMixMenu.kt`: HomeMixTarget, HomeMixMenuViewModel, HomeMixMenu(), homeMixMenu()
 - `HomeMusicPill.kt`: HomeMusicPill()
@@ -1102,6 +1105,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
 - `NotificationsSettingsContent.kt`: NotificationsSettingsContent()
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
+- `OnDemandFirstRow.kt`: OnDemandFirstRow()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
@@ -1182,7 +1186,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NuTubeAlertFeed.kt`: NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
-- `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
+- `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), rememberNuTubeHomeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
 - `NuTubeChannelPage.kt`: NuTubeChannel, wideBanner(), loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
 - `NuTubeChannelPictures.kt`: NuTubeChannelPictures
 - `NuTubeChannelTabs.kt`: nameRes(), allTabs, onChannelTab(), selectChannelTab()
@@ -1508,6 +1512,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
 - `MuiTidyCardsTest.kt`: MuiTidyCardsTest
+- `OnDemandFirstTest.kt`: OnDemandFirstTest
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
 - `OnDemandVisibilityTest.kt`: OnDemandVisibilityTest
 - `VodTitleKeysTest.kt`: VodTitleKeysTest
@@ -1658,6 +1663,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `ContinueWatchingPinTest.kt`: ContinueWatchingPinTest
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
 - `HeroCentredRowTest.kt`: HeroCentredRowTest
 - `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
@@ -2573,7 +2579,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarStore.kt`: CalendarRetry, CalendarSnapshot, CalendarStore
 - `CollectionsDataStore.kt`: ValidationResult, CollectionsDataStore
 - `ContinueWatchingEnrichmentCache.kt`: CachedNextUpItem, CachedInProgressItem, allPresent(), intact(), CachedPremiereEnrichment, ContinueWatchingEnrichmentCache
-- `ContinueWatchingPinStore.kt`: ContinueWatchingPinStore
 - `DebridSettingsDataStore.kt`: DebridSettingsDataStore
 - `DebugSettingsDataStore.kt`: debugDataStore, DebugSettingsDataStore
 - `DeviceLocalPlayerPreferences.kt`: DeviceLocalPlayerPreferences
@@ -3165,7 +3170,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiPlaylistButton(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
-- `OnDemandFirst.kt`: OnDemandFirst, offersOnDemand, onDemandTab
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
 - `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), PlaylistPicker(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
 - `OnDemandLanguages.kt`: OnDemandLanguages
@@ -3720,7 +3724,6 @@ shared helpers: `docs/HELPERS.md`.
 - `GridHomeContent.kt`: GridHomeContent()
 - `HeroBackdropState.kt`: HeroBackdropState
 - `HomeCatalogPrefetcher.kt`: homeEagerCatalogCount, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
-- `HomeContinueWatchingPin.kt`: ContinueWatchingPin, LocalContinueWatchingPin, rememberContinueWatchingPin(), isPinned(), pinnedContinueWatching(), pinnedContinueWatchingId(), toggleContinueWatchingPin(), unpinContinueWatching(), pinnedFilmFinished(), pinnedThenNewest(), +2
 - `HomeEpisodeShuffle.kt`: HomeShuffleRefresh, createShuffleHomeState(), applyHomeShuffle()
 - `HomeLibraryPremieres.kt`: libraryPremiereCards(), withPremiereEnrichment(), LibraryPremiereOverlay, nextLibraryPremiereChangeMs(), applyLibraryPremieres(), normalizePremiereName(), libraryPremiereCardsFlow(), observeLibraryPremiereRefresh(), refreshLibraryPremieresIfStale()
 - `HomeOpeningCatalogCache.kt`: HomeOpeningCatalogCache
@@ -4066,7 +4069,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
-- `OnDemandFirstRow.kt`: OnDemandFirstRow()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()

@@ -96,7 +96,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/detail/EpisodesSeasonTabs.kt` | `mobileTap` on the season tabs |
 | `ui/screens/settings/*` and `ui/screens/account/*` (31 files with their own cards, buttons and dialogs) | `mobileTap` next to each `onClick` on Card/Button/Surface |
 | `ui/screens/settings/ThemeSettingsScreen.kt`, `SectionScalingSettingsCard.kt` | Settings Style cards and Section scaling controls/preview stack vertically in mobile |
-| `ui/screens/account/InputField.kt` | focus sets editing so the cursor shows after a finger tap |
+| `ui/screens/account/InputField.kt` | focus sets editing so the cursor shows after a finger tap; on a phone the frame around the text never takes focus |
 | `ui/screens/addon/AddonManagerEntryCards.kt` (`ManageFromPhoneCard`), `ui/screens/plugin/PluginCards.kt` (`ManageFromPhoneCard`) | "Manage from phone" QR card renders nothing in mobile |
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
 | `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |

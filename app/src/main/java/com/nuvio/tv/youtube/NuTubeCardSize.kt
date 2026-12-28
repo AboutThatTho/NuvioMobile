@@ -49,11 +49,15 @@ private fun rememberNuTubeThumbWidth(): Dp {
  */
 @Composable
 internal fun rememberNuTubeCardWidth(pageInsets: Dp): Dp {
-    val thumb = rememberNuTubeThumbWidth()
+    val home = rememberNuTubeHomeCardWidth()
     val screenWidth = LocalConfiguration.current.screenWidthDp
     if (screenWidth < 600) return (screenWidth.dp - pageInsets - FOCUS_ROOM * 2 - CARD_GAP) / 2
-    return thumb + CARD_PADDING * 2
+    return home
 }
+
+/** A nuTube card whose thumbnail is as wide as Home's cards, on a phone too: its Library's rows, which scroll sideways. */
+@Composable
+internal fun rememberNuTubeHomeCardWidth(): Dp = rememberNuTubeThumbWidth() + CARD_PADDING * 2
 
 /** How many [cardWidth] cards fit across [available]. */
 internal fun nuTubeGridColumns(available: Dp, cardWidth: Dp): Int =
