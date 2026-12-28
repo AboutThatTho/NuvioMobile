@@ -151,9 +151,18 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         giveFocus()
         room?.resume()
         tablets?.resume()
+        // Back after a break: the film goes back a few seconds, to pick up the thread. Not in a party, where it would move everyone.
+        val away = android.os.SystemClock.elapsedRealtime() - leftAt
+        if (leftAt > 0 && away > 60_000 && tablets?.alone == true) android.os.Handler(mainLooper).postDelayed({
+            QuestVr.film?.invoke()?.let { if (it.at > 15_000) QuestVr.seekTo?.invoke(it.at - 8_000) }
+        }, 1_200)
+        leftAt = 0
     }
 
+    private var leftAt = 0L
+
     override fun onPause() {
+        leftAt = android.os.SystemClock.elapsedRealtime()
         room?.pause()
         tablets?.pause()
         super.onPause()

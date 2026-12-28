@@ -124,7 +124,7 @@ class QuestRoom(private val context: Context) {
     fun load() {
         push()
         work.execute {
-            listOf("texA" to 25, "texN" to 25, "cards" to 12).forEachIndexed { which, (name, layers) ->
+            listOf("texA" to 30, "texN" to 30, "cards" to 12).forEachIndexed { which, (name, layers) ->
                 runCatching {
                     val b = asset("$name.webp").let { BitmapFactory.decodeByteArray(it, 0, it.size) }
                     val out = ByteBuffer.allocate(b.width * b.height * 4)
@@ -279,6 +279,7 @@ class QuestRoom(private val context: Context) {
             "hush" -> noise(160f, 0.10f)
             "rain" -> { noise(5000f, 0.035f, 900f); noise(420f, 0.10f, swell = 0.2f) }
             "crickets" -> { noise(300f, 0.05f); chirps(4300f, 0.83f, -0.7f, 0.010f); chirps(4750f, 1.07f, 0.6f, 0.008f) }
+            "night" -> { noise(240f, 0.06f, swell = 0.3f); noise(1200f, 0.006f, 300f, 0.6f); chirps(4500f, 1.9f, 0.8f, 0.004f) }
             "forest" -> { noise(500f, 0.07f, swell = 0.35f); chirps(3900f, 1.31f, 0.8f, 0.007f) }
             "city" -> { noise(260f, 0.12f, swell = 0.25f); noise(1800f, 0.012f, 500f, 0.5f); hum(59.0, 0.006f) }
             "cave" -> { noise(140f, 0.12f, swell = 0.3f); var t = 0.4f; while (t < 7.2f) { val at = (t * RATE).toInt(); val hz = 900 + r.nextInt(900); val p = r.nextFloat() * 1.6f - 0.8f

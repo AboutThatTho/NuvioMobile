@@ -44,6 +44,11 @@ object QuestVr {
     /** The film's own play, pause and skip ([QuestMediaKeys]); null when no film is open. */
     var playerKeys: ((android.view.KeyEvent) -> Boolean)? = null
 
+    /** Where the film is and how long it runs, in milliseconds; null: no film, or it can't be wound (live television). */
+    class Film(val at: Long, val long: Long)
+    var film: (() -> Film?)? = null
+    var seekTo: ((Long) -> Unit)? = null
+
     /** Opens what the party watches, and starts a party for the film that is open (null: no film, or it can't have one). */
     internal var watchParty: ((com.nuvio.tv.core.party.ActiveParty) -> Unit)? = null
     var startParty: (() -> Unit)? = null

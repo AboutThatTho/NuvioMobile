@@ -40,12 +40,12 @@ vec3 tone(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){vec3 n=normalize(vN),v=uEye-vP;float d=length(v);v/=d;float m=floor(vM.x+.5);vec3 al=vC,N=n;float sk=0.,gl=.0,sh=0.,ha=0.;vec3 em=vec3(0.);
   vec3 a=abs(n);vec2 u=a.z>a.x&&a.z>a.y?vO.xy:a.x>a.y?vO.zy:vO.xz;bool fine=uFine>.5&&d<5.;
   if(m<.5){sk=1.;gl=.34;vec3 f=vec3(abs(vO.x),vO.yz);
-    if(vO.z<-.02&&vO.y>1.08){float ch=exp(-dot((f-vec3(.040,1.166,-.06))*vec3(42.,48.,24.),(f-vec3(.040,1.166,-.06))*vec3(42.,48.,24.))),no=exp(-dot((f-vec3(0.,1.165,-.095))*60.,(f-vec3(0.,1.165,-.095))*60.));al*=mix(vec3(1.),vec3(1.10,.80,.76),min(1.,ch*.75+no*.6));
+    if(vO.z<-.02&&vO.y>1.08){float ch=exp(-dot((f-vec3(.040,1.166,-.06))*vec3(42.,48.,24.),(f-vec3(.040,1.166,-.06))*vec3(42.,48.,24.))),no=exp(-dot((f-vec3(0.,1.165,-.095))*60.,(f-vec3(0.,1.165,-.095))*60.));al*=mix(vec3(1.),vec3(1.06,.86,.83),min(1.,ch*.6+no*.5));
       float ey=exp(-dot((f-vec3(.0312,1.192,-.075))*vec3(46.,75.,30.),(f-vec3(.0312,1.192,-.075))*vec3(46.,75.,30.)));al*=mix(vec3(1.),vec3(.80,.74,.76),ey*.6);if(vM.y>.5)al*=mix(vec3(1.),vec3(.70,.72,.76),smoothstep(1.158,1.142,vO.y)*smoothstep(.0,-.03,vO.z)*.55);}
-    if(uHead>.5&&f.x<.03&&vO.z<-.06){vec2 q=vec2(f.x/.0215,(vO.y-1.1332)/(vO.y>1.1332?.0082*(1.-.25*exp(-f.x*f.x*30000.)):.0088));float e=pow(q.x,1.6)+abs(q.y)*abs(q.y);float li=smoothstep(1.15,.55,e);al=mix(al,al*vec3(.96,.60,.57),li);gl+=.22*li;al*=1.-.45*smoothstep(.0016,.0,abs(vO.y-1.1333))*smoothstep(.024,.018,f.x);}
+    if(uHead>.5&&f.x<.03&&vO.z<-.06){vec2 q=vec2(f.x/.0215,(vO.y-1.1332)/(vO.y>1.1332?.0082*(1.-.25*exp(-f.x*f.x*30000.)):.0088));float e=pow(q.x,1.6)+abs(q.y)*abs(q.y);float li=smoothstep(1.15,.55,e);al=mix(al,al*vec3(.82,.52,.52),li);gl+=.22*li;al*=1.-.45*smoothstep(.0016,.0,abs(vO.y-1.1333))*smoothstep(.024,.018,f.x);}
     if(fine){vec3 q=texture(uTexN,vec3(u*7.,14.)).rgb;al*=.93+.14*texture(uTexA,vec3(u*5.,4.)).r;N=normalize(n+vec3(q.r-.498,q.g-.498,0.)*.10*(1.-d/5.));}}
   else if(m<2.5||m==7.){sh=1.;float ly=14.;vec2 w=u*(m<1.5||m==7.?5.5:9.);vec3 t=texture(uTexA,vec3(w,ly)).rgb;al*=mix(vec3(1.),t*2.,.75);if(fine){vec3 q=texture(uTexN,vec3(w,ly)).rgb-.498;vec3 T=a.z>a.x&&a.z>a.y?vec3(1.,0.,0.):a.x>a.y?vec3(0.,0.,1.):vec3(1.,0.,0.),B=a.y>a.x&&a.y>a.z?vec3(0.,0.,1.):vec3(0.,1.,0.);N=normalize(n+(T*q.r+B*q.g)*1.1*(1.-d/5.));}}
-  else if(m==4.||m==8.){ha=1.;float az=atan(vO.x,-(vO.z-.02));float s=texture(uTexA,vec3(az*1.9,vO.y*.55,4.)).r*.5+texture(uTexA,vec3(az*6.3,vO.y*.9,4.)).r*.5;al*=.45+1.1*s;ha=.5+s;}
+  else if(m==4.||m==8.){ha=1.;float az=atan(vO.x,-(vO.z-.02));float s=texture(uTexA,vec3(az*2.3,vO.y*.45,4.)).r*.35+texture(uTexA,vec3(az*9.1,vO.y*.7,4.)).r*.65;float k=clamp((s-.36)*2.6,0.,1.);al*=.38+1.05*k;ha=.25+.75*k;}
   else if(m==6.){vec3 c=vec3(sign(vO.x)*.0312,1.1985,-.064),q=(vO-c)/.01235;float g=length(q.xy-vec2(0.,-.02));float ir=smoothstep(.52,.47,g);vec3 ic=mix(vec3(.10,.055,.025),vec3(.06,.10,.13),step(.8,fract(vSk.r*7.3)))*step(.3,vSk.r)+vec3(.035,.018,.010)*step(vSk.r,.3);
     float ray=texture(uTexA,vec3(atan(q.y,q.x)*1.2,g*.4,4.)).r;al=mix(vec3(.62,.57,.54)*(1.-.35*smoothstep(.6,1.,abs(q.x))),ic*(.5+1.5*ray)*smoothstep(.54,.40,g),ir)*mix(1.,.02,smoothstep(.235,.205,g));al*=mix(.45,1.,smoothstep(.62,.12,q.y));gl=1.3;
     float lid=1.-vBl*2.1;if(q.y>lid*.5+.02&&vBl>.05){al=vSk*.92;gl=.3;sk=1.;}}
@@ -63,7 +63,7 @@ void main(){vec3 n=normalize(vN),v=uEye-vP;float d=length(v);v/=d;float m=floor(
   if(gl>0.){vec3 e=vec3(0.);float p=sk>.5?26.:mix(20.,140.,min(gl,1.));vec3 s=vec3(pow(max(dot(N,normalize(D0+v)),0.),p),pow(max(dot(N,normalize(D1+v)),0.),p),pow(max(dot(N,normalize(D2+v)),0.),p))*vis;e=vE0*s.x+vE1*s.y+vE2*s.z;
     c+=e*gl*(.22+1.6*f2*f2*f)+vA*gl*f2*f2*.25;}
   if(sh>.5)c+=(li*.6)*f2*f*(.10+al*.9);                                    // the fuzz of cloth catches light at its edge
-  if(ha>0.){vec3 T=normalize(vec3(0.,1.,.25)-n*dot(n,vec3(0.,1.,.25)));vec3 h=normalize(D1+v);float t=dot(T,h),s=sqrt(max(0.,1.-t*t));float t2=dot(normalize(T+n*.18),h),s2=sqrt(max(0.,1.-t2*t2));c+=(E*.7+vA*.35)*(pow(s,70.)*.10+pow(s2,18.)*(al*1.6+.012))*ha;}
+  if(ha>0.){vec3 T=normalize(vec3(0.,1.,.25)-n*dot(n,vec3(0.,1.,.25)));vec3 h=normalize(D1+v);float t=dot(T,h),s=sqrt(max(0.,1.-t*t));float t2=dot(normalize(T+n*.18),h),s2=sqrt(max(0.,1.-t2*t2));c+=(E*.7+vA*.35)*(pow(s,90.)*.055+pow(s2,16.)*(al*1.5+.006))*ha;}
   if(m==6.||m==11.){vec3 r=reflect(-v,m==6.?normalize(n+vec3(0.)):n);if(r.z<-.05){vec2 z=(vP.xy+r.xy*((uSC.z-vP.z)/r.z)-uSC.xy)/vec2(uHalfW,uHalfH);if(abs(z.x)<1.&&abs(z.y)<1.){vec3 s=texture(uSmall,vec2(z.x,-z.y)*.5+.5).rgb;c+=s*s*(m==6.?.55:.25)*uFade*(vBl>.4?0.:1.);}}}
   c*=uExp;float g=1.-exp(-uFogD*d*(1.+uFogH*exp(-max(vP.y+.1,0.)*.85)));c=mix(c,uFog*(.45+.55*uHouse)*uFade+vA*uFogD*.2,g);
   float z=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5);o=vec4(pow(tone(c),vec3(.4545))+(z-.5)/170.,1.);})GLSL";

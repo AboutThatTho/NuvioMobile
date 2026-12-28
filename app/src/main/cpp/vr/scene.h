@@ -11,7 +11,7 @@
 struct Prog{GLuint p=0;std::map<std::string,GLint> u;GLint operator[](const char*n)const{auto i=u.find(n);return i==u.end()?-1:i->second;}};
 
 struct Cloud{GLuint vao=0,vbo=0;int n=0,move=0;bool house=false;};
-struct SeatSet{GLuint vao=0,vbo=0;int n=0,c=0;};
+struct SeatSet{GLuint vao=0,vbo=0;int n=0,c=0;struct Block{int from,n;V3 at;float r;};std::vector<Block> blocks;};
 struct Room{
   std::map<std::string,std::vector<float>> p;
   std::string chair,chairUp;
@@ -38,6 +38,7 @@ struct Scene{
   float dim=1,roomDim=1,warm=0,sleep=1;    // screen brightness, room light, night warmth, sleep fade
   float bassL=0,bassR=0;
   // state
+  long drawn=0; // triangles in the last view
   int Q=1;float showAt=-99,playedAt=-99;float T=0,fade=0,house=1,eyeE=1,aspect=16/9.f;
   std::unique_ptr<Room> room;int seat=0;int nextSeat=-1;std::unique_ptr<Room> nextRoom;int nextRoomSeat=-1;bool leaving=false;
   float zone[3][3],zoneT[3][3],lum=0,lumJump=0,motion=0,open=0;

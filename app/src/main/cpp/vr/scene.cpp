@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdio>
 #include "shaders.h"
+#include "cull.h"
 #include "people.h"
 #ifdef __ANDROID__
 #include <android/log.h>
@@ -113,7 +114,11 @@ void Scene::placeSeats(){
   for(int r=0;r<N;r++){int i=o[r].second;V3 s=R.seat(i);int q=r<LOD[Q][0]?2:r<LOD[Q][1]?1:0;auto&v=L[(taken(i)?R.chair:R.chairUp)+char('0'+q)];v.insert(v.end(),{s.x,s.y,s.z,(float)i});
     if(R.p.at("seats")[i*4+3]>0){auto&a=L[R.chair+"Arm"+char('0'+q)];a.insert(a.end(),{s.x,s.y,s.z,(float)i});}}
   for(auto&s:R.sets){glDeleteVertexArrays(1,&s.vao);glDeleteBuffers(1,&s.vbo);}R.sets.clear();
-  for(auto&e:L){auto g=seatM.find(e.first);if(g==seatM.end())continue;SeatSet s;glGenVertexArrays(1,&s.vao);glBindVertexArray(s.vao);glBindBuffer(GL_ARRAY_BUFFER,g->second.v);baseAtt(32);att(32,{{4,4,GL_UNSIGNED_BYTE,1,28}});glBindBuffer(GL_ELEMENT_ARRAY_BUFFER,g->second.x);
+  for(auto&e:L){auto g=seatM.find(e.first);if(g==seatM.end())continue;SeatSet s;
+    // In the order in which they lie around the viewer, eight to a block: a block behind the viewer isn't drawn.
+    {std::vector<std::array<float,4>> a(e.second.size()/4);memcpy(a.data(),e.second.data(),e.second.size()*4);auto way=[&](const std::array<float,4>&q){return atan2f(q[0]-h.x,h.z-q[2]);};std::sort(a.begin(),a.end(),[&](auto&p,auto&q){return way(p)<way(q);});memcpy(e.second.data(),a.data(),e.second.size()*4);
+      for(size_t i=0;i<a.size();i+=8){int n=(int)std::min<size_t>(8,a.size()-i);V3 lo{1e9f,1e9f,1e9f},hi{-1e9f,-1e9f,-1e9f};for(int k=0;k<n;k++){auto&q=a[i+k];lo={std::min(lo.x,q[0]),std::min(lo.y,q[1]),std::min(lo.z,q[2])};hi={std::max(hi.x,q[0]),std::max(hi.y,q[1]),std::max(hi.z,q[2])};}V3 m=(lo+hi)*.5f;s.blocks.push_back({(int)i,n,m+V3{0,.6f,0},len(hi-m)+1.f});}}
+    glGenVertexArrays(1,&s.vao);glBindVertexArray(s.vao);glBindBuffer(GL_ARRAY_BUFFER,g->second.v);baseAtt(32);att(32,{{4,4,GL_UNSIGNED_BYTE,1,28}});glBindBuffer(GL_ELEMENT_ARRAY_BUFFER,g->second.x);
     glGenBuffers(1,&s.vbo);glBindBuffer(GL_ARRAY_BUFFER,s.vbo);glBufferData(GL_ARRAY_BUFFER,e.second.size()*4,e.second.data(),GL_STATIC_DRAW);glEnableVertexAttribArray(5);glVertexAttribPointer(5,4,GL_FLOAT,GL_FALSE,0,nullptr);glVertexAttribDivisor(5,1);
     s.n=g->second.n;s.c=(int)e.second.size()/4;R.sets.push_back(s);}
   glBindVertexArray(0);
@@ -155,7 +160,7 @@ void Scene::step(float dt){
   T+=dt;frame++;
   if(nextRoom||nextSeat>=0){fade=std::max(0.f,fade-dt*4);if(fade<=0){if(nextRoom){freeRoom(room.get());room=std::move(nextRoom);seat=nextRoomSeat;fx.puff=0;for(auto&g:guest){g.on=false;g.a=0;}auto l=std::move(afterRoom);afterRoom.clear();for(auto&f:l)f();}else seat=nextSeat;nextSeat=-1;}}
   else if(room&&!leaving)fade=std::min(1.f,fade+dt*2);else fade=std::max(0.f,fade-dt*3);
-  bool anyTab=tab[0].show;float want=autoLights&&playing&&!anyTab?.07f+std::max(0.f,roomDim-1)*.45f:autoLights&&playing?.5f:1;
+  bool anyTab=tab[0].show;float want=autoLights&&playing&&!anyTab?(room&&!room->chair.empty()?.035f:.07f)+std::max(0.f,roomDim-1)*.45f:autoLights&&playing?.5f:1;
   // Showtime: at the start of a film the lights go down slowly, and at the end they come up slowly. A pause is quicker.
   if(playing){if(T-playedAt>20)showAt=T;playedAt=T;}
   float k9=want<house?(playing&&T-showAt<14?.42f:1.6f):picture3d?1.3f:.45f;house+=(want-house)*(1-expf(-dt*k9));
@@ -221,9 +226,9 @@ void Scene::setTag(int i,int w,int h,const void*px){if(i<0||i>=GUESTS)return;Gue
   glBindTexture(GL_TEXTURE_2D,g.tag);glTexSubImage2D(GL_TEXTURE_2D,0,0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,px);glGenerateMipmap(GL_TEXTURE_2D);}
 void Scene::guests(const M4&PV,V3 eye,const float*G,float H,float V,float Fl,float b,const float*av){
   if(parts.empty())return;Room&R=*room;bool ch=!R.chair.empty(),real=R.f("real")>0;float sw,sh,sy,sz,cu;screenSize(sw,sh,sy,sz,cu);int N=R.seats();
-  if(whoAt!=frame){whoAt=frame;struct Inst{float a[4],b[4],c[4];uint8_t col[4][4];};std::map<std::pair<std::string,bool>,std::vector<Inst>> L;std::vector<float> K;int row=0;V3 me=R.seat(seat)+V3{0,1.2f,0};
+  if(whoAt!=frame){whoAt=frame;const Cull cull(PV,eye,true);struct Inst{float a[4],b[4],c[4];uint8_t col[4][4];};std::map<std::pair<std::string,bool>,std::vector<Inst>> L;std::vector<float> K;int row=0;V3 me=R.seat(seat)+V3{0,1.2f,0};
     auto one=[&](V3 at,int seatI,int pose,int alt,int look,V3 top,int leg,float size,float yaw,float pitch,float a,float arm,float sway,bool corn,float ph,int least){
-      if(row>=160||a<.02f)return;int s=seatI;if(s<0||s>=N){float best=1e9f;s=0;for(int k=0;k<N;k++){float d=len(R.seat(k)-at);if(d<best){best=d;s=k;}}}if((size_t)(s+1)*9*15>R.probes.size())return;
+      if(row>=160||a<.02f||!cull.sees(at+V3{0,.8f,0},1.25f))return;int s=seatI;if(s<0||s>=N){float best=1e9f;s=0;for(int k=0;k<N;k++){float d=len(R.seat(k)-at);if(d<best){best=d;s=k;}}}if((size_t)(s+1)*9*15>R.probes.size())return;
       const float*p=R.probes.data()+s*9*15;const float*fz=p+3*15;for(int k=0;k<9;k++,p+=15){float fs=0,sum=0,q[3];for(int c=0;c<3;c++){float f=p[c]*G[c]+p[3+c]*G[3+c]+p[6+c]*G[6+c],h=p[9+c]*(H+Fl)+p[12+c]*V;q[c]=f+h;fs+=f;sum+=f+h;}K.insert(K.end(),{q[0],q[1],q[2],sum>1e-5f?fs/sum:0});}
       for(int z=0;z<3;z++)K.insert(K.end(),{fz[z*3]*G[z*3],fz[z*3+1]*G[z*3+1],fz[z*3+2]*G[z*3+2],0});
       const Look&l=LOOKS[look&15];float t=T+ph*17,bl=fmodf(t,3.1f+fmodf(ph*1.7f,2.4f));bl=bl<.16f?1-fabsf(bl-.08f)/.08f:0;Inst i;i.a[0]=at.x;i.a[1]=at.y;i.a[2]=at.z;i.a[3]=(float)row++;i.b[0]=yaw;i.b[1]=pitch;i.b[2]=sinf(T*1.35f+ph*1.9f)*.0045f;i.b[3]=bl;i.c[0]=headY(pose);i.c[1]=pose==POSE_STAND?-.04f:0;i.c[2]=arm;i.c[3]=sway;
@@ -239,10 +244,10 @@ void Scene::guests(const M4&PV,V3 eye,const float*G,float H,float V,float Fl,flo
   if(batches.empty())return;const Prog&u=personP;glUseProgram(u.p);glActiveTexture(GL_TEXTURE6);glBindTexture(GL_TEXTURE_2D,whoT);glActiveTexture(GL_TEXTURE0);
   glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform3f(u["uSC"],0,sy,sz);glUniform1f(u["uHalfW"],sw/2);glUniform1f(u["uHalfH"],sh/2);glUniform1f(u["uFine"],Q>0?1:0);glUniform1f(u["uSeated"],ch?1:0);glUniform3f(u["uShoulder"],.178f,.971f,.118f);
   glUniform3fv(u["uFog"],1,R.p.at("fog").data());glUniform1f(u["uFogD"],R.f("fogD"));glUniform1f(u["uFogH"],R.f("fogH"));glUniform1f(u["uHouse"],std::min(1.f,house+fx.flash));glUniform1f(u["uFade"],b);glUniform1f(u["uExp"],(ch||real?eyeE:1)*gain());
-  glBindBuffer(GL_ARRAY_BUFFER,instV);for(auto&e:batches){glUniform1f(u["uHead"],e.head?1:0);glBindVertexArray(e.p->vao);char*o=(char*)(intptr_t)(e.from*64);for(int k=0;k<3;k++)glVertexAttribPointer(5+k,4,GL_FLOAT,0,64,o+k*16);for(int k=0;k<4;k++)glVertexAttribPointer(8+k,4,GL_UNSIGNED_BYTE,1,64,o+48+k*4);glDrawElementsInstanced(GL_TRIANGLES,e.p->n,GL_UNSIGNED_SHORT,nullptr,e.n);}
+  glBindBuffer(GL_ARRAY_BUFFER,instV);for(auto&e:batches){glUniform1f(u["uHead"],e.head?1:0);glBindVertexArray(e.p->vao);char*o=(char*)(intptr_t)(e.from*64);for(int k=0;k<3;k++)glVertexAttribPointer(5+k,4,GL_FLOAT,0,64,o+k*16);for(int k=0;k<4;k++)glVertexAttribPointer(8+k,4,GL_UNSIGNED_BYTE,1,64,o+48+k*4);glDrawElementsInstanced(GL_TRIANGLES,e.p->n,GL_UNSIGNED_SHORT,nullptr,e.n);drawn+=(long)e.p->n/3*e.n;}
 }
 void Scene::tags(const M4&PV,V3 eye,float b){
-  fwd=nrm({PV.m[3],PV.m[7],PV.m[11]});const Prog&u=tex;glUseProgram(u.p);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform1f(u["uVig"],0);glUniform1f(u["uCurve"],0);glUniform1f(u["uSolid"],0);glUniform4f(u["uR"],0,0,1,1);glUniform2f(u["uSharp"],0,0);glUniform3f(u["uTint"],1,1,1);glUniform1i(u["uTex"],0);glBindVertexArray(stripV);
+  fwd=nrm({PV.m[3],PV.m[7],PV.m[11]});const Prog&u=tex;glUseProgram(u.p);glUniform1f(u["uCrt"],0);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform1f(u["uVig"],0);glUniform1f(u["uCurve"],0);glUniform1f(u["uSolid"],0);glUniform4f(u["uR"],0,0,1,1);glUniform2f(u["uSharp"],0,0);glUniform3f(u["uTint"],1,1,1);glUniform1i(u["uTex"],0);glBindVertexArray(stripV);
   for(auto&g:guest){if(g.a<.05f||!g.tag)continue;V3 c=headOf(g)+V3{0,.19f,0},d=c-eye;float l=len(d);V3 dir=d*(1/std::max(l,.01f));float a=g.tagA*g.a*b;if(a<.02f)continue;float h=.24f*powf(std::max(1.f,l/1.2f),.8f),w=h*g.tw/g.th;c.y+=h*.5f;
     glUniform1f(u["uA"],a);glUniform2f(u["uSize"],w,h);glUniformMatrix4fv(u["uM"],1,0,trs(c.x,c.y,c.z,atan2f(-dir.x,-dir.z),asinf(clampf(dir.y,-1,1))).m);glBindTexture(GL_TEXTURE_2D,g.tag);glDrawArrays(GL_TRIANGLE_STRIP,0,66);}
 }
@@ -251,7 +256,7 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   float b=fade*sleep,mh=R.f("minH"),ho=mh+(1-mh)*house,ex=gain(),sw,sh,sy,sz,curve;bool W3=picture3d&&mode==3,ch=R.f("chair")>0,real=R.f("real")>0,fire=R.f("fire")>0,sk=R.has("sky"),wg=R.has("wing");
   screenSize(sw,sh,sy,sz,curve);float ra=R.f("scr",4);if(ra<=0)ra=16/9.f;float fw=R.f("scr",0)*R.f("sizes",size,1),bw=fw*1.016f,bh=fw/ra+fw*.016f;
   float G[9],av[3];for(int i=0;i<9;i++)G[i]=zone[i/3][i%3]*(ch?4.2f:real?3.1f:3.8f)*PI*b;for(int c=0;c<3;c++)av[c]=(zone[0][c]+zone[1][c]+zone[2][c])/3;
-  float fk=fx.flash*1.3f*b,vk=(fire?(.7f+.3f*ho)*(.86f+.1f*sinf(T*11.3f)*sinf(T*7.1f+1)+.07f*sinf(T*23.7f)*sinf(T*3.3f)):.42f+.58f*ho)*b;
+  float fk=fx.flash*1.3f*b,vk=(fire?(.7f+.3f*ho)*(.86f+.1f*sinf(T*11.3f)*sinf(T*7.1f+1)+.07f*sinf(T*23.7f)*sinf(T*3.3f)):ch?.24f+.76f*ho:.42f+.58f*ho)*b;
   if(ch){if(R.own!=seat||R.ownQ!=Q||seatsStale)placeSeats();if(litAt!=frame){litAt=frame;glActiveTexture(GL_TEXTURE4);lightSeats(G,ho*b,vk,fk);}}
   glActiveTexture(GL_TEXTURE5);glBindTexture(GL_TEXTURE_2D_ARRAY,texC);glActiveTexture(GL_TEXTURE3);glBindTexture(GL_TEXTURE_2D_ARRAY,texN);glActiveTexture(GL_TEXTURE2);glBindTexture(GL_TEXTURE_2D,smT);
   glActiveTexture(GL_TEXTURE1);glBindTexture(GL_TEXTURE_2D_ARRAY,texA);glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,picT);
@@ -265,11 +270,16 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
       else{const float w[3][3]={{.2f,.135f,.07f},{.13f,.08f,.036f},{.07f,.032f,.012f}};for(int i=0;i<3;i++)for(int c=0;c<3;c++)e[i][c]=w[i][c]*(.25f+.75f*ho)+av[c]*.1f;}
       glUniform3fv(u["uEnvT"],1,e[0]);glUniform3fv(u["uEnvH"],1,e[1]);glUniform3fv(u["uEnvG"],1,e[2]);}
     glUniform4f(u["uScr"],0,sy,sz,sw);glUniform4f(u["uR"],W3?1/3.f:0,W3?1/3.f:picture3d&&mode==1?.5f:1,0,sw/sh);};
+  const Cull cull(PV,eye,false);drawn=0;
   // The scene is dark but opaque: seats first, then the room behind them.
-  if(ch){glUseProgram(seatP.p);common(seatP);glActiveTexture(GL_TEXTURE4);glBindTexture(GL_TEXTURE_2D,R.cube);glActiveTexture(GL_TEXTURE0);glUniform3fv(seatP["uOff"],1,off);for(auto&e:R.sets){glBindVertexArray(e.vao);glDrawElementsInstanced(GL_TRIANGLES,e.n,GL_UNSIGNED_SHORT,nullptr,e.c);}}
-  glUseProgram(world.p);common(world);glUniform3fv(world["uG"],3,G);glUniform4fv(world["uMax"],1,mx);glUniform1f(world["uMaxP"],mx[4]);glUniform3f(world["uFlash"],fk,fk,fk*1.1f);glBindVertexArray(R.vao);glUniform3f(world["uOff"],0,0,0);glDrawElements(GL_TRIANGLES,R.split,GL_UNSIGNED_INT,nullptr);
-  if(R.leaf<0&&R.n>R.split){glUniform3fv(world["uOff"],1,off);glDrawElements(GL_TRIANGLES,R.n-R.split,GL_UNSIGNED_INT,(void*)(intptr_t)(R.split*4));}
-  if(R.leaf>=0){glEnable(GL_SAMPLE_ALPHA_TO_COVERAGE);glUseProgram(leafP.p);common(leafP);glUniform3fv(leafP["uG"],3,G);glUniform4fv(leafP["uMax"],1,mx);glUniform1f(leafP["uMaxP"],mx[4]);glBindVertexArray(R.vao);glDrawElements(GL_TRIANGLES,R.n-R.leaf,GL_UNSIGNED_INT,(void*)(intptr_t)(R.leaf*4));glDisable(GL_SAMPLE_ALPHA_TO_COVERAGE);}
+  if(ch){glUseProgram(seatP.p);common(seatP);glActiveTexture(GL_TEXTURE4);glBindTexture(GL_TEXTURE_2D,R.cube);glActiveTexture(GL_TEXTURE0);glUniform3fv(seatP["uOff"],1,off);for(auto&e:R.sets){glBindVertexArray(e.vao);glBindBuffer(GL_ARRAY_BUFFER,e.vbo);
+    for(size_t i=0;i<e.blocks.size();){if(!cull.sees(e.blocks[i].at,e.blocks[i].r)){i++;continue;}int from=e.blocks[i].from,n=0;while(i<e.blocks.size()&&cull.sees(e.blocks[i].at,e.blocks[i].r))n+=e.blocks[i++].n;glVertexAttribPointer(5,4,GL_FLOAT,GL_FALSE,0,(void*)(intptr_t)(from*16));glDrawElementsInstanced(GL_TRIANGLES,e.n,GL_UNSIGNED_SHORT,nullptr,n);drawn+=(long)e.n/3*n;}}}
+  // The room comes in pieces; those in view that follow each other go in one call.
+  auto part=[&](int a,int z){auto it=R.p.find("pieces");if(it==R.p.end()){if(z>a)glDrawElements(GL_TRIANGLES,z-a,GL_UNSIGNED_INT,(void*)(intptr_t)(a*4));return;}const auto&q=it->second;int from=-1,to=-1;auto go=[&]{if(to>from){glDrawElements(GL_TRIANGLES,to-from,GL_UNSIGNED_INT,(void*)(intptr_t)(from*4));drawn+=(to-from)/3;}};
+    for(size_t i=0;i+5<q.size();i+=6){int f=(int)q[i],n=(int)q[i+1];if(f<a||f>=z||!cull.sees({q[i+2],q[i+3],q[i+4]},q[i+5]+.05f))continue;if(f!=to){go();from=f;}to=f+n;}go();};
+  glUseProgram(world.p);common(world);glUniform3fv(world["uG"],3,G);glUniform4fv(world["uMax"],1,mx);glUniform1f(world["uMaxP"],mx[4]);glUniform3f(world["uFlash"],fk,fk,fk*1.1f);glBindVertexArray(R.vao);glUniform3f(world["uOff"],0,0,0);part(0,R.split);
+  if(R.leaf<0&&R.n>R.split){glUniform3fv(world["uOff"],1,off);part(R.split,R.n);}
+  if(R.leaf>=0){glEnable(GL_SAMPLE_ALPHA_TO_COVERAGE);glUseProgram(leafP.p);common(leafP);glUniform3fv(leafP["uG"],3,G);glUniform4fv(leafP["uMax"],1,mx);glUniform1f(leafP["uMaxP"],mx[4]);glBindVertexArray(R.vao);part(R.leaf,R.n);glDisable(GL_SAMPLE_ALPHA_TO_COVERAGE);}
   if(R.has("win")&&R.f("winKind")<.5f){const Prog&u=glassP;glUseProgram(u.p);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uW"],R.f("win",0),R.f("win",1),R.f("win",2));glUniform2f(u["uS"],R.f("win",3),R.f("win",4));glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform1f(u["uT"],T);glUniform1f(u["uFade"],b);glUniform1f(u["uExp"],eyeE*ex);
     glUniform3f(u["uLit"],.2f*ho+av[0]*.12f,.12f*ho+av[1]*.12f,.05f*ho+av[2]*.12f);glBindVertexArray(stripV);glDrawArrays(GL_TRIANGLE_STRIP,0,66);}
   if(sk){int kind=(int)R.f("sky",14);const Prog&u=kind>0&&sky2P.p?sky2P:skyP;glUseProgram(u.p);glDepthMask(GL_FALSE);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform3f(u["uEye"],eye.x,eye.y,eye.z);glUniform3fv(u["uTop"],1,S);glUniform3fv(u["uHor"],1,S+3);glUniform3fv(u["uGlow"],1,S+6);V3 m=nrm({S[10],S[11],S[12]});glUniform3f(u["uMoon"],m.x,m.y,m.z);
@@ -278,7 +288,7 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   guests(PV,eye,G,ho*b,vk,fk,b,av);
   // screens
   {const Prog&u=tex;glUseProgram(u.p);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform1i(u["uTex"],0);glBindVertexArray(stripV);glUniform3f(u["uTint"],1,1,1);glUniform2f(u["uSharp"],0,0);
-    glUniform1f(u["uVig"],ch?.05f:0);glUniform1f(u["uCurve"],curve);glUniform1f(u["uSolid"],1);glUniform2f(u["uSize"],bw,bh);glUniformMatrix4fv(u["uM"],1,0,trs(0,sy,sz-.04f,0,0).m);glDrawArrays(GL_TRIANGLE_STRIP,0,66);
+    float crt=R.f("crt")>0?240*sh/(sw*.75f):0;glUniform1f(u["uCrt"],crt);glUniform1f(u["uVig"],ch?.05f:0);glUniform1f(u["uCurve"],curve);glUniform1f(u["uSolid"],1);glUniform2f(u["uSize"],bw,bh);glUniformMatrix4fv(u["uM"],1,0,trs(0,sy,sz-.04f,0,0).m);glDrawArrays(GL_TRIANGLE_STRIP,0,66);
     glUniform1f(u["uSolid"],0);glUniform1f(u["uA"],b*dim);glUniform3f(u["uTint"],1,1-.16f*warm,1-.48f*warm);if(sharp&&Q>0)glUniform2f(u["uSharp"],1.f/picW,1.f/picH);glUniform2f(u["uSize"],sw,sh);glUniformMatrix4fv(u["uM"],1,0,trs(0,sy,sz,0,0).m);
     if(W3)glUniform4f(u["uR"],1/3.f,0,1/3.f,1);else if(picture3d&&mode==1)glUniform4f(u["uR"],ei*.5f,0,.5f,1);else if(picture3d&&mode==2)glUniform4f(u["uR"],0,ei*.5f,1,.5f);else glUniform4f(u["uR"],0,0,1,1);glDrawArrays(GL_TRIANGLE_STRIP,0,66);}
   if(wg&&open>.01f){float gx=R.f("wing",0),z0=R.f("wing",1),gl=R.f("wing",2);const Prog&u=wing;glEnable(GL_BLEND);glBlendFunc(GL_ONE,GL_ONE_MINUS_SRC_ALPHA);glUseProgram(u.p);glUniformMatrix4fv(u["uPV"],1,0,PV.m);glUniform1i(u["uTex"],0);glUniform2f(u["uSize"],gl,sh);glUniform1f(u["uA"],b*dim);glUniform1f(u["uOpen"],open);glUniform1f(u["uReal"],W3?1:0);
@@ -295,7 +305,7 @@ void Scene::view(const M4&PV0,V3 eye0,int ei,float px){
   glBlendFunc(GL_ONE,GL_ONE_MINUS_SRC_ALPHA);tags(PV,eye,b);
   // tablets and pointers sit on top of everything
   glDisable(GL_DEPTH_TEST);glBlendFunc(GL_ONE,GL_ONE_MINUS_SRC_ALPHA);
-  {const Prog&u=tex;glUseProgram(u.p);glUniformMatrix4fv(u["uPV"],1,0,PV0.m);glUniform1f(u["uVig"],0);glUniform1f(u["uCurve"],0);glUniform1f(u["uSolid"],0);glUniform4f(u["uR"],0,0,1,1);glUniform2f(u["uSharp"],0,0);float tw=warm*.6f;glUniform3f(u["uTint"],1,1-.16f*tw,1-.48f*tw);glBindVertexArray(stripV);
+  {const Prog&u=tex;glUseProgram(u.p);glUniform1f(u["uCrt"],0);glUniformMatrix4fv(u["uPV"],1,0,PV0.m);glUniform1f(u["uVig"],0);glUniform1f(u["uCurve"],0);glUniform1f(u["uSolid"],0);glUniform4f(u["uR"],0,0,1,1);glUniform2f(u["uSharp"],0,0);float tw=warm*.6f;glUniform3f(u["uTint"],1,1-.16f*tw,1-.48f*tw);glBindVertexArray(stripV);
     for(Tablet&t:tab)if(t.tex&&t.a>.02f){glUniformMatrix4fv(u["uM"],1,0,t.m.m);glUniform2f(u["uSize"],t.w,t.h);glUniform1f(u["uA"],t.a*sleep);glBindTexture(GL_TEXTURE_2D,t.tex);glDrawArrays(GL_TRIANGLE_STRIP,0,66);}}
   glUseProgram(line.p);glUniformMatrix4fv(line["uPV"],1,0,PV0.m);glBindVertexArray(segV);
   for(auto&r:rays){V3 e=r.o+r.d*r.t,b2=r.onScreen?r.o+r.d*std::min(r.t,1.6f):e;glUniform3f(line["uA"],r.o.x,r.o.y,r.o.z);glUniform3f(line["uB"],b2.x,b2.y,b2.z);glDrawArrays(GL_LINES,0,2);

@@ -164,6 +164,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             audio.activePlaybackConfigurations.any { it.audioAttributes.usage == AudioAttributes.USAGE_MEDIA || it.audioAttributes.contentType == AudioAttributes.CONTENT_TYPE_MOVIE }
         }.getOrDefault(false)
         val on = media && QuestVr.watching
+        if (open && on && page != Page.PARTY) main.stale = true // The film's time moves on
         if (on != playing) { playing = on; lastTouch = now(); main.stale = true }
         QuestNative.playing(playing, QuestVr.watching)
         if (open && playing && now() - lastTouch > 9_000) open = false
@@ -217,7 +218,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
                 val on = t.spotAt(px, py)?.id ?: -1
                 if (on != t.hover) { t.hover = on; t.stale = true; if (on >= 0) QuestNative.tick(0) }
             }
-            QuestVrActivity.LEAVE -> { t.hover = -1; t.stale = true; t.held = null }
+            QuestVrActivity.LEAVE -> { t.hover = -1; t.stale = true; t.held = null; windTo = -1f }
             QuestVrActivity.DOWN -> {
                 if (wakeOnly()) return
                 val spot = t.spotAt(px, py) ?: return
@@ -228,7 +229,10 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
                 t.stale = true
             }
             QuestVrActivity.DRAG -> t.held?.let { spot -> spot.drag?.let { it(((px - spot.at.left) / spot.at.width()).coerceIn(0f, 1f)); t.stale = true } }
-            QuestVrActivity.UP -> t.held = null
+            QuestVrActivity.UP -> {
+                t.held = null
+                if (windTo >= 0) { QuestVr.film?.invoke()?.let { QuestVr.seekTo?.invoke((windTo * it.long).toLong().coerceAtMost(it.long - 5_000)) }; windTo = -1f; t.stale = true }
+            }
         }
     }
 
@@ -446,7 +450,8 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         // Always there: what a remote is for
         val y = 772f
         fill(c, RectF(28f, y - 16, 1172f, y - 14), 1f, TRACK)
-        val h = 96f
+        val film = if (QuestVr.watching) QuestVr.film?.invoke() else null
+        val h = if (film != null) 74f else 96f
         fun at(from: Float, wide: Float) = RectF(from, y, from + wide, y + h)
         t.button(c, at(28f, 150f), s(R.string.quest_back)) { activity.key(KeyEvent.KEYCODE_BACK) }
         t.button(c, at(202f, 134f), s(R.string.quest_volume_down)) { volume(-1) }
@@ -455,7 +460,30 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.button(c, at(720f, 134f), s(R.string.quest_skip_forward)) { activity.key(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) }
         t.button(c, at(864f, 134f), s(R.string.quest_volume_up)) { volume(1) }
         t.button(c, at(1022f, 150f), s(R.string.quest_hide)) { open = false }
+        if (film != null) wind(c, film)
     }
+
+    /** Where in the film the viewer is dragging to; the film goes there when the trigger is let go. */
+    private var windTo = -1f
+
+    private fun wind(c: Canvas, film: QuestVr.Film) {
+        val at = if (windTo >= 0) (windTo * film.long).toLong() else film.at
+        val end = android.text.format.DateFormat.getTimeFormat(activity).format(java.util.Date(System.currentTimeMillis() + film.long - at))
+        fun time(ms: Long) = android.text.format.DateUtils.formatElapsedTime(ms / 1000)
+        val y = 874f
+        text(c, time(at), 28f, y, 24f, if (windTo >= 0) AMBER else WHITE, true)
+        text(c, s(R.string.quest_film_ends, time(film.long - at), end), 1172f, y, 22f, GREY, false, Paint.Align.RIGHT)
+        val r = RectF(150f, y - 22, 800f, y + 22)
+        val over = main.spot(r, drag = { windTo = it })
+        val x = r.left + r.width() * (at / film.long.toFloat()).coerceIn(0f, 1f)
+        fill(c, RectF(r.left, y - 6, r.right, y + 6), 6f, TRACK)
+        fill(c, RectF(r.left, y - 6, x.coerceAtLeast(r.left + 12), y + 6), 6f, AMBER)
+        paint.color = if (over || windTo >= 0) AMBER_LIT else AMBER
+        c.drawCircle(x, y, if (over || windTo >= 0) 17f else 12f, paint)
+    }
+
+    /** Nobody else is watching along. */
+    val alone get() = party.party == null
 
     private fun volume(d: Int) = audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, if (d > 0) AudioManager.ADJUST_RAISE else AudioManager.ADJUST_LOWER, 0)
 
@@ -463,13 +491,13 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val list = room.places
         // Five across, so that every place is in view at once.
         val cw = 216f
-        val ch = 206f
+        val ch = 152f
         val clip = RectF()
         list.forEachIndexed { i, p ->
-            val r = RectF(28f + (i % 5) * (cw + 16), 108f + (i / 5) * (ch + 12), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
+            val r = RectF(28f + (i % 5) * (cw + 16), 108f + (i / 5) * (ch + 10), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
             val over = main.spot(r) { room.go(i) }
             fill(c, r, 22f, if (over) LIFTED else CARD)
-            clip.set(r.left + 8, r.top + 8, r.right - 8, r.top + 148)
+            clip.set(r.left + 8, r.top + 8, r.right - 8, r.top + 114)
             val b = p.thumb
             if (b != null) {
                 val side = ((b.width - b.height * clip.width() / clip.height()) / 2).toInt().coerceAtLeast(0)
@@ -478,7 +506,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
                 c.drawBitmap(b, Rect(side, 0, b.width - side, b.height), clip, paint.apply { color = WHITE })
                 c.restore()
             } else fill(c, clip, 16f, PANEL)
-            text(c, p.name, r.left + 14, r.top + 178, 24f, WHITE, true, width = cw - 24)
+            text(c, p.name, r.left + 14, r.top + 133, 23f, WHITE, true, width = cw - 24)
             if (i == room.index) {
                 paint.style = Paint.Style.STROKE; paint.strokeWidth = 5f; paint.color = AMBER
                 c.drawRoundRect(RectF(r).apply { inset(2.5f, 2.5f) }, 20f, 20f, paint)
@@ -545,7 +573,13 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.slider(c, line(1, 1), s(R.string.quest_colour), s(R.string.quest_percent, room.colour * 10), room.colour / 20f) { room.colour = nth(it, 20) }
         t.slider(c, line(0, 2), s(R.string.quest_night), if (room.warm == 0) s(R.string.quest_off) else s(R.string.quest_percent, room.warm * 10), room.warm / 10f) { room.warm = nth(it, 10) }
         if (room.place.free) t.slider(c, line(1, 2), s(R.string.quest_lift), s(R.string.quest_lift_cm, room.lift * 25), (room.lift + 12) / 24f) { room.lift = nth(it, 24) - 12 }
-        t.button(c, RectF(414f, 660f, 786f, 740f), s(R.string.quest_picture_reset), size = 25f) { room.dim = 10; room.glow = 10; room.contrast = 10; room.colour = 10; room.warm = 0; room.curve = 0; room.lift = 0 }
+        // Whole looks at once: screen brightness, theater brightness, contrast, colour, night warmth
+        fun look(dim: Int, glow: Int, contrast: Int, colour: Int, warm: Int) { room.dim = dim; room.glow = glow; room.contrast = contrast; room.colour = colour; room.warm = warm }
+        fun low(i: Int) = RectF(28f + i * 290f, 660f, 28f + i * 290f + 274, 740f)
+        t.button(c, low(0), s(R.string.quest_look_cinema), size = 25f) { look(9, 6, 11, 10, 1) }
+        t.button(c, low(1), s(R.string.quest_look_vivid), size = 25f) { look(10, 10, 13, 13, 0) }
+        t.button(c, low(2), s(R.string.quest_look_night), size = 25f) { look(4, 3, 9, 9, 5) }
+        t.button(c, low(3), s(R.string.quest_picture_reset), size = 25f) { look(10, 10, 10, 10, 0); room.curve = 0; room.lift = 0 }
     }
 
     // ---- the watch party ----

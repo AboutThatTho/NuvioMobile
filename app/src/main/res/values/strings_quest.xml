@@ -46,6 +46,10 @@
     <string name="quest_colour" translatable="false">Color</string>
     <string name="quest_lift" translatable="false">Screen height</string>
     <string name="quest_lift_cm" translatable="false">%1$+d cm</string>
+    <string name="quest_look_cinema" translatable="false">Cinema look</string>
+    <string name="quest_look_vivid" translatable="false">Vivid look</string>
+    <string name="quest_look_night" translatable="false">Late night look</string>
+    <string name="quest_film_ends" translatable="false">%1$s left, ends at %2$s</string>
     <string name="quest_picture_reset" translatable="false">Reset picture</string>
     <string name="quest_eyes" translatable="false">Eye height</string>
     <string name="quest_posture" translatable="false">Sitting position</string>

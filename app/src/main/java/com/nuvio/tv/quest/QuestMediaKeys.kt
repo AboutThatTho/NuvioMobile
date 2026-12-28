@@ -25,9 +25,15 @@ internal fun QuestMediaKeys(viewModel: PlayerViewModel) {
             } else viewModel.handleRemoteMediaKey(event, viewModel.uiState.value.showPauseOverlay)
         }
         val start: () -> Unit = { viewModel.startParty() }
+        val film: () -> QuestVr.Film? = { viewModel.playbackTimeline.value.let { if (it.isLive || it.duration <= 0) null else QuestVr.Film(it.currentPosition, it.duration) } }
+        val seek: (Long) -> Unit = { viewModel.onEvent(PlayerEvent.OnSeekTo(it)) }
+        QuestVr.film = film
+        QuestVr.seekTo = seek
         QuestVr.playerKeys = keys
         QuestVr.startParty = start
         onDispose {
+            if (QuestVr.film === film) QuestVr.film = null
+            if (QuestVr.seekTo === seek) QuestVr.seekTo = null
             if (QuestVr.playerKeys === keys) QuestVr.playerKeys = null
             if (QuestVr.startParty === start) QuestVr.startParty = null
         }
