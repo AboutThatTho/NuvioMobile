@@ -5,14 +5,22 @@ Branch `ui-audit`, from `1.3.0-brock` at `fee79d576c`. Every finding is in `FIND
 
 ## Findings
 
-62 findings:
+74 findings:
 
-- **58 fixed.** Each says in `FINDINGS.md` how that was seen. Not seen in the app: UI-030 (Live TV's info bar), UI-034 (menus' fade;
-  seen in the tests' saved pictures), UI-041 (nuTube's name in Arabic) and UI-051 (cut-off text ends with dots); tests prove the last two.
+- **71 fixed.** Each says in `FINDINGS.md` how that was seen. Not seen in the app: UI-030 (Live TV's info bar), UI-034 (menus' fade; seen in the
+  tests' saved pictures), UI-041 (nuTube's name in Arabic), UI-051 (cut-off text ends with dots), UI-063 (a message over the phone's TV bar),
+  UI-072 (Discover's button names), UI-073 (a menu at the screen's side) and UI-074 (the Chapters heading). Tests prove UI-041, 051, 072 and 073.
 - **1 blocked** (UI-036: an actor's tap works in a test, but the page it opens needs a TMDB key).
-- **2 not a bug** (UI-013, UI-060). **1 for the owner** (UI-061).
+- **2 not a bug** (UI-013, UI-060).
 
-Full suite: 8,828 tests, 0 failures. Three small edits came after it (Downloads' background, where two colours are kept); 152 related tests passed on them. All script checks pass.
+Full suite on the final code: 8,946 tests, 0 failures. All script checks pass.
+
+## After the audit
+
+- Every recommendation in `DECISIONS.md` was carried out, and the small things listed here before, except "Groups Today", which stays 40 dp tall.
+  Done but not seen in the app: the guide's rows sideways, the player's Sources heading, Grid Home's heading and Arabic times.
+- `1.3.0newell` and `1.3.0` were merged in, with #139 (the real HDR or Dolby Vision tag on a source) and #140 (Home's preview). The pages they
+  changed were looked at again on the five setups; that gave UI-063 to UI-074.
 
 ## What changed
 
@@ -50,7 +58,7 @@ All run in `ui-checks.yml` on every push. Each was seen to fail on a deliberate 
 
 ## Not tested
 
-132 of the 515 boxes in `COVERAGE.md` were not looked at. A page left out on one setup was nearly always seen on another. Never seen on any setup:
+135 of the 525 boxes in `COVERAGE.md` were not looked at. A page left out on one setup was nearly always seen on another. Never seen on any setup:
 
 - Recordings with recordings in it, the PIN page, the profile editor.
 
@@ -66,8 +74,4 @@ Only a real device can show: how the remote feels, reaching with one hand, TVs t
 
 ## Small things left alone
 
-- Title page tabs "Ratings" and "Trailer" are 46 dp tall, Discover's mood chips 46 dp sideways, "Groups Today" 40 dp.
-- The player's Sources heading starts 3.5 dp left of its list. Arabic times read "PM 7:00". Grid Home's heading leaves out "- Discover".
-- Music's Local tab says "music on this TV" on a phone. The league table's rows are 44 dp tall.
-- German still has about 330 untranslated texts from upstream (e.g. "Could not connect to server."), other languages about 20.
-- Not translated yet: 8 `nutube_audio_*` texts in 37 languages, 21 `music_gemini_*` texts in 10.
+- "Groups Today" in the guide is 40 dp tall.

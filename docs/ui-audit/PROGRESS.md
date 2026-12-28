@@ -2,7 +2,7 @@
 
 The job is `docs/UI_AUDIT_PLAN.md`. Branch `ui-audit`, made from `1.3.0-brock` at `fee79d576c` (Dec 28).
 
-**Now:** finished; see `REPORT.md`. **Next:** the owner's answers in `DECISIONS.md`, and the pages in "Not tested" there.
+**Now:** finished; see `REPORT.md`. The decisions are carried out and `1.3.0newell` and `1.3.0` are merged in. **Next:** the pages in "Not tested" there.
 
 ## Owner's exception to the plan
 
@@ -46,4 +46,5 @@ profile **Test** for anything that is needed. Never a family profile, never a re
 
 - Full unit suite: 8,828 tests, 0 failures. After it only a background (UI-062) and the place of two colours changed.
 - An emulator that has been up for a day gets slow and films don't start: cold boot it (`emu kill`, then `emulator -avd <name> -port <port> -no-snapshot-load`). Sign-ins stay.
-- Findings go up to UI-062, decisions to D-16.
+- Findings go up to UI-074, decisions to D-16.
+- After the merges the changed pages were looked at again on all five setups. Full unit suite then: 8,946 tests, 0 failures.

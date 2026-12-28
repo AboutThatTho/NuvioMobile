@@ -728,7 +728,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none
 
 ### UI-061 A black title logo can't be read on Home
-- Status: owner decision (D-16)
+- Status: fixed (D-16). Seen: a test on the pixels of dark, white and red logos (`DarkLogosTest`)
 - Severity: low
 - Seen on: TV
 - Page and steps: Home > Hidden Gems > "Tatsuki Fujimoto 17-26"
@@ -750,3 +750,147 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Also affects: a show's folder in it
 - Pictures: `phone/q_dl` (before)
 - Test: none; checked by picture
+
+### UI-063 A message at the bottom of a phone lay behind the TV bar
+- Status: fixed. Seen: not in the app: the message did not come up again
+- Severity: low
+- Seen on: phone
+- Page and steps: Home, right after opening, while a guide can't be updated
+- Rule broken, with the measurement: nothing hides words: the bar covered the second line and the Retry button
+- Expected: the message above the bars
+- Cause: `LiveTvLoadingHost.kt` kept 96 dp free, the height of the page buttons alone; the TV bar came with the merge
+- Also affects: nothing else found
+- Pictures: `phone/n_home` (before)
+- Test: none; checked by picture
+
+### UI-064 Music's cards started right of their row's name
+- Status: fixed. Seen: `phone/p_mu`
+- Severity: low
+- Seen on: phone
+- Page and steps: Music > Home > Your Playlists
+- Rule broken, with the measurement: one left edge: heading 16 dp, cards 23 dp
+- Expected: both at `musicEdge()`
+- Cause: `MusicCardRow` had 27 dp of its own
+- Also affects: nothing else found
+- Pictures: `phone/n_music` (before)
+- Test: none; checked by picture
+
+### UI-065 Two rows in Sports had the same name
+- Status: fixed. Seen: `phone/p_sp`, `tv/p_sp`
+- Severity: low
+- Seen on: phone, TV
+- Page and steps: Sports > My Sports, following one school in football and basketball
+- Rule broken, with the measurement: one thing, one name: "Kentucky" twice
+- Expected: "Kentucky (NCAAF)" and "Kentucky (NCAAM)"
+- Cause: a row is named after its team only; `MyTeamsPage.titleOf` now adds the league
+- Also affects: nothing else found
+- Pictures: `phone/n_sp` (before)
+- Test: `SportsRowsTest`
+
+### UI-066 Capitals in menus were still mixed
+- Status: fixed. Seen: `phone/p_cal`
+- Severity: low
+- Seen on: all
+- Page and steps: Calendar's tabs; the sort choices of a source list
+- Rule broken, with the measurement: Title Case (D-6): 155 texts left
+- Expected: Title Case
+- Cause: the same words exist under several names, and the first sweep followed names
+- Also affects: nothing else found
+- Pictures: `phone/n_cal` (before)
+- Test: none; checked by picture
+
+### UI-067 The player's title showed through Related Videos
+- Status: fixed. Seen: `tv/q_rel`
+- Severity: low
+- Seen on: TV
+- Page and steps: nuTube > a video > Down to the page of related videos
+- Rule broken, with the measurement: readable words: the old title at 14% behind the heading
+- Expected: 5%
+- Cause: `NuTubeRelatedPage.kt` shade 0.86
+- Also affects: nothing else found
+- Pictures: `tv/n_r3` (before)
+- Test: none; checked by picture
+
+### UI-068 Save looked like a text box
+- Status: fixed. Seen: `tv/p_rate`
+- Severity: low
+- Seen on: TV, phone
+- Page and steps: A title > Rate
+- Rule broken, with the measurement: a button looks like one: its word stood at the left of a wide pill
+- Expected: in the middle
+- Cause: a wide `NuvioActionButton` starts its text at the left
+- Also affects: nothing else found
+- Pictures: `tv/n_t4` (before)
+- Test: none; checked by picture
+
+### UI-069 A line where the colour behind a cover ends
+- Status: fixed. Seen: `phone/p_ls`, `tab/p_ls`
+- Severity: low
+- Seen on: all
+- Page and steps: Music > Liked Songs
+- Rule broken, with the measurement: no edge in a shade: the wash ended in the flat page colour over a page with a gradient
+- Expected: the wash runs out into the page
+- Cause: `MusicPageBackdrop`
+- Also affects: nothing else found
+- Pictures: `tab/n_ls`, `tv/n_mu3` (before)
+- Test: none; checked by picture
+
+### UI-070 A line where Discover's picture ends
+- Status: fixed. Seen: `tab/p_ch`
+- Severity: low
+- Seen on: phone, tablet upright
+- Page and steps: Discover > Channels, before its picture is there
+- Rule broken, with the measurement: as UI-069
+- Expected: as UI-069
+- Cause: `MobileDiscoverBackdrop`
+- Also affects: nothing else found
+- Pictures: `tab/n_disc` (before)
+- Test: none; checked by picture
+
+### UI-071 The open tab of Discover was cut off
+- Status: fixed. Seen: `phoneland/p_ch`, `tab/p_ch`
+- Severity: low
+- Seen on: phone, tablet upright
+- Page and steps: Discover, opened on Channels
+- Rule broken, with the measurement: the open tab is in view
+- Expected: it scrolls into view
+- Cause: nothing scrolled the row when the page opened on it
+- Also affects: nothing else found
+- Pictures: `phoneland/n_ch`, `tab/n_disc` (before)
+- Test: none; checked by picture
+
+### UI-072 The names of Discover's buttons touched the tabs under them
+- Status: fixed. Seen: not in the app: measured by a page test at the size of a phone held sideways
+- Severity: low
+- Seen on: phone sideways
+- Page and steps: Discover > All
+- Rule broken, with the measurement: 8 dp between parts: 2 dp
+- Expected: about 14 dp
+- Cause: on that height the lines need more room than there is, even with the smallest logo; they now stand closer there, without spare room round them
+- Also affects: nothing else found
+- Pictures: `phoneland/n_disc`, `phoneland/p_disc` (before)
+- Test: `DiscoverPagesTest`
+
+### UI-073 A menu's side lay against the edge of the screen
+- Status: fixed. Seen: not in the app; `DropDownMenusTest` checks it
+- Severity: low
+- Seen on: phone
+- Page and steps: Discover > Rate
+- Rule broken, with the measurement: the same room on both sides: 0 dp between the menu and the screen's right edge
+- Expected: the room it keeps round its button
+- Cause: `DropDownPlace.left` only kept a menu from going past the edge
+- Also affects: every menu that opens from a button and has to move over to fit
+- Pictures: `phone/q_rate` (before)
+- Test: `DropDownMenusTest`
+
+### UI-074 One heading in capitals on a video's page
+- Status: fixed. Seen: not in the app
+- Severity: low
+- Seen on: phone
+- Page and steps: nuTube > a video with chapters
+- Rule broken, with the measurement: one way of doing things: "CHAPTERS" over "Related Videos"
+- Expected: "Chapters", the player's own word
+- Cause: `nutube_chapters_label`, a second text for the same word; removed
+- Also affects: nothing else found
+- Pictures: `phone/q_vid` (before)
+- Test: none

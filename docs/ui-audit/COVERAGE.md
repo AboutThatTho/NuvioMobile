@@ -4,7 +4,7 @@ Written by hand after looking. *live*: opened on an emulator and its picture loo
 that picture was looked at or its layout is checked. *none*: that setup has no such page. *blocked*: can't be opened here (why is in the note).
 **not looked at** is still to do.
 
-In all: 266 live, 39 test, 43 none, 35 blocked, 132 not looked at.
+In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
 
 ## Frame of the app
 
@@ -42,6 +42,7 @@ In all: 266 live, 39 test, 43 none, 35 blocked, 132 not looked at.
 | Collections | **not looked at** | live | live | live | live | empty: none made |
 | Collection editor | **not looked at** | live | live | **not looked at** | **not looked at** |  |
 | Discover | live | live | live | live | live |  |
+| Discover, Channels | test | live | live | live | live | `DiscoverPagesTest` |
 | Discover: ask, taste, mixes | live | test | **not looked at** | **not looked at** | **not looked at** | `DiscoverPagesTest`, `DiscoverMixOwnTest` |
 
 ## Live
@@ -73,7 +74,7 @@ In all: 266 live, 39 test, 43 none, 35 blocked, 132 not looked at.
 | Speed panel | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | the same |
 | Pause page | live | none | none | none | none |  |
 | Live TV player | live | **not looked at** | **not looked at** | **not looked at** | **not looked at** |  |
-| nuTube player | live | test | **not looked at** | test | **not looked at** | `NuTubeUprightPageTest` |
+| nuTube player | live | live | **not looked at** | test | **not looked at** | `NuTubeUprightPageTest` |
 | Music player | live | test | **not looked at** | **not looked at** | **not looked at** | `MusicUprightTest`, `MusicNowPlayingWideTest` |
 | Small window | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `VideoMovesTest` |
 
@@ -83,6 +84,7 @@ In all: 266 live, 39 test, 43 none, 35 blocked, 132 not looked at.
 |---|---|---|---|---|---|---|
 | nuTube Home | live | live | live | live | live |  |
 | nuTube Subscriptions | live | live | live | live | live |  |
+| nuTube Shorts | **not looked at** | live | **not looked at** | **not looked at** | live |  |
 | nuTube channel page | live | live | **not looked at** | **not looked at** | **not looked at** |  |
 | nuTube comments | test | test | **not looked at** | test | **not looked at** |  |
 | Music Home | live | live | live | live | live |  |
