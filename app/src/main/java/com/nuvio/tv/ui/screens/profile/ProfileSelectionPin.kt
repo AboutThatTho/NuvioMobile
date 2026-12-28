@@ -161,38 +161,40 @@ internal fun ProfilePinOverlay(
     val isErrorState = !resolvedErrorMessage.isNullOrEmpty()
     val mismatchMessage = stringResource(R.string.profile_pin_overlay_mismatch)
     val shouldUseCompactLayout = keyboardState.isVisible
+    // A phone held sideways has 150 dp above its keyboard: the heading, the boxes and a line fit in that.
+    val short = shouldUseCompactLayout && com.nuvio.tv.mobile.rememberSidewaysPhone()
     val headerFontSize by animateFloatAsState(
-        targetValue = if (shouldUseCompactLayout) 28f else 42f,
+        targetValue = if (short) 20f else if (shouldUseCompactLayout) 28f else 42f,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinHeaderFontSize"
     )
     val headerLineHeight by animateFloatAsState(
-        targetValue = if (shouldUseCompactLayout) 34f else 48f,
+        targetValue = if (short) 24f else if (shouldUseCompactLayout) 34f else 48f,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinHeaderLineHeight"
     )
     val supportFontSize by animateFloatAsState(
-        targetValue = if (shouldUseCompactLayout) 16f else 18f,
+        targetValue = if (short) 14f else if (shouldUseCompactLayout) 16f else 18f,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinSupportFontSize"
     )
     val topPadding by animateDpAsState(
-        targetValue = if (shouldUseCompactLayout) 40.dp else NuvioTheme.spacing.none,
+        targetValue = if (short) NuvioTheme.spacing.sm else if (shouldUseCompactLayout) 40.dp else NuvioTheme.spacing.none,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinOverlayTopPadding"
     )
     val headingGap by animateDpAsState(
-        targetValue = if (shouldUseCompactLayout) 10.dp else ProfileSelectionSpacing.PinKickerToHeading,
+        targetValue = if (short) 0.dp else if (shouldUseCompactLayout) 10.dp else ProfileSelectionSpacing.PinKickerToHeading,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinHeadingGap"
     )
     val boxesGap by animateDpAsState(
-        targetValue = if (shouldUseCompactLayout) NuvioTheme.spacing.xl else ProfileSelectionSpacing.PinHeadingToBoxes,
+        targetValue = if (short) NuvioTheme.spacing.sm else if (shouldUseCompactLayout) NuvioTheme.spacing.xl else ProfileSelectionSpacing.PinHeadingToBoxes,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinBoxesGap"
     )
     val supportGap by animateDpAsState(
-        targetValue = if (shouldUseCompactLayout) 18.dp else ProfileSelectionSpacing.PinBoxesToSupport,
+        targetValue = if (short) NuvioTheme.spacing.sm else if (shouldUseCompactLayout) 18.dp else ProfileSelectionSpacing.PinBoxesToSupport,
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinSupportGap"
     )
@@ -369,6 +371,7 @@ internal fun ProfilePinOverlay(
                 isInputFocused = isInputFocused,
                 cursorAlpha = cursorAlpha,
                 compactMode = shouldUseCompactLayout,
+                short = short,
                 modifier = Modifier.graphicsLayer {
                     translationX = shakeOffset.value
                 }
@@ -412,7 +415,6 @@ internal fun ProfilePinOverlay(
                 OverlayButton(
                     text = stringResource(R.string.profile_cancel),
                     isPrimary = false,
-                    modifier = Modifier.widthIn(min = 200.dp),
                     onClick = onDismiss
                 )
             } else {
@@ -439,6 +441,7 @@ internal fun ProfilePinOverlay(
                 }
             },
             modifier = Modifier
+                .align(Alignment.TopCenter) // Never behind the keyboard: Android would slide the page up to show it
                 .size(NuvioTheme.spacing.hairline)
                 .graphicsLayer { alpha = 0f }
                 .semantics { contentDescription = pinFieldLabel }
@@ -466,10 +469,11 @@ private fun ProfilePinBoxes(
     isInputFocused: Boolean,
     cursorAlpha: Float,
     compactMode: Boolean,
+    short: Boolean,
     modifier: Modifier = Modifier
 ) {
     val boxSize by animateDpAsState(
-        targetValue = com.nuvio.tv.mobile.mobileDp(if (compactMode) 90.dp else ProfileSelectionSpacing.PinBoxSize, 64.dp), // Four boxes fit a phone
+        targetValue = com.nuvio.tv.mobile.mobileDp(if (short) 64.dp else if (compactMode) 90.dp else ProfileSelectionSpacing.PinBoxSize, 64.dp), // Four boxes fit a phone
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinBoxSize"
     )

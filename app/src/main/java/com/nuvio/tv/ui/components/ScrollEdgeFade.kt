@@ -101,6 +101,13 @@ fun Modifier.listTopFade(state: LazyGridState): Modifier = edgeFade(
     after = { 0f }
 )
 
+/** [listEdgeFade] for a short grid that a finger scrolls. */
+fun Modifier.listEdgeFade(state: LazyGridState): Modifier = edgeFade(
+    LIST_TOP_FADE, LIST_TOP_FADE, vertical = true,
+    before = { if (state.firstVisibleItemIndex > 0) Float.POSITIVE_INFINITY else state.firstVisibleItemScrollOffset.toFloat() },
+    after = { if (state.canScrollForward) Float.POSITIVE_INFINITY else 0f }
+)
+
 /**
  * Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets
  * there, so the arrow never lies on text. [clear] is that strip's length, the arrow's size and margin.

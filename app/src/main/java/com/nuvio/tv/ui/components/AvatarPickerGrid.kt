@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -129,6 +130,7 @@ fun AvatarPickerGrid(
     val selectedCategoryRequester = categoryRequesters.getValue(selectedCategory)
     val firstAvatarRequester = filteredAvatars.firstOrNull()?.let { avatarRequesters[it.id] }
 
+    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     Column(modifier = modifier) {
         // Category tabs
         FlowRow(
@@ -136,7 +138,7 @@ fun AvatarPickerGrid(
                 .fillMaxWidth()
                 .padding(bottom = NuvioTheme.spacing.lg),
             horizontalArrangement = Arrangement.Center,
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+            verticalArrangement = Arrangement.spacedBy(if (touch) NuvioTheme.spacing.lg else NuvioTheme.spacing.sm)
         ) {
             categories.forEach { category ->
                 CategoryTab(
@@ -171,12 +173,14 @@ fun AvatarPickerGrid(
             )
 
             key(filteredAvatars) {
+                val grid = rememberLazyGridState()
                 LazyVerticalGrid(
+                    state = grid,
                     columns = GridCells.Adaptive(minSize = minCellWidth),
                     contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(horizontalSpacing),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().then(if (touch) Modifier.listEdgeFade(grid) else Modifier) // On a TV the highlighted row stops at the edge, where a fade would dim it
                 ) {
                     itemsIndexed(filteredAvatars, key = { _, avatar -> avatar.id }) { index, avatar ->
                         AvatarGridItem(
