@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.verticalScroll
 import com.nuvio.tv.livetv.ui.shrinkToFit
+import com.nuvio.tv.livetv.ui.sizedAsPages
 import com.nuvio.tv.livetv.ui.sideMenuArrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -370,6 +371,7 @@ internal fun LegacySidebarScaffold(
                         ) { if (isExpanded) com.nuvio.tv.launcher.MenuLogo() }
                         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
+                        val menuSize = remember { com.nuvio.tv.livetv.ui.SideMenuSize() }
                         androidx.compose.foundation.layout.BoxWithConstraints(
                             Modifier
                                 .weight(1f)
@@ -390,7 +392,7 @@ internal fun LegacySidebarScaffold(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .shrinkToFit(fitMenu, room, iconsAt)
+                                        .shrinkToFit(fitMenu, room, iconsAt, menuSize)
                                         .heightIn(min = room),
                                     verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                                     horizontalAlignment = Alignment.Start
@@ -400,6 +402,7 @@ internal fun LegacySidebarScaffold(
                             }
                         }
                         Column(
+                            modifier = Modifier.fillMaxWidth().sizedAsPages(fitMenu, menuSize),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                             horizontalAlignment = Alignment.Start
                         ) {

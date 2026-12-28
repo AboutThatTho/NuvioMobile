@@ -135,7 +135,7 @@ class LauncherSettingsSyncTest {
         "external_playback_pending", "launcher_recent_apps", "live_tv_launcher_rows", "livetv_catchup_links", "livetv_crash_catcher",
         "livetv_network_folder_info", "livetv_once", "livetv_recording_about", "livetv_recording_art",
         "livetv_recording_episode_names", "livetv_recording_resume", "member_catalogs", "music_lyrics_choices", "mui_live_tv", "mui_on_demand",
-        "nutube_bell", "nutube_channel_ids", "nutube_channel_pictures", "nutube_downloads", "nuvio_dismissed_notifications", "nuvio_music_artist_pictures",
+        "nutube_bell", "nutube_channel_ids", "nutube_channel_pictures", "nutube_downloads", "nutube_last_account", "nuvio_dismissed_notifications", "nuvio_music_artist_pictures",
         "nuvio_music_first_run", "nuvio_music_listening", "nuvio_music_mood_covers", "nuvio_radio_glow_colours",
         "nuvio_radio_logos", "nuvio_radio_logos_2", "onetube_not_interested", "sports_game_history", "stream_throughput",
         "usenet_indexer_state", "usenet_source_stats", "usenet_startup_diagnostics", "usenet_unplayable_releases",

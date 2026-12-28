@@ -117,6 +117,7 @@ class YouTubeAccountViewModel @Inject constructor(
             val currentName = current?.name?.takeIf(String::isNotBlank)
                 ?: current?.email?.takeIf(String::isNotBlank)
             _state.update { it.copy(signedIn = signed, checked = true, accountName = currentName, accounts = items) }
+            NuTubeLastAccount.keep(context, signed, items.firstOrNull { it.selected }?.avatar)
         }
     }
 

@@ -201,6 +201,7 @@ internal fun DiscoverCircle(
     icon: @Composable () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
+    val low = com.nuvio.tv.mobile.rememberSidewaysPhone() // No room for a second line there
     Column(
         modifier = place.alpha(if (enabled) 1f else .45f),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -231,12 +232,12 @@ internal fun DiscoverCircle(
             style = MaterialTheme.typography.labelSmall,
             color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
             textAlign = TextAlign.Center,
-            maxLines = 2,
+            maxLines = if (low) 1 else 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .width(size)
                 .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true)
-                .widthIn(max = size + NuvioTheme.spacing.lg)
+                .widthIn(max = size + if (low) NuvioTheme.spacing.xxxl else NuvioTheme.spacing.lg)
                 .clearAndSetSemantics { }
         )
     }
