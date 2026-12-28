@@ -93,7 +93,8 @@ class DiscoverStore @Inject constructor(
         now: Long = System.currentTimeMillis(),
         aliases: Set<String> = emptySet(),
         /** The tracker that already took this rating as an exact score, so the thumb isn't sent over it. */
-        scoredOn: String? = null
+        scoredOn: String? = null,
+        score: Int? = null
     ) {
         if (title.id.isBlank()) return
         val key = stringPreferencesKey(RATING_PREFIX + title.id)
@@ -106,9 +107,9 @@ class DiscoverStore @Inject constructor(
                 it.remove(key)
                 it[dismissed] = (it[dismissed] ?: emptySet()) + title.id
             } else {
-                it[key] = encodeDiscoverRating(DiscoverRatingEntry(title, rating, now))
+                it[key] = encodeDiscoverRating(DiscoverRatingEntry(title, rating, now, score = score))
             }
-            if (it[sendToTrackers] == true) it[stringPreferencesKey(OUT_PREFIX + title.id)] = encodeOut(DiscoverOutItem(title, OutAction(rating, now), setOfNotNull(scoredOn)))
+            if (it[sendToTrackers] == true) it[stringPreferencesKey(OUT_PREFIX + title.id)] = encodeOut(DiscoverOutItem(title, OutAction(rating, now, score), setOfNotNull(scoredOn)))
         }
     }
 
@@ -187,7 +188,7 @@ class DiscoverStore @Inject constructor(
     }.toMap()
 
     private fun encodeOut(item: DiscoverOutItem): String = listOf(
-        item.action.rating?.name.orEmpty(), item.action.stamp.toString(), item.title.type, item.title.name, item.done.joinToString(",")
+        item.action.rating?.name.orEmpty(), item.action.stamp.toString(), item.title.type, item.title.name, item.done.joinToString(","), item.action.score?.toString().orEmpty()
     ).joinToString(OUT_FIELD.toString())
 
     private fun decodeOut(id: String, raw: String): DiscoverOutItem? {
@@ -196,7 +197,7 @@ class DiscoverStore @Inject constructor(
         val rating = if (parts[0].isBlank()) null else runCatching { DiscoverRating.valueOf(parts[0]) }.getOrNull() ?: return null
         return DiscoverOutItem(
             DiscoverTitle(id, parts[2], parts[3]),
-            OutAction(rating, parts[1].toLongOrNull() ?: 0L),
+            OutAction(rating, parts[1].toLongOrNull() ?: 0L, parts.getOrNull(5)?.toIntOrNull()),
             parts[4].split(",").filter(String::isNotBlank).toSet()
         )
     }

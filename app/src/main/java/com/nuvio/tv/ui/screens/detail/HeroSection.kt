@@ -353,7 +353,7 @@ fun HeroContentSection(
                     CompositionLocalProvider(LocalButtonNames provides names) { Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically,
-                        // Discover's rating choices open in the row and can run past the screen's edge.
+                        // A long Play or many buttons can run past the screen's edge.
                         modifier = Modifier
                             .offset(x = -ACTION_ROW_FOCUS_ROOM)
                             .rowEdgeFade(actionScroll, ACTION_ROW_FOCUS_ROOM)
@@ -441,19 +441,13 @@ fun HeroContentSection(
                             )
                         }
 
-                        // One Rate button: a score out of 10 where a tracker keeps the ratings (the thumb follows it), else the thumbs.
-                        val discoverTitle = DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster)
-                        if (ratingState.isAvailable) {
+                        // One Rate button: a score out of 10, on the tracker that keeps the ratings or else in Nuvio. Discover's thumb follows it.
+                        val kept = rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)
+                        ratingState.orKept(kept)?.let { state ->
                             RatingActionButton(
-                                rating = ratingState.rating,
-                                thumb = rememberDetailRate(discoverTitle, openedWithId)?.rating,
+                                rating = state.rating,
+                                thumb = kept?.rating,
                                 onClick = onRateClick,
-                                onFocused = onHeroActionFocused
-                            )
-                        } else {
-                            DiscoverDetailRating(
-                                title = discoverTitle,
-                                aliasId = openedWithId,
                                 onFocused = onHeroActionFocused
                             )
                         }

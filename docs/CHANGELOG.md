@@ -33,7 +33,8 @@ Everything since 1.3.0-beta.3.
 - On a phone, a long menu that opens upwards, such as Discover's Choose a Country, stays below the clock and camera, and its rows no longer slide up against its title.
 - Discover on a phone: Rate opens a small menu with all three choices whole, and no longer pushes Add to Channel off the screen.
 - Discover on a phone: the line on the Your Stats button in Your Taste is shown whole.
-- Movie and show pages: one Rate button instead of a star and a thumb. With your ratings kept on Trakt, Simkl or MDBList it is the star, and your score sets the thumb Discover learns from too; without one it is the thumbs. Ratings you already gave stay.
+- Movie and show pages: one Rate button, the stars, instead of a star and a thumb. The score goes to Trakt, Simkl or MDBList if you keep your ratings there, and otherwise stays in Nuvio. Ratings you already gave stay.
+- Discover learns from your stars: 8 to 10 is love, 4 to 7 is like and 1 to 3 is not for me. The thumbs are still in Discover and in the menus.
 - Movie and show pages on a TV: the highlighted icon shows its name under it, as in the nuTube player.
 - Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
 - Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.

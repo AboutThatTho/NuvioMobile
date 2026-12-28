@@ -108,7 +108,7 @@ internal fun RatingDialog(
     }
 }
 
-/** The score out of 10. A title's Discover [thumb] follows it, and gives it a start when there is no score yet. */
+/** The score out of 10, saved to the tracker of [state] or, without one, only in Nuvio. A title's Discover [thumb] follows it, and gives it a start when there is no score yet. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 internal fun RatingPanel(
@@ -128,8 +128,8 @@ internal fun RatingPanel(
 
     fun submit(rating: Int?) {
         if (saving) return
-        if (rating == null && current == null) { // Only a thumb to take away
-            thumb?.set?.invoke(null)
+        if (state.provider == null || rating == null && current == null) { // Kept in Nuvio only, or only a thumb to take away
+            thumb?.scored(rating, null)
             onFinished()
             return
         }
@@ -158,13 +158,15 @@ internal fun RatingPanel(
             focusRequester = starsFocusRequester
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = stringResource(R.string.rating_syncs_to, provider),
-            style = MaterialTheme.typography.bodySmall,
-            color = NuvioTheme.colors.TextTertiary,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(24.dp))
+        if (state.provider != null) {
+            Text(
+                text = stringResource(R.string.rating_syncs_to, provider),
+                style = MaterialTheme.typography.bodySmall,
+                color = NuvioTheme.colors.TextTertiary,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)

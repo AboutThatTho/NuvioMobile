@@ -22,6 +22,8 @@ class DiscoverRatingTest {
 
     @Test
     fun `imported rating keeps its tracker and old ratings read as pressed in Nuvio`() {
+        val scored = DiscoverRatingEntry(title, DiscoverRating.LOVE, 3L, score = 8)
+        assertEquals(scored, decodeDiscoverRating("tt1", encodeDiscoverRating(scored)))
         val entry = DiscoverRatingEntry(title, DiscoverRating.LIKE, 3L, "simkl")
         assertEquals(entry, decodeDiscoverRating("tt1", encodeDiscoverRating(entry)))
         assertNull(decodeDiscoverRating("tt1", "LOVE1movieA")!!.source)

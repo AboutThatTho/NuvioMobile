@@ -192,7 +192,9 @@ class PlaybackOrderButtonTest {
         try {
             page.show { Hero(orders) }
             compose.picture("phone page")
-            compose.onNodeWithText("Order").performSemanticsAction(SemanticsActions.OnClick)
+            compose.onNodeWithText("More").performSemanticsAction(SemanticsActions.OnClick)
+            repeat(3) { page.settle() }
+            compose.onAllNodes(hasText("Playback Order")).onLast().performSemanticsAction(SemanticsActions.OnClick)
             repeat(3) { page.settle() }
             compose.picture("phone menu")
             listOf("Original Order", "DVD Order", "Shuffle").forEach { compose.onAllNodes(hasText(it)).onLast().assertIsDisplayed() }

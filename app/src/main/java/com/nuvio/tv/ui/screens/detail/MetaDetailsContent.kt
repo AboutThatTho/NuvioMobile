@@ -2293,14 +2293,17 @@ internal fun MetaDetailsContent(
             )
         }
 
-        if (showRatingDialog && titleRatingState.isAvailable) {
-            RatingDialog(
-                media = titleRatingMedia,
-                title = meta.name,
-                state = titleRatingState,
-                onDismiss = { showRatingDialog = false },
-                thumb = rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)
-            )
+        if (showRatingDialog) {
+            val kept = rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)
+            titleRatingState.orKept(kept)?.let { state ->
+                RatingDialog(
+                    media = titleRatingMedia,
+                    title = meta.name,
+                    state = state,
+                    onDismiss = { showRatingDialog = false },
+                    thumb = kept
+                )
+            }
         }
 
         if (showHeroPlayOptionsDialog && isPlayEnabled) {
