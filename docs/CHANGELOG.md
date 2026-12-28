@@ -31,6 +31,9 @@ Everything since 1.3.0-beta.3.
 - nuTube on a TV: the page of related videos has three in every row from the first on, without a gap.
 - nuTube Shorts: More shows its related videos again. It opened off the screen.
 - Movie and show pages: one Rate button instead of a star and a thumb. With your ratings kept on Trakt, Simkl or MDBList it is the star, and your score sets the thumb Discover learns from too; without one it is the thumbs. Ratings you already gave stay.
+- Movie and show pages on a TV: the highlighted icon shows its name under it, as in the nuTube player.
+- Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
+- Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.
 
 ## 1.3.0-beta.3
 

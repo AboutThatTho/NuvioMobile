@@ -3,7 +3,6 @@
     <string name="discover_premix_word">混合</string>
     <string name="discover_premix_kind">现成混合</string>
     <string name="discover_premix_own">自选混合</string>
-    <string name="discover_premix_save">保存到我的混合</string>
     <string name="discover_premix_saved">已保存到我的混合</string>
     <string name="discover_premix_adjust">调整此混合</string>
     <string name="discover_premix_and_more">%1$s 等</string>

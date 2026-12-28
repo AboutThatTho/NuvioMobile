@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 310 in 185 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 311 in 185 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -191,7 +191,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SeasonOptionsDialog.kt`
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×2
-  - `DiscoverMixScreen.kt` ×2
+  - `DiscoverMixScreen.kt` ×3
   - `DiscoverScreenDialogs.kt`
   - `DiscoverTasteScreen.kt`
 - `ui/screens/discover/ask/`
@@ -313,7 +313,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 209 in 56 files.
+`NuvioMenuRow`. 214 in 56 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -353,7 +353,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SeasonOptionsDialog.kt` ×2
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×5
-  - `DiscoverMixScreen.kt` ×5
+  - `DiscoverMixScreen.kt` ×10
   - `DiscoverPageParts.kt`
   - `DiscoverScreenDialogs.kt`
   - `PhoneMixOwn.kt`
