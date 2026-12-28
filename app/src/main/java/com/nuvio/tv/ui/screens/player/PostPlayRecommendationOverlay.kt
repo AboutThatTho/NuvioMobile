@@ -844,7 +844,8 @@ private fun PostPlayRecommendationButton(
                 Text(
                     text = currentLabel,
                     style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

@@ -66,6 +66,7 @@ import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.text.style.TextOverflow
 import kotlin.math.abs
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.ui.components.NuvioPlayerCard
@@ -493,7 +494,8 @@ private fun DiscTitleItem(
                     text = details.joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 2
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
