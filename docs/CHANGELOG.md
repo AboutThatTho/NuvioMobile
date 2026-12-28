@@ -66,6 +66,16 @@ Everything since 1.3.0-beta.3.
 - Live TV guide: at midnight the highlight stays where it is. It jumped back to the channel that was playing.
 - nuTube Shorts: the three dots open a menu again (save to a playlist, dislike, open or block the channel, share on a phone). It opened off the screen.
 - nuTube Shorts on an upright phone: the video fades into the black under it, the buttons are in one row there, and Download is in the three dots menu.
+- Phone and tablet: tabs and small buttons on Calendar, Sports, Downloads, Live TV, Discover and the phone remote take your tap on a bigger area.
+- Home on a TV: Continue Watching opens on its first card. It sometimes opened on the last one while it was still loading.
+- Home on a phone: posters no longer run through the clock and battery as you scroll.
+- Live TV: a channel's options menu shows times the way you set them (3:00 AM, not 03:00), and so do Multiview, Sports and recordings.
+- Live TV on a phone: Timeline shows each channel's LIVE or HD mark in full.
+- Settings on a TV: the arrows that show there is more no longer lie on the text, and every long page has them.
+- Settings: every title is in Title Case, and Account & Profiles sits in a card like the other pages.
+- Phone: More is lit while Settings is open.
+- Music on a phone: the search box and the tabs are easy to read over a bright picture.
+- Headings, tabs and cards line up on Sports, Calendar, Search, a show's episodes and the list of sources.
 
 ## 1.3.0-beta.3
 
