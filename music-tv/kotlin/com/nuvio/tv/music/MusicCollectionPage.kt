@@ -46,7 +46,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -127,13 +126,12 @@ private fun washOf(tint: Color): Float = if (tint.luminance() > 0.5f) 0.18f else
 @Composable
 internal fun MusicPageBackdrop(art: MusicPageArt) {
     val there by animateFloatAsState(if (art.photo != null || art.tint != null) 1f else 0f, tween(220))
-    val page = MusicPalette.background
     val fading = Modifier.graphicsLayer { alpha = there * art.shown }
     if (art.photo != null) MusicPhotoBackdrop(art.photo, fading, whole = !rememberIsMobileView(), person = true)
     else Crossfade(art.tint, Modifier.fillMaxWidth().height(WASH_HEIGHT).behindStatusBar().then(fading), animationSpec = tween(300)) { tint ->
         Box(
             Modifier.fillMaxSize().background(
-                Brush.verticalGradient(listOf(tint?.let { lerp(page, it, washOf(it)) } ?: page, page))
+                Brush.verticalGradient((tint ?: Color.Transparent).let { listOf(it.copy(alpha = if (tint == null) 0f else washOf(it)), it.copy(alpha = 0f)) }) // Over the page, whose own shading goes on under it
             )
         )
     }

@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -24,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.ui.components.fadeIntoPage
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /* Discover's pages (`ui/screens/discover`) on a phone: narrower edges, text across the whole width, and pages that scroll. */
@@ -44,6 +47,9 @@ internal fun discoverWidth(tv: Float): Float = if (rememberIsMobileView()) 1f el
 @Composable
 internal fun Modifier.mobilePageScroll(): Modifier = if (rememberIsCompact()) verticalScroll(rememberScrollState()) else this
 
+/** The picture and its shade are gone at the bottom, or they would end in a line on a page with a gradient. */
+private val INTO_PAGE = Brush.verticalGradient(.75f to Color.Transparent, 1f to Color.Black)
+
 /**
  * The picture at the top of an upright phone's page: up behind the clock, over [share] of the height, framed on its
  * subject and fading into the plain page, where the words are.
@@ -55,7 +61,7 @@ internal fun BoxScope.MobileDiscoverBackdrop(url: String?, share: Float) {
     val focus = rememberBackdropFocusState(url)
     val model = remember(context, url) { url?.let { ImageRequest.Builder(context).data(it).crossfade(true).build() } }
     Box(Modifier.matchParentSize().behindStatusBar()) {
-        Box(Modifier.fillMaxWidth().fillMaxHeight(share)) {
+        Box(Modifier.fillMaxWidth().fillMaxHeight(share).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.fadeIntoPage(INTO_PAGE)) {
             AsyncImage(
                 model = model,
                 contentDescription = null,

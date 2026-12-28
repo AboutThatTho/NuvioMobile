@@ -44,6 +44,10 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -155,11 +159,17 @@ internal fun DiscoverWord(
     onFocused: () -> Unit = {},
     icon: ImageVector? = null
 ) {
+    // The open section can be past the end of the row as the page opens.
+    val inView = remember { BringIntoViewRequester() }
+    if (on) LaunchedEffect(Unit) {
+        withFrameNanos { }
+        inView.bringIntoView()
+    }
     NuvioTab(
         text = label,
         selected = on,
         onClick = onClick,
-        modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
+        modifier = modifier.bringIntoViewRequester(inView).onFocusChanged { if (it.isFocused) onFocused() },
         leading = icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) } }
     )
 }

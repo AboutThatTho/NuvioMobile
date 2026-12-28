@@ -45,8 +45,8 @@ import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.core.tracking.TrackingRatings
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
@@ -172,19 +172,19 @@ internal fun RatingPanel(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             if (current != null || thumb?.rating != null) {
-                SettingsDialogActionButton(
+                NuvioActionButton(
                     text = stringResource(R.string.rating_remove),
                     onClick = { submit(null) },
                     enabled = !saving,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f), textModifier = Modifier.fillMaxWidth(), maxLines = 2
                 )
             }
-            SettingsDialogActionButton(
+            NuvioActionButton(
                 text = stringResource(R.string.action_save),
                 onClick = { submit(value) },
-                primary = true,
+                selected = true,
                 enabled = canSave,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f), textModifier = Modifier.fillMaxWidth(), maxLines = 2
             )
         }
     }

@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
+- Discover, Liked Songs and albums: the picture or colour at the top fades into the page without a visible line.
+- Rating a title: the Save button looks like a button.
 - Sports: a school you follow in two sports has the league in each row's name, such as "Kentucky (NCAAF)".
 - Phone: messages at the bottom, such as "Guide couldn't update", sit above the TV bar and the page buttons instead of behind them.
 - Music: the cards on Home start right under their row's name.

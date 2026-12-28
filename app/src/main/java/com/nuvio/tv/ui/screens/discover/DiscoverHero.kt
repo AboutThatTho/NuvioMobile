@@ -74,6 +74,8 @@ import kotlinx.coroutines.launch
 private const val BULLET = " • "
 internal val LOGO_TALL = 80.dp
 internal val LOGO_SMALL = 56.dp
+/** On a phone held sideways, where the buttons' names would otherwise touch the tabs under them. */
+private val LOGO_LOW = 44.dp
 
 /** The title the page is about: its logo, the facts, why it was picked, and what can be done with it. */
 @Composable
@@ -98,7 +100,7 @@ internal fun DiscoverHeroBlock(
     DiscoverHeroFit(NuvioTheme.spacing.sm) {
         val art = pick.backdrop ?: pick.poster
         kind?.let { DiscoverArtLabel(it, art, Modifier.layoutId(HERO_KIND).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))) }
-        DiscoverHeroLogo(logo, pick.name, if (compact) LOGO_SMALL else LOGO_TALL)
+        DiscoverHeroLogo(logo, pick.name, if (com.nuvio.tv.mobile.rememberSidewaysPhone()) LOGO_LOW else if (compact) LOGO_SMALL else LOGO_TALL)
         Text(discoverMetaLine(shown), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
         val reasonPlace = Modifier.layoutId(HERO_REASON).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
         val said = shown.reason?.takeIf { it.isNotBlank() }

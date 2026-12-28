@@ -1051,7 +1051,7 @@ internal fun MusicTopNavigation(
     settings?.invoke(MenuBar(barAt) { bar(true, Modifier) })
     MusicNuvioSize {
         Column {
-            if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
+            if (upright) Column(Modifier.padding(horizontal = musicEdge() - NUVIO_TAB_LIFT_ROOM)) {
                 // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.
                 Row(
                     Modifier.fillMaxWidth().padding(end = NUVIO_TAB_LIFT_ROOM),

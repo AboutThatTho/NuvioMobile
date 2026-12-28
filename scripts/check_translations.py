@@ -63,7 +63,7 @@ def left_behind(before, now, ok=()):
     result = []
     for name, english in now["values"].items():
         old = before.get("values", {}).get(name)
-        if english is None or name in ok or english == old:
+        if english is None or name in ok or old is not None and english.lower() == old.lower():  # Capitals alone change nothing
             continue
         behind = []
         for language in languages:
@@ -71,7 +71,7 @@ def left_behind(before, now, ok=()):
             if text is None:
                 if name not in now.get(PARENT.get(language), {}):
                     behind.append(language)
-            elif old is not None and old.lower() != english.lower() and text == before.get(language, {}).get(name):  # Capitals alone change nothing
+            elif old is not None and text == before.get(language, {}).get(name):
                 behind.append(language)
         if behind:
             result.append((name, "new" if old is None else "reworded", behind))
