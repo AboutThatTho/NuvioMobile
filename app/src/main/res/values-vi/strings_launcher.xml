@@ -542,7 +542,8 @@
 <string name="setup_help_remote">Chỉ cần dùng điều khiển</string>
 <string name="setup_check_tv">Kiểm tra cài đặt TV</string>
     <string name="ambient_mode_source">Nguồn ảnh</string>
-    <string name="ambient_mode_source_subtitle">Ảnh từ danh mục của bạn, hoặc ảnh của bạn trên thiết bị này.</string>
+    <string name="ambient_mode_source_subtitle">Hình ảnh phim và chương trình truyền hình hoặc ảnh riêng trên thiết bị này.</string>
+    <string name="ambient_mode_source_artwork">Hình ảnh phim và chương trình truyền hình</string>
     <string name="ambient_mode_source_photos">Ảnh của bạn</string>
     <string name="ambient_mode_album">Album ảnh</string>
     <string name="ambient_mode_album_subtitle">Thư mục ảnh cần hiển thị, trên thiết bị này hoặc ổ USB.</string>

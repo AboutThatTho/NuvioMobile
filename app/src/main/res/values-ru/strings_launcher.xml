@@ -551,7 +551,8 @@
 <string name="setup_help_remote">Достаточно пульта</string>
 <string name="setup_check_tv">Проверить настройки телевизора</string>
     <string name="ambient_mode_source">Источник изображений</string>
-    <string name="ambient_mode_source_subtitle">Обложки из ваших каталогов или ваши фото на этом устройстве.</string>
+    <string name="ambient_mode_source_subtitle">Изображения фильмов и сериалов или ваши фотографии на этом устройстве.</string>
+    <string name="ambient_mode_source_artwork">Изображения фильмов и сериалов</string>
     <string name="ambient_mode_source_photos">Ваши фото</string>
     <string name="ambient_mode_album">Фотоальбом</string>
     <string name="ambient_mode_album_subtitle">Из какой папки показывать фото: на этом устройстве или на USB-диске.</string>

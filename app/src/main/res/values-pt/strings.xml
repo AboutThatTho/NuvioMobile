@@ -307,6 +307,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Escolha até 3 catálogos"</string>
     <string name="ambient_mode_catalogs_default">"Igual ao destaque principal"</string>
     <string name="ambient_mode_catalogs_count">"%1$d de %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Permitir a suspensão da TV</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Deixa a TV utilizar os temporizadores normais da proteção de ecrã e do modo de espera</string>
+    <string name="ambient_slide_duration">Duração de cada imagem</string>
+    <string name="ambient_slide_duration_subtitle">Tempo de apresentação de cada imagem de fundo antes de desaparecer gradualmente</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Origem das imagens</string>
+    <string name="ambient_artwork_from_subtitle">De onde vêm as imagens de filmes e séries. Pode escolher mais do que uma.</string>
+    <string name="ambient_include_catalogs">Imagens dos catálogos</string>
+    <string name="ambient_continue_watching">Imagens de Continuar a ver</string>
+    <string name="ambient_watchlist">Imagens da lista de interesses</string>
+    <string name="ambient_tmdb_movies">Filmes em destaque no TMDB</string>
+    <string name="ambient_tmdb_tv">Séries em destaque no TMDB</string>
     <string name="appearance_app_icon_and_banner">"Ícone e faixa da aplicação"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Alterar ícone e faixa da aplicação"</string>
     <string name="appearance_app_icon_picker_title">"Escolher ícone e faixa da aplicação"</string>
@@ -2611,7 +2623,7 @@
     <string name="appearance_startup_splash_subtitle">"Mostrar logótipo e indicador de carregamento depois de selecionar um perfil"</string>
     <string name="appearance_settings_style_subtitle">"Escolha como são apresentados os ecrãs de definições"</string>
     <string name="appearance_launcher_artwork_subtitle">"Escolha como o Nuvio aparece no ecrã principal da TV"</string>
-    <string name="ambient_mode_subtitle">Mostrar artes dos seus catálogos ou suas próprias fotos enquanto a TV está ociosa</string>
+    <string name="ambient_mode_subtitle">Mostra imagens de filmes e séries ou as tuas fotografias enquanto a TV está inativa</string>
     <string name="ambient_mode_enabled_subtitle">"Preencher o ecrã com imagens de fundo após um período sem usar o comando"</string>
     <plurals name="ambient_mode_timeout_minutes">
         <item quantity="one">"%1$d minuto"</item>

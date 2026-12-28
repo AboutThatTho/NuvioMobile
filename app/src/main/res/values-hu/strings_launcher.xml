@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Elég a távirányító</string>
 <string name="setup_check_tv">TV-beállítások ellenőrzése</string>
     <string name="ambient_mode_source">Képek forrása</string>
-    <string name="ambient_mode_source_subtitle">Borítóképek a katalógusaidból vagy az eszközön lévő saját fotóid.</string>
+    <string name="ambient_mode_source_subtitle">Filmek és sorozatok képei vagy saját fényképek ezen az eszközön.</string>
+    <string name="ambient_mode_source_artwork">Filmek és sorozatok képei</string>
     <string name="ambient_mode_source_photos">Saját fotók</string>
     <string name="ambient_mode_album">Fotóalbum</string>
     <string name="ambient_mode_album_subtitle">Melyik fotómappa jelenjen meg, ezen az eszközön vagy egy USB-meghajtón.</string>

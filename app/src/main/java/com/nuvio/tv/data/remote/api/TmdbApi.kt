@@ -195,7 +195,8 @@ interface TmdbApi {
     suspend fun getTrending(
         @Path("media_type") mediaType: String,
         @Query("api_key") apiKey: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") language: String? = null
     ): Response<TmdbDiscoverResponse>
 
     /** TMDB's popular or top rated movies or shows ([list] "popular" or "top_rated"). */
@@ -883,7 +884,8 @@ data class TmdbDiscoverResult(
     @Json(name = "popularity") val popularity: Double? = null,
     @Json(name = "genre_ids") val genreIds: List<Int>? = null,
     @Json(name = "origin_country") val originCountry: List<String>? = null,
-    @Json(name = "original_language") val originalLanguage: String? = null
+    @Json(name = "original_language") val originalLanguage: String? = null,
+    @Json(name = "adult") val adult: Boolean? = null
 )
 
 @JsonClass(generateAdapter = true)

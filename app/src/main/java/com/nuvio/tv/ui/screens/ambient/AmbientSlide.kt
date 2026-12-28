@@ -21,4 +21,10 @@ data class AmbientSlide(
     val isPhoto: Boolean = false,
     /** A second upright photo, shown to the right of the first so the two fill the screen. */
     val secondPhotoUrl: String? = null
-)
+) {
+    val metadataLine: String
+        get() = listOfNotNull(
+            year?.takeIf { it.isNotBlank() },
+            genres.joinToString("  •  ").takeIf { it.isNotBlank() }
+        ).joinToString("  |  ")
+}

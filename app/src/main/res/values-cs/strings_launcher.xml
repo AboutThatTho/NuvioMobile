@@ -551,7 +551,8 @@
 <string name="setup_help_remote">Stačí použít ovladač</string>
 <string name="setup_check_tv">Zkontrolovat nastavení TV</string>
     <string name="ambient_mode_source">Obrázky z</string>
-    <string name="ambient_mode_source_subtitle">Grafika z vašich katalogů nebo vaše vlastní fotky v tomto zařízení.</string>
+    <string name="ambient_mode_source_subtitle">Obrázky filmů a seriálů nebo vlastní fotografie v tomto zařízení.</string>
+    <string name="ambient_mode_source_artwork">Obrázky filmů a seriálů</string>
     <string name="ambient_mode_source_photos">Vaše fotky</string>
     <string name="ambient_mode_album">Fotoalbum</string>
     <string name="ambient_mode_album_subtitle">Která složka s fotkami se zobrazí, v tomto zařízení nebo na USB disku.</string>

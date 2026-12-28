@@ -1150,7 +1150,7 @@
     <string name="appearance_launcher_artwork">"Startskjermgrafikk"</string>
     <string name="appearance_launcher_artwork_subtitle">"Velg hvordan Nuvio vises på TV-ens startskjerm"</string>
     <string name="ambient_mode_title">"Omgivelsesmodus"</string>
-    <string name="ambient_mode_subtitle">Vis grafikk fra katalogene dine eller egne bilder mens TV-en står ubrukt</string>
+    <string name="ambient_mode_subtitle">Vis bilder fra filmer og serier eller dine egne bilder når TV-en er inaktiv</string>
     <string name="ambient_mode_enabled_subtitle">"Fyll skjermen med bakgrunnsbilder etter en stund uten bruk av fjernkontrollen"</string>
     <string name="ambient_mode_timeout">"Start etter"</string>
     <string name="ambient_mode_timeout_subtitle">"Hvor lenge det skal gå før omgivelsesmodus starter"</string>
@@ -1164,6 +1164,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Velg opptil 3 kataloger"</string>
     <string name="ambient_mode_catalogs_default">"Samme som hovedbanneret"</string>
     <string name="ambient_mode_catalogs_count">"%1$d av %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Tillat at TV-en går i hvilemodus</string>
+    <string name="ambient_allow_tv_sleep_subtitle">La TV-en bruke de vanlige tidsinnstillingene for skjermsparer og standby</string>
+    <string name="ambient_slide_duration">Varighet per bakgrunn</string>
+    <string name="ambient_slide_duration_subtitle">Hvor lenge hver bakgrunn vises før den tones ut</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Kilder til bilder</string>
+    <string name="ambient_artwork_from_subtitle">Hvor bildene fra filmer og serier kommer fra. Du kan velge flere.</string>
+    <string name="ambient_include_catalogs">Katalogbilder</string>
+    <string name="ambient_continue_watching">Bilder fra Fortsett å se</string>
+    <string name="ambient_watchlist">Bilder fra Se senere</string>
+    <string name="ambient_tmdb_movies">Populære filmer på TMDB</string>
+    <string name="ambient_tmdb_tv">Populære serier på TMDB</string>
     <string name="appearance_app_icon_and_banner">"Appikon og banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Endre appikon og banner"</string>
     <string name="appearance_app_icon_picker_title">"Velg appikon og banner"</string>

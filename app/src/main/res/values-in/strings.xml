@@ -2181,7 +2181,7 @@
     <string name="appearance_launcher_artwork">Gambar Peluncur</string>
     <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
-    <string name="ambient_mode_subtitle">Tampilkan artwork dari katalog Anda atau foto sendiri saat TV tidak digunakan</string>
+    <string name="ambient_mode_subtitle">Tampilkan gambar film dan acara TV atau foto Anda sendiri saat TV tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
     <string name="ambient_mode_timeout">Mulai Setelah</string>
     <string name="ambient_mode_timeout_subtitle">Berapa lama menunggu sebelum Mode Ambien dimulai</string>
@@ -2190,6 +2190,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Pilih hingga 3 katalog</string>
     <string name="ambient_mode_catalogs_default">Sama seperti hero</string>
     <string name="ambient_mode_catalogs_count">%1$d dari %2$d</string>
+    <string name="ambient_allow_tv_sleep">Izinkan TV Masuk Mode Tidur</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Gunakan penghitung waktu screensaver dan siaga TV seperti biasa</string>
+    <string name="ambient_slide_duration">Durasi Setiap Latar Belakang</string>
+    <string name="ambient_slide_duration_subtitle">Lama setiap latar belakang tampil sebelum memudar</string>
+    <string name="ambient_slide_seconds">"%1$d dtk"</string>
+    <string name="ambient_artwork_from">Gambar Diambil dari</string>
+    <string name="ambient_artwork_from_subtitle">Asal gambar film dan acara TV. Anda dapat memilih lebih dari satu.</string>
+    <string name="ambient_include_catalogs">Gambar Katalog</string>
+    <string name="ambient_continue_watching">Gambar Lanjutkan Menonton</string>
+    <string name="ambient_watchlist">Gambar Daftar Tonton</string>
+    <string name="ambient_tmdb_movies">Film Populer TMDB</string>
+    <string name="ambient_tmdb_tv">Acara TV Populer TMDB</string>
     <string name="appearance_app_icon_and_banner">Ikon &amp; Banner Aplikasi</string>
     <string name="appearance_app_icon_and_banner_subtitle">Ubah ikon dan banner aplikasi</string>
     <string name="appearance_app_icon_picker_title">Pilih Ikon &amp; Banner Aplikasi</string>

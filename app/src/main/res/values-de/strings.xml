@@ -2119,7 +2119,7 @@
     <string name="appearance_launcher_artwork">"Launcher-Grafik"</string>
     <string name="appearance_launcher_artwork_subtitle">"Wähle, wie Nuvio auf dem TV-Startbildschirm erscheint"</string>
     <string name="ambient_mode_title">"Ambient-Modus"</string>
-    <string name="ambient_mode_subtitle">Zeigt Bilder aus deinen Katalogen oder deine eigenen Fotos, wenn der Fernseher ruht</string>
+    <string name="ambient_mode_subtitle">Zeigt Film- und Serienbilder oder eigene Fotos, wenn der Fernseher inaktiv ist</string>
     <string name="ambient_mode_enabled_subtitle">"Füllt den Bildschirm mit Hintergründen, wenn eine Zeit lang keine Taste gedrückt wird"</string>
     <string name="ambient_mode_timeout">"Start nach"</string>
     <string name="ambient_mode_timeout_subtitle">"Wartezeit, bis der Ambient-Modus startet"</string>
@@ -2132,6 +2132,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Wähle bis zu 3 Kataloge"</string>
     <string name="ambient_mode_catalogs_default">"Wie Hero"</string>
     <string name="ambient_mode_catalogs_count">"%1$d von %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Ruhemodus des TVs zulassen</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Die normalen Bildschirmschoner- und Standby-Timer des TVs verwenden</string>
+    <string name="ambient_slide_duration">Anzeigedauer pro Hintergrundbild</string>
+    <string name="ambient_slide_duration_subtitle">Wie lange jedes Hintergrundbild vor dem Ausblenden angezeigt wird</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Bilder aus</string>
+    <string name="ambient_artwork_from_subtitle">Woher die Film- und Serienbilder kommen. Du kannst mehrere auswählen.</string>
+    <string name="ambient_include_catalogs">Katalogbilder</string>
+    <string name="ambient_continue_watching">Bilder aus Weiter ansehen</string>
+    <string name="ambient_watchlist">Watchlist-Bilder</string>
+    <string name="ambient_tmdb_movies">Beliebte Filme auf TMDB</string>
+    <string name="ambient_tmdb_tv">Beliebte Serien auf TMDB</string>
     <string name="appearance_app_icon_and_banner">"App-Symbol &amp; Banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"App-Symbol und Banner ändern"</string>
     <string name="appearance_app_icon_picker_title">"Symbol &amp; Banner wählen"</string>

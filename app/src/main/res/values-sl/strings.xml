@@ -2006,7 +2006,7 @@
     <string name="appearance_launcher_artwork">"Grafika zaganjalnika"</string>
     <string name="appearance_launcher_artwork_subtitle">"Izberite, kako je Nuvio prikazan na začetnem zaslonu televizorja"</string>
     <string name="ambient_mode_title">"Ambientni način"</string>
-    <string name="ambient_mode_subtitle">Med mirovanjem televizorja prikazuje grafike iz vaših katalogov ali vaše fotografije</string>
+    <string name="ambient_mode_subtitle">Prikazuje slike filmov in serij ali lastne fotografije, ko je televizor nedejaven</string>
     <string name="ambient_mode_enabled_subtitle">"Po obdobju brez vnosa z daljinca zapolni zaslon z ozadji"</string>
     <string name="ambient_mode_timeout">"Začni po"</string>
     <string name="ambient_mode_timeout_subtitle">"Koliko časa počakati pred zagonom ambientnega načina"</string>
@@ -2021,6 +2021,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Izberite do 3 kataloge"</string>
     <string name="ambient_mode_catalogs_default">"Enako kot glavna vsebina"</string>
     <string name="ambient_mode_catalogs_count">"%1$d od %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Dovoli stanje pripravljenosti televizorja</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Televizor naj uporablja običajne časovnike ohranjevalnika zaslona in stanja pripravljenosti</string>
+    <string name="ambient_slide_duration">Trajanje posameznega ozadja</string>
+    <string name="ambient_slide_duration_subtitle">Kako dolgo je prikazano posamezno ozadje, preden postopoma izgine</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Viri slik filmov in serij</string>
+    <string name="ambient_artwork_from_subtitle">Od kod prihajajo slike filmov in serij. Izberete lahko več virov.</string>
+    <string name="ambient_include_catalogs">Slike iz katalogov</string>
+    <string name="ambient_continue_watching">Slike iz Nadaljuj z gledanjem</string>
+    <string name="ambient_watchlist">Slike s seznama za ogled</string>
+    <string name="ambient_tmdb_movies">Priljubljeni filmi na TMDB</string>
+    <string name="ambient_tmdb_tv">Priljubljene serije na TMDB</string>
     <string name="appearance_app_icon_and_banner">"Ikona in pasica aplikacije"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Spremenite ikono in pasico aplikacije"</string>
     <string name="appearance_app_icon_picker_title">"Izberite ikono in pasico"</string>

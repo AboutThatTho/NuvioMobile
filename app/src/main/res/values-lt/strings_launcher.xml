@@ -551,7 +551,8 @@
 <string name="setup_help_remote">Tiesiog naudokite pultelį</string>
 <string name="setup_check_tv">Tikrinti televizoriaus nustatymus</string>
     <string name="ambient_mode_source">Nuotraukų šaltinis</string>
-    <string name="ambient_mode_source_subtitle">Jūsų katalogų iliustracijos arba jūsų nuotraukos šiame įrenginyje.</string>
+    <string name="ambient_mode_source_subtitle">Filmų ir serialų vaizdai arba jūsų nuotraukos šiame įrenginyje.</string>
+    <string name="ambient_mode_source_artwork">Filmų ir serialų vaizdai</string>
     <string name="ambient_mode_source_photos">Jūsų nuotraukos</string>
     <string name="ambient_mode_album">Nuotraukų albumas</string>
     <string name="ambient_mode_album_subtitle">Kurį nuotraukų aplanką rodyti – šiame įrenginyje arba USB atmintinėje.</string>

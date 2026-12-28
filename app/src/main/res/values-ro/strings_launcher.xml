@@ -548,7 +548,8 @@
 <string name="setup_help_remote">Folosește doar telecomanda</string>
 <string name="setup_check_tv">Verifică setările televizorului</string>
     <string name="ambient_mode_source">Sursa imaginilor</string>
-    <string name="ambient_mode_source_subtitle">Imagini din cataloagele tale sau fotografiile proprii de pe acest dispozitiv.</string>
+    <string name="ambient_mode_source_subtitle">Imagini din filme și seriale sau fotografiile tale de pe acest dispozitiv.</string>
+    <string name="ambient_mode_source_artwork">Imagini din filme și seriale</string>
     <string name="ambient_mode_source_photos">Fotografiile tale</string>
     <string name="ambient_mode_album">Album foto</string>
     <string name="ambient_mode_album_subtitle">Din ce dosar să se afișeze fotografii, de pe acest dispozitiv sau de pe o unitate USB.</string>

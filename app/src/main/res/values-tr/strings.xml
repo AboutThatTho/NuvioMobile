@@ -364,7 +364,7 @@
     <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
     <string name="appearance_launcher_artwork_subtitle">Nuvio\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
-    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görselleri veya kendi fotoğraflarınızı gösterin</string>
+    <string name="ambient_mode_subtitle">TV boşta kaldığında film ve dizi görsellerini veya kendi fotoğraflarınızı gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
     <string name="ambient_mode_timeout">Şu Süreden Sonra Başlat</string>
     <string name="ambient_mode_timeout_subtitle">Ortam Modu başlamadan önce ne kadar bekleneceği</string>
@@ -377,6 +377,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">En fazla 3 katalog seçin</string>
     <string name="ambient_mode_catalogs_default">Hero ile aynı</string>
     <string name="ambient_mode_catalogs_count">%1$d / %2$d</string>
+    <string name="ambient_allow_tv_sleep">TV\'nin Uyku Moduna Geçmesine İzin Ver</string>
+    <string name="ambient_allow_tv_sleep_subtitle">TV\'nin normal ekran koruyucu ve bekleme zamanlayıcılarını kullanın</string>
+    <string name="ambient_slide_duration">Her Arka Planın Gösterim Süresi</string>
+    <string name="ambient_slide_duration_subtitle">Her arka planın solmadan önce ekranda kalacağı süre</string>
+    <string name="ambient_slide_seconds">"%1$d sn"</string>
+    <string name="ambient_artwork_from">Görsellerin Kaynakları</string>
+    <string name="ambient_artwork_from_subtitle">Film ve dizi görsellerinin nereden geldiği. Birden fazla seçebilirsiniz.</string>
+    <string name="ambient_include_catalogs">Katalog Görselleri</string>
+    <string name="ambient_continue_watching">İzlemeye Devam Et Görselleri</string>
+    <string name="ambient_watchlist">İzleme Listesi Görselleri</string>
+    <string name="ambient_tmdb_movies">TMDB Trend Filmleri</string>
+    <string name="ambient_tmdb_tv">TMDB Trend Dizileri</string>
     <string name="appearance_app_icon_and_banner">Uygulama Simgesi ve Afiş</string>
     <string name="appearance_app_icon_and_banner_subtitle">Uygulama simgesini ve afişi değiştirin</string>
     <string name="appearance_app_icon_picker_title">Uygulama Simgesi ve Afiş Seçin</string>

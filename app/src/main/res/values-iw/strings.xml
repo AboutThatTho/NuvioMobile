@@ -380,7 +380,7 @@
     <string name="appearance_launcher_artwork">עיצוב מסך הבית</string>
     <string name="appearance_launcher_artwork_subtitle">בחירת האופן שבו Nuvio מופיע במסך הבית של הטלוויזיה</string>
     <string name="ambient_mode_title">מצב אווירה</string>
-    <string name="ambient_mode_subtitle">הצגת תמונות מהקטלוגים או תמונות משלכם כשהטלוויזיה במנוחה</string>
+    <string name="ambient_mode_subtitle">הצגת תמונות מסרטים וסדרות או תמונות אישיות כשהטלוויזיה אינה בשימוש</string>
     <string name="ambient_mode_enabled_subtitle">מילוי המסך בתמונות רקע לאחר פרק זמן שלא היה קלט מהשלט</string>
     <string name="ambient_mode_timeout">התחלה לאחר</string>
     <string name="ambient_mode_timeout_subtitle">כמה זמן להמתין לפני שמצב אווירה מתחיל</string>
@@ -394,6 +394,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">ניתן לבחור עד 3 קטלוגים</string>
     <string name="ambient_mode_catalogs_default">כמו בתמונה הראשית</string>
     <string name="ambient_mode_catalogs_count">%1$d מתוך %2$d</string>
+    <string name="ambient_allow_tv_sleep">אפשר לטלוויזיה לעבור למצב שינה</string>
+    <string name="ambient_allow_tv_sleep_subtitle">שימוש בטיימרים הרגילים של שומר המסך ומצב ההמתנה של הטלוויזיה</string>
+    <string name="ambient_slide_duration">משך הצגת כל רקע</string>
+    <string name="ambient_slide_duration_subtitle">משך הזמן שבו כל רקע מוצג לפני שהוא מתעמעם</string>
+    <string name="ambient_slide_seconds">"%1$d שנ׳"</string>
+    <string name="ambient_artwork_from">תמונות מתוך</string>
+    <string name="ambient_artwork_from_subtitle">מאיפה מגיעות תמונות הסרטים והסדרות. אפשר לבחור יותר ממקור אחד.</string>
+    <string name="ambient_include_catalogs">תמונות קטלוגים</string>
+    <string name="ambient_continue_watching">תמונות מהמשך בצפייה</string>
+    <string name="ambient_watchlist">תמונות רשימת צפייה</string>
+    <string name="ambient_tmdb_movies">סרטים פופולריים ב-TMDB</string>
+    <string name="ambient_tmdb_tv">סדרות פופולריות ב-TMDB</string>
     <string name="appearance_app_icon_and_banner">סמל אפליקציה ובאנר</string>
     <string name="appearance_app_icon_and_banner_subtitle">שינוי סמל האפליקציה והבאנר</string>
     <string name="appearance_app_icon_picker_title">בחירת סמל אפליקציה ובאנר</string>

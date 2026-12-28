@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Launcher-illustratie</string>
     <string name="appearance_launcher_artwork_subtitle">Kies hoe Nuvio op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
-    <string name="ambient_mode_subtitle">Toon artwork uit je catalogi of je eigen foto\'s terwijl de tv niets doet</string>
+    <string name="ambient_mode_subtitle">Toont film- en seriebeelden of je eigen foto’s terwijl de tv inactief is</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
     <string name="ambient_mode_timeout">Starten na</string>
     <string name="ambient_mode_timeout_subtitle">Hoe lang er gewacht wordt voordat de Ambient-modus start</string>
@@ -380,6 +380,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Kies maximaal 3 catalogi</string>
     <string name="ambient_mode_catalogs_default">Gelijk aan hero</string>
     <string name="ambient_mode_catalogs_count">%1$d van %2$d</string>
+    <string name="ambient_allow_tv_sleep">Tv in slaapstand toestaan</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Laat de tv de normale schermbeveiligings- en stand-bytimers gebruiken</string>
+    <string name="ambient_slide_duration">Duur per achtergrond</string>
+    <string name="ambient_slide_duration_subtitle">Hoelang elke achtergrond zichtbaar blijft voordat deze vervaagt</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Beelden van</string>
+    <string name="ambient_artwork_from_subtitle">Waar de film- en seriebeelden vandaan komen. Je kunt er meer dan één kiezen.</string>
+    <string name="ambient_include_catalogs">Catalogusbeelden</string>
+    <string name="ambient_continue_watching">Beelden van Verder kijken</string>
+    <string name="ambient_watchlist">Kijklijstbeelden</string>
+    <string name="ambient_tmdb_movies">Populaire films op TMDB</string>
+    <string name="ambient_tmdb_tv">Populaire series op TMDB</string>
     <string name="appearance_app_icon_and_banner">App-icoon &amp; banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">App-icoon en banner wijzigen</string>
     <string name="appearance_app_icon_picker_title">Kies app-icoon &amp; banner</string>

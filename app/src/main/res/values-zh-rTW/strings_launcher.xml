@@ -542,7 +542,8 @@
 <string name="setup_help_remote">只用遙控器即可</string>
 <string name="setup_check_tv">檢查電視設定</string>
     <string name="ambient_mode_source">圖片來源</string>
-    <string name="ambient_mode_source_subtitle">目錄中的精美圖片，或此裝置上您自己的相片。</string>
+    <string name="ambient_mode_source_subtitle">電影和電視節目的圖片，或此裝置中的個人相片。</string>
+    <string name="ambient_mode_source_artwork">電影和電視節目圖片</string>
     <string name="ambient_mode_source_photos">您的相片</string>
     <string name="ambient_mode_album">相簿</string>
     <string name="ambient_mode_album_subtitle">要顯示哪個相片資料夾（此裝置或 USB 磁碟上）。</string>

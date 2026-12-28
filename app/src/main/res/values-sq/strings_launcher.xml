@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Përdor vetëm telekomandën</string>
 <string name="setup_check_tv">Kontrollo cilësimet e TV-së</string>
     <string name="ambient_mode_source">Burimi i figurave</string>
-    <string name="ambient_mode_source_subtitle">Figura nga katalogët, ose fotot e tua në këtë pajisje.</string>
+    <string name="ambient_mode_source_subtitle">Pamje filmash dhe serialesh ose fotot e tua në këtë pajisje.</string>
+    <string name="ambient_mode_source_artwork">Pamje filmash dhe serialesh</string>
     <string name="ambient_mode_source_photos">Fotot e tua</string>
     <string name="ambient_mode_album">Albumi i fotove</string>
     <string name="ambient_mode_album_subtitle">Cila dosje me foto të shfaqet, në këtë pajisje ose në një disk USB.</string>

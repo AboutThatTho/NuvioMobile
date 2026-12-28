@@ -379,7 +379,7 @@
     <string name="appearance_launcher_artwork">Arte do App</string>
     <string name="appearance_launcher_artwork_subtitle">Escolha como o Nuvio aparece na tela inicial da sua TV</string>
     <string name="ambient_mode_title">Modo Ambiente</string>
-    <string name="ambient_mode_subtitle">Mostrar artes dos seus catálogos ou suas próprias fotos enquanto a TV está ociosa</string>
+    <string name="ambient_mode_subtitle">Mostra imagens de filmes e séries ou suas próprias fotos enquanto a TV está inativa</string>
     <string name="ambient_mode_enabled_subtitle">Preencha a tela com planos de fundo após um período sem usar o controle remoto</string>
     <string name="ambient_mode_timeout">Iniciar após</string>
     <string name="ambient_mode_timeout_subtitle">Quanto tempo esperar antes de iniciar o Modo Ambiente</string>
@@ -392,6 +392,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Escolha até 3 catálogos</string>
     <string name="ambient_mode_catalogs_default">Igual ao destaque</string>
     <string name="ambient_mode_catalogs_count">%1$d de %2$d</string>
+    <string name="ambient_allow_tv_sleep">Permitir a suspensão da TV</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Deixe a TV usar os temporizadores normais de proteção de tela e modo de espera</string>
+    <string name="ambient_slide_duration">Duração de cada imagem</string>
+    <string name="ambient_slide_duration_subtitle">Tempo de exibição de cada imagem de fundo antes da transição</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Origem das imagens</string>
+    <string name="ambient_artwork_from_subtitle">De onde vêm as imagens de filmes e séries. Você pode escolher mais de uma.</string>
+    <string name="ambient_include_catalogs">Imagens dos catálogos</string>
+    <string name="ambient_continue_watching">Imagens de Continuar assistindo</string>
+    <string name="ambient_watchlist">Imagens da Minha Lista</string>
+    <string name="ambient_tmdb_movies">Filmes em alta no TMDB</string>
+    <string name="ambient_tmdb_tv">Séries em alta no TMDB</string>
     <string name="appearance_app_icon_and_banner">Ícone e Banner do App</string>
     <string name="appearance_app_icon_and_banner_subtitle">Troque o ícone e o banner do app</string>
     <string name="appearance_app_icon_picker_title">Escolher Ícone e Banner</string>

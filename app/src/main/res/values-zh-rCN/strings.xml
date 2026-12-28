@@ -2914,7 +2914,7 @@
     <string name="detail_rewatch_not_recorded">"Simkl 未记录本次重看。"</string>
     <string name="detail_more_like_this_powered_by_simkl">"由 Simkl 提供支持"</string>
     <string name="ambient_mode_title">"氛围模式"</string>
-    <string name="ambient_mode_subtitle">电视闲置时展示目录中的精美图片或您自己的照片</string>
+    <string name="ambient_mode_subtitle">电视闲置时显示电影、电视剧图片或个人照片</string>
     <string name="ambient_mode_enabled_subtitle">"一段时间无遥控器操作后，用背景图铺满屏幕"</string>
     <string name="ambient_mode_timeout">"启动时间"</string>
     <string name="ambient_mode_timeout_subtitle">"闲置多久后进入氛围模式"</string>
@@ -2926,6 +2926,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"最多选择 3 个目录"</string>
     <string name="ambient_mode_catalogs_default">"与主推内容相同"</string>
     <string name="ambient_mode_catalogs_count">"%1$d/%2$d"</string>
+    <string name="ambient_allow_tv_sleep">允许电视休眠</string>
+    <string name="ambient_allow_tv_sleep_subtitle">使用电视正常的屏幕保护程序和待机计时器</string>
+    <string name="ambient_slide_duration">每张背景的显示时间</string>
+    <string name="ambient_slide_duration_subtitle">每张背景在淡出前停留在屏幕上的时间</string>
+    <string name="ambient_slide_seconds">"%1$d 秒"</string>
+    <string name="ambient_artwork_from">剧照来源</string>
+    <string name="ambient_artwork_from_subtitle">电影和电视剧图片的来源。可以选择多个。</string>
+    <string name="ambient_include_catalogs">目录图片</string>
+    <string name="ambient_continue_watching">继续观看图片</string>
+    <string name="ambient_watchlist">观看列表图片</string>
+    <string name="ambient_tmdb_movies">TMDB 热门电影</string>
+    <string name="ambient_tmdb_tv">TMDB 热门电视剧</string>
     <string name="appearance_app_icon_launcher_colour">"“LAUNCHER”随图标颜色"</string>
     <string name="appearance_app_icon_launcher_colour_on">"开启：启动动画中的 LAUNCHER 字样采用图标颜色"</string>
     <string name="appearance_app_icon_launcher_colour_off">"关闭：启动动画中的 LAUNCHER 字样为白色"</string>

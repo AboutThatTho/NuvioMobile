@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.AmbientModeSettings
+import com.nuvio.tv.domain.model.AmbientArtworkSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -39,18 +40,44 @@ class AmbientModeDataStore @Inject constructor(
     private val usePhotosKey = booleanPreferencesKey(USE_PHOTOS)
     private val photoAlbumKey = stringPreferencesKey(PHOTO_ALBUM)
 
-    val settings: Flow<AmbientModeSettings> = profileManager.activeProfileId.flatMapLatest { pid ->
+    private val artworkFromKey = stringPreferencesKey("ambient_artwork_from")
+    private val slideHoldSecondsKey = intPreferencesKey("ambient_slide_hold_seconds")
+    private val allowTvSleepKey = booleanPreferencesKey("ambient_allow_tv_sleep")
+
+    // Keep the profile attached to its settings so a slideshow cannot reuse another profile's cache.
+    val profileSettings: Flow<Pair<Int, AmbientModeSettings>> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
-            AmbientModeSettings(
+            pid to AmbientModeSettings(
                 enabled = prefs[enabledKey] ?: true,
                 timeoutMinutes = prefs[timeoutMinutesKey] ?: AmbientModeSettings.DEFAULT_TIMEOUT_MINUTES,
                 catalogKeys = decodeKeys(prefs[catalogKeysKey]),
                 showDuringMusic = prefs[showDuringMusicKey] ?: false,
+                artworkFrom = AmbientArtworkSource.decode(prefs[artworkFromKey]),
+                slideHoldSeconds = prefs[slideHoldSecondsKey]
+                    ?.takeIf { it in AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS }
+                    ?: AmbientModeSettings.DEFAULT_SLIDE_HOLD_SECONDS,
+                allowTvSleep = prefs[allowTvSleepKey] ?: false,
                 usePhotos = prefs[usePhotosKey] ?: false,
                 photoAlbumId = prefs[photoAlbumKey]
             )
         }
     }.distinctUntilChanged()
+
+    val settings: Flow<AmbientModeSettings> = profileSettings.map { it.second }.distinctUntilChanged()
+
+    suspend fun setArtworkFrom(sources: Iterable<AmbientArtworkSource>) {
+        store().edit { it[artworkFromKey] = AmbientArtworkSource.encode(sources) }
+    }
+
+    suspend fun setSlideHoldSeconds(seconds: Int) {
+        if (seconds in AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS) {
+            store().edit { it[slideHoldSecondsKey] = seconds }
+        }
+    }
+
+    suspend fun setAllowTvSleep(allow: Boolean) {
+        store().edit { it[allowTvSleepKey] = allow }
+    }
 
     suspend fun setEnabled(enabled: Boolean) {
         store().edit { it[enabledKey] = enabled }

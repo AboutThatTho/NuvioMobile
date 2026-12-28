@@ -381,7 +381,7 @@
     <string name="appearance_launcher_artwork">Grafika pokretača</string>
     <string name="appearance_launcher_artwork_subtitle">Izaberite kako se Nuvio prikazuje na početnom ekranu vašeg TV-a</string>
     <string name="ambient_mode_title">Ambijentalni režim</string>
-    <string name="ambient_mode_subtitle">Prikazuj slike iz tvojih kataloga ili tvoje fotografije dok TV miruje</string>
+    <string name="ambient_mode_subtitle">Prikazuje slike filmova i serija ili sopstvene fotografije dok je TV neaktivan</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni ekran pozadinskim slikama nakon perioda bez korišćenja daljinskog</string>
     <string name="ambient_mode_timeout">Pokreni nakon</string>
     <string name="ambient_mode_timeout_subtitle">Koliko čekati pre nego što se ambijentalni režim pokrene</string>
@@ -395,6 +395,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Izaberite do 3 kataloga</string>
     <string name="ambient_mode_catalogs_default">Isto kao glavna sekcija</string>
     <string name="ambient_mode_catalogs_count">%1$d od %2$d</string>
+    <string name="ambient_allow_tv_sleep">Dozvoli mirovanje TV-a</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Dozvoli TV-u da koristi uobičajene tajmere čuvara ekrana i režima mirovanja</string>
+    <string name="ambient_slide_duration">Trajanje prikaza svake pozadine</string>
+    <string name="ambient_slide_duration_subtitle">Koliko dugo se svaka pozadina prikazuje pre postepenog nestanka</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Izvor slika filmova i serija</string>
+    <string name="ambient_artwork_from_subtitle">Odakle dolaze slike filmova i serija. Možete izabrati više izvora.</string>
+    <string name="ambient_include_catalogs">Slike iz kataloga</string>
+    <string name="ambient_continue_watching">Slike iz Nastavi gledanje</string>
+    <string name="ambient_watchlist">Slike sa liste za gledanje</string>
+    <string name="ambient_tmdb_movies">Popularni filmovi na TMDB-u</string>
+    <string name="ambient_tmdb_tv">Popularne serije na TMDB-u</string>
     <string name="appearance_app_icon_and_banner">Ikonica i baner aplikacije</string>
     <string name="appearance_app_icon_and_banner_subtitle">Promenite ikonice i baner aplikacije</string>
     <string name="appearance_app_icon_picker_title">Izaberite ikonicu i baner aplikacije</string>

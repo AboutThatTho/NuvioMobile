@@ -545,7 +545,8 @@
 <string name="setup_help_remote">உங்கள் ரிமோட்டை மட்டும் பயன்படுத்தவும்</string>
 <string name="setup_check_tv">டிவி அமைப்புகளைச் சரிபார்க்கவும்</string>
     <string name="ambient_mode_source">படங்களின் மூலம்</string>
-    <string name="ambient_mode_source_subtitle">உங்கள் பட்டியல்களின் படங்கள் அல்லது இந்தச் சாதனத்தில் உள்ள உங்கள் சொந்தப் புகைப்படங்கள்.</string>
+    <string name="ambient_mode_source_subtitle">திரைப்படங்கள் மற்றும் தொலைக்காட்சி நிகழ்ச்சிகளின் படங்கள் அல்லது இந்தச் சாதனத்திலுள்ள உங்கள் படங்கள்.</string>
+    <string name="ambient_mode_source_artwork">திரைப்படம் மற்றும் தொலைக்காட்சி படங்கள்</string>
     <string name="ambient_mode_source_photos">உங்கள் புகைப்படங்கள்</string>
     <string name="ambient_mode_album">புகைப்பட ஆல்பம்</string>
     <string name="ambient_mode_album_subtitle">இந்தச் சாதனம் அல்லது USB டிரைவில் உள்ள எந்தப் புகைப்படக் கோப்புறையைக் காட்டுவது.</string>

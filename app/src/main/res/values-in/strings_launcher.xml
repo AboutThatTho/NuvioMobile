@@ -542,7 +542,8 @@
 <string name="setup_help_remote">Cukup gunakan remote</string>
 <string name="setup_check_tv">Periksa Setelan TV</string>
     <string name="ambient_mode_source">Sumber Gambar</string>
-    <string name="ambient_mode_source_subtitle">Artwork dari katalog Anda, atau foto sendiri di perangkat ini.</string>
+    <string name="ambient_mode_source_subtitle">Gambar film dan acara TV, atau foto Anda sendiri di perangkat ini.</string>
+    <string name="ambient_mode_source_artwork">Gambar Film &amp; Acara TV</string>
     <string name="ambient_mode_source_photos">Foto Anda</string>
     <string name="ambient_mode_album">Album Foto</string>
     <string name="ambient_mode_album_subtitle">Folder foto yang ditampilkan, di perangkat ini atau drive USB.</string>

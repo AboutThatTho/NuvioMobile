@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Използвайте само дистанционното</string>
 <string name="setup_check_tv">Проверка на настройките на телевизора</string>
     <string name="ambient_mode_source">Снимки от</string>
-    <string name="ambient_mode_source_subtitle">Изображения от вашите каталози или ваши снимки на това устройство.</string>
+    <string name="ambient_mode_source_subtitle">Изображения от филми и сериали или собствени снимки на това устройство.</string>
+    <string name="ambient_mode_source_artwork">Изображения от филми и сериали</string>
     <string name="ambient_mode_source_photos">Вашите снимки</string>
     <string name="ambient_mode_album">Фотоалбум</string>
     <string name="ambient_mode_album_subtitle">Коя папка със снимки да се показва, на това устройство или на USB устройство.</string>

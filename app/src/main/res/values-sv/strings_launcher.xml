@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Använd bara fjärrkontrollen</string>
 <string name="setup_check_tv">Kontrollera tv-inställningarna</string>
     <string name="ambient_mode_source">Bilder från</string>
-    <string name="ambient_mode_source_subtitle">Bilder från dina kataloger eller egna foton på den här enheten.</string>
+    <string name="ambient_mode_source_subtitle">Bilder från filmer och serier eller dina egna foton på den här enheten.</string>
+    <string name="ambient_mode_source_artwork">Bilder från filmer och serier</string>
     <string name="ambient_mode_source_photos">Dina foton</string>
     <string name="ambient_mode_album">Fotoalbum</string>
     <string name="ambient_mode_album_subtitle">Vilken mapp med foton som ska visas, på den här enheten eller en USB-enhet.</string>

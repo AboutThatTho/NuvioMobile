@@ -18,6 +18,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AmbientModeSettings
+import com.nuvio.tv.domain.model.AmbientArtworkSource
 
 @Composable
 internal fun AmbientModeSettingsCard(
@@ -26,6 +27,7 @@ internal fun AmbientModeSettingsCard(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val settings = uiState.settings
     var showTimeoutDialog by remember { mutableStateOf(false) }
+    var showArtworkDialog by remember { mutableStateOf(false) }
     var showCatalogsDialog by remember { mutableStateOf(false) }
     var showSourceDialog by remember { mutableStateOf(false) }
     var showAlbumDialog by remember { mutableStateOf(false) }
@@ -64,6 +66,20 @@ internal fun AmbientModeSettingsCard(
                 value = timeoutLabel(settings.timeoutMinutes),
                 onClick = { showTimeoutDialog = true }
             )
+            SettingsToggleRow(
+                title = stringResource(R.string.ambient_allow_tv_sleep),
+                subtitle = stringResource(R.string.ambient_allow_tv_sleep_subtitle),
+                checked = settings.allowTvSleep,
+                onToggle = { viewModel.setAllowTvSleep(!settings.allowTvSleep) }
+            )
+            AmbientChoiceRow(
+                title = stringResource(R.string.ambient_slide_duration),
+                subtitle = stringResource(R.string.ambient_slide_duration_subtitle),
+                values = AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS,
+                selected = settings.slideHoldSeconds,
+                label = { stringResource(R.string.ambient_slide_seconds, it) },
+                onSelected = viewModel::setSlideHoldSeconds
+            )
             SettingsActionRow(
                 title = stringResource(R.string.ambient_mode_source),
                 subtitle = stringResource(
@@ -74,20 +90,30 @@ internal fun AmbientModeSettingsCard(
             )
             if (!settings.usePhotos) {
                 SettingsActionRow(
-                    title = stringResource(R.string.ambient_mode_catalogs),
-                    subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
-                    value = if (selectedCatalogs.isEmpty()) {
-                        stringResource(R.string.ambient_mode_catalogs_default)
-                    } else {
-                        stringResource(
-                            R.string.ambient_mode_catalogs_count,
-                            selectedCatalogs.size,
-                            AmbientModeSettings.MAX_CATALOGS
-                        )
-                    },
-                    enabled = uiState.catalogs.isNotEmpty(),
-                    onClick = { showCatalogsDialog = true }
+                    title = stringResource(R.string.ambient_artwork_from),
+                    subtitle = stringResource(R.string.ambient_artwork_from_subtitle),
+                    value = settings.artworkFrom.singleOrNull()?.let { stringResource(it.title) } ?: stringResource(
+                        R.string.ambient_mode_catalogs_count, settings.artworkFrom.size, AmbientArtworkSource.entries.size
+                    ),
+                    onClick = { showArtworkDialog = true }
                 )
+                if (AmbientArtworkSource.CATALOGS in settings.artworkFrom) {
+                    SettingsActionRow(
+                        title = stringResource(R.string.ambient_mode_catalogs),
+                        subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
+                        value = if (selectedCatalogs.isEmpty()) {
+                            stringResource(R.string.ambient_mode_catalogs_default)
+                        } else {
+                            stringResource(
+                                R.string.ambient_mode_catalogs_count,
+                                selectedCatalogs.size,
+                                AmbientModeSettings.MAX_CATALOGS
+                            )
+                        },
+                        enabled = uiState.catalogs.isNotEmpty(),
+                        onClick = { showCatalogsDialog = true }
+                    )
+                }
             } else if (granted) {
                 SettingsActionRow(
                     title = stringResource(R.string.ambient_mode_album),
@@ -165,6 +191,21 @@ internal fun AmbientModeSettingsCard(
         )
     }
 
+    if (showArtworkDialog) {
+        SettingsMultiChoiceDialog(
+            title = stringResource(R.string.ambient_artwork_from),
+            subtitle = stringResource(R.string.ambient_artwork_from_subtitle),
+            options = AmbientArtworkSource.entries.map { SettingsPickerOption(it, stringResource(it.title)) },
+            selectedValues = settings.artworkFrom.toList(),
+            onValuesSelected = {
+                viewModel.setArtworkFrom(it)
+                showArtworkDialog = false
+            },
+            onDismiss = { showArtworkDialog = false },
+            maxHeight = 460.dp
+        )
+    }
+
     if (showCatalogsDialog) {
         SettingsMultiChoiceDialog(
             title = stringResource(R.string.ambient_mode_catalogs),
@@ -191,4 +232,45 @@ private fun timeoutLabel(minutes: Int): String =
 
 @Composable
 private fun sourceLabel(usePhotos: Boolean): String =
-    stringResource(if (usePhotos) R.string.ambient_mode_source_photos else R.string.ambient_mode_catalogs)
+    stringResource(if (usePhotos) R.string.ambient_mode_source_photos else R.string.ambient_mode_source_artwork)
+
+private val AmbientArtworkSource.title: Int
+    get() = when (this) {
+        AmbientArtworkSource.CATALOGS -> R.string.ambient_include_catalogs
+        AmbientArtworkSource.CONTINUE_WATCHING -> R.string.ambient_continue_watching
+        AmbientArtworkSource.WATCHLIST -> R.string.ambient_watchlist
+        AmbientArtworkSource.TRENDING_MOVIES -> R.string.ambient_tmdb_movies
+        AmbientArtworkSource.TRENDING_SHOWS -> R.string.ambient_tmdb_tv
+    }
+
+@Composable
+private fun <T> AmbientChoiceRow(
+    title: String,
+    subtitle: String,
+    values: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    onSelected: (T) -> Unit
+) {
+    var showDialog by remember { mutableStateOf(false) }
+    SettingsActionRow(
+        title = title,
+        subtitle = subtitle,
+        value = label(selected),
+        onClick = { showDialog = true }
+    )
+    if (showDialog) {
+        SettingsSingleChoiceDialog(
+            title = title,
+            subtitle = subtitle,
+            options = values.map { SettingsPickerOption(it, label(it)) },
+            selectedValue = selected,
+            onOptionSelected = {
+                onSelected(it)
+                showDialog = false
+            },
+            onDismiss = { showDialog = false },
+            maxHeight = 360.dp
+        )
+    }
+}

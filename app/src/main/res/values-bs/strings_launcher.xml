@@ -548,7 +548,8 @@
 <string name="setup_help_remote">Koristi samo daljinski</string>
 <string name="setup_check_tv">Provjeri postavke TV-a</string>
     <string name="ambient_mode_source">Slike iz</string>
-    <string name="ambient_mode_source_subtitle">Grafike iz tvojih kataloga ili tvoje fotografije na ovom uređaju.</string>
+    <string name="ambient_mode_source_subtitle">Slike filmova i serija ili vlastite fotografije na ovom uređaju.</string>
+    <string name="ambient_mode_source_artwork">Slike filmova i serija</string>
     <string name="ambient_mode_source_photos">Tvoje fotografije</string>
     <string name="ambient_mode_album">Foto-album</string>
     <string name="ambient_mode_album_subtitle">Koji folder s fotografijama se prikazuje, na ovom uređaju ili USB disku.</string>

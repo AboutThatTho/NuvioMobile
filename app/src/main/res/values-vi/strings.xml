@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Ảnh hiển thị Trình khởi chạy</string>
     <string name="appearance_launcher_artwork_subtitle">Chọn cách Nuvio hiển thị trên màn hình chính TV của bạn</string>
     <string name="ambient_mode_title">Chế độ môi trường xung quanh</string>
-    <string name="ambient_mode_subtitle">Hiển thị ảnh từ danh mục hoặc ảnh của bạn khi TV không được dùng</string>
+    <string name="ambient_mode_subtitle">Hiển thị hình ảnh phim và chương trình truyền hình hoặc ảnh của bạn khi TV không hoạt động</string>
     <string name="ambient_mode_enabled_subtitle">Lấp đầy màn hình bằng phông nền sau một khoảng thời gian không nhận thao tác từ điều khiển</string>
     <string name="ambient_mode_timeout">Bắt đầu sau</string>
     <string name="ambient_mode_timeout_subtitle">Thời gian chờ trước khi Chế độ môi trường xung quanh bắt đầu</string>
@@ -380,6 +380,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Chọn tối đa 3 danh mục</string>
     <string name="ambient_mode_catalogs_default">Giống khu vực nổi bật</string>
     <string name="ambient_mode_catalogs_count">%1$d trong số %2$d</string>
+    <string name="ambient_allow_tv_sleep">Cho phép TV chuyển sang chế độ ngủ</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Sử dụng bộ hẹn giờ bảo vệ màn hình và chờ thông thường của TV</string>
+    <string name="ambient_slide_duration">Thời gian hiển thị mỗi hình nền</string>
+    <string name="ambient_slide_duration_subtitle">Thời gian mỗi hình nền xuất hiện trên màn hình trước khi mờ dần</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Lấy hình ảnh từ</string>
+    <string name="ambient_artwork_from_subtitle">Nơi lấy hình ảnh phim và chương trình truyền hình. Bạn có thể chọn nhiều nguồn.</string>
+    <string name="ambient_include_catalogs">Hình ảnh danh mục</string>
+    <string name="ambient_continue_watching">Hình ảnh Tiếp tục xem</string>
+    <string name="ambient_watchlist">Hình ảnh danh sách theo dõi</string>
+    <string name="ambient_tmdb_movies">Phim thịnh hành trên TMDB</string>
+    <string name="ambient_tmdb_tv">Chương trình truyền hình thịnh hành trên TMDB</string>
     <string name="appearance_app_icon_and_banner">Biểu tượng ứng dụng &amp; Ảnh biểu ngữ</string>
     <string name="appearance_app_icon_and_banner_subtitle">Thay đổi biểu tượng ứng dụng và ảnh biểu ngữ</string>
     <string name="appearance_app_icon_picker_title">Chọn Biểu tượng ứng dụng &amp; Ảnh biểu ngữ</string>

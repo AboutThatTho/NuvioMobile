@@ -3113,7 +3113,7 @@
   <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>
   <string name="appearance_launcher_artwork_subtitle">Επιλέξτε πώς εμφανίζεται το Nuvio στην αρχική οθόνη του TV σας</string>
   <string name="ambient_mode_title">Λειτουργία περιβάλλοντος</string>
-  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας ή δικών σας φωτογραφιών όταν η τηλεόραση είναι σε αδράνεια</string>
+  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων ταινιών και σειρών ή δικών σας φωτογραφιών όταν η τηλεόραση είναι σε αδράνεια</string>
   <string name="ambient_mode_enabled_subtitle">Γέμισμα της οθόνης με εικόνες φόντου μετά από περίοδο χωρίς είσοδο από το τηλεχειριστήριο</string>
   <string name="ambient_mode_timeout">Έναρξη μετά από</string>
   <string name="ambient_mode_timeout_subtitle">Πόση ώρα να περιμένει πριν ξεκινήσει η Λειτουργία περιβάλλοντος</string>
@@ -3126,6 +3126,18 @@
   <string name="ambient_mode_catalogs_dialog_subtitle">Επιλέξτε έως 3 καταλόγους</string>
   <string name="ambient_mode_catalogs_default">Ίδιοι με την ηρωική ενότητα</string>
   <string name="ambient_mode_catalogs_count">%1$d από %2$d</string>
+    <string name="ambient_allow_tv_sleep">Να επιτρέπεται η αναστολή λειτουργίας της τηλεόρασης</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Χρήση των κανονικών χρονοδιακοπτών προφύλαξης οθόνης και αναμονής της τηλεόρασης</string>
+    <string name="ambient_slide_duration">Διάρκεια κάθε φόντου</string>
+    <string name="ambient_slide_duration_subtitle">Πόσο παραμένει κάθε φόντο στην οθόνη πριν σβήσει σταδιακά</string>
+    <string name="ambient_slide_seconds">%1$d δευτ.</string>
+    <string name="ambient_artwork_from">Πηγές εικόνων</string>
+    <string name="ambient_artwork_from_subtitle">Από πού προέρχονται οι εικόνες ταινιών και σειρών. Μπορείτε να επιλέξετε περισσότερες από μία.</string>
+    <string name="ambient_include_catalogs">Εικόνες καταλόγων</string>
+    <string name="ambient_continue_watching">Εικόνες από τη συνέχεια παρακολούθησης</string>
+    <string name="ambient_watchlist">Εικόνες λίστας παρακολούθησης</string>
+    <string name="ambient_tmdb_movies">Δημοφιλείς ταινίες TMDB</string>
+    <string name="ambient_tmdb_tv">Δημοφιλείς σειρές TMDB</string>
   <string name="appearance_app_icon_and_banner">Εικονίδιο εφαρμογής &amp; Banner</string>
   <string name="appearance_app_icon_and_banner_subtitle">Αλλαγή εικονιδίου εφαρμογής και banner</string>
   <string name="appearance_app_icon_picker_title">Επιλογή εικονιδίου εφαρμογής &amp; Banner</string>

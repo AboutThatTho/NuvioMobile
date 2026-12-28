@@ -3045,7 +3045,7 @@
     <string name="autosync_label_synced">Automaticky synchronizované</string>
 
     <string name="ambient_mode_title">Ambientný režim</string>
-    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov alebo vlastné fotky, kým je TV nečinný</string>
+    <string name="ambient_mode_subtitle">Zobrazuje obrázky filmov a seriálov alebo vlastné fotografie, keď je televízor neaktívny</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Spustiť po</string>
     <string name="ambient_mode_timeout_subtitle">Ako dlho čakať na spustenie ambientného režimu</string>
@@ -3060,6 +3060,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Vyberte až 3 katalógy</string>
     <string name="ambient_mode_catalogs_default">Rovnako ako v hlavnom paneli</string>
     <string name="ambient_mode_catalogs_count">%1$d z %2$d</string>
+    <string name="ambient_allow_tv_sleep">Povoliť uspatie televízora</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Nechať televízor používať bežné časovače šetriča a pohotovostného režimu</string>
+    <string name="ambient_slide_duration">Trvanie zobrazenia každého pozadia</string>
+    <string name="ambient_slide_duration_subtitle">Ako dlho sa každé pozadie zobrazuje pred postupným zhasnutím</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Zdroje obrázkov filmov</string>
+    <string name="ambient_artwork_from_subtitle">Odkiaľ pochádzajú obrázky filmov a seriálov. Môžete vybrať viac zdrojov.</string>
+    <string name="ambient_include_catalogs">Obrázky z katalógov</string>
+    <string name="ambient_continue_watching">Obrázky z Pokračovať v sledovaní</string>
+    <string name="ambient_watchlist">Obrázky z Watchlistu</string>
+    <string name="ambient_tmdb_movies">Populárne filmy TMDB</string>
+    <string name="ambient_tmdb_tv">Populárne seriály TMDB</string>
     <string name="about_update_auto_install_title">Inštalovať aktualizácie automaticky</string>
     <string name="about_update_auto_install_subtitle">Sťahovať nové verzie na pozadí a inštalovať ich, kým je zariadenie neaktívne</string>
     <string name="about_update_auto_install_notice_title">Upozorniť po automatickej aktualizácii</string>

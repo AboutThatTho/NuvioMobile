@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Χρησιμοποιήστε μόνο το τηλεχειριστήριο</string>
 <string name="setup_check_tv">Έλεγχος ρυθμίσεων τηλεόρασης</string>
     <string name="ambient_mode_source">Εικόνες από</string>
-    <string name="ambient_mode_source_subtitle">Εικόνες από τους καταλόγους σας ή δικές σας φωτογραφίες σε αυτή τη συσκευή.</string>
+    <string name="ambient_mode_source_subtitle">Εικόνες ταινιών και σειρών ή οι δικές σας φωτογραφίες σε αυτή τη συσκευή.</string>
+    <string name="ambient_mode_source_artwork">Εικόνες ταινιών και σειρών</string>
     <string name="ambient_mode_source_photos">Οι φωτογραφίες σας</string>
     <string name="ambient_mode_album">Άλμπουμ φωτογραφιών</string>
     <string name="ambient_mode_album_subtitle">Ποιος φάκελος φωτογραφιών θα εμφανίζεται, σε αυτή τη συσκευή ή σε μονάδα USB.</string>

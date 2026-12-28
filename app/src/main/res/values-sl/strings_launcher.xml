@@ -551,7 +551,8 @@
 <string name="setup_help_remote">Uporabite samo daljinec</string>
 <string name="setup_check_tv">Preveri nastavitve televizorja</string>
     <string name="ambient_mode_source">Vir slik</string>
-    <string name="ambient_mode_source_subtitle">Grafike iz vaših katalogov ali vaše fotografije v tej napravi.</string>
+    <string name="ambient_mode_source_subtitle">Slike filmov in serij ali lastne fotografije v tej napravi.</string>
+    <string name="ambient_mode_source_artwork">Slike filmov in serij</string>
     <string name="ambient_mode_source_photos">Vaše fotografije</string>
     <string name="ambient_mode_album">Fotoalbum</string>
     <string name="ambient_mode_album_subtitle">Iz katere mape naj se prikazujejo fotografije, v tej napravi ali na pogonu USB.</string>

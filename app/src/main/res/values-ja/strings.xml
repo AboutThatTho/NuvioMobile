@@ -379,7 +379,7 @@
     <string name="appearance_launcher_artwork">ランチャーアートワーク</string>
     <string name="appearance_launcher_artwork_subtitle">TVのホーム画面にNuvioを表示する方法を選択</string>
     <string name="ambient_mode_title">アンビエントモード</string>
-    <string name="ambient_mode_subtitle">テレビを操作していない間、カタログのアートワークや自分の写真を表示</string>
+    <string name="ambient_mode_subtitle">テレビの操作がないときに映画やテレビ番組の画像、または自分の写真を表示します</string>
     <string name="ambient_mode_enabled_subtitle">リモコン入力がない状態が続くとバックドロップで画面を埋める</string>
     <string name="ambient_mode_timeout">開始まで</string>
     <string name="ambient_mode_timeout_subtitle">アンビエントモード開始までの待ち時間</string>
@@ -392,6 +392,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">カタログを最大3つ選択</string>
     <string name="ambient_mode_catalogs_default">ヒーローと同じ</string>
     <string name="ambient_mode_catalogs_count">%2$d中%1$d</string>
+    <string name="ambient_allow_tv_sleep">テレビのスリープを許可</string>
+    <string name="ambient_allow_tv_sleep_subtitle">テレビの通常のスクリーンセーバーと待機タイマーを使用します</string>
+    <string name="ambient_slide_duration">各背景の表示時間</string>
+    <string name="ambient_slide_duration_subtitle">フェードアウトするまで各背景を表示する時間</string>
+    <string name="ambient_slide_seconds">"%1$d秒"</string>
+    <string name="ambient_artwork_from">作品画像の取得元</string>
+    <string name="ambient_artwork_from_subtitle">映画・テレビ番組の画像の取得元です。複数選べます。</string>
+    <string name="ambient_include_catalogs">カタログの画像</string>
+    <string name="ambient_continue_watching">視聴を続ける作品の画像</string>
+    <string name="ambient_watchlist">ウォッチリストの画像</string>
+    <string name="ambient_tmdb_movies">TMDBのトレンド映画</string>
+    <string name="ambient_tmdb_tv">TMDBのトレンド番組</string>
     <string name="appearance_app_icon_and_banner">アプリアイコンとバナー</string>
     <string name="appearance_app_icon_and_banner_subtitle">アプリアイコンとバナーを変更</string>
     <string name="appearance_app_icon_picker_title">アプリアイコンとバナーを選択</string>

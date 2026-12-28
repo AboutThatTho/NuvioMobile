@@ -542,7 +542,8 @@
 <string name="setup_help_remote">リモコンだけで設定できます</string>
 <string name="setup_check_tv">テレビの設定を確認</string>
     <string name="ambient_mode_source">画像の取得元</string>
-    <string name="ambient_mode_source_subtitle">カタログのアートワーク、またはこの端末内の自分の写真。</string>
+    <string name="ambient_mode_source_subtitle">映画やテレビ番組の画像、またはこのデバイスにある自分の写真。</string>
+    <string name="ambient_mode_source_artwork">映画・テレビ番組の画像</string>
     <string name="ambient_mode_source_photos">自分の写真</string>
     <string name="ambient_mode_album">フォトアルバム</string>
     <string name="ambient_mode_album_subtitle">この端末またはUSBドライブのどの写真フォルダを表示するか。</string>

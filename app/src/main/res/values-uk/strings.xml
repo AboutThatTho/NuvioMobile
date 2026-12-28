@@ -2472,7 +2472,7 @@
     <string name="appearance_launcher_artwork">"Оформлення в лаунчері"</string>
     <string name="appearance_launcher_artwork_subtitle">"Виберіть, як Nuvio виглядає на головному екрані телевізора"</string>
     <string name="ambient_mode_title">"Фоновий режим"</string>
-    <string name="ambient_mode_subtitle">Показувати обкладинки з ваших каталогів або власні фото, коли телевізор простоює</string>
+    <string name="ambient_mode_subtitle">Показує зображення фільмів і серіалів або ваші фотографії, коли телевізор неактивний</string>
     <string name="ambient_mode_enabled_subtitle">"Заповнювати екран фонами, коли пультом довго не користуються"</string>
     <string name="ambient_mode_timeout">"Запуск через"</string>
     <string name="ambient_mode_timeout_subtitle">"Скільки чекати до запуску фонового режиму"</string>
@@ -2487,6 +2487,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Виберіть до 3 каталогів"</string>
     <string name="ambient_mode_catalogs_default">"Як у головному банері"</string>
     <string name="ambient_mode_catalogs_count">"%1$d з %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Дозволити перехід телевізора в режим сну</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Використовувати звичайні таймери заставки та режиму очікування телевізора</string>
+    <string name="ambient_slide_duration">Тривалість показу кожного фону</string>
+    <string name="ambient_slide_duration_subtitle">Як довго показувати кожен фон перед плавним зникненням</string>
+    <string name="ambient_slide_seconds">"%1$d с"</string>
+    <string name="ambient_artwork_from">Звідки брати зображення</string>
+    <string name="ambient_artwork_from_subtitle">Звідки беруться зображення фільмів і серіалів. Можна вибрати кілька джерел.</string>
+    <string name="ambient_include_catalogs">Зображення з каталогів</string>
+    <string name="ambient_continue_watching">Зображення з Продовжити перегляд</string>
+    <string name="ambient_watchlist">Зображення зі списку для перегляду</string>
+    <string name="ambient_tmdb_movies">Популярні фільми TMDB</string>
+    <string name="ambient_tmdb_tv">Популярні серіали TMDB</string>
     <string name="appearance_app_icon_and_banner">"Значок і банер застосунку"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Змінити значок і банер застосунку"</string>
     <string name="appearance_app_icon_picker_title">"Виберіть значок і банер"</string>

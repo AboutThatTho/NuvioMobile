@@ -222,6 +222,9 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_mode_source, R.string.ambient_mode_source_subtitle)
         row(R.string.ambient_mode_album, R.string.ambient_mode_album_subtitle)
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
+        row(R.string.ambient_allow_tv_sleep, R.string.ambient_allow_tv_sleep_subtitle)
+        row(R.string.ambient_slide_duration, R.string.ambient_slide_duration_subtitle)
+        row(R.string.ambient_artwork_from, R.string.ambient_artwork_from_subtitle)
     }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)

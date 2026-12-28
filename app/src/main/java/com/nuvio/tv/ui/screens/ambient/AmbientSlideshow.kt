@@ -60,15 +60,14 @@ private const val TITLE_DELAY_MS = 250L
 private const val TITLE_FADE_IN_MS = 500
 private const val GENRES_DELAY_MS = 350L
 private const val GENRES_FADE_IN_MS = 450
-private const val SLIDE_HOLD_MS = 10_000L
 private const val GENRES_FADE_OUT_MS = 250
 private const val TITLE_FADE_OUT_MS = 350
 private const val BACKDROP_FADE_OUT_MS = 700
 private const val BLACK_HOLD_MS = 300L
 private const val ALL_FAILED_RETRY_MS = 15_000L
 private const val EMPTY_POLL_MS = 500L
-private const val MOTION_DURATION_MS = BACKDROP_FADE_IN_MS + TITLE_DELAY_MS.toInt() + TITLE_FADE_IN_MS +
-    SLIDE_HOLD_MS.toInt() + GENRES_FADE_OUT_MS + TITLE_FADE_OUT_MS + BACKDROP_FADE_OUT_MS
+private const val MOTION_TRANSITION_MS = BACKDROP_FADE_IN_MS + TITLE_DELAY_MS.toInt() + TITLE_FADE_IN_MS +
+    GENRES_FADE_OUT_MS + TITLE_FADE_OUT_MS + BACKDROP_FADE_OUT_MS
 
 private class LoadedSlide(
     val slide: AmbientSlide,
@@ -81,7 +80,8 @@ private class LoadedSlide(
 @Composable
 fun AmbientSlideshow(
     slides: List<AmbientSlide>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    slideHoldSeconds: Int = 10
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
@@ -99,6 +99,7 @@ fun AmbientSlideshow(
     var motion by remember { mutableStateOf(nextAmbientMotion(null)) }
 
     val latestSlides by rememberUpdatedState(slides)
+    val latestHoldSeconds by rememberUpdatedState(slideHoldSeconds)
 
     LaunchedEffect(Unit) {
         coroutineScope {
@@ -110,6 +111,7 @@ fun AmbientSlideshow(
                 if (available.isEmpty()) {
                     pending?.cancel()
                     pending = null
+                    current = null
                     delay(EMPTY_POLL_MS)
                     continue
                 }
@@ -134,8 +136,9 @@ fun AmbientSlideshow(
                 current = loaded
                 motion = nextAmbientMotion(motion)
                 motionProgress.snapTo(0f)
+                val holdMs = latestHoldSeconds.coerceIn(10, 180) * 1000L
                 val motionJob = launch {
-                    motionProgress.animateTo(1f, tween(MOTION_DURATION_MS, easing = LinearEasing))
+                    motionProgress.animateTo(1f, tween(MOTION_TRANSITION_MS + holdMs.toInt(), easing = LinearEasing))
                 }
                 backdropAlpha.animateTo(1f, tween(BACKDROP_FADE_IN_MS, easing = FastOutSlowInEasing))
                 delay(TITLE_DELAY_MS)
@@ -144,7 +147,7 @@ fun AmbientSlideshow(
                     genresAlpha.animateTo(1f, tween(GENRES_FADE_IN_MS, easing = LinearOutSlowInEasing))
                 }
                 titleAlpha.animateTo(1f, tween(TITLE_FADE_IN_MS, easing = LinearOutSlowInEasing))
-                delay(SLIDE_HOLD_MS)
+                delay(holdMs)
                 genresJob.cancel()
                 genresAlpha.animateTo(0f, tween(GENRES_FADE_OUT_MS, easing = FastOutSlowInEasing))
                 titleAlpha.animateTo(0f, tween(TITLE_FADE_OUT_MS, easing = FastOutSlowInEasing))
@@ -226,10 +229,11 @@ fun AmbientSlideshow(
                     modifier = titleModifier
                 )
             }
-            if (loaded.slide.genres.isNotEmpty()) {
+            val metadataLine = loaded.slide.metadataLine
+            if (metadataLine.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = loaded.slide.genres.joinToString("  •  "),
+                    text = metadataLine,
                     style = MaterialTheme.typography.titleSmall,
                     color = Color.White.copy(alpha = 0.85f),
                     textAlign = TextAlign.Center,

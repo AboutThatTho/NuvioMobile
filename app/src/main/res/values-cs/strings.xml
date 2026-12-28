@@ -2569,7 +2569,7 @@
     <string name="appearance_launcher_artwork">"Grafika spouštěče"</string>
     <string name="appearance_launcher_artwork_subtitle">"Zvolte, jak se Nuvio zobrazuje na domovské obrazovce televize"</string>
     <string name="ambient_mode_title">"Ambientní režim"</string>
-    <string name="ambient_mode_subtitle">Zobrazovat grafiku z vašich katalogů nebo vaše fotky, když je televize nečinná</string>
+    <string name="ambient_mode_subtitle">Zobrazuje obrázky filmů a seriálů nebo vlastní fotografie, když je televizor neaktivní</string>
     <string name="ambient_mode_enabled_subtitle">"Po chvíli bez ovládání vyplnit obrazovku pozadími"</string>
     <string name="ambient_mode_timeout">"Spustit po"</string>
     <string name="ambient_mode_timeout_subtitle">"Jak dlouho čekat, než se spustí ambientní režim"</string>
@@ -2584,6 +2584,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Vyberte až 3 katalogy"</string>
     <string name="ambient_mode_catalogs_default">"Stejné jako hero"</string>
     <string name="ambient_mode_catalogs_count">"%1$d z %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Povolit uspání televizoru</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Nechat televizor používat běžné časovače spořiče a pohotovostního režimu</string>
+    <string name="ambient_slide_duration">Doba zobrazení každého pozadí</string>
+    <string name="ambient_slide_duration_subtitle">Jak dlouho je každé pozadí zobrazeno před postupným zhasnutím</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Zdroje obrázků</string>
+    <string name="ambient_artwork_from_subtitle">Odkud pocházejí obrázky filmů a seriálů. Můžete vybrat více zdrojů.</string>
+    <string name="ambient_include_catalogs">Obrázky z katalogů</string>
+    <string name="ambient_continue_watching">Obrázky z Pokračovat ve sledování</string>
+    <string name="ambient_watchlist">Obrázky z Watchlistu</string>
+    <string name="ambient_tmdb_movies">Populární filmy TMDB</string>
+    <string name="ambient_tmdb_tv">Populární seriály TMDB</string>
     <string name="appearance_app_icon_and_banner">"Ikona a banner aplikace"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Změnit ikonu a banner aplikace"</string>
     <string name="appearance_app_icon_picker_title">"Vyberte ikonu a banner aplikace"</string>
