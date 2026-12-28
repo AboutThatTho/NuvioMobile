@@ -289,7 +289,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/player/dvmkv
 
+- `DolbyAtmosMetadata.java`
+- `DolbyAudioUtil.java`
 - `DtsStreamType.java`
+- `MatroskaEarlyAudioAnalyzer.java`
 
 ## tv/core/profile
 
@@ -1428,6 +1431,10 @@ shared helpers: `docs/HELPERS.md`.
 - `WatchQueueTest.kt`: WatchQueueTest
 - `WholeSeasonFilesTest.kt`: WholeSeasonFilesTest
 
+## app/src/test/java/com/nuvio/tv/core/player/dvmkv
+
+- `MatroskaDolbyAtmosDetectionTest.kt`: MatroskaDolbyAtmosDetectionTest
+
 ## app/src/test/java/com/nuvio/tv/core/server
 
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
@@ -1729,6 +1736,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
+- `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
@@ -1736,6 +1744,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
+- `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
@@ -2405,14 +2414,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ChunkIndexProvider.java`: ChunkIndexProvider
 - `DefaultEbmlReader.java`
-- `DolbyAtmosMetadata.java`
-- `DolbyAudioUtil.java`
 - `DolbyVisionCompatibility.java`
 - `DtsUtil.java`
 - `EbmlProcessor.java`: EbmlProcessor
 - `EbmlReader.java`
 - `HevcAlternativeTransferSei.java`
-- `MatroskaEarlyAudioAnalyzer.java`
 - `MatroskaExtractor.java`: MatroskaExtractor
 - `MatroskaZlibSampleDecompressor.java`
 - `Sniffer.java`
