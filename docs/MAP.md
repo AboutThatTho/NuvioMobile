@@ -704,7 +704,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTopLine.kt`: MobileTopLine()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
-- `MobileTouchSize.kt`: touchSizeAt()
+- `MobileTouchSize.kt`: touchSizeAt(), fingerGap()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
@@ -1290,6 +1290,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv
 
+- `NuTubeLabelTest.kt`: NuTubeLabelTest
 - `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `SidebarFocusRecoveryTest.kt`: SidebarFocusRecoveryTest
 - `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
@@ -1597,6 +1598,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PipDragTest.kt`: PipDragTest
 - `PlayOnTvTest.kt`: PlayOnTvTest
 - `RowDragTest.kt`: RowDragTest
+- `SmallRoundButtonsTest.kt`: SmallRoundButtonsTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
@@ -3183,7 +3185,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CatalogDownload.kt`: CatalogDownloadPick, CatalogDownloadSource, VideoStreamPart, SongDownloadPick, VideoDownloadPick, canDownloadCatalogStream(), catalogDownloadSource(), catalogDirectDownload(), safeCatalogDownloadHeaders()
 - `DownloadsEntry.kt`: rememberHasDownloads(), DownloadsLaunch
 - `ManageVodGroupsPanel.kt`: ManageVodGroupsPanel()
-- `MuiDownloads.kt`: MUI_DL_ALL, MUI_DL_MOVIES, MUI_DL_SERIES, MUI_DL_VIDEOS, MUI_DL_MUSIC, MuiDownloadsHeader(), MuiDownloadingNow(), MuiDownloadsTab()
+- `MuiDownloads.kt`: MUI_DL_ALL, MUI_DL_MOVIES, MUI_DL_SERIES, MUI_DL_VIDEOS, MUI_DL_MUSIC, MuiDownloadsHeader(), MuiDownloadingNow(), MuiDownloadsTab(), MuiDownloadVideoCard()
 - `MuiProviderTitle.kt`: MuiProviderTitle()
 - `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiPlaylistButton(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
@@ -3832,7 +3834,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioMpvSurfaceView.kt`: MPV_TRACK_LIST_PROPERTY, MPV_CHAPTER_LIST_PROPERTY, MPV_SID_PROPERTY, MPV_SUB_TEXT_PROPERTY, MPV_WATCH_STATS_PLAYBACK_PROPERTIES, NuvioMpvSurfaceView, MpvTrackSnapshot, MpvTrack, mpvPathBaselineForRequest(), isMpvPositionFromMediaRequest(), +4
 - `ParallelRangeDataSource.kt`: ParallelRangeDataSource
 - `ParallelRangeRetryAfter.kt`: ParallelRangeRetryAfter
-- `ParentalGuideOverlay.kt`: ParentalGuideOverlay()
+- `ParentalGuideOverlay.kt`: ParentalGuideOverlay(), OverPicture
 - `PauseOverlay.kt`: PauseOverlay(), mergePauseCast()
 - `PeakLimiter.kt`: PeakLimiter
 - `PlaybackConnectionEvents.kt`: PlaybackConnectionEventListener, PlaybackConnectionEvents
