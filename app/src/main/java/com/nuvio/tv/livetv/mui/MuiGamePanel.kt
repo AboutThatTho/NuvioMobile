@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.startScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +62,7 @@ internal fun BoxScope.MuiGamePanelCard(
     val sides = if (sport != null) game.ordered(sport) else game.sides
     val c1 = sides.getOrNull(0)?.team?.let { rememberTeamPaint(it) } ?: Mui.Card
     val c2 = sides.getOrNull(1)?.team?.let { rememberTeamPaint(it) } ?: Mui.Card
-    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to Mui.Scrim)))
+    Box(Modifier.fillMaxSize().startScrim(0.45f to Color.Transparent, 1f to Mui.Scrim))
     Column(
         Modifier.align(Alignment.CenterEnd).padding(24.dp).width(470.dp).fillMaxHeight()
             .skinPanel(RoundedCornerShape(20.dp), fill = Mui.Panel.copy(alpha = 0.94f), border = null, kind = SkinPanelKind.OVER_VIDEO)

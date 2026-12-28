@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.startScrim
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -174,7 +175,7 @@ internal fun MuiUfcPage(
                         AsyncImage(model = artRequest(backdrop, 1280, 480), contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
                             modifier = Modifier.fillMaxSize(), onError = { backOk = false })
                     }
-                    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xE60D0D0D), Color(0x990D0D0D), Color(0x1A0D0D0D)))))
+                    Box(Modifier.fillMaxSize().startScrim(0f to Color(0xE60D0D0D), 0.5f to Color(0x990D0D0D), 1f to Color(0x1A0D0D0D)))
                     Row(Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
                         UfcPoster(art, next, Modifier.fillMaxHeight().aspectRatio(2f / 3f))
                         Spacer(Modifier.width(24.dp))

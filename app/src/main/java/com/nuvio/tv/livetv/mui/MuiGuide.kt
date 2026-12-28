@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.fadeSide
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.livetv.ui.posterFor
 import com.nuvio.tv.livetv.ui.toggleReminder
@@ -2059,12 +2060,7 @@ private fun Modifier.guideEdgeFade(state: androidx.compose.foundation.lazy.LazyL
         .drawWithContent {
             drawContent()
             if (right) {
-                val w = 48.dp.toPx().coerceAtMost(size.width / 2f)
-                if (w > 0f) drawRect(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = size.width - w, endX = size.width),
-                    topLeft = Offset(size.width - w, 0f), size = Size(w, size.height),
-                    blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-                )
+                fadeSide(48.dp.toPx().coerceAtMost(size.width / 2f), end = true)
             }
             if (more) {
                 val h = 44.dp.toPx().coerceAtMost(size.height / 2f)

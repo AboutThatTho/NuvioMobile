@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.startScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,9 +53,7 @@ internal fun MuiTitleHero(
                 )
             )
             Box(
-                Modifier.fillMaxSize().background(
-                    Brush.horizontalGradient(0f to Mui.CardSolid.copy(alpha = 0.85f), 0.6f to Mui.CardSolid.copy(alpha = 0.25f), 1f to Mui.CardSolid.copy(alpha = 0f))
-                )
+                Modifier.fillMaxSize().startScrim(0f to Mui.CardSolid.copy(alpha = 0.85f), 0.6f to Mui.CardSolid.copy(alpha = 0.25f), 1f to Mui.CardSolid.copy(alpha = 0f))
             )
         }
         Column(

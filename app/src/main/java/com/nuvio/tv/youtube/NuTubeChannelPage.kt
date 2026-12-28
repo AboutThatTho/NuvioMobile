@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.startScrim
 import com.nuvio.tv.ui.screens.detail.heroActionRing
 import com.nuvio.tv.ui.screens.detail.heroActionFocusInk
 import com.nuvio.tv.ui.screens.detail.heroActionFocusFill
@@ -235,10 +236,10 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
             modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (banner != null) 1f else 0.68f).fillMaxHeight()
         )
         Box(
-            Modifier.fillMaxSize().background(
+            Modifier.fillMaxSize().then(
                 // The banner runs on under the text, darker there.
-                if (banner != null) Brush.horizontalGradient(0f to page.copy(alpha = 0.92f), 0.4f to page.copy(alpha = 0.8f), 0.62f to page.copy(alpha = 0.6f), 0.85f to page.copy(alpha = 0.1f), 1f to Color.Transparent)
-                else Brush.horizontalGradient(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
+                if (banner != null) Modifier.startScrim(0f to page.copy(alpha = 0.92f), 0.4f to page.copy(alpha = 0.8f), 0.62f to page.copy(alpha = 0.6f), 0.85f to page.copy(alpha = 0.1f), 1f to Color.Transparent)
+                else Modifier.startScrim(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
             )
         )
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to page)))

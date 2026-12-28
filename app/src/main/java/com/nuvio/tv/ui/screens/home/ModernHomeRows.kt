@@ -240,8 +240,9 @@ internal fun ModernRowSection(
             Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
         Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
-            val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle) {
-                rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection())
+            val titleAlign = com.nuvio.tv.ui.util.pageStartTextAlign()
+            val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle, titleAlign) {
+                rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection(), textAlign = titleAlign)
             }
             NuvioFastText(
                 text = rowTitle,

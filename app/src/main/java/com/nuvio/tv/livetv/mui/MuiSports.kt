@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.fadeSide
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -674,13 +675,9 @@ private fun Modifier.sportsFades(right: Boolean, bottom: Boolean, background: Co
             listOf(background.copy(alpha = 0f), background)
         }
         val below = if (h > 0f) Brush.verticalGradient(colors, startY = size.height - h, endY = size.height) else null
-        val end = if (w > 0f) Brush.horizontalGradient(colors, startX = size.width - w, endX = size.width) else null
         onDrawWithContent {
             drawContent()
-            if (end != null) drawRect(
-                end, topLeft = androidx.compose.ui.geometry.Offset(size.width - w, 0f),
-                size = androidx.compose.ui.geometry.Size(w, size.height), blendMode = blend,
-            )
+            fadeSide(w, end = true, inner = colors[0], outer = colors[1], blend = blend)
             if (below != null) drawRect(
                 below, topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - h),
                 size = androidx.compose.ui.geometry.Size(size.width, h), blendMode = blend,
@@ -997,7 +994,7 @@ internal fun Modifier.glowRoom(room: androidx.compose.ui.unit.Dp = GLOW_ROOM): M
     val r = room.roundToPx()
     val w = if (constraints.hasBoundedWidth) constraints.maxWidth + r else constraints.maxWidth
     val p = measurable.measure(constraints.copy(minWidth = if (constraints.minWidth > 0) w else 0, maxWidth = w))
-    layout(constraints.maxWidth.coerceAtMost(w), p.height) { p.place(-r, 0) }
+    layout(constraints.maxWidth.coerceAtMost(w), p.height) { p.placeRelative(-r, 0) }
 }
 
 @Composable

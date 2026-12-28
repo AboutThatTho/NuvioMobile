@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.startScrim
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.rowEdgeFade
@@ -102,9 +103,7 @@ internal fun MuiProviderTitle(
                     val picture = info?.backdrop?.takeIf { it.isNotBlank() } ?: poster?.takeIf { it.isNotBlank() } ?: info?.cover?.takeIf { it.isNotBlank() }
                     if (picture != null) AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                     Box(
-                        Modifier.fillMaxSize().background(
-                            Brush.horizontalGradient(listOf(Mui.Bg.copy(alpha = 0.95f), Mui.Bg.copy(alpha = 0.6f), Mui.Bg.copy(alpha = 0.2f)))
-                        )
+                        Modifier.fillMaxSize().startScrim(0f to Mui.Bg.copy(alpha = 0.95f), 0.5f to Mui.Bg.copy(alpha = 0.6f), 1f to Mui.Bg.copy(alpha = 0.2f))
                     )
                     Box(
                         Modifier.fillMaxSize().background(
