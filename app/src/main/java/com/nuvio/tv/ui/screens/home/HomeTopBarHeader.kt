@@ -174,7 +174,7 @@ fun HomeTopBarHeader(
         if (onDownloadsClick != null) {
             NuvioOverlayButton(
                 onDownloadsClick,
-                Modifier.padding(start = BAR_GAP).then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier)
+                Modifier.padding(start = com.nuvio.tv.mobile.fingerGap(BAR_GAP, NUVIO_OVERLAY_HEIGHT)).then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier)
             ) { BarIcon(Icons.Default.Download, stringResource(R.string.vod_downloads_title)) }
         }
 
@@ -186,7 +186,8 @@ fun HomeTopBarHeader(
         shown.forEachIndexed { i, item ->
             androidx.compose.runtime.key(item) {
                 val before = shown.take(i).lastOrNull { empty[it] != true }
-                Box(Modifier.gapBeforeUnlessEmpty(barGap(before, item)).onSizeChanged { empty[item] = it.width == 0 }) {
+                val gap = barGap(before, item).let { if (it == BAR_GAP) com.nuvio.tv.mobile.fingerGap(it, NUVIO_OVERLAY_HEIGHT) else it }
+                Box(Modifier.gapBeforeUnlessEmpty(gap).onSizeChanged { empty[item] = it.width == 0 }) {
                     when (item) {
                         // What Spotify (or any other app) is playing, and your teams' score (HomeSportsCard).
                         HomeTopBarItem.NOW_PLAYING -> HomeTopBarPlayingSlot()

@@ -32,9 +32,13 @@ internal fun SidewaysPhoneScale(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDensity provides own, touchSizeAt(own), content = content)
 }
 
-/** The top bar's middle is level with the menu's pill. */
+/** The top bar's middle is level with the menu's pill, on a tablet held sideways too. */
 @Composable
-internal fun homeTopBarTop(tv: Dp): Dp = if (rememberSidewaysPhone()) 25.dp else tv
+internal fun homeTopBarTop(tv: Dp): Dp = when {
+    rememberSidewaysPhone() -> 25.dp
+    rememberIsPhoneDevice() && !rememberIsMobileView() -> 20.dp
+    else -> tv
+}
 
 /** The bar ends where it did, so the smaller one is no closer to the edge. */
 @Composable

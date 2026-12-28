@@ -163,7 +163,7 @@ class HomeTopBarOrderTest {
     private val clock = hasText(":", substring = true)
     private fun bounds(matcher: androidx.compose.ui.test.SemanticsMatcher) = compose.onNode(matcher).getUnclippedBoundsInRoot()
 
-    @Test fun `the bar follows the order, with the clock closer than a button and no hole where nothing is playing`() {
+    @Test @Config(qualifiers = "w960dp-h540dp-land-television") fun `the bar follows the order, with the clock closer than a button and no hole where nothing is playing`() {
         HomeTopBarOrder.set(context, listOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS) + (stock - setOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS)))
         LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON, true)
         showBar(profile)

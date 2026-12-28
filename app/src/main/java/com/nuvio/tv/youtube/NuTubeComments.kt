@@ -180,12 +180,12 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
                     )
                     Text(c.likes.orEmpty(), style = MaterialTheme.typography.labelMedium, color = colors.TextSecondary)
                 }
-                if (replies != null) Row(Modifier.height(REPLIES_LINE).then(if (taps != null) Modifier.clickable(role = Role.Button, onClick = taps.onThread) else Modifier), verticalAlignment = Alignment.CenterVertically) {
+                if (replies != null) Row((if (taps != null) Modifier.padding(top = UNDER_BUTTONS) else Modifier).height(REPLIES_LINE).then(if (taps != null) Modifier.clickable(role = Role.Button, onClick = taps.onThread) else Modifier), verticalAlignment = Alignment.CenterVertically) {
                     Text(repliesLabel(replies), style = MaterialTheme.typography.labelLarge, color = colors.TextPrimary)
                     Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.lg))
                 }
                 if (taps != null && row.place == CommentRow.Place.ABOVE_REPLIES) Row(
-                    Modifier.height(REPLIES_LINE).clickable(role = Role.Button, onClick = taps.onThread), verticalAlignment = Alignment.CenterVertically
+                    Modifier.padding(top = UNDER_BUTTONS).height(REPLIES_LINE).clickable(role = Role.Button, onClick = taps.onThread), verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.nutube_hide_replies), style = MaterialTheme.typography.labelLarge, color = colors.TextPrimary)
                     Icon(Icons.Default.KeyboardArrowUp, contentDescription = null, tint = colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.lg))
@@ -235,6 +235,9 @@ internal fun MoreRepliesRow(loading: Boolean, onClick: () -> Unit) {
         if (!loading) Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.lg))
     }
 }
+
+/** Phone: keeps a tap on the replies off Like and Dislike above them. */
+private val UNDER_BUTTONS = 6.dp
 
 /** So much of a comment shows on a phone before Read more. */
 private const val PHONE_LINES = 4

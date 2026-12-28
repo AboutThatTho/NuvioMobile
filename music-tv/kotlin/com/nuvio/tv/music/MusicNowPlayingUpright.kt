@@ -133,7 +133,7 @@ internal fun NowPlayingUpright(
                 }
                 Spacer(Modifier.height(20.dp))
                 SongLine(state, liked, onLike, onOpenArtist)
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(12.dp)) // The artist and the lyric each take a tap
                 if (state.error != null) Text(knownText(state.error), color = MusicPalette.error, fontSize = MusicType.Small, lineHeight = MusicType.HeadingLine, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
                 else if (station == null) SungNow(lyrics.takeIf { shown != NowPlayingTab.LYRICS }, state.positionMs) { toggle(NowPlayingTab.LYRICS) }
                 Spacer(Modifier.height(4.dp))

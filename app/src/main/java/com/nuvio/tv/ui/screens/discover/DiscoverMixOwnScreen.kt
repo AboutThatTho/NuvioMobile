@@ -314,7 +314,7 @@ fun DiscoverMixOwnScreen(
                         onFocused = { item -> viewModel.change { line.apply(it, item.key.removePrefix(LINE_PREFIX + line.key + "_")) } },
                         onClick = { },
                         whole = true,
-                        room = if (tablet) NuvioTheme.spacing.sm else NuvioTheme.spacing.xs
+                        room = if (tablet || scrolls) NuvioTheme.spacing.sm else NuvioTheme.spacing.xs
                     )
                 })
             }

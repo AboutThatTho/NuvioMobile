@@ -86,18 +86,23 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
             if (whole.width < MIN_TAP * density.density || whole.height < MIN_TAP * density.density) problems += "\"${node.name()}\" is too small to tap: $whole"
             // What a finger hits: Compose gives a small control 48 dp by itself, unless its page is drawn smaller or its row cuts it.
             val touch = node.touchBoundsInRoot
-            val shownWhole = seen.width >= whole.width - SLACK && seen.height >= whole.height - SLACK
+            val shownWhole = node.shownWhole()
             if (shownWhole && (touch.width < FINGER * density.density - SLACK || touch.height < FINGER * density.density - SLACK))
                 problems += "\"${node.name()}\" takes taps on ${(touch.width / density.density).toInt()} x ${(touch.height / density.density).toInt()} dp, less than $FINGER"
             val family = node.family()
             all.filter { it.id !in family && it.root === node.root && it.drawn().overlaps(seen) }
                 .forEach { problems += "\"${node.name()}\" covers part of \"${it.name()}\": $seen and ${it.drawn()}" }
+            // Small ones side by side share their 48 dp, and a tap meant for one lands on the other.
+            all.filter { it.id !in family && it.root === node.root && it.id > node.id && it.shownWhole() && shownWhole }
+                .filter { val both = touch.intersect(it.touchBoundsInRoot); both.width > SHARED * density.density && both.height > SHARED * density.density }
+                .forEach { problems += "\"${node.name()}\" and \"${it.name()}\" are too close to tap: $seen and ${it.drawn()}" }
         }
     } while (page())
     assertTrue("Nothing on the screen takes a tap, so nothing was checked", checked > 0)
     assertTrue("Cut off, covered or too small (docs/THEME.md):\n" + problems.joinToString("\n"), problems.isEmpty())
 }
 
+private const val SHARED = 8 // dp of their 48 that two small neighbours may share: at least 40 stay each one's own
 private const val MIN_TAP = 24 // dp, the least a control may be drawn
 private const val FINGER = 48 // dp, the area that takes the tap (docs/THEME.md)
 
@@ -150,3 +155,9 @@ private fun SemanticsNode.name(): String =
     config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }?.takeIf { it.isNotBlank() }
         ?: config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")?.takeIf { it.isNotBlank() }
         ?: "unnamed $id"
+
+private fun SemanticsNode.shownWhole(): Boolean {
+    val whole = drawn(cut = false)
+    val seen = drawn()
+    return seen.width >= whole.width - SLACK && seen.height >= whole.height - SLACK
+}

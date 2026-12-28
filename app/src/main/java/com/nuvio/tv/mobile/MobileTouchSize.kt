@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
@@ -30,3 +31,8 @@ internal fun touchSizeAt(density: Density): ProvidedValue<ViewConfiguration> {
         }
     }
 }
+
+/** The room between small round buttons in a row: [gap], or on a phone enough that each [size] wide one has 48 dp of its own. */
+@Composable
+internal fun fingerGap(gap: Dp, size: Dp): Dp =
+    if (rememberIsPhoneDevice()) maxOf(gap, LocalViewConfiguration.current.minimumTouchTargetSize.width - size) else gap

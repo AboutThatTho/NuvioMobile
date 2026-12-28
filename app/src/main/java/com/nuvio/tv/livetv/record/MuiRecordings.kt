@@ -69,6 +69,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiActionRound
 import com.nuvio.tv.livetv.mui.MuiFocusBox
+import com.nuvio.tv.livetv.mui.muiButtonHeight
 import com.nuvio.tv.livetv.mui.MuiLogo
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiRememberFocus
@@ -391,7 +392,7 @@ internal fun MuiRecordedTab(
             val failed = single.status == RecordingStatus.FAILED
             Row(
                 Modifier.padding(horizontal = 26.dp).padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.fingerGap(10.dp, muiButtonHeight(small = true))),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (shown is RecordedShow) {
@@ -800,7 +801,7 @@ internal fun MuiSeriesTab(
             )
             Row(
                 Modifier.padding(horizontal = 26.dp).padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.fingerGap(10.dp, muiButtonHeight(small = true))),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // The first button takes the highlight from the list; with nothing recorded yet that's Series options.
