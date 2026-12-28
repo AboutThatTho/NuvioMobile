@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"Potrivește tema"</string>
     <string name="iptv_settings_sync_logins">"Playlisturi și autentificări"</string>
-    <string name="iptv_settings_sync_logins_description">"Linkurile tale IPTV, numele de utilizator și parolele."</string>
+    <string name="iptv_settings_sync_logins_description">"Linkurile tale IPTV, numele de utilizator și parolele. Și conectarea ta la Spotify."</string>
     <string name="iptv_settings_sync_vpn">"Profiluri VPN și protecție"</string>
     <string name="iptv_settings_sync_vpn_description">"Configurații VPN, profilul selectat și domeniul protecției automate."</string>
     <string name="iptv_settings_sync_favorites">"Favorite și grupuri"</string>

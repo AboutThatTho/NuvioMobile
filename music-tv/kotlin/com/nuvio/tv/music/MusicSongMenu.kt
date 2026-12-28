@@ -41,7 +41,7 @@ internal fun MusicSongMenu(
     val context = LocalContext.current
     val found by MusicSpotify.found.collectAsState()
     val song = found[picked.pendingSpotifyId] ?: picked
-    val liked by MusicLibrary.liked.collectAsState()
+    val liked = library.rememberLiked(song.videoId)
     var picking by remember { mutableStateOf(false) }
     if (picking) {
         MusicPlaylistPicker(onPick = { MusicLibrary.addToPlaylist(it, song); onClose() }, onClose = onClose)
@@ -63,7 +63,7 @@ internal fun MusicSongMenu(
         if (song.videoId.isNotBlank()) {
             MusicQueueRows(song, onClose)
             NuTubeSheetRow(
-                stringResource(if (liked.any { it.videoId == song.videoId }) R.string.music_menu_unlike else R.string.music_menu_like),
+                stringResource(if (liked) R.string.music_menu_unlike else R.string.music_menu_like),
                 onClick = { onClose(); MusicLikes.toggle(song) }
             )
             NuTubeSheetRow(stringResource(R.string.music_p2_add_to_playlist), onClick = { picking = true })

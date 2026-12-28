@@ -690,6 +690,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage()
 - `MobileTvNuTube.kt`: TvNuTubePage()
+- `MobileTvParty.kt`: PartyLine(), TvPartyPage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), MobileOnTvBar(), +5
 - `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
@@ -1920,7 +1921,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
 - `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
-- `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
+- `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), musicSongRow(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), +5
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
 - `MusicEmbyScreen.kt`: MusicEmbyScreen()
@@ -1938,12 +1939,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
-- `MusicLikes.kt`: MusicLikes
+- `MusicLikes.kt`: rememberLiked(), MusicLikes
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
-- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel()
+- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel(), sungShare()
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()
@@ -3366,6 +3367,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
 - `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, SavedSetup, DriveStart, CloudChoice, LiveTvCloudSync
 - `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
+- `MusicListMerge.kt`: MusicListMerge
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
 - `SetupSyncProjection.kt`: SetupSyncProjection
 - `SportsFollowsSync.kt`: SportsFollowsSync
@@ -3449,10 +3451,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
-
-## tv/mobile
-
-- `MobileTvParty.kt`: PartyLine(), TvPartyPage()
 
 ## tv/settings/sharing
 

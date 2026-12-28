@@ -639,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafit"</string>
     <string name="iptv_settings_backdrop_match_theme">"Ikuti Tema"</string>
     <string name="iptv_settings_sync_logins">"Playlist dan login"</string>
-    <string name="iptv_settings_sync_logins_description">"Tautan IPTV, nama pengguna, dan kata sandi Anda."</string>
+    <string name="iptv_settings_sync_logins_description">"Tautan IPTV, nama pengguna, dan kata sandi Anda. Juga status masuk Spotify Anda."</string>
     <string name="iptv_settings_sync_vpn">"Profil dan perlindungan VPN"</string>
     <string name="iptv_settings_sync_vpn_description">"Konfigurasi VPN, profil terpilih, dan cakupan perlindungan otomatis."</string>
     <string name="iptv_settings_sync_favorites">"Favorit dan grup"</string>

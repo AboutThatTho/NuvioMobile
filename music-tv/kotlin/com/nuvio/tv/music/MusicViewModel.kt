@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -234,6 +235,10 @@ class MusicViewModel @Inject constructor(
             // Home's Find Your Mood row, once the rest of Home has loaded.
             homeJob?.join()
             if (_state.value.explore.sections.isEmpty()) loadExplore()
+        }
+        // A like or unlike made anywhere shows in Liked Songs at once.
+        viewModelScope.launch {
+            MusicAccountRepository.liked.drop(1).collect { liked -> _state.update { it.copy(accountLibrary = it.accountLibrary.copy(liked = liked)) } }
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while
         // the personal tabs are open; recents are left out so playback does not churn it.

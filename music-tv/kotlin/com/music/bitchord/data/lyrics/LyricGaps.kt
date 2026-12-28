@@ -38,3 +38,51 @@ internal fun List<LyricLine>.withInstrumentalGaps(): List<LyricLine> {
     }
     return out
 }
+
+/**
+ * Gives every timed line an end, then marks the instrumental breaks after them. A source that only says when a line
+ * starts leaves the next line's start as its end, so one short line would light up for as long as the break lasts.
+ * Those lines get the time their length takes at this song's own pace; ends a source does state are kept.
+ */
+internal fun List<LyricLine>.withSungEnds(): List<LyricLine> {
+    val paces = mapIndexedNotNull { index, line ->
+        val next = getOrNull(index + 1)
+        if (line.isGap || next == null) return@mapIndexedNotNull null
+        val sungMs = (if (line.endsBefore(next)) line.endMs else next.timeMs) - line.timeMs
+        if (sungMs > 0) sungMs.toDouble() / line.text.length else null
+    }.sorted()
+    // The middle one, so that a few lines with a break after them don't count.
+    val pace = (paces.getOrNull((paces.size - 1) / 2) ?: MAX_MS_PER_CHAR).coerceAtMost(MAX_MS_PER_CHAR)
+
+    return mapIndexed { index, line ->
+        val next = getOrNull(index + 1)
+        when {
+            line.isGap || (line.hasKnownEnd && (next == null || line.endsBefore(next))) -> line
+            // A blank stamp says where the singing stops.
+            next?.isGap == true && !line.isWordSynced -> line.copy(sungUntilMs = next.timeMs)
+            else -> {
+                val lengthMs = (line.text.length * pace * SLOWER_THAN_USUAL).toLong().coerceAtLeast(MIN_SUNG_MS)
+                line.endingBy(line.timeMs + lengthMs, next?.timeMs ?: Long.MAX_VALUE)
+            }
+        }
+    }.withInstrumentalGaps()
+}
+
+private fun LyricLine.endsBefore(next: LyricLine) = hasKnownEnd && endMs < next.timeMs
+
+/** This line, sung until [guessMs] at the latest and never past [nextMs]; its last word keeps at least [MIN_SUNG_MS]. */
+private fun LyricLine.endingBy(guessMs: Long, nextMs: Long): LyricLine {
+    val last = words.lastOrNull() ?: return copy(sungUntilMs = minOf(guessMs, nextMs))
+    val end = minOf(last.endMs, maxOf(guessMs, last.startMs + MIN_SUNG_MS))
+    val syllables = last.syllables.map { it.copy(endMs = maxOf(it.startMs, minOf(it.endMs, end))) }
+    return copy(words = words.dropLast(1) + last.copy(endMs = end, syllables = syllables))
+}
+
+/** The slowest pace a line without an end is given: a slow ballad's. */
+private const val MAX_MS_PER_CHAR = 400.0
+
+/** How much longer than the song's usual pace a line may take before the rest counts as music. */
+private const val SLOWER_THAN_USUAL = 1.3
+
+/** Even a line of one word may be held this long. */
+private const val MIN_SUNG_MS = 3_000L

@@ -126,7 +126,9 @@ internal class MusicSpotifyLikes(
     suspend fun sync(): Int = working.withLock {
         sendWaiting()
         val tracks = spotify.liked()
+        relink(tracks)
         dropUnliked(tracks.mapTo(HashSet()) { it.id })
+        addLengths(tracks)
         val unlinked = tracks.filter { it.id !in record.links }
         // Slow for thousands of songs, so not on the main thread; and before the rest, which nothing may come between.
         val keys = withContext(Dispatchers.Default) { unlinked.associate { it.id to MusicMatchKeys.song(it.title, it.artist) } }
@@ -134,6 +136,30 @@ internal class MusicSpotifyLikes(
         val unliking = record.waiting.flatMapTo(HashSet()) { it.tracks }
         add(tracks, tracks.filter { it.id !in record.links && it.id !in unliking }.distinctBy { it.id }, known, keys)
         tracks.size
+    }
+
+    /** Another device of theirs found a song's YouTube Music one, and Setup Sync brought it in the place of the one linked here. */
+    private suspend fun relink(tracks: List<SpotifyTrack>) {
+        var here = emptyList<StoredSong>()
+        library.change { it.also { here = it } }
+        val ids = here.mapTo(HashSet()) { it.videoId }
+        val lost = tracks.filter { record.links[it.id]?.let { id -> id !in ids } == true }
+        if (lost.isEmpty()) return
+        val linked = record.links.values.toHashSet()
+        // Those keep Spotify's names, so they are the same to the letter.
+        val free = here.filter { it.videoId !in linked && !it.toSong().isUnmatchedSpotify }.associateBy { it.title to it.artist }
+        val again = lost.mapNotNull { track ->
+            val id = pendingId(track.id).takeIf { it in ids } ?: free[track.title to track.artist]?.videoId
+            id?.let { track.id to it }
+        }
+        if (again.isNotEmpty()) record = record.copy(links = record.links + again)
+    }
+
+    /** Songs that lost their length ([MusicSpotifyStore.forgetGuesses]) get Spotify's. */
+    private fun addLengths(tracks: List<SpotifyTrack>) = library.change { liked ->
+        if (liked.none { it.durationText == null }) return@change liked
+        val named = tracks.associateBy { pendingId(it.id) }
+        liked.map { song -> if (song.durationText != null) song else named[song.videoId]?.toPendingSong()?.toStored() ?: song }
     }
 
     /** Takes out what was liked on both sides and no longer is on Spotify, whose list is [ids]. */
@@ -155,11 +181,14 @@ internal class MusicSpotifyLikes(
         library.change { liked ->
             // One liked here by hand is taken for Spotify's, not put beside it.
             val linked = record.links.values.toHashSet()
-            val own = liked.filter { it.videoId !in linked }.associateByTo(HashMap()) { MusicMatchKeys.song(it.title, it.artist) }
+            val ids = liked.mapTo(HashSet()) { it.videoId }
+            val own = liked.filter { it.videoId !in linked && !it.toSong().isUnmatchedSpotify }.associateByTo(HashMap()) { MusicMatchKeys.song(it.title, it.artist) }
             val songs = new.map { track ->
                 val pending = track.toPendingSong()
-                val mine = own[keys[track.id] ?: MusicMatchKeys.song(track.title, track.artist)]?.toSong()?.takeIf { sameLength(it, pending) }
-                val song = (known[track.id] ?: mine ?: pending).toStored()
+                val mine = own[keys[track.id] ?: MusicMatchKeys.song(track.title, track.artist)]?.toSong()
+                    ?.takeIf { it.title == track.title && it.artist == track.artist || sameLength(it, pending) }
+                // Another device of theirs may have brought it here already, by way of Setup Sync.
+                val song = (if (pending.videoId in ids) pending else known[track.id] ?: mine ?: pending).toStored()
                 links[track.id] = song.videoId
                 song
             }
@@ -183,15 +212,5 @@ internal class MusicSpotifyLikes(
 }
 
 /** [liked] with [new] put in: each after the song before it in [order] (video ids, newest first), or first of all. */
-internal fun likedInOrder(liked: List<StoredSong>, order: List<String>, new: List<StoredSong>): List<StoredSong> {
-    val present = liked.mapTo(HashSet()) { it.videoId }
-    val adding = new.filter { it.videoId !in present }.associateBy { it.videoId }
-    if (adding.isEmpty()) return liked
-    // The new songs that follow each song here, and those before all of them ("").
-    val following = HashMap<String, MutableList<StoredSong>>()
-    var after = ""
-    for (id in order.distinct()) {
-        if (id in present) after = id else adding[id]?.let { following.getOrPut(after) { ArrayList() } += it }
-    }
-    return following[""].orEmpty() + liked.flatMap { listOf(it) + following[it.videoId].orEmpty() }
-}
+internal fun likedInOrder(liked: List<StoredSong>, order: List<String>, new: List<StoredSong>): List<StoredSong> =
+    inOrder(liked, order, new) { it.videoId }

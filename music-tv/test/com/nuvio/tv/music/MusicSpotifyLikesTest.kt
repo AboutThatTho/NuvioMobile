@@ -189,4 +189,25 @@ class MusicSpotifyLikesTest {
         sync()
         assertEquals("Long after, it was unliked there", listOf("v1"), ids)
     }
+
+    @Test
+    fun `songs another device of theirs brought in are the same likes`() {
+        // Setup Sync came before the first look at Spotify; the other device found t1 already.
+        here = listOf(song("v1").copy(title = "Song t1", durationText = "9:59"), song("sp:t2").copy(title = "Song t2")).map { it.toStored() }
+        onSpotify = listOf("t1", "t2", "t3")
+        sync()
+        assertEquals(listOf("v1", "sp:t2", "sp:t3"), ids)
+        // The other device found t2 and t3.
+        here = here.map { it.copy(videoId = it.videoId.replace("sp:t", "v")) }
+        sync()
+        assertEquals(listOf("v1", "v2", "v3"), ids)
+        onSpotify = listOf("t1", "t3")
+        sync()
+        assertEquals(listOf("v1", "v3"), ids)
+        // Unliked on a device without the sign-in: it doesn't come back, and Spotify keeps it.
+        here = here.drop(1)
+        sync()
+        assertEquals(listOf("v3"), ids)
+        assertEquals(listOf("t1", "t3"), onSpotify)
+    }
 }

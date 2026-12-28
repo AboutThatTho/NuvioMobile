@@ -28,6 +28,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.listTopFade
 
 /** A playlist kept on this TV. */
@@ -42,6 +43,7 @@ internal fun MusicLocalPlaylistScreen(
     pageArt: MusicPageArt = remember { MusicPageArt() }
 ) {
     val playing by rememberPlayingSong()
+    val upright = rememberIsMobileView()
     val songs = remember(playlist.songs) { playlist.songs.map { it.toSong() } }
     val columns = rememberTrackColumns(songs)
     val playFocus = remember { FocusRequester() }
@@ -66,7 +68,7 @@ internal fun MusicLocalPlaylistScreen(
                 title = playlist.name,
                 line = pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
                 description = "",
-                glow = tint,
+                pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
                 cover = { size -> MusicCollectionCover(size, playlist.name, url = null, mixed = songs, onArtColor = onArt) }
@@ -99,7 +101,9 @@ internal fun MusicLocalPlaylistScreen(
                     isPlaying = playing.running && playing.videoId == song.videoId,
                     onClick = { onPlay(index) },
                     columns = columns,
-                    modifier = Modifier.padding(horizontal = 26.dp)
+                    modifier = musicSongRow(),
+                    numbered = !upright,
+                    cover = if (upright) 52.dp else 44.dp
                 )
             }
         }

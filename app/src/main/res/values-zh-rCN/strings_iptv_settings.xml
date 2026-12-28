@@ -639,7 +639,7 @@
     <string name="iptv_settings_backdrop_graphite">"石墨"</string>
     <string name="iptv_settings_backdrop_match_theme">"跟随主题"</string>
     <string name="iptv_settings_sync_logins">"播放列表和登录信息"</string>
-    <string name="iptv_settings_sync_logins_description">"你的 IPTV 链接、用户名和密码。"</string>
+    <string name="iptv_settings_sync_logins_description">"你的 IPTV 链接、用户名和密码。你的 Spotify 登录信息也会同步。"</string>
     <string name="iptv_settings_sync_vpn">"VPN 配置和保护"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN 配置、所选配置文件和自动保护范围。"</string>
     <string name="iptv_settings_sync_favorites">"收藏和分组"</string>

@@ -664,7 +664,7 @@
     <string name="iptv_settings_backdrop_graphite">"Graphite"</string>
     <string name="iptv_settings_backdrop_match_theme">"থিম মেলান"</string>
     <string name="iptv_settings_sync_logins">"প্লেলিস্ট ও লগিন"</string>
-    <string name="iptv_settings_sync_logins_description">"আপনার IPTV লিংক, ইউজারনেম ও পাসওয়ার্ড।"</string>
+    <string name="iptv_settings_sync_logins_description">"আপনার IPTV লিংক, ইউজারনেম ও পাসওয়ার্ড। আপনার Spotify সাইন-ইনও।"</string>
     <string name="iptv_settings_sync_vpn">"VPN প্রোফাইল ও সুরক্ষা"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN কনফিগারেশন, বেছে নেওয়া প্রোফাইল এবং স্বয়ংক্রিয় সুরক্ষার পরিধি।"</string>
     <string name="iptv_settings_sync_favorites">"প্রিয় ও গ্রুপ"</string>

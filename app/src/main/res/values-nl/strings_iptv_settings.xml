@@ -629,7 +629,7 @@
     <string name="iptv_settings_backdrop_graphite">"Grafiet"</string>
     <string name="iptv_settings_backdrop_match_theme">"Zoals het thema"</string>
     <string name="iptv_settings_sync_logins">"Playlists en logins"</string>
-    <string name="iptv_settings_sync_logins_description">"Je IPTV-links, gebruikersnamen en wachtwoorden."</string>
+    <string name="iptv_settings_sync_logins_description">"Je IPTV-links, gebruikersnamen en wachtwoorden. Ook je Spotify-aanmelding."</string>
     <string name="iptv_settings_sync_vpn">"VPN-profielen en bescherming"</string>
     <string name="iptv_settings_sync_vpn_description">"VPN-configuraties, gekozen profiel en reikwijdte van de automatische bescherming."</string>
     <string name="iptv_settings_sync_favorites">"Favorieten en groepen"</string>

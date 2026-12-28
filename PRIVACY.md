@@ -10,7 +10,7 @@ Nuvio One uses a Nuvio account for sign-in. Account authentication is handled by
 
 ## Setup Sync (optional)
 
-If you turn on Setup Sync, the app keeps a copy of your setup on our own server, so your devices stay the same: playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look and layout settings, Discover ratings, channels you made there and saved questions, and VPN profiles if you turn that part on. IPTV usernames and passwords are part of it unless you turn that part off.
+If you turn on Setup Sync, the app keeps a copy of your setup on our own server, so your devices stay the same: playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look and layout settings, Discover ratings, channels you made there and saved questions, Music's liked songs and playlists, and VPN profiles if you turn that part on. IPTV usernames and passwords and the Spotify sign-in are part of it unless you turn that part off.
 
 **It is encrypted on your device before it is sent.** Only your Nuvio account can open it: the key is kept there and on your own devices, so signing in to Nuvio is enough on a new device. The key is never stored on our server, so a copy of what is stored there opens nothing, for us, for the company that runs the server for us (Cloudflare) or for anyone who steals it. It does mean that anyone who can sign in to your Nuvio account can open your setup, and that Nuvio, which runs those accounts, could too. A recovery code made in 1.3.0-beta.2 or beta.3 opens it as well, until a device is removed.
 

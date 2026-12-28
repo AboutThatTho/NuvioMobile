@@ -790,7 +790,7 @@
     <string name="iptv_settings_guides_none_added">"Nenhum outro guia adicionado ainda. Adicione um em Fontes de EPG."</string>
     <string name="iptv_settings_backup_channel_description">"Se um canal não abrir ou um sinal direto continuar travando, tente outro sinal da mesma emissora. Durante um jogo ao vivo, tente primeiro outro canal que esteja transmitindo o jogo."</string>
     <string name="iptv_settings_missing_drive_help">"O próprio Android não encontrou a unidade. Veja se o aparelho a mostra nas configurações dele (Armazenamento). Unidades grandes costumam precisar de mais energia do que a porta USB fornece: use uma com fonte própria ou um hub USB alimentado. A unidade deve estar formatada como exFAT (NTFS é só leitura em muitos aparelhos, e FAT32 não aceita arquivos acima de 4 GB). Não a configure como \"armazenamento do dispositivo\": use como armazenamento removível."</string>
-    <string name="iptv_settings_sync_logins_description">"Seus links de IPTV, usuários e senhas."</string>
+    <string name="iptv_settings_sync_logins_description">"Seus links de IPTV, usuários e senhas. Também seu login do Spotify."</string>
     <string name="iptv_settings_sync_vpn_description">"Configurações de VPN, perfil selecionado e escopo da proteção automática."</string>
     <string name="iptv_settings_sync_favorites_description">"Canais favoritos, canais ocultos e ordem dos grupos."</string>
     <string name="iptv_settings_sync_home_rows_description">"Fileiras de TV ao vivo, Esportes e On Demand que você adicionou à Tela inicial. Compartilhadas com o celular também."</string>

@@ -1045,7 +1045,7 @@ class LiveTvPreferences @Inject internal constructor(
 
     private suspend fun exportForBackupOnce(includeNetworkFolder: Boolean): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
-        val data = exportForSyncOnce()
+        val data = exportForSyncOnce().also(com.nuvio.tv.livetv.sync.MusicListMerge::dropSignIns)
         val sharingValues=JSONObject();sharingExport(sharingValues,true)
         data.put(com.nuvio.tv.settings.sharing.SharingBackup.KEY,JSONObject(com.nuvio.tv.settings.sharing.SharingBackup.encode((kotlinx.serialization.json.Json.parseToJsonElement(sharingValues.toString()) as kotlinx.serialization.json.JsonObject)).toString()))
         data.put(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,JSONObject().put("t","str").put("v",com.nuvio.tv.settings.sharing.SharingPolicy.current.encode()))
@@ -1100,6 +1100,7 @@ class LiveTvPreferences @Inject internal constructor(
             }
         } else data
         preferenceSettings.combineBackup(setup)
+        com.nuvio.tv.livetv.sync.MusicListMerge.combineBackup(context, setup)
         val changed = importFromSync(com.nuvio.tv.livetv.sync.projectXtreamBackupHosts(setup, currentPlaylists()))
         DeviceSettingsBackup.networkFolder(device)?.let { folder ->
             check(kotlinx.coroutines.withContext(Dispatchers.IO) { NetworkFolderStore.restoreFromBackup(context, folder) }) {

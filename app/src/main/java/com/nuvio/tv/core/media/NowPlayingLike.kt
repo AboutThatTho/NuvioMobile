@@ -14,6 +14,7 @@ import com.nuvio.tv.music.MusicLikes
 import com.nuvio.tv.music.MusicMatchKeys
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.music.StoredSong
+import com.nuvio.tv.music.rememberLiked
 import com.nuvio.tv.radio.RadioSongLike
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -34,17 +35,17 @@ fun rememberNowPlayingHeart(now: NowPlayingInfo): NowPlayingHeart? {
     LaunchedEffect(Unit) {
         runCatching { InAppMusic.open(context).let { music -> withContext(Dispatchers.IO) { music.musicLibrary.init(context) } } }
     }
-    val library = MusicRuntime.open.collectAsState().value?.musicLibrary ?: return null
+    val music = MusicRuntime.open.collectAsState().value ?: return null
     val onAir by RadioSongLike.onAir.collectAsState()
-    val songs by library.liked.collectAsState()
     if (now.source == NowPlayingSource.MUSIC) {
         val id = now.videoId ?: return null
-        return NowPlayingHeart(remember(songs, id) { songs.any { it.videoId == id } }) {
+        return NowPlayingHeart(music.rememberLiked(id)) {
             InAppMusic.state.value.song?.takeIf { it.videoId == id }?.let(MusicLikes::toggle)
         }
     }
     val named = remember(now.source, now.title, now.subtitle, now.videoId, onAir) { NowPlayingLike.named(now, onAir) }
         ?: return null
+    val songs by music.musicLibrary.liked.collectAsState()
     // Keyed, so a new song never shows the heart of the one before it.
     val liked = key(named) {
         produceState(false, songs) {

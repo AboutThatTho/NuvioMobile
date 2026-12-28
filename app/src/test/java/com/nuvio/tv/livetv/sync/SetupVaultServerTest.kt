@@ -54,11 +54,12 @@ class SetupVaultServerTest {
     }
 
     private var asked = 0
+    private var downloads = 0
     private fun device(
         name: String, person: String?, storage: Context = Storage("$name $person"), app: String = "test-app", nuvio: AccountKey = Accounts(works = false)
     ): SetupVault {
         val login = MutableStateFlow(if (person == null) AuthState.SignedOut else AuthState.FullAccount(person, "$person@mail.test"))
-        val http = OkHttpClient.Builder().addInterceptor { asked++; it.proceed(it.request()) }.build()
+        val http = OkHttpClient.Builder().addInterceptor { asked++; if (it.request().run { method == "GET" && url.encodedPath.endsWith("/shared") }) downloads++; it.proceed(it.request()) }.build()
         return SetupVault(storage, address!!.toHttpUrl(), http, login, { person?.let { URL("$address/login/$it").readText() } }, Plain, nuvio, app, pollMs = 50)
     }
 
@@ -99,6 +100,19 @@ class SetupVaultServerTest {
         assertEquals("my-playlist-password", runBlocking { tv.earlierCopy() }?.getString("v"))
         val stored = URL("$address/stored").readText()
         for (secret in listOf("my-playlist-password", ann, "mail.test")) assertFalse(stored.contains(secret))
+    }
+
+    @Test fun `the setup isn't downloaded again until another device changed it`() {
+        val ann = person()
+        val nuvio = Accounts()
+        val tv = device("tv", ann, nuvio = nuvio).on()
+        tv.save(null, "first")
+        fun downloads(what: () -> Unit) = downloads.let { before -> what(); downloads - before }
+        assertEquals(0, downloads { assertEquals("first", tv.value()) })
+        val phone = device("phone", ann, nuvio = nuvio).on()
+        assertEquals(DriveSave.SAVED, phone.save(runBlocking { phone.savedCopy() }?.version, "second"))
+        assertEquals(1, downloads { assertEquals("second", tv.value()) })
+        assertEquals(0, downloads { assertEquals("second", tv.value()) })
     }
 
     @Test fun `a device keeps its place after a restart, and stops while signed out`() {
