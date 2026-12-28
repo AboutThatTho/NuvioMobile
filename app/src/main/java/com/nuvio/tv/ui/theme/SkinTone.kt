@@ -84,9 +84,9 @@ internal class SkinToneMixer(private val base: ThemeColorPalette) {
     }
 }
 
-internal fun Color.readable(): Color {
+internal fun Color.readable(bright: Float = 0.30f): Color {
     var c = this
-    while (c.luminance() < 0.30f) c = lerp(c, Color.White, 0.08f)
+    while (c.luminance() < bright) c = lerp(c, Color.White, 0.08f)
     return c
 }
 

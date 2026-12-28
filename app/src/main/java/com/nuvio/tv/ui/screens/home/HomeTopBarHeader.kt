@@ -157,6 +157,7 @@ fun HomeTopBarHeader(
     com.nuvio.tv.mobile.SidewaysPhoneScale { Row(
         modifier = modifier
             .padding(end = com.nuvio.tv.mobile.homeTopBarEnd(com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END)), top = com.nuvio.tv.mobile.homeTopBarTop(28.dp)) // Phone edge
+            .topBarShade(NuvioTheme.skin.overlayInk) { barAlpha }
             .graphicsLayer {
                 alpha = barAlpha
                 if (touch && barAlpha == 0f) translationY = -2f * (size.height + 28.dp.toPx()) // Out of a finger's reach too

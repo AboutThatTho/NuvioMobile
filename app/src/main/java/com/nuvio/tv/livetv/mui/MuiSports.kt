@@ -1169,7 +1169,7 @@ private fun Sections(
         SportsHighlight(spotId, listState, ready = { id -> groups.firstNotNullOfOrNull { group -> group.second.firstOrNull { it.id == id } }?.let { onReady(it) } }) { id ->
             val highlighted = id?.let { groups.firstNotNullOfOrNull { group -> group.second.firstOrNull { it.id == id } } }
                 ?: groups.firstOrNull()?.second?.firstOrNull()
-            panel(highlighted, Modifier.width(SIDE_PANEL_W).fillMaxHeight().padding(end = 40.dp, top = 4.dp))
+            panel(highlighted, Modifier.width(SIDE_PANEL_W).fillMaxHeight().padding(end = 28.dp, top = 4.dp))
         }
     }
     }

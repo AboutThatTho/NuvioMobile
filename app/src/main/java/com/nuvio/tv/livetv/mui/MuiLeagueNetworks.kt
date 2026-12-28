@@ -139,7 +139,7 @@ internal fun MuiLeagueNetworks(
         }
         return
     }
-    Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
+    Row(Modifier.fillMaxSize().padding(end = 28.dp, bottom = 24.dp)) {
         list(Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight())
         Spacer(Modifier.width(28.dp))
         val shown = playingTile ?: ordered.firstOrNull { it.network.id == focusedId } ?: ordered.firstOrNull()

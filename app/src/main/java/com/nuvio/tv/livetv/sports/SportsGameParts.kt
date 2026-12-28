@@ -50,6 +50,7 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.readable
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -69,7 +70,7 @@ internal class GuideLine(val kind: GuideKind, val text: String, val detail: Stri
 /** The colour for a [GuideKind]: green showing it, the accent later, amber something else on, grey unknown. */
 internal fun guideColor(kind: GuideKind, accent: Color): Color = when (kind) {
     GuideKind.NOW -> SportsLook.Good
-    GuideKind.LATER -> accent
+    GuideKind.LATER -> accent.readable(0.45f) // Words on a highlighted row too
     GuideKind.OTHER -> NuvioColors.Warning
     GuideKind.UNKNOWN, GuideKind.ENDED -> SportsLook.Dim
 }
