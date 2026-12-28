@@ -64,6 +64,7 @@ internal class SettingsScreenHarness(
     private val style: SettingsUiStyle = SettingsUiStyle.ZEN,
     private val skin: AppSkin = AppSkin.CLASSIC,
     mode: ExperienceMode = ExperienceMode.ADVANCED,
+    ambient: AmbientModeSettingsUiState = AmbientModeSettingsUiState(),
 ) {
     private val store = ViewModelStore()
     private val owner = object : ViewModelStoreOwner {
@@ -92,7 +93,7 @@ internal class SettingsScreenHarness(
             every { streamBadgeUiState } returns MutableStateFlow(StreamBadgeSettingsUiState())
             every { customPosterQrState } returns MutableStateFlow(CustomPosterQrState())
         })
-        put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AmbientModeSettingsUiState()) })
+        put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(ambient) })
         put(mockk<PlaybackSettingsViewModel>(relaxed = true) {
             every { playerSettings } returns flowOf(PlayerSettings())
             every { transparentLetterbox } returns flowOf(false)

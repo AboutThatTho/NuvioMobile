@@ -545,7 +545,8 @@
 <string name="setup_help_remote">শুধু আপনার রিমোট ব্যবহার করুন</string>
 <string name="setup_check_tv">টিভি সেটিংস পরীক্ষা করুন</string>
     <string name="ambient_mode_source">ছবি আসবে</string>
-    <string name="ambient_mode_source_subtitle">আপনার ক্যাটালগের আর্টওয়ার্ক, বা এই ডিভাইসে থাকা আপনার নিজের ছবি।</string>
+    <string name="ambient_mode_source_subtitle">সিনেমা ও টিভি শোর ছবি, অথবা এই ডিভাইসে থাকা আপনার নিজের ছবি।</string>
+    <string name="ambient_mode_source_artwork">সিনেমা ও টিভি শোর ছবি</string>
     <string name="ambient_mode_source_photos">আপনার ছবি</string>
     <string name="ambient_mode_album">ফটো অ্যালবাম</string>
     <string name="ambient_mode_album_subtitle">এই ডিভাইসে বা USB ড্রাইভে থাকা কোন ছবির ফোল্ডার দেখানো হবে।</string>

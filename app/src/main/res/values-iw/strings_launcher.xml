@@ -551,7 +551,8 @@
 <string name="setup_help_remote">פשוט השתמשו בשלט</string>
 <string name="setup_check_tv">בדיקת הגדרות הטלוויזיה</string>
     <string name="ambient_mode_source">מקור התמונות</string>
-    <string name="ambient_mode_source_subtitle">תמונות מהקטלוגים שלכם, או תמונות משלכם במכשיר הזה.</string>
+    <string name="ambient_mode_source_subtitle">תמונות מסרטים וסדרות או תמונות אישיות במכשיר זה.</string>
+    <string name="ambient_mode_source_artwork">תמונות סרטים וסדרות</string>
     <string name="ambient_mode_source_photos">התמונות שלכם</string>
     <string name="ambient_mode_album">אלבום תמונות</string>
     <string name="ambient_mode_album_subtitle">איזו תיקיית תמונות להציג, במכשיר הזה או בכונן USB.</string>

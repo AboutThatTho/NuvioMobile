@@ -557,7 +557,8 @@
 <string name="setup_help_remote">استخدم جهاز التحكم فقط</string>
 <string name="setup_check_tv">فحص إعدادات التلفزيون</string>
     <string name="ambient_mode_source">مصدر الصور</string>
-    <string name="ambient_mode_source_subtitle">صور من قوائمك، أو صورك الخاصة على هذا الجهاز.</string>
+    <string name="ambient_mode_source_subtitle">صور الأفلام والمسلسلات أو صورك الخاصة على هذا الجهاز.</string>
+    <string name="ambient_mode_source_artwork">صور الأفلام والمسلسلات</string>
     <string name="ambient_mode_source_photos">صورك</string>
     <string name="ambient_mode_album">ألبوم الصور</string>
     <string name="ambient_mode_album_subtitle">مجلد الصور الذي يُعرض، على هذا الجهاز أو على محرك USB.</string>

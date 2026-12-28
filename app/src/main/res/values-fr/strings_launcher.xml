@@ -548,7 +548,8 @@
 <string name="setup_help_remote">Utilisez simplement la télécommande</string>
 <string name="setup_check_tv">Vérifier les réglages de la TV</string>
     <string name="ambient_mode_source">Source des images</string>
-    <string name="ambient_mode_source_subtitle">Les visuels de vos catalogues, ou vos propres photos sur cet appareil.</string>
+    <string name="ambient_mode_source_subtitle">Visuels de films et de séries, ou vos propres photos sur cet appareil.</string>
+    <string name="ambient_mode_source_artwork">Visuels de films et séries</string>
     <string name="ambient_mode_source_photos">Vos photos</string>
     <string name="ambient_mode_album">Album photo</string>
     <string name="ambient_mode_album_subtitle">Le dossier de photos à afficher, sur cet appareil ou une clé USB.</string>

@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Brug bare fjernbetjeningen</string>
 <string name="setup_check_tv">Tjek tv-indstillinger</string>
     <string name="ambient_mode_source">Billeder fra</string>
-    <string name="ambient_mode_source_subtitle">Grafik fra dine kataloger eller dine egne fotos på denne enhed.</string>
+    <string name="ambient_mode_source_subtitle">Billeder fra film og serier eller dine egne fotos på denne enhed.</string>
+    <string name="ambient_mode_source_artwork">Billeder fra film og serier</string>
     <string name="ambient_mode_source_photos">Dine fotos</string>
     <string name="ambient_mode_album">Fotoalbum</string>
     <string name="ambient_mode_album_subtitle">Hvilken mappe med fotos der vises, på denne enhed eller et USB-drev.</string>

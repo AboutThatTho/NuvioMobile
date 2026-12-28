@@ -551,7 +551,8 @@
 <string name="setup_help_remote">Wystarczy pilot</string>
 <string name="setup_check_tv">Sprawdź ustawienia telewizora</string>
     <string name="ambient_mode_source">Źródło zdjęć</string>
-    <string name="ambient_mode_source_subtitle">Grafiki z Twoich katalogów lub własne zdjęcia na tym urządzeniu.</string>
+    <string name="ambient_mode_source_subtitle">Grafiki filmów i seriali lub własne zdjęcia na tym urządzeniu.</string>
+    <string name="ambient_mode_source_artwork">Grafiki filmów i seriali</string>
     <string name="ambient_mode_source_photos">Twoje zdjęcia</string>
     <string name="ambient_mode_album">Album zdjęć</string>
     <string name="ambient_mode_album_subtitle">Który folder ze zdjęciami pokazywać, na tym urządzeniu lub dysku USB.</string>

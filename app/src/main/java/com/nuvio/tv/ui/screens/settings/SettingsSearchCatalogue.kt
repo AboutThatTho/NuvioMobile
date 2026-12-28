@@ -222,6 +222,14 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_mode_source, R.string.ambient_mode_source_subtitle)
         row(R.string.ambient_mode_album, R.string.ambient_mode_album_subtitle)
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
+        row(R.string.ambient_allow_tv_sleep, R.string.ambient_allow_tv_sleep_subtitle)
+        row(R.string.ambient_slide_duration, R.string.ambient_slide_duration_subtitle)
+        row(R.string.ambient_include_catalogs, R.string.ambient_include_catalogs_subtitle)
+        row(R.string.ambient_continue_watching, R.string.ambient_continue_watching_subtitle)
+        row(R.string.ambient_watchlist, R.string.ambient_watchlist_subtitle)
+        row(R.string.ambient_tmdb_movies, R.string.ambient_tmdb_movies_subtitle)
+        row(R.string.ambient_tmdb_tv, R.string.ambient_tmdb_tv_subtitle)
+        row(R.string.ambient_trending_period, R.string.ambient_trending_period_subtitle)
     }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)

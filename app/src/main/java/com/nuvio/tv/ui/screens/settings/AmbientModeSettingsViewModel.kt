@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.domain.model.AmbientModeSettings
+import com.nuvio.tv.domain.model.AmbientTrendingPeriod
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.ui.screens.ambient.AmbientCatalog
@@ -54,6 +55,38 @@ class AmbientModeSettingsViewModel @Inject constructor(
 
     fun setShowDuringMusic(enabled: Boolean) {
         viewModelScope.launch { dataStore.setShowDuringMusic(enabled) }
+    }
+
+    fun setIncludeCatalogs(enabled: Boolean) {
+        viewModelScope.launch { dataStore.setIncludeCatalogs(enabled) }
+    }
+
+    fun setContinueWatchingCount(count: Int) {
+        viewModelScope.launch { dataStore.setContinueWatchingCount(count) }
+    }
+
+    fun setWatchlistCount(count: Int) {
+        viewModelScope.launch { dataStore.setWatchlistCount(count) }
+    }
+
+    fun setTrendingMovieCount(count: Int) {
+        viewModelScope.launch { dataStore.setTrendingMovieCount(count) }
+    }
+
+    fun setTrendingTvCount(count: Int) {
+        viewModelScope.launch { dataStore.setTrendingTvCount(count) }
+    }
+
+    fun setTrendingPeriod(period: AmbientTrendingPeriod) {
+        viewModelScope.launch { dataStore.setTrendingPeriod(period) }
+    }
+
+    fun setAllowTvSleep(allow: Boolean) {
+        viewModelScope.launch { dataStore.setAllowTvSleep(allow) }
+    }
+
+    fun setSlideHoldSeconds(seconds: Int) {
+        viewModelScope.launch { dataStore.setSlideHoldSeconds(seconds) }
     }
 
     fun setUsePhotos(enabled: Boolean) {

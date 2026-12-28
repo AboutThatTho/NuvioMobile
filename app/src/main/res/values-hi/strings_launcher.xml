@@ -545,7 +545,8 @@
 <string name="setup_help_remote">बस अपने रिमोट का उपयोग करें</string>
 <string name="setup_check_tv">टीवी सेटिंग जाँचें</string>
     <string name="ambient_mode_source">तस्वीरें कहाँ से</string>
-    <string name="ambient_mode_source_subtitle">आपके कैटलॉग का आर्टवर्क, या इस डिवाइस पर मौजूद आपकी अपनी फ़ोटो।</string>
+    <string name="ambient_mode_source_subtitle">फ़िल्मों और टीवी शो की तस्वीरें, या इस डिवाइस पर आपकी अपनी फ़ोटो।</string>
+    <string name="ambient_mode_source_artwork">फ़िल्मों और टीवी शो की तस्वीरें</string>
     <string name="ambient_mode_source_photos">आपकी फ़ोटो</string>
     <string name="ambient_mode_album">फ़ोटो एल्बम</string>
     <string name="ambient_mode_album_subtitle">इस डिवाइस या USB ड्राइव का कौन-सा फ़ोटो फ़ोल्डर दिखाना है।</string>

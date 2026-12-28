@@ -198,6 +198,15 @@ interface TmdbApi {
         @Query("page") page: Int = 1
     ): Response<TmdbDiscoverResponse>
 
+    /** Trending artwork with a selectable period, independent of the existing weekly catalog. */
+    @GET("trending/{media_type}/{time_window}")
+    suspend fun getAmbientTrending(
+        @Path("media_type") mediaType: String,
+        @Path("time_window") timeWindow: String,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String
+    ): Response<TmdbDiscoverResponse>
+
     /** TMDB's popular or top rated movies or shows ([list] "popular" or "top_rated"). */
     @GET("{media_type}/{list}")
     suspend fun getTitleList(
@@ -883,7 +892,8 @@ data class TmdbDiscoverResult(
     @Json(name = "popularity") val popularity: Double? = null,
     @Json(name = "genre_ids") val genreIds: List<Int>? = null,
     @Json(name = "origin_country") val originCountry: List<String>? = null,
-    @Json(name = "original_language") val originalLanguage: String? = null
+    @Json(name = "original_language") val originalLanguage: String? = null,
+    @Json(name = "adult") val adult: Boolean? = null
 )
 
 @JsonClass(generateAdapter = true)

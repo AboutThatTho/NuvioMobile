@@ -690,7 +690,8 @@
     <string name="link_music_not_found">Couldn\'t find “%1$s” in Music</string>
     <string name="link_music_nothing">There\'s no music to play yet</string>
     <string name="ambient_mode_source">Pictures From</string>
-    <string name="ambient_mode_source_subtitle">Artwork from your catalogs, or your own photos on this device.</string>
+    <string name="ambient_mode_source_subtitle">Movie and TV artwork, or your own photos on this device.</string>
+    <string name="ambient_mode_source_artwork">Movie &amp; TV Artwork</string>
     <string name="ambient_mode_source_photos">Your Photos</string>
     <string name="ambient_mode_album">Photo Album</string>
     <string name="ambient_mode_album_subtitle">Which folder of photos to show, on this device or a USB drive.</string>

@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Nimm einfach die Fernbedienung</string>
 <string name="setup_check_tv">TV-Einstellungen prüfen</string>
     <string name="ambient_mode_source">Bildquelle</string>
-    <string name="ambient_mode_source_subtitle">Bilder aus deinen Katalogen oder deine eigenen Fotos auf diesem Gerät.</string>
+    <string name="ambient_mode_source_subtitle">Film- und Serienbilder oder eigene Fotos auf diesem Gerät.</string>
+    <string name="ambient_mode_source_artwork">Film- und Serienbilder</string>
     <string name="ambient_mode_source_photos">Deine Fotos</string>
     <string name="ambient_mode_album">Fotoalbum</string>
     <string name="ambient_mode_album_subtitle">Welcher Fotoordner angezeigt wird, auf diesem Gerät oder einem USB-Laufwerk.</string>

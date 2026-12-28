@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Ambient Mode: besides your catalogs, it can show artwork from Continue Watching, your watchlist, and the movies and shows trending on TMDB. You choose how many titles come from each (by dondarrion, #127).
+- Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.
+- Ambient Mode: Allow TV to Sleep lets the TV go to sleep by its own timers while the pictures show. It is off unless you turn it on.
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
 - Phone: a menu that opens near the side of the screen no longer touches the edge, such as Rate on Discover.
 - nuTube on a phone: the Chapters heading on a video's page is written like the other headings.

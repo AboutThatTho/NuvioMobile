@@ -17,6 +17,8 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
+import com.nuvio.tv.domain.model.AmbientArtworkSources
+import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import androidx.test.core.app.ApplicationProvider
@@ -156,6 +158,13 @@ class SettingsScreenTest {
 
     @Test fun `nothing on Appearance is cut off`() {
         open(SettingsCategory.APPEARANCE)
+        nothingCutOff()
+    }
+
+    @Test fun `nothing on Appearance is cut off with every Ambient Mode source on`() {
+        val sources = AmbientArtworkSources(continueWatchingCount = 10, watchlistCount = 10, trendingMovieCount = 10, trendingTvCount = 10)
+        val ambient = AmbientModeSettings(slideHoldSeconds = 180, allowTvSleep = true, artwork = sources)
+        open(SettingsCategory.APPEARANCE, SettingsScreenHarness(ambient = AmbientModeSettingsUiState(settings = ambient)))
         nothingCutOff()
     }
 

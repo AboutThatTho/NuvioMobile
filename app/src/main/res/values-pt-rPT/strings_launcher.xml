@@ -548,7 +548,8 @@
 <string name="setup_help_remote">Use apenas o comando</string>
 <string name="setup_check_tv">Verificar definições da TV</string>
     <string name="ambient_mode_source">Imagens de</string>
-    <string name="ambient_mode_source_subtitle">Imagens dos seus catálogos ou as suas próprias fotos neste dispositivo.</string>
+    <string name="ambient_mode_source_subtitle">Imagens de filmes e séries ou as tuas fotografias neste dispositivo.</string>
+    <string name="ambient_mode_source_artwork">Imagens de filmes e séries</string>
     <string name="ambient_mode_source_photos">As suas fotos</string>
     <string name="ambient_mode_album">Álbum de fotos</string>
     <string name="ambient_mode_album_subtitle">Que pasta de fotos mostrar, neste dispositivo ou numa unidade USB.</string>

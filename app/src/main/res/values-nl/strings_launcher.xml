@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Gebruik gewoon de afstandsbediening</string>
 <string name="setup_check_tv">Tv-instellingen controleren</string>
     <string name="ambient_mode_source">Afbeeldingen uit</string>
-    <string name="ambient_mode_source_subtitle">Artwork uit je catalogi, of je eigen foto\'s op dit apparaat.</string>
+    <string name="ambient_mode_source_subtitle">Film- en seriebeelden of je eigen foto’s op dit apparaat.</string>
+    <string name="ambient_mode_source_artwork">Film- en seriebeelden</string>
     <string name="ambient_mode_source_photos">Je foto\'s</string>
     <string name="ambient_mode_album">Fotoalbum</string>
     <string name="ambient_mode_album_subtitle">Welke map met foto\'s wordt getoond, op dit apparaat of een USB-station.</string>

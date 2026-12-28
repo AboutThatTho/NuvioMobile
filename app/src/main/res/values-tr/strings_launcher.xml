@@ -545,7 +545,8 @@
 <string name="setup_help_remote">Yalnızca kumandanızı kullanın</string>
 <string name="setup_check_tv">TV ayarlarını kontrol et</string>
     <string name="ambient_mode_source">Görsel kaynağı</string>
-    <string name="ambient_mode_source_subtitle">Kataloglarınızdan görseller veya bu cihazdaki kendi fotoğraflarınız.</string>
+    <string name="ambient_mode_source_subtitle">Film ve dizi görselleri veya bu cihazdaki kendi fotoğraflarınız.</string>
+    <string name="ambient_mode_source_artwork">Film ve Dizi Görselleri</string>
     <string name="ambient_mode_source_photos">Fotoğraflarınız</string>
     <string name="ambient_mode_album">Fotoğraf albümü</string>
     <string name="ambient_mode_album_subtitle">Bu cihazdaki veya bir USB sürücüdeki hangi fotoğraf klasörü gösterilsin.</string>

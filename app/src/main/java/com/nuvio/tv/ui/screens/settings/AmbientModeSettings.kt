@@ -18,6 +18,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AmbientModeSettings
+import com.nuvio.tv.domain.model.AmbientArtworkSources
+import com.nuvio.tv.domain.model.AmbientTrendingPeriod
 
 @Composable
 internal fun AmbientModeSettingsCard(
@@ -64,6 +66,20 @@ internal fun AmbientModeSettingsCard(
                 value = timeoutLabel(settings.timeoutMinutes),
                 onClick = { showTimeoutDialog = true }
             )
+            SettingsToggleRow(
+                title = stringResource(R.string.ambient_allow_tv_sleep),
+                subtitle = stringResource(R.string.ambient_allow_tv_sleep_subtitle),
+                checked = settings.allowTvSleep,
+                onToggle = { viewModel.setAllowTvSleep(!settings.allowTvSleep) }
+            )
+            AmbientChoiceRow(
+                title = stringResource(R.string.ambient_slide_duration),
+                subtitle = stringResource(R.string.ambient_slide_duration_subtitle),
+                values = AmbientModeSettings.SLIDE_HOLD_OPTIONS_SECONDS,
+                selected = settings.slideHoldSeconds,
+                label = { stringResource(R.string.ambient_slide_seconds, it) },
+                onSelected = viewModel::setSlideHoldSeconds
+            )
             SettingsActionRow(
                 title = stringResource(R.string.ambient_mode_source),
                 subtitle = stringResource(
@@ -73,21 +89,64 @@ internal fun AmbientModeSettingsCard(
                 onClick = { showSourceDialog = true }
             )
             if (!settings.usePhotos) {
-                SettingsActionRow(
-                    title = stringResource(R.string.ambient_mode_catalogs),
-                    subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
-                    value = if (selectedCatalogs.isEmpty()) {
-                        stringResource(R.string.ambient_mode_catalogs_default)
-                    } else {
-                        stringResource(
-                            R.string.ambient_mode_catalogs_count,
-                            selectedCatalogs.size,
-                            AmbientModeSettings.MAX_CATALOGS
-                        )
-                    },
-                    enabled = uiState.catalogs.isNotEmpty(),
-                    onClick = { showCatalogsDialog = true }
+                SettingsToggleRow(
+                    title = stringResource(R.string.ambient_include_catalogs),
+                    subtitle = stringResource(R.string.ambient_include_catalogs_subtitle),
+                    checked = settings.artwork.includeCatalogs,
+                    onToggle = { viewModel.setIncludeCatalogs(!settings.artwork.includeCatalogs) }
                 )
+                if (settings.artwork.includeCatalogs) {
+                    SettingsActionRow(
+                        title = stringResource(R.string.ambient_mode_catalogs),
+                        subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
+                        value = if (selectedCatalogs.isEmpty()) {
+                            stringResource(R.string.ambient_mode_catalogs_default)
+                        } else {
+                            stringResource(
+                                R.string.ambient_mode_catalogs_count,
+                                selectedCatalogs.size,
+                                AmbientModeSettings.MAX_CATALOGS
+                            )
+                        },
+                        enabled = uiState.catalogs.isNotEmpty(),
+                        onClick = { showCatalogsDialog = true }
+                    )
+                }
+                AmbientCountRow(
+                    stringResource(R.string.ambient_continue_watching),
+                    stringResource(R.string.ambient_continue_watching_subtitle),
+                    settings.artwork.continueWatchingCount, viewModel::setContinueWatchingCount
+                )
+                AmbientCountRow(
+                    stringResource(R.string.ambient_watchlist),
+                    stringResource(R.string.ambient_watchlist_subtitle),
+                    settings.artwork.watchlistCount, viewModel::setWatchlistCount
+                )
+                AmbientCountRow(
+                    stringResource(R.string.ambient_tmdb_movies),
+                    stringResource(R.string.ambient_tmdb_movies_subtitle),
+                    settings.artwork.trendingMovieCount, viewModel::setTrendingMovieCount
+                )
+                AmbientCountRow(
+                    stringResource(R.string.ambient_tmdb_tv),
+                    stringResource(R.string.ambient_tmdb_tv_subtitle),
+                    settings.artwork.trendingTvCount, viewModel::setTrendingTvCount
+                )
+                if (settings.artwork.trendingMovieCount > 0 || settings.artwork.trendingTvCount > 0) {
+                    AmbientChoiceRow(
+                        title = stringResource(R.string.ambient_trending_period),
+                        subtitle = stringResource(R.string.ambient_trending_period_subtitle),
+                        values = AmbientTrendingPeriod.entries,
+                        selected = settings.artwork.trendingPeriod,
+                        label = { period ->
+                            stringResource(
+                                if (period == AmbientTrendingPeriod.DAY) R.string.ambient_trending_day
+                                else R.string.ambient_trending_week
+                            )
+                        },
+                        onSelected = viewModel::setTrendingPeriod
+                    )
+                }
             } else if (granted) {
                 SettingsActionRow(
                     title = stringResource(R.string.ambient_mode_album),
@@ -191,4 +250,51 @@ private fun timeoutLabel(minutes: Int): String =
 
 @Composable
 private fun sourceLabel(usePhotos: Boolean): String =
-    stringResource(if (usePhotos) R.string.ambient_mode_source_photos else R.string.ambient_mode_catalogs)
+    stringResource(if (usePhotos) R.string.ambient_mode_source_photos else R.string.ambient_mode_source_artwork)
+
+@Composable
+private fun AmbientCountRow(title: String, subtitle: String, selected: Int, onSelected: (Int) -> Unit) {
+    AmbientChoiceRow(
+        title = title,
+        subtitle = subtitle,
+        values = AmbientArtworkSources.COUNT_OPTIONS,
+        selected = selected,
+        label = { count ->
+            if (count == 0) stringResource(R.string.ambient_source_off)
+            else pluralStringResource(R.plurals.ambient_source_count, count, count)
+        },
+        onSelected = onSelected
+    )
+}
+
+@Composable
+private fun <T> AmbientChoiceRow(
+    title: String,
+    subtitle: String,
+    values: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    onSelected: (T) -> Unit
+) {
+    var showDialog by remember { mutableStateOf(false) }
+    SettingsActionRow(
+        title = title,
+        subtitle = subtitle,
+        value = label(selected),
+        onClick = { showDialog = true }
+    )
+    if (showDialog) {
+        SettingsSingleChoiceDialog(
+            title = title,
+            subtitle = subtitle,
+            options = values.map { SettingsPickerOption(it, label(it)) },
+            selectedValue = selected,
+            onOptionSelected = {
+                onSelected(it)
+                showDialog = false
+            },
+            onDismiss = { showDialog = false },
+            maxHeight = 360.dp
+        )
+    }
+}

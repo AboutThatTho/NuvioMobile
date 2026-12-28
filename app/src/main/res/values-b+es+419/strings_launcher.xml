@@ -458,7 +458,8 @@
 <string name="setup_help_remote">Usa solo el control remoto</string>
 <string name="setup_check_tv">Revisar los ajustes de la TV</string>
     <string name="ambient_mode_source">Imágenes de</string>
-    <string name="ambient_mode_source_subtitle">Imágenes de tus catálogos o tus propias fotos de este dispositivo.</string>
+    <string name="ambient_mode_source_subtitle">Imágenes de películas y series, o tus propias fotos en este dispositivo.</string>
+    <string name="ambient_mode_source_artwork">Imágenes de películas y series</string>
     <string name="ambient_mode_source_photos">Tus fotos</string>
     <string name="ambient_mode_album">Álbum de fotos</string>
     <string name="ambient_mode_album_subtitle">Qué carpeta de fotos se muestra, en este dispositivo o en una unidad USB.</string>

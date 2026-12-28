@@ -2950,7 +2950,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/domain/model
 
 - `Addon.kt`: Addon, enabledAddons(), CatalogDescriptor, CatalogExtra, AddonResource, AddonBehaviorHints, StremioAddonsConfig
-- `AmbientModeSettings.kt`: AmbientModeSettings
+- `AmbientModeSettings.kt`: AmbientModeSettings, AmbientArtworkSources, AmbientTrendingPeriod
 - `AppFont.kt`: AppFont
 - `AppIconOption.kt`: AppIconOption
 - `AppTheme.kt`: AppTheme
@@ -3692,11 +3692,12 @@ shared helpers: `docs/HELPERS.md`.
 - `AmbientDialogEffect.kt`: LocalAmbientIdleController, AmbientDialogEffect()
 - `AmbientIdleController.kt`: AmbientIdleController
 - `AmbientModeHost.kt`: AmbientModeHost()
-- `AmbientModeViewModel.kt`: AmbientModeViewModel
+- `AmbientModeViewModel.kt`: AmbientProfileSlides, AmbientModeViewModel
 - `AmbientMotion.kt`: AmbientMotion, ambientMotions, nextAmbientMotion(), applyAmbientMotion()
 - `AmbientSlide.kt`: AmbientSlide
 - `AmbientSlideLoader.kt`: AmbientSlideLoader
 - `AmbientSlideshow.kt`: AmbientSlideshow()
+- `AmbientTmdbGenres.kt`: ambientTmdbGenreNames()
 - `AmbientWatching.kt`: AmbientWatching, AmbientWatchingWindow()
 
 ## tv/ui/screens/calendar
