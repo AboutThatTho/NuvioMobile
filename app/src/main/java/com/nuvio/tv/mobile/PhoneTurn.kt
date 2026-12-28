@@ -85,8 +85,13 @@ internal fun rememberPhoneLiveTurn(follows: Boolean, fullscreen: Boolean, setFul
     MobileFullscreenFollowRotation(active = on, fullScreen = fullscreen, sideways = turn.sideways)
     PhoneSideRelease(on, { turn.sideways }) { turn.sideways = null }
     // Full screen asked for on an upright phone (a tap, the Home row): the phone turns for it.
+    // Closed by something that didn't wait for the turn (TV Guide on the play bar): it turns back now, or the page
+    // stays covered for as long as the phone is sideways.
+    var wasFull by remember { mutableStateOf(false) }
     LaunchedEffect(on, fullscreen) {
         if (on && fullscreen && !landscape) turn.sideways = true
+        if (on && !fullscreen && wasFull && landscape) turn.sideways = false
+        wasFull = fullscreen
         if (!on) turn.sideways = null
     }
     LaunchedEffect(on, landscape) {

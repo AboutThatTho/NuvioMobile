@@ -20,6 +20,7 @@ Everything since 1.3.0-beta.3.
 - Live TV: a channel's options have Backup Channels, where you add your own backups from any playlist (closest names first) and take out a wrong match. Your own are tried first, also in Multiview and for series recordings.
 - Live TV: in the player's Backups list, hold OK on a channel to add another backup or mark it as Not the Same Channel.
 - Live TV: a channel number in front of a name ("101 ESPN", "205 | ESPN HD") no longer keeps a channel from being found as a backup.
+- Live TV on a phone: TV Guide in the full-screen player no longer leaves an empty sideways screen.
 - Button Mapper: a remote button can show your camera in a small window, and close it with the next press. With more than one camera it opens the one you watched last.
 - Music: lyrics made for another version of a song, such as a live one, no longer go before lyrics that fit its length.
 - Music: the lyrics show which source they come from. If they don't match the song, Try Another Source goes to the next one that has lyrics, and your choice is kept for that song.
