@@ -660,7 +660,8 @@ private fun AudioControlsContent(
                         start = persistLeftFocusRequester
                         up = if (isNightModeAvailable) nightModeFocusRequester else persistUpFocusRequester
                     },
-                selected = persistAmplification
+                selected = persistAmplification,
+                edge = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f))
             ) {
                 Text(
                     text = if (persistAmplification) {

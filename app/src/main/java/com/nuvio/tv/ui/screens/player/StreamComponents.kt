@@ -8,9 +8,7 @@ package com.nuvio.tv.ui.screens.player
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -162,18 +160,7 @@ internal fun StreamItem(
                         )
 
                         if (isCurrentStream) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(NuvioTheme.colors.Secondary.copy(alpha = 0.2f))
-                                    .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.sources_playing),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = NuvioTheme.colors.Secondary
-                                )
-                            }
+                            com.nuvio.tv.ui.screens.stream.StreamBadge(stringResource(R.string.sources_playing))
                         }
                         if (lastUsed && !isCurrentStream) com.nuvio.tv.ui.screens.stream.LastUsedStreamBadge()
                     }

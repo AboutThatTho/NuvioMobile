@@ -307,8 +307,8 @@ fun HeroContentSection(
             ) {
                 Text(
                     text = stringResource(R.string.hero_press_back_trailer),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = NuvioTheme.colors.TextTertiary,
+                    style = MaterialTheme.typography.labelMedium.copy(shadow = com.nuvio.tv.ui.screens.player.OverPicture),
+                    color = NuvioTheme.colors.TextPrimary,
                     modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
                 )
             }
