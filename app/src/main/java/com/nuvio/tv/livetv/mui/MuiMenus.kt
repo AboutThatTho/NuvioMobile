@@ -415,7 +415,7 @@ private fun MuiLogoPicker(vm: LiveTvViewModel, channel: LiveChannel, onBack: () 
     LaunchedEffect(Unit) { vm.ensureEpgLists() }
     if (asking) {
         MuiTextPrompt(
-            title = stringResource(R.string.iptv_guide_search_logos),
+            title = stringResource(R.string.iptv_guide_search_logos), search = true,
             initial = query.ifBlank { com.nuvio.tv.livetv.ui.epgSearchSeed(channel.name) },
             hint = stringResource(R.string.iptv_guide_channel_name),
             onDone = { query = it.trim(); asking = false },
@@ -566,7 +566,7 @@ private fun MuiEpgPicker(vm: LiveTvViewModel, opened: LiveChannel, channels: Lis
     }
     if (asking) {
         MuiTextPrompt(
-            title = stringResource(R.string.iptv_guide_search_guide_channels),
+            title = stringResource(R.string.iptv_guide_search_guide_channels), search = true,
             initial = query,
             hint = stringResource(R.string.iptv_guide_channel_name_or_id),
             onDone = { query = it.trim(); asking = false },

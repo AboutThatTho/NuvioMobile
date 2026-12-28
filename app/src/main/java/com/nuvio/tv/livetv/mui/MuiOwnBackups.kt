@@ -74,7 +74,7 @@ private fun MuiBackupPicker(
     }
     if (asking) {
         MuiTextPrompt(
-            title = stringResource(R.string.own_backups_add),
+            title = stringResource(R.string.own_backups_add), search = true,
             initial = query,
             hint = stringResource(R.string.own_backups_search_hint),
             onDone = { query = it.trim(); asking = false },

@@ -774,7 +774,7 @@ internal fun MuiLiveTvScreen(
         }
         if (searchOpen) {
             MuiTextPrompt(
-                title = stringResource(R.string.mui_search_channels), initial = ui.searchQuery,
+                title = stringResource(R.string.mui_search_channels), initial = ui.searchQuery, search = true,
                 onDone = { q ->
                     searchOpen = false
                     if (q.isBlank()) vm.leaveSearch() else { vm.setSearchQuery(q); if (tab == 0) jumpGroup = ChannelGroup.SEARCH }

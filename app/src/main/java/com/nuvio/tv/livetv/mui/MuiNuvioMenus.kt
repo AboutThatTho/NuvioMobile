@@ -283,8 +283,11 @@ internal fun MuiTextPrompt(
     hint: String? = null,
     numeric: Boolean = false,
     secret: Boolean = false,
+    /** What is typed is looked for, not kept: the button says Search. */
+    search: Boolean = false,
 ) = MuiNameDialog(
-    title = title, initial = initial, confirmLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_gx_save),
+    title = title, initial = initial,
+    confirmLabel = androidx.compose.ui.res.stringResource(if (search) com.nuvio.tv.R.string.iptv_gx_search else com.nuvio.tv.R.string.iptv_gx_save),
     onDone = onDone, onClose = onClose, hint = hint, numeric = numeric, secret = secret,
 )
 
