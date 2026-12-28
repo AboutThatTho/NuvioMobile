@@ -88,7 +88,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 /** Draws [content] at Nuvio's size inside Music's smaller pages. */
 @Composable
 internal fun MusicNuvioSize(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), content = content)
+    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current), content = content)
 }
 
 /** The side of a square cover: as wide as Home's posters, so it follows the poster size setting. */

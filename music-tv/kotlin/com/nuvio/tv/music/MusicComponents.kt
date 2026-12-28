@@ -236,7 +236,7 @@ internal fun MusicTag(text: String, color: Color = MusicPalette.textSecondary) {
     Box(
         Modifier
             .clip(RoundedCornerShape(50))
-            .background(MusicPalette.surfaceRaised.copy(alpha = 0.8f))
+            .background(MusicLook.Shade.copy(alpha = 0.8f)) // Over a picture: dark in every theme
             .border(1.dp, MusicPalette.border, RoundedCornerShape(50))
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {

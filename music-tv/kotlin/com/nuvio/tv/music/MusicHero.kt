@@ -266,7 +266,7 @@ internal fun MusicHero(
     // A bigger Interface size never makes the hero bigger, so it can't push the first row off the screen.
     val outer = LocalDensity.current
     val grow = ModernPrefs.sizeFactor.coerceAtLeast(1f)
-    CompositionLocalProvider(LocalDensity provides Density(outer.density / grow, outer.fontScale)) {
+    CompositionLocalProvider(LocalDensity provides Density(outer.density / grow, outer.fontScale), com.nuvio.tv.mobile.touchSizeAt(Density(outer.density / grow))) {
         val item = pick.item
         val from = pick.shelf.title.withoutMusicServiceBrand().ifBlank { stringResource(R.string.music_p2_featured) }
         val upright = rememberIsMobileView()

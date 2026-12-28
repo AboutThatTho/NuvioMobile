@@ -164,7 +164,7 @@ val LocalNuvioDensity = compositionLocalOf<Density?> { null }
  */
 @Composable
 fun NuvioSectionHeading(text: String, modifier: Modifier = Modifier, subtitle: String? = null, small: Boolean = false, maxLines: Int = 1) {
-    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current)) {
+    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current)) {
         Column(modifier) {
             Text(
                 text = text,

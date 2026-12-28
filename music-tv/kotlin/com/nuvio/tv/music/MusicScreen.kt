@@ -830,7 +830,8 @@ internal fun MusicTextTheme(content: @Composable () -> Unit) {
         LocalDensity provides Density(
             density = density.density * MUSIC_UI_SCALE * ModernPrefs.sizeFactor,
             fontScale = density.fontScale
-        )
+        ),
+        com.nuvio.tv.mobile.touchSizeAt(Density(density.density * MUSIC_UI_SCALE * ModernPrefs.sizeFactor))
     ) {
         content()
     }
