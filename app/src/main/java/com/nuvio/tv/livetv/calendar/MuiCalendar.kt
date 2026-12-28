@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.ui.graphics.Color
+import com.nuvio.tv.livetv.mui.MuiMargin
 import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.livetv.mui.MuiRoundButton
 import com.nuvio.tv.ui.theme.faded
@@ -736,7 +737,7 @@ internal fun MuiWeek(
                 MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
             }
         }
-        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.weight(1f).fillMaxWidth().padding(bottom = MuiMargin), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (d in 0 until 7) {
                 val day = start.plusDays(d.toLong())
                 val list = byDay[day].orEmpty()
@@ -844,7 +845,7 @@ internal fun MuiMonth(
     val start = firstDay.minusDays(((firstDay.dayOfWeek.value - firstDow.value + 7) % 7).toLong())
     val weeks = ((ChronoUnit.DAYS.between(start, firstDay) + shown.lengthOfMonth() + 6) / 7).toInt().coerceIn(4, 6)
     val perCell = if (weeks >= 6) 2 else 3
-    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(Modifier.fillMaxSize().padding(bottom = MuiMargin), horizontalArrangement = Arrangement.spacedBy(16.dp)) { // As far from the bottom as from the sides
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MuiNavButton(next = false, Modifier.focusRequester(prevFocus)) { shown = shown.minusMonths(1) }
