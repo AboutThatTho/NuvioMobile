@@ -13,7 +13,6 @@
     <string name="rating_failed">"Nepavyko atnaujinti įvertinimo paslaugoje %1$s"</string>
     <string name="tracking_ratings_subtitle">"Kur įvertinimai išsaugomi ir iš kur rodomi"</string>
     <string name="tracking_ratings_dialog_subtitle">"Vertinkite pavadinimus jų informacijos puslapiuose. Įvertinimai išsaugomi pasirinktoje paslaugoje ir rodomi iš jos."</string>
-    <string name="tracking_ratings_off_description">"Slėpti vertinimo mygtuką."</string>
     <string name="tracking_ratings_simkl_description">"Vertinkite filmus ir laidas. Įvertintas pavadinimas, kurio nėra Simkl sąrašuose, pridedamas į juos."</string>
     <string name="tracking_ratings_mdblist_description">"Vertinkite filmus, laidas ir serijas."</string>
     <string name="tracking_ratings_trakt_description">"Vertinkite filmus, laidas ir serijas."</string>

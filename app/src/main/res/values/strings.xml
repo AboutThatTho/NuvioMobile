@@ -180,7 +180,7 @@
     <string name="hero_remove_from_library">Remove from Library</string>
     <string name="hero_mark_watched">Mark as Watched</string>
     <string name="hero_mark_unwatched">Mark as Unwatched</string>
-    <string name="hero_play_trailer">Play trailer</string>
+    <string name="hero_play_trailer">Play Trailer</string>
     <string name="hero_press_back_trailer">Press back to exit trailer</string>
     <string name="hero_synopsis_read_more">Read more</string>
     <string name="hero_synopsis_dismiss_hint">Press back to close</string>
@@ -3158,7 +3158,7 @@
     <string name="usenet_fallback">Automatic Usenet Fallback</string>
     <string name="usenet_fallback_description">If a Usenet stream fails, try following Usenet sources up to your configured attempt limit. Torrent and other streams never switch automatically.</string>
     <string name="random_episode_title">Shuffle</string>
-    <string name="shuffle_stop">Stop shuffle</string>
+    <string name="shuffle_stop">Stop Shuffle</string>
     <string name="shuffle_enabled_all">Shuffle on · All episodes</string>
     <string name="shuffle_enabled_unwatched">Shuffle on · Unwatched episodes</string>
     <string name="shuffle_disabled">Shuffle off</string>

@@ -31,6 +31,12 @@ to change a line, change the KDoc.
   - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
   - `BrandWordmark()`: [LauncherLogo] in the colours picked under App Icon & Banner.
+- `ButtonNames.kt`
+  - `ButtonName()`: The highlighted icon button's name in a small pill, as under the players' buttons.
+  - `ButtonNames`: Which button of a row is highlighted, for the row's [ButtonNameLine]; its buttons say so with [showsName].
+  - `LocalButtonNames`
+  - `showsName()`: Shows [name] in the row's [ButtonNameLine] while this button is highlighted.
+  - `ButtonNameLine()`: The line under a row of icon buttons that names the highlighted one, right under it.
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`

@@ -91,7 +91,9 @@ class DiscoverStore @Inject constructor(
         title: DiscoverTitle,
         rating: DiscoverRating?,
         now: Long = System.currentTimeMillis(),
-        aliases: Set<String> = emptySet()
+        aliases: Set<String> = emptySet(),
+        /** The tracker that already took this rating as an exact score, so the thumb isn't sent over it. */
+        scoredOn: String? = null
     ) {
         if (title.id.isBlank()) return
         val key = stringPreferencesKey(RATING_PREFIX + title.id)
@@ -106,7 +108,7 @@ class DiscoverStore @Inject constructor(
             } else {
                 it[key] = encodeDiscoverRating(DiscoverRatingEntry(title, rating, now))
             }
-            if (it[sendToTrackers] == true) it[stringPreferencesKey(OUT_PREFIX + title.id)] = encodeOut(title, rating, now)
+            if (it[sendToTrackers] == true) it[stringPreferencesKey(OUT_PREFIX + title.id)] = encodeOut(DiscoverOutItem(title, OutAction(rating, now), setOfNotNull(scoredOn)))
         }
     }
 
@@ -183,9 +185,6 @@ class DiscoverStore @Inject constructor(
         if (!key.name.startsWith(SENT_PREFIX) || value !is String) return@mapNotNull null
         value.toDoubleOrNull()?.let { key.name.removePrefix(SENT_PREFIX) to it }
     }.toMap()
-
-    private fun encodeOut(title: DiscoverTitle, rating: DiscoverRating?, now: Long) =
-        encodeOut(DiscoverOutItem(title, OutAction(rating, now), emptySet()))
 
     private fun encodeOut(item: DiscoverOutItem): String = listOf(
         item.action.rating?.name.orEmpty(), item.action.stamp.toString(), item.title.type, item.title.name, item.done.joinToString(",")

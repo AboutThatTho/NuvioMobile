@@ -58,7 +58,7 @@
     <string name="iptv_calendar_menu_find_sources">"Find sources for this episode"</string>
     <string name="iptv_calendar_menu_open_show_page_at_episode">"Open show page at this episode"</string>
     <string name="iptv_calendar_menu_open_show_page">"Open show page"</string>
-    <string name="iptv_calendar_menu_bell_off">"Turn off the bell"</string>
+    <string name="iptv_calendar_menu_bell_off">"Turn Off the Bell"</string>
     <string name="iptv_calendar_menu_bell_on">"Ring the bell"</string>
     <string name="iptv_calendar_menu_bell_on_hint_follow">"Follow it: its new episodes on Home and here"</string>
     <string name="iptv_calendar_menu_take_off">"Take it off your Calendar"</string>

@@ -19,6 +19,8 @@ import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.ThumbDown
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -45,6 +47,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tracking.TrackingRatingState
+import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.MDBListRatings
 import com.nuvio.tv.domain.model.Meta
@@ -163,9 +166,16 @@ internal fun mobileActions(
             stringResource(R.string.episodes_cd_watched), on = watched, enabled = !watchedPending, onClick = onWatched
         )
     )
+    val thumb = rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)
     if (tracker.isAvailable) {
         val stars = tracker.rating
-        add(MobileAction(icon(if (stars != null) Icons.Rounded.Star else Icons.Rounded.StarOutline), stringResource(R.string.rating_your_rating), stars?.let(::formatRating) ?: stringResource(R.string.rating_rate), on = stars != null, onClick = onRate))
+        val face = when {
+            stars != null -> Icons.Rounded.Star
+            thumb?.rating == DiscoverRating.NOT_FOR_ME -> Icons.Default.ThumbDown
+            thumb?.rating != null -> Icons.Default.ThumbUp
+            else -> Icons.Rounded.StarOutline
+        }
+        add(MobileAction(icon(face), stringResource(R.string.rating_your_rating), stars?.let(::formatRating) ?: stringResource(R.string.rating_rate), on = stars != null || thumb?.rating != null, onClick = onRate))
     }
     onTrailer?.let { add(MobileAction(rememberRawSvgPainter(R.raw.trailer_play_button), stringResource(R.string.hero_play_trailer), stringResource(R.string.detail_tab_trailer), onClick = it)) }
     onDownload?.let { add(MobileAction(icon(Icons.Default.GetApp), stringResource(R.string.home_action_download_movie), stringResource(R.string.iptv_od_download), onClick = it)) }
@@ -180,7 +190,7 @@ internal fun mobileActions(
         val (label, act) = rememberQueueAction(title)
         add(MobileAction(icon(Icons.AutoMirrored.Filled.PlaylistAdd), label, onClick = act))
     }
-    rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)?.let { rate ->
+    if (!tracker.isAvailable) thumb?.let { rate ->
         // Always in the menu, where its three choices have room.
         add(MobileAction(icon(Icons.Rounded.StarOutline), stringResource(R.string.discover_rate), inMenu = { close ->
             DiscoverRateRow(rate.rating, { chosen -> close { rate.set(chosen) } }, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md))
