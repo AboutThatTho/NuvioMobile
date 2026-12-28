@@ -301,17 +301,17 @@ internal suspend fun SportsRepository.loadSummary(ev: SportsEvent): GameSummary?
     GameSummary(System.currentTimeMillis(), sig, plays, extras, clips).also { synchronized(summaryCache) { summaryCache[ev.id] = it } }
 }
 /** The game's scoring plays (touchdowns, goals…), when ESPN has them. */
-suspend fun SportsRepository.scoringPlays(ev: SportsEvent): List<ScoringPlay> {
+suspend fun SportsRepository.scoringPlays(ev: SportsEvent, delayMs: Long = scoreDelayMs.value): List<ScoringPlay> {
     if (ev.state == GameState.PRE) return emptyList()
     val plays = summaryFor(ev)?.plays.orEmpty()
     // Score Delay: a play past the score shown waits until that score shows.
-    return if (scoreDelayMs.value > 0) SportsScoreDelay.playsUpTo(plays, ev) else plays
+    return if (delayMs > 0) SportsScoreDelay.playsUpTo(plays, ev) else plays
 }
 /** Everything else about the game ESPN has (see [GameExtras]); null when there's nothing to ask. */
 suspend fun SportsRepository.gameExtras(ev: SportsEvent): GameExtras? = heldExtras(ev)?.shown
-suspend fun SportsRepository.heldExtras(ev: SportsEvent): HeldExtras? {
+/** [gameExtras], as old as [delayMs] while the game is on. */
+suspend fun SportsRepository.heldExtras(ev: SportsEvent, delayMs: Long = scoreDelayMs.value): HeldExtras? {
     val summary = summaryFor(ev) ?: return null
-    val delayMs = scoreDelayMs.value
     if (delayMs <= 0 || ev.state != GameState.LIVE) return HeldExtras(summary.extras, summary.extras, 0L)
     // Score Delay: live stats and win chances as they were that long ago (none until then).
     return synchronized(delayedExtras) {

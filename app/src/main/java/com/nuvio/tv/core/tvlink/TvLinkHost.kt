@@ -21,6 +21,8 @@ import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
+import com.nuvio.tv.livetv.sports.SportsEventCodec
+import com.nuvio.tv.livetv.sports.SportsLive
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvPip
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
@@ -291,7 +293,7 @@ internal object TvLinkHost : TvLinkOwner {
         val front = inFront()
         player?.let { player -> return player.state().let { it.copy(inFront = front, videos = if (it.nuTube.isEmpty()) emptyList() else videosAfter(it.nuTube)) } }
         liveTv()?.let { live ->
-            return TvState(live.playingChannel?.name.orEmpty(), live.state.value.catchupTitle.orEmpty(), TvState.Kind.LIVE, playing = !live.state.value.userPaused, inFront = front)
+            return TvState(live.playingChannel?.name.orEmpty(), live.state.value.catchupTitle.orEmpty(), TvState.Kind.LIVE, playing = !live.state.value.userPaused, inFront = front, game = live.playingChannel?.key?.let(::gameOn))
         }
         val music = heard() ?: return TvState(inFront = front)
         val state = TvState(music.title, music.subtitle, TvState.Kind.MUSIC, music.isPlaying, canSkip = music.canSkipNext, inFront = front)
@@ -309,6 +311,13 @@ internal object TvLinkHost : TvLinkOwner {
 
     /** Nuvio's own Music player, when that is what is heard. */
     private fun ownAudio() = heard()?.takeIf { it.source != NowPlayingSource.EXTERNAL }?.let { InAppMusic.state.value }
+
+    /** The game that is on a channel. None with Hide Scores on: the page about it is all scores. */
+    private fun gameOn(channel: String): OnTvGame? {
+        val settings = EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java).sportsRepository().settings.value
+        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.showInSidebar && !settings.hideScores && it.away != null && it.home != null } ?: return null
+        return OnTvGame(SportsEventCodec.encode(listOf(game)), settings.scoreDelaySeconds * 1_000L)
+    }
 
     private fun videosAfter(id: String): List<WaitingVideo> {
         val queued = NuTubeQueue.items.value.filter { it.videoId != id }.map { it.toWaiting() }

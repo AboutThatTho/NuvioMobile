@@ -324,8 +324,9 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, GivenVideo, +6
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, GivenVideo, +7
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
+- `TvSearches.kt`: TvSearchesEntryPoint, TvSearches
 
 ## tv/core/util
 
@@ -552,7 +553,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf(), playTextCode()
 - `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
 - `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
-- `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), StandingRow(), +2
+- `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), GameScoreColumn(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), +3
 - `SportsGamePage.kt`: GamePage()
 - `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
 - `SportsMatcherGuide.kt`: showsOnAt(), guideEvents(), guideListingsDays(), guideEventsFrom(), mergeSameSession(), sessionWords(), otherSport(), guideHitsBySlot(), guideHitsBySlotOnce(), hitsBySlot(), +1
@@ -688,6 +689,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvMusic.kt`: TvMusicPage()
 - `MobileTvNuTube.kt`: TvNuTubePage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), PhoneTvLinkEffect(), MobileTvButton(), HomeTopBarTvButton(), MobileTvFoundCard(), TvFoundCard(), MobileOnTvBar(), OnTvBar(), +4
+- `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
@@ -2461,10 +2463,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
 
-## tv/core/tvlink
-
-- `TvSearches.kt`: TvSearchesEntryPoint, TvSearches
-
 ## tv/core/usenet
 
 - `BuiltInUsenetOrder.kt`: BuiltInUsenetOrder
@@ -3264,7 +3262,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsFeeds.kt`: ScoringPlay, SportsFeeds
 - `SportsFetchPlan.kt`: SportsFetchPlan
 - `SportsGameExtras.kt`: rememberGameExtras(), ExtrasPanel, gameExtrasTabs(), ExtrasBox()
-- `SportsGamePanel.kt`: GamePanelTab, LiveGamePanel(), EventsView(), withExtraMoments()
+- `SportsGamePanel.kt`: GamePanelTab, PanelTab, GameDetails, rememberGameDetails(), gamePanelTabs(), GameTabBody(), LiveGamePanel(), EventsView(), withExtraMoments()
 - `SportsGameParts.kt`: GuideKind, GuideLine, guideColor(), guideLine(), GuideLineText(), stripGames(), GamesStrip(), GameTabButton(), GameChannelsDialog()
 - `SportsGameStrip.kt`: SportsGameStrip(), StripGameCard()
 - `SportsGuideText.kt`: SportsGuideText
@@ -3450,7 +3448,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
+- `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 
 ## tv/settings/sharing
 

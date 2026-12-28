@@ -17,11 +17,28 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.OnTvGame
 import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.livetv.sports.GameDetails
+import com.nuvio.tv.livetv.sports.GameExtras
+import com.nuvio.tv.livetv.sports.GameMoment
+import com.nuvio.tv.livetv.sports.GameState
+import com.nuvio.tv.livetv.sports.Lineup
+import com.nuvio.tv.livetv.sports.MomentKind
+import com.nuvio.tv.livetv.sports.Performer
+import com.nuvio.tv.livetv.sports.Side
+import com.nuvio.tv.livetv.sports.SportsEvent
+import com.nuvio.tv.livetv.sports.SportsEventCodec
+import com.nuvio.tv.livetv.sports.SportsStrings
+import com.nuvio.tv.livetv.sports.StatLine
+import com.nuvio.tv.livetv.sports.TableRow
+import com.nuvio.tv.livetv.sports.TeamInfo
+import com.nuvio.tv.livetv.sports.sportsText
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.core.tvlink.WaitingSong
 import com.nuvio.tv.core.tvlink.WaitingVideo
@@ -68,6 +85,7 @@ class MobileTvCompanionTest {
     /** A mock runs none of the class's own set-up, and its default arguments read this. */
     @Before fun setUp() {
         touch.touch()
+        SportsStrings.init(RuntimeEnvironment.getApplication())
         YouTubePlayerViewModel::class.java.getDeclaredField("_state").apply { isAccessible = true }.set(about, details)
     }
 
@@ -103,7 +121,7 @@ class MobileTvCompanionTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) {
-                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }) {}
+                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
             } }
         }
         picture(name)
@@ -150,6 +168,43 @@ class MobileTvCompanionTest {
         compose.onNodeWithText("Another Video").assertIsDisplayed()
         compose.onNodeWithText("@viewer0", substring = true).assertDoesNotExist()
     }
+
+    private var asked: Pair<SportsEvent, Long>? = null
+    private var stats by mutableStateOf(GameDetails())
+    private fun team(id: String, name: String, color: Long) = TeamInfo("soccer/ger.1", id, name, "$name Fussballverein 1909", id.uppercase(), null, color, null, null)
+    private val match = SportsEvent(
+        "espn:1", "soccer/ger.1", 1_000L, true, GameState.LIVE, "Match", null, "72'",
+        away = Side(team("bor", "Borussia Moenchengladbach", 0x00AA55), "1", "8-4-5", winner = false, home = false),
+        home = Side(team("wol", "Wolverhampton Wanderers", 0xFFAA00), "2", "9-2-6", winner = false, home = true)
+    )
+
+    private fun game(name: String) {
+        show("game-$name-loading", TvState("Sky Sports Main Event UHD", "", TvState.Kind.LIVE, playing = true, game = OnTvGame(SportsEventCodec.encode(listOf(match)), 30_000)))
+        assertEquals("espn:1" to 30_000L, asked?.let { it.first.id to it.second })
+        stats = GameDetails(
+            GameExtras(
+                stats = listOf("Possession" to 54.0, "Shots on Goal" to 7.0, "Accurate Passes in the Final Third" to 88.0).map { (label, n) -> StatLine(label, "$n", "${100 - n}", n, 100 - n) } +
+                    List(12) { StatLine("Stat $it", "$it", "3", it.toDouble(), 3.0) },
+                lineups = listOf("Wolverhampton Wanderers", "Borussia Moenchengladbach").map { side -> Lineup(side, null, "4-2-3-1", List(11) { "Firstname Lastname-Hyphenated $it" }) },
+                performers = listOf(Performer("Goals", "Alexander Lastname", "2", "wol", value = 2.0), Performer("Goals", "Someone Else", "1", "bor", value = 1.0)),
+                moments = listOf(GameMoment("12'", MomentKind.GOAL, true, "Goal", "Alexander Lastname with a long name", assist = "Bernardo Longsurname"), GameMoment("44'", MomentKind.YELLOW, false, "Yellow Card", "Someone Else")),
+                table = List(18) { TableRow("${it + 1}", if (it == 3) "Borussia Moenchengladbach" else "Team $it", "17", "+12", "38", it == 3) }, tableHeadCode = "soccer",
+                venue = "Volkswagen Arena", city = "Wolfsburg", referee = "Felix Zwayer", attendance = 28_917, homeWin = 50.0, awayWin = 25.0, draw = 25.0, winHistory = listOf(0.4f, 0.5f, 0.7f)
+            )
+        )
+        picture("game-$name")
+        for ((n, label) in listOf(R.string.sportsui_stats, R.string.sportsui_lineups, R.string.sportsui_top_players, R.string.sportsui_table, R.string.sportsui_win_chance, R.string.sportsui_match_info).withIndex()) {
+            if (n == 3) { compose.onNodeWithText(sportsText(R.string.sportsui_lineups)).performTouchInput { (1_500f * if (name == "hebrew") -1 else 1).let { by -> swipe(center, center.copy(x = centerX - by)) } }; settle() }
+            compose.onNodeWithText(sportsText(label)).assertIsDisplayed()
+            tap(sportsText(label)); picture("game-$name-$n")
+        }
+    }
+
+    @Test fun `a game has its score and stats`() = game("phone")
+    @Test @Config(qualifiers = "de-$SMALL") fun `a game on a small phone in German`() = game("german")
+    @Test @Config(qualifiers = "iw-$SMALL") fun `a game in Hebrew`() = game("hebrew")
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a game on a phone held sideways`() = game("sideways")
+    @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `a game on a tablet`() = game("tablet")
 
     private fun music(name: String) {
         show("music-$name", song)

@@ -129,7 +129,7 @@ internal fun TeamColourWash(sides: List<Side>, modifier: Modifier) {
  * small version (abbreviations and scores).
  */
 @Composable
-private fun GameScoreColumn(
+internal fun GameScoreColumn(
     ev: SportsEvent,
     sides: List<Side>,
     hideScores: Boolean,
@@ -138,6 +138,7 @@ private fun GameScoreColumn(
     sport: Sport,
     modifier: Modifier,
     compact: Boolean = false,
+    nameLines: Int = 1,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val showScore = ev.hasScore && !hideScores && ev.state != GameState.PRE
@@ -188,14 +189,14 @@ private fun GameScoreColumn(
                     TeamLogo(s.team, 44.dp)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        LiveText(s.rankedName(), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black, maxLines = 1)
+                        LiveText(s.rankedName(), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black, maxLines = nameLines)
                         LiveText(
                             listOfNotNull(s.team.fullName.takeIf { it.isNotBlank() && it != s.team.name }, s.record?.takeIf { !hideScores }).joinToString(" · "),
-                            color = NuvioColors.TextPrimary.copy(alpha = 0.72f), size = SportsType.Small, maxLines = 1
+                            color = NuvioColors.TextPrimary.copy(alpha = 0.72f), size = SportsType.Small, maxLines = nameLines
                         )
                     }
                     if (s.onOffense && live && !hideScores) OffensiveMarker(sport, s, SportsType.Large)
-                    if (showScore) LiveText(s.score.orEmpty(), color = NuvioColors.TextPrimary, size = SportsType.Display, weight = FontWeight.Black)
+                    if (showScore) LiveText(s.score.orEmpty(), Modifier.padding(start = 8.dp), color = NuvioColors.TextPrimary, size = SportsType.Display, weight = FontWeight.Black)
                 }
             }
             Spacer(Modifier.height(6.dp))

@@ -105,7 +105,7 @@ internal fun gameExtrasTabs(
 
     val form = if (x.form.isNotEmpty() || x.meetings.isNotEmpty())
         (if (x.meetings.isNotEmpty()) sportsText(R.string.sportsui_head_to_head) else sportsText(R.string.sportsui_form)) to ExtrasPanel("form") { FormPanel(x) } else null
-    val table = if (x.table.isNotEmpty()) sportsText(R.string.sportsui_table) to ExtrasPanel("table") { TablePanel(x, opens = true) } else null
+    val table = if (x.table.isNotEmpty()) sportsText(R.string.sportsui_table) to ExtrasPanel("table") { TablePanel(x, opens = !inPanel) } else null
     if (ev.state == GameState.PRE) {
         return listOfNotNull(form, table, info)
     }

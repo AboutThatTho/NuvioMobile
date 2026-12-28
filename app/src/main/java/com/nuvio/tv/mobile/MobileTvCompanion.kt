@@ -44,6 +44,8 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.TvState
+import com.nuvio.tv.livetv.sports.GameDetails
+import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.ui.spokenSeekBar
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.screens.player.formatTime
@@ -53,15 +55,16 @@ import kotlinx.coroutines.delay
 
 /*
  * The remote's other tab: a page about what the connected TV plays, so nothing has to cover the picture there. A nuTube
- * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt).
+ * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt), a game its score and stats (MobileTvGame.kt).
  */
 
-internal enum class AboutTv { NUTUBE, MUSIC }
+internal enum class AboutTv { NUTUBE, MUSIC, GAME }
 
 /** Which page there is about what the TV plays; null for none. */
 internal fun TvState.about(): AboutTv? = when {
     nuTube.isNotEmpty() -> AboutTv.NUTUBE
     song.isNotEmpty() -> AboutTv.MUSIC
+    game != null -> AboutTv.GAME
     else -> null
 }
 
@@ -71,6 +74,7 @@ internal fun ColumnScope.TvCompanion(
     name: String, state: PhoneTvState, send: (PhoneSays) -> Unit, onOpenMusic: () -> Unit,
     aboutVideo: @Composable () -> YouTubePlayerViewModel = { hiltViewModel(key = "nutube on tv") }, // theme-check: ok: a key
     openOnRemote: Boolean = false,
+    gameDetails: @Composable (SportsEvent, Long) -> GameDetails = { game, delay -> rememberTvGameDetails(game, delay) },
     remote: @Composable () -> Unit,
 ) {
     val about = state.now.about() ?: return
@@ -83,12 +87,19 @@ internal fun ColumnScope.TvCompanion(
         Modifier.align(Alignment.CenterHorizontally).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
-        NuvioTab(stringResource(if (about == AboutTv.MUSIC) R.string.music_nav_label else R.string.video_section), selected = !onRemote, onClick = { onRemote = false }, lift = false)
+        NuvioTab(stringResource(
+            when (about) {
+                AboutTv.MUSIC -> R.string.music_nav_label
+                AboutTv.GAME -> R.string.iptv_panel_game
+                AboutTv.NUTUBE -> R.string.video_section
+            }
+        ), selected = !onRemote, onClick = { onRemote = false }, lift = false)
         NuvioTab(stringResource(R.string.tv_link_remote), selected = onRemote, onClick = { onRemote = true }, lift = false)
     }
     when {
         onRemote -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { remote() }
         about == AboutTv.NUTUBE -> TvNuTubePage(state, send, aboutVideo())
+        about == AboutTv.GAME -> TvGamePage(state, send, gameDetails)
         else -> TvMusicPage(state, send, onOpenMusic)
     }
 }

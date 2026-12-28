@@ -122,6 +122,11 @@ internal data class PlayOnTvRequest(
 @Serializable
 internal data class GivenVideo(val number: Long, val to: String, val what: PlayOnTvRequest)
 
+/** The game on the channel: [event] as Sports saves it, with the TV's own Score Delay, so the phone never knows a score first. */
+@Serializable
+@Immutable
+internal data class OnTvGame(val event: String, val delayMs: Long = 0L)
+
 /** Where a search from the phone looks: in what the TV has open. [recent]: what was searched for there, newest first. */
 @Serializable
 @Immutable
@@ -153,6 +158,7 @@ internal data class TvState(
     /** What plays after a nuTube video, and after a song. */
     val videos: List<WaitingVideo> = emptyList(),
     val songs: List<WaitingSong> = emptyList(),
+    val game: OnTvGame? = null,
     val given: GivenVideo? = null,
     /** Null from a TV that can't be searched from a phone. */
     val search: TvSearch? = null,
