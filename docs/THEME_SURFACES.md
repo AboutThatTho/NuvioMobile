@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 311 in 185 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 312 in 186 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -191,6 +191,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SeasonOptionsDialog.kt`
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×2
+  - `DiscoverHero.kt`
   - `DiscoverMixScreen.kt` ×3
   - `DiscoverScreenDialogs.kt`
   - `DiscoverTasteScreen.kt`
@@ -313,7 +314,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 214 in 56 files.
+`NuvioMenuRow`. 215 in 57 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -353,6 +354,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SeasonOptionsDialog.kt` ×2
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×5
+  - `DiscoverHero.kt`
   - `DiscoverMixScreen.kt` ×10
   - `DiscoverPageParts.kt`
   - `DiscoverScreenDialogs.kt`
@@ -689,7 +691,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 177 in 83 files.
 
 - `./`
   - `MainActivity.kt`
@@ -716,7 +718,7 @@ Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
   - `LightweightCard.kt`
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt` ×2
-  - `NuvioDropDown.kt` ×10
+  - `NuvioDropDown.kt` ×9
   - `NuvioMenu.kt` ×3
   - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3

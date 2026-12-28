@@ -30,8 +30,14 @@ Everything since 1.3.0-beta.3.
 - nuTube on a TV: the Chapters and Related button is gone. Related videos are under the player's buttons, and chapters are gaps in the seek bar with the chapter's name above it; the Chapters button beside Pause lists them.
 - nuTube on a TV: the page of related videos has three in every row from the first on, without a gap.
 - nuTube Shorts: More shows its related videos again. It opened off the screen.
+<<<<<<< HEAD
+- On a phone, a long menu that opens upwards, such as Discover's Choose a Country, stays below the clock and camera, and its rows no longer slide up against its title.
+- Discover on a phone: Rate opens a small menu with all three choices whole, and no longer pushes Add to Channel off the screen.
+- Discover on a phone: the line on the Your Stats button in Your Taste is shown whole.
+=======
 - Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
 - Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.
+>>>>>>> origin/1.3.0
 
 ## 1.3.0-beta.3
 

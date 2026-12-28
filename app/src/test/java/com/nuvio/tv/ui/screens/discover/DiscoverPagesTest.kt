@@ -43,6 +43,10 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
@@ -77,6 +81,7 @@ import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
+import com.nuvio.tv.ui.testing.phoneClock
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.every
@@ -767,6 +772,35 @@ class DiscoverPagesTest {
         tablet.picture(compose, "$name-picks")
         val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot().bottom - PHONE_BAR
         assertTrue(named("Play").getUnclippedBoundsInRoot().top > page * .45f)
+        compose.assertTapsFit()
+        // Rate's three choices stand whole in a menu, and the button after it stays where it was.
+        val channel = named("Add to Channel").getUnclippedBoundsInRoot()
+        named("Rate").performClick()
+        settle(10)
+        tablet.picture(compose, "$name-rate")
+        listOf("Not For Me", "I Like This", "Love This").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        compose.assertTapsFit()
+        assertEquals(channel, named("Add to Channel").getUnclippedBoundsInRoot())
+        compose.onNodeWithText("Love This").performClick()
+        settle(10)
+        compose.onNodeWithText("Love This").assertDoesNotExist()
+        verify { ratings.setRating(any(), DiscoverRating.LOVE) }
+        compose.onNodeWithText("Regional").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        tablet.picture(compose, "$name-regional")
+        compose.assertTapsFit()
+        compose.onAllNodes(hasScrollToNodeAction() and hasAnyDescendant(hasText("Top 10", substring = true))).onLast().performScrollToNode(hasText("Change Country"))
+        settle()
+        compose.onNodeWithText("Change Country").performClick()
+        settle(10)
+        compose.phoneClock(100)
+        settle(10)
+        tablet.picture(compose, "$name-country")
+        assertTrue(compose.onNodeWithText("Choose a Country").fetchSemanticsNode().boundsInRoot.top > 100f)
+        compose.assertTapsFit()
+        compose.onNodeWithText("Argentina").performClick()
+        settle(10)
+        compose.onNodeWithText("Choose a Country").assertDoesNotExist()
         openChannels()
         tablet.picture(compose, "$name-channels")
         // The kinds of channel are a menu there, over its button.
@@ -788,6 +822,7 @@ class DiscoverPagesTest {
         compose.runOnUiThread { back.onBackPressed() }
         settle(10)
         val stats = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
+        wholeText("Watch time, genres, most watched and your month")
         if (name != "small") assertTrue("$stats ends at the page's end, $page", stats.bottom > page - 24.dp)
         compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)

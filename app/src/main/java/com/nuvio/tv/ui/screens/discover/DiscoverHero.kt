@@ -3,6 +3,9 @@
 package com.nuvio.tv.ui.screens.discover
 
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.discover.discoverRatingLabelRes
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.ui.screens.home.rememberHeroAccent
 import com.nuvio.tv.ui.screens.home.heroRateMotion
@@ -24,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -124,7 +128,10 @@ internal fun DiscoverHeroBlock(
                 onClick = { scope.launch { inLibrary = controller.toggleLibraryOf(preview) } },
                 modifier = focus("hero_library")
             ) { DiscoverCircleIcon(if (inLibrary) Icons.Default.Check else Icons.Default.Add) }
-            if (ratingsOn) key(pick.key) { DiscoverHeroRate(rating, onRate, focus("hero_rate")) }
+            if (ratingsOn) key(pick.key) {
+                if (com.nuvio.tv.mobile.rememberIsCompact()) DiscoverHeroRateMenu(rating, onRate, focus("hero_rate"))
+                else DiscoverHeroRate(rating, onRate, focus("hero_rate"))
+            }
             // A channel plays episodes, so a film has nothing to add to one.
             if (DiscoverMixes.available && DiscoverMixes.canHold(preview.apiType)) {
                 MenuButton({ choosingChannel = true }) { place, open ->
@@ -132,6 +139,29 @@ internal fun DiscoverHeroBlock(
                 }
                 if (choosingChannel) DiscoverAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false })
             }
+        }
+    }
+}
+
+/** Rate on a phone or an upright tablet, where its three choices don't fit in the row of buttons: they drop down from it. */
+@Composable
+private fun DiscoverHeroRateMenu(rating: DiscoverRating?, onRate: (DiscoverRating?) -> Unit, button: Modifier) {
+    var open by remember { mutableStateOf(false) }
+    MenuButton({ open = true }) { place, press ->
+        DiscoverCircle(stringResource(R.string.discover_rate), press, button, place = place) { DiscoverRatingIcon(rating, ICON) }
+    }
+    if (open) NuvioMenuDialog(title = stringResource(R.string.discover_rate), onDismiss = { open = false }) {
+        DiscoverRating.entries.forEach { choice ->
+            NuvioMenuRow(
+                stringResource(discoverRatingLabelRes(choice)),
+                onClick = {
+                    onRate(choice.takeIf { it != rating })
+                    open = false
+                },
+                value = "✓".takeIf { choice == rating },
+                // As wide as Love's two thumbs, so the names line up.
+                leading = { Box(Modifier.width(ICON * 1.32f)) { DiscoverRatingIcon(choice, ICON) } }
+            )
         }
     }
 }
