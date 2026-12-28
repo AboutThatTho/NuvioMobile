@@ -471,17 +471,18 @@ private fun LiveSearchCard(
             else -> null
         }
         tag?.let {
-            LiveText(
+            // A long word ("UPCOMING") shrinks to fit the small picture of a wide card.
+            com.nuvio.tv.ui.components.AutoResizeText(
                 it,
+                color = LiveLook.OnImage,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(6.dp)
+                    .padding(4.dp)
                     .clip(RoundedCornerShape(4.dp))
                     .background(if (live || playing) NuvioTheme.colors.Error else LiveLook.Shade.copy(alpha = 0.75f))
-                    .padding(horizontal = 5.dp, vertical = 1.dp),
-                color = LiveLook.OnImage,
-                size = LiveType.Tiny,
-                weight = FontWeight.Bold
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                style = androidx.tv.material3.MaterialTheme.typography.labelSmall.copy(fontSize = LiveType.Tiny, fontWeight = FontWeight.Bold),
+                minFontSize = LiveType.Tiny * 0.7f
             )
         }
         if (live) {

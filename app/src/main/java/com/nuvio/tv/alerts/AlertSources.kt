@@ -77,7 +77,7 @@ internal class AlertSources(private val context: Context) {
 
     /** The reminders set by hand, and those for the games in [games]. No network. */
     suspend fun reminders(games: List<WatchedGame>): List<PlannedAlert> {
-        val clock24 = DateFormat.is24HourFormat(context)
+        val clock24 = DateFormat.is24HourFormat(text)
         val shows = AlertPlanner.shows(entry.liveTvPreferences().userState.first().reminders) { r ->
             listOf(formatClock(r.startMs, clock24), r.channelName).filter { it.isNotBlank() }.joinToString(" · ")
         }

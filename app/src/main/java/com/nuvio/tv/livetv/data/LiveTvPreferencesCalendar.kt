@@ -96,7 +96,8 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.epgRefresh] = s.epgRefreshHours
     p[Keys.epgPast] = s.epgPastHours
     p[Keys.epgFuture] = s.epgFutureDays
-    p[Keys.clock24] = s.use24HourClock
+    // Only a real choice: saving another setting must not tie the clock to the language of that day.
+    if (p[Keys.clock24] != null || s.use24HourClock != seenMenu.use24HourClock) p[Keys.clock24] = s.use24HourClock
     p[Keys.autoReconnect] = s.autoReconnect
     p[Keys.autoBackupChannel] = s.autoBackupChannel
     p[Keys.hideStrayEntries] = s.hideStrayEntries

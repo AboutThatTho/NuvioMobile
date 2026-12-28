@@ -192,6 +192,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                         modifier = Modifier
                             .padding(top = 28.dp, start = mobileDp(32.dp, 16.dp), end = mobileDp(32.dp, 16.dp), bottom = if (phone) aboveBars else 0.dp)
                             .widthIn(max = 430.dp) // A phone is narrower
+                            .background(NuvioTheme.colors.Background, RoundedCornerShape(NuvioTheme.radii.xl)) // Solid: it lies over any page
                             .skinPanel(RoundedCornerShape(16.dp), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                             .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -218,6 +219,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                     notice?.text.orEmpty(),
                     modifier = Modifier
                         .padding(bottom = if (phone) aboveBars else 64.dp, start = mobileDp(48.dp, 16.dp), end = mobileDp(48.dp, 16.dp))
+                        .background(NuvioTheme.colors.Background, RoundedCornerShape(NuvioTheme.radii.full))
                         .skinPanel(RoundedCornerShape(50), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                         .padding(horizontal = 22.dp, vertical = 12.dp),
                     size = 16,

@@ -1254,6 +1254,7 @@ internal object ChannelNameTags {
             .replace(EMPTY_BRACKETS, " ")      // brackets left empty
             .replace(SPACES, " ")
             .trim { it in EDGE }
+            .let { if (it.count { c -> c == '(' } > it.count { c -> c == ')' }) "$it)" else it } // "ESPN (US)" ends in one
         return if (out.count { it.isLetterOrDigit() } >= 2) out else name.trim()
     }
 

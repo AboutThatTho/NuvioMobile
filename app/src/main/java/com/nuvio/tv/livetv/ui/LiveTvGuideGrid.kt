@@ -605,7 +605,7 @@ internal fun GuideRow(
             if (visible.isEmpty()) {
                 val emptyColors = liveCellColors(
                     focused = emptyRowFocused,
-                    idle = guideSurface().copy(alpha = 0.55f)
+                    idle = guideSurface().let { it.copy(alpha = it.alpha * 0.55f) } // Dimmer, also where the theme's cards are see-through
                 )
                 Box(
                     modifier = Modifier
@@ -631,7 +631,7 @@ internal fun GuideRow(
             }
             // Every show (and gap) but the highlighted one is painted in one go (see GuideRowStrip);
             // the highlighted show stays a full block, so its title can scroll.
-            val gapFill = guideSurface().copy(alpha = 0.55f)
+            val gapFill = guideSurface().let { it.copy(alpha = it.alpha * 0.55f) }
             val idleFill = guideSurface()
             val strip = ArrayList<StripItem>()
             val noInfoText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_no_information)

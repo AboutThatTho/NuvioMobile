@@ -304,6 +304,7 @@ private fun ScoringAlertCard(a: SportsAlert) {
         Modifier
             .padding(top = 28.dp, end = 32.dp)
             .width(300.dp)
+            .background(SportsLook.Ink, RoundedCornerShape(NuvioTheme.radii.lg)) // Solid: it lies over any page, and the card itself may be see-through
             .sportsFrame(focused = false, playing = true, accent = SportsLook.Flash)
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
