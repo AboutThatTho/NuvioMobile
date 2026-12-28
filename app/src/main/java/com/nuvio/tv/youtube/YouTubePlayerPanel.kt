@@ -95,6 +95,9 @@ private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(
 /** The side panel with a video's playlists. */
 internal val PANEL_WIDTH = 520.dp
 
+/** The same for comments. */
+internal val COMMENTS_PANEL_WIDTH = 440.dp
+
 /** One row in the panel's lists. */
 private class PanelEntry(
     val title: String,
@@ -188,7 +191,7 @@ fun BoxScope.YouTubePlayerPanel(
         Modifier
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
-            .width(if (inComments) 440.dp else PANEL_WIDTH)
+            .width(if (inComments) COMMENTS_PANEL_WIDTH else PANEL_WIDTH)
     }
     Box(
         panelLayout

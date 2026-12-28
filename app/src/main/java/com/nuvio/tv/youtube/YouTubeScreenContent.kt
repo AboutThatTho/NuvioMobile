@@ -374,13 +374,14 @@ internal fun Content(
                     (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 8
                 }.collect { nearEnd -> if (nearEnd) viewModel.loadMore() }
             }
-            // Shorts use the same 16:9 card as regular videos. As many cards as fit across; Up from the top line goes to the tabs.
+            // Shorts have upright cards, as in a row of them. As many cards as fit across; Up from the top line goes to the tabs.
             // Fork (YouTubeFeedNavigation): Back goes to the top of the grid before it opens the side menu.
             val gridNav = rememberFeedNavigation(state.tab, state.subTitle)
             FeedGridBack(gridNav, state, gridState, firstCardFocus, firstGridCardIndex)
             val gridKeys = remember(state.grid) { uniqueKeys(state.grid.map(::itemKey)) }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-            val cardWidth = fittedCardWidth(maxWidth - FOCUS_ROOM * 2, usualCardWidth, CARD_GAP)
+            val tall = remember(state.grid) { state.grid.isNotEmpty() && state.grid.all { it.isShorts } }
+            val cardWidth = fittedCardWidth(maxWidth - FOCUS_ROOM * 2, if (tall) usualCardWidth * SHORT_CARD_SHARE else usualCardWidth, CARD_GAP)
             val gridColumnCount = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, cardWidth)
             LazyVerticalGrid(
                 state = gridState,
@@ -391,7 +392,7 @@ internal fun Content(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(state.grid, key = { i, _ -> gridKeys[i] }) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = (canRequestInitialFocus && index == targetGridIndex) || itemKey(v) == refocusKey, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.openCard(v, state.grid, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = (canRequestInitialFocus && index == targetGridIndex) || itemKey(v) == refocusKey, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, tall = tall, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.openCard(v, state.grid, onPlay) }
                 }
             }
             }

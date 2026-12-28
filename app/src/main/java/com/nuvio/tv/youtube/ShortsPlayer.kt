@@ -11,6 +11,7 @@ import android.content.Context
 import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -468,7 +469,16 @@ internal fun ShortsPlayer(
             val frameShape = if (fromTop) RectangleShape else RoundedCornerShape(if (upright) NuvioTheme.radii.md else NuvioTheme.radii.xl)
             if (fromTop) Box(Modifier.fillMaxSize().background(NuTubeColors.Shade))
             val frameCentre = if (upright) maxWidth / 2 else maxWidth * 0.42f
-            val frameStart = frameCentre - frameWidth / 2
+            // With a panel open at the side, the Short moves over to stay whole.
+            val panel = when (sheet) {
+                ShortsSheet.COMMENTS -> COMMENTS_PANEL_WIDTH
+                ShortsSheet.PLAYLISTS -> PANEL_WIDTH
+                else -> 0.dp
+            }
+            val besidePanel = maxWidth - panel - frameWidth - NuvioTheme.spacing.lg
+            val frameStart by animateDpAsState(
+                (frameCentre - frameWidth / 2).let { if (upright || panel == 0.dp) it else minOf(it, besidePanel).coerceAtLeast(0.dp) }
+            )
             val infoStart = if (upright) 16.dp else frameStart + frameWidth + 36.dp
             val infoWidth = (maxWidth - infoStart - if (upright) 16.dp else 48.dp).coerceAtLeast(180.dp)
 
