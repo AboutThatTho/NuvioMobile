@@ -400,12 +400,16 @@ internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp =
 internal fun Modifier.muiTopBarInset(enabled: Boolean, fallbackTop: Dp, rowHeight: Dp): Modifier {
     var originY by remember { mutableIntStateOf(0) }
     val kept = remember { IntArray(1) } // Fork: while the menu is open there is no pill, and the bar stays where it is
+    // Fork: a phone's pages move whole into the other layout when it turns, and Compose keeps saying where they were
+    // (48 px down on a tablet). What is above a page there is known.
+    val room = com.nuvio.tv.mobile.LocalStatusBarRoom.current.takeIf { com.nuvio.tv.mobile.rememberIsPhoneDevice() }
     return this
+        .onGloballyPositioned { originY = it.positionInRoot().y.roundToInt() }
         .layout { measurable, constraints ->
             if (NavChrome.pillCenterYPx.intValue > 0) kept[0] = NavChrome.pillCenterYPx.intValue
             val centre = kept[0]
             val top = if (enabled && centre > 0) {
-                (centre - originY - rowHeight.roundToPx() / 2).coerceAtLeast(0)
+                (centre - (room?.invoke() ?: originY) - rowHeight.roundToPx() / 2).coerceAtLeast(0)
             } else {
                 fallbackTop.roundToPx()
             }
@@ -415,11 +419,7 @@ internal fun Modifier.muiTopBarInset(enabled: Boolean, fallbackTop: Dp, rowHeigh
                     maxHeight = (constraints.maxHeight - top).coerceAtLeast(0),
                 ),
             )
-            layout(placeable.width, placeable.height + top) {
-                // Fork: read where it is placed, which follows a page that moves (a tablet turned: its status bar goes).
-                coordinates?.let { originY = it.positionInRoot().y.roundToInt() }
-                placeable.placeRelative(0, top)
-            }
+            layout(placeable.width, placeable.height + top) { placeable.placeRelative(0, top) }
         }
 }
 
