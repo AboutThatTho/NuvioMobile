@@ -1922,7 +1922,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
-- `MusicLikes.kt`: MusicLikes
+- `MusicLikes.kt`: rememberLiked(), MusicLikes
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()

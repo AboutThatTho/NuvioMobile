@@ -1,10 +1,22 @@
 package com.nuvio.tv.music
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+
+/** Whether the song [id] is in Liked Songs: liked here, or on the YouTube account. */
+@Composable
+internal fun MusicRuntime.rememberLiked(id: String?): Boolean {
+    val here by musicLibrary.liked.collectAsState()
+    val account by musicAccountRepository.liked.collectAsState()
+    return remember(id, here, account) { id != null && (here.any { it.videoId == id } || account.any { it.videoId == id }) }
+}
 
 internal object MusicLikes {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -13,10 +25,13 @@ internal object MusicLikes {
     fun toggle(picked: Song) {
         val music = MusicRuntime.current ?: return
         val song = music.musicSpotify.known(picked)
-        val likedNow = music.musicLibrary.toggleLike(song)
+        val onAccount = music.musicAccountRepository.liked.value.any { it.videoId == song.videoId }
+        // Liked on the YouTube account only: it is in Liked Songs too, so this takes it out.
+        val likedNow = if (onAccount && !music.musicLibrary.isLiked(song.videoId)) false else music.musicLibrary.toggleLike(song)
         when {
             song.videoId.startsWith("navidrome:") -> scope.launch { music.musicNavidrome.setStarred(song, likedNow) }
-            song.localUri.isNullOrBlank() -> onAccounts(music, song, likedNow)
+            // One that plays from its download is still the account's song.
+            song.localUri.isNullOrBlank() || onAccount -> onAccounts(music, song.copy(localUri = null), likedNow)
         }
     }
 
