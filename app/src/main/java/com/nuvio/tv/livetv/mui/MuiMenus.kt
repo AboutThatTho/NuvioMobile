@@ -164,7 +164,7 @@ internal fun MuiReorderMenu(
 
 // ------------------------------------------------------------------ channel options
 
-private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH }
+private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH, BACKUPS }
 
 /**
  * Channel options (long press OK on a channel, or the Options button): favorite, record, rename,
@@ -324,6 +324,7 @@ internal fun MuiChannelOptions(
                     add(MuiItem(stringResource(R.string.iptv_gx_h_edit_channel), header = true))
                     add(MuiItem(stringResource(R.string.mui_rename), icon = Icons.Filled.Edit) { sheet = ChannelSheet.RENAME })
                     add(MuiItem(stringResource(R.string.mui_assign_epg), hint = stringResource(R.string.mui_pick_the_guide_for_this_channel), icon = Icons.Filled.DateRange) { sheet = ChannelSheet.EPG })
+                    add(MuiItem(stringResource(R.string.own_backups_title), hint = stringResource(R.string.own_backups_hint)) { sheet = ChannelSheet.BACKUPS })
                     add(MuiItem(stringResource(R.string.mui_change_logo), icon = Icons.Filled.Image) { sheet = ChannelSheet.LOGO })
                     add(MuiItem(stringResource(R.string.mui_change_channel_number), icon = Icons.Filled.Tag) { sheet = ChannelSheet.NUMBER })
                     add(MuiItem(stringResource(R.string.mui_reset_epg), hint = stringResource(R.string.mui_back_to_the_automatic_match), icon = Icons.Filled.Refresh) { vm.resetChannelEpg(channel); vm.commitEpgChanges(); onClose() })
@@ -373,6 +374,7 @@ internal fun MuiChannelOptions(
         ChannelSheet.COPY_SEVERAL -> MuiCopySeveral(vm, channel, channels, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.VISIBILITY -> MuiChannelVisibility(vm, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.LOGO -> MuiLogoPicker(vm, channel, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
+        ChannelSheet.BACKUPS -> MuiOwnBackups(vm, channel, onClose = { sheet = ChannelSheet.MENU })
         ChannelSheet.EPG -> MuiEpgPicker(vm, channel, channels, onBack = { sheet = ChannelSheet.MENU })
         ChannelSheet.FIX_MATCH -> fixShow?.let { show ->
             com.nuvio.tv.livetv.ui.GuideFixMatch(vm, show, channel, onDone = onClose)

@@ -234,6 +234,11 @@ suspend fun LiveTvPreferences.forgetDeletedPlaylists(existingIds: Set<String>): 
                     }
                     if (removed != before) p[strKey] = encodeListMap(kept)
                 }
+                in BackupChoiceKeys.names -> {
+                    val map = decodeListMap(raw)
+                    val kept = com.nuvio.tv.livetv.model.OwnBackups.mapKeys(map) { k -> k.takeUnless(::deadChannel) }
+                    if (kept != map) { removed += map.values.sumOf { it.size } - kept.values.sumOf { it.size }; p[strKey] = encodeListMap(kept) }
+                }
                 "recent_groups" -> {
                     val map = decodeStringMap(raw)
                     val kept = map.filterNot { (k, v) -> deadChannel(k) || deadGroup(v) }

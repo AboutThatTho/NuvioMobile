@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Reservezenders</string>
+    <string name="own_backups_hint">Voeg je eigen toe of haal een verkeerde match weg</string>
+    <string name="own_backups_add">Reservezender toevoegen</string>
+    <string name="own_backups_added">Door jou toegevoegd</string>
+    <string name="own_backups_automatic">Gevonden op naam</string>
+    <string name="own_backups_not_same">Niet dezelfde zender</string>
+    <string name="own_backups_remove">Selecteer om te verwijderen</string>
+    <string name="own_backups_wrong">Selecteer als het niet dezelfde zender is</string>
+    <string name="own_backups_restore">Selecteer om weer te gebruiken</string>
+    <string name="own_backups_search_hint">Zendernaam, groep of afspeellijst</string>
+    <string name="own_backups_looking">De best passende namen zoeken…</string>
+    <string name="own_backups_none">Geen zenders gevonden</string>
+</resources>

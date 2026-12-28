@@ -393,10 +393,11 @@ class LiveTvViewModel @Inject constructor(
     private val stationIndex = combine(repository.guideChannels, prefs.playlists.map { list -> list.filterNot { it.sportsOnly }.map { it.id } }.distinctUntilChanged(),
         prefs.settings.distinctUntilChanged { a, b -> a.groupDuplicateChannels == b.groupDuplicateChannels &&
             a.backupGroupBy == b.backupGroupBy && a.backupSourceOrder == b.backupSourceOrder &&
-            a.backupQualityOrder == b.backupQualityOrder && a.backupGroupOrder == b.backupGroupOrder }
-    ) { channels, sources, options ->
+            a.backupQualityOrder == b.backupQualityOrder && a.backupGroupOrder == b.backupGroupOrder },
+        prefs.userState.map { it.ownBackups }.distinctUntilChanged()
+    ) { channels, sources, options, own ->
         channels.size to if (options.groupDuplicateChannels) {
-            GuideStations.build(channels, options, sources, GuideStationCache.fileIn(recorder.appContext.cacheDir))
+            GuideStations.build(channels, options, sources, GuideStationCache.fileIn(recorder.appContext.cacheDir), own)
         } else null
     }.flowOn(BackgroundWork.channelIndexing)
         // uiState already collects this for the ViewModel's lifetime. Start matching alongside

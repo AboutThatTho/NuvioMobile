@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">予備チャンネル</string>
+    <string name="own_backups_hint">自分で追加、または間違った一致を外します</string>
+    <string name="own_backups_add">予備チャンネルを追加</string>
+    <string name="own_backups_added">自分で追加</string>
+    <string name="own_backups_automatic">名前で検出</string>
+    <string name="own_backups_not_same">同じチャンネルではない</string>
+    <string name="own_backups_remove">選択すると外します</string>
+    <string name="own_backups_wrong">同じチャンネルでない場合に選択</string>
+    <string name="own_backups_restore">選択すると再び使います</string>
+    <string name="own_backups_search_hint">チャンネル名、グループ、プレイリスト</string>
+    <string name="own_backups_looking">近い名前を探しています…</string>
+    <string name="own_backups_none">チャンネルが見つかりません</string>
+</resources>

@@ -2568,6 +2568,7 @@ private fun LiveTvGuideScreenBody(
                 },
                 onChangeEpg = { menuTarget = null; epgPickerFor = target.channel },
                 onChangeLogo = { menuTarget = null; logoPickerFor = target.channel },
+                ownBackups = { close -> com.nuvio.tv.livetv.mui.MuiOwnBackups(viewModel, target.channel, close) },
                 onRenumber = {
                     menuTarget = null
                     textPrompt = TextPrompt(

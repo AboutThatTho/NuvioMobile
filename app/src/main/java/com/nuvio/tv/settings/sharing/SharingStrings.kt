@@ -160,6 +160,8 @@ internal object SharingStrings {
         "live/bar_hidden" to R.string.sharing_f_live_bar_hidden,
         "live/browse_by_channel_name" to R.string.sharing_f_live_browse_by_channel_name,
         "live/channel_audio" to R.string.sharing_f_live_channel_audio,
+        "live/channel_backups" to R.string.own_backups_title,
+        "live/channel_not_backups" to R.string.own_backups_not_same,
         "live/channel_copies" to R.string.sharing_f_live_channel_copies,
         "live/channel_logos" to R.string.sharing_f_live_channel_logos,
         "live/name_removals" to R.string.sharing_f_live_name_removals,

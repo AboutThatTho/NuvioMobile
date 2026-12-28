@@ -715,19 +715,23 @@ class LiveTvRecordingScheduler @Inject constructor(
         val channels = repository.guideChannels.value
         val main = channels.firstOrNull { it.key == rule.channel.key } ?: rule.channel.toChannel()
         val name = com.nuvio.tv.livetv.ui.backupName(main.name)
-        if (name.length < 2) return@withContext emptyList()
         val note = com.nuvio.tv.livetv.ui.stationNote(main.name)
         val settings = prefs.currentSettings()
-        val locked = runCatching { prefs.userState.first().lockedGroups }.getOrDefault(emptySet())
+        val user = runCatching { prefs.userState.first() }.getOrNull()
+        val locked = user?.lockedGroups.orEmpty()
         val names = prefs.currentPlaylists().associate { it.id to it.name }
         val found = channels.asSequence()
             .filter { it.sourceId != main.sourceId && !com.nuvio.tv.livetv.model.BackupOrder.isAddon(it) }
-            .filter { com.nuvio.tv.livetv.ui.backupName(it.name) == name }
+            .filter { name.length >= 2 && com.nuvio.tv.livetv.ui.backupName(it.name) == name }
             .filter { c -> val b = com.nuvio.tv.livetv.ui.stationNote(c.name); note == null || b == null || note == b }
             .filter { !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(it.groupId, it.group, settings, locked) }
             .distinctBy { com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(it.key) }
             .toList()
-        com.nuvio.tv.livetv.model.BackupOrder.organize(found, settings, names) { it }.flatMap { it.channels }.map { c ->
+        val ordered = com.nuvio.tv.livetv.model.BackupOrder.organize(found, settings, names) { it }.flatMap { it.channels }
+        val copies = user?.ownBackups?.apply(main.key, ordered) { key ->
+            channels.firstOrNull { it.key == key && !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(it.groupId, it.group, settings, locked) }
+        } ?: ordered
+        copies.map { c ->
             val days = c.catchup?.days ?: 0
             SeriesBackupCopy(
                 channel = c,

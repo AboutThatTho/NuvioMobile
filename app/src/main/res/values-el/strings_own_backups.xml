@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Εφεδρικά κανάλια</string>
+    <string name="own_backups_hint">Προσθέστε δικά σας ή αφαιρέστε μια λάθος αντιστοίχιση</string>
+    <string name="own_backups_add">Προσθήκη εφεδρικού καναλιού</string>
+    <string name="own_backups_added">Προστέθηκαν από εσάς</string>
+    <string name="own_backups_automatic">Βρέθηκαν με βάση το όνομα</string>
+    <string name="own_backups_not_same">Δεν είναι το ίδιο κανάλι</string>
+    <string name="own_backups_remove">Επιλέξτε για αφαίρεση</string>
+    <string name="own_backups_wrong">Επιλέξτε αν δεν είναι το ίδιο κανάλι</string>
+    <string name="own_backups_restore">Επιλέξτε για να χρησιμοποιηθεί ξανά</string>
+    <string name="own_backups_search_hint">Όνομα καναλιού, ομάδα ή λίστα</string>
+    <string name="own_backups_looking">Αναζήτηση των πιο κοντινών ονομάτων…</string>
+    <string name="own_backups_none">Δεν βρέθηκαν κανάλια</string>
+</resources>

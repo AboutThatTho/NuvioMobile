@@ -2215,7 +2215,7 @@ fun LiveTvPlayerScreen(
         }
         BackupChannelMenu(
             channel = ch,
-            viewModel = viewModel,
+            viewModel = viewModel, listedFor = backupBase,
             playing = ch.key == playback.channelKey,
             onSwitch = {
                 val fromBar = dialog == PlayerDialog.BACKUPS || backupsFromBar

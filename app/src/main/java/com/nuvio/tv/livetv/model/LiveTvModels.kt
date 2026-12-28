@@ -896,6 +896,8 @@ data class LiveUserState(
     val groupNames: Map<String, String> = emptyMap(),
     val groupOrder: List<String> = emptyList(),
     val customGroups: List<CustomGroup> = emptyList(),
+    /** Backup channels you added, and matches you said are wrong. */
+    val ownBackups: OwnBackups = OwnBackups(),
     /** Channel key -> EPG assigned by hand from the long-press menu. */
     val epgOverrides: Map<String, EpgAssignment> = emptyMap(),
     /** Group id -> channel keys in the order you set with "Reorder channels". */

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">ערוצי גיבוי</string>
+    <string name="own_backups_hint">הוספת ערוצים משלך או הסרת התאמה שגויה</string>
+    <string name="own_backups_add">הוספת ערוץ גיבוי</string>
+    <string name="own_backups_added">נוספו על ידך</string>
+    <string name="own_backups_automatic">נמצאו לפי שם</string>
+    <string name="own_backups_not_same">לא אותו ערוץ</string>
+    <string name="own_backups_remove">יש לבחור כדי להסיר</string>
+    <string name="own_backups_wrong">יש לבחור אם זה לא אותו ערוץ</string>
+    <string name="own_backups_restore">יש לבחור כדי להשתמש בו שוב</string>
+    <string name="own_backups_search_hint">שם ערוץ, קבוצה או פלייליסט</string>
+    <string name="own_backups_looking">מחפש את השמות הקרובים ביותר…</string>
+    <string name="own_backups_none">לא נמצאו ערוצים</string>
+</resources>

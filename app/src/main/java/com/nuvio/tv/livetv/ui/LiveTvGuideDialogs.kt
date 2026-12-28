@@ -80,6 +80,8 @@ internal fun ChannelContextMenu(
     onRename: () -> Unit,
     onChangeEpg: () -> Unit,
     onChangeLogo: () -> Unit,
+    /** Draws Backup Channels over the menu's place; its argument closes it. */
+    ownBackups: @Composable (onClose: () -> Unit) -> Unit = {},
     onRenumber: () -> Unit,
     onHide: () -> Unit,
     canReorder: Boolean,
@@ -121,6 +123,11 @@ internal fun ChannelContextMenu(
     onGuideDisplay: () -> Unit,
     onSettings: () -> Unit
 ) {
+    var backupsOpen by remember { mutableStateOf(false) }
+    if (backupsOpen) {
+        ownBackups(onDismiss)
+        return
+    }
     val first = remember { FocusRequester() }
     val infoItem = remember { FocusRequester() }
     val menuContext = androidx.compose.ui.platform.LocalContext.current
@@ -186,6 +193,7 @@ internal fun ChannelContextMenu(
         MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = onRename)
         MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = onRenumber)
         MenuItem(stringResource(R.string.iptv_menu_assign_epg), onClick = onChangeEpg)
+        MenuItem(stringResource(R.string.own_backups_title), onClick = { backupsOpen = true })
         MenuItem(stringResource(R.string.iptv_menu_change_logo), onClick = onChangeLogo)
         MenuHeader(stringResource(R.string.iptv_gx_h_hide_arrange))
         MenuItem(stringResource(R.string.iptv_menu_hide_channel), onClick = onHide)

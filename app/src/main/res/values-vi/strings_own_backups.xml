@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Kênh dự phòng</string>
+    <string name="own_backups_hint">Thêm kênh của bạn hoặc bỏ kết quả khớp sai</string>
+    <string name="own_backups_add">Thêm kênh dự phòng</string>
+    <string name="own_backups_added">Bạn đã thêm</string>
+    <string name="own_backups_automatic">Tìm thấy theo tên</string>
+    <string name="own_backups_not_same">Không phải cùng một kênh</string>
+    <string name="own_backups_remove">Chọn để xóa</string>
+    <string name="own_backups_wrong">Chọn nếu không phải cùng một kênh</string>
+    <string name="own_backups_restore">Chọn để dùng lại</string>
+    <string name="own_backups_search_hint">Tên kênh, nhóm hoặc danh sách phát</string>
+    <string name="own_backups_looking">Đang tìm các tên gần nhất…</string>
+    <string name="own_backups_none">Không tìm thấy kênh nào</string>
+</resources>

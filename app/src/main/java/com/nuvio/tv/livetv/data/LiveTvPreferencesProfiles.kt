@@ -462,6 +462,7 @@ internal fun LiveTvPreferences.buildUserState(p: Preferences, d: Preferences): L
         }.toMap(),
         channelOrder = decodeListMap(p[Keys.channelOrder]),
         channelCopies = decodeListMap(p[Keys.channelCopies]),
+        ownBackups = ownBackupsIn(p),
         lockedGroups = p[Keys.lockedGroups] ?: emptySet(),
         favoriteGroups = p[Keys.favoriteGroups] ?: emptySet(),
         ownOrderLists = p[Keys.ownOrderLists] ?: emptySet(),

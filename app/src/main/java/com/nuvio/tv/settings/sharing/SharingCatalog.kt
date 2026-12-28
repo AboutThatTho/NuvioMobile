@@ -78,6 +78,8 @@ internal object SharingCatalog {
         SharingField("live","bar_hidden","Hidden play bar buttons",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","browse_by_channel_name","Browse by channel name",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","channel_audio","Audio track per channel",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
+        SharingField("live","channel_backups","Backup Channels",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
+        SharingField("live","channel_not_backups","Not the Same Channel",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","channel_copies","Channel copies in groups",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),false,null,"str",false),
         SharingField("live","channel_logos","Custom channel logos",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","name_removals","Channel name cleanup",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),

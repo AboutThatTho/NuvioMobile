@@ -907,6 +907,7 @@ class LiveTvPreferences @Inject internal constructor(
                 in keyListMaps -> decodeListMap(v as? String).values.forEach { list -> list.forEach { out += ChannelPlacement.baseKeyOf(it) } }
                 "reminders" -> decodeReminders(v as? String).forEach { out += ChannelPlacement.baseKeyOf(it.channelKey) }
                 in keyMaps -> decodeStringMap(v as? String).keys.forEach { out += ChannelPlacement.baseKeyOf(it) }
+                in BackupChoiceKeys.names -> decodeListMap(v as? String).forEach { (key, list) -> out += key; out += list }
             }
         }
         collect(store.data.first())

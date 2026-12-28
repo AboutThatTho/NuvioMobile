@@ -65,6 +65,18 @@ class LiveTvPlayerHooks @Inject constructor(
 
     @Volatile private var backupIndex: BackupIndex? = null
 
+    /** Your own backup picks and wrong matches, and the locks they have to respect. */
+    @Volatile internal var ownBackups = com.nuvio.tv.livetv.model.OwnBackups()
+    @Volatile private var lockedGroups: Set<String> = emptySet()
+    @Volatile private var settingsNow = com.nuvio.tv.livetv.model.LiveTvSettings()
+
+    /** [automatic] (the copies found by name) with your own picks in front and the wrong matches left out. */
+    internal fun withOwnBackups(ch: LiveChannel, automatic: List<LiveChannel>): List<LiveChannel> =
+        ownBackups.apply(ch.key, automatic) { key ->
+            channelStore.displayedChannel(key)
+                ?.takeIf { !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(it.groupId, it.group, settingsNow, lockedGroups) }
+        }
+
     internal fun backupCandidates(channelName: String): List<LiveChannel> {
         val index = backupIndex?.takeIf { it.source === repository.guideChannels.value } ?: return emptyList()
         val name = backupName(channelName)
@@ -234,9 +246,10 @@ class LiveTvPlayerHooks @Inject constructor(
             else if (usage == null) null
             else ChannelAhead.Room(key, usage.maxConnections - maxOf(watched, usage.activeConnections))
         }
-        scope.launch { prefs.userState.collect { playback.channelAudio = it.channelAudio; playback.channelCaptions = it.channelCaptions } }
+        scope.launch { prefs.userState.collect { ownBackups = it.ownBackups; lockedGroups = it.lockedGroups; playback.channelAudio = it.channelAudio; playback.channelCaptions = it.channelCaptions } }
         scope.launch {
             prefs.settings.collect {
+                settingsNow = it
                 playback.autoReconnect = it.autoReconnect
                 playback.catchupCache = it.catchupCache
                 playback.audioPassthrough = it.audioPassthrough
@@ -270,7 +283,8 @@ internal class BackupIndex(val source: List<LiveChannel>) {
         val name = source[position].name
         // For plain ASCII labels the normalized key is lowercase with spaces removed.
         // Compute its String hash directly, without creating two strings per channel.
-        val hash = if (plainStationLabel(name)) {
+        // A number in front may be the provider's channel number, which the full way leaves out.
+        val hash = if (plainStationLabel(name) && name[0] !in '0'..'9') {
             if (name.length < 2) return
             var value = 0
             for (c in name) if (c != ' ') value = 31 * value + c.lowercaseChar().code

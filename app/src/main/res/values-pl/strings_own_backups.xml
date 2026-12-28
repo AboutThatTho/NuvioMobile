@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Kanały zapasowe</string>
+    <string name="own_backups_hint">Dodaj własne lub usuń błędne dopasowanie</string>
+    <string name="own_backups_add">Dodaj kanał zapasowy</string>
+    <string name="own_backups_added">Dodane przez ciebie</string>
+    <string name="own_backups_automatic">Znalezione po nazwie</string>
+    <string name="own_backups_not_same">To nie ten sam kanał</string>
+    <string name="own_backups_remove">Wybierz, aby usunąć</string>
+    <string name="own_backups_wrong">Wybierz, jeśli to nie ten sam kanał</string>
+    <string name="own_backups_restore">Wybierz, aby znów używać</string>
+    <string name="own_backups_search_hint">Nazwa kanału, grupa lub playlista</string>
+    <string name="own_backups_looking">Szukanie najbliższych nazw…</string>
+    <string name="own_backups_none">Nie znaleziono kanałów</string>
+</resources>

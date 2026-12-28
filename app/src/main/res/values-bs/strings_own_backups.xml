@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Rezervni kanali</string>
+    <string name="own_backups_hint">Dodaj svoje ili ukloni pogrešno podudaranje</string>
+    <string name="own_backups_add">Dodaj rezervni kanal</string>
+    <string name="own_backups_added">Dodali ste vi</string>
+    <string name="own_backups_automatic">Pronađeno po imenu</string>
+    <string name="own_backups_not_same">Nije isti kanal</string>
+    <string name="own_backups_remove">Odaberite da ga uklonite</string>
+    <string name="own_backups_wrong">Odaberite ako nije isti kanal</string>
+    <string name="own_backups_restore">Odaberite da ga ponovo koristite</string>
+    <string name="own_backups_search_hint">Ime kanala, grupa ili plejlista</string>
+    <string name="own_backups_looking">Traženje najsličnijih imena…</string>
+    <string name="own_backups_none">Nema pronađenih kanala</string>
+</resources>

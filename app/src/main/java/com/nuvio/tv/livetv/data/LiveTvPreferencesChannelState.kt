@@ -142,6 +142,8 @@ suspend fun LiveTvPreferences.moveChannelKeys(moves: Map<String, String>) {
                     ?.let { mp -> encodeListMap(mp.mapValues { (_, l) -> l.map(::m).distinct() }) }
                 "reminders" -> decodeReminders(raw).takeIf { l -> l.any { movedKey(it.channelKey) } }
                     ?.let { l -> encodeReminders(l.map { it.copy(channelKey = m(it.channelKey)) }) }
+                in BackupChoiceKeys.names -> decodeListMap(raw).takeIf { mp -> mp.any { (key, l) -> movedKey(key) || l.any { movedKey(it) } } }
+                    ?.let { mp -> encodeListMap(com.nuvio.tv.livetv.model.OwnBackups.mapKeys(mp, ::m)) }
                 in keyMaps -> decodeStringMap(raw).takeIf { mp -> mp.keys.any { movedKey(it) } }
                     ?.let { mp -> encodeStringMap(moveMap(mp)) }
                 else -> null

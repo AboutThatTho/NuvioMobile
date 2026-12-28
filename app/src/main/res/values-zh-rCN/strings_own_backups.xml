@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">备用频道</string>
+    <string name="own_backups_hint">添加自己的频道，或去掉错误的匹配</string>
+    <string name="own_backups_add">添加备用频道</string>
+    <string name="own_backups_added">您添加的</string>
+    <string name="own_backups_automatic">按名称找到的</string>
+    <string name="own_backups_not_same">不是同一个频道</string>
+    <string name="own_backups_remove">选择即可移除</string>
+    <string name="own_backups_wrong">如果不是同一个频道，请选择</string>
+    <string name="own_backups_restore">选择即可重新使用</string>
+    <string name="own_backups_search_hint">频道名称、分组或播放列表</string>
+    <string name="own_backups_looking">正在查找最接近的名称…</string>
+    <string name="own_backups_none">未找到频道</string>
+</resources>

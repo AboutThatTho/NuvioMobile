@@ -4,6 +4,7 @@ import com.nuvio.tv.livetv.model.BackupOrder
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.model.OwnBackups
 
 /** Built from provider names before display renames. Only feeds with a confirmed sibling are retained. */
 class GuideStations private constructor(
@@ -11,11 +12,12 @@ class GuideStations private constructor(
     private val feedsByStation: Map<String, List<LiveChannel>>
 ) {
     // Compact per-feed index contributed by ghbarker (2026) for Nuvio + IPTV.
-    private class Feed(val station: String, var rank: Int = -1)
+    // [match]: the first feed of all that share the name; [station]: of those left together after your wrong matches.
+    private class Feed(val station: String, val match: String, var rank: Int = -1)
 
     fun station(key: String) = feeds[key]?.station ?: key
 
-    internal fun backups(key: String): List<LiveChannel>? = feedsByStation[station(ChannelPlacement.baseKeyOf(key))]
+    internal fun backups(key: String): List<LiveChannel>? = feeds[ChannelPlacement.baseKeyOf(key)]?.let { feedsByStation[it.match] }
 
     /** Choose only from this group's eligible feeds. The station stays at its first row position. */
     internal fun rows(channels: List<LiveChannel>): GuideStationRows {
@@ -111,7 +113,7 @@ class GuideStations private constructor(
 
         internal fun build(
             channels: List<LiveChannel>, settings: LiveTvSettings, playlists: List<String>,
-            cache: java.io.File? = null,
+            cache: java.io.File? = null, own: OwnBackups = OwnBackups(),
         ): GuideStations {
             // Cache only the raw relationships. Filtered rows and backup priority belong to this visit.
             val matches = if (cache != null && channels.size >= CACHE_MIN_CHANNELS) {
@@ -122,7 +124,7 @@ class GuideStations private constructor(
             for (group in matches) {
                 val station = group.first().key
                 siblings[station] = group
-                for (feed in group) index[feed.key] = Feed(station)
+                for (together in own.split(group)) for (feed in together) index[feed.key] = Feed(together.first().key, station)
             }
             // The same order as the Backups menu, established once per catalog or preference change.
             val sources = playlists.associateWith { it }

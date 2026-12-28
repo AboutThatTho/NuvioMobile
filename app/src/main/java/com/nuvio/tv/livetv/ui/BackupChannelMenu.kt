@@ -29,6 +29,8 @@ import kotlinx.coroutines.delay
 internal fun BackupChannelMenu(
     channel: LiveChannel,
     viewModel: LiveTvViewModel,
+    /** The channel the list was opened for: this one can be marked as not the same channel. */
+    listedFor: LiveChannel? = null,
     playing: Boolean,
     onSwitch: () -> Unit,
     onRestarted: () -> Unit,
@@ -69,6 +71,7 @@ internal fun BackupChannelMenu(
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }
         )
+        "backups" -> com.nuvio.tv.livetv.mui.MuiOwnBackups(viewModel, listedFor ?: channel, onClose = onDismiss)
         "copy" -> GroupPickerDialog(
             channel = channel,
             groups = viewModel.copyTargets(channel),
@@ -157,6 +160,13 @@ internal fun BackupChannelMenu(
                     onDismiss()
                 }
                 MenuItem(stringResource(R.string.iptv_menu_copy_to_group), onClick = { step = "copy" })
+                MenuHeader(stringResource(R.string.own_backups_title))
+                MenuItem(stringResource(R.string.own_backups_add), onClick = { step = "backups" })
+                if (listedFor != null && remember(channel.key) { listedFor.key != channel.key && viewModel.backupsFor(listedFor).any { it.key == channel.key } }) {
+                    MenuItem(stringResource(R.string.own_backups_not_same)) {
+                        viewModel.changeBackups({ it.withNotSame(listedFor.key, channel.key) }, onDismiss)
+                    }
+                }
                 MenuHeader(stringResource(R.string.iptv_gx_h_edit_channel))
                 MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = { step = "rename" })
                 MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = { step = "number" })

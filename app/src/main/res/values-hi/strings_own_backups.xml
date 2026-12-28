@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">बैकअप चैनल</string>
+    <string name="own_backups_hint">अपने चैनल जोड़ें या गलत मिलान हटाएँ</string>
+    <string name="own_backups_add">बैकअप चैनल जोड़ें</string>
+    <string name="own_backups_added">आपके जोड़े हुए</string>
+    <string name="own_backups_automatic">नाम से मिले</string>
+    <string name="own_backups_not_same">वही चैनल नहीं</string>
+    <string name="own_backups_remove">हटाने के लिए चुनें</string>
+    <string name="own_backups_wrong">वही चैनल न हो तो चुनें</string>
+    <string name="own_backups_restore">फिर से इस्तेमाल करने के लिए चुनें</string>
+    <string name="own_backups_search_hint">चैनल का नाम, ग्रुप या प्लेलिस्ट</string>
+    <string name="own_backups_looking">सबसे मिलते-जुलते नाम खोजे जा रहे हैं…</string>
+    <string name="own_backups_none">कोई चैनल नहीं मिला</string>
+</resources>

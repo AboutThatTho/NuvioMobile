@@ -47,10 +47,11 @@ internal fun backupNameNormalizer(): (String) -> String {
 }
 
 private inline fun normalizeBackupName(name: String, replace: (Regex, String, String) -> String): String {
-    var s = name.lowercase()
+    var s = withoutChannelNumber(name.lowercase())
     if (plainStationLabel(s)) return s.replace(" ", "")
     if (':' in s || '|' in s) s = replace(BACKUP_PREFIX, s, "")
     if ('-' in s) s = replace(BACKUP_PREFIX_DASH, s, "")
+    s = withoutChannelNumber(s)
     if ('[' in s || '(' in s) s = replace(BACKUP_BRACKETS, s, " ")
     if ('.' in s) s = replace(BACKUP_AUDIO, s, " ")
     s = replace(BACKUP_NOISE, s, " ")

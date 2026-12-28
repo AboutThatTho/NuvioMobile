@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">القنوات الاحتياطية</string>
+    <string name="own_backups_hint">أضف قنواتك أو أزل تطابقًا خاطئًا</string>
+    <string name="own_backups_add">إضافة قناة احتياطية</string>
+    <string name="own_backups_added">أضفتها أنت</string>
+    <string name="own_backups_automatic">عُثر عليها بالاسم</string>
+    <string name="own_backups_not_same">ليست القناة نفسها</string>
+    <string name="own_backups_remove">اختر لإزالتها</string>
+    <string name="own_backups_wrong">اختر إذا لم تكن القناة نفسها</string>
+    <string name="own_backups_restore">اختر لاستخدامها مجددًا</string>
+    <string name="own_backups_search_hint">اسم القناة أو المجموعة أو القائمة</string>
+    <string name="own_backups_looking">جارٍ البحث عن أقرب الأسماء…</string>
+    <string name="own_backups_none">لم يُعثر على قنوات</string>
+</resources>

@@ -481,7 +481,7 @@ class LiveTvDriveSync @Inject constructor(
                 fun list(e: JSONObject?) = strings(e?.optString("v"))
                 shell.put("v", org.json.JSONArray(mergeList(list(b), list(l), list(r))).toString())
             }
-            "channel_copies" -> {
+            "channel_copies", "channel_backups", "channel_not_backups" -> {
                 fun map(e: JSONObject?): Map<String, List<String>> {
                     val raw = e?.optString("v"); if (raw.isNullOrBlank()) return emptyMap()
                     val o = JSONObject(raw)
@@ -730,7 +730,7 @@ class LiveTvDriveSync @Inject constructor(
         /** Settings that are lists of sources, merged source by source. */
         val SOURCE_LISTS = setOf("playlists", "epg_sources")
         val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
-        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
+        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
         val PROFILE_SUFFIX = Regex("""_p\d+$""")
         const val MODE_APPDATA = "appdata"
         const val MODE_FILE = "file"
