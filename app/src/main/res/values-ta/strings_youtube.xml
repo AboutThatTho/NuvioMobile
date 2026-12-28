@@ -24,7 +24,6 @@
     <string name="nutube_channel_tag">"சேனல்"</string>
     <string name="nutube_comments">"கருத்துகள்"</string>
     <string name="nutube_up_next">"அடுத்து"</string>
-    <string name="nutube_chapters">"அத்தியாயங்கள்"</string>
     <string name="nutube_size">"அளவு"</string>
     <string name="nutube_pos_top_left">"மேல் இடது"</string>
     <string name="nutube_pos_top_right">"மேல் வலது"</string>
@@ -129,7 +128,6 @@
     <string name="nutube_label_unlike">"விருப்பத்தை நீக்கு"</string>
     <string name="nutube_label_dislike">"பிடிக்கவில்லை"</string>
     <string name="nutube_label_undislike">"\"பிடிக்கவில்லை\" நீக்கு"</string>
-    <string name="nutube_label_related">"அத்தியாயங்களும் தொடர்புடையவையும்"</string>
     <string name="nutube_label_chat_show">"நேரலை அரட்டையைக் காட்டு"</string>
     <string name="nutube_label_chat_hide">"நேரலை அரட்டையை மறை"</string>
     <string name="nutube_label_channel_hide">"இந்த சேனலை மறை"</string>
@@ -223,10 +221,8 @@
     <string name="nutube_phone_code_hint">"ஃபோன் அல்லது கணினியில் %1$s க்குச் சென்று இந்தக் குறியீட்டைத் தட்டச்சு செய்யவும்:"</string>
     <string name="nutube_phone_code_copied">குறியீடு நகலெடுக்கப்பட்டது. அதை %1$s பக்கத்தில் ஒட்டி அனுமதியுங்கள். முடிந்ததும் இங்கே திரும்புவீர்கள்.</string>
     <string name="nutube_delete_video_confirm">"\"%1$s\" ஐ உங்கள் YouTube கணக்கிலிருந்து நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது."</string>
-    <string name="nutube_chapters_recommendations">"அத்தியாயங்கள், மேலும் வீடியோக்கள்"</string>
     <string name="nutube_related_videos">"தொடர்புடைய வீடியோக்கள்"</string>
     <string name="nutube_replies">"பதில்கள்"</string>
-    <string name="nutube_no_chapters">"இங்கே அத்தியாயங்களோ பிற வீடியோக்களோ இல்லை."</string>
     <string name="nutube_chapters_label">"அத்தியாயங்கள்"</string>
     <string name="nutube_liked">"விரும்பியது   ✓"</string>
     <string name="nutube_disliked">"விரும்பவில்லை   ✓"</string>

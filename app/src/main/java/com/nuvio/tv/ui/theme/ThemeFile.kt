@@ -67,7 +67,7 @@ object ThemeFile {
     }
 }
 
-/** Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`. */
+/** Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `pastel(36, 80)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`. */
 internal object ToneWords {
     private const val MOST_NESTED = 4
     private val HEX = Regex("#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
@@ -86,9 +86,11 @@ internal object ToneWords {
         val parts = split(text.substring(open + 1, text.length - 1))
         fun share(i: Int) = parts.getOrNull(i)?.trim()?.toFloatOrNull()?.takeIf { it in 0f..100f }?.div(100f)
         return when (text.substring(0, open).trim().lowercase()) {
-            "hue" -> {
+            "hue", "pastel" -> {
                 val turn = if (parts.size > 2) parts[2].trim().toFloatOrNull()?.takeIf { it in 0f..360f } ?: return null else 0f
-                SkinTone.Hue(share(0) ?: return null, share(1) ?: return null, turn).takeIf { parts.size <= 3 }
+                val strong = share(0) ?: return null
+                val light = share(1) ?: return null
+                (if (text.startsWith("hue", ignoreCase = true)) SkinTone.Hue(strong, light, turn) else SkinTone.Pastel(strong * 100f, light * 100f, turn)).takeIf { parts.size <= 3 }
             }
             "mix" -> if (parts.size != 3) null else
                 SkinTone.Mix(read(parts[0], depth + 1) ?: return null, read(parts[1], depth + 1) ?: return null, share(2) ?: return null)
@@ -102,6 +104,7 @@ internal object ToneWords {
         SkinTone.Accent -> "accent"
         SkinTone.Ring -> "ring"
         is SkinTone.Hue -> "hue(${percent(tone.saturation)}, ${percent(tone.lightness)}${if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
+        is SkinTone.Pastel -> "pastel(${number(tone.chroma)}, ${number(tone.tone)}${if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
         is SkinTone.Mix -> "mix(${write(tone.from)}, ${write(tone.to)}, ${percent(tone.part)})"
         is SkinTone.Clear -> "clear(${write(tone.tone)}, ${percent(tone.alpha)})"
     }

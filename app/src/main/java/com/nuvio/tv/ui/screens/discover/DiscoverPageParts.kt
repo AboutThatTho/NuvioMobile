@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -236,7 +237,10 @@ internal fun DiscoverCircle(
             modifier = Modifier
                 .width(size)
                 .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true)
-                .widthIn(max = size + NuvioTheme.spacing.xl - NuvioTheme.spacing.xs)
+                // A little wider for one long word, which would otherwise break in the middle.
+                .widthIn(max = size + NuvioTheme.spacing.xxl)
+                .width(IntrinsicSize.Min)
+                .widthIn(min = size + NuvioTheme.spacing.lg)
                 .clearAndSetSemantics { }
         )
     }

@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">Telefonunuzda veya bilgisayarınızda %1$s adresine gidin ve şunu girin:</string>
     <string name="nutube_phone_code_copied">Kod kopyalandı. %1$s sayfasına yapıştırıp onaylayın. Bitince buraya dönersiniz.</string>
     <string name="nutube_delete_video_confirm">"%1$s" YouTube hesabınızdan silinsin mi? Bu geri alınamaz.</string>
-    <string name="nutube_chapters_recommendations">Bölümler ve öneriler</string>
     <string name="nutube_save_to_playlist">Çalma listesine kaydet</string>
     <string name="nutube_comments">Yorumlar</string>
     <string name="nutube_related_videos">İlgili videolar</string>
     <string name="nutube_replies">Yanıtlar</string>
-    <string name="nutube_no_chapters">Gösterilecek bölüm veya öneri yok.</string>
     <string name="nutube_chapters_label">BÖLÜMLER</string>
     <string name="nutube_liked">Beğendim ✓</string>
     <string name="nutube_disliked">Beğenmedim ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Yorumları beğenmek için nuTube sayfasında oturum açın.</string>
     <string name="nutube_up_next">Sıradaki</string>
     <string name="nutube_back_return">GERİ Videoya dön</string>
-    <string name="nutube_chapters">Bölümler</string>
     <string name="nutube_related_suggestions">İlgili videolar ve öneriler</string>
     <string name="nutube_no_recommendations">Hiçbir öneri mevcut değil.</string>
     <string name="nutube_sort_by">Göre sırala</string>
@@ -269,7 +266,6 @@
     <string name="nutube_label_unlike">"Beğeniyi Kaldır"</string>
     <string name="nutube_label_dislike">"Beğenme"</string>
     <string name="nutube_label_undislike">"Beğenmemeyi Kaldır"</string>
-    <string name="nutube_label_related">"Bölümler ve İlgililer"</string>
     <string name="nutube_label_chat_show">"Canlı Sohbeti Göster"</string>
     <string name="nutube_label_chat_hide">"Canlı Sohbeti Gizle"</string>
     <string name="nutube_label_channel_hide">"Bu Kanalı Gizle"</string>

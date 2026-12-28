@@ -32,6 +32,7 @@ Everything is optional except the first two lines. What you leave out is as in C
 | `#1A2B3C` | that colour; `#801A2B3C` is the same, half see-through |
 | `accent`, `ring` | the colour picked in Settings, and its brighter ring |
 | `hue(40, 20)` | the accent's hue: 40% strong, 20% light. A third number turns it round the colour wheel, in degrees |
+| `pastel(36, 80)` | the accent's hue as Android's Material mixes it: how colourful (0 is grey, 48 vivid) and how light (0 to 100). A third number turns it, as with `hue` |
 | `mix(#000000, accent, 60)` | 60% of the way from the first to the second |
 | `clear(accent, 30)` | a colour at 30% |
 

@@ -922,7 +922,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
-- `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
+- `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
 - `PlayerHeldSpeed.kt`: HELD_SPEED, startHeldSpeed(), endHeldSpeed(), fillScreen()
@@ -976,7 +976,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
 - `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
-- `YouTubePageScrollUi.kt`: YouTubePageScrollUi
 
 ## tv/ui/screens/player/autosync
 
@@ -1133,7 +1132,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
 - `SeeThrough.kt`: faded(), solidCardColor
 - `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
-- `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), isGrey()
+- `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), seenHue(), isGrey()
 - `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
 
 ## tv/ui/util
@@ -1174,7 +1173,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
-- `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), relatedPageRows(), withMore(), onDownKey()
+- `NuTubeRelatedPage.kt`: NuTubeRelatedPage(), RelatedGrid(), relatedPageRows(), withMore(), onDownKey()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
@@ -1189,7 +1188,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStreamRefresh.kt`: NuTubeStreamRefresh
 - `NuTubeSubscribedChannel.kt`: sameChannelName(), channelIdFromVideos(), openSubscribedChannel()
 - `NuTubeSubscriptions.kt`: SHORT_CARD_SHARE, NuTubeSubscriptions()
-- `NuTubeTimes.kt`: firstTime(), withTappableTimes(), DescriptionPart, descriptionParts()
+- `NuTubeTimes.kt`: firstTime(), timeIn(), withTappableTimes(), DescriptionPart, descriptionParts()
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `NuTubeTouch.kt`: NuTubeTouch, rememberNuTubeTouch(), nuTubeTouch(), NuTubeTouchHints()
 - `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightOver(), NuTubePanelPlayButton(), NuTubeUprightPanelRoom()
@@ -1592,6 +1591,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverKidsLeftoversTest.kt`: DiscoverKidsLeftoversTest
 - `DiscoverKidsMoodsTest.kt`: DiscoverKidsMoodsTest
 - `DiscoverMixOwnTest.kt`: DiscoverMixOwnTest
+- `DiscoverMixScreenTest.kt`: DiscoverMixScreenTest
 - `DiscoverMixViewModelTest.kt`: DiscoverMixViewModelTest
 - `DiscoverPagesTest.kt`: DiscoverPagesTest
 - `DiscoverPickerViewModelTest.kt`: DiscoverPickerViewModelTest
@@ -4137,6 +4137,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
+- `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()

@@ -269,7 +269,7 @@ internal fun LegacySidebarScaffold(
                                     if (drawerWidth <= SIDE_PILL_MARGIN) Modifier
                                     else Modifier.skinPanel(
                                         androidx.compose.foundation.shape.RoundedCornerShape(sidebarTokens.panelRadius),
-                                        kind = if (drawerValue == DrawerValue.Open) SkinPanelKind.FLOATING else SkinPanelKind.RESTING
+                                        kind = if (drawerValue == DrawerValue.Open) SkinPanelKind.SIDE_MENU else SkinPanelKind.RESTING
                                     )
                                 )
                         )

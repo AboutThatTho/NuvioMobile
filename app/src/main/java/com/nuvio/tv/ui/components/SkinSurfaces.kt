@@ -52,6 +52,8 @@ enum class SkinPanelKind {
     FLOATING,
     /** Stays over a page that moves under it (the side menu's pill): see-through, nothing blurred. */
     RESTING,
+    /** The side menu while it is open: the blurred page where the theme blurs, else the colour it has while closed. */
+    SIDE_MENU,
     /** Opens beside a playing picture (the player's side panels): see-through but dark, as there is no copy of a video. */
     OVER_VIDEO,
     /** Part of its page (Settings' frame): the page's own paint shows through. */
@@ -77,9 +79,9 @@ fun Modifier.skinPanel(
     }
     // Pure Black Surfaces: black stays black, only the rim is the theme's.
     if (NuvioTheme.colors.blackSurfaces) return this.clip(shape).background(fill, shape).border(borderWidth, panel.rim, shape)
-    if (kind != SkinPanelKind.FLOATING) {
+    if (kind != SkinPanelKind.FLOATING && !(kind == SkinPanelKind.SIDE_MENU && panel.frost)) {
         val still = when (kind) {
-            SkinPanelKind.RESTING -> panel.fillResting
+            SkinPanelKind.RESTING, SkinPanelKind.SIDE_MENU -> panel.fillResting
             SkinPanelKind.IN_PAGE -> panel.fillInPage
             else -> panel.fill
         }

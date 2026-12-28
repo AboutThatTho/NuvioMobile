@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">Gehen Sie auf Ihrem Telefon oder Computer zu %1$s und geben Sie Folgendes ein:</string>
     <string name="nutube_phone_code_copied">Der Code ist kopiert. Fügen Sie ihn auf der Seite von %1$s ein und bestätigen Sie. Danach kommen Sie hierher zurück.</string>
     <string name="nutube_delete_video_confirm">„%1$s“ aus Ihrem YouTube-Konto löschen? Dies kann nicht rückgängig gemacht werden.</string>
-    <string name="nutube_chapters_recommendations">Kapitel und Empfehlungen</string>
     <string name="nutube_save_to_playlist">In Playlist speichern</string>
     <string name="nutube_comments">Kommentare</string>
     <string name="nutube_related_videos">Verwandte Videos</string>
     <string name="nutube_replies">Antworten</string>
-    <string name="nutube_no_chapters">Keine Kapitel oder Empfehlungen zum Anzeigen.</string>
     <string name="nutube_chapters_label">KAPITEL</string>
     <string name="nutube_liked">Gefällt mir ✓</string>
     <string name="nutube_disliked">Gefällt mir nicht ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Melden Sie sich auf der Seite nuTube an, um Kommentare zu liken.</string>
     <string name="nutube_up_next">Als Nächstes</string>
     <string name="nutube_back_return">ZURÜCK Zurück zum Video</string>
-    <string name="nutube_chapters">Kapitel</string>
     <string name="nutube_related_suggestions">Verwandte Videos und Vorschläge</string>
     <string name="nutube_no_recommendations">Keine Empfehlungen verfügbar.</string>
     <string name="nutube_sort_by">Sortieren nach</string>
@@ -266,7 +263,6 @@
     <string name="nutube_label_unlike">"Gefällt mir entfernen"</string>
     <string name="nutube_label_dislike">"Gefällt mir nicht"</string>
     <string name="nutube_label_undislike">"Gefällt mir nicht entfernen"</string>
-    <string name="nutube_label_related">"Kapitel und Ähnliches"</string>
     <string name="nutube_label_chat_show">"Live-Chat anzeigen"</string>
     <string name="nutube_label_chat_hide">"Live-Chat ausblenden"</string>
     <string name="nutube_label_channel_hide">"Diesen Kanal ausblenden"</string>

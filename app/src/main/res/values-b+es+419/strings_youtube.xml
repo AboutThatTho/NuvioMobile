@@ -21,7 +21,6 @@
     <string name="nutube_resume">"Reanudar"</string>
     <string name="nutube_comments">"Comentarios"</string>
     <string name="nutube_up_next">"A continuación"</string>
-    <string name="nutube_chapters">"Capítulos"</string>
     <string name="nutube_top">"Arriba"</string>
     <string name="nutube_size">"Tamaño"</string>
     <string name="nutube_background">"Fondo"</string>
@@ -124,7 +123,6 @@
     <string name="nutube_label_unlike">"Quitar me gusta"</string>
     <string name="nutube_label_dislike">"No me gusta"</string>
     <string name="nutube_label_undislike">"Quitar no me gusta"</string>
-    <string name="nutube_label_related">"Capítulos y relacionados"</string>
     <string name="nutube_label_chat_show">"Mostrar el chat en vivo"</string>
     <string name="nutube_label_chat_hide">"Ocultar el chat en vivo"</string>
     <string name="nutube_label_channel_hide">"Ocultar este canal"</string>
@@ -204,11 +202,9 @@
     <string name="nutube_channel_tag">"CANAL"</string>
     <string name="nutube_playlist_tag">"LISTA DE REPRODUCCIÓN"</string>
     <string name="nutube_code_hint">"Recibirás un código para ingresar en %1$s."</string>
-    <string name="nutube_chapters_recommendations">"Capítulos y recomendaciones"</string>
     <string name="nutube_save_to_playlist">"Guardar en playlist"</string>
     <string name="nutube_related_videos">"Videos relacionados"</string>
     <string name="nutube_replies">"Respuestas"</string>
-    <string name="nutube_no_chapters">"No hay capítulos ni recomendaciones para mostrar."</string>
     <string name="nutube_chapters_label">"CAPÍTULOS"</string>
     <string name="nutube_liked">"Me gusta ✓"</string>
     <string name="nutube_disliked">"No me gusta ✓"</string>

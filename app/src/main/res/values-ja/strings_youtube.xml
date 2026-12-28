@@ -23,7 +23,6 @@
     <string name="nutube_channel_tag">"チャンネル"</string>
     <string name="nutube_comments">"コメント"</string>
     <string name="nutube_up_next">"次のエピソード"</string>
-    <string name="nutube_chapters">"チャプター"</string>
     <string name="nutube_top">"上"</string>
     <string name="nutube_size">"サイズ"</string>
     <string name="nutube_background">"背景"</string>
@@ -131,7 +130,6 @@
     <string name="nutube_label_unlike">"高評価を取り消す"</string>
     <string name="nutube_label_dislike">"低く評価"</string>
     <string name="nutube_label_undislike">"低評価を取り消す"</string>
-    <string name="nutube_label_related">"チャプターと関連動画"</string>
     <string name="nutube_label_chat_show">"ライブチャットを表示"</string>
     <string name="nutube_label_chat_hide">"ライブチャットを非表示"</string>
     <string name="nutube_label_channel_hide">"このチャンネルを非表示"</string>
@@ -215,11 +213,9 @@
     <string name="nutube_phone_code_hint">"スマートフォンかパソコンで %1$s にアクセスし、このコードを入力してください:"</string>
     <string name="nutube_phone_code_copied">コードをコピーしました。%1$s のページに貼り付けて承認してください。完了するとここに戻ります。</string>
     <string name="nutube_delete_video_confirm">"「%1$s」をYouTubeアカウントから削除しますか？この操作は元に戻せません。"</string>
-    <string name="nutube_chapters_recommendations">"チャプターと他の動画"</string>
     <string name="nutube_save_to_playlist">"プレイリストに保存"</string>
     <string name="nutube_related_videos">"関連動画"</string>
     <string name="nutube_replies">"返信"</string>
-    <string name="nutube_no_chapters">"チャプターや他の動画はありません。"</string>
     <string name="nutube_chapters_label">"チャプター"</string>
     <string name="nutube_liked">"高評価済み   ✓"</string>
     <string name="nutube_disliked">"低評価済み   ✓"</string>

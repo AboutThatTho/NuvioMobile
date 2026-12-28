@@ -76,12 +76,10 @@
     <string name="nutube_phone_code_hint">Sul tuo telefono o computer, vai su %1$s e inserisci:</string>
     <string name="nutube_phone_code_copied">Il codice è copiato. Incollalo nella pagina di %1$s e approva. Al termine tornerai qui.</string>
     <string name="nutube_delete_video_confirm">Eliminare "%1$s" dal tuo account YouTube? L\'operazione non può essere annullata.</string>
-    <string name="nutube_chapters_recommendations">Capitoli e raccomandazioni</string>
     <string name="nutube_save_to_playlist">Salva nella playlist</string>
     <string name="nutube_comments">Commenti</string>
     <string name="nutube_related_videos">Video correlati</string>
     <string name="nutube_replies">Risposte</string>
-    <string name="nutube_no_chapters">Nessun capitolo o suggerimento da mostrare.</string>
     <string name="nutube_chapters_label">CAPITOLI</string>
     <string name="nutube_liked">Mi piace ✓</string>
     <string name="nutube_disliked">Non mi piace ✓</string>
@@ -95,7 +93,6 @@
     <string name="nutube_sign_in_like_comments">Accedi alla pagina nuTube per mettere mi piace ai commenti.</string>
     <string name="nutube_up_next">Prossimo</string>
     <string name="nutube_back_return">INDIETRO Torna al video</string>
-    <string name="nutube_chapters">Capitoli</string>
     <string name="nutube_related_suggestions">Video e suggerimenti correlati</string>
     <string name="nutube_no_recommendations">Nessun consiglio disponibile.</string>
     <string name="nutube_sort_by">Ordina per</string>
@@ -265,7 +262,6 @@
     <string name="nutube_label_unlike">"Rimuovi Mi piace"</string>
     <string name="nutube_label_dislike">"Non mi piace"</string>
     <string name="nutube_label_undislike">"Rimuovi Non mi piace"</string>
-    <string name="nutube_label_related">"Capitoli e correlati"</string>
     <string name="nutube_label_chat_show">"Mostra la chat dal vivo"</string>
     <string name="nutube_label_chat_hide">"Nascondi la chat dal vivo"</string>
     <string name="nutube_label_channel_hide">"Nascondi questo canale"</string>

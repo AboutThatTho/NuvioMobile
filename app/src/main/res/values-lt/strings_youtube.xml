@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"KANALAS"</string>
     <string name="nutube_comments">"Komentarai"</string>
     <string name="nutube_up_next">"Toliau"</string>
-    <string name="nutube_chapters">"Skyriai"</string>
     <string name="nutube_top">"Viršuje"</string>
     <string name="nutube_size">"Dydis"</string>
     <string name="nutube_background">"Fonas"</string>
@@ -133,7 +132,6 @@
     <string name="nutube_label_unlike">"Pašalinti „patinka“"</string>
     <string name="nutube_label_dislike">"Nepatinka"</string>
     <string name="nutube_label_undislike">"Pašalinti „nepatinka“"</string>
-    <string name="nutube_label_related">"Skyriai ir susiję"</string>
     <string name="nutube_label_chat_show">"Rodyti tiesioginį pokalbį"</string>
     <string name="nutube_label_chat_hide">"Slėpti tiesioginį pokalbį"</string>
     <string name="nutube_label_channel_hide">"Slėpti šį kanalą"</string>
@@ -214,11 +212,9 @@
     <string name="nutube_phone_code_hint">"Telefone ar kompiuteryje apsilankykite %1$s ir įveskite šį kodą:"</string>
     <string name="nutube_phone_code_copied">Kodas nukopijuotas. Įklijuokite jį %1$s puslapyje ir patvirtinkite. Baigę grįšite čia.</string>
     <string name="nutube_delete_video_confirm">"Ištrinti „%1$s“ iš jūsų „YouTube“ paskyros? To anuliuoti negalima."</string>
-    <string name="nutube_chapters_recommendations">"Skyriai ir daugiau įrašų"</string>
     <string name="nutube_save_to_playlist">"Įrašyti į grojaraštį"</string>
     <string name="nutube_related_videos">"Panašūs vaizdo įrašai"</string>
     <string name="nutube_replies">"Atsakymai"</string>
-    <string name="nutube_no_chapters">"Skyrių ar kitų įrašų čia nėra."</string>
     <string name="nutube_chapters_label">"SKYRIAI"</string>
     <string name="nutube_liked">"Patinka   ✓"</string>
     <string name="nutube_disliked">"Nepatinka   ✓"</string>

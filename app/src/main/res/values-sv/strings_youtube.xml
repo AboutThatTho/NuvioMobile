@@ -26,7 +26,6 @@
     <string name="nutube_channel_tag">"KANAL"</string>
     <string name="nutube_comments">"Kommentarer"</string>
     <string name="nutube_up_next">"Nästa"</string>
-    <string name="nutube_chapters">"Kapitel"</string>
     <string name="nutube_top">"Upptill"</string>
     <string name="nutube_size">"Storlek"</string>
     <string name="nutube_background">"Bakgrund"</string>
@@ -133,7 +132,6 @@
     <string name="nutube_label_unlike">"Ta bort gillning"</string>
     <string name="nutube_label_dislike">"Ogilla"</string>
     <string name="nutube_label_undislike">"Ta bort ogillning"</string>
-    <string name="nutube_label_related">"Kapitel och relaterat"</string>
     <string name="nutube_label_chat_show">"Visa livechatt"</string>
     <string name="nutube_label_chat_hide">"Dölj livechatt"</string>
     <string name="nutube_label_channel_hide">"Dölj kanalen"</string>
@@ -214,11 +212,9 @@
     <string name="nutube_phone_code_hint">"Gå till %1$s på en telefon eller dator och skriv in koden:"</string>
     <string name="nutube_phone_code_copied">Koden är kopierad. Klistra in den på sidan för %1$s och godkänn. Du kommer tillbaka hit när det är klart.</string>
     <string name="nutube_delete_video_confirm">"Ta bort \"%1$s\" från ditt YouTube-konto? Det går inte att ångra."</string>
-    <string name="nutube_chapters_recommendations">"Kapitel och fler videor"</string>
     <string name="nutube_save_to_playlist">"Spara i en spellista"</string>
     <string name="nutube_related_videos">"Relaterade videor"</string>
     <string name="nutube_replies">"Svar"</string>
-    <string name="nutube_no_chapters">"Inga kapitel eller andra videor här."</string>
     <string name="nutube_chapters_label">"KAPITEL"</string>
     <string name="nutube_liked">"Gillad   ✓"</string>
     <string name="nutube_disliked">"Ogillad   ✓"</string>

@@ -24,7 +24,6 @@
     <string name="nutube_resume">"Lanjutkan"</string>
     <string name="nutube_comments">"Komentar"</string>
     <string name="nutube_up_next">"Berikutnya"</string>
-    <string name="nutube_chapters">"Bab"</string>
     <string name="nutube_top">"Atas"</string>
     <string name="nutube_size">"Ukuran"</string>
     <string name="nutube_background">"Latar Belakang"</string>
@@ -132,7 +131,6 @@
     <string name="nutube_label_unlike">"Batalkan Suka"</string>
     <string name="nutube_label_dislike">"Tidak Suka"</string>
     <string name="nutube_label_undislike">"Batalkan Tidak Suka"</string>
-    <string name="nutube_label_related">"Bab dan Terkait"</string>
     <string name="nutube_label_chat_show">"Tampilkan Chat Langsung"</string>
     <string name="nutube_label_chat_hide">"Sembunyikan Chat Langsung"</string>
     <string name="nutube_label_channel_hide">"Sembunyikan Channel Ini"</string>
@@ -215,11 +213,9 @@
     <string name="nutube_phone_code_hint">"Kunjungi %1$s di ponsel atau komputer lalu ketik kode ini:"</string>
     <string name="nutube_phone_code_copied">Kode sudah disalin. Tempel di halaman %1$s lalu setujui. Anda akan kembali ke sini setelah selesai.</string>
     <string name="nutube_delete_video_confirm">"Hapus “%1$s” dari akun YouTube Anda? Ini tidak dapat diurungkan."</string>
-    <string name="nutube_chapters_recommendations">"Bab dan video lainnya"</string>
     <string name="nutube_save_to_playlist">"Simpan ke playlist"</string>
     <string name="nutube_related_videos">"Video terkait"</string>
     <string name="nutube_replies">"Balasan"</string>
-    <string name="nutube_no_chapters">"Tidak ada bab atau video lain di sini."</string>
     <string name="nutube_chapters_label">"BAB"</string>
     <string name="nutube_liked">"Disukai   ✓"</string>
     <string name="nutube_disliked">"Tidak disukai   ✓"</string>

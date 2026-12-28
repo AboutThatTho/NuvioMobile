@@ -904,23 +904,18 @@ fun PlayerRuntimeController.onEvent(
                 scheduleHideControls()
             }
         }
-        // The video's page (actions, recommendations, comments, playlists).
-        PlayerEvent.OnShowYouTubeRecommendations,
+        // The video's panels (comments, description, playlists).
         PlayerEvent.OnShowYouTubeComments,
         PlayerEvent.OnShowYouTubeDescription,
         PlayerEvent.OnShowYouTubePlaylists -> {
-            val recommendations = YouTubePageScrollUi.ENABLED &&
-                event is PlayerEvent.OnShowYouTubeRecommendations
             val comments = event is PlayerEvent.OnShowYouTubeComments
             val playlists = event is PlayerEvent.OnShowYouTubePlaylists
             _uiState.update {
                 it.copy(
                     showYouTubePanel = true,
-                    youTubePanelStartWithRecommendations = recommendations,
                     youTubePanelStartWithComments = comments,
                     youTubePanelStartWithPlaylists = playlists,
                     youTubePanelStartWithDescription = event is PlayerEvent.OnShowYouTubeDescription,
-                    youTubeScrollFraction = if (recommendations) 1f else 0f,
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,
                     showSubtitleStylePanel = false,
@@ -929,11 +924,6 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleDelayOverlay = false,
                     showControls = true
                 )
-            }
-        }
-        is PlayerEvent.OnSetYouTubeScrollFraction -> {
-            _uiState.update {
-                it.copy(youTubeScrollFraction = if (YouTubePageScrollUi.ENABLED) event.fraction.coerceIn(0f, 1f) else 0f)
             }
         }
         PlayerEvent.OnShowAudioOverlay -> {
