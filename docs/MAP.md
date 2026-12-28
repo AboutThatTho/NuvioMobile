@@ -687,7 +687,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
+- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
@@ -704,6 +704,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTopLine.kt`: MobileTopLine()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
+- `MobileTouchSize.kt`: touchSizeAt()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
@@ -753,7 +754,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
-- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), clearOfFades(), distanceToStart(), distanceToEnd()
+- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), distanceToStart(), +1
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
@@ -917,7 +918,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherClockVisibility.kt`: LauncherClockVisibility, rememberHiddenClockSpots()
 - `LauncherHomeOverlays.kt`: LauncherHomeOverlays()
 - `LauncherRowEndEase.kt`: rememberRowEndEase()
-- `LauncherRowStartKeeper.kt`: LauncherKeepRowAtStart()
+- `LauncherRowStartKeeper.kt`: LauncherKeepRowAtStart(), VisitedRows
 - `LauncherSettledFocus.kt`: rememberSettledFocus()
 - `ModernAppsRow.kt`: AppMoveHolder, ModernAppsRowState, rememberModernAppsRow(), ModernAppsRowEffects(), ModernAppsRowTile()
 - `ModernDiscoverCards.kt`: DiscoverMixCardWords(), HeroDiscoverLine(), heroDescriptionLines(), HeroLogoRow()
@@ -1074,7 +1075,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/search
 
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
-- `SearchInputField.kt`: SearchInputField()
+- `SearchInputField.kt`: SearchInputField(), SEARCH_EDGE
 - `SearchRecent.kt`: RecentSearchesSection()
 
 ## tv/ui/screens/settings
@@ -1609,6 +1610,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SharingTransactionsTest.kt`: SharingTransactionsTest
 
+## app/src/test/java/com/nuvio/tv/ui
+
+- `PageEdgesTest.kt`: PageEdgesTest
+
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
@@ -1734,6 +1739,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
+- `Alignment.kt`: Screens, assertSameStart()
 - `MenuPage.kt`: MenuPage
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
@@ -3141,7 +3147,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
 - `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel(), after()
-- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +26
+- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +27
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12
 - `MuiTitleHero.kt`: MuiTitleHero()
@@ -4100,7 +4106,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
-- `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
+- `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), settingsArrowRoom(), settingsScrollArrows(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
 - `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
 - `SettingsValueRows.kt`: SliderSettingsItem(), ColorSettingsItem()
