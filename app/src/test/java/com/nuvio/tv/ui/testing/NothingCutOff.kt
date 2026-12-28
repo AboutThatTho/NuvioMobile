@@ -67,7 +67,7 @@ fun ComposeContentTestRule.assertNothingCutOff(skip: (String) -> Boolean = { fal
 
 /**
  * The same for a phone, where nothing is highlighted: everything that takes a tap fits across the screen (a row that
- * scrolls sideways may run on), covers nothing else that does, and is not squashed. [page] is called for each part of a
+ * scrolls sideways may run on), covers nothing else that does, is not squashed, and takes a tap on 48 x 48 dp. [page] is called for each part of a
  * long page: scroll on and say whether there was more.
  */
 fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
@@ -84,6 +84,11 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
             val runsOn = generateSequence(node.parent) { it.parent }.any { it.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange) != null }
             if (!runsOn && (seen.left - whole.left > SLACK || whole.right - seen.right > SLACK)) problems += "\"${node.name()}\" does not fit across: $seen of $whole"
             if (whole.width < MIN_TAP * density.density || whole.height < MIN_TAP * density.density) problems += "\"${node.name()}\" is too small to tap: $whole"
+            // What a finger hits: Compose gives a small control 48 dp by itself, unless its page is drawn smaller or its row cuts it.
+            val touch = node.touchBoundsInRoot
+            val shownWhole = seen.width >= whole.width - SLACK && seen.height >= whole.height - SLACK
+            if (shownWhole && (touch.width < FINGER * density.density - SLACK || touch.height < FINGER * density.density - SLACK))
+                problems += "\"${node.name()}\" takes taps on ${(touch.width / density.density).toInt()} x ${(touch.height / density.density).toInt()} dp, less than $FINGER"
             val family = node.family()
             all.filter { it.id !in family && it.root === node.root && it.drawn().overlaps(seen) }
                 .forEach { problems += "\"${node.name()}\" covers part of \"${it.name()}\": $seen and ${it.drawn()}" }
@@ -93,7 +98,8 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
     assertTrue("Cut off, covered or too small (docs/THEME.md):\n" + problems.joinToString("\n"), problems.isEmpty())
 }
 
-private const val MIN_TAP = 24 // dp, the least that can be hit with a finger
+private const val MIN_TAP = 24 // dp, the least a control may be drawn
+private const val FINGER = 48 // dp, the area that takes the tap (docs/THEME.md)
 
 private fun Rect.overlaps(other: Rect) = intersect(other).let { it.width > SLACK && it.height > SLACK }
 

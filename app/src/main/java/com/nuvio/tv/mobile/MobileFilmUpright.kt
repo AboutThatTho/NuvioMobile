@@ -122,7 +122,7 @@ internal fun MobileFilmPage(player: PlayerViewModel) {
 internal fun SmallPictureRoom(content: @Composable BoxScope.() -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val density = LocalDensity.current
     val share = (maxHeight / LOADING_HEIGHT).coerceAtMost(1f)
-    CompositionLocalProvider(LocalDensity provides Density(density.density * share, density.fontScale)) {
+    CompositionLocalProvider(LocalDensity provides Density(density.density * share, density.fontScale), touchSizeAt(Density(density.density * share))) {
         Box(Modifier.fillMaxSize(), Alignment.Center, content = content)
     }
 }

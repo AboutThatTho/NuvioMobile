@@ -29,7 +29,7 @@ private val BAR_BOTTOM = 60.dp
 internal fun SidewaysPhoneScale(content: @Composable () -> Unit) {
     val density = LocalDensity.current
     val own = if (rememberSidewaysPhone()) Density(density.density * BAR_SCALE, density.fontScale) else density
-    CompositionLocalProvider(LocalDensity provides own, content = content)
+    CompositionLocalProvider(LocalDensity provides own, touchSizeAt(own), content = content)
 }
 
 /** The top bar's middle is level with the menu's pill. */

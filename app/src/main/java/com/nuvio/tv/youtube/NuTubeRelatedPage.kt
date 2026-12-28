@@ -55,7 +55,7 @@ internal fun NuTubeRelatedPage(source: NuTubePlayerRowSource, keepControls: () -
     LaunchedEffect(Unit) { while (true) { keep(); delay(KEEP_EVERY_MS) } }
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        CompositionLocalProvider(LocalDensity provides density) {
+        CompositionLocalProvider(LocalDensity provides density, com.nuvio.tv.mobile.touchSizeAt(density)) {
             menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
             val first = remember { FocusRequester() }
             LaunchedEffect(Unit) {

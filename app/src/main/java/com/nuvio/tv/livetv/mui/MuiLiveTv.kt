@@ -707,6 +707,7 @@ internal fun MuiLiveTvScreen(
             if (full) {
                 androidx.compose.runtime.CompositionLocalProvider(
                     LocalDensity provides androidx.compose.ui.unit.Density(realDensity.density * ModernPrefs.sizeFactor, realDensity.fontScale),
+                    com.nuvio.tv.mobile.touchSizeAt(androidx.compose.ui.unit.Density(realDensity.density * ModernPrefs.sizeFactor)),
                 ) {
                     com.nuvio.tv.livetv.ui.LiveTvPlayerScreen(
                         onBack = { exitFull(true) },

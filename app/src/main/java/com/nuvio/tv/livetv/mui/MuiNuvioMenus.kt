@@ -66,6 +66,7 @@ private fun DesignBody(content: @Composable () -> Unit) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density * designScale(), density.fontScale),
+        com.nuvio.tv.mobile.touchSizeAt(Density(density.density * designScale())),
         LocalMuiScaled provides true,
         LocalInNuvioDialog provides true,
         LocalDialogDensity provides density,
@@ -78,7 +79,8 @@ private val LocalDialogDensity = compositionLocalOf<Density?> { null }
 
 @Composable
 internal fun NuvioSize(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalDensity provides (LocalDialogDensity.current ?: LocalDensity.current), content = content)
+    val own = LocalDialogDensity.current ?: LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides own, com.nuvio.tv.mobile.touchSizeAt(own), content = content)
 }
 
 /** A line of a [MuiMenu]. */

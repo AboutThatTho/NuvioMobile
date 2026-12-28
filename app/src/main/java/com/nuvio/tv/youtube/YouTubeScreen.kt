@@ -346,7 +346,7 @@ fun YouTubeScreen(
     // Fork: a channel's page opens at its top, wherever the row it was opened from was.
     LaunchedEffect(state.channel?.id) { if (state.channel != null) scrolledDown = false }
     val channelPicture = remember(state.channel?.id) { com.nuvio.tv.mobile.ChannelPictureScroll() }
-    CompositionLocalProvider(LocalDensity provides contentDensity, com.nuvio.tv.mobile.LocalChannelPictureScroll provides channelPicture) {
+    CompositionLocalProvider(LocalDensity provides contentDensity, com.nuvio.tv.mobile.touchSizeAt(contentDensity), com.nuvio.tv.mobile.LocalChannelPictureScroll provides channelPicture) {
     Box(Modifier.fillMaxSize()) {
     if (upright && !search.expanded && !search.shown) com.nuvio.tv.mobile.MobileChannelPicture(state, channelPicture) // Recent searches show there
     // Fork: a channel's picture, behind the whole top of its page (NuTubeChannelPage.kt).

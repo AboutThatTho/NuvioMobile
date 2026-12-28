@@ -1171,6 +1171,7 @@ internal fun LiveInterfaceSize(content: @Composable () -> Unit) {
     val k = com.nuvio.tv.livetv.modern.ModernPrefs.sizeFactor
     if (k == 1f) { content(); return }
     androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * k, d.fontScale)
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * k, d.fontScale),
+        com.nuvio.tv.mobile.touchSizeAt(androidx.compose.ui.unit.Density(d.density * k)),
     ) { content() }
 }

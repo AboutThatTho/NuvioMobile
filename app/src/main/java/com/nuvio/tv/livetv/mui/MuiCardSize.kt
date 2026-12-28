@@ -43,6 +43,7 @@ internal fun MuiPartScale(content: @Composable () -> Unit) {
     val k = muiFactor(window.width / d.density, window.height / d.density)
     CompositionLocalProvider(
         LocalDensity provides Density(d.density * k, d.fontScale),
+        com.nuvio.tv.mobile.touchSizeAt(Density(d.density * k)),
         LocalMuiK provides k,
         LocalNuvioDensity provides Density(d.density * ModernPrefs.sizeFactor, d.fontScale),
         LocalMuiScaled provides true,

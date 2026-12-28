@@ -33,7 +33,10 @@ fun NuvioPageTop(
     leading: (@Composable () -> Unit)? = null,
     beside: (@Composable RowScope.() -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null
-) = CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current)) {
+) = CompositionLocalProvider(
+    LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current),
+    com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current),
+) {
     val upright = rememberIsMobileView()
     val gap = Arrangement.spacedBy(NuvioTheme.spacing.md)
     Column(modifier.fillMaxWidth(), verticalArrangement = gap) {
