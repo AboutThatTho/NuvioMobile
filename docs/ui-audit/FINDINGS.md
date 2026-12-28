@@ -335,7 +335,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: `check_page_tests.py`
 
 ### UI-029 The pause page's cast stood to the right of its heading
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the TV: cast in line with the heading)
 - Severity: low
 - Seen on: TV
 - Page and steps: play a film > pause > wait
@@ -347,7 +347,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; needs a film playing
 
 ### UI-030 Live TV's info bar was unreadable over a bright picture
-- Status: open (fixed in code, not seen yet)
+- Status: fixed in code, not seen: Live TV was left closed (one stream)
 - Severity: high
 - Seen on: TV
 - Page and steps: Live TV > a channel full screen > OK
@@ -359,7 +359,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; the picture behind it is live
 
 ### UI-031 The gear panel cut its first row in half
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the TV: the panel fades)
 - Severity: low
 - Seen on: TV
 - Page and steps: Home > gear panel > down to its last tiles
@@ -371,7 +371,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; a fade, checked by picture
 
 ### UI-032 Search over the guide's group list lost its top
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the TV: Search is whole)
 - Severity: medium
 - Seen on: TV
 - Page and steps: Live TV > guide > Left to the groups
@@ -383,7 +383,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; needs a playlist
 
 ### UI-033 Small round buttons too close for a finger
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the phone: 48 dp each)
 - Severity: high
 - Seen on: phone sideways
 - Page and steps: Downloads or Recordings > a title: Play, Move To, Remove
@@ -395,7 +395,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: `assertTapsFit` now sees two buttons sharing more than 8 of their 48 dp: `SmallRoundButtonsTest`, `MobileTvCompanionTest`, `MusicUprightTest` and `DiscoverMixOwnTest` failed with it
 
 ### UI-034 Long menus cut a row in half under their heading
-- Status: open (fixed in code, not seen yet)
+- Status: fixed in code, not seen on the last build
 - Severity: low
 - Seen on: every setup
 - Page and steps: any menu with more rows than fit
@@ -407,7 +407,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: saved pictures of the menus
 
 ### UI-035 Home's bar was lower than the menu's button
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the sideways tablet: level with the menu's button)
 - Severity: low
 - Seen on: tablet sideways
 - Page and steps: Home
@@ -419,7 +419,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: `SmallRoundButtonsTest`, "Home's bar is level with a tablet's menu button" (46 before)
 
 ### UI-036 Tapping an actor did nothing
-- Status: open (fixed in code, not seen yet)
+- Status: blocked: fixed in code and proven by a test; the page it opens needs a TMDB key, which this build has not
 - Severity: high
 - Seen on: phone, tablet; screen readers everywhere
 - Page and steps: a title > Creator and Cast > a photo
@@ -431,7 +431,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: `PageEdgesTest`, "a button given a spoken name keeps its press" finds all three in the old code
 
 ### UI-037 Words over the film had no shade
-- Status: open (fixed in code, not seen yet)
+- Status: fixed. Seen readable over a dark picture only (`tv/ag_p1`)
 - Severity: medium
 - Seen on: TV
 - Page and steps: play a film: the age warnings at the start, and the time while seeking
@@ -443,7 +443,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; the picture behind it is the film
 
 ### UI-038 The player's lists were cut off at their ends
-- Status: open (fixed in code, not seen yet)
+- Status: fixed. Seen on the TV: `tv/ag_src`, `ag_src2`, `ag_eps`, `ag_eps3`; on the phone: `phone/q_src`, `q_eps`, `q_aud`. The Audio and Subtitles lists use the same fade but were too short to show it
 - Severity: low
 - Seen on: TV
 - Page and steps: play a film > sound, sources, episodes, subtitles, chapters, speed
@@ -455,7 +455,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; a fade, checked by picture
 
 ### UI-039 Settings' list was cut off at its foot
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the sideways tablet: the last row fades)
 - Severity: low
 - Seen on: tablet sideways
 - Page and steps: Launcher Settings > Layout
@@ -467,7 +467,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; checked by picture
 
 ### UI-040 Small differences in the player and Search
-- Status: open (fixed in code, not seen yet)
+- Status: fixed. Seen: `tab/v_p5`, `tv/ag_eps`, `tv/ag_aud`
 - Severity: low
 - Seen on: TV; phone
 - Page and steps: the player's Episodes panel; its sound panel; Search
@@ -479,7 +479,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: none; looks and wording
 
 ### UI-041 nuTube was called "Tubenu" in Arabic
-- Status: open (fixed in code, not seen yet)
+- Status: fixed, proven by its test; not seen in the app
 - Severity: medium
 - Seen on: TV, Arabic; the same words on every setup
 - Page and steps: Android set to Arabic > the side menu
@@ -491,7 +491,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: `NuTubeLabelTest`
 
 ### UI-042 Film names showed through a Grid Home heading
-- Status: open (fixed in code, not seen yet)
+- Status: fixed (seen on the TV: the heading is solid)
 - Severity: low
 - Seen on: TV
 - Page and steps: Settings > Layout > Grid View; go down two rows
@@ -510,3 +510,243 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - The VPN settings page is black in pictures: it blocks screenshots on purpose.
 - `Comments`, `Like` and `Save` on nuTube, Settings' Live TV tabs and a show's tabs are drawn 43 to 47 dp high: their touch area is 48.
 - A message (`NuvioMessage`) reaching the phone's edges in its saved picture: each page gives it its margins.
+
+### UI-043 A title's description was lost on a bright picture
+- Status: fixed. Seen: `tv/ag_gap`, `tv/ag_bb` (8:1 and 10:1), and a phone sideways
+- Severity: medium
+- Seen on: TV
+- Page and steps: Home > a title with a white picture (GAP) > OK
+- Rule broken, with the measurement: white words need 4.5:1; the ends of the description lines and the last three round buttons had 2.0 to 3.3:1
+- Expected: 4.5:1 as far as the words go
+- Cause: the shade faded from its very start (`MetaDetailsContent.kt`)
+- Also affects: sideways phones and tablets
+- Pictures: `tv/n2` (before)
+- Test: `TitleShadeTest`
+
+### UI-044 Search's box and tabs didn't start where the results do
+- Status: fixed. Seen: `tv/ag_search`, everything starts at x=96
+- Severity: low
+- Seen on: TV
+- Page and steps: Search > type a word
+- Rule broken, with the measurement: edges that belong together line up: box and tabs at 52 dp, results at 48 dp. The 52 came from this audit (UI fix `25d5fdd6ed`), when only an empty page had been looked at
+- Expected: 48 dp for all
+- Cause: `SearchInputField.kt`
+- Also affects: the Live TV results
+- Pictures: `tv/n4` (before)
+- Test: the picture; `PageEdgesTest` covers box against tabs
+
+### UI-045 Settings' list of sections was cut through a name
+- Status: fixed. Seen: `phoneland/v_rail`
+- Severity: low
+- Seen on: phone sideways
+- Page and steps: Settings > scroll the list of sections
+- Rule broken, with the measurement: nothing cut off without a fade: half of "Content & Addons" and "Integrations" showed at the foot
+- Expected: the shared fade
+- Cause: the list had none (`SettingsScreen.kt`)
+- Also affects: tablet sideways
+- Pictures: `phoneland/s_content` (before)
+- Test: none; a fade, checked by picture
+
+### UI-046 League Networks was cut off at its foot
+- Status: fixed. Seen: `tv/ag_nets`
+- Severity: low
+- Seen on: TV
+- Page and steps: Sports > League Networks
+- Rule broken, with the measurement: nothing cut off without a fade
+- Expected: the shared fade
+- Cause: `MuiLeagueNetworks.kt`
+- Also affects: every setup
+- Pictures: `tv/n1` (before)
+- Test: none; a fade, checked by picture
+
+### UI-047 League tables cut team names beside empty room
+- Status: fixed. Seen: `tab/w_tables`
+- Severity: medium
+- Seen on: tablet upright
+- Page and steps: Sports > Tables
+- Rule broken, with the measurement: nothing cut off that has room: "UTSA Roadrunn..." with 185 dp empty to the right
+- Expected: the table is as wide as the page
+- Cause: a width made for phones (`MuiSportsTables.kt`)
+- Also affects: nothing
+- Pictures: `tab/w_tables` (before)
+- Test: `MuiSportsTablesTest`
+
+### UI-048 The Apps page had a plain background
+- Status: fixed. Seen: `tabland/v_apps`, `tv/ag_apps`
+- Severity: low
+- Seen on: all but the upright phone, which has no such page
+- Page and steps: Apps
+- Rule broken, with the measurement: a page is painted with the theme's `Page` (`docs/THEME.md`); this one was one flat colour
+- Expected: the theme's background
+- Cause: it had none of its own (`AppsScreen.kt`)
+- Also affects: nuTube: see D-14
+- Pictures: `tv/n0` (before)
+- Test: none; looks, checked by picture
+
+### UI-049 LIVE on a game's card was too dark to read
+- Status: fixed. Seen: `tv/ag_live`, about 5.6:1
+- Severity: medium
+- Seen on: every setup
+- Page and steps: Home > Live Sports Now, with a game in play
+- Rule broken, with the measurement: words need 4.5:1; dark red on 68% black over a yellow card is about 2:1. The word was also English in every language
+- Expected: the app's Live red on a darker pill, in the app's language
+- Cause: `MuiKit.kt` `MuiLiveTag`
+- Also affects: Sports, Calendar
+- Pictures: `tab/w_h1` (before)
+- Test: `MuiLiveTagTest`
+
+### UI-050 See All on a phone and tablet
+- Status: fixed. Seen: `phone/z_lib`, three to a row as on Home; `tab/z_lib`
+- Severity: medium
+- Seen on: phone, tablet
+- Page and steps: Home > the arrow beside a row's name
+- Rule broken, with the measurement: edges: cards started at 12 dp and the heading at 16; the last card ended 24 dp from the right edge. Cut off: the grid ended in a hard line 32 dp above the bottom bar. Theme: one flat colour, not the page's background
+- Expected: 16 dp on both sides, posters on to the bottom bar, the theme's background
+- Cause: `CatalogSeeAllScreen.kt`: a poster stood at the start of a wider cell
+- Also affects: the Library and a collection folder's See All on a phone (the right edge)
+- Pictures: `phone/v_all`, `tab/v_all` (before)
+- Test: `PhonePosterCellsTest`
+
+### UI-051 Words that stopped with nothing to say there was more
+- Status: fixed, proven by its test; not seen in the app
+- Severity: low
+- Seen on: tablet; the same on a phone
+- Page and steps: play an episode > Episodes: "he has a rare form of lung"
+- Rule broken, with the measurement: cut text ends with dots. It scrolls under a remote's highlight, which a touchscreen has none of
+- Expected: dots while it stands still
+- Cause: `FocusScrollingText.kt`
+- Also affects: a source's add-on name, the player's loading title, stream details, the end page's button
+- Pictures: `tab/v_p5` (before)
+- Test: `FocusScrollingTextLinesTest`
+
+### UI-052 Collections didn't fit a phone
+- Status: fixed. Seen: `phone/z_col`, `phone/z_ed`
+- Severity: medium
+- Seen on: phone upright; the background on every setup
+- Page and steps: Launcher Settings > Layout > Home Content > Collections, and New Collection
+- Rule broken, with the measurement: "Import" touched the heading (0 dp between), "New Collection" broke in two lines, 48 dp margins where a phone has 16, a flat background, and the heading was cut off under Back when scrolled
+- Expected: the shared page top (`NuvioPageTop`), 16 dp, the theme's background, a fade
+- Cause: TV sizes (`CollectionManagementScreen.kt`, `CollectionEditor*.kt`)
+- Also affects: the editor's pickers
+- Pictures: `phone/x_col`, `phone/x_ed2` (before)
+- Test: none of its own; `NuvioPageTop` has one. Checked by picture
+
+### UI-053 Settings' list ended in a hard line on a phone
+- Status: fixed. Seen: `phone/z_hc`
+- Severity: low
+- Seen on: phone upright
+- Page and steps: Launcher Settings > Layout > Home Content
+- Rule broken, with the measurement: nothing cut off without a fade: the card's foot was cut 12 dp above the end of its own frame
+- Expected: the shared fade, as sideways (UI-039)
+- Cause: `SettingsScrollIndicators.kt`
+- Also affects: every Settings section
+- Pictures: `phone/x_hc` (before)
+- Test: none; a fade, checked by picture
+
+### UI-054 "Playing" couldn't be read on the highlighted source
+- Status: fixed. Seen: `tv/z_src`
+- Severity: medium
+- Seen on: TV
+- Page and steps: Player > Sources
+- Rule broken, with the measurement: 4.5:1 for small words: 1.2:1, blue on blue
+- Expected: the solid pill "Last Used" has
+- Cause: `StreamComponents.kt`; both use `StreamBadge` now
+- Also affects: nothing else found
+- Pictures: `tv/ag_src` (before)
+- Test: none; both words share one part
+
+### UI-055 Home's clock and weather vanished on a white picture
+- Status: fixed. Seen over snow, clouds and white paper: `tv/z_r4`, `z_h3`, `z_h4`; the all-white picture itself is proven by the test
+- Severity: medium
+- Seen on: TV
+- Page and steps: Home > Hidden Gems > a title with a white picture
+- Rule broken, with the measurement: 4.5:1: about 1.2:1
+- Expected: a soft dark corner behind them
+- Cause: only a text shadow; `HomeTopBarShade.kt` is new
+- Also affects: nothing else found
+- Pictures: `tv/ag_gap0` (before)
+- Test: `HomeTopBarShadeTest`
+
+### UI-056 "Press back to exit trailer" was lost on a bright trailer
+- Status: fixed. Seen: `tv/q_tr1`, white on the trailer's black edge
+- Severity: medium
+- Seen on: TV
+- Page and steps: a title's page, wait for the trailer
+- Rule broken, with the measurement: 4.5:1: about 1.6:1
+- Expected: white with the player's shadow
+- Cause: `HeroSection.kt`, `SharedTrailerOverlay.kt`
+- Also affects: nothing else found
+- Pictures: `tv/ag_trailer` (before)
+- Test: none: it lies over a moving picture
+
+### UI-057 A later game's guide line was too dark
+- Status: fixed. Seen: `tv/z_g1`
+- Severity: medium
+- Seen on: TV
+- Page and steps: Sports > a game > Channels
+- Rule broken, with the measurement: 4.5:1: 2.6:1 on the highlighted row, 4.1:1 otherwise
+- Expected: the accent, lightened until it reads
+- Cause: `guideColor` in `SportsGameParts.kt`
+- Also affects: nothing else found
+- Pictures: `tv/ag_nets3`, `tv/ag_rem2` (before)
+- Test: `HomeTopBarShadeTest`
+
+### UI-058 One button in the Audio panel had no outline
+- Status: fixed. Seen: `tv/q_aud`
+- Severity: low
+- Seen on: TV
+- Page and steps: Player > Audio
+- Rule broken, with the measurement: one look for one thing: "Night mode" had one, "Persist between sessions" under it none
+- Expected: the same outline
+- Cause: `AudioSelectionOverlay.kt`
+- Also affects: nothing else found
+- Pictures: `tv/ag_aud` (before)
+- Test: none; a line
+
+### UI-059 Sports' right edge moved between tabs
+- Status: fixed. Seen: `tv/z_sp`, `tv/z_nets`
+- Severity: low
+- Seen on: TV
+- Page and steps: Sports > My Sports, All Events, League Networks
+- Rule broken, with the measurement: edges line up: 9 dp apart
+- Expected: where the clock ends
+- Cause: 40 dp in `MuiLeagueNetworks.kt` and `MuiSports.kt`, 28 in My Sports
+- Also affects: nothing else found
+- Pictures: `tv/ag_sports`, `tv/ag_nets` (before)
+- Test: none; checked by picture
+
+### UI-060 The tabs in the player's side panels start right of the heading
+- Status: not a bug
+- Severity: low
+- Seen on: TV
+- Page and steps: Player > Sources, Episodes
+- Rule broken, with the measurement: edges line up: 4 to 7 dp
+- Expected: as it is
+- Cause: the tabs line up with the list under them, which keeps room for the highlight
+- Also affects: nothing else found
+- Pictures: `tv/ag_src` (before)
+- Test: none
+
+### UI-061 A black title logo can't be read on Home
+- Status: owner decision (D-16)
+- Severity: low
+- Seen on: TV
+- Page and steps: Home > Hidden Gems > "Tatsuki Fujimoto 17-26"
+- Rule broken, with the measurement: 4.5:1: about 1.5:1
+- Expected: see D-16
+- Cause: the logo itself is black
+- Also affects: nothing else found
+- Pictures: `tv/ag_gap0` (before)
+- Test: none
+
+### UI-062 Downloads had a plain background
+- Status: fixed. Seen: `phone/q_dl2`
+- Severity: low
+- Seen on: phone; the same code on every setup
+- Page and steps: More > Downloads
+- Rule broken, with the measurement: one look for every page: one flat colour, where Library, Search and Apps have the theme's shading
+- Expected: `pageBackground()`
+- Cause: `PlaylistDownloadsScreen.kt` painted one colour itself
+- Also affects: a show's folder in it
+- Pictures: `phone/q_dl` (before)
+- Test: none; checked by picture

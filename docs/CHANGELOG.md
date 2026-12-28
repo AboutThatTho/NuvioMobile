@@ -89,6 +89,19 @@ Everything since 1.3.0-beta.3.
 - TV Guide: the Search box above the groups is no longer cut off at the bottom.
 - Home in Grid View: film names no longer show through the heading at the top.
 - Arabic and Hebrew: nuTube's name is no longer written as Tubenu.
+- A title's description and buttons are easier to read over a bright picture.
+- Search's box and tabs line up with the results.
+- Settings on a sideways phone, and Sports > League Networks: the list fades out at its foot instead of being cut off.
+- Tablet: Sports > Tables uses the whole page, so team names aren't cut short.
+- The Apps page has the theme's background, as the other pages do.
+- LIVE on a game's card is easier to read, and is in your language.
+- Phone and tablet: See All and the Library line up on both sides, and See All's posters run on to the bottom bar.
+- Long descriptions in the player's Episodes list end with dots instead of stopping mid-sentence.
+- Phone: Collections and its editor fit the screen, and Settings' lists fade out at the foot.
+- Downloads has the theme's background.
+- Home's clock and weather can be read on a white picture, and so can "Press back to exit trailer".
+- The player's Sources: "Playing" can be read on the highlighted source.
+- Sports: a later game's guide line is easier to read, and the right edge is the same on every tab.
 
 ## 1.3.0-beta.3
 

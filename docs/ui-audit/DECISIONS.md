@@ -69,3 +69,23 @@ Matters of taste and layout. Nothing here was changed. Pictures are in `build/ui
 - Now: a game's card is painted in the two teams' colours with their logos on top. A few logos are the same colour as the card, such as Penn State and Duke, and are hard to see (Calendar, Sports, Home).
 - Options: (a) leave it; (b) a thin light edge round every logo; (c) a darker or lighter card when the logo is too close to it.
 - Recommendation: (b).
+
+### D-13 nuTube Subscriptions on a TV: two card sizes
+- Now: "Most Relevant" has cards of Home's size. Under it, "Latest" has slightly narrower ones (177 against 187 wide), so that four fit beside the list of channels. The columns don't line up.
+- Options: (a) leave it; (b) Home's size in both, which leaves three to a row and an empty strip; (c) the narrower size in both.
+- Recommendation: (c), on this page only.
+
+### D-14 nuTube's plain background
+- Now: nuTube's pages are one flat colour. The other pages (Library, Search, Sports, Music, Settings) have the theme's soft shading. nuTube's rows fade out into that flat colour, which was done on purpose to spare slower boxes.
+- Options: (a) leave it; (b) the theme's background, with Home's kind of fade on the rows.
+- Recommendation: (b), after trying it on a slow box.
+
+### D-15 Teams with the same name
+- Now: following Kentucky in two sports shows "Kentucky" twice, in Pick Your Teams and in Settings > Sports, with nothing to tell them apart.
+- Options: (a) leave it; (b) the sport in small letters under the name.
+- Recommendation: (b).
+
+### D-16 Black title logos
+- Now: a few titles only have a black logo. On Home's dark shade it can hardly be seen (`tv/ag_gap0`).
+- Options: (a) leave it; (b) the title in plain white words when its logo is nearly black; (c) turn such a logo white, which spoils logos in two colours.
+- Recommendation: (b).

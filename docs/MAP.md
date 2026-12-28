@@ -502,7 +502,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiShowMenu.kt`: ShowRecording, showRecording(), toggleShowRecording(), isReminded(), isNamed(), recordItems(), MuiRecordMenu(), MuiGuideShowMenu()
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
-- `MuiSportsTables.kt`: MuiTables()
+- `MuiSportsTables.kt`: uprightTableWidth(), MuiTables()
 - `MuiTopLine.kt`: MuiTopLine()
 
 ## tv/livetv/ondemand
@@ -716,6 +716,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
+- `PhonePosterCells.kt`: PhonePosterCells, phonePosterGaps()
 - `PhoneTurn.kt`: heldSideways(), autoRotates(), PhoneHeldEffect(), PhoneSideRelease(), PhoneLiveTurn, rememberPhoneLiveTurn()
 - `PhoneTvLink.kt`: NearbyTv, PhoneTvState, PhoneTvLink
 - `PlayOnTv.kt`: PlayOnTv, playsOnTv()
@@ -805,6 +806,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/collection
 
+- `CollectionPageEdges.kt`: collectionEdge(), collectionTop()
 - `FolderDetailFailures.kt`: afterFailure(), nothingLoaded(), failAllTab(), retryFailedSources(), FolderNothingHere()
 - `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
 - `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
@@ -834,6 +836,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackOrder.kt`: PlaybackOrders, PlaybackOrderMenu(), seasonsOf(), observePlaybackOrders(), choosePlaybackOrder()
 - `SearchBeforePlay.kt`: SearchBeforePlay(), SourceLine, SourceLineRow(), SearchBeforePlayViewModel, describeSource()
 - `SeasonOptionsDialog.kt`: SeasonOptionsDialog()
+- `TitleShade.kt`: TITLE_SHADE_STOPS, titleShade()
 
 ## tv/ui/screens/discover
 
@@ -902,6 +905,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), barGap(), ScreensaverClock(), HomeTopBarClock(), topBarTextStyle(), +1
 - `HomeTopBarOrder.kt`: HomeProfile, LocalHomeProfile, HomeTopBarItem, HomeTopBarOrder, rememberHomeTopBarOrder()
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
+- `HomeTopBarShade.kt`: TOP_BAR_SHADE, topBarShade()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
 - `HomeTvInputs.kt`: loadPassthroughInputs(), rememberTvInputsOpener()
 - `HomeViewModelBuiltInRows.kt`: observeBuiltInRowChangesPipeline()
@@ -1150,7 +1154,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/stream
 
-- `LastUsedStreamBadge.kt`: rememberLastUsedStreamIndex(), findLastUsedStreamIndex(), LastUsedStreamBadge(), rememberLastUsedStream()
+- `LastUsedStreamBadge.kt`: rememberLastUsedStreamIndex(), findLastUsedStreamIndex(), LastUsedStreamBadge(), StreamBadge(), rememberLastUsedStream()
 - `StreamBestPick.kt`: StreamBestPickViewModel, StreamBestPickCard()
 - `StreamListFilterMenu.kt`: StreamListWordsViewModel, StreamListControls, StreamListFilterButton(), SourceChipsRow(), StreamListFilterDialog(), NoStreamMatches(), label
 - `StreamMixPick.kt`: forMixPick()
@@ -1510,9 +1514,11 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideHoldLeftTest.kt`: GuideHoldLeftTest
 - `GuideSideMenuTest.kt`: GuideSideMenuTest
 - `MuiGamePageScrollTest.kt`: MuiGamePageScrollTest
+- `MuiLiveTagTest.kt`: MuiLiveTagTest
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
+- `MuiSportsTablesTest.kt`: MuiSportsTablesTest
 - `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
 - `ShowRecordingTest.kt`: ShowRecordingTest
 
@@ -1592,6 +1598,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
 - `PhonePictureTest.kt`: PhonePictureTest
+- `PhonePosterCellsTest.kt`: PhonePosterCellsTest
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
 - `PhoneSettingsPagesTest.kt`: PhoneSettingsPagesTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
@@ -1619,6 +1626,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CardFitTest.kt`: CardFitTest
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()
 - `FocusFromStartTest.kt`: FocusFromStartTest
+- `FocusScrollingTextLinesTest.kt`: FocusScrollingTextLinesTest
 - `InstalledAppMenuTest.kt`: InstalledAppMenuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest
@@ -1657,6 +1665,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/detail
 
 - `PlaybackOrderButtonTest.kt`: PlaybackOrderButtonTest
+- `TitleShadeTest.kt`: TitleShadeTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
 
@@ -1693,6 +1702,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeSizeTest.kt`: HomeSizeTest
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
+- `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
 
