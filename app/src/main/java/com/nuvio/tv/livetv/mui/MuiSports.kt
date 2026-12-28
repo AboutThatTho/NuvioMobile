@@ -1626,7 +1626,7 @@ private fun MyRows(
                     row.lastResultBefore(start)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionTitle(row.title, small = true)
+                    SectionTitle(page.titleOf(row), small = true)
                     if (lastResult != null) LastResultPill(lastResult, hideScores)
                 }
                 Spacer(Modifier.height(4.dp))

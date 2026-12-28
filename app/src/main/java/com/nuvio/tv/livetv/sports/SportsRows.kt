@@ -51,6 +51,12 @@ internal class MyTeamsPage(val heroes: List<SportsEvent>, val rows: List<SportsR
         for (row in rows) for (event in row.events) putIfAbsent(event.id, event)
     }
 
+    /** [row]'s heading: a school followed in two sports says which, "Kentucky (NCAAF)". */
+    fun titleOf(row: SportsRow): String {
+        val league = row.team?.let { SportsCatalog.league(it.leagueId) } ?: return row.title
+        return if (rows.count { it.title == row.title } > 1) "${row.title} (${league.short})" else row.title
+    }
+
     /** The page for a "Live and today" row on top: a game on a later day stays in Live & Upcoming only. */
     fun todayOnTop(now: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): MyTeamsPage {
         fun day(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()

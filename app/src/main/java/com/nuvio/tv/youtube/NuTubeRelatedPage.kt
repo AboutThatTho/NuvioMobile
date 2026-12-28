@@ -71,7 +71,7 @@ internal fun RelatedGrid(source: NuTubePlayerRowSource, onClose: () -> Unit) {
     val videos = remember(source.rows) { source.rows.flatMap { it.items } }
     LazyVerticalGrid(
         GridCells.Fixed(ACROSS),
-        Modifier.fillMaxSize().background(NuvioTheme.colors.Background.copy(alpha = 0.86f)),
+        Modifier.fillMaxSize().background(NuvioTheme.colors.Background.copy(alpha = 0.95f)),
         contentPadding = PaddingValues(start = SIDE, end = SIDE, top = NuvioTheme.spacing.xxl, bottom = NuvioTheme.spacing.xxxl),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)

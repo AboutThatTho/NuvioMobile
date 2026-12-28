@@ -127,6 +127,7 @@ internal fun MusicCardRow(
     square: Boolean = true,
     content: androidx.compose.foundation.lazy.LazyListScope.(first: Modifier) -> Unit,
 ) {
+    val edge = musicEdge() // Under its heading
     val first = remember { FocusRequester() }
     val rowState = androidx.compose.foundation.lazy.rememberLazyListState()
     var focused by remember { mutableStateOf(false) }
@@ -136,12 +137,12 @@ internal fun MusicCardRow(
     androidx.compose.runtime.LaunchedEffect(resetKey) {
         if (!focused && rowState.firstVisibleItemIndex + rowState.firstVisibleItemScrollOffset > 0) rowState.scrollToItem(0)
     }
-    com.nuvio.tv.livetv.mui.MuiRowScroll(27.dp) {
+    com.nuvio.tv.livetv.mui.MuiRowScroll(edge) {
       androidx.compose.runtime.CompositionLocalProvider(LocalMusicEvenRow provides square) {
         LazyRow(
             state = rowState,
             modifier = Modifier
-                .rowEdgeFade(rowState, 27.dp)
+                .rowEdgeFade(rowState, edge)
                 .onFocusChanged {
                     // On the next layout: scrolling at once crashes when the row has just left the page.
                     if (focused && !it.hasFocus && !used) rowState.requestScrollToItem(0)
@@ -150,7 +151,7 @@ internal fun MusicCardRow(
                 .onPreviewKeyEvent { used = true; false }
                 .muiRememberFocus(first)
                 .muiBackRow(),
-            contentPadding = PaddingValues(horizontal = 27.dp),
+            contentPadding = PaddingValues(horizontal = edge),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) { content(Modifier.focusRequester(first)) }
       }

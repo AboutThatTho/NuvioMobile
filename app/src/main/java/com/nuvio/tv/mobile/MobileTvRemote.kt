@@ -218,12 +218,15 @@ internal fun MobileOnTvBar(page: String?, introduced: Boolean) {
     AnimatedVisibility(rememberTvNearby() && !introduced) { OnTvBar(state) { PhoneTvPages.open(page) } }
 }
 
+/** How tall the TV's bar is with a name on one line. */
+internal val TV_BAR_HEIGHT = 56.dp
+
 @Composable
 internal fun OnTvBar(state: PhoneTvState, onOpen: () -> Unit) {
     val now = state.now
     Row(
         Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).clickable(role = Role.Button, onClick = onOpen)
-            .heightIn(min = 56.dp).padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm),
+            .heightIn(min = TV_BAR_HEIGHT).padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
         Icon(Icons.Default.Tv, null, tint = if (state.connected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary)
