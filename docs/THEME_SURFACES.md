@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 309 in 185 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 310 in 185 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -305,7 +305,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MusicEmbyScreen.kt`
   - `MusicFirstRun.kt`
   - `MusicItemMenu.kt`
-  - `MusicLibraryPage.kt` ×2
+  - `MusicLibraryPage.kt` ×3
   - `MusicNowPlayingScreen.kt`
   - `MusicPhoneLinkPanel.kt`
 - `radio/`

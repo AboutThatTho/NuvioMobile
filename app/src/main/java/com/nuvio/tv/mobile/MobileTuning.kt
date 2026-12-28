@@ -156,9 +156,10 @@ fun MobileActionRow(
 ) {
     if (rememberIsMobileView()) {
         androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
-            val gap = 10.dp.roundToPx()
             val placed = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
             val rest = placed.drop(1)
+            // A little closer together when that keeps them on one line.
+            val gap = listOf(10.dp, 6.dp).map { it.roundToPx() }.let { gaps -> gaps.firstOrNull { gap -> placed.sumOf { it.width } + gap * (placed.size - 1) <= constraints.maxWidth } ?: gaps.first() }
             fun width(line: List<androidx.compose.ui.layout.Placeable>) = line.sumOf { it.width } + gap * (line.size - 1)
             val oneLine = placed.size > 1 && width(placed) <= constraints.maxWidth
             val lines = if (oneLine) listOf(placed) else placed.take(1).map { listOf(it) } + (1..rest.size).map { count -> rest.chunked((rest.size + count - 1) / count) }
