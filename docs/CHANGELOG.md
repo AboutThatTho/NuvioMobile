@@ -76,6 +76,11 @@ Everything since 1.3.0-beta.3.
 - Phone: More is lit while Settings is open.
 - Music on a phone: the search box and the tabs are easy to read over a bright picture.
 - Headings, tabs and cards line up on Sports, Calendar, Search, a show's episodes and the list of sources.
+- Phone or tablet held sideways: a tap on an empty part of the open side menu no longer opens what is behind it.
+- Music: small buttons take your tap on a bigger area, the label over the big picture is readable, and the tabs stay level with the menu button.
+- Calendar on a TV: Month and Week no longer run to the bottom edge of the screen.
+- Arabic: Home's and Sports' rows start at the right, and shades beside a picture are on the text's side.
+- Live TV: search boxes say Search, not Save.
 
 ## 1.3.0-beta.3
 

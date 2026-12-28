@@ -225,3 +225,120 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Also affects: nothing
 - Pictures: `phone/livetv_now2`
 - Test: none; a gap, checked by picture
+
+### UI-020 Music's small buttons took taps on 42 dp
+- Status: fixed
+- Severity: medium
+- Seen on: phone, tablet
+- Page and steps: Music > tabs, search, player rows
+- Rule broken, with the measurement: touch size; 42 dp, as Music draws itself at 7/8
+- Expected: 48 dp
+- Cause: `LocalDensity provides` without `touchSizeAt` in `MusicControls.kt`, `MusicHero.kt`, `MusicScreen.kt`, `NuvioParts.kt`
+- Also affects: nothing now: a test looks for every such place
+- Pictures: none; the size of a touch can't be seen
+- Test: `PageEdgesTest`; 22 Music tests failed before
+
+### UI-021 Arabic: Home's row titles were at the wrong end
+- Status: fixed
+- Severity: medium
+- Seen on: phone, Arabic
+- Page and steps: Home
+- Rule broken, with the measurement: right to left must mirror; titles at the left, cards from the right
+- Expected: titles over the first card
+- Cause: `ModernHomeRows.kt` said left to right
+- Also affects: nothing
+- Pictures: `phone/` Home in Arabic
+- Test: `PageEdgesTest`
+
+### UI-022 Arabic: Sports rows started 28 dp in, and shades lay on the wrong side
+- Status: fixed
+- Severity: medium
+- Seen on: phone and TV, Arabic
+- Page and steps: Sports; a title's, a channel's and a game's page
+- Rule broken, with the measurement: mirroring; the row's first letters were faded out
+- Expected: starts at the margin, shade under the text
+- Cause: hard-coded left and right in the fades
+- Also affects: 5 pages, all now `StartScrim.kt`
+- Pictures: `phone/` Sports in Arabic; the other pages weren't seen in Arabic
+- Test: `PageEdgesTest`
+
+### UI-023 Music's label over a picture was hard to read
+- Status: fixed
+- Severity: medium
+- Seen on: phone, tablet
+- Page and steps: Music > Home, "RECENTLY PLAYED"
+- Rule broken, with the measurement: contrast; 2.4:1 in Glass
+- Expected: 4.5:1
+- Cause: `MusicTag` gave a see-through card colour another opacity
+- Also affects: nothing: a test looks for it
+- Pictures: `phone/n0`, `tab/a3`
+- Test: `PageEdgesTest`
+
+### UI-024 A search box's button said Save
+- Status: fixed
+- Severity: low
+- Seen on: every setup
+- Page and steps: Live TV > Search channels; search logos, guide channels and own backups
+- Rule broken, with the measurement: same job, same words
+- Expected: Search
+- Cause: `MuiTextPrompt` had one label
+- Also affects: four places
+- Pictures: `tv/` Search channels
+- Test: none; wording
+
+### UI-025 Calendar's month ran to the bottom edge of the TV
+- Status: fixed
+- Severity: medium
+- Seen on: TV, tablet sideways
+- Page and steps: Calendar > Month, Week
+- Rule broken, with the measurement: TVs crop the edge; 0 dp left
+- Expected: 28 dp, as at the sides
+- Cause: `MuiMonth`, `MuiWeek` filled the page
+- Also affects: nothing
+- Pictures: `tv/cl_calendar`
+- Test: `MuiCalendarPageTest`
+
+### UI-026 A tap on an empty part of the open side menu pressed the page behind it
+- Status: fixed
+- Severity: high
+- Seen on: phone and tablet sideways
+- Page and steps: nuTube > open the menu > tap above or beside its names
+- Rule broken, with the measurement: no control may be pressed unseen; it started a video
+- Expected: nothing happens
+- Cause: the menu's panel took no touch, so the phone's tap helper pressed what was there
+- Also affects: every page
+- Pictures: `pl1`, `pl2` in the audit folder
+- Test: `TabletTouchTest`
+
+### UI-027 After turning the tablet, Music's tabs sat above the menu's button
+- Status: fixed
+- Severity: medium
+- Seen on: tablet, phone sideways
+- Page and steps: Music upright, then sideways
+- Rule broken, with the measurement: lined up; 6 dp too high
+- Expected: level
+- Cause: `muiTopBarInset` kept the place from before the turn
+- Also affects: also: the tabs jumped 8 dp whenever the menu opened
+- Pictures: `tabland/b0`
+- Test: `MenuPillRoomTest`
+
+### UI-028 Music's page tests never ran in CI
+- Status: fixed
+- Severity: medium
+- Seen on: CI
+- Page and steps: `music-tv/test`
+- Rule broken, with the measurement: every page test runs
+- Expected: in a group
+- Cause: `check_page_tests.py` looked in one folder only
+- Also affects: 5 test files
+- Pictures: none
+- Test: `check_page_tests.py`
+
+## Looked wrong, but isn't
+
+- More sheet without its blur, or a page still grey: the emulator was busy; it arrives a second later.
+- Settings opening on the page used last: Android keeps each tab's place.
+- Live TV's group names in the old language after Android's own per-app language switch: they follow after a restart; the app's own language setting refreshes them.
+- The VPN settings page is black in pictures: it blocks screenshots on purpose.
+- `Comments`, `Like` and `Save` on nuTube, Settings' Live TV tabs and a show's tabs are drawn 43 to 47 dp high: their touch area is 48.
+- A message (`NuvioMessage`) reaching the phone's edges in its saved picture: each page gives it its margins.

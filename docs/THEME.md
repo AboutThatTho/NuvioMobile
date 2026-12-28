@@ -217,6 +217,33 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
   section gets a test that calls it; `DiscoverPagesTest` is the one to copy. Give it the longest names and enough items to fill the rows.
   A phone highlights nothing: its test calls `compose.assertTapsFit { … }` instead, which checks what takes a tap.
 
+### Touch, lines and reach (checked)
+
+- **Touch size:** what takes the tap is at least 48 x 48 dp on a phone or tablet, and two of them don't overlap; the picture inside may be smaller.
+  A page that draws itself bigger or smaller (`LocalDensity provides`) gives `touchSizeAt(scale)` beside it, or its taps shrink too.
+- **Lined up:** what shares an edge or a middle is within 1 dp. Titles, tabs and the first card of each row start at the page's margin.
+- **Remote:** the D-pad reaches and leaves everything, one thing is highlighted, and Back returns to where it came from.
+- **No hold-only, no remote-only:** what a press and hold offers has another way too, unless the owner said otherwise.
+- **Fits:** nothing is cut off at text size 1.3 or with long names; at 2.0 on a phone everything can still be reached. Nothing lies under the
+  status bar, the camera's hole, the navigation bar or the keyboard, and on a TV nothing to read ends at the very edge: many crop the picture.
+- **Tablet:** no stretched buttons, no very long lines of text, no large holes.
+- **German and Arabic:** long words fit; right to left mirrors, shades beside a picture too (`Modifier.startScrim`, `pageStartTextAlign()`).
+- **Contrast:** text 4.5:1 against what is behind it, large text and icons 3:1. A theme's card colour is see-through already in Glass: never give it another opacity.
+
+### Checks on five screens
+
+A new page of `Screen.kt` gets a page test; `scripts/check_page_tests.py` fails without one, and when a page test is in no group of
+`ui-checks.yml`. The easy way is a class that extends `EveryScreen` (`app/src/test/.../ui/testing/`; copy one in `ui/pages/EveryScreenTest.kt`): it draws the page on
+a TV, a phone and a tablet, both held either way, and runs all of these. They can be called on their own too:
+
+- `assertNothingCutOff`, `assertTapsFit` (48 dp and overlaps)
+- `assertSameStart` / `Alignment.kt`: things that share an edge
+- `assertRemoteReachesAll`: walks the page with the arrow keys and names what it can't reach
+- `assertLooksAsSaved(name)`: compares with the picture in `app/src/test/resources/page-pictures/`. After a change you meant, delete the old
+  picture, run the test (it saves a new one and fails once), **look at it**, and commit it.
+
+The lists of old exceptions (`scripts/*_baseline.txt`) may only shrink; `scripts/check_baselines.py` compares them with the branch in CI.
+
 ## 5. Text and phones
 
 - All visible text is in string resources (`docs/INDEX.md`, "Strings"). No hard-coded English in Kotlin.
