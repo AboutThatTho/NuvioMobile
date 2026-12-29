@@ -186,7 +186,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     /** The rest needs nobody: settings that fit this TV, once, and the speed-up compile at the next standby. */
     fun finishSteps() {
         // A saved setup already has what the person chose, and a change here would go to their other devices.
-        val restored = sync != null && (sync.saved.value == SavedSetup.FOUND || sync.connection.value.connected && sync.saved.value != SavedSetup.NONE)
+        val restored = sync != null && (sync.saved.value == SavedSetup.FOUND || sync.saved.value == SavedSetup.CANT_OPEN || sync.connection.value.connected && sync.saved.value != SavedSetup.NONE)
         if (!restored && !LauncherSetupWizardPrefs.suggestionsApplied(context)) tvSetup.applyInSetup()
         LauncherSetupWizardPrefs.markSuggestionsApplied(context)
         if (AccessibilityWatchdog.canWriteSecureSettings(context)) LauncherIdleCompile.request(context)
