@@ -1008,7 +1008,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
-- `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, pickedUpAgain(), startSmoothCheck(), isConnected(), switchFromStoppingCard(), trySwitchAfterBreakdown()
+- `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, pickedUpAgain(), startSmoothCheck(), isConnected(), trySwitchAfterBreakdown()
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), sourceBadgeMergeKey(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), +5
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()

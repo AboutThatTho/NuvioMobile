@@ -38,7 +38,6 @@ import com.nuvio.tv.ui.components.skinControlShape
 /**
  * Shown when the link that is playing stopped like a placeholder. Play next best match starts the
  * next source; Keep watching leaves this link playing (it stays marked, so Play best skips it).
- * With [keepsStopping] it is about a source the viewer picked that can't keep up.
  */
 @Composable
 fun DeadLinkOverlay(
@@ -46,7 +45,6 @@ fun DeadLinkOverlay(
     onPlayNextBest: () -> Unit,
     onKeepWatching: () -> Unit,
     modifier: Modifier = Modifier,
-    keepsStopping: Boolean = false,
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -71,14 +69,14 @@ fun DeadLinkOverlay(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             Text(
-                text = stringResource(if (keepsStopping) R.string.source_stops_title else R.string.dead_link_title),
+                text = stringResource(R.string.dead_link_title),
                 color = Color.White,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
             Text(
-                text = stringResource(if (keepsStopping) R.string.source_stops_body else R.string.dead_link_body),
+                text = stringResource(R.string.dead_link_body),
                 color = Color.White.copy(alpha = 0.8f),
                 fontSize = 12.sp,
             )

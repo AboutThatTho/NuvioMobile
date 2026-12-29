@@ -132,7 +132,7 @@ class SmoothPlaybackWatchTest {
         assertTrue(state.joinSearch("https://a/film", "Gone"))
         assertEquals("Gone", state.brokeOff)
         fun pickedUp(broke: Boolean, waiting: Boolean = false, paused: Boolean = false) =
-            pickedUpAgain(broke, asked = false, paused = paused, stuck = true, runningOut = false, waiting = waiting, aheadMs = null)
+            pickedUpAgain(broke, paused = paused, stuck = true, runningOut = false, waiting = waiting, aheadMs = null)
         assertTrue(pickedUp(broke = false))
         assertFalse(pickedUp(broke = false, waiting = true))
         assertFalse("a stopped player isn't waiting either", pickedUp(broke = true))

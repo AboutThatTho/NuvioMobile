@@ -1448,7 +1448,6 @@ fun PlayerScreen(
         // Dead-link card: the link that is playing stopped like a placeholder.
         DeadLinkOverlay(
             visible = uiState.deadLinkCardVisible && uiState.error == null,
-            keepsStopping = uiState.deadLinkCardStops,
             onPlayNextBest = { viewModel.onEvent(PlayerEvent.OnDeadLinkPlayNextBest) },
             onKeepWatching = { viewModel.onEvent(PlayerEvent.OnDeadLinkKeepWatching) },
             modifier = Modifier.align(Alignment.BottomEnd)

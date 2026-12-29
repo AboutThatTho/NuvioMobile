@@ -25,15 +25,15 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Switch Sources That Keep Stopping: watches the source that plays ([SmoothPlaybackWatch]). One that Nuvio picked makes
- * way for the next best that is fast enough, from the same place in the video. For one the viewer picked, a card asks.
+ * Switch Sources That Keep Stopping: watches the source that plays ([SmoothPlaybackWatch]). One that stops makes way for the
+ * next best that is fast enough, from the same place in the video, without asking, also one the viewer picked.
  */
 internal class SmoothCheckState {
     val watch = SmoothPlaybackWatch()
     /** The video the counts below are for. */
     var video: String? = null
     var switches = 0
-    /** Sources the viewer kept, or for which nothing better was found. */
+    /** Sources for which nothing better was found, and ones already switched away from: picked again, they stay. */
     val left = mutableSetOf<String>()
     var job: Job? = null
     /** The source [job] looks for another for. */
@@ -50,8 +50,8 @@ internal class SmoothCheckState {
 }
 
 /** Whether the source needs no replacing after all: it plays again, or the viewer paused it. Never once it broke off. */
-internal fun pickedUpAgain(brokeOff: Boolean, asked: Boolean, paused: Boolean, stuck: Boolean, runningOut: Boolean, waiting: Boolean, aheadMs: Long?): Boolean =
-    !brokeOff && !asked && (paused || stuck && !waiting || runningOut && !waiting && (aheadMs ?: Long.MAX_VALUE) > SmoothPlaybackWatch.LOW_MS)
+internal fun pickedUpAgain(brokeOff: Boolean, paused: Boolean, stuck: Boolean, runningOut: Boolean, waiting: Boolean, aheadMs: Long?): Boolean =
+    !brokeOff && (paused || stuck && !waiting || runningOut && !waiting && (aheadMs ?: Long.MAX_VALUE) > SmoothPlaybackWatch.LOW_MS)
 
 private const val LOOK_EVERY_MS = 1_000L
 /** After this many that did play, it isn't the sources: the connection itself is slow. Dead links don't count. */
@@ -93,18 +93,13 @@ private fun PlayerRuntimeController.aheadWhileLoading(): Long? =
 
 private fun PlayerRuntimeController.onSourceNotSmooth(verdict: SmoothPlaybackWatch.Verdict) {
     val url = currentStreamUrl
-    // One the viewer picked is asked about when it really stops, not before.
+    // One the viewer picked makes way when it really stops, not before.
     if (verdict == SmoothPlaybackWatch.Verdict.RUNNING_OUT && url != autoSelectedSourceUrl) return
     forgetOtherVideo()
     if (url in smoothCheck.left || smoothCheck.job?.isActive == true || !isConnected()) return
     if (smoothCheck.switches >= MAX_SWITCHES) return
     Log.i(SMOOTH_TAG, "$verdict: ${currentAddonName.orEmpty()}, picked by Nuvio=${url == autoSelectedSourceUrl}")
-    if (url == autoSelectedSourceUrl) {
-        findSmootherSource(stuck = verdict == SmoothPlaybackWatch.Verdict.STUCK, runningOut = verdict == SmoothPlaybackWatch.Verdict.RUNNING_OUT)
-    } else {
-        smoothCheck.left += url
-        showStoppingCard()
-    }
+    findSmootherSource(stuck = verdict == SmoothPlaybackWatch.Verdict.STUCK, runningOut = verdict == SmoothPlaybackWatch.Verdict.RUNNING_OUT)
 }
 
 /** A plain video from the internet with other sources to go to: not nuTube, a server, a torrent, Usenet or a party. */
@@ -128,22 +123,6 @@ private fun PlayerRuntimeController.forgetOtherVideo() {
     smoothCheck.left.clear()
 }
 
-private fun PlayerRuntimeController.showStoppingCard() {
-    _uiState.update { it.copy(deadLinkCardVisible = true, deadLinkCardStops = true) }
-    val url = currentStreamUrl
-    scope.launch {
-        // Goes by itself once the video plays on; while it stands still, the question stands.
-        do delay(CARD_MS) while (currentStreamUrl == url && _uiState.value.isBuffering)
-        if (currentStreamUrl == url && _uiState.value.deadLinkCardStops) dismissDeadLinkCard()
-    }
-}
-
-/** From the card: the viewer wants another source. */
-internal fun PlayerRuntimeController.switchFromStoppingCard() {
-    dismissDeadLinkCard()
-    findSmootherSource(stuck = true, asked = true)
-}
-
 /**
  * The video broke off for good after it had played, and trying the same source again didn't help. Returns true when
  * another source is being looked for; [errorMessage] is shown if there is none.
@@ -153,7 +132,7 @@ internal fun PlayerRuntimeController.trySwitchAfterBreakdown(errorMessage: Strin
         showRecoveryOverlay()
         return true
     }
-    if (!hasRenderedFirstFrame || currentStreamUrl != autoSelectedSourceUrl || !canSwitchSource() || !isConnected()) return false
+    if (!hasRenderedFirstFrame || !canSwitchSource() || !isConnected()) return false
     forgetOtherVideo()
     if (smoothCheck.switches >= MAX_SWITCHES) return false
     showRecoveryOverlay()
@@ -164,7 +143,7 @@ internal fun PlayerRuntimeController.trySwitchAfterBreakdown(errorMessage: Strin
 private class Tested(val listed: Stream, val playable: Stream, val headroom: Double?)
 
 private fun PlayerRuntimeController.findSmootherSource(
-    stuck: Boolean, runningOut: Boolean = false, asked: Boolean = false, errorMessage: String? = null
+    stuck: Boolean, runningOut: Boolean = false, errorMessage: String? = null
 ) {
     val url = currentStreamUrl
     val video = currentVideoId ?: contentId ?: return
@@ -205,28 +184,25 @@ private fun PlayerRuntimeController.findSmootherSource(
         val fast = best?.let { it.headroom == null || it.headroom >= ENOUGH_HEADROOM } == true
         // It picked up again or was paused meanwhile, or nothing here is faster than the connection: better left alone.
         val broken = smoothCheck.brokeOff
-        val recovered = pickedUpAgain(broken != null, asked, userPausedManually, stuck, runningOut, _uiState.value.isBuffering, aheadWhileLoading())
+        val recovered = pickedUpAgain(broken != null, userPausedManually, stuck, runningOut, _uiState.value.isBuffering, aheadWhileLoading())
         val next = best?.takeIf { (fast || stuck || broken != null) && !recovered }
         if (next == null) {
             Log.i(SMOOTH_TAG, "keeping the source (tested $tests, recovered=$recovered)")
             smoothCheck.watch.restart()
             // One that only runs low may be looked at again when it really stops.
             if (!recovered && !runningOut) smoothCheck.left += url
-            when {
-                broken != null -> _uiState.update {
-                    it.copy(error = broken, isBuffering = false, showLoadingOverlay = false, showPauseOverlay = false)
-                }
-                asked -> showSourcesPanel()
+            if (broken != null) _uiState.update {
+                it.copy(error = broken, isBuffering = false, showLoadingOverlay = false, showPauseOverlay = false)
             }
             return@launch
         }
         SourceHealth.rest(PlaybackLinkCheck.lastArmedKeys())
         smoothCheck.switches++
-        val byNuvio = url == autoSelectedSourceUrl
+        smoothCheck.left += url
         Log.i(SMOOTH_TAG, "switching to ${next.listed.addonName} (${smoothCheck.switches} of $MAX_SWITCHES)")
         switchToSourceStream(next.playable, recoveringPlayback = true, listedKey = BadStreamLinks.keyOf(next.listed))
-        if (byNuvio) autoSelectedSourceUrl = currentStreamUrl
-        if (!asked) tellSwitched()
+        autoSelectedSourceUrl = currentStreamUrl
+        tellSwitched()
     }
 }
 
