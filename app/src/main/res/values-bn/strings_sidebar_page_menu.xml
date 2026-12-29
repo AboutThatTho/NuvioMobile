@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"ডিসকভার সার্চের ভেতরে চলে যায়। সেটিংস › সাইডবার থেকে ফেরান"</string>
     <string name="sidebar_page_hide_calendar">"আপনার শোয়ের নতুন পর্ব আসার থাকলে নিজেই ফেরে। পুরোপুরি বন্ধ করুন সেটিংস › সাইডবার থেকে"</string>
     <string name="sidebar_page_hide_live_tv">"হোমের Live TV সারি ও সার্চের চ্যানেলও বন্ধ করে। সেটিংস › সাইডবার থেকে ফেরান"</string>
-    <string name="sidebar_page_hide_sports">"ম্যাচের রিমাইন্ডার ও স্কোরও বন্ধ করে। সেটিংস › সাইডবার থেকে ফেরান"</string>
+    <string name="sidebar_sports_stays_on">"আপনার অনুসরণ করা দল, ম্যাচের রিমাইন্ডার ও লাইভ টিভিতে স্কোর চালু থাকে।"</string>
     <string name="sidebar_page_hide_on_demand">"মুভি ও সিরিজ তবু সার্চে দেখায়। সেটিংস › সাইডবার থেকে ফেরান"</string>
     <string name="sidebar_page_hide_recordings">"রেকর্ডিং Live TV-তে থাকে। সেটিংস › সাইডবার থেকে ফেরান"</string>
     <string name="sidebar_page_hide_downloads">"ডাউনলোড On Demand ও লাইব্রেরিতে থাকে। সেটিংস › সাইডবার থেকে ফেরান"</string>

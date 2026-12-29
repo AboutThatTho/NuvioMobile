@@ -33,7 +33,7 @@ internal data class SportsWatchRules(
             (explicitStable.isNotEmpty() && SportsPickedChannels.stableId(channel.key)?.let { it in explicitStable } == true)
 
     fun permits(channel: LiveChannel): Boolean {
-        if (!sports.showInSidebar) return false
+        if (!sports.inUse) return false
         if (user.hidesPlaylistOf(channel)) return false
         if (!picked(channel) &&
             (channel.key in user.hiddenChannels ||
@@ -149,7 +149,7 @@ internal object SportsWatchPolicy {
         settings: SportsSettings,
         now: Long,
     ): List<SportsWatchGame> {
-        if (!settings.showInSidebar) return emptyList()
+        if (!settings.inUse) return emptyList()
         return events.asSequence()
             .filter { liveEvent(it, now) && it.leagueId !in settings.hiddenLeagues }
             .distinctBy { it.id }

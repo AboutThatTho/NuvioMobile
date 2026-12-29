@@ -78,7 +78,7 @@ class MenuPageTestApp : Application(), GeneratedComponentManager<Any> {
         every { labels } returns MutableStateFlow(emptyMap())
     }
     private val prefs = mockk<LiveTvPreferences>(relaxed = true) { every { settings } returns flowOf(LiveTvSettings()) }
-    private val sports = mockk<SportsRepository>(relaxed = true) { every { settings } returns MutableStateFlow(SportsSettings()) }
+    private val sports = mockk<SportsRepository>(relaxed = true) { every { settings } returns sportsSettings }
     private val calendar = mockk<CalendarRepository>(relaxed = true) { every { follows } returns MutableStateFlow(emptyList()) }
     private val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) { every { discoverLocation } returns discoverPlace }
     private val onDemand = mockk<OnDemandRepository>(relaxed = true) { every { hasContent } returns MutableStateFlow(true) }
@@ -99,6 +99,8 @@ class MenuPageTestApp : Application(), GeneratedComponentManager<Any> {
     }
 
     override fun generatedComponent(): Any = component
+
+    companion object { val sportsSettings = MutableStateFlow(SportsSettings()) }
 }
 
 /** Settings' Sidebar page on a phone, worded for touch, with room for the pages' names. */
@@ -116,7 +118,10 @@ class PhoneMenuPageTest {
         discoverSettings.value = DiscoverSettings()
     }
 
-    @After fun clear() { MobileMode.phoneDevice = false }
+    @After fun clear() {
+        MobileMode.phoneDevice = false
+        MenuPageTestApp.sportsSettings.value = SportsSettings()
+    }
 
     private fun show() {
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize()) { SideMenuSettingsContent(essentialMode = true) } } }
@@ -240,5 +245,19 @@ class PhoneMenuPageTest {
         MobileMode.phoneDevice = false
         asTelevision()
         discoverSettingsPage("tv")
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun `with Sports off its row says what stays on, whole`() {
+        MobileMode.phoneDevice = false
+        MenuPageTestApp.sportsSettings.value = SportsSettings(showInSidebar = false)
+        show()
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
+        compose.onNodeWithText(text(R.string.sidebar_sports_stays_on)).assertExists()
+        compose.assertNothingCutOff {
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.waitForIdle()
+        }
     }
 }

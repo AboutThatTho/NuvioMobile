@@ -21,7 +21,10 @@ Everything since 1.3.0-beta.3.
 - If memory has filled up a lot, Nuvio starts afresh by itself while the TV is in standby. Never with a video open, music playing, a download going, or a recording running or about to start.
 - Less memory and fewer connections: most of the app now shares one set of internet connections, and a slow service no longer holds up the others.
 - Less background work: Setup Sync looks for changes from your other devices every 30 minutes instead of 15, recordings on a network folder are checked every 15 minutes instead of 3, and app updates once a day instead of twice. Coming back to Nuvio or opening Recordings still checks, and your own changes are still sent right away.
-- A page you switch off in Settings > Sidebar now costs next to nothing: On Demand stops downloading catalogs, Sports and Live TV stop loading and updating, Discover stops its checks, and their rows on Home go too, nuTube's and Music's included. Everything is kept and comes back with the page, and recordings and reminders you already set still run.
+- A page you switch off in Settings > Sidebar stops the background work that nothing else uses: On Demand stops downloading catalogs, Live TV stops updating, Discover stops its checks. Everything is kept and comes back with the page, and recordings and reminders you already set still run.
+- Switching off the Sports page no longer switches off scores and the game card in Live TV, game reminders, score alerts, or your teams in the Calendar. They have their own switches in Settings > Sports.
+- Rows you added to Home from Sports, nuTube or Music stay there when you take the page off the menu.
+- Settings stays in the menu while Home is hidden too, so there is always a way back to it.
 - On Demand: new movies and episodes show up once a day even if Nuvio is never restarted. It used to check only when the app started.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.

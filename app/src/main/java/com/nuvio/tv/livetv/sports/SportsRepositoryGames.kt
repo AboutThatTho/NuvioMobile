@@ -224,7 +224,7 @@ internal fun SportsRepository.liveGameOn(channelKey: String): Pair<SportsEvent, 
  * off, or there is nothing else.
  */
 fun SportsRepository.gameChannelsFor(channelKey: String, exclude: Set<String> = emptySet()): GameChannels? {
-    if (!settings.value.showInSidebar) return null
+    if (!settings.value.inUse) return null
     val (ev, list) = liveGameOn(channelKey) ?: return null
     val playing = list.first { it.channel.key == channelKey }
     val copyKey = SportsMatcher.copyKey(playing.channel)
@@ -249,7 +249,7 @@ fun SportsRepository.gameChannelsFor(channelKey: String, exclude: Set<String> = 
  * minutes at most; nothing when the game page is already looking.
  */
 fun SportsRepository.lookForLiveStreams(ev: SportsEvent) {
-    if (!settings.value.showInSidebar) return
+    if (!settings.value.inUse) return
     val now = System.currentTimeMillis()
     val on = ev.state == GameState.LIVE || (ev.state == GameState.PRE && ev.startMs - now < 30 * MINUTE)
     if (!on) return
@@ -265,7 +265,7 @@ fun SportsRepository.lookForLiveStreams(eventId: String) {
 }
 /** The game [channelKey] is showing (if any): its add-on streams (see [lookForLiveStreams]). */
 fun SportsRepository.lookForStreamsOn(channelKey: String) {
-    if (!settings.value.showInSidebar) return
+    if (!settings.value.inUse) return
     liveGameOn(channelKey)?.first?.let { lookForLiveStreams(it) }
 }
 /** A Home Sports row is shown: it lists games from every league, so their saved scores are read now. */

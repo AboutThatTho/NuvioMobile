@@ -19,6 +19,7 @@ import com.nuvio.tv.livetv.sports.SportsFeeds
 import com.nuvio.tv.livetv.sports.SportsFetchPlan
 import com.nuvio.tv.livetv.sports.SportsFollows
 import com.nuvio.tv.livetv.sports.SportsRepository
+import com.nuvio.tv.livetv.data.sportsStillNeeded
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.followedLeagueIds
 import com.nuvio.tv.livetv.sports.parseScoreboard
@@ -71,7 +72,7 @@ internal class AlertSources(private val context: Context) {
     }
 
     suspend fun sportsSettings(): SportsSettings = SportsSettings.fromJson(entry.liveTvPreferences().sportsSettingsJson.first())
-        .copy(showInSidebar = entry.liveTvPreferences().sportsShowInSidebarNow())
+        .copy(showInSidebar = entry.liveTvPreferences().sportsShowInSidebarNow(), stillNeeded = entry.liveTvPreferences().sportsStillNeeded.first())
 
     suspend fun follows(): SportsFollows = SportsFollows.fromJson(entry.liveTvPreferences().sportsMineJson.first())
 
@@ -82,7 +83,7 @@ internal class AlertSources(private val context: Context) {
             listOf(formatClock(r.startMs, clock24), r.channelName).filter { it.isNotBlank() }.joinToString(" · ")
         }
         val sports = sportsSettings()
-        if (!sports.showInSidebar) return shows
+        if (!sports.inUse) return shows
         val teams = if (sports.remindMyTeams) games.filter { it.remind } else emptyList()
         return shows + AlertPlanner.games(follows().reminders, teams, sports.remindMinutes) { start ->
             text.getString(R.string.alerts_starts_at, formatClock(start, clock24))
@@ -110,7 +111,7 @@ internal class AlertSources(private val context: Context) {
     suspend fun games(old: List<WatchedGame>): List<WatchedGame> {
         val sports = sportsSettings()
         val follows = follows()
-        if (!sports.showInSidebar || (follows.teams.isEmpty() && follows.leagues.isEmpty() && follows.alertGames.isEmpty() && follows.pins.isEmpty())) return emptyList()
+        if (!sports.inUse || (follows.teams.isEmpty() && follows.leagues.isEmpty() && follows.alertGames.isEmpty() && follows.pins.isEmpty())) return emptyList()
         val now = System.currentTimeMillis()
         val leagues = entry.sportsRepository().followedLeagueIds(follows) + follows.alertGames.filter { it.startMs > now - 12 * HOUR }.map { it.leagueId }
         val days = listOf(now - 6 * HOUR, now, now + 24 * HOUR).map(SportsFetchPlan::espnDay).distinct()

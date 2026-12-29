@@ -46,6 +46,7 @@ import javax.inject.Singleton
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.livetv.data.sportsStillNeeded
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
@@ -107,8 +108,8 @@ class SportsRepository @Inject constructor(
 
     // Sports on/off is chosen per profile (Settings → Sidebar): the shared settings
     // carry the first profile's choice, and each other profile's own choice sits on top.
-    val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar) { json, flag ->
-        SportsSettings.fromJson(json).let { if (flag == null) it else it.copy(showInSidebar = flag) }
+    val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar, prefs.sportsStillNeeded) { json, flag, needed ->
+        SportsSettings.fromJson(json).let { it.copy(showInSidebar = flag ?: it.showInSidebar, stillNeeded = needed) }
     }.stateIn(scope, SharingStarted.Eagerly, SportsSettings())
 
     private val savedFollows = prefs.sportsMineJson.map { SportsFollows.fromJson(it) }
@@ -611,7 +612,11 @@ class SportsRepository @Inject constructor(
             runCatching { updateLoop() }.onFailure { Log.w(TAG, "Sports updates stopped", it) }
         }
         scope.launch { awaitPageInUse(); matchLoop() }
-        scope.launch { settings.map { it.showInSidebar }.distinctUntilChanged().collect { if (!it) matcher.releaseIndexes() } }
+        scope.launch {
+            settings.map { it.inUse }.distinctUntilChanged().collect { on ->
+                if (!on) matcher.releaseIndexes() else if (matchMissed) kickMatch("Sports switched on")
+            }
+        }
     }
 
     internal val otherLeaguesWanted = MutableStateFlow(false)

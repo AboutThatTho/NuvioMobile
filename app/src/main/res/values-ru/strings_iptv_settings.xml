@@ -820,7 +820,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Вид панели воспроизведения"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Добавить группу плейлиста"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Быстрые каналы"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Что есть в приложении, порядок в боковом меню и стартовая страница. Выключенная страница выключена везде."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Что есть в приложении, порядок в боковом меню и стартовая страница."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK включает или выключает страницу. Стрелки двигают её по меню."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Выкл: Настроек нет в боковом меню. Их по-прежнему открывает шестерёнка вверху главной."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонкая линия между страницами Nuvio и страницами Live TV. Выкл: страницы стоят чуть ближе."</string>
@@ -903,7 +903,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Появляется в меню само, когда у ваших шоу (история просмотров, Библиотека или колокольчик) ожидаются серии"</string>
     <string name="iptv_settings_always_in_the_menu">"Всегда в меню"</string>
     <string name="iptv_settings_live_tv_subtitle">"Гид, «Записи», строка Live TV на главной и каналы в поиске"</string>
-    <string name="iptv_settings_sports_subtitle">"Страница «Спорт», напоминания об играх и счёт на панели информации"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Выкл.: нет страницы On Demand, нет On Demand в поиске или в списке потоков"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Нет в меню. Фильмы и сериалы вашего провайдера всё равно показываются в поиске и в списке потоков"</string>
     <string name="iptv_settings_on_demand_subtitle">"Фильмы и сериалы вашего провайдера: страница, поиск и список потоков"</string>

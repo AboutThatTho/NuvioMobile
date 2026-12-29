@@ -145,7 +145,7 @@ fun SportsSettingsContent(
                 SettingsGroupCard {
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_sports_is_turned_off),
-                        subtitle = stringResource(R.string.sportsui_settings_the_sports_page_game_reminders_and_scores_on),
+                        subtitle = com.nuvio.tv.launcher.sportsOffNote(),
                         value = stringResource(R.string.sportsui_sx_turn_on),
                         onClick = { update { it.copy(showInSidebar = true) } }
                     )

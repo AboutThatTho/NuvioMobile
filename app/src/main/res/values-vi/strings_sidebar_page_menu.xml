@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Khám phá sẽ nằm trong Tìm kiếm. Hiện lại trong Cài đặt › Thanh bên"</string>
     <string name="sidebar_page_hide_calendar">"Tự trở lại khi phim bộ của bạn sắp có tập mới. Tắt hẳn trong Cài đặt › Thanh bên"</string>
     <string name="sidebar_page_hide_live_tv">"Cũng tắt hàng Live TV trên Trang chủ và các kênh trong Tìm kiếm. Hiện lại trong Cài đặt › Thanh bên"</string>
-    <string name="sidebar_page_hide_sports">"Cũng tắt nhắc trận đấu và tỷ số. Hiện lại trong Cài đặt › Thanh bên"</string>
+    <string name="sidebar_sports_stays_on">"Đội bạn theo dõi, nhắc trận đấu và tỷ số trong TV trực tiếp vẫn bật."</string>
     <string name="sidebar_page_hide_on_demand">"Phim lẻ và phim bộ vẫn hiện trong Tìm kiếm. Hiện lại trong Cài đặt › Thanh bên"</string>
     <string name="sidebar_page_hide_recordings">"Bản ghi vẫn có trong Live TV. Hiện lại trong Cài đặt › Thanh bên"</string>
     <string name="sidebar_page_hide_downloads">"Tải xuống vẫn có trong On Demand và Thư viện. Hiện lại trong Cài đặt › Thanh bên"</string>

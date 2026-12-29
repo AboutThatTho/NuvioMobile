@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Oppsett for avspillingslinjen"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Legg til en spillelistegruppe"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Hurtigkanaler"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Hva som er i appen, rekkefølgen i sidemenyen og siden den åpnes på. En side som er av, er av overalt."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Hva som er i appen, rekkefølgen i sidemenyen og siden den åpnes på."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK slår en side på eller av. Pilene flytter den opp eller ned i menyen."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Av: Innstillinger forsvinner fra sidemenyen. Tannhjulet øverst på Hjem åpner dem fortsatt."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Den tynne linjen mellom Nuvios sider og Live TV-sidene. Av: sidene ligger litt tettere."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Vises i menyen av seg selv når programmene dine (sehistorikk, bibliotek eller en bjelle) har episoder på vei"</string>
     <string name="iptv_settings_always_in_the_menu">"Alltid i menyen"</string>
     <string name="iptv_settings_live_tv_subtitle">"Guiden, Opptak, Live TV-raden på Hjem og kanaler i Søk"</string>
-    <string name="iptv_settings_sports_subtitle">"Sports-siden, kamppåminnelser og resultater på infolinjen"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Av: ingen On Demand-side, ingen On Demand i Søk eller i strømlisten"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Ikke i menyen. Leverandørens filmer og serier vises fortsatt i Søk og i strømlisten"</string>
     <string name="iptv_settings_on_demand_subtitle">"Leverandørens filmer og serier: siden, i Søk og i strømlisten"</string>

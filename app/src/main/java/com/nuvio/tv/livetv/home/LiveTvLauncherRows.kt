@@ -34,6 +34,7 @@ import kotlinx.coroutines.sync.withLock
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.data.range
+import com.nuvio.tv.livetv.data.sportsInUse
 
 /**
  * Rows on the launcher's home screen (Google TV, Projectivy, Monet…): Live now in Sports,
@@ -116,9 +117,12 @@ object LiveTvLauncherRows {
         val store = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val helper = PreviewChannelHelper(context)
         LauncherImages.tidy(context)
-        val sportsOn = prefs.sportsShowInSidebarNow()
-        if (!settings.showInSidebar && !sportsOn) {
-            // Both off (Settings → Sidebar): empty rows, and no more waking up for them.
+        // Off in Settings → Sidebar: only the rows someone shows on the TV's own home screen are kept up.
+        val onTv = rowsOnTv(context, wanted)
+        val sportsOn = prefs.sportsInUse.first()
+        fun updated(row: String) = row in onTv || (if (row == ROW_SPORTS) sportsOn else settings.showInSidebar)
+        if (wanted.none(::updated)) {
+            // None: empty rows, and no more waking up for them.
             for (row in wanted) publish(context, helper, store, row, emptyList(), shape)
             return
         }
@@ -223,7 +227,7 @@ object LiveTvLauncherRows {
         var nextChange = Long.MAX_VALUE
         var sportsLive = false
         for (row in wanted) {
-            val items: List<Item>? = if (if (row == ROW_SPORTS) !sportsOn else !settings.showInSidebar) emptyList() else when (row) {
+            val items: List<Item>? = if (!updated(row)) emptyList() else when (row) {
                 ROW_FAVORITES -> user.favorites.mapNotNull { sources[it] }.take(MAX_ITEMS).map(::channelItem)
                 ROW_RECENT -> user.recent.mapNotNull { sources[it] }.take(MAX_ITEMS).map(::channelItem)
                 ROW_SPORTS -> when {
@@ -280,6 +284,16 @@ object LiveTvLauncherRows {
         val raw = arr.toString()
         if (store.getString("kept", null) != raw) store.edit().putString("kept", raw).apply()
     }
+
+    /** The [rows] shown on the TV's own home screen. */
+    private fun rowsOnTv(context: Context, rows: List<String>): Set<String> = runCatching {
+        rows.filterTo(HashSet()) { row ->
+            channelIdsNamed(context, context.getString(title(row))).any { id ->
+                context.contentResolver.query(TvContractCompat.buildChannelUri(id), arrayOf(TvContractCompat.Channels.COLUMN_BROWSABLE), null, null, null)
+                    ?.use { it.moveToFirst() && it.getInt(0) == 1 } == true
+            }
+        }
+    }.getOrDefault(emptySet())
 
     private fun publish(
         context: Context,

@@ -817,7 +817,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Postavitev vrstice predvajanja"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Dodaj skupino s seznama"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Hitri kanali"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Kaj je v aplikaciji, vrstni red v stranskem meniju in stran, s katero se odpre. Izklopljena stran je izklopljena povsod."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Kaj je v aplikaciji, vrstni red v stranskem meniju in stran, s katero se odpre."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK vklopi ali izklopi stran. Puščice jo premaknejo gor ali dol v meniju."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Izklopljeno: Nastavitve izginejo iz stranskega menija. Zobnik na vrhu strani Domov jih še vedno odpre."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka črta med stranmi Nuvio in stranmi Live TV. Izklopljeno: strani so malo bližje skupaj."</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"V meniju se prikaže sama, ko imajo vaše oddaje (zgodovina gledanja, knjižnica ali zvonček) prihajajoče epizode"</string>
     <string name="iptv_settings_always_in_the_menu">"Vedno v meniju"</string>
     <string name="iptv_settings_live_tv_subtitle">"Vodnik, Posnetki, vrstica Live TV na Domači strani in kanali v Iskanju"</string>
-    <string name="iptv_settings_sports_subtitle">"Stran Šport, opomniki za tekme in rezultati na vrstici z informacijami"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Izklopljeno: ni strani On Demand, ni On Demand v Iskanju ali na seznamu tokov"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Ni v meniju. Filmi in serije vašega ponudnika so še vedno prikazani v Iskanju in na seznamu tokov"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmi in serije vašega ponudnika: stran, v Iskanju in na seznamu tokov"</string>

@@ -820,7 +820,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Вигляд панелі відтворення"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Додати групу плейлиста"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Швидкі канали"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Що є в застосунку, порядок у бічному меню та сторінка, з якої він відкривається. Вимкнена сторінка вимкнена всюди."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Що є в застосунку, порядок у бічному меню та сторінка, з якої він відкривається."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK вмикає або вимикає сторінку. Стрілки рухають її вгору чи вниз у меню."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Вимкнено: Налаштування зникають із бічного меню. Шестерня вгорі Головної все одно їх відкриває."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонка лінія між сторінками Nuvio та сторінками Live TV. Вимкнено: сторінки трохи ближче одна до одної."</string>
@@ -903,7 +903,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"З\'являється в меню самостійно, щойно у ваших шоу (історія перегляду, Бібліотека або дзвоник) з\'являються наступні серії"</string>
     <string name="iptv_settings_always_in_the_menu">"Завжди в меню"</string>
     <string name="iptv_settings_live_tv_subtitle">"Гід, Записи, рядок Live TV на Головній і канали в Пошуку"</string>
-    <string name="iptv_settings_sports_subtitle">"Сторінка «Спорт», нагадування про ігри та рахунки на інформаційній панелі"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Вимкнено: немає сторінки On Demand, немає On Demand у Пошуку чи в списку потоків"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Не в меню. Фільми та серіали вашого провайдера все одно показуються в Пошуку та в списку потоків"</string>
     <string name="iptv_settings_on_demand_subtitle">"Фільми та серіали вашого провайдера: сторінка, у Пошуку та в списку потоків"</string>

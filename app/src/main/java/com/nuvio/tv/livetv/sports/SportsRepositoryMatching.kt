@@ -157,7 +157,7 @@ internal suspend fun SportsRepository.matchLoop() {
     combine(trigger, matchKick, matchRetry) { t, k, _ -> t to k }.debounce { if (_matches.value.isEmpty()) 0L else 1_500L }.collect { (key, kick) ->
         // Put off (not lost): it runs when the app is back in front / the update is done.
         if (!foreground.value && viewers.value == 0) { matchMissed = true; return@collect }
-        if (!settings.value.showInSidebar && viewers.value == 0) { matchMissed = true; return@collect }
+        if (!settings.value.inUse && viewers.value == 0) { matchMissed = true; return@collect }
         val status = liveRepo.status.value
         // Never the very first match against a playlist that's still importing: it would
         // both fight the import for the database (which is what made this take minutes) and

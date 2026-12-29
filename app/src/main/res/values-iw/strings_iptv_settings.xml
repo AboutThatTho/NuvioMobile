@@ -819,7 +819,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  פריסת סרגל הניגון"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  הוספת קבוצה מרשימת השמעה"</string>
     <string name="iptv_gear_quick_channels_back">"‹  ערוצים מהירים"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"מה יש באפליקציה, הסדר בתפריט הצד והעמוד שבו היא נפתחת. עמוד כבוי כבוי בכל מקום."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"מה יש באפליקציה, הסדר בתפריט הצד והעמוד שבו היא נפתחת."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK מפעיל או מכבה עמוד. החצים מזיזים אותו בתפריט."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"כבוי: ההגדרות יורדות מתפריט הצד. גלגל השיניים בראש מסך הבית עדיין פותח אותן."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"הקו הדק בין העמודים של Nuvio לעמודי Live TV. כבוי: העמודים מעט קרובים יותר."</string>
@@ -902,7 +902,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"מופיע בתפריט לבד ברגע שלתוכניות שלכם (היסטוריית צפייה, ספרייה או פעמון) יש פרקים שבדרך"</string>
     <string name="iptv_settings_always_in_the_menu">"תמיד בתפריט"</string>
     <string name="iptv_settings_live_tv_subtitle">"המדריך, ההקלטות, שורת Live TV בדף הבית וערוצים בחיפוש"</string>
-    <string name="iptv_settings_sports_subtitle">"דף הספורט, תזכורות משחקים ותוצאות בסרגל המידע"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"כבוי: אין דף On Demand, אין On Demand בחיפוש או ברשימת הזרמים"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"לא בתפריט. הסרטים והסדרות של הספק שלכם עדיין מופיעים בחיפוש וברשימת הזרמים"</string>
     <string name="iptv_settings_on_demand_subtitle">"הסרטים והסדרות של הספק שלכם: הדף, בחיפוש וברשימת הזרמים"</string>

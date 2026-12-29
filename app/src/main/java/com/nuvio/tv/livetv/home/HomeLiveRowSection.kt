@@ -522,7 +522,7 @@ internal fun homeRowFallbackEvents(
     row: HomeLiveRow,
     now: Long
 ): List<com.nuvio.tv.livetv.sports.SportsEvent> {
-    if (!settings.showInSidebar) return emptyList()
+    if (!settings.inUse) return emptyList()
     val source = row.source
     val until = now + UPCOMING_DAYS * 24 * 3_600_000L
     return events.asSequence()
