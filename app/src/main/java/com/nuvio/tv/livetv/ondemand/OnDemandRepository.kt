@@ -1090,10 +1090,18 @@ class OnDemandRepository @Inject constructor(
         result
     }
 
-    /** The provider's episodes by season ({"1": […], "2": […]}), with the season to use for an episode that doesn't say its own. */
+    /**
+     * The provider's episodes by season, with the season to use for an episode that doesn't say its own. Most send
+     * {"1": […], "2": […]}; some send a plain list [[…], […]]. There a place in the list doesn't tell the season
+     * (it can start at 0 or 1, or skip some), so only a list of one season gets one: no episode beats a wrong one.
+     */
     private fun seasonsIn(json: JSONObject): List<Pair<Int?, JSONArray>> {
-        val bySeason = json.optJSONObject("episodes") ?: return emptyList()
-        return bySeason.keys().asSequence().mapNotNull { key -> bySeason.optJSONArray(key)?.let { (key.toIntOrNull() ?: 1) to it } }.toList()
+        json.optJSONObject("episodes")?.let { bySeason ->
+            return bySeason.keys().asSequence().mapNotNull { key -> bySeason.optJSONArray(key)?.let { (key.toIntOrNull() ?: 1) to it } }.toList()
+        }
+        val list = json.optJSONArray("episodes") ?: return emptyList()
+        val seasons = (0 until list.length()).mapNotNull { list.optJSONArray(it) }.filter { it.length() > 0 }
+        return seasons.map { (if (seasons.size == 1) 1 else null) to it }
     }
 
     // ------------------------------------------------------------------ poster cache

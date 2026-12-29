@@ -186,6 +186,7 @@ Everything since 1.3.0-beta.3.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
 - Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
 - On Demand: a new episode of a daily show is offered as soon as your provider has it. Before, it could be missing until you restarted the app.
+- On Demand: shows whose provider sends the episodes in another form are offered too. They had no episodes before.
 
 ## 1.3.0-beta.3
 

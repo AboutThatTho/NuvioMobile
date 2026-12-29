@@ -126,4 +126,22 @@ class OnDemandEpisodeListTest {
         assertEquals("the import worked", null, repository.status.value.message)
         assertEquals("106", offered(1, 6))
     }
+
+    @Test fun `episodes sent as a list of seasons are found`() {
+        episodes = "[[],${list(1, 1..3)},${list(2, 1..3)}]"
+        assertEquals("103", offered(1, 3))
+        assertEquals("202", offered(2, 2))
+        assertEquals(null, offered(3, 1))
+    }
+
+    @Test fun `seasons sent as a list without numbers are only used when there is no doubt`() {
+        // One season: it can only be that one.
+        episodes = "[${list(null, 1..3)}]"
+        assertEquals("003", offered(1, 3))
+    }
+
+    @Test fun `several seasons without numbers are left out instead of guessed`() {
+        episodes = "[${list(null, 1..3)},${list(null, 1..3)}]"
+        assertEquals(null, offered(1, 3))
+    }
 }
