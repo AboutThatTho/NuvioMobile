@@ -60,7 +60,7 @@ internal suspend fun OnDemandViewModel.updateHomeRows() {
     val request = homePublishVersion.incrementAndGet()
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { trimHomeWorkingSet() }
     val discarded = discardedHomeShells.toSet()
-    val rows = buildHomeRows()
+    val rows = startingWithFirstGroup(buildHomeRows())
     if (request != homePublishVersion.get()) return
     val pending = pendingHomeKinds(rows)
     _home.value = _home.value.copy(rows = rows, loading = rows.isEmpty() && pending.isNotEmpty(), pendingKinds = pending, emptyFolders = emptyFolders())
@@ -74,6 +74,19 @@ internal suspend fun OnDemandViewModel.updateHomeRows() {
     }
     if (homeRowSpecs.isNotEmpty()) publishHomeScreenRows(trim = false)
     discardedHomeShells.removeAll(discarded)
+}
+/**
+ * The page opens with its first group: until that one is read, the groups after it wait. A big first group came in after
+ * the second, which had the highlight by then, so the page always opened on the second. Rows on the page already stay.
+ */
+private fun OnDemandViewModel.startingWithFirstGroup(rows: List<com.nuvio.tv.domain.model.CatalogRow>): List<com.nuvio.tv.domain.model.CatalogRow> {
+    val shown = _home.value.rows.mapTo(HashSet()) { it.type }
+    val waiting = VodKind.entries.filter { kind ->
+        homeGroups.map { it.first }.filter { it.kind == kind && !TidyIds.isFolder(it) }
+            .firstOrNull { !homeItems[it.uid].isNullOrEmpty() || it.uid in homeRefreshNeeded && homeInitialJobs[it.uid]?.isActive == true }
+            ?.let { homeItems[it.uid].isNullOrEmpty() } == true
+    }.map { if (it == VodKind.MOVIE) com.nuvio.tv.domain.model.ContentType.MOVIE else com.nuvio.tv.domain.model.ContentType.SERIES }
+    return rows.filter { it.type in shown || it.type !in waiting }
 }
 internal fun OnDemandViewModel.pendingHomeKinds(rows: List<com.nuvio.tv.domain.model.CatalogRow>): Set<VodKind> =
     homeGroups.asSequence().map { it.first }

@@ -206,6 +206,12 @@ Everything since 1.3.0-beta.3.
 - On Demand: posters, headings and the big picture are no longer darkened along the sides and bottom of the page, and Tidy View is as tall as the buttons beside it.
 - On Demand on a phone: the big picture at the top fades in under the buttons instead of starting at a hard line.
 - On Demand settings: while movies and series import, the progress shows once instead of three times.
+- On Demand: the page opens on your first group. It opened on the second when the first was a big one.
+- On Demand: turning Tidy View on or off keeps the highlight on its button, and its buttons are the same with it on as with it off. A highlighted Tidy View that is off can be read.
+- On Demand on a phone or tablet: the big picture no longer slides over the buttons, See All fits the screen as Home's does, and a title page from your provider has a Back button. Held sideways, a tablet's buttons make way for the posters too.
+- On Demand: a title page from your provider writes a movie's length as "1h 30m" and always shows how many copies there are.
+- Live TV: adding a second playlist, or channels from an add-on, no longer brings back the groups you had hidden. Starred, locked, renamed and reordered groups stay as they were too. If it already happened to you, they return the next time you open the app.
+- Manage VOD Groups: the list fades at its ends, and on a phone nothing looks picked until you tap it.
 
 ## 1.3.0-beta.3
 

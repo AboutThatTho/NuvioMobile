@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -462,6 +463,15 @@ fun OnDemandHomeScreen(
         // An upright phone has the buttons in a line of their own, above the page. The page keeps its place in the
         // code either way, so turning the phone doesn't start it again.
         val topBar = seeAllUid == null && !inFolder && !modernTidy
+        // Tidy View's page has its buttons in another place: the highlight goes along to its switch, or it was gone.
+        var tidyTurned by remember { mutableStateOf(false) }
+        val turnTidy = { tidyTurned = true; viewModel.setTidy(!tidyOn) }
+        LaunchedEffect(tidyOn) {
+            if (!tidyTurned) return@LaunchedEffect
+            tidyTurned = false
+            repeat(2) { withFrameNanos { } }
+            runCatching { toolbarFocus.requestFocus() }
+        }
         OnDemandUnderTopBar(topBar) { when {
             // The redesigned page has a narrower margin of its own than Home's layouts, which the page is moved aside for.
             modernTidy -> PageBesideMenu(com.nuvio.tv.LocalForkPageInset.current.let { it - insetForMargin(it, HOME_MARGIN) }) { com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
@@ -472,7 +482,7 @@ fun OnDemandHomeScreen(
                     val choices by viewModel.playlistChoices.collectAsStateWithLifecycle()
                     val picked by viewModel.pickedPlaylist.collectAsStateWithLifecycle()
                     MuiTidyHeader(
-                        playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, redesigned = true, onPick = { viewModel.pickPlaylist(it) }) }) else null,
+                        playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, onPick = { viewModel.pickPlaylist(it) }) }) else null,
                         moviesSelected = shownKind == VodKind.MOVIE,
                         showKinds = hasMovies && hasSeries,
                         onMovies = { switchTo(VodKind.MOVIE) },
@@ -480,7 +490,8 @@ fun OnDemandHomeScreen(
                         onDownloads = openDownloads,
                         downloadsFocus = downloadsFocus,
                         tidyOn = tidyOn,
-                        onTidy = { viewModel.setTidy(!tidyOn) },
+                        onTidy = turnTidy,
+                        tidyFocus = toolbarFocus,
                         onSearch = openSearch,
                         searchFocus = searchFocus,
                         onSettings = { showSettings = true },
@@ -674,7 +685,7 @@ fun OnDemandHomeScreen(
                 kind = shownKind.takeIf { hasMovies && hasSeries && !tidyOn },
                 onKind = { switchTo(it) },
                 tidyOn = tidyOn,
-                onTidy = { viewModel.setTidy(!tidyOn) },
+                onTidy = turnTidy,
                 onDownloads = openDownloads,
                 onSearch = openSearch,
                 onSettings = { showSettings = true },
@@ -793,17 +804,16 @@ internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: ()
     )
 }
 
-/** The playlist button at the top of the page and its list, dropping down from it. [redesigned]: beside the redesigned page's own tabs. */
+/** The playlist button at the top of the page and its list, dropping down from it. */
 @Composable
 internal fun PlaylistPicker(
     choices: List<OnDemandViewModel.VodPlaylistChoice>,
     picked: String?,
-    redesigned: Boolean = false,
     onPick: (String?) -> Unit
 ) {
     var open by remember { mutableStateOf(false) }
     val label = choices.firstOrNull { it.id == picked }?.name ?: stringResource(R.string.iptv_od_all_playlists)
-    MenuButton({ open = true }) { place, press -> if (redesigned) MuiPlaylistButton(label, place, press) else PlaylistButton(label, place, press) }
+    MenuButton({ open = true }) { place, press -> PlaylistButton(label, place, press) }
     if (open) NuvioChoiceMenu(
         title = stringResource(R.string.iptv_od_show_from),
         // A hidden playlist stays in the list, to read why it can't be picked.

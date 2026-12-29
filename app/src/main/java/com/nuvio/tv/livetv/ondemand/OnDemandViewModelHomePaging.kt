@@ -61,7 +61,11 @@ internal fun OnDemandViewModel.loadInitialHomeRow(category: VodCategory) {
                     kotlinx.coroutines.delay(1_000)
                     if (homeActive && generation == homeGeneration) loadInitialHomeRow(category)
                 }
-                if (failures >= 2) loadNextHomeRow(category.kind)
+                if (failures >= 2) {
+                    loadNextHomeRow(category.kind)
+                    homeInitialJobs.remove(uid)
+                    updateHomeRows() // The groups that waited for this one
+                }
                 val pending = pendingHomeKinds(_home.value.rows)
                 _home.value = _home.value.copy(loading = _home.value.rows.isEmpty() && pending.isNotEmpty(), pendingKinds = pending, emptyFolders = emptyFolders())
             }

@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +59,7 @@ import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiScale
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.mui.MuiTheme
+import com.nuvio.tv.ui.components.AtNuvioSize
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -110,12 +112,14 @@ internal fun MuiProviderTitle(
                             Brush.verticalGradient(listOf(Mui.Bg.copy(alpha = 0f), Mui.Bg.copy(alpha = 0.85f)), startY = 300f)
                         )
                     )
-                    Column(Modifier.padding(start = side, end = side, top = 48.dp).widthIn(max = 600.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    // A phone has no Back key to leave the page with: the arrow, as on every other page.
+                    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+                    Column(Modifier.padding(start = side, end = side, top = if (touch) 72.dp else 48.dp).widthIn(max = 600.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         MuiText(OnDemandDatabase.displayTitle(item.name), size = 40, strong = true, maxLines = 2)
                         val meta = listOfNotNull(
                             item.year?.toString() ?: info?.releaseDate?.take(4),
                             info?.genre,
-                            info?.durationText,
+                            providerRuntime(info?.durationText),
                             item.rating?.let { "★ $it" },
                         ).joinToString("  ·  ")
                         if (meta.isNotBlank()) MuiText(meta, size = 15, color = Mui.Dim)
@@ -147,8 +151,8 @@ internal fun MuiProviderTitle(
                             val v = versions[picked.coerceIn(0, versions.lastIndex)]
                             MenuButton({ copiesOpen = true }) { place, open ->
                                 MuiPill(
-                                    text = "$playFrom  ${v.label}" + (if (v.detail.isNotBlank()) " · ${v.detail}" else "") +
-                                        "   ·   " + stringResource(R.string.mui_od_copies, versions.size),
+                                    text = "$playFrom  ${v.label} · " + stringResource(R.string.mui_od_copies, versions.size) + // Before the long part, which can be cut off
+                                        (if (v.detail.isNotBlank()) " · ${v.detail}" else ""),
                                     selected = false, modifier = place, small = true, onClick = open,
                                 )
                             }
@@ -201,6 +205,12 @@ internal fun MuiProviderTitle(
                             }
                         }
                     }
+                    if (touch) AtNuvioSize {
+                        com.nuvio.tv.ui.components.NuvioRoundButton(
+                            Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onDismiss,
+                            Modifier.padding(start = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm),
+                        )
+                    }
                     if (copiesOpen) {
                         MuiMenu(
                             title = stringResource(R.string.iptv_od_choose_version),
@@ -217,4 +227,12 @@ internal fun MuiProviderTitle(
         }
     }
     LaunchedEffect(info) { delay(80); runCatching { first.requestFocus() } }
+}
+
+/** Providers send a movie's length as "01:30:00", or as minutes; shown as on every title page ("1h 30m"). Anything else is left as it is. */
+internal fun providerRuntime(text: String?): String? {
+    val raw = text?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val clock = Regex("(\\d{1,2}):(\\d{2}):\\d{2}").matchEntire(raw)
+    val minutes = clock?.let { it.groupValues[1].toInt() * 60 + it.groupValues[2].toInt() } ?: raw.toIntOrNull() ?: return raw
+    return com.nuvio.tv.core.util.formatRuntimeMinutes(minutes)
 }

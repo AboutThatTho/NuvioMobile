@@ -38,7 +38,7 @@ import com.nuvio.tv.mobile.MobileTopLine
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsMobileView
-import com.nuvio.tv.mobile.rememberSidewaysPhone
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioSwitch
@@ -49,11 +49,11 @@ import com.nuvio.tv.ui.screens.home.homeBarLeaves
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The room [OnDemandTopBar] takes above the page on an upright phone, where it doesn't lie over the page's top corner. */
-internal val OnDemandTopLineHeight = 64.dp
+internal val OnDemandTopLineHeight = 56.dp
 
 /**
  * On Demand's buttons with Home's layouts (Tidy View off, or not in the Modern Interface): in the top corner over the
- * page, and on an upright phone a line of its own above it, like Sports' and Calendar's. On a phone held sideways they
+ * page, and on an upright phone a line of its own above it, like Sports' and Calendar's. On a phone or tablet held sideways they
  * leave while the page is scrolled, as Home's bar does: there is no height for a line of their own. [kind]: the kind
  * shown, null for no Movies / Series tabs.
  */
@@ -94,7 +94,8 @@ internal fun OnDemandTopBar(
     if (rememberIsMobileView()) MobileTopLine(
         modifier.height(OnDemandTopLineHeight).padding(horizontal = NuvioTheme.spacing.lg), buttons = round, tabs = sliding
     ) else Row(
-        modifier.padding(top = 24.dp, end = 32.dp).leavesOnPhoneSideways(),
+        modifier.padding(top = if (rememberIsPhoneDevice()) 18.dp else 24.dp, end = 32.dp) // By touch, level with the menu's button
+            .leavesByTouch(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -120,8 +121,8 @@ internal fun OnDemandTopBar(
 }
 
 @Composable
-private fun Modifier.leavesOnPhoneSideways(): Modifier {
-    if (!rememberSidewaysPhone()) return this
+private fun Modifier.leavesByTouch(): Modifier {
+    if (!rememberIsPhoneDevice()) return this
     var focused by remember { mutableStateOf(false) }
     val alpha by homeBarAlpha(focused)
     return homeBarLeaves(touch = true) { alpha }.onFocusChanged { focused = it.hasFocus }
@@ -143,7 +144,7 @@ internal fun OnDemandUnderTopBar(shown: Boolean, content: @Composable () -> Unit
 
 /** "Tidy View" with a small on/off switch: Trending rows and Genres / Directors instead of the groups. */
 @Composable
-private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
+internal fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
     stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on),
     // The switch is taller than a line of text: it takes no more room than an icon, so the button is as tall as those beside it.
     trailing = { Box(Modifier.height(ButtonDefaults.IconSize).wrapContentHeight(unbounded = true)) { NuvioSwitch(on, ink = LocalContentColor.current) } }

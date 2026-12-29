@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -55,6 +56,7 @@ fun NuvioSwitch(on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = t
     val track = when {
         soft && on -> accent.copy(alpha = 0.9f * part)
         on -> accent.copy(alpha = 0.35f * part)
+        ink.luminance() < 0.5f -> ink.copy(alpha = 0.25f * part) // On a white button the dark track hid the dark knob
         else -> NuvioTheme.colors.Border.faded(part)
     }
     val knob = if (soft && on) NuvioTheme.colors.OnSecondary.copy(alpha = part) else ink.copy(alpha = part)
@@ -157,6 +159,13 @@ fun Modifier.nuvioRowLook(
 
 /** The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there. */
 val LocalNuvioDensity = compositionLocalOf<Density?> { null }
+
+/** [content] at Nuvio's own size, on a page that is laid out at another ([LocalNuvioDensity]): the same button on both kinds of page. */
+@Composable
+fun AtNuvioSize(content: @Composable () -> Unit) {
+    val own = LocalNuvioDensity.current ?: LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides own, com.nuvio.tv.mobile.touchSizeAt(own), content = content)
+}
 
 /**
  * The heading over a row or a section of a page, with an optional line under it. [small] is for pages with many short

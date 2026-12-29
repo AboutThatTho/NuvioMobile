@@ -173,6 +173,27 @@ class OnDemandHomeViewModelTest {
         assertEquals(back.uid, rows.first().catalogId)
     }
 
+    @Test fun `the page opens with its first group, though a later one is read sooner`() = runBlocking {
+        val movies = (1..6).map { category(VodKind.MOVIE, "$it") }
+        val fixture = fixture(movies)
+        val first = CompletableDeferred<Unit>()
+        val second = CompletableDeferred<Unit>()
+        coEvery { fixture.repository.items(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } coAnswers {
+            val group = secondArg<VodCategory?>() ?: return@coAnswers emptyList()
+            if (group == movies[0]) first.await()
+            if (group == movies[2]) second.complete(Unit) // Asked for once the second is done: two are read at a time
+            listOf(item(group, "card-${group.id}"))
+        }
+        val model = onMain { fixture.model() }
+        val opened = async(Dispatchers.Default) { model.home.first { it.rows.isNotEmpty() }.rows.first().catalogId }
+        onMain { model.loadHome() }
+        withTimeout(5_000) { second.await() }
+        kotlinx.coroutines.delay(200)
+        assertEquals(emptyList<String>(), model.home.value.rows.map { it.catalogId })
+        first.complete(Unit)
+        assertEquals(movies[0].uid, withTimeout(5_000) { opened.await() })
+    }
+
     @Test fun `new focus cancels old details and canceled title can be focused again`() = runBlocking {
         val group = category(VodKind.MOVIE, "focus")
         val a = item(group, "a")
