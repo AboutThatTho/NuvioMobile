@@ -155,6 +155,9 @@ internal data class MuiThemeColors(
     val buttonRim: Color = Color.Transparent,
     /** The tab you are on is outlined in the ring's colour (Glass) instead of filled. */
     val outlinedTabs: Boolean = false,
+    /** The tab you are on, where the theme has a colour of its own for it (Material); null: the focus background. */
+    val tab: Color? = null,
+    val onTab: Color? = null,
     /** A highlighted card glows. */
     val glow: Boolean = false,
 )
@@ -232,6 +235,8 @@ internal object Mui {
     /** A resting button's thin edge (Glass). */
     val ButtonRim: Color get() = nuvio.buttonRim
     val outlinedTabs: Boolean get() = nuvio.outlinedTabs
+    val TabFill: Color get() = nuvio.tab ?: Focus
+    val OnTab: Color get() = if (outlinedTabs) Ring else nuvio.onTab ?: Text
     val glow: Boolean get() = nuvio.glow
     val Track: Color get() = skinned?.track ?: if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
     /** The grey tile behind a channel logo. */
@@ -903,10 +908,10 @@ internal fun MuiFocusBox(
 
 /** The colours of a button or tab, as Nuvio's own (NuvioTab): white under the remote, the focus background when selected. */
 internal fun muiButtonFill(focused: Boolean, selected: Boolean, off: Color): Color =
-    if (focused) Mui.ButtonFocus else if (selected) (if (Mui.outlinedTabs) Mui.Ring.copy(alpha = 0.12f) else Mui.Focus) else off
+    if (focused) Mui.ButtonFocus else if (selected) (if (Mui.outlinedTabs) Mui.Ring.copy(alpha = 0.12f) else Mui.TabFill) else off
 
 internal fun muiButtonText(focused: Boolean, selected: Boolean = false): Color =
-    if (focused) Mui.OnButtonFocus else if (selected && Mui.outlinedTabs) Mui.Ring else Mui.Text
+    if (focused) Mui.OnButtonFocus else if (selected) Mui.OnTab else Mui.Text
 
 @Composable
 internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color): Modifier {
