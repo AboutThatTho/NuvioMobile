@@ -168,17 +168,7 @@ internal suspend fun LiveTvRepository.downloadXtream(pl: PlaylistSource, target:
         info.optJSONObject("user_info")?.let { ui ->
             accountOf(ui)?.let { saveAccount(pl, it) }
             noteDispatcharr(pl, ui)
-            if (ui.optString("auth") == "0") throw XtreamLoginError("Login failed: check the username and password")
-            val status = ui.optString("status")
-            if (status.isNotBlank() && !status.equals("Active", ignoreCase = true)) {
-                throw XtreamLoginError("Account $status")
-            }
-            ui.optString("exp_date").toLongOrNull()?.let { exp ->
-                if (exp > 0 && exp * 1000 < System.currentTimeMillis()) {
-                    val date = java.text.DateFormat.getDateInstance().format(java.util.Date(exp * 1000))
-                    throw XtreamLoginError("Account expired on $date")
-                }
-            }
+            xtreamLoginProblem(ui)?.let { throw XtreamLoginError(it) }
         } ?: if (info.has("user_info")) Unit else error("Not an Xtream API response")
 
         // 2. Categories (in the provider's order, kept for the guide's group list)

@@ -50,6 +50,8 @@ Everything since 1.3.0-beta.3.
 - nuTube: Download opens with the best quality highlighted, not "Save to" at the bottom.
 - On Demand: when a movie only your provider has comes to its end, you go back to On Demand. It used to open a page that said no add-on knows it.
 - On a TV with the side menu showing, the menu no longer cuts off the edge of the first button at the top of On Demand, Live TV, Sports, the Calendar and Recordings while it's highlighted.
+- Turning a phone while you're typing, in Search or any other text box, no longer closes the app.
+- On Demand: when an update fails, the message names both movies and series if both failed, and says so when your account has expired or the login is refused. Live TV no longer asks you to check your password when the account has expired.
 - On Demand on a TV: in the Classic and Grid layouts the page starts under the buttons at the top, which used to cover the group names. Turning Tidy View off keeps you on its switch.
 - Player: Audio Transcoding replaces Force AC-3. Choose Dolby Digital or Dolby Digital Plus, and which sound formats are converted to it for a soundbar or TV that can't play them. Your old choice carries over (by HeliumMarcos, #144).
 - Player: Dolby Atmos is recognised from the sound itself in MKV files, Blu-ray files and MPV, also when the track's name doesn't say so (#141).

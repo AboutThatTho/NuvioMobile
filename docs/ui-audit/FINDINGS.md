@@ -1524,11 +1524,21 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: MuiStartMarginTest
 
 ### UI-132 A failed On Demand update tells only half
-- Status: open (new wording, James decides)
+- Status: fixed
 - Severity: low
 - Seen on: TV
 - Page and steps: Settings > On Demand > Update Movies & Series Now, while the provider answers with an error or the login has expired
 - Rule broken, with the measurement: movies and series both failed, only series are named; an expired login says "Something went wrong."
 - Expected: both named, and the login named as the cause. The saved titles stay, as they should
-- Cause: OnDemandRepository.kt, `lastProblem` holds one text per provider
-- Test: none
+- Cause: OnDemandRepository.kt kept one text per provider; XtreamLoginProblem.kt reads the login's details
+- Test: OnDemandFailedImportTest
+
+### UI-133 Turning the phone while typing closed the app
+- Status: fixed
+- Severity: high
+- Seen on: phone
+- Page and steps: Search, type something, turn the phone
+- Rule broken, with the measurement: the app closed ("Cannot get View because the Modifier node is not currently attached"), every time
+- Expected: the page turns and what was typed stays
+- Cause: Compose changes a text box's magnifier while the pages move to the other layout; MobileTurnText.kt
+- Test: MobileTurnTextTest

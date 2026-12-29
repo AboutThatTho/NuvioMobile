@@ -13,6 +13,10 @@ import com.nuvio.tv.R
  */
 internal object KnownText {
     val messages: List<Pair<String, Int>> = listOf(
+        // What a login's details say (xtreamLoginProblem)
+        "Login failed: check the username and password" to R.string.iptv_repository_xtream_login_failed,
+        "Account expired on %s" to R.string.iptv_repository_xtream_account_expired,
+        "Account %s" to R.string.iptv_repository_xtream_account_status,
         "The addon's manifest couldn't be read." to R.string.music_err_addon_manifest,
         "That isn't a valid addon URL." to R.string.music_err_addon_url,
         "This addon requires BitChord app verification, which Nuvio can't provide." to R.string.music_err_addon_bitchord,
