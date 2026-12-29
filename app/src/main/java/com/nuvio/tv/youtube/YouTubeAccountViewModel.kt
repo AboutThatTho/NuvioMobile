@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.googleCodeLink
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.R
 import android.content.Context
@@ -41,7 +42,7 @@ data class YouTubeAccountState(
     val error: String? = null
 ) {
     /** What a phone should open to enter the code; the code is filled in when YouTube allows it. */
-    val activateLink: String? get() = code?.let { "https://www.$url?user_code=${it.replace(" ", "-")}" }
+    val activateLink: String? get() = code?.let(::googleCodeLink)
 }
 
 /** Signs in to YouTube with the TV device-code flow, switches between accounts and profiles, and signs out. */

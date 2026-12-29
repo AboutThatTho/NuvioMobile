@@ -265,6 +265,7 @@ to change a line, change the KDoc.
   - `openLink()`: Opens [link] in this device's browser, with [copy] (a sign-in code) ready to paste; says so when it can't, as on a TV without a browser.
   - `OpenLinkButton()`: Beside every QR code, on a TV, tablet or phone: the same page opened here, without a second device to scan it with.
   - `openLinkLabel()`
+  - `googleCodeLink()`: Google's page for approving a device's [code].
   - `shownLink()`: An address as people read it: no "https://", and none of the code that follows a "?".
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`

@@ -63,6 +63,12 @@ internal fun PhoneSetupWelcome(
         }
     }
     val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
+    // A sign-in is done, but the phone still shows the service's page, which can't always be closed from here.
+    var callBack by remember { mutableStateOf(false) }
+    LaunchedEffect(signInPending, accountsPending) {
+        while (phoneSeen && !signInPending && session.phoneAway) { callBack = true; delay(SWITCH_CHECK_MS) }
+        callBack = false
+    }
     var checkTv by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
     // The phone is here (done with the sign-ins, or skipped them) but can't get on, or a run failed: when that's because
@@ -105,6 +111,7 @@ internal fun PhoneSetupWelcome(
         is PhonePairingSession.State.Failed -> stringResource(R.string.self_setup_failed, s.message)
         PhonePairingSession.State.Idle -> stringResource(
             when {
+                callBack -> R.string.setup_phone_go_back
                 phoneLate -> R.string.setup_phone_late
                 signInPending && phoneSeen -> R.string.self_setup_step_signin
                 accountsPending && phoneSeen -> R.string.self_setup_step_accounts

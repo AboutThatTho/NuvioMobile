@@ -103,7 +103,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <button class="primary second" id="accMix">Combine Both</button>
 <div class="wait gap" id="accWait"><div class="spin"></div><span id="accWaitText"></span></div>
 <button class="quiet" id="accNo">Skip</button>
-<p class="small" id="accHint">The code is copied when you tap, so paste it if the page asks for one. Then come back to this tab.</p>
+<p class="small" id="accHint">The code is copied when you tap, so paste it if the page asks for one. This page comes back once you're connected. If it doesn't, close the new tab.</p>
 </div>
 
 <div id="hold" class="page hide">
@@ -257,12 +257,12 @@ function unreachable(){
  else fail('Can\'t reach the TV right now. Keep this page open, with Nuvio open on the TV: it carries on when the TV answers.')}
 var timer=0;
 function poll(){clearTimeout(timer);var stop=window.AbortController?new AbortController():null,limit=setTimeout(function(){if(stop)stop.abort()},6000);
- fetch('/api/status',stop?{signal:stop.signal}:{}).then(function(r){return r.json()}).then(render).catch(unreachable)
+ fetch('/api/status'+(document.hidden?'?away=1':''),stop?{signal:stop.signal}:{}).then(function(r){return r.json()}).then(render).catch(unreachable)
  .then(function(){clearTimeout(limit);clearTimeout(timer);timer=setTimeout(poll,1000)})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 // Opened from here, the sign-in tab can be closed from here too, which brings this page back.
 // Not Nuvio's: its site cuts a tab off from the page that opened it (Cross-Origin-Opener-Policy) and takes no return
-// address, so that step says to come back.
+// address, so that step says to come back, and so does the TV (PhonePairingSession.phoneAway).
 function openTab(e,a,what){var t=window.open(a.href,'nuvioSignIn');if(t){e.preventDefault();signTab=t;tabFor=what}
  opened[what]=what==='nuvio'?true:el('accCode').textContent;if(info)render(info)}
 el('signBtn').onclick=function(e){openTab(e,this,'nuvio')};
