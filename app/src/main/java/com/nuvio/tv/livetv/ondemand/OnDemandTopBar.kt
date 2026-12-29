@@ -13,11 +13,15 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -28,11 +32,14 @@ import com.nuvio.tv.mobile.MobileTopLine
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberSidewaysPhone
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.rememberSettingsButton
+import com.nuvio.tv.ui.screens.home.homeBarAlpha
+import com.nuvio.tv.ui.screens.home.homeBarLeaves
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The room [OnDemandTopBar] takes above the page on an upright phone, where it doesn't lie over the page's top corner. */
@@ -40,8 +47,9 @@ internal val OnDemandTopLineHeight = 64.dp
 
 /**
  * On Demand's buttons with Home's layouts (Tidy View off, or not in the Modern Interface): in the top corner over the
- * page, and on an upright phone a line of its own above it, like Sports' and Calendar's. [kind]: the kind shown, null
- * for no Movies / Series tabs.
+ * page, and on an upright phone a line of its own above it, like Sports' and Calendar's. On a phone held sideways they
+ * leave while the page is scrolled, as Home's bar does: there is no height for a line of their own. [kind]: the kind
+ * shown, null for no Movies / Series tabs.
  */
 @Composable
 internal fun OnDemandTopBar(
@@ -80,7 +88,7 @@ internal fun OnDemandTopBar(
     if (rememberIsMobileView()) MobileTopLine(
         modifier.height(OnDemandTopLineHeight).padding(horizontal = NuvioTheme.spacing.lg), buttons = round, tabs = sliding
     ) else Row(
-        modifier.padding(top = 24.dp, end = 32.dp),
+        modifier.padding(top = 24.dp, end = 32.dp).leavesOnPhoneSideways(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -103,6 +111,14 @@ internal fun OnDemandTopBar(
         }
         round()
     }
+}
+
+@Composable
+private fun Modifier.leavesOnPhoneSideways(): Modifier {
+    if (!rememberSidewaysPhone()) return this
+    var focused by remember { mutableStateOf(false) }
+    val alpha by homeBarAlpha(focused)
+    return homeBarLeaves(touch = true) { alpha }.onFocusChanged { focused = it.hasFocus }
 }
 
 /**
