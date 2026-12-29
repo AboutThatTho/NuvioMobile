@@ -292,7 +292,7 @@ internal fun ManageVodGroupsPanel(
                     }
             ) {
                 // A finger needs no highlight (MobileNoHighlight does this for the app's own); a key brings it back.
-                val lit = if (LocalInputModeManager.current.inputMode == InputMode.Touch) null else spot
+                val lit = if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && LocalInputModeManager.current.inputMode == InputMode.Touch) null else spot
                 LiveText(stringResource(R.string.iptv_od_manage_groups), size = LiveType.Large, weight = FontWeight.Bold, color = colors.TextPrimary, modifier = Modifier.spokenHeading())
                 Spacer(Modifier.height(6.dp))
                 val hint = @Composable {
