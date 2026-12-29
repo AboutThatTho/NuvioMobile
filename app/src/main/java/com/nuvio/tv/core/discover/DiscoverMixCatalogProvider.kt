@@ -44,7 +44,7 @@ class DiscoverMixCatalogProvider @Inject constructor(
         combine(
             store.mixes,
             store.hiddenSeasons,
-            discover.profile.map { it.settings.mixesRow }.distinctUntilChanged(),
+            combine(discover.profile, discover.on) { profile, on -> on && profile.settings.mixesRow }.distinctUntilChanged(),
             LocaleCache.tags,
             com.nuvio.tv.core.ratinglimit.ratingLimitGateOrNull(context)?.limits ?: flowOf(emptyMap())
         ) { saved, hidden, shown, _, _ ->

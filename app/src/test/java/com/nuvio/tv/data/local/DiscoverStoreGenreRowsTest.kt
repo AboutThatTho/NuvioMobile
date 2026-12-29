@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DiscoverStoreGenreRowsTest {
-    private val store = DiscoverStore(mockk(relaxed = true), mockk(relaxed = true))
+    private val store = DiscoverStore(mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true))
     private val picked = booleanPreferencesKey("picked_row")
     private val genre = booleanPreferencesKey("genre_rows")
 

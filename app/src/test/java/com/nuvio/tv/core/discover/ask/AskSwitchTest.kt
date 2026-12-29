@@ -16,7 +16,7 @@ class AskSwitchTest {
     @Test
     fun `switched off, Home gets no rows and the link does nothing`() = runTest {
         assumeFalse(BuildConfig.DISCOVER_ENABLED)
-        val provider = AskCatalogProvider(mockk(), mockk(), mockk())
+        val provider = AskCatalogProvider(mockk(), mockk(), mockk(), mockk(relaxed = true))
         assertTrue(provider.addons.first().isEmpty())
         assertEquals(null, DeepLinkParser.parse("nuvio://discover-ask"))
     }

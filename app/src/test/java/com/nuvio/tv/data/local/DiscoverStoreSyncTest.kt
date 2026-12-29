@@ -31,7 +31,8 @@ class DiscoverStoreSyncTest {
     private val memory = MemoryStore()
     private val store = DiscoverStore(
         mockk<ProfileDataStoreFactory>().also { every { it.get(1, "discover") } returns memory },
-        mockk<ProfileManager>().also { every { it.activeProfileId } returns MutableStateFlow(1) }
+        mockk<ProfileManager>().also { every { it.activeProfileId } returns MutableStateFlow(1) },
+        mockk(relaxed = true)
     )
     private val arrival = DiscoverTitle("tt1", "movie", "Arrival")
 

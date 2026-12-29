@@ -67,6 +67,13 @@ class CrashCatcherContextTest {
         }
     }
 
+    @Test fun `the report names known services and never another address`() {
+        assertEquals("TMDB", CrashCatcher.requestService("OkHttp https://api.themoviedb.org/..."))
+        assertEquals("another server", CrashCatcher.requestService("OkHttp https://my-addon.example:8443/..."))
+        assertEquals("another server", CrashCatcher.requestService("OkHttp https://nottrakt.tv/..."))
+        assertNull(CrashCatcher.requestService("OkHttp Dispatcher"))
+    }
+
     @Test fun `signal exit reports historical PSS and RSS without inventing a memory kill cause`() {
         val report = requireNotNull(exitReport())
 
