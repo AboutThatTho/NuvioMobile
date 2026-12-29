@@ -984,6 +984,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
 - `LibrarySelectors.kt`: LibraryViewModeRow(), CloudRefreshButton(), label(), LibraryFilter, LibraryFilters, libraryFilters(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), +1
+- `LibraryTopLine.kt`: LibraryTitleRoom, LibraryTopLine()
 
 ## tv/ui/screens/party
 
@@ -3936,7 +3937,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LibraryScreen.kt`: requestLibraryFocus(), LibraryViewMode, localizedTypeLabel(), LibraryScreen()
 - `LibraryServerContent.kt`: libraryServerContent()
 - `LibraryServersViewModel.kt`: LibraryServerShelf, LibraryServersViewModel
-- `LibraryTopLine.kt`: LibraryTitleRoom, LibraryTopLine()
 - `LibraryViewModel.kt`: LibraryTypeTab, LibrarySortOption, LibraryWatchedFilter, FilterOption, LibraryListEditorState, LibraryUiState, LibraryViewModel
 
 ## tv/ui/screens/party
