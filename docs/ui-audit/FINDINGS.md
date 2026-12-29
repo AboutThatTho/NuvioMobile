@@ -1472,3 +1472,43 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Expected: Title Case, as every other label
 - Cause: strings_iptv_on_demand.xml
 - Test: none
+
+### UI-127 Tidy View's switch couldn't be seen while highlighted
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand, highlight on Tidy View, switch off
+- Rule broken, with the measurement: the switch's track was drawn in white on a white button
+- Expected: the switch shows on and off, highlighted or not
+- Cause: NuvioSwitch
+- Test: none; looked at
+
+### UI-128 In Classic and Grid on a TV the first heading was under the buttons
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand in Classic or Grid, move down
+- Rule broken, with the measurement: the first heading sat behind the buttons at the top
+- Expected: it starts below them
+- Cause: OnDemandHomeScreen.kt
+- Test: `OnDemandFingerScrollTest`: with a remote the headings start under the buttons in Classic, and in Grid
+
+### UI-129 "See all"
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: On Demand, the end of a group's row
+- Rule broken, with the measurement: a button in sentence case
+- Expected: Title Case, as every other label
+- Cause: strings
+- Test: none
+
+### UI-130 After a provider's own movie ended, a page said no add-on knows it
+- Status: fixed
+- Severity: high
+- Seen on: TV
+- Page and steps: On Demand, play a movie that isn't matched to a title, let it end
+- Rule broken, with the measurement: a title page with "Tried meta addons" and the movie's internal id, under the rating question
+- Expected: back to where the movie was opened
+- Cause: the player always opened the title's page; OnDemandAfterPlay.kt
+- Test: none; to be looked at
