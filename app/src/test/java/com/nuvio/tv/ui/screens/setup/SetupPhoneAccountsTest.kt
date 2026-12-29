@@ -186,12 +186,22 @@ class SetupPhoneAccountsTest {
         assertEquals(listOf("next true"), calls)
     }
 
-    @Test fun `a saved setup that can't open yet isn't asked about on the phone`() {
+    @Test fun `a saved setup that can't open yet never asks to turn sync on`() {
+        showSync()
+        saved.value = SavedSetup.CANT_OPEN
+        compose.waitForIdle()
+        assertEquals(PhoneAccount.DRIVE, PhoneAccountBridge.step.value?.account)
+        verify(exactly = 1) { cloud.startFromDrive() }
+        verify(exactly = 0) { cloud.connect() }
+        assertEquals(emptyList<String>(), calls)
+    }
+
+    @Test fun `without Google Drive in this build the TV's page says what to do`() {
+        drive.value = drive.value.copy(available = false)
         showSync()
         saved.value = SavedSetup.CANT_OPEN
         compose.waitForIdle()
         assertEquals(listOf("next true"), calls)
-        verify(exactly = 0) { cloud.connect() }
     }
 
     @Test fun `with nothing saved it asks, and a yes moves on at once`() {

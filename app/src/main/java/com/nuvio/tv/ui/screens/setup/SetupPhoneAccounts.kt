@@ -92,15 +92,15 @@ internal fun SavedSetupOffer(sync: LiveTvCloudSync, connected: Boolean, onNext: 
     val vault = sync.vault
     val join = vault?.join?.collectAsStateWithLifecycle()?.value
     var fromDrive by remember { mutableStateOf(false) }
-    LaunchedEffect(join != null) { if (join != null && sync.driveConnection.value.available) fromDrive = true }
+    val next by rememberUpdatedState(onNext)
+    val cantOpen = join != null || saved == SavedSetup.CANT_OPEN
+    // A build without Google Drive has nothing to offer here: the TV's own page says what to do.
+    LaunchedEffect(cantOpen) { if (cantOpen) { if (sync.driveConnection.value.available) fromDrive = true else next(true) } }
     if (vault != null && fromDrive) return DriveBackupOffer(sync, vault, onNext)
     if (yes || (!connected && saved == SavedSetup.NONE)) return AccountOffer(
         account = PhoneAccount.SYNC, connected = yes, link = null, code = null, message = null, locked = true,
         onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext, codeFirst = false
     )
-    val next by rememberUpdatedState(onNext)
-    // On, but it doesn't open here yet: the TV's own page says what to do.
-    LaunchedEffect(saved) { if (saved == SavedSetup.CANT_OPEN) next(true) }
     val found = state.prompt == CloudPrompt.Choose
     LaunchedEffect(found, connected, state.checked) {
         PhoneAccountBridge.step.value = PhoneAccountStep(PhoneAccount.SYNC, locked = true, looking = !found, found = found)
