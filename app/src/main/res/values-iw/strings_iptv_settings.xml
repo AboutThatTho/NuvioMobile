@@ -752,6 +752,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">לאחר החלפת ערוץ או לחיצה על OK</string>
     <string name="iptv_side_menu_menu_features">"סרגל צד"</string>
     <string name="phone_same_menu">"סנכרון סרגל הצד עם הטלוויזיה"</string>
+    <string name="phone_menu_bar">"סרגל תפריט"</string>
+    <string name="phone_sync_menu_bar">"סנכרון סרגל התפריט עם הטלוויזיה"</string>
+    <string name="phone_app_bar">"סרגל תפריט לפי אפליקציה"</string>
+    <string name="phone_app_bar_sub">"ב-nuTube ובמוזיקה הסרגל מציג את הדפים של אותה אפליקציה. כל הדפים של Nuvio נמצאים תחת עוד."</string>
     <string name="phone_same_menu_on">"למכשיר הזה ולטלוויזיה יש אותם עמודים, אותו סדר ואותו דף פתיחה."</string>
     <string name="phone_last_profile_sub">דילוג על בחירת הפרופיל ופתיחת הפרופיל האחרון שהיה בשימוש במכשיר הזה. לטלוויזיה נשארת הבחירה שלה.</string>
     <string name="phone_same_menu_off">"למכשיר הזה יש עמודים, סדר ודף פתיחה משלו."</string>

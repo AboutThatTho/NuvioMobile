@@ -38,7 +38,9 @@ interface CloudSyncEntryPoint {
  */
 @Composable
 fun CloudSyncHost() {
-    val sync = rememberCloudSync() ?: return
+    val sync = rememberCloudSync()
+    com.nuvio.tv.mobile.PhoneMenuStart(sync)
+    if (sync == null) return
     LaunchedEffect(Unit) { runCatching { sync.start() } }
     CloudSyncQuestion(sync)
 }

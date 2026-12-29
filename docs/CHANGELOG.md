@@ -275,6 +275,9 @@ Everything since 1.3.0-beta.3.
 - Phone remote: open a text box or search on the TV and your phone's keyboard opens by itself, with suggestions, and the words show on the TV as you type. The remote's separate search bar is gone.
 - Phone remote: tap the channel's picture on a nuTube video to see the channel's videos, and add any of them to play after this one or take them off again.
 - Phone remote: the page about what's playing looks cleaner, with a Video | Remote switch and a bigger play button.
+- Phones, and tablets held upright: Settings › Sidebar is now called Menu Bar, with the opening page and syncing at the top. The Apps and Settings rows are gone there: neither did anything on a phone, and Settings is always at the top of More.
+- Phones and tablets: the menu no longer follows the TV's unless you switch on Sync Menu Bar With TV. Your synced pages still come over once, the first time the phone syncs; after that the phone has its own, and changing them never changes the TV.
+- Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 
 ## 1.3.0-beta.3
 

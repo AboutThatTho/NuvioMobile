@@ -13,9 +13,14 @@ import io.mockk.just
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -80,6 +85,7 @@ class LiveTvMenuProfilePreferencesTest {
         kotlinx.coroutines.runBlocking { preferences.close() }
         unmockkStatic(VpnBackup::class)
         (1..3).forEach(PhoneOwnMenu::drop)
+        PhoneOwnMenu.shown = null
         tempDir.deleteRecursively()
     }
 
@@ -114,11 +120,64 @@ class LiveTvMenuProfilePreferencesTest {
         activeProfile.value = 2
         assertEquals("MUSIC", preferences.currentSettings().openOn)
         activeProfile.value = 1
-        PhoneOwnMenu.drop(1)
+        PhoneOwnMenu.follow(1)
         assertEquals("MUSIC", preferences.currentSettings().openOn)
         assertEquals("HOME,SPORTS", preferences.currentSettings().sideMenuOrder)
         assertTrue(preferences.currentSettings().showInSidebar && preferences.currentSettings().onDemandEnabled)
         assertTrue(preferences.sportsShowInSidebarNow())
+    }
+
+    @Test
+    fun `a phone's first change to its menu stays on the phone, other settings don't`() = runTest {
+        preferences.updateSettings { it.copy(sideMenuOrder = "HOME,SPORTS") }
+        PhoneOwnMenu.shown = 1 to OwnMenu(sports = true).from(preferences.currentSettings())
+        preferences.updateSettings { it.copy(showChannelLogos = !it.showChannelLogos) }
+        assertEquals(null, PhoneOwnMenu.of(1))
+        val launcher = preferences.exportForSync().toString()
+
+        preferences.updateSettings { it.copy(sideMenuOrder = "SPORTS,HOME") }
+        assertEquals("SPORTS,HOME", preferences.currentSettings().sideMenuOrder)
+        assertEquals("SPORTS,HOME", PhoneOwnMenu.of(1)?.order)
+        assertEquals(launcher, preferences.exportForSync().toString())
+    }
+
+    @Test
+    fun `a phone set to follow the launcher shares its changes`() = runTest {
+        PhoneOwnMenu.shown = 1 to OwnMenu()
+        PhoneOwnMenu.follow(1)
+        PhoneOwnMenu.startNew(1, OwnMenu())
+        preferences.updateSettings { it.copy(openOn = "MUSIC") }
+        assertEquals(null, PhoneOwnMenu.of(1))
+        assertEquals("MUSIC", preferences.exportForSync().getJSONObject("open_on").getString("v"))
+    }
+
+    @Test
+    fun `a new phone takes the synced menu once, then keeps its own`() = runTest {
+        preferences.updateSettings { it.copy(openOn = "MUSIC") }
+        val synced = MutableStateFlow(false)
+        val layout = io.mockk.mockk<com.nuvio.tv.data.local.LayoutPreferenceDataStore> {
+            every { discoverLocation } returns MutableStateFlow(com.nuvio.tv.domain.model.DiscoverLocation.IN_SIDEBAR)
+        }
+        val watch = launch { com.nuvio.tv.mobile.watchNewMenus(preferences, layout, MutableStateFlow(emptyList()), synced) }
+        withContext(Dispatchers.Default) { withTimeout(10_000) { while (PhoneOwnMenu.shown == null) delay(20) } }
+        assertEquals(null, PhoneOwnMenu.of(1))
+
+        preferences.updateSettings { it.copy(sideMenuFit = false) } // On this phone, before any sync
+        assertEquals(false, PhoneOwnMenu.of(1)?.fit)
+        PhoneOwnMenu.drop(1)
+
+        val tv = preferences.exportForSync()
+        tv.put("side_menu_order", org.json.JSONObject(tv.getJSONObject("open_on").toString()).put("v", "MUSIC,HOME"))
+        preferences.importFromSync(tv)
+        synced.value = true
+        withContext(Dispatchers.Default) { withTimeout(10_000) { while (PhoneOwnMenu.of(1) == null) delay(20) } }
+        assertEquals("MUSIC,HOME", PhoneOwnMenu.of(1)?.order)
+        assertEquals("IN_SIDEBAR", PhoneOwnMenu.of(1)?.discover)
+
+        tv.getJSONObject("side_menu_order").put("v", "HOME,MUSIC")
+        preferences.importFromSync(tv)
+        assertEquals("MUSIC,HOME", preferences.currentSettings().sideMenuOrder)
+        watch.cancel()
     }
 
     @Test

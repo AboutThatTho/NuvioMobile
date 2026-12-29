@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -59,6 +60,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -130,13 +132,18 @@ class PhoneMenuPageTest {
 
     @Test
     fun `an upright phone gets the choice to follow the launcher`() {
-        show()
-        compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists()
-        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(1)
-        compose.onNodeWithText(text(R.string.phone_same_menu)).assertExists()
+        drawn { SideMenuSettingsContent(essentialMode = true) }
+        compose.onNodeWithText(text(R.string.phone_menu_bar)).assertExists()
+        compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertDoesNotExist()
+        val startup = compose.onNodeWithText(text(R.string.side_menu_startup_sync)).getUnclippedBoundsInRoot().top
+        assertTrue(startup < compose.onNodeWithText(text(R.string.iptv_side_menu_pages)).getUnclippedBoundsInRoot().top)
+        compose.onNodeWithText(text(R.string.phone_sync_menu_bar)).assertExists()
+        compose.picture("menu page phone")
+        compose.onNodeWithText(text(R.string.apps_title)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.iptv_gear_settings)).assertDoesNotExist()
         var part = 0
         compose.assertTapsFit {
-            if (++part > 1) return@assertTapsFit false // The pages, then what the app starts on
+            if (++part > 1) return@assertTapsFit false // What the app starts on, then the pages
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(part)
             compose.waitForIdle()
             true
@@ -144,12 +151,21 @@ class PhoneMenuPageTest {
     }
 
     @Test
+    @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi")
+    fun `it fits a small phone in German`() {
+        drawn { SideMenuSettingsContent(essentialMode = true) }
+        compose.picture("menu page small")
+        compose.assertTapsFit()
+    }
+
+    @Test
     @Config(qualifiers = "w891dp-h411dp-land-xhdpi")
     fun `it fits a phone held sideways`() {
         show()
+        compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists() // The sidebar is there
         var part = 0
         compose.assertTapsFit {
-            if (++part > 2) return@assertTapsFit false // The pages, what the app starts on, the look
+            if (++part > 2) return@assertTapsFit false // What the app starts on, the pages, the look
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(part)
             compose.waitForIdle()
             true

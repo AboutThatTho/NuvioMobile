@@ -748,6 +748,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">চ্যানেল বদলানো বা OK চাপার পর</string>
     <string name="iptv_side_menu_menu_features">"সাইডবার"</string>
     <string name="phone_same_menu">"টিভির সঙ্গে সাইডবার সিঙ্ক করুন"</string>
+    <string name="phone_menu_bar">"মেনু বার"</string>
+    <string name="phone_sync_menu_bar">"টিভির সঙ্গে মেনু বার সিঙ্ক করুন"</string>
+    <string name="phone_app_bar">"প্রাসঙ্গিক মেনু বার"</string>
+    <string name="phone_app_bar_sub">"nuTube ও মিউজিকে বারটি সেই অ্যাপের নিজস্ব পাতা দেখায়। Nuvio-র সব পাতা আরও-তে থাকে।"</string>
     <string name="phone_same_menu_on">"এই ডিভাইস ও আপনার টিভিতে একই পাতা, ক্রম ও শুরুর পাতা থাকে।"</string>
     <string name="phone_last_profile_sub">প্রোফাইল বাছাই এড়িয়ে এই ডিভাইসে শেষ ব্যবহৃত প্রোফাইল খোলে। আপনার টিভির নিজস্ব পছন্দ একই থাকে।</string>
     <string name="phone_same_menu_off">"এই ডিভাইসের নিজস্ব পাতা, ক্রম ও শুরুর পাতা আছে।"</string>

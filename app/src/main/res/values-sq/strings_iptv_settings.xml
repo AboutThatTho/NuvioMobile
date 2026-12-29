@@ -748,6 +748,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Pas ndërrimit të kanalit ose shtypjes së OK</string>
     <string name="iptv_side_menu_menu_features">"Shiriti anësor"</string>
     <string name="phone_same_menu">"Sinkronizo shiritin anësor me TV-në"</string>
+    <string name="phone_menu_bar">"Shiriti i menysë"</string>
+    <string name="phone_sync_menu_bar">"Sinkronizo shiritin e menysë me TV-në"</string>
+    <string name="phone_app_bar">"Shirit menyje sipas aplikacionit"</string>
+    <string name="phone_app_bar_sub">"Në nuTube dhe Muzikë, shiriti tregon faqet e atij aplikacioni. Të gjitha faqet e Nuvio janë te Më shumë."</string>
     <string name="phone_same_menu_on">"Kjo pajisje dhe TV-ja kanë të njëjtat faqe, renditje dhe faqe hapjeje."</string>
     <string name="phone_last_profile_sub">Kapërcen zgjedhjen e profilit dhe hap profilin e fundit të përdorur në këtë pajisje. Televizori ruan zgjedhjen e vet.</string>
     <string name="phone_same_menu_off">"Kjo pajisje ka faqet, renditjen dhe faqen e hapjes të vetat."</string>

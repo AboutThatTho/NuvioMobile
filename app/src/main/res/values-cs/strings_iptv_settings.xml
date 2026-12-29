@@ -753,6 +753,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po přepnutí kanálu nebo stisknutí OK</string>
     <string name="iptv_side_menu_menu_features">"Boční panel"</string>
     <string name="phone_same_menu">"Synchronizovat boční panel s televizí"</string>
+    <string name="phone_menu_bar">"Lišta nabídky"</string>
+    <string name="phone_sync_menu_bar">"Synchronizovat lištu nabídky s televizí"</string>
+    <string name="phone_app_bar">"Kontextová lišta nabídky"</string>
+    <string name="phone_app_bar_sub">"V nuTube a Hudbě lišta ukazuje stránky dané aplikace. Všechny stránky Nuvia jsou pod Více."</string>
     <string name="phone_same_menu_on">"Toto zařízení a televize sdílejí stejné stránky, pořadí i úvodní stránku."</string>
     <string name="phone_last_profile_sub">Přeskočí výběr profilu a otevře poslední profil použitý na tomto zařízení. Televize si ponechá vlastní volbu.</string>
     <string name="phone_same_menu_off">"Toto zařízení má vlastní stránky, pořadí a úvodní stránku."</string>

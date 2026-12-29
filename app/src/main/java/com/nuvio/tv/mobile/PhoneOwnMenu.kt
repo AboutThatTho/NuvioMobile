@@ -62,15 +62,28 @@ internal data class OwnMenu(
 }
 
 /**
- * Settings › Sidebar › "Sync Sidebar With TV", off (phones only): the profile in use has its own menu on this
- * phone. It lies over the synced settings and is never synced itself. The launcher's menu keeps arriving underneath,
- * untouched, so switching back on only drops this copy. No copy for a profile: it follows the launcher.
+ * Settings › Menu Bar › "Sync Menu Bar With TV", off (phones only, and off unless switched on): the profile in use
+ * has its own menu on this phone. It lies over the synced settings and is never synced itself. The launcher's menu
+ * keeps arriving underneath, untouched, so switching back on only drops this copy.
+ *
+ * A profile without a copy shows the launcher's menu: because it was asked to ([follow]), or because it is new here.
+ * A new one gets its copy, starting as what it shows, from its first change ([edit]) or once the synced menu has
+ * arrived ([PhoneMenuStart]).
  */
 internal object PhoneOwnMenu {
     private const val PREFS = "phone_own_menu"
+    private const val FOLLOWS = "follows_"
     private var prefs: SharedPreferences? = null
     private val menus = MutableStateFlow<Map<Int, OwnMenu>>(emptyMap())
     val state: StateFlow<Map<Int, OwnMenu>> = menus
+    private val followed = MutableStateFlow<Set<Int>>(emptySet())
+
+    /** The profiles whose menu was set to stay the launcher's. */
+    val following: StateFlow<Set<Int>> = followed
+
+    /** What a profile without a copy shows now, on a phone ([PhoneMenuStart]); never set on a TV. */
+    @Volatile
+    var shown: Pair<Int, OwnMenu>? = null
 
     fun init(context: Context) {
         val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -79,6 +92,7 @@ internal object PhoneOwnMenu {
             val id = key.toIntOrNull() ?: return@mapNotNull null
             OwnMenu.decode(value as? String)?.let { id to it }
         }.toMap()
+        followed.value = saved.all.keys.mapNotNull { if (it.startsWith(FOLLOWS)) it.removePrefix(FOLLOWS).toIntOrNull() else null }.toSet()
     }
 
     fun of(profile: Int): OwnMenu? = menus.value[profile]
@@ -87,30 +101,48 @@ internal object PhoneOwnMenu {
     @Synchronized
     fun start(profile: Int, menu: OwnMenu) {
         menus.value += profile to menu
-        prefs?.edit()?.putString(profile.toString(), menu.encode())?.apply()
+        followed.value -= profile
+        prefs?.edit()?.putString(profile.toString(), menu.encode())?.remove(FOLLOWS + profile)?.apply()
     }
 
-    /** Changes [profile]'s own menu; false when it follows the launcher (nothing changed here). */
+    /** Starts [profile]'s own menu as [menu], unless it has one or follows the launcher. */
+    @Synchronized
+    fun startNew(profile: Int, menu: OwnMenu) {
+        if (of(profile) == null && profile !in followed.value) start(profile, menu)
+    }
+
+    /** Changes [profile]'s own menu, starting it if it's new here; false when nothing is kept here (it follows the launcher, or no change). */
     @Synchronized
     fun edit(profile: Int, change: (OwnMenu) -> OwnMenu): Boolean {
-        val now = of(profile) ?: return false
+        val own = of(profile)
+        val now = own ?: shown?.takeIf { it.first == profile && profile !in followed.value }?.second ?: return false
         val next = change(now)
         if (next != now) start(profile, next)
-        return true
+        return own != null || next != now
     }
 
-    /** Back to the launcher's menu (or the profile is gone). */
+    /** Back to the launcher's menu, and stays with it. */
+    @Synchronized
+    fun follow(profile: Int) {
+        followed.value += profile
+        menus.value -= profile
+        prefs?.edit()?.putBoolean(FOLLOWS + profile, true)?.remove(profile.toString())?.apply()
+    }
+
+    /** The profile is gone: nothing of it is kept. */
     @Synchronized
     fun drop(profile: Int) {
         menus.value -= profile
-        prefs?.edit()?.remove(profile.toString())?.apply()
+        followed.value -= profile
+        prefs?.edit()?.remove(profile.toString())?.remove(FOLLOWS + profile)?.apply()
     }
 
     fun over(s: LiveTvSettings, profile: Int): LiveTvSettings = of(profile)?.over(s) ?: s
 
     /** Saves [next]'s menu as [profile]'s own, and gives back [next] with [shared]'s menu for the synced settings. */
     fun split(next: LiveTvSettings, shared: LiveTvSettings, profile: Int): LiveTvSettings =
-        if (edit(profile) { it.from(next) }) OwnMenu().from(shared).over(next) else next
+        if (OwnMenu().from(next) == OwnMenu().from(shared) && of(profile) == null) next // Not about the menu
+        else if (edit(profile) { it.from(next) }) OwnMenu().from(shared).over(next) else next
 
     /** [shared], or what [own] picks from the own menu of the profile in use. */
     fun <T> choose(shared: Flow<T>, profile: Flow<Int>, own: (OwnMenu) -> T): Flow<T> =

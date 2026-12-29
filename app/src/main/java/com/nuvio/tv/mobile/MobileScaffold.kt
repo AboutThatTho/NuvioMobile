@@ -127,7 +127,10 @@ fun MobileScaffold(
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val pages = pageItems(items)
-    val more = morePages(pages, ownOrder)
+    // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home and Search first.
+    val app = MobileAppBar.app?.takeIf { rememberAppBarOn() && it.route == currentRoute?.substringBefore('?') }
+    val more = if (app == null) morePages(pages, ownOrder) else
+        pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }.sortedBy { p -> mainRoutes.take(2).indexOf(p.route).let { if (it < 0) 2 else it } }
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
     if (showMore) {
         MobileMoreSheet(
@@ -137,6 +140,7 @@ fun MobileScaffold(
             selectedRoute = litRoute,
             onSelect = { showMore = false; onSelect(it) },
             onDismiss = { showMore = false },
+            title = if (app == null) null else androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.app_name),
         )
     }
     // The bar's own height, once drawn; before that, what it will be.
@@ -177,7 +181,8 @@ fun MobileScaffold(
                 val newTv = if (baseRoute == "home") rememberNewTv() else null
                 if (newTv != null) MobileTvFoundCard(newTv)
                 MobileOnTvBar(baseRoute, introduced = newTv != null)
-                MobileBottomBar(
+                if (app != null) MobileAppPagesBar(app, onMore = { showMore = true })
+                else MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
                     onSelect = onSelect, onMore = { showMore = true }
                 )
@@ -189,38 +194,49 @@ fun MobileScaffold(
 /** The bar at the bottom of a phone: [pages], then More, each with its name. */
 @Composable
 internal fun MobileBottomBar(pages: List<DrawerItem>, selectedRoute: String?, moreSelected: Boolean, onSelect: (DrawerItem) -> Unit, onMore: () -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        modifier
-            .fillMaxWidth()
-            .skinPanel(androidx.compose.ui.graphics.RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)
-            .navigationBarsPadding(),
-    ) {
+    MobileBarRow(modifier) {
         pages.forEach { item ->
             val selected = selectedRoute == item.route
             MobileBarButton(item.painter(), item.label, selected, Modifier.selectable(selected, role = Role.Tab) { onSelect(item) })
         }
-        MobileBarButton(rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_more), moreSelected, Modifier.clickable(role = Role.Button, onClick = onMore))
+        MobileMoreButton(moreSelected, onMore)
     }
 }
+
+/** The panel at the bottom of a phone that holds the bar's buttons. */
+@Composable
+internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable RowScope.() -> Unit) = Row(
+    modifier
+        .fillMaxWidth()
+        .skinPanel(androidx.compose.ui.graphics.RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)
+        .navigationBarsPadding(),
+    content = buttons,
+)
+
+/** The bar's last button, always on the far right. */
+@Composable
+internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit) = MobileBarButton(
+    rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_more), selected, Modifier.clickable(role = Role.Button, onClick = onMore)
+)
 
 /** The height of the bar's buttons. */
 private val BAR_HEIGHT = 56.dp
 
 /** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
 @Composable
-private fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
+internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
     val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
     Column(
         Modifier
             .weight(1f)
             .heightIn(min = BAR_HEIGHT)
             .then(press)
-            .padding(horizontal = 2.dp, vertical = 6.dp),
+            .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
-        Text(label, color = tint, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
+        Text(label, color = tint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
     }
 }
 
@@ -236,6 +252,8 @@ internal fun MobileMoreSheet(
     selectedRoute: String?,
     onSelect: (DrawerItem) -> Unit,
     onDismiss: () -> Unit,
+    /** Whose [pages] these are, over them, when another app's are in the bar. */
+    title: String? = null,
 ) {
     MobileSheet(onDismiss) { close ->
         if (settings != null) {
@@ -247,6 +265,10 @@ internal fun MobileMoreSheet(
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
         }
         MobileSleepingTvRow(close)
+        if (title != null) Text(
+            title, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs),
+            style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary
+        )
         pages.forEach { item ->
             val selected = item.route == selectedRoute
             MobileSheetRow(item.label, selected, onClick = { close { onSelect(item) } }) {

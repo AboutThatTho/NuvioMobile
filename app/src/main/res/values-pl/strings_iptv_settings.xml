@@ -753,6 +753,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po zmianie kanału lub naciśnięciu OK</string>
     <string name="iptv_side_menu_menu_features">"Pasek boczny"</string>
     <string name="phone_same_menu">"Synchronizuj pasek boczny z TV"</string>
+    <string name="phone_menu_bar">"Pasek menu"</string>
+    <string name="phone_sync_menu_bar">"Synchronizuj pasek menu z TV"</string>
+    <string name="phone_app_bar">"Kontekstowy pasek menu"</string>
+    <string name="phone_app_bar_sub">"W nuTube i Muzyce pasek pokazuje strony danej aplikacji. Wszystkie strony Nuvio są w Więcej."</string>
     <string name="phone_same_menu_on">"To urządzenie i telewizor mają te same strony, kolejność i stronę startową."</string>
     <string name="phone_last_profile_sub">Pomija wybór profilu i otwiera ostatni profil używany na tym urządzeniu. Telewizor zachowuje własne ustawienie.</string>
     <string name="phone_same_menu_off">"To urządzenie ma własne strony, kolejność i stronę startową."</string>

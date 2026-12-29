@@ -748,6 +748,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">След смяна на канал или натискане на OK</string>
     <string name="iptv_side_menu_menu_features">"Странична лента"</string>
     <string name="phone_same_menu">"Синхронизиране на лентата с телевизора"</string>
+    <string name="phone_menu_bar">"Лента с менюто"</string>
+    <string name="phone_sync_menu_bar">"Синхронизиране на менюто с телевизора"</string>
+    <string name="phone_app_bar">"Контекстна лента с менюто"</string>
+    <string name="phone_app_bar_sub">"В nuTube и Музика лентата показва страниците на самото приложение. Всички страници на Nuvio са в Още."</string>
     <string name="phone_same_menu_on">"Това устройство и телевизорът споделят едни и същи страници, подредба и начална страница."</string>
     <string name="phone_last_profile_sub">Пропуска избора на профил и отваря последния профил, използван на това устройство. Телевизорът запазва своя избор.</string>
     <string name="phone_same_menu_off">"Това устройство има собствени страници, подредба и начална страница."</string>
