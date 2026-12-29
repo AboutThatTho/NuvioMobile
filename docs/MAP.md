@@ -1770,6 +1770,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberedSpeedTest.kt`: RememberedSpeedTest
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
 - `SecondSubtitleAutoTest.kt`: SecondSubtitleAutoTest
+- `SecondSubtitlePlacementTest.kt`: SecondSubtitlePlacementTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
