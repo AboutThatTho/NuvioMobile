@@ -26,6 +26,11 @@ internal fun isSmallBox(ramBytes: Long): Boolean = ramBytes in 1..SMALL_BOX_MAX_
 object PerformanceMode {
     enum class Setting { AUTOMATIC, ON, OFF }
 
+    /** What the mode turns off that has a switch of its own, which the user can turn back on. */
+    enum class Effect(internal val key: String) {
+        EXPAND_POSTERS("expand_posters"), HOME_TRAILERS("home_trailers"), MENU_BLUR("menu_blur")
+    }
+
     private const val PREFS = "performance_mode"
     private const val KEY_SETTING = "setting"
     private const val KEY_STRUGGLED_VERSION = "struggled_version"
@@ -47,12 +52,17 @@ object PerformanceMode {
     /** Performance Mode is on, chosen or automatically. */
     val active: StateFlow<Boolean> = _active.asStateFlow()
 
+    private val _kept = MutableStateFlow(emptySet<Effect>())
+    /** Turned on by the user themselves on this device, so they work whatever the mode says. */
+    val kept: StateFlow<Set<Effect>> = _kept.asStateFlow()
+
     /** Called once as the app starts, before anything reads [active]. */
     fun init(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         preferences = prefs
         smallBox = isSmallBox(NuvioExoPlayerPerformanceHelper.getDevicePhysicalRamBytes(context))
         struggled = prefs.getInt(KEY_STRUGGLED_VERSION, 0) == BuildConfig.VERSION_CODE
+        _kept.value = Effect.entries.filter { prefs.getBoolean(it.key, false) }.toSet()
         _setting.value = Setting.entries.firstOrNull { it.name == prefs.getString(KEY_SETTING, null) } ?: Setting.AUTOMATIC
         refresh()
     }
@@ -60,7 +70,14 @@ object PerformanceMode {
     fun set(setting: Setting) {
         preferences?.edit()?.putString(KEY_SETTING, setting.name)?.apply()
         _setting.value = setting
+        Effect.entries.forEach { keep(it, false) } // The latest choice wins
         refresh()
+    }
+
+    /** The user's own press on [effect]'s switch, on or off. */
+    fun keep(effect: Effect, on: Boolean) {
+        preferences?.edit()?.putBoolean(effect.key, on)?.apply()
+        _kept.value = if (on) _kept.value + effect else _kept.value - effect
     }
 
     /** One frame drawn on Home. When too many keep coming late, Automatic turns the mode on. */
@@ -89,9 +106,11 @@ object PerformanceMode {
     private const val LIGHT_BACKDROP_WIDTH = 960
 }
 
-/** An effect's own switch, reading as off while Performance Mode is on. */
-fun Flow<Boolean>.unlessPerformanceMode(): Flow<Boolean> =
-    combine(this, PerformanceMode.active) { enabled, performance -> enabled && !performance }
+/** [effect]'s own switch as it acts: off while Performance Mode is on, unless the user turned it on on this device. */
+fun Flow<Boolean>.unlessPerformanceMode(effect: PerformanceMode.Effect): Flow<Boolean> =
+    combine(this, PerformanceMode.active, PerformanceMode.kept) { enabled, performance, kept ->
+        enabled && (!performance || effect in kept)
+    }
 
 /** Tells a box that can't keep up from a passing stutter: a quarter of the frames late, four windows in a row. */
 internal class SlowFrameWatch {

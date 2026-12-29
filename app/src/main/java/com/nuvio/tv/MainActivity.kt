@@ -60,6 +60,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.mobile.hiddenWhileTurning
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.AmbientModeHost
@@ -630,7 +631,7 @@ open class MainActivity : ComponentActivity() {
                     layoutPreferenceDataStore.hasChosenLayout,
                     layoutPreferenceDataStore.sidebarCollapsedByDefault,
                     layoutPreferenceDataStore.modernSidebarEnabled,
-                    layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(),
+                    layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR),
                     combine(
                         layoutPreferenceDataStore.discoverLocation,
                         layoutPreferenceDataStore.hideCalendar,

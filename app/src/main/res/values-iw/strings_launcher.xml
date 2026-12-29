@@ -438,6 +438,7 @@
     <string name="layout_hero_landing_centred_row_sub">"ממקם את השורה הראשונה באמצע המסך בזמן שהקרוסלה מוצגת, רק כשהשורה כולה נכנסת: שורה עם יותר כרטיסים מהמקום במסך נשארת בצד. היא חוזרת לצד כשיורדים אליה."</string>
     <string name="performance_mode">מצב ביצועים</string>
     <string name="performance_mode_desc">מקל על Nuvio במכשירים איטיים: בלי טשטוש, פוסטרים מתרחבים, טריילרים בבית או אמנות נעה, רקעים קטנים יותר, ועדכונים ממתינים בזמן הגלישה. ההגדרות שלכם חוזרות כשמכבים.</string>
+    <string name="layout_turned_off_by_performance_mode">כבוי בגלל מצב ביצועים. הפעילו כאן כדי להשתמש בכל זאת.</string>
     <string name="performance_mode_automatic">אוטומטי</string>
     <string name="performance_mode_automatic_desc">פועל במכשירים עם זיכרון של 2GB ומטה, או כשמסך הבית ממשיך להיתקע.</string>
     <string name="performance_mode_automatic_on">אוטומטי (פועל)</string>

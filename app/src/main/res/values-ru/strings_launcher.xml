@@ -438,6 +438,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Ставит первый ряд в середину экрана, пока видна карусель, только если он помещается целиком: ряд, где карточек больше, чем помещается, остаётся слева. Когда вы спускаетесь к нему, он возвращается влево."</string>
     <string name="performance_mode">Режим производительности</string>
     <string name="performance_mode_desc">Облегчает Nuvio на слабых приставках: без размытия, увеличивающихся постеров, трейлеров на главной и движущихся изображений, фоны меньше, обновления ждут, пока вы смотрите меню. При выключении ваши настройки вернутся.</string>
+    <string name="layout_turned_off_by_performance_mode">Отключено режимом производительности. Включите здесь, чтобы всё равно использовать.</string>
     <string name="performance_mode_automatic">Автоматически</string>
     <string name="performance_mode_automatic_desc">Включён на приставках с памятью до 2 ГБ или когда главная постоянно тормозит.</string>
     <string name="performance_mode_automatic_on">Авто (вкл.)</string>

@@ -58,6 +58,7 @@ object NuTubeBackground {
         val durationMs: Long,
         val playing: Boolean,
         val live: Boolean,
+        val speed: Float,
         /** When [positionMs] was read (elapsedRealtime). The player reports its position every half second or so. */
         val atMs: Long = android.os.SystemClock.elapsedRealtime()
     )
@@ -146,7 +147,7 @@ object NuTubeBackground {
         // now), so the sound neither repeats nor skips what was just heard.
         val since = (android.os.SystemClock.elapsedRealtime() - last.atMs).coerceIn(0L, 2_000L)
         val stoppedAt = last.copy(
-            positionMs = (last.positionMs + if (last.playing) since else 0L)
+            positionMs = (last.positionMs + if (last.playing) (since * last.speed).toLong() else 0L)
                 .let { if (last.durationMs > 0) it.coerceAtMost(last.durationMs) else it }
         )
         startAfterLeaving(context, stoppedAt, mode, if (pressed != null) PRESSED_SETTLE_MS else SETTLE_MS)
@@ -166,6 +167,9 @@ object NuTubeBackground {
     }
 
     private var current: Snapshot? = null
+
+    /** The speed the carried-on video was playing at: it goes on at that, not at Music's. */
+    val speed: Float get() = current?.speed ?: 1f
 
     /** Where [videoId]'s sound carries on from, for the window's picture while the sound itself is still loading. */
     internal fun startedAt(videoId: String): Long = current?.takeIf { it.videoId == videoId }?.positionMs ?: 0L
@@ -214,7 +218,7 @@ object NuTubeBackground {
     private suspend fun handOver(context: Context, song: Song, video: PlayerWindow.Session) {
         InAppMusic.playAlongside(true)
         try {
-            var lead = FIRST_LEAD_MS
+            var lead = nextLead(0L, speed)
             var jumped = android.os.SystemClock.elapsedRealtime()
             InAppMusic.playFrom(context, song, video.positionMs() + lead, start = false)
             kotlinx.coroutines.withTimeoutOrNull(HANDOVER_MS) {
@@ -224,7 +228,7 @@ object NuTubeBackground {
                         continue
                     }
                     if (jumped > 0L) {
-                        lead = nextLead(android.os.SystemClock.elapsedRealtime() - jumped)
+                        lead = nextLead(android.os.SystemClock.elapsedRealtime() - jumped, speed)
                         jumped = 0L
                     }
                     val at = video.positionMs()
@@ -397,13 +401,13 @@ fun NuTubeBackgroundPlayerHooks(
     androidx.compose.runtime.LaunchedEffect(videoId) {
         MusicVideoSession.onPlayerShows(videoId)
         val id = videoId ?: return@LaunchedEffect
-        kotlinx.coroutines.flow.combine(player.playbackTimeline, player.uiState) { t, ui -> t to ui.isPlaying }
-            .collect { (t, playing) ->
+        kotlinx.coroutines.flow.combine(player.playbackTimeline, player.uiState) { t, ui -> t to ui }
+            .collect { (t, ui) ->
                 val i = info()
                 val live = t.isLive || i?.isLive == true || arguments?.getString("youtubeLive") == "true"
                 // A live video often has no length.
                 if (t.duration <= 0 && !live) return@collect
-                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, playing)
+                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, ui.isPlaying)
                 snapshot[0] = NuTubeBackground.Snapshot(
                     videoId = id,
                     title = i?.title ?: arguments?.getString("title").orEmpty(),
@@ -411,8 +415,9 @@ fun NuTubeBackgroundPlayerHooks(
                     poster = arguments?.getString("poster"),
                     positionMs = t.currentPosition,
                     durationMs = t.duration,
-                    playing = playing,
-                    live = live
+                    playing = ui.isPlaying,
+                    live = live,
+                    speed = ui.playbackSpeed
                 )
             }
     }

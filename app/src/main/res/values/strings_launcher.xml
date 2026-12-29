@@ -604,6 +604,7 @@
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>
     <string name="performance_mode">Performance Mode</string>
     <string name="performance_mode_desc">Makes Nuvio lighter on slower boxes: no blur, expanding posters, trailers on Home or moving artwork, smaller backdrops, and updates wait while you browse. Your own settings come back when it is off.</string>
+    <string name="layout_turned_off_by_performance_mode">Turned off by Performance Mode. Turn it on here to use it anyway.</string>
     <string name="performance_mode_automatic">Automatic</string>
     <string name="performance_mode_automatic_desc">On for boxes with 2 GB of memory or less, or when Home keeps stuttering.</string>
     <string name="performance_mode_automatic_on">Automatic (On)</string>

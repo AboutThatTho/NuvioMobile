@@ -27,7 +27,7 @@ YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nu
 - **Chapters,** shown on the seek bar and skippable from the player.
 - **Loop** a video.
 - **Autoplay** with an **up-next card** in the corner showing the next video's thumbnail and title.
-- **Playback speed is remembered** between videos.
+- **Playback speed** from 0.25x to 2x, remembered between videos and kept in Picture-in-Picture and background audio. Shorts (More › Playback Speed), Music, and movies and shows each remember their own.
 - **Captions** through the player's usual subtitle menu.
 - **Live streams** play too, with **live chat** as an overlay.
 

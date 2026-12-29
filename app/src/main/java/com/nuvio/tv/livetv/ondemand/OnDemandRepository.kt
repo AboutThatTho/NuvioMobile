@@ -7,6 +7,7 @@ import com.nuvio.tv.core.util.withAppLocale
 import dagger.hilt.android.qualifiers.ApplicationContext
 import android.util.JsonReader
 import android.util.JsonToken
+import android.os.SystemClock
 import android.util.Log
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
@@ -29,6 +30,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.Request
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
@@ -179,6 +181,8 @@ class OnDemandRepository @Inject constructor(
     val status: StateFlow<OnDemandStatus> = _status.asStateFlow()
 
     private val infoCache = com.nuvio.tv.livetv.data.boundedCache<String, VodInfo>(300)
+    /** When the provider was last asked for each entry of [infoCache] (elapsed time). */
+    private val infoAsked = com.nuvio.tv.livetv.data.boundedCache<String, Long>(300)
     /** The last import problem, shown in settings (cleared by a clean import). */
     @Volatile private var lastProblem: String? = null
 
@@ -332,6 +336,9 @@ class OnDemandRepository @Inject constructor(
             }
             val series = runCatching { importKind(pl, VodKind.SERIES) }
                 .onFailure { if (pl.isStalker) Log.w(TAG, "Series for ${pl.name} failed: ${problemText(pl, it)}") else Log.w(TAG, "Series for ${pl.name} failed", it); lastProblem = text(R.string.iptv_status_import_series_failed, pl.name, problemTextResolved(pl, it)) }
+            // What was kept from before the import can be old: a show has new episodes. Kept when the provider didn't answer.
+            if (movies.isSuccess) forgetInfo(pl.id, VodKind.MOVIE)
+            if (series.isSuccess) forgetInfo(pl.id, VodKind.SERIES)
             val ok = movies.isSuccess && series.isSuccess && lastProblem == null
             lastProblem?.let { problemByPlaylist[pl.id] = it } ?: problemByPlaylist.remove(pl.id)
             // Success: next import in a day. Failure: try again in an hour, not on every start.
@@ -1014,8 +1021,33 @@ class OnDemandRepository @Inject constructor(
     /** Provider details for a movie or series (series include every episode). Cached. */
     suspend fun info(item: VodItem): VodInfo? = withContext(Dispatchers.IO) {
         val pl = playlist(item.playlistId) ?: return@withContext null
-        val cacheKey = if (pl.isStalker) "${item.uid}:${com.nuvio.tv.livetv.stalker.StalkerGateway.identity(pl)}" else item.uid
-        infoCache[cacheKey]?.let { return@withContext it }
+        infoCache[infoKey(item, pl)] ?: askInfo(item, pl)
+    }
+
+    /**
+     * [info] for playing S[season]E[episode]: when the list kept from before doesn't have it, the provider is asked
+     * once more (a daily show gets new episodes while the app is open), but not again for [INFO_ASK_AGAIN_MS].
+     */
+    suspend fun infoWith(item: VodItem, season: Int, episode: Int): VodInfo? = withContext(Dispatchers.IO) {
+        val kept = info(item) ?: return@withContext null
+        if (!VodTitleKeys.hasSeason(item, season) || VodTitleKeys.episodeOf(item, kept.episodes, season, episode) != null) return@withContext kept
+        val pl = playlist(item.playlistId) ?: return@withContext kept
+        val asked = infoAsked[infoKey(item, pl)]
+        if (asked != null && SystemClock.elapsedRealtime() - asked < INFO_ASK_AGAIN_MS) return@withContext kept
+        val fresh = runCatching { askInfo(item, pl) }.rethrowCancel().getOrNull()
+        if (fresh?.episodes.isNullOrEmpty()) kept.also { infoCache[infoKey(item, pl)] = it } else fresh
+    }
+
+    private fun infoKey(item: VodItem, pl: PlaylistSource): String =
+        if (pl.isStalker) "${item.uid}:${com.nuvio.tv.livetv.stalker.StalkerGateway.identity(pl)}" else item.uid
+
+    private fun forgetInfo(playlistId: String, kind: VodKind) =
+        synchronized(infoCache) { infoCache.keys.removeAll { it.startsWith("${kind.key}:$playlistId:") } }
+
+    /** Asks the provider for [info] and keeps the answer. */
+    private suspend fun askInfo(item: VodItem, pl: PlaylistSource): VodInfo? = withContext(Dispatchers.IO) {
+        val cacheKey = infoKey(item, pl)
+        infoAsked[cacheKey] = SystemClock.elapsedRealtime()
         if (pl.isStalker) return@withContext stalkerInfo(item, pl).also { ensureCurrentStalker(pl); infoCache[cacheKey] = it }
         if (item.id.startsWith(M3U_ID)) return@withContext m3uInfo(item, pl).also { infoCache[cacheKey] = it }
         val api = pl.xtreamApiUrl()
@@ -1023,28 +1055,25 @@ class OnDemandRepository @Inject constructor(
         val json = runCatching { JSONObject(getText("$api&action=$action", pl.userAgent, infoHttp)) }.getOrNull() ?: return@withContext null
         val info = json.optJSONObject("info") ?: JSONObject()
         val episodes = ArrayList<VodEpisode>()
-        json.optJSONObject("episodes")?.let { byseason ->
-            byseason.keys().forEach { seasonKey ->
-                val arr = byseason.optJSONArray(seasonKey) ?: return@forEach
-                for (i in 0 until arr.length()) {
-                    val e = arr.optJSONObject(i) ?: continue
-                    val id = e.optString("id").ifBlank { continue }
-                    val ext = e.optString("container_extension").ifBlank { "mp4" }
-                    val season = e.optString("season").toIntOrNull() ?: seasonKey.toIntOrNull() ?: 1
-                    val num = e.optString("episode_num").toIntOrNull() ?: (i + 1)
-                    val einfo = e.optJSONObject("info")
-                    episodes += VodEpisode(
-                        season = season,
-                        episode = num,
-                        id = id,
-                        ext = ext,
-                        title = e.optString("title").ifBlank { text(R.string.iptv_ondemand_episode_number, num) },
-                        plot = einfo?.optString("plot")?.takeIf { it.isNotBlank() },
-                        image = einfo?.optString("movie_image")?.takeIf { it.startsWith("http") },
-                        url = "${pl.xtreamBase()}/series/${enc(pl.xtreamUsername)}/${enc(pl.xtreamPassword)}/$id.$ext",
-                        tech = einfo?.let { parseTech(it) }
-                    )
-                }
+        seasonsIn(json).forEach { (named, arr) ->
+            for (i in 0 until arr.length()) {
+                val e = arr.optJSONObject(i) ?: continue
+                val id = e.optString("id").ifBlank { continue }
+                val ext = e.optString("container_extension").ifBlank { "mp4" }
+                val season = e.optString("season").toIntOrNull() ?: named ?: continue
+                val num = e.optString("episode_num").toIntOrNull() ?: (i + 1)
+                val einfo = e.optJSONObject("info")
+                episodes += VodEpisode(
+                    season = season,
+                    episode = num,
+                    id = id,
+                    ext = ext,
+                    title = e.optString("title").ifBlank { text(R.string.iptv_ondemand_episode_number, num) },
+                    plot = einfo?.optString("plot")?.takeIf { it.isNotBlank() },
+                    image = einfo?.optString("movie_image")?.takeIf { it.startsWith("http") },
+                    url = "${pl.xtreamBase()}/series/${enc(pl.xtreamUsername)}/${enc(pl.xtreamPassword)}/$id.$ext",
+                    tech = einfo?.let { parseTech(it) }
+                )
             }
         }
         val result = VodInfo(
@@ -1057,8 +1086,22 @@ class OnDemandRepository @Inject constructor(
             episodes = episodes.sortedWith(compareBy({ it.season }, { it.episode })),
             tech = parseTech(info)
         )
-        infoCache[item.uid] = result
+        infoCache[cacheKey] = result
         result
+    }
+
+    /**
+     * The provider's episodes by season, with the season to use for an episode that doesn't say its own. Most send
+     * {"1": […], "2": […]}; some send a plain list [[…], […]]. There a place in the list doesn't tell the season
+     * (it can start at 0 or 1, or skip some), so only a list of one season gets one: no episode beats a wrong one.
+     */
+    private fun seasonsIn(json: JSONObject): List<Pair<Int?, JSONArray>> {
+        json.optJSONObject("episodes")?.let { bySeason ->
+            return bySeason.keys().asSequence().mapNotNull { key -> bySeason.optJSONArray(key)?.let { (key.toIntOrNull() ?: 1) to it } }.toList()
+        }
+        val list = json.optJSONArray("episodes") ?: return emptyList()
+        val seasons = (0 until list.length()).mapNotNull { list.optJSONArray(it) }.filter { it.length() > 0 }
+        return seasons.map { (if (seasons.size == 1) 1 else null) to it }
     }
 
     // ------------------------------------------------------------------ poster cache
@@ -1187,7 +1230,7 @@ class OnDemandRepository @Inject constructor(
             )
         }
         if (season == null || episode == null) return null
-        val episodes = runCatching { info(item)?.episodes }.rethrowCancel().getOrNull() ?: run {
+        val episodes = runCatching { infoWith(item, season, episode)?.episodes }.rethrowCancel().getOrNull() ?: run {
             Log.w(TAG, "OnDemand left out for \"${item.name}\": its episode list failed")
             return null
         }
@@ -1290,5 +1333,7 @@ class OnDemandRepository @Inject constructor(
 
 /** How long On Demand waits after the app starts before its heavier checks. */
 private const val START_DELAY_MS = 20_000L
+/** How long an episode the provider didn't have isn't asked for again. */
+private const val INFO_ASK_AGAIN_MS = 5 * 60_000L
 /** How long a movie's link waits for its file info (4K, HDR, audio) before showing without it. */
 private const val MOVIE_INFO_WAIT_MS = 4_000L

@@ -132,6 +132,12 @@ class OnDemandSourceMatchTest {
         assertEquals(emptySet<String>(), movies("Hadoota", 2026, videoId = "tt43638234"))
     }
 
+    @Test fun `a daily show is found under a tag and country, with no TMDB id and no year`() {
+        save(show("EN - Morning Teacup Daily (US)"), show("Evening Teacup Daily"))
+        for (tmdbId in listOf(null, "555")) assertEquals("$tmdbId", setOf("EN - Morning Teacup Daily (US)"), episodes("Morning Teacup Daily", tmdbId = tmdbId))
+        assertEquals(setOf("Evening Teacup Daily"), episodes("Evening Teacup Daily", year = null, tmdbId = "556"))
+    }
+
     @Test fun `accents and ampersands are found from the index`() {
         save(movie("1", "Amélie"), movie("2", "Fast & Furious"))
         assertEquals(setOf("Amélie"), movies("Amelie"))

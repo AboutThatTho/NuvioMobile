@@ -31,7 +31,8 @@ class TrackPreferenceDataStore @Inject constructor(
         // one episode is not blindly reapplied to the next episode where it is
         // almost certainly wrong.
         private const val SUB_DELAY_MS = "sub_delay_ms"
-        private const val PLAYBACK_SPEED = "playback_speed"
+        private const val SECOND_SUB_OFF = "second_sub_off"
+        private val LAST_PLAYBACK_SPEED = floatPreferencesKey("last_playback_speed")
         // Manual zoom is per title/show (like the track choices), so the next episode opens the same.
         private const val ZOOM_SCALE_X = "zoom_scale_x"
         private const val ZOOM_SCALE_Y = "zoom_scale_y"
@@ -115,6 +116,17 @@ class TrackPreferenceDataStore @Inject constructor(
         return store().data.first()[intKey(SUB_DELAY_MS, videoId)]
     }
 
+    /** Whether the viewer turned the second subtitle off for this title/show; kept apart from [save], which rewrites its fields. */
+    suspend fun saveSecondSubtitleOff(contentId: String, off: Boolean) {
+        store().edit { prefs ->
+            val k = key(SECOND_SUB_OFF, contentId)
+            if (off) prefs[k] = "true" else prefs.remove(k)
+        }
+    }
+
+    suspend fun loadSecondSubtitleOff(contentId: String): Boolean =
+        store().data.first()[key(SECOND_SUB_OFF, contentId)] != null
+
     /** Saves the manual zoom for a title/show; an unzoomed picture is stored as nothing. */
     suspend fun saveVideoZoom(contentId: String, zoom: com.nuvio.tv.ui.screens.player.VideoZoom) {
         val z = com.nuvio.tv.ui.screens.player.VideoZoomPolicy.normalize(zoom)
@@ -142,16 +154,13 @@ class TrackPreferenceDataStore @Inject constructor(
         )
     }
 
-    suspend fun savePlaybackSpeed(contentId: String, speed: Float?) {
-        store().edit { prefs ->
-            val k = floatKey(PLAYBACK_SPEED, contentId)
-            if (speed != null && speed != 1f) prefs[k] = speed else prefs.remove(k)
-        }
+    /** The speed last picked for a movie, show or recording: one for all of them. */
+    suspend fun savePlaybackSpeed(speed: Float) {
+        store().edit { it[LAST_PLAYBACK_SPEED] = speed }
     }
 
-    suspend fun loadPlaybackSpeed(contentId: String): Float? {
-        return (store().data.first().asMap()[floatKey(PLAYBACK_SPEED, contentId)] as? Number)?.toFloat()
-    }
+    suspend fun loadPlaybackSpeed(): Float =
+        (store().data.first().asMap()[LAST_PLAYBACK_SPEED] as? Number)?.toFloat()?.coerceIn(0.25f, 2f) ?: 1f
 }
 
 data class PersistedTrackPreference(

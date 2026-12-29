@@ -435,6 +435,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Place la première rangée au milieu de l'écran tant que le carrousel est affiché, seulement si elle tient en entier : une rangée qui a plus de cartes que la place disponible reste à gauche. Elle revient à gauche quand vous descendez dessus."</string>
     <string name="performance_mode">Mode performance</string>
     <string name="performance_mode_desc">Allège Nuvio sur les boîtiers lents : sans flou, affiches qui s\'agrandissent, bandes-annonces à l\'accueil ni visuels animés, arrière-plans plus petits, et mises à jour différées pendant la navigation. Vos réglages reviennent quand il est désactivé.</string>
+    <string name="layout_turned_off_by_performance_mode">Désactivé par le Mode performance. Activez-le ici pour l’utiliser quand même.</string>
     <string name="performance_mode_automatic">Automatique</string>
     <string name="performance_mode_automatic_desc">Activé sur les boîtiers avec 2 Go de mémoire ou moins, ou quand l\'accueil saccade sans cesse.</string>
     <string name="performance_mode_automatic_on">Automatique (activé)</string>

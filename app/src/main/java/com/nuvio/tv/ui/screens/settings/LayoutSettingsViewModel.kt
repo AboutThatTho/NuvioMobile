@@ -7,6 +7,8 @@ import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
+import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.server.StreamBadgeConfigServer
@@ -33,10 +35,12 @@ import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -49,6 +53,8 @@ data class LayoutSettingsUiState(
     val heroCatalogKeys: List<String> = emptyList(),
     val sidebarCollapsedByDefault: Boolean = false,
     val modernSidebarEnabled: Boolean = false,
+    /** Switched on, but turned off by Performance Mode: their own fields read as they act, off. */
+    val heldBack: Set<PerformanceMode.Effect> = emptySet(),
     val modernSidebarBlurEnabled: Boolean = false,
     val modernLandscapePostersEnabled: Boolean = false,
     val modernHeroFullScreenBackdropEnabled: Boolean = false,
@@ -214,6 +220,15 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
+    /** Follows [chosen] as it acts, and notes in heldBack when Performance Mode is what turns it off. */
+    private suspend fun collectEffect(
+        chosen: Flow<Boolean>,
+        effect: PerformanceMode.Effect,
+        shown: LayoutSettingsUiState.(Boolean) -> LayoutSettingsUiState
+    ) = combine(chosen, chosen.unlessPerformanceMode(effect), ::Pair).distinctUntilChanged().collectLatest { (enabled, acts) ->
+        updateUiStateIfChanged { it.shown(acts).copy(heldBack = if (enabled && !acts) it.heldBack + effect else it.heldBack - effect) }
+    }
+
     init {
         viewModelScope.launch {
             streamBadgeSettingsDataStore.settings.collectLatest { settings ->
@@ -246,8 +261,8 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.modernSidebarBlurEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(modernSidebarBlurEnabled = enabled) }
+            collectEffect(layoutPreferenceDataStore.modernSidebarBlurEnabled, PerformanceMode.Effect.MENU_BLUR) {
+                copy(modernSidebarBlurEnabled = it)
             }
         }
         viewModelScope.launch {
@@ -311,8 +326,8 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropExpandEnabled = enabled) }
+            collectEffect(layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled, PerformanceMode.Effect.EXPAND_POSTERS) {
+                copy(focusedPosterBackdropExpandEnabled = it)
             }
         }
         viewModelScope.launch {
@@ -321,8 +336,8 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropTrailerEnabled = enabled) }
+            collectEffect(layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled, PerformanceMode.Effect.HOME_TRAILERS) {
+                copy(focusedPosterBackdropTrailerEnabled = it)
             }
         }
         viewModelScope.launch {
@@ -687,6 +702,7 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private fun setModernSidebarBlurEnabled(enabled: Boolean) {
         if (_uiState.value.modernSidebarBlurEnabled == enabled) return
+        PerformanceMode.keep(PerformanceMode.Effect.MENU_BLUR, enabled)
         viewModelScope.launch {
             layoutPreferenceDataStore.setModernSidebarBlurEnabled(enabled)
         }
@@ -764,6 +780,7 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private fun setFocusedPosterBackdropExpandEnabled(enabled: Boolean) {
         if (_uiState.value.focusedPosterBackdropExpandEnabled == enabled) return
+        PerformanceMode.keep(PerformanceMode.Effect.EXPAND_POSTERS, enabled)
         viewModelScope.launch {
             layoutPreferenceDataStore.setFocusedPosterBackdropExpandEnabled(enabled)
         }
@@ -778,6 +795,7 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private fun setFocusedPosterBackdropTrailerEnabled(enabled: Boolean) {
         if (_uiState.value.focusedPosterBackdropTrailerEnabled == enabled) return
+        PerformanceMode.keep(PerformanceMode.Effect.HOME_TRAILERS, enabled)
         viewModelScope.launch {
             layoutPreferenceDataStore.setFocusedPosterBackdropTrailerEnabled(enabled)
         }

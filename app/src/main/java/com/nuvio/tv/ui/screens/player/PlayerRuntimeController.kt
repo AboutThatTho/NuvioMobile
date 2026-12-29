@@ -415,6 +415,7 @@ class PlayerRuntimeController(
         liveEdgeMs: Long = _playbackTimeline.value.liveEdgeMs
     ) {
         val liveCanGoBack = isLive && isYouTubeLive && duration >= LivePlaybackUiPolicy.GO_BACK_MIN_MS
+        if (isLive && !_uiState.value.isLive) normalSpeedForLive()
         if (_uiState.value.isLive != isLive || _uiState.value.liveCanGoBack != liveCanGoBack) {
             _uiState.update { it.copy(isLive = isLive, liveCanGoBack = liveCanGoBack) }
         }
@@ -548,6 +549,7 @@ class PlayerRuntimeController(
     internal var secondMeasuredPx: Int = 0
     internal var lastSecondLayout: Long = Long.MIN_VALUE
     internal var secondAutoTriedFor: Int? = null // SecondSubtitleAuto.kt
+    internal var secondSubtitleOff: Boolean? = null // the viewer's choice since the player opened
     init { watchSecondSubtitleAuto() }
     /** Cancels previous TEXT-track bounce jobs when subtitle delay is adjusted repeatedly. */
     internal var subtitleTimingRefreshJob: Job? = null

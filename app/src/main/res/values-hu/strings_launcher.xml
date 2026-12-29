@@ -432,6 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Az első sort a képernyő közepére teszi, amíg a körhinta látszik, de csak ha az egész sor elfér: ha több kártya van benne, mint amennyi elfér, balra marad. Visszacsúszik balra, amikor lelépsz rá."</string>
     <string name="performance_mode">Teljesítmény mód</string>
     <string name="performance_mode_desc">Könnyebbé teszi a Nuviót a lassabb eszközökön: nincs elmosás, táguló plakát, előzetes a kezdőlapon vagy mozgó kép, kisebbek a hátterek, a frissítések pedig megvárják, amíg böngészel. Kikapcsolva visszaállnak a saját beállításaid.</string>
+    <string name="layout_turned_off_by_performance_mode">A Teljesítmény mód kikapcsolta. Kapcsold be itt, ha mégis használni szeretnéd.</string>
     <string name="performance_mode_automatic">Automatikus</string>
     <string name="performance_mode_automatic_desc">Bekapcsol 2 GB vagy kevesebb memóriájú eszközökön, vagy ha a kezdőlap folyton akadozik.</string>
     <string name="performance_mode_automatic_on">Automatikus (be)</string>

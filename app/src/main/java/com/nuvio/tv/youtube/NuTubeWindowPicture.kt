@@ -49,8 +49,8 @@ private const val APART_MS = 1_000L
 internal const val FIRST_LEAD_MS = 1_000L
 internal const val MOST_LEAD_MS = 4_000L
 
-/** The last jump was ready after [took] ms: the next one goes that far ahead, and a little more. */
-internal fun nextLead(took: Long): Long = (took + 500L).coerceIn(FIRST_LEAD_MS, MOST_LEAD_MS)
+/** The last jump was ready after [took] ms: the next one goes as far ahead as the sound gets in that time, and a little more. */
+internal fun nextLead(took: Long, speed: Float): Long = ((took + 500L).coerceIn(FIRST_LEAD_MS, MOST_LEAD_MS) * speed).toLong()
 
 /**
  * The picture stands ready at [picture], the sound is at [sound]. It waits there for the sound to arrive and then goes.
@@ -84,6 +84,7 @@ internal fun NuTubeWindowPicture(videoId: String) {
     val player = remember(videoId) {
         ExoPlayer.Builder(context.applicationContext).build().apply {
             volume = 0f
+            setPlaybackSpeed(NuTubeBackground.speed)
             // Picture only, at a small size: the sound comes from the background player.
             trackSelectionParameters = trackSelectionParameters.buildUpon()
                 .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
@@ -112,7 +113,7 @@ internal fun NuTubeWindowPicture(videoId: String) {
                 MediaItem.Builder().setUri(playable.url).setMimeType(MimeTypes.APPLICATION_MPD).build()
             )
         )
-        var lead = FIRST_LEAD_MS
+        var lead = nextLead(0L, NuTubeBackground.speed)
         // The sound isn't there yet when the window opens: it starts where the video stopped.
         val from = InAppMusic.currentPositionMs().takeIf { it > 0L } ?: NuTubeBackground.startedAt(videoId)
         var jumped = SystemClock.elapsedRealtime()
@@ -130,7 +131,7 @@ internal fun NuTubeWindowPicture(videoId: String) {
                 continue
             }
             if (jumped > 0L) {
-                lead = nextLead(SystemClock.elapsedRealtime() - jumped)
+                lead = nextLead(SystemClock.elapsedRealtime() - jumped, NuTubeBackground.speed)
                 jumped = 0L
             }
             if (beside) {

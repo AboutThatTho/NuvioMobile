@@ -60,6 +60,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.poster.CustomPosterScreen
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -222,7 +223,9 @@ internal fun LayoutFocusedPosterSection(
     if (!isModernLandscape) {
         SettingsToggleRow(
             title = stringResource(R.string.layout_expand_poster),
-            subtitle = stringResource(R.string.layout_expand_poster_sub),
+            subtitle = stringResource(
+                if (PerformanceMode.Effect.EXPAND_POSTERS in uiState.heldBack) R.string.layout_turned_off_by_performance_mode else R.string.layout_expand_poster_sub
+            ),
             checked = uiState.focusedPosterBackdropExpandEnabled,
             onToggle = {
                 onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropExpandEnabled(!uiState.focusedPosterBackdropExpandEnabled))
@@ -251,6 +254,7 @@ internal fun LayoutFocusedPosterSection(
             ),
             subtitle = stringResource(
                 when {
+                    PerformanceMode.Effect.HOME_TRAILERS in uiState.heldBack -> R.string.layout_turned_off_by_performance_mode
                     AppFeaturePolicy.youTubeTrailerPlaybackEnabled ->
                         if (isModern) R.string.layout_autoplay_trailer_sub else R.string.layout_autoplay_trailer_expanded_sub
                     isModern -> R.string.layout_autoplay_trailer_sub_direct_only
