@@ -65,7 +65,7 @@ class WatchedSeriesStateHolder internal constructor(
         private const val FEATURE = "watched_series_cache"
         private val KEY = stringSetPreferencesKey("fully_watched_ids")
         private val REVALIDATE_KEY = stringPreferencesKey("revalidate_after")
-        private val FINGERPRINTS_KEY = stringPreferencesKey("validated_watched_fingerprints")
+        private val FINGERPRINTS_KEY = stringPreferencesKey("validated_watched_fingerprints") // sync-check: ok: local cache of watched-episode fingerprints for badge revalidation, derived from tracker state
         private val VALIDATION_RESET_KEY = intPreferencesKey("validation_reset_version")
         private const val VALIDATION_RESET_VERSION = 1
         private const val DEFAULT_TTL_MS = 7L * 24 * 60 * 60 * 1000 // 7 days

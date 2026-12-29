@@ -329,16 +329,9 @@ class HomeViewModel @Inject constructor(
     @Volatile internal var mdbBatchHasFired: Boolean = false
     internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = boundedCache(MAX_CW_CACHE_SIZE)
     internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = boundedCache(MAX_CW_CACHE_SIZE)
-    /** Ultra-light cache for badge evaluation: contentId → set of aired (season, episode) pairs. */
     internal val cwBadgeEpisodeCache: MutableMap<String, Set<Pair<Int, Int>>?> = boundedCache(MAX_BADGE_CACHE_SIZE)
-    /** Short-lived cooldown timestamps for transient badge meta fetch failures (not permanent nulls). */
     internal val cwBadgeNegativeCacheTimestamps: MutableMap<String, Long> = boundedCache(MAX_BADGE_CACHE_SIZE)
-    /** Per-series earliest upcoming season release date (epochMs) for smart TTL scheduling. */
     internal val cwBadgeNextSeasonMs: MutableMap<String, Long> = boundedCache(MAX_BADGE_CACHE_SIZE)
-    /**
-     * Watched-episode fingerprints from the last badge evaluation cycle that ran to completion
-     * without transient fetch failures. Updated ONLY after resolution and publication finish.
-     */
     @Volatile
     internal var cwLastCompletedBadgeSignature: Map<String, String> = emptyMap()
     /** Cached show ID siblings from the last badge evaluation cycle (for anime ID expansion). */
@@ -631,26 +624,7 @@ class HomeViewModel @Inject constructor(
                 }
             }
         }
-
-        // Retry series badge lookups that failed transiently while waking up offline.
-        sourceNetworkRecovery?.let { recovery ->
-            viewModelScope.launch {
-                var lastGeneration = recovery.generation.value
-                recovery.generation.collect { generation ->
-                    if (generation == lastGeneration) return@collect
-                    lastGeneration = generation
-                    val hadFailedBadges = synchronized(cwBadgeNegativeCacheTimestamps) {
-                        val nonEmpty = cwBadgeNegativeCacheTimestamps.isNotEmpty()
-                        cwBadgeNegativeCacheTimestamps.clear()
-                        nonEmpty
-                    }
-                    if (hadFailedBadges) {
-                        cwLastCompletedBadgeSignature = emptyMap()
-                        cwPipelineRefreshTrigger.value++
-                    }
-                }
-            }
-        }
+        observeBadgeNetworkRecovery()
     }
 
     private fun clearAllCwInMemoryCaches() {

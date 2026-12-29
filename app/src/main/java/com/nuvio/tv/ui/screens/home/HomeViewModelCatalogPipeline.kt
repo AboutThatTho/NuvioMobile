@@ -1325,47 +1325,6 @@ private fun extractPosterStatusItemKeys(
     return allMovieItemsByKey to allSeriesItemsByKey
 }
 
-private fun HomeViewModel.isMoviePosterWatched(
-    contentId: String,
-    watchedIds: Set<String>
-): Boolean {
-    if (contentId in watchedIds) return true
-    val trimmed = contentId.trim()
-    if (trimmed.isEmpty()) return false
-    if (trimmed in watchedIds) return true
-    val canonical = com.nuvio.tv.data.trakt.traktCanonicalContentId(trimmed)
-    if (canonical in watchedIds) return true
-    if (canonical.startsWith("tt")) {
-        tmdbService.cachedTmdbId(canonical)?.takeIf { it > 0 }?.let { tmdbId ->
-            if ("tmdb:$tmdbId" in watchedIds) return true
-        }
-    }
-    return false
-}
-
-private fun HomeViewModel.isSeriesPosterWatched(
-    contentId: String,
-    fullyWatched: Set<String>,
-    siblings: Map<String, Set<String>>
-): Boolean {
-    if (contentId in fullyWatched) return true
-    val trimmed = contentId.trim()
-    if (trimmed.isEmpty()) return false
-    if (trimmed in fullyWatched) return true
-    val canonical = com.nuvio.tv.data.trakt.traktCanonicalContentId(trimmed)
-    if (canonical in fullyWatched) return true
-    if (canonical.startsWith("tt")) {
-        tmdbService.cachedTmdbId(canonical)?.takeIf { it > 0 }?.let { tmdbId ->
-            if ("tmdb:$tmdbId" in fullyWatched) return true
-        }
-    }
-    val siblingSet = siblings[trimmed] ?: siblings[canonical]
-    if (siblingSet != null && com.nuvio.tv.data.trakt.AMBIGUOUS_SIBLING !in siblingSet) {
-        if (siblingSet.any { it in fullyWatched }) return true
-    }
-    return false
-}
-
 internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(
     rows: List<CatalogRow>,
     precomputedKeys: Pair<Map<String, String>, Map<String, String>>? = null
