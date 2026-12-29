@@ -16,6 +16,7 @@ import io.mockk.runs
 import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.TestScope
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -47,6 +48,7 @@ class SecondSubtitlePlacementTest {
         var measured = 0
         var layout = Long.MIN_VALUE
         return mockk(relaxed = true) {
+            every { scope } returns TestScope() // never advanced, so background work only queues
             every { _uiState } returns ui
             every { subtitleCueTracker } returns tracker
             every { exoSubtitleViewRef } returns WeakReference(main)
