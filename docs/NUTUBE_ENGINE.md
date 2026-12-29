@@ -56,6 +56,9 @@ what it has and the server sends the next piece. `sabr-source/` plays them (Smar
 - Until that is done (`ServiceManager.isWarmedUp`) a lookup asks for plain streams, so the first video doesn't wait: `resolveBlocking`,
   which then has the TV client made ready 10 seconds later, for the next one. With Prefer 5.1 or Dolby sound TV is asked first all the same.
   The scripts of the TV client and of the others are loaded under one lock, so don't warm up while a video is being looked up.
+- Lookups go one at a time through `LOOKUPS` (`NuTubeLookupLine.kt`). The one the viewer waits for (`wanted`) is next; one made ahead (a
+  highlighted card, the next video) steps aside for it and starts over after it. A lookup nobody waits for any more ends its request
+  (`ServiceManager.stopLookup`): the engine's threads don't stop when their caller does, and it kept the engine's lock.
 - The lookup's log line (`YouTubeVM`) names the client and the HDR formats it gave (`hdr=`).
 
 ## Moving the pin

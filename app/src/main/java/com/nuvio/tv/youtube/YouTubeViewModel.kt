@@ -319,13 +319,13 @@ class YouTubeViewModel @Inject constructor(
         }
 
         override fun prepare(videoId: String) {
-            lookupById(videoId, "", null, plain = true)
+            lookupById(videoId, "", null, plain = true, wanted = true)
         }
 
         override suspend fun refresh(videoId: String): YtPlayable? {
             val old = resolved.remove(videoId)
-            inflight.remove(videoId)?.cancel()
-            inflight.remove(lookupKey(videoId, plain = true))?.cancel()
+            inflight.remove(videoId)?.result?.cancel()
+            inflight.remove(lookupKey(videoId, plain = true))?.result?.cancel()
             runCatching { service.invalidateFormatCache() }
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
@@ -334,7 +334,7 @@ class YouTubeViewModel @Inject constructor(
             }?.also { resolved[videoId] = it }
         }
 
-        override suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable> = lookupById(videoId, "", null, plain).await()
+        override suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable> = lookupById(videoId, "", null, plain, wanted = true).await()
 
         override suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> = this@YouTubeViewModel.downloadChoices(videoId)
     }
@@ -418,7 +418,7 @@ class YouTubeViewModel @Inject constructor(
     @Volatile internal var tvWarmUp: Job? = null
     internal var prefetchLookup: Deferred<Result<YtPlayable>>? = null
     internal var prefetchLookupId: String? = null
-    internal val inflight = java.util.concurrent.ConcurrentHashMap<String, Deferred<Result<YtPlayable>>>()
+    internal val inflight = java.util.concurrent.ConcurrentHashMap<String, StreamLookup>()
 
     /** RxJava wraps the checked TimeoutException, so walk the cause chain. */
     internal fun Throwable.isLookupTimeout(): Boolean {

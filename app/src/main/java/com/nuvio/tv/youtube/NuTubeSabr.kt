@@ -88,7 +88,7 @@ object NuTubeSabr {
     private fun newSession(videoId: String, stream: Stream, token: String?) = runCatching {
         Log.i(TAG, "new session for $videoId")
         val engine = stream.engine()
-        synchronized(LOOKUP_LOCK) {
+        LOOKUPS.take(LookupTurn(wanted = true)) {
             engine.beginLookup(false, false)
             engine.reloadPlayerResponse(videoId, token)
             SabrManifestParser.parseSession(engine.mediaItemService.getFormatInfoObserve(videoId).blockingFirst())

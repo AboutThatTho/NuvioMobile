@@ -11,6 +11,7 @@ import com.liskovsoft.youtubeapi.innertube.InnertubeService
 import com.liskovsoft.youtubeapi.service.YouTubeSignInService
 import com.liskovsoft.youtubeapi.service.data.YouTubeMediaItemFormatInfo
 import com.liskovsoft.youtubeapi.videoinfo.V2.VideoInfoService
+import java.util.concurrent.CopyOnWriteArrayList
 
 internal object FormatInfoWrapper {
     private enum class ProviderType { INNERTUBE, LEGACY }
@@ -56,10 +57,20 @@ internal object FormatInfoWrapper {
     private var mIsUnplayable: Boolean = false
     private var mIsPlainStreams: Boolean = false
 
+    // Nuvio fork: the lookups being made or waiting for the lock, and the one that has it (see stopLookup)
+    private class Lookup(val videoId: String) {
+        @Volatile var isStopped = false
+    }
+    private val mLookups = CopyOnWriteArrayList<Lookup>()
+    @Volatile private var mCurrentLookup: Lookup? = null
+
     @JvmStatic
     fun getFormatInfo(videoId: String?, clickTrackingParams: String?): MediaItemFormatInfo? {
         if (videoId == null)
             return null
+
+        val lookup = Lookup(videoId)
+        mLookups.add(lookup)
 
         try {
             synchronized(lock) {
@@ -71,19 +82,50 @@ internal object FormatInfoWrapper {
                     return cachedFormatInfo
                 }
 
-                checkSigned()
+                mCurrentLookup = lookup
 
-                val formatInfo = firstPlayable(videoId, clickTrackingParams)
+                try {
+                    checkSigned()
 
-                mIsUnplayable = formatInfo?.isUnplayable ?: true
+                    val formatInfo = firstPlayable(videoId, clickTrackingParams)
 
-                setCachedFormatInfo(formatInfo, clickTrackingParams)
+                    mIsUnplayable = formatInfo?.isUnplayable ?: true
 
-                return formatInfo
+                    setCachedFormatInfo(formatInfo, clickTrackingParams)
+
+                    return formatInfo
+                } finally {
+                    mCurrentLookup = null
+                }
             }
         } finally {
+            mLookups.remove(lookup)
             ReloadPlaybackGate.reset(videoId)
         }
+    }
+
+    /**
+     * Nuvio fork: a caller that stopped waiting for [videoId] left its lookup running, and the next one waited for the lock till it had
+     * asked every client. Only its request is ended, not its thread: the token or the player scripts it may be making are kept for the
+     * next one, and scripts cut off half-way would count as broken.
+     */
+    @JvmStatic
+    fun stopLookup(videoId: String) {
+        val stopped = mLookups.filter { it.videoId == videoId }
+        stopped.forEach { it.isStopped = true }
+
+        if (mCurrentLookup in stopped) {
+            getVideoInfoService().cancelRequest()
+        }
+    }
+
+    /**
+     * Nuvio fork: before each request (see stopLookup)
+     */
+    @JvmStatic
+    fun throwIfStopped(videoId: String?) {
+        val lookup = mCurrentLookup ?: return
+        check(!lookup.isStopped || lookup.videoId != videoId) { "The lookup of $videoId was stopped" }
     }
 
     @JvmStatic
@@ -172,6 +214,8 @@ internal object FormatInfoWrapper {
         var nextClient = beginClient
 
         do {
+            throwIfStopped(videoId)
+
             // NOTE: History fix. CPN should be unique per each /player fetch
             AppService.instance().resetClientPlaybackNonce()
 

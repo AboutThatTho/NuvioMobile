@@ -62,7 +62,7 @@ fun YouTubeViewModel.playById(
     } else if (startFromBeginning && durationMs > 0) {
         com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, 0L, durationMs)
     }
-    val lookup = lookupById(videoId, title, thumbnail)
+    val lookup = lookupById(videoId, title, thumbnail, wanted = true)
     NuTubeStart.hand(videoId, lookup)
     viewModelScope.launch { if (lookup.await().isSuccess) lastPlayedVideoId = videoId }
     try {
@@ -102,7 +102,7 @@ fun YouTubeViewModel.cancelPreview(item: YtItem) {
     val id = item.videoId ?: return
     if (item.kind != YtKind.VIDEO) return
     if (_resolving.value == id || prefetchLookupId == id || resolved[item.lookupKey(id)]?.isFresh == true) return
-    inflight.remove(item.lookupKey(id))?.cancel()
+    inflight.remove(item.lookupKey(id))?.result?.cancel()
 }
 /**
  * Picks what plays after [currentVideoId] ahead of time, and starts looking up its stream, so the
@@ -164,7 +164,7 @@ fun YouTubeViewModel.playNext(currentVideoId: String, onReady: (YtPlayable) -> U
             onNone()
             return@launch
         }
-        lookup(next).await().fold(
+        lookup(next, wanted = true).await().fold(
             onSuccess = {
                 rememberPlayed(next)
                 onReady(asOpened(next, it))
@@ -195,7 +195,7 @@ fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) 
         return Job().apply { complete() }
     }
     return viewModelScope.launch {
-        lookup(target).await().fold(
+        lookup(target, wanted = true).await().fold(
             onSuccess = {
                 rememberPlayed(target)
                 onReady(asOpened(target, it))
@@ -257,7 +257,7 @@ fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) ->
     prefetchJob?.cancel()
     // Marked as being opened, so moving focus or a new card's lookahead doesn't cancel it.
     _resolving.value = id
-    val lookup = lookup(item)
+    val lookup = lookup(item, wanted = true)
     NuTubeStart.hand(id, lookup)
     viewModelScope.launch {
         try {
@@ -306,7 +306,7 @@ fun YouTubeViewModel.openShort(item: YtItem, from: List<YtItem>) {
     _resolving.value = id
     viewModelScope.launch {
         try {
-            val result = lookup(item).await()
+            val result = lookup(item, wanted = true).await()
             if (_resolving.value != id) return@launch // another card was picked meanwhile
             result.fold(
                 onSuccess = { showShort(item, it) },

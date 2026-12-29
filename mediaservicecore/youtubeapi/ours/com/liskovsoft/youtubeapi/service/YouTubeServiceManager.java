@@ -138,6 +138,11 @@ public class YouTubeServiceManager implements ServiceManager {
     }
 
     @Override
+    public void stopLookup(String videoId) {
+        FormatInfoWrapper.stopLookup(videoId);
+    }
+
+    @Override
     public void switchNextSubsFormat() {
         FormatInfoWrapper.invalidateCache();
         FormatInfoWrapper.switchNextSubtitle();
