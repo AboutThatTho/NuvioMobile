@@ -2236,6 +2236,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## full/tv/core/plugin/cloudstream
 
+- `ExtensionThreads.kt`: onExtensionThreads()
 - `ExternalExtensionLoader.kt`: ExternalExtensionLoader
 - `ExternalExtensionRunner.kt`: ExternalExtensionRunner
 - `ExternalExtractorRegistry.kt`: ExternalExtractorRegistry
@@ -2385,6 +2386,10 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
+## tv/core/launcher
+
+- `StandbyRestart.kt`: StandbyRestart, StandbyRestartReceiver
+
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -2401,6 +2406,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RealtimeSocketFactory.kt`: RealtimeSocketFactory
 - `RealtimeUrl.kt`: realtimeUrl()
 - `SafeApiCall.kt`: safeApiCall()
+- `SharedHttp.kt`: SharedHttp
 - `SourceNetworkRecovery.kt`: SourceNetworkRecovery, SourceNetworkRecoveryState
 - `StreamSpeedTester.kt`: StreamSpeedTester
 
@@ -2516,6 +2522,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/runtime
 
 - `AppRestarter.kt`: AppRestarter
+- `BackgroundJobs.kt`: JobNeed, BackgroundJobs, JobTurns
 
 ## tv/core/server
 

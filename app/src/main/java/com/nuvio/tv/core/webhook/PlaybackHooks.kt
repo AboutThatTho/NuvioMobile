@@ -9,6 +9,7 @@
 package com.nuvio.tv.core.webhook
 
 import android.content.Context
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.vpn.android.VpnHttpClient
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.BufferOverflow
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.map
 import okhttp3.Call
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.concurrent.TimeUnit
@@ -96,7 +96,7 @@ internal fun validWebhook(url: String): Boolean {
         (parts[0] == 192 && parts[1] == 168)
 }
 
-internal fun webhookClient() = OkHttpClient.Builder()
+internal fun webhookClient() = SharedHttp.builder()
     .followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false)
     .callTimeout(3, TimeUnit.SECONDS).connectTimeout(2, TimeUnit.SECONDS)
     .build()

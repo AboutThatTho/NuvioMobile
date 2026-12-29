@@ -705,6 +705,8 @@ to change a line, change the KDoc.
   - `realtimeUrl()`
 - `SafeApiCall.kt`
   - `safeApiCall()`
+- `SharedHttp.kt`
+  - `SharedHttp`: The one client every ordinary request is built from: features share its connections, threads and security set-up instead of each keeping their own, and keep...
 - `SourceNetworkRecovery.kt`
   - `SourceNetworkRecovery`: App-scoped recovery signal for metadata; ordinary VPN traffic polls are deliberately ignored.
   - `SourceNetworkRecoveryState`: Keep initial/duplicate callbacks and unverified Android VPN interfaces from triggering retries.

@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
 import android.graphics.Rect
 import android.util.LruCache
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
@@ -41,7 +42,7 @@ internal object Seekr {
     @Volatile private var loaded = false
 
     val http: OkHttpClient by lazy {
-        OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS)
+        SharedHttp.builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS)
             .callTimeout(12, TimeUnit.SECONDS).build()
     }
     /** Replaced in tests. */

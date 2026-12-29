@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.network.NoDelaySocketFactory
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.api.AniSkipApi
 import com.nuvio.tv.data.remote.api.AnimeSkipApi
@@ -100,7 +101,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideOkHttpClient(@ApplicationContext context: Context): OkHttpClient {
-        return OkHttpClient.Builder()
+        return SharedHttp.builder()
             .dns(IPv4FirstDns())
             .socketFactory(NoDelaySocketFactory)
             // Keep separate from the old trust-all cache. Cached responses bypass a new TLS handshake.
@@ -156,6 +157,7 @@ object NetworkModule {
             init(null, arrayOf<TrustManager>(trustAllManager), SecureRandom())
         }
         return okHttpClient.newBuilder()
+            .dispatcher(SharedHttp.queue()) // Add-ons that don't answer never hold up TMDB or the account
             .cache(Cache(File(context.cacheDir, "addon_http_cache"), 50L * 1024 * 1024))
             .sslSocketFactory(sslContext.socketFactory, trustAllManager)
             .hostnameVerifier { _, _ -> true }
@@ -165,7 +167,7 @@ object NetworkModule {
     @Provides
     @Singleton
     @Named("customServerAuth")
-    fun provideCustomServerAuthHttpClient(): OkHttpClient = OkHttpClient.Builder()
+    fun provideCustomServerAuthHttpClient(): OkHttpClient = SharedHttp.builder()
         .dns(IPv4FirstDns())
         .socketFactory(NoDelaySocketFactory)
         .connectTimeout(30, TimeUnit.SECONDS)
@@ -188,7 +190,7 @@ object NetworkModule {
     @Singleton
     @Named("directDebrid")
     fun provideDirectDebridOkHttpClient(): OkHttpClient =
-        OkHttpClient.Builder()
+        SharedHttp.builder()
             .dns(IPv4FirstDns())
             .socketFactory(NoDelaySocketFactory)
             .connectTimeout(30, TimeUnit.SECONDS)
@@ -209,7 +211,7 @@ object NetworkModule {
     @Named("simkl")
     fun provideSimklOkHttpClient(
         @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context
-    ): OkHttpClient = OkHttpClient.Builder()
+    ): OkHttpClient = SharedHttp.builder()
         // Simkl "Auth V2" client IDs (device flow + refresh tokens).
         .addInterceptor(com.nuvio.tv.data.simkl.SimklAuthV2Interceptor(context, BuildConfig.SIMKL_CLIENT_ID))
         .dns(IPv4FirstDns())
@@ -247,6 +249,7 @@ object NetworkModule {
     fun provideTraktOkHttpClient(
         okHttpClient: OkHttpClient
     ): OkHttpClient = okHttpClient.newBuilder()
+        .dispatcher(SharedHttp.queue())
         .addInterceptor { chain ->
             val request = chain.request()
             val version = BuildConfig.NUVIO_BASE_VERSION.ifBlank { BuildConfig.VERSION_NAME }.ifBlank { "dev" } // Identify as the Nuvio version it is built on

@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.radio.RadioScrobble
 import com.nuvio.tv.radio.RadioStation
 import kotlinx.coroutines.CoroutineScope
@@ -22,7 +23,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.IOException
@@ -69,7 +69,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
     val config: StateFlow<LastFmConfig> = _config.asStateFlow()
 
     private val scope = CoroutineScope(SupervisorJob(library.job) + Dispatchers.IO)
-    private val client = OkHttpClient.Builder()
+    private val client = SharedHttp.builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .build()

@@ -2,6 +2,7 @@ package com.nuvio.tv.core.plugin.cloudstream
 
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.domain.model.ExternalPluginEntry
 import com.nuvio.tv.domain.model.ExternalRepoManifest
 import com.squareup.moshi.Moshi
@@ -12,7 +13,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import com.nuvio.tv.core.network.IPv4FirstDns
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -39,7 +39,7 @@ data class ExternalRepoParseResult(
 class ExternalRepoParser @Inject constructor(
     private val moshi: Moshi
 ) {
-    private val httpClient = OkHttpClient.Builder()
+    private val httpClient = SharedHttp.builder()
         .dns(IPv4FirstDns())
         .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
         .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)

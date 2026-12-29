@@ -3,9 +3,9 @@ package com.nuvio.tv.radio
 import android.net.Uri
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import java.util.concurrent.TimeUnit
@@ -27,7 +27,7 @@ object RadioBrowserApi {
         "https://de2.api.radio-browser.info"
     )
 
-    private val http = OkHttpClient.Builder()
+    private val http = SharedHttp.builder()
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .build()

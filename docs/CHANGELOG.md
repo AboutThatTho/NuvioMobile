@@ -15,6 +15,11 @@ Everything since 1.3.0-beta.3.
 - Every player has the same speeds: 0.25x, 0.5x, 0.75x, Normal, 1.25x, 1.5x, 1.75x and 2x. Shorts, catch-up and recordings have a Playback Speed choice for the first time.
 - nuTube: Picture-in-Picture and background audio keep the speed the video was playing at.
 - The report also gets one line for each video you played: how often it stopped to load, how many frames were dropped and how much memory was used. It never holds titles or links.
+- Background jobs (Setup Sync, ratings, Discover, the Calendar, On Demand catalogs and others) take turns, the most needed first, instead of all starting together. One that gets stuck no longer holds up the rest, and the report names it.
+- Account changes from the web or another device, and a few small checks, now wait until your movie or episode ends.
+- Scraper add-ons that hang no longer stop pictures, settings and the rest of the app from loading, and the search for sources no longer waits for them.
+- If memory has filled up a lot, Nuvio starts afresh by itself while the TV is in standby. Never with a video open, music playing, a download going, or a recording running or about to start.
+- Less memory and fewer connections: most of the app now shares one set of internet connections, and a slow service no longer holds up the others.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
 - Discover: Channels says when it can't load, with a Retry button.

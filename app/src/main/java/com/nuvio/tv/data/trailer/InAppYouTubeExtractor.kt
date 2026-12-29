@@ -4,6 +4,7 @@ import android.net.Uri
 import android.util.Log
 import com.google.gson.Gson
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +16,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withTimeout
 import okhttp3.Headers
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.net.URL
@@ -197,7 +197,7 @@ class InAppYouTubeExtractor internal constructor(
     private val gson = Gson()
 
     private val httpClient by lazy {
-        OkHttpClient.Builder()
+        SharedHttp.builder()
             .dns(com.nuvio.tv.core.network.IPv4FirstDns())
             .socketFactory(com.nuvio.tv.core.network.NoDelaySocketFactory)
             .connectTimeout(20, TimeUnit.SECONDS)
@@ -1043,7 +1043,7 @@ class InAppYouTubeExtractor internal constructor(
     }
 
     private val probeClient by lazy {
-        OkHttpClient.Builder()
+        SharedHttp.builder()
             .dns(com.nuvio.tv.core.network.IPv4FirstDns())
             .socketFactory(com.nuvio.tv.core.network.NoDelaySocketFactory)
             .connectTimeout(2, TimeUnit.SECONDS)
