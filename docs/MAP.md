@@ -485,6 +485,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), setStatus(), statusText(), +9
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
 - `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
+- `XtreamLoginProblem.kt`: xtreamLoginProblem()
 
 ## tv/livetv/home
 
@@ -715,7 +716,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons(), MobilePlayerButton()
 - `MobilePullRefresh.kt`: MobilePullRefresh()
-- `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
+- `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), MOVE_FRAMES, mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
 - `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
@@ -737,6 +738,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTouchSize.kt`: touchSizeAt(), fingerGap()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
+- `MobileTurnText.kt`: TurnSafeTextBoxes()
 - `MobileTvChannel.kt`: ShownChannel, TvChannelPage(), channelVideos()
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
@@ -1687,6 +1689,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
 - `MobileTabSwipeQuickTest.kt`: MobileTabSwipeQuickTest
 - `MobileTabSwipeTest.kt`: MobileTabSwipeTest
+- `MobileTurnTextTest.kt`: MobileTurnTextTest
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest

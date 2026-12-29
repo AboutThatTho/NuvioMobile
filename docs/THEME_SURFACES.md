@@ -529,7 +529,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 115 in 61 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -558,7 +558,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
 - `livetv/ondemand/`
   - `MuiDownloads.kt` ×5
   - `MuiProviderTitle.kt`
-  - `MuiTidyPage.kt` ×5
+  - `MuiTidyPage.kt` ×3
 - `livetv/record/`
   - `MuiRecordings.kt` ×7
   - `RecordingsSchedule.kt` ×2
