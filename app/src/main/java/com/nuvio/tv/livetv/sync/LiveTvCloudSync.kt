@@ -82,7 +82,7 @@ enum class CloudChoice { UseSaved, Combine, Later }
  *  - connected on a TV with no setup, and a saved copy exists: restored, no question;
  *  - an account with no saved copy and a TV with a setup: asks once whether to back it up;
  *  - an account with a saved copy and a TV with a different setup: asks once what to do;
- *  - after that: syncs by itself (when Live TV settings change, every 15 minutes, and at start).
+ *  - after that: syncs by itself (when Live TV settings change, every 30 minutes, on coming back, and at start).
  */
 @Singleton
 class LiveTvCloudSync @Inject constructor(
@@ -144,7 +144,7 @@ class LiveTvCloudSync @Inject constructor(
         }
         scope.launch {
             while (isActive) {
-                delay(15 * 60_000L)
+                delay(30 * 60_000L)
                 com.nuvio.tv.core.runtime.BackgroundJobs.run("Setup Sync", com.nuvio.tv.core.runtime.JobNeed.SOON) { if (isOn()) syncRound() else vault?.joinIfWaiting() }
             }
         }

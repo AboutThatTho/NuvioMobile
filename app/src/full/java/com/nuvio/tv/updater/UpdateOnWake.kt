@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 
 /**
- * Updates for a launcher that is never closed (owner, Dec 20). The app checks when it starts and every 12 hours,
- * but a launcher hardly ever starts, and a TV in standby often misses the 12-hour job, so:
+ * Updates for a launcher that is never closed (owner, Dec 20). The app checks when it starts and once a day,
+ * but a launcher hardly ever starts, and a TV in standby often misses the daily job, so:
  * - waking from standby checks again (at most every [MIN_GAP_MS]). With the banner on, that's the usual check
  *   (banner, background download); with only automatic installs on, the background check and download.
  * - going into standby with automatic installs on and an update already downloaded installs it about a minute

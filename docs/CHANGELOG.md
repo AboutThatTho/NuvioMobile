@@ -20,6 +20,7 @@ Everything since 1.3.0-beta.3.
 - Scraper add-ons that hang no longer stop pictures, settings and the rest of the app from loading, and the search for sources no longer waits for them.
 - If memory has filled up a lot, Nuvio starts afresh by itself while the TV is in standby. Never with a video open, music playing, a download going, or a recording running or about to start.
 - Less memory and fewer connections: most of the app now shares one set of internet connections, and a slow service no longer holds up the others.
+- Less background work: Setup Sync looks for changes from your other devices every 30 minutes instead of 15, recordings on a network folder are checked every 15 minutes instead of 3, and app updates once a day instead of twice. Coming back to Nuvio or opening Recordings still checks, and your own changes are still sent right away.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
 - Discover: Channels says when it can't load, with a Retry button.

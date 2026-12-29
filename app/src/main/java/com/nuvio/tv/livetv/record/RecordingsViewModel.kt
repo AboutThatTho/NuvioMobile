@@ -86,6 +86,11 @@ class RecordingsViewModel @Inject constructor(
     // Other TVs' recordings on the network folder show up as soon as the page opens.
     init { recorder.refreshLibrary() }
 
+    /** While the page stays open: another TV's recording finishing, or a new one, shows within a few minutes. */
+    suspend fun keepLibraryFresh() {
+        while (true) { kotlinx.coroutines.delay(3 * 60_000L); recorder.refreshLibrary() }
+    }
+
     /**
      * The drives and folders recordings can be on, looked up in the background: a sleeping hard
      * drive can take several seconds to answer, and the page shouldn't wait for it to open.

@@ -10,7 +10,6 @@ import android.os.Build
 import android.os.PersistableBundle
 import android.util.Log
 import com.nuvio.tv.BuildConfig
-import com.nuvio.tv.core.util.hasPendingJob
 import com.nuvio.tv.core.util.scheduleSafely
 import com.nuvio.tv.livetv.data.BackgroundWork
 import dagger.hilt.EntryPoint
@@ -32,7 +31,7 @@ private const val JOB_ID_CHECK = 10_020
 private const val JOB_ID_INSTALL = 10_021
 private const val JOB_ID_CHECK_NOW = 10_022
 private const val JOB_ID_STANDBY_INSTALL = 10_023 // fork: UpdateOnWake
-private const val CHECK_INTERVAL_MS = 12 * 60 * 60_000L
+private const val CHECK_INTERVAL_MS = 24 * 60 * 60_000L
 private const val EXTRA_MANUAL_CHECK = "manual_check"
 
 /**
@@ -156,7 +155,8 @@ class UpdateJobService : JobService() {
 
         fun schedulePeriodicCheck(context: Context) {
             val scheduler = context.jobScheduler()
-            if (scheduler.hasPendingJob(JOB_ID_CHECK)) return
+            // Android keeps the job across updates: one from a version with another interval is replaced.
+            if (runCatching { scheduler.getPendingJob(JOB_ID_CHECK)?.intervalMillis }.getOrNull() == CHECK_INTERVAL_MS) return
             val job = JobInfo.Builder(JOB_ID_CHECK, ComponentName(context, UpdateJobService::class.java))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setPeriodic(CHECK_INTERVAL_MS)
