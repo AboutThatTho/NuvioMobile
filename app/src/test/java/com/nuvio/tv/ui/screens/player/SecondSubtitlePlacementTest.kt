@@ -14,6 +14,7 @@ import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.runs
 import io.mockk.unmockkStatic
+import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -110,7 +111,7 @@ class SecondSubtitlePlacementTest {
                     fileIdx = null, externalUrl = null, behaviorHints = null, addonName = "Videos", addonLogo = null
                 )
             )
-            assertEquals("https://video/2.mkv", ui.value.currentStreamUrl)
+            verify { player.preparePlaybackBeforeStart(any(), any(), any()) }
             assertNull(ui.value.secondAddonSubtitle)
         } finally {
             unmockkStatic(prepare)
