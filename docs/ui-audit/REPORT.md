@@ -5,15 +5,13 @@ Branch `ui-audit`, from `1.3.0-brock` at `fee79d576c`. Every finding is in `FIND
 
 ## Findings
 
-74 findings:
+103 findings:
 
-- **71 fixed.** Each says in `FINDINGS.md` how that was seen. Not seen in the app: UI-030 (Live TV's info bar), UI-034 (menus' fade; seen in the
-  tests' saved pictures), UI-041 (nuTube's name in Arabic), UI-051 (cut-off text ends with dots), UI-063 (a message over the phone's TV bar),
-  UI-072 (Discover's button names), UI-073 (a menu at the screen's side) and UI-074 (the Chapters heading). Tests prove UI-041, 051, 072 and 073.
+- **100 fixed.** Each says in `FINDINGS.md` how that was seen: in the app, in a test's picture, or in the code only.
 - **1 blocked** (UI-036: an actor's tap works in a test, but the page it opens needs a TMDB key).
 - **2 not a bug** (UI-013, UI-060).
 
-Full suite on the final code: 8,946 tests, 0 failures. All script checks pass.
+Full suite on the final code: 8,987 tests, 0 failures. All script checks pass.
 
 ## After the audit
 
@@ -21,6 +19,9 @@ Full suite on the final code: 8,946 tests, 0 failures. All script checks pass.
   Done but not seen in the app: the guide's rows sideways, the player's Sources heading, Grid Home's heading and Arabic times.
 - `1.3.0newell` and `1.3.0` were merged in, with #139 (the real HDR or Dolby Vision tag on a source) and #140 (Home's preview). The pages they
   changed were looked at again on the five setups; that gave UI-063 to UI-074.
+
+- Then the pages nobody had looked at were opened, which gave UI-075 to UI-103. The worst: the name box in Edit Profile was a thin line on a phone
+  held sideways, Create Profile had no upright page, and Settings' search closed at once on a phone held sideways.
 
 ## What changed
 
@@ -58,20 +59,18 @@ All run in `ui-checks.yml` on every push. Each was seen to fail on a deliberate 
 
 ## Not tested
 
-135 of the 525 boxes in `COVERAGE.md` were not looked at. A page left out on one setup was nearly always seen on another. Never seen on any setup:
-
-- Recordings with recordings in it, the PIN page, the profile editor.
-
-Seen on the TV or an upright phone (Speed and Chapters only in a page test), but on few of the other setups:
-
-- Live TV: Groups, the Record menu, a playlist's On Demand page and the player on touch devices (one stream, so it was mostly left closed).
-- Players: Speed and Chapters, the small window, and the panels on a tablet.
-- Signing in to Music, Watch party, sync pages, the setup wizard, nuTube comments.
-- Classic and Material themes, Arabic, German and large text on every setup; no internet on touch devices.
-- See All, Collections and its editor on the TV (their phone pages are fine).
+6 of the 525 boxes in `COVERAGE.md` were not looked at: the Record menu on three of the setups and a page while it loads on three. Seen on others.
+Never seen on any setup: Recordings with recordings in it, On Demand with something in it, someone else in a Watch Party.
 
 Only a real device can show: how the remote feels, reaching with one hand, TVs that crop the picture, smoothness, and video playback.
 
 ## Small things left alone
 
 - "Groups Today" in the guide is 40 dp tall.
+- The player: Subtitles and Audio open at the left, Sources and Episodes at the right. The small window lies over the buttons on a phone held sideways.
+- Names of some Home rows ("Picked for You - Discover", "TRENDING MOVIES") come in English in every language.
+- A dark club logo on a dark picture (Penn State).
+- Material: the chosen tab stands out little.
+- Discover's Channels says nothing when there is no internet.
+- Comments beside a sideways video on a phone are cut hard under their buttons; a channel's name can lie over its banner there.
+- One channel (interlaced sport) has wrong colours on the phone emulator, also after a cold boot. Other channels are right. To try on a real phone.

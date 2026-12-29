@@ -4,7 +4,7 @@ Written by hand after looking. *live*: opened on an emulator and its picture loo
 that picture was looked at or its layout is checked. *none*: that setup has no such page. *blocked*: can't be opened here (why is in the note).
 **not looked at** is still to do.
 
-In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
+In all: 388 live, 32 test, 47 none, 52 blocked, 6 not looked at.
 
 ## Frame of the app
 
@@ -15,7 +15,7 @@ In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
 | The menu's round button | none | none | live | none | live |  |
 | Home's top bar | live | live | live | live | live |  |
 | Gear panel | live | none | live | none | live | an upright tablet has the More sheet |
-| Notifications | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `NotificationsDrawerTest`; on the TV it asks for Android's permission first: seen |
+| Notifications | live | none | live | none | live | the list on the TV, elsewhere only the page that asks for access; an upright phone or tablet has no bell |
 | Bottom bar | none | live | none | live | none |  |
 | More sheet | none | live | none | live | none |  |
 | Back row | none | live | none | live | none |  |
@@ -31,52 +31,52 @@ In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
 | Search | live | live | live | live | live |  |
 | Library, Saved | live | live | live | live | live |  |
 | Library, Cloud | live | live | live | live | live | only its empty page: no account |
-| Library filter menus | live | test | **not looked at** | test | **not looked at** |  |
+| Library filter menus | live | live | live | test | live |  |
 | Title page | live | live | live | live | live |  |
 | Episodes | live | live | live | test | live | `episodes-*` saved pictures on all five |
 | Episode menu | live | test | test | test | test | the shared menu, drawn on all five |
-| Sources | live | live | **not looked at** | **not looked at** | **not looked at** | `StreamListFilterMenuTest` |
+| Sources | live | live | live | live | live | `StreamListFilterMenuTest` |
 | Person | blocked | blocked | blocked | blocked | blocked | the test build has no TMDB key |
 | Studio | blocked | blocked | blocked | blocked | blocked | the same |
-| See All | **not looked at** | live | live | live | live |  |
-| Collections | **not looked at** | live | live | live | live | empty: none made |
-| Collection editor | **not looked at** | live | live | **not looked at** | **not looked at** |  |
+| See All | live | live | live | live | live |  |
+| Collections | live | live | live | live | live | empty: none made |
+| Collection editor | live | live | live | live | live | left without saving |
 | Discover | live | live | live | live | live |  |
 | Discover, Channels | test | live | live | live | live | `DiscoverPagesTest` |
-| Discover: ask, taste, mixes | live | test | **not looked at** | **not looked at** | **not looked at** | `DiscoverPagesTest`, `DiscoverMixOwnTest` |
+| Discover: ask, taste, mixes | live | test | live | live | live | Ask isn't offered on the phone emulator |
 
 ## Live
 
 | Page | TV | Phone | Phone sideways | Tablet | Tablet sideways | Note |
 |---|---|---|---|---|---|---|
 | Guide | live | live | live | live | live |  |
-| Groups | live | **not looked at** | live | **not looked at** | live |  |
-| Channel menus | live | test | **not looked at** | test | **not looked at** | `PageMenusTest` |
-| Record menu | live | **not looked at** | **not looked at** | **not looked at** | **not looked at** | opened, nothing chosen |
+| Groups | live | live | live | live | live |  |
+| Channel menus | live | live | live | test | live | `PageMenusTest` |
+| Record menu | live | **not looked at** | live | **not looked at** | **not looked at** | opened, nothing chosen |
 | Multiview | blocked | blocked | blocked | blocked | blocked | needs two streams at once; the provider allows one |
 | Sports | live | live | live | live | live |  |
-| Game page and its menus | live | test | **not looked at** | **not looked at** | **not looked at** |  |
+| Game page and its menus | live | test | live | live | live |  |
 | Calendar | live | live | live | live | live |  |
-| On Demand | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `PageMenusTest` draws its menus |
-| Recordings | **not looked at** | **not looked at** | **not looked at** | **not looked at** | **not looked at** | none on the emulators |
-| Downloads | live | live | live | live | **not looked at** |  |
+| On Demand | test | blocked | blocked | blocked | blocked | the provider in Test has nothing on demand; `PageMenusTest` draws its menus |
+| Recordings | live | live | live | live | live | empty: none made |
+| Downloads | live | live | live | live | live |  |
 
 ## Players
 
 | Page | TV | Phone | Phone sideways | Tablet | Tablet sideways | Note |
 |---|---|---|---|---|---|---|
 | Movies and shows | live | live | live | live | live |  |
-| Audio panel | live | live | live | **not looked at** | **not looked at** |  |
-| Subtitles panel | live | live | live | **not looked at** | **not looked at** |  |
-| Sources panel | live | live | live | **not looked at** | **not looked at** |  |
-| Episodes panel | live | live | live | live | **not looked at** |  |
-| Chapters panel | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `PlayerPanelsThemeTest` |
-| Speed panel | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | the same |
+| Audio panel | live | live | live | live | live |  |
+| Subtitles panel | live | live | live | live | live |  |
+| Sources panel | live | live | live | live | live |  |
+| Episodes panel | live | live | live | live | live |  |
+| Chapters panel | live | test | live | blocked | blocked | in nuTube; the films in Test have no chapters |
+| Speed panel | live | none | live | none | live | not on an upright page, only in full screen |
 | Pause page | live | none | none | none | none |  |
-| Live TV player | live | **not looked at** | **not looked at** | **not looked at** | **not looked at** |  |
-| nuTube player | live | live | **not looked at** | test | **not looked at** | `NuTubeUprightPageTest` |
-| Music player | live | test | **not looked at** | **not looked at** | **not looked at** | `MusicUprightTest`, `MusicNowPlayingWideTest` |
-| Small window | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `VideoMovesTest` |
+| Live TV player | live | live | live | live | live |  |
+| nuTube player | live | live | live | live | live | `NuTubeUprightPageTest` |
+| Music player | live | live | live | live | live | `MusicUprightTest`, `MusicNowPlayingWideTest` |
+| Small window | live | live | live | live | live | `VideoMovesTest` |
 
 ## Other areas
 
@@ -84,16 +84,16 @@ In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
 |---|---|---|---|---|---|---|
 | nuTube Home | live | live | live | live | live |  |
 | nuTube Subscriptions | live | live | live | live | live |  |
-| nuTube Shorts | **not looked at** | live | **not looked at** | **not looked at** | live |  |
-| nuTube channel page | live | live | **not looked at** | **not looked at** | **not looked at** |  |
-| nuTube comments | test | test | **not looked at** | test | **not looked at** |  |
+| nuTube Shorts | live | live | live | live | live |  |
+| nuTube channel page | live | live | live | live | live |  |
+| nuTube comments | live | test | live | live | live |  |
 | Music Home | live | live | live | live | live |  |
 | Music Discover | live | live | live | live | live |  |
-| Music accounts | **not looked at** | live | **not looked at** | **not looked at** | **not looked at** |  |
-| Music Library, Local, Radio | test | **not looked at** | live | live | live | `MusicPagesTest`, `RadioLayoutTest` |
+| Music accounts | live | live | live | live | live |  |
+| Music Library, Local, Radio | live | live | live | live | live | `MusicPagesTest`, `RadioLayoutTest` |
 | Apps | live | none | live | live | live |  |
 | Cameras | blocked | blocked | blocked | blocked | blocked | no camera is set up |
-| Watch party | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `WatchQueuePagesTest` |
+| Watch party | test | blocked | blocked | blocked | blocked | needs someone else in the party; `WatchQueuePagesTest` |
 | Play on TV | none | test | none | none | none | `MobileTvCompanionTest` |
 | Phone remote | none | test | none | none | none | `MobileTvRemoteTest`; no TV was connected on purpose |
 
@@ -101,18 +101,18 @@ In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
 
 | Page | TV | Phone | Phone sideways | Tablet | Tablet sideways | Note |
 |---|---|---|---|---|---|---|
-| Welcome and setup wizard | test | test | **not looked at** | **not looked at** | **not looked at** | left alone: newell00's pages |
+| Welcome and setup wizard | test | test | blocked | blocked | blocked | left alone: newell00's pages |
 | Sign-in | blocked | blocked | blocked | blocked | blocked | would sign the test app out |
-| Who's watching? | live | live | **not looked at** | **not looked at** | live |  |
-| PIN | **not looked at** | **not looked at** | **not looked at** | **not looked at** | **not looked at** |  |
-| Profile editor | **not looked at** | **not looked at** | **not looked at** | **not looked at** | **not looked at** |  |
-| Sync pages | test | **not looked at** | **not looked at** | **not looked at** | **not looked at** | `SetupSyncRowsTest`, `SetupVaultDialogsTest` |
+| Who's watching? | live | live | live | live | live |  |
+| PIN | test | live | test | live | live | `ProfileEditorPagesTest` |
+| Profile editor | test | live | live | live | live | `ProfileEditorPagesTest`; Create Profile only there: every profile is in use |
+| Sync pages | test | blocked | blocked | blocked | blocked | not in a local build; `SetupSyncRowsTest`, `SetupVaultDialogsTest` |
 
 ## Settings
 
 | Page | TV | Phone | Phone sideways | Tablet | Tablet sideways | Note |
 |---|---|---|---|---|---|---|
-| Watch Party | live | live | **not looked at** | live | **not looked at** |  |
+| Watch Party | live | live | live | live | live |  |
 | Account & Profiles | live | live | live | live | live |  |
 | Appearance | live | live | live | live | live |  |
 | Notifications | live | live | live | live | live |  |
@@ -133,20 +133,20 @@ In all: 273 live, 39 test, 43 none, 35 blocked, 135 not looked at.
 | Integrations | live | live | live | live | live | with TMDB |
 | VPN | blocked | blocked | blocked | blocked | blocked | hides itself from screenshots on purpose |
 | Settings pop-ups | test | test | test | test | test | `dialog-*`, `menu-*` and `message-*` saved pictures |
-| Settings search | live | live | **not looked at** | **not looked at** | **not looked at** |  |
+| Settings search | live | live | live | live | live |  |
 
 ## States
 
 | Page | TV | Phone | Phone sideways | Tablet | Tablet sideways | Note |
 |---|---|---|---|---|---|---|
 | Loading | live | live | **not looked at** | **not looked at** | **not looked at** |  |
-| Empty | live | live | **not looked at** | **not looked at** | **not looked at** | Cloud library, Search |
-| Error and no internet | **not looked at** | live | **not looked at** | **not looked at** | **not looked at** | Discover, nuTube, Search, Music, Sports |
+| Empty | live | live | live | live | live | Cloud library, Search, Recordings |
+| Error and no internet | live | live | live | live | live | Discover, nuTube, Search, Music, Sports |
 | Very long names | test | test | test | test | test | `assertNothingCutOff` |
-| One item and many | live | live | live | **not looked at** | **not looked at** | Library, playlists |
-| Large text | live | live | **not looked at** | live | **not looked at** | 130% on TV and tablet, 200% on the phone |
-| German | **not looked at** | live | **not looked at** | live | **not looked at** |  |
-| Arabic | live | live | **not looked at** | **not looked at** | **not looked at** |  |
-| Classic theme | live | **not looked at** | **not looked at** | **not looked at** | **not looked at** |  |
-| Material theme | live | **not looked at** | **not looked at** | **not looked at** | **not looked at** |  |
+| One item and many | live | live | live | live | live | Library, playlists |
+| Large text | live | live | live | live | live | 130% on TV and tablet, 200% on the phone |
+| German | live | live | live | live | live |  |
+| Arabic | live | live | live | live | live |  |
+| Classic theme | live | live | live | live | live |  |
+| Material theme | live | live | live | live | live |  |
 | Glass theme | live | live | live | live | live |  |

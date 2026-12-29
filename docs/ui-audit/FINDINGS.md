@@ -520,7 +520,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Expected: 4.5:1 as far as the words go
 - Cause: the shade faded from its very start (`MetaDetailsContent.kt`)
 - Also affects: sideways phones and tablets
-- Pictures: `tv/n2` (before)
+- Pictures: none
 - Test: `TitleShadeTest`
 
 ### UI-044 Search's box and tabs didn't start where the results do
@@ -556,7 +556,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Expected: the shared fade
 - Cause: `MuiLeagueNetworks.kt`
 - Also affects: every setup
-- Pictures: `tv/n1` (before)
+- Pictures: none
 - Test: none; a fade, checked by picture
 
 ### UI-047 League tables cut team names beside empty room
@@ -893,4 +893,352 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Cause: `nutube_chapters_label`, a second text for the same word; removed
 - Also affects: nothing else found
 - Pictures: `phone/q_vid` (before)
+- Test: none
+
+### UI-075 Every title page closed the app
+- Status: fixed. Seen: in the app, on all five
+- Severity: high
+- Seen on: all
+- Page and steps: Library > any title, in a local test build
+- Rule broken, with the measurement: the app has to stay open: `VerifyError` in `MetaDetailsContent`
+- Expected: the page opens
+- Cause: the build's converter (D8 8.13) mixes registers in a function of that size; parts of it moved to `DetailPictures.kt` and `DetailPageParts.kt`. The minified betas were not affected
+- Also affects: nothing else: Android refuses no class now
+- Pictures: none
+- Test: an install is checked for refused classes
+
+### UI-076 A profile's menu and editor
+- Status: fixed. Seen: in the app, on the phone and tablets
+- Severity: low
+- Seen on: all
+- Page and steps: Who's watching? > long press > Edit
+- Rule broken, with the measurement: menus say what they are for; one kind of button
+- Expected: the profile's name under the title; Cancel a normal, centred button; no remote hint without a remote
+- Cause: own versions of shared parts
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-077 Clear All took the first highlight
+- Status: fixed. Seen: in a page test
+- Severity: medium
+- Seen on: TV
+- Page and steps: Home > bell
+- Rule broken, with the measurement: the first highlight is harmless: one press emptied the list
+- Expected: the first notification; Title Case; the shared button shape
+- Cause: the opening highlight was on the button
+- Also affects: nothing else found
+- Pictures: none
+- Test: `NotificationsDrawerTest`
+
+### UI-078 Wide cards with black bars for Shorts
+- Status: fixed. Seen: in the app
+- Severity: medium
+- Seen on: TV
+- Page and steps: nuTube > Shorts
+- Rule broken, with the measurement: one card for one thing: upright in rows, wide in the tab
+- Expected: upright cards
+- Cause: the tab's grid used the video card
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-079 A Short's side under its comments
+- Status: fixed. Seen: in the app
+- Severity: medium
+- Seen on: TV
+- Page and steps: a Short > Comments
+- Rule broken, with the measurement: nothing covered: the panel lay over the right side
+- Expected: the Short moves aside
+- Cause: the Short stayed centred
+- Also affects: Save to Playlist, the same panel
+- Pictures: none
+- Test: none
+
+### UI-080 Sentence case in setting names
+- Status: fixed. Seen: in the text files, and in Settings
+- Severity: low
+- Seen on: all
+- Page and steps: Settings > Account & Profiles > Choices for Each Setting; Usenet; Music
+- Rule broken, with the measurement: Title Case for menus and settings: about 850 names
+- Expected: Title Case
+- Cause: written before the rule
+- Also affects: Discover's answers ("Slow burn") stay: they are choices, not names
+- Pictures: none
+- Test: none
+
+### UI-081 Music accounts started on the wrong account
+- Status: fixed. Seen: in the app
+- Severity: low
+- Seen on: TV
+- Page and steps: Music > account
+- Rule broken, with the measurement: the first highlight is harmless: it was on another account
+- Expected: the account in use
+- Cause: it was always the first row
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-082 A cut label on search results
+- Status: fixed. Seen: in the app
+- Severity: low
+- Seen on: TV
+- Page and steps: Search > a Live TV result
+- Rule broken, with the measurement: no cut text: "UPCOM..."
+- Expected: the whole word
+- Cause: too little room on the small picture; the label now shrinks to fit
+- Also affects: every language
+- Pictures: none
+- Test: none
+
+### UI-083 See All stopped short of the foot of the page
+- Status: fixed. Seen: in the app
+- Severity: low
+- Seen on: TV
+- Page and steps: Search > See All
+- Rule broken, with the measurement: posters run to the edge; the same room on both sides: 48 dp left, 24 dp right, a 24 dp band below
+- Expected: no band, 48 dp on both sides
+- Cause: padding under the grid
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-084 Add Folder out of line
+- Status: fixed. Seen: in the code only
+- Severity: low
+- Seen on: TV
+- Page and steps: Collections > New Collection
+- Rule broken, with the measurement: one left edge: 8 dp further right
+- Expected: in line
+- Cause: padding of its own
+- Also affects: the folders' rows
+- Pictures: none
+- Test: none
+
+### UI-085 Playback Speed filled the screen's height
+- Status: fixed. Seen: in the code only
+- Severity: low
+- Seen on: TV
+- Page and steps: a video > Playback Speed
+- Rule broken, with the measurement: room round a panel: 0 dp
+- Expected: clear of both edges
+- Cause: a list without a limit
+- Also affects: Disc Titles already had one
+- Pictures: none
+- Test: none
+
+### UI-086 Sources' Retry had a look of its own
+- Status: fixed. Seen: in the code only
+- Severity: low
+- Seen on: all
+- Page and steps: Sources without internet
+- Rule broken, with the measurement: one kind of button
+- Expected: the shared button
+- Cause: an own card
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-087 Settings search closed at once on a sideways phone
+- Status: fixed. Seen: in the app
+- Severity: high
+- Seen on: phone sideways
+- Page and steps: quick settings > Launcher Settings > Search Settings
+- Rule broken, with the measurement: a tap on a text box opens it: the first section came back instead
+- Expected: typing starts
+- Cause: the page asked for its own first highlight again after the tap
+- Also affects: nothing else found
+- Pictures: none
+- Test: `SettingsScreenTest`
+
+### UI-088 Guide cells without a programme could not be read
+- Status: fixed. Seen: in the code only, since every channel in sight has a guide here
+- Severity: medium
+- Seen on: phone, tablet
+- Page and steps: Live TV > Guide, a channel without a guide
+- Rule broken, with the measurement: words must be readable: a see-through colour was made solid
+- Expected: readable
+- Cause: the shade replaced the colour's own strength
+- Also affects: gaps between programmes
+- Pictures: none
+- Test: none
+
+### UI-089 Pop-ups over a page were see-through
+- Status: fixed. Seen: in the app, a score over a channel
+- Severity: medium
+- Seen on: phone, tablet
+- Page and steps: a score or a Live TV message over another page
+- Rule broken, with the measurement: words must be readable
+- Expected: a solid background
+- Cause: the Glass panel has nothing blurred behind it there
+- Also affects: both Live TV messages
+- Pictures: none
+- Test: none
+
+### UI-090 The Notification Access page was squeezed
+- Status: fixed. Seen: in the app, on the phone held sideways
+- Severity: medium
+- Seen on: phone sideways, tablet sideways
+- Page and steps: Home > bell
+- Rule broken, with the measurement: nothing cut or squeezed
+- Expected: the whole page
+- Cause: a dialog's standard width
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-091 A list's chosen row was hard to read
+- Status: fixed. Seen: in the app, on the TV
+- Severity: low
+- Seen on: all
+- Page and steps: Settings > Appearance > App Language
+- Rule broken, with the measurement: words must be readable; a list that goes on fades
+- Expected: readable, with a fade
+- Cause: accent text on an accent row
+- Also affects: every single-choice list in Settings
+- Pictures: none
+- Test: none
+
+### UI-092 Years ran backwards in Arabic
+- Status: fixed. Seen: in the code only
+- Severity: low
+- Seen on: all
+- Page and steps: a show's page in Arabic
+- Rule broken, with the measurement: numbers keep their order
+- Expected: 2008 - 2013
+- Cause: the line took the page's direction
+- Also affects: the status chip kept the last language
+- Pictures: none
+- Test: none
+
+### UI-093 A channel's name lost a bracket
+- Status: fixed. Seen: in a test
+- Severity: low
+- Seen on: all
+- Page and steps: a game's channels
+- Rule broken, with the measurement: "(1080p)" went without its ")"
+- Expected: both or neither
+- Cause: the words about quality were taken out one by one
+- Also affects: nothing else found
+- Pictures: none
+- Test: `ChannelNameTagsTest`
+
+### UI-094 Watch Party's keys were cut hard
+- Status: fixed. Seen: in the app
+- Severity: low
+- Seen on: phone sideways
+- Page and steps: quick settings > Watch Party
+- Rule broken, with the measurement: a list that goes on fades
+- Expected: a fade
+- Cause: no fade
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-095 German: two untranslated names
+- Status: fixed. Seen: in the app, on the TV
+- Severity: low
+- Seen on: all
+- Page and steps: Settings, in German
+- Rule broken, with the measurement: one language on a page
+- Expected: translated
+- Cause: left in English
+- Also affects: nothing else found
+- Pictures: none
+- Test: none
+
+### UI-096 Edit Profile's name box was a thin line
+- Status: fixed. Seen: in the app, on the phone and tablets
+- Severity: high
+- Seen on: phone sideways
+- Page and steps: Who's watching? > long press > Edit
+- Rule broken, with the measurement: nothing squeezed: the box was 10 dp high and the name could not be read
+- Expected: a whole box, and that side scrolls
+- Cause: a TV's sizes in 411 dp
+- Also affects: Create Profile; `ProfileEditorLayout.kt` now does both
+- Pictures: none
+- Test: `ProfileEditorPagesTest`
+
+### UI-097 Create Profile had no upright page
+- Status: fixed. Seen: in a page test: every profile is in use here
+- Severity: high
+- Seen on: phone, tablet
+- Page and steps: Who's watching? > Add Profile
+- Rule broken, with the measurement: nothing squeezed: two TV columns on an upright phone, "Cr..." on its button
+- Expected: one column that scrolls, Cancel under the name
+- Cause: only Edit Profile had one
+- Also affects: nothing else found
+- Pictures: none
+- Test: `ProfileEditorPagesTest`
+
+### UI-098 The profile name took taps on its line of text only
+- Status: fixed. Seen: in a page test
+- Severity: medium
+- Seen on: phone, tablet
+- Page and steps: Edit Profile
+- Rule broken, with the measurement: a tap takes 48 dp: 19 dp
+- Expected: the whole box
+- Cause: the room round the text was outside the text box
+- Also affects: the categories stood too close: 16 dp between their lines now
+- Pictures: none
+- Test: `ProfileEditorPagesTest`
+
+### UI-099 The line under the avatars was squeezed out
+- Status: fixed. Seen: in a page test: on the TV that menu was left closed
+- Severity: low
+- Seen on: TV
+- Page and steps: Edit Profile
+- Rule broken, with the measurement: nothing cut; room round a panel: 0 dp
+- Expected: the avatar's name shows, and the panel keeps clear of the edges
+- Cause: the avatars took all the room first
+- Also affects: nothing else found
+- Pictures: none
+- Test: `ProfileEditorPagesTest`
+
+### UI-100 The PIN page's heading slid off the top
+- Status: fixed. Seen: in the app, on the phone held sideways
+- Severity: medium
+- Seen on: phone sideways
+- Page and steps: Who's watching? > long press > Set PIN
+- Rule broken, with the measurement: nothing cut: 198 dp needed, 150 dp above the keyboard
+- Expected: heading, boxes and one line above the keyboard
+- Cause: the hidden box that takes the digits was behind the keyboard, so Android slid the page up; the small form was also too tall
+- Also affects: Cancel's word was at the left of a wide button: now the usual one
+- Pictures: none
+- Test: none
+
+### UI-101 Two clocks on one page
+- Status: fixed. Seen: in the code only: the test profile has a clock saved from before
+- Severity: low
+- Seen on: all
+- Page and steps: Home in German: 17:59 beside "7:00 PM"
+- Rule broken, with the measurement: one way of doing things
+- Expected: 24 hours for both
+- Cause: Live TV and alerts asked for the system's language, not the app's
+- Also affects: the guide and Sports
+- Pictures: none
+- Test: none
+
+### UI-102 Quick settings cut long names
+- Status: fixed. Seen: in the app, on the TV
+- Severity: low
+- Seen on: all
+- Page and steps: the quick settings in German: "Launcher-Einstellu"
+- Rule broken, with the measurement: no cut text
+- Expected: the whole name, a little smaller
+- Cause: a fixed size
+- Also affects: every language but English
+- Pictures: none
+- Test: none
+
+### UI-103 The Live TV player's last names in sentence case
+- Status: fixed. Seen: in the app, "On Now" on the phone; the rest in the text files
+- Severity: low
+- Seen on: all
+- Page and steps: a channel in full screen > Audio, Record, Quick Channels; a game's reminder
+- Rule broken, with the measurement: Title Case for menus: "Audio sync", "Opens on", "Until I stop it", "Don't switch to it" and about 20 more
+- Expected: Title Case
+- Cause: written before the rule
+- Also affects: "On Now" and "Up Next" everywhere
+- Pictures: none
 - Test: none

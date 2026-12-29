@@ -156,6 +156,27 @@ Everything since 1.3.0-beta.3.
 - Discover: a channel's page is tidier. What plays next stands above evenly spaced round buttons (Play, Reshuffle, Save, Options), and Unwatched Only, Keep Playing, Pick Sources for Me and Adjust or Edit Channel are in Options, each switch showing On or Off.
 - Discover: on a phone held sideways, a channel's buttons stand beside the episode's description, so they are on screen without scrolling.
 - On Demand on phones and tablets: all your groups show as you scroll down. Before, only the first 4 loaded, because more came only when a remote's highlight moved down.
+- Notifications on Home: the highlight starts on the first notification, not on Clear All.
+- nuTube Shorts on a TV: the Shorts tab shows upright cards, and a Short moves aside so its comments no longer cover it.
+- Settings, Usenet and Music: names of settings, buttons and headings are in Title Case everywhere, also in Choices for Each Setting.
+- Search: the UPCOMING label on a Live TV result is shown whole.
+- See All: the posters run down to the foot of the page, with the same room left and right.
+- Player: the Playback Speed panel keeps clear of the top and bottom of the screen.
+- Sources: Retry is the app's usual button.
+- Music accounts: the highlight starts on the account in use.
+- Edit Profile on a phone held sideways: the name can be read and typed again, instead of being squeezed to a thin line.
+- Create Profile on an upright phone or tablet: one column that scrolls, as Edit Profile has, and Create is no longer cut off.
+- Profile name: a tap anywhere in the box starts typing.
+- PIN page on a phone held sideways: the heading and the four boxes stay above the keyboard.
+- Settings on a phone held sideways: a tap on Search Settings starts typing, whatever page was open.
+- Live TV guide: empty stretches and channels without a guide are readable again.
+- Scores and Live TV messages that pop up over another page have a solid background.
+- Notifications on a phone held sideways: the page that asks for access shows whole.
+- Lists of choices, such as App Language: the chosen one is easy to read and the list fades out where it goes on.
+- Live TV and Sports follow the app's language for a 12-hour or 24-hour clock, as Home does, unless you chose one.
+- German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
+- Arabic: a show's years are in the right order.
+- Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
 
 ## 1.3.0-beta.3
 
