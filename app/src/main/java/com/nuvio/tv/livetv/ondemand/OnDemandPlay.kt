@@ -68,7 +68,7 @@ object OnDemandPlay {
             repo.movieUrl(item)?.let { Resolved(it, name, item.icon) }
                 ?.also { OnDemandStreams.noteCopy(it.url, PlaylistDownloadPick(uid)) }
         } else {
-            val info = repo.info(item) ?: return null
+            val info = (if (season != null && episode != null) repo.infoWith(item, season, episode) else repo.info(item)) ?: return null
             val ep = if (season != null && episode != null) VodTitleKeys.episodeOf(item, info.episodes, season, episode)
                 else if (season == null && episode == null) info.episodes.firstOrNull() else null
             ep?.also { OnDemandStreams.noteCopy(it.url, PlaylistDownloadPick(uid, it.season, it.episode, it.id)) }?.let { Resolved(it.url, "$name · S${it.season}E${it.episode}", ep.image ?: item.icon) }

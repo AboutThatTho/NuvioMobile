@@ -185,6 +185,7 @@ Everything since 1.3.0-beta.3.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
 - Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
+- On Demand: a new episode of a daily show is offered as soon as your provider has it. Before, it could be missing until you restarted the app.
 
 ## 1.3.0-beta.3
 
