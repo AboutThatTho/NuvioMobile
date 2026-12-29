@@ -345,9 +345,23 @@ internal fun isAppBackgroundStop(
     !isChangingConfigurations &&
     !hostState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
 
+/** The player whose page was last on screen. */
+private var onScreen: java.lang.ref.WeakReference<PlayerRuntimeController>? = null
+
+/**
+ * One player at a time: a video left open under another page (Home pressed while it was paused, say) gives up its
+ * decoder and connection once another plays. It comes back paused at the same place.
+ */
+internal fun PlayerRuntimeController.takesOverFromLast() {
+    val last = onScreen?.get()
+    onScreen = java.lang.ref.WeakReference(this)
+    if (last != null && last !== this && last.isInBackground && !last.isUsingMpvEngine() && !last.pendingBackgroundCrashRecovery) last.freePlayerUntilReturn()
+}
+
 internal fun PlayerRuntimeController.resumeForLifecycle() {
     isInBackground = false
     standbyReleaseJob?.cancel()
+    takesOverFromLast()
 
     // If the codec crashed while in background, the player was released to free
     // resources. Rebuild it now with the saved position so the user comes back

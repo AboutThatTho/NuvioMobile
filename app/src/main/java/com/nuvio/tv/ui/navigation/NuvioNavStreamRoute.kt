@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.launcher.openPlayer
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
@@ -272,7 +273,7 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                 val streamUrl = playbackInfo.url
                     ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
                 streamUrl?.let { url ->
-                    navController.navigate(
+                    navController.openPlayer(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = playbackInfo.title,
@@ -322,7 +323,7 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                 val autoPlayUrl = playbackInfo.url
                     ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
                 autoPlayUrl?.let { url ->
-                    navController.navigate(
+                    navController.openPlayer(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = playbackInfo.title,

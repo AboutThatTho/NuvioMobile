@@ -45,6 +45,8 @@ object CrashCatcher {
     private const val RECOVERED_FILE = "recovered_movie_freeze.txt"
     internal const val SLOW_START_HEADING = "SAVED SLOW MOVIE START"
     internal const val RECOVERED_HEADING = "RECOVERED MOVIE STARTUP FREEZE"
+    private const val LONG_FREEZE_HEADING = "LONG FREEZE, THEN CARRIED ON"
+    private const val LONG_FREEZE_MS = 6_000L
     private val startupFileLock = Any()
     private const val PREFS = "livetv_crash_catcher"
     private const val KEY_EXIT_SEEN = "exit_seen_at"
@@ -98,12 +100,14 @@ object CrashCatcher {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
-                val report = buildReport(thread, error)
                 val file = File(app.filesDir, FILE_NAME)
                 // Saved for Settings › Live TV › Help › Crash report (no screen pops up).
-                runCatching { file.writeText(report) }
-                Log.e(TAG, report)
-                runCatching { closingOnPurpose(app) }
+                val saved = runCatching { buildReport(thread, error).also { file.writeText(it) } }
+                    // With memory full there may be no room for the whole report.
+                    .recoverCatching { shortReport(thread, error).also { file.writeText(it) } }
+                saved.getOrNull()?.let { Log.e(TAG, it) }
+                // One that couldn't be saved is told at the next start, from Android's own record ([exitReport]).
+                if (saved.isSuccess) runCatching { closingOnPurpose(app) }
                 Process.killProcess(Process.myPid())
                 exitProcess(10)
             } catch (t: Throwable) {
@@ -145,6 +149,13 @@ object CrashCatcher {
 
     /** Opens the last saved crash or freeze report (developer tools in Live TV settings). */
     fun openLastReport(context: Context) {
+        // Android can still be writing down why the app closed when it opens again right away.
+        runCatching {
+            exitReport(context.applicationContext)?.let { late ->
+                val file = File(context.filesDir, FILE_NAME)
+                file.writeText(listOfNotNull(late, file.takeIf { it.exists() }?.readText()).joinToString("\n\n"))
+            }
+        }
         runCatching {
             context.startActivity(
                 Intent(context, CrashReportActivity::class.java)
@@ -333,22 +344,29 @@ object CrashCatcher {
         val am = app.getSystemService(ActivityManager::class.java) ?: return null
         val exits = runCatching { am.getHistoricalProcessExitReasons(app.packageName, 0, 5) }.getOrNull()
             ?: return null
-        val last = exits.firstOrNull { it.processName == app.packageName } ?: return null
+        val own = exits.filter { it.processName == app.packageName }.ifEmpty { return null }
         val seenAt = prefs.getLong(KEY_EXIT_SEEN, 0L)
-        prefs.edit().putLong(KEY_EXIT_SEEN, last.timestamp).apply()
+        prefs.edit().putLong(KEY_EXIT_SEEN, own.maxOf { it.timestamp }).apply()
         // First start with this feature: only remember where we are.
-        if (seenAt == 0L || last.timestamp <= seenAt) return null
+        if (seenAt == 0L) return null
+        // All since then: a launcher is started again at once, so a second close can hide the one that matters.
         val selfKillAt = prefs.getLong(KEY_SELF_KILL, 0L)
+        return own.filter { it.timestamp > seenAt }.mapNotNull { exitReport(app, am, it, selfKillAt) }.joinToString("\n\n").ifEmpty { null }
+    }
+
+    private fun exitReport(app: Context, am: ActivityManager, last: ApplicationExitInfo, selfKillAt: Long): String? {
+        // The crash handler, or a restart in standby, ends the app itself: that crash is saved already.
+        val ours = kotlin.math.abs(last.timestamp - selfKillAt) < 15_000
         val reason = when (last.reason) {
             ApplicationExitInfo.REASON_ANR -> "FROZE (Android closed it for not responding)"
             ApplicationExitInfo.REASON_CRASH_NATIVE -> "CRASHED IN NATIVE CODE (video decoder, graphics or a library)"
             ApplicationExitInfo.REASON_LOW_MEMORY -> "RAN OUT OF MEMORY (Android closed it to free memory)"
             ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "USED TOO MUCH OF THE DEVICE (Android closed it)"
             ApplicationExitInfo.REASON_INITIALIZATION_FAILURE -> "FAILED TO START"
-            ApplicationExitInfo.REASON_SIGNALED ->
-                // Our own crash handler ends the app this way; that crash was already shown.
-                if (kotlin.math.abs(last.timestamp - selfKillAt) < 15_000) return null
-                else "KILLED (signal ${last.status})"
+            ApplicationExitInfo.REASON_SIGNALED -> if (ours) return null else "KILLED (signal ${last.status})"
+            ApplicationExitInfo.REASON_CRASH -> if (ours) return null else "CRASHED (its own report couldn't be saved)"
+            ApplicationExitInfo.REASON_EXIT_SELF -> if (ours) return null else "CLOSED ITSELF (status ${last.status})"
+            ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "CLOSED WITH ANOTHER APP IT WAS USING"
             else -> return null
         }
         return buildString {
@@ -486,9 +504,10 @@ object CrashCatcher {
                 if (askedAt == 0L || heartbeatAnswered) {
                     if (written) {
                         if (heartbeatAnswered && !memoryNearlyFull()) {
-                            playbackSamples.recovered(responseAt - askedAt, samples)?.let {
+                            val movie = playbackSamples.recovered(responseAt - askedAt, samples)
+                            (movie ?: longFreeze(responseAt - askedAt, ownLines, samples))?.let {
                                 runCatching {
-                                    saveStartupIncident(app, RECOVERED_FILE, RECOVERED_HEADING, it)
+                                    saveStartupIncident(app, RECOVERED_FILE, if (movie != null) RECOVERED_HEADING else LONG_FREEZE_HEADING, it)
                                     // This heartbeat already has a more informative record. A later
                                     // startup milestone can still update the separate slow-start file.
                                     savedSlowSnapshot = MovieStartupTrace.slowSnapshot()
@@ -561,6 +580,17 @@ object CrashCatcher {
         }, "FreezeWatchdog").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }.start()
     }
 
+    /** A freeze that went away by itself, when it was long enough to be reported; null for a shorter one. */
+    internal fun longFreeze(frozenMs: Long, ownLines: Map<String, Int>, looks: List<String>): String? {
+        if (frozenMs < LONG_FREEZE_MS) return null
+        return buildString {
+            appendLine("The app answered again after ${frozenMs / 1000}s.")
+            appendLine("The app's own code seen meanwhile (most often first):")
+            ownLines.entries.sortedByDescending { it.value }.take(25).forEach { (line, n) -> appendLine("    ${n}x  $line") }
+            looks.forEach { appendLine(); appendLine(it) }
+        }.trimEnd()
+    }
+
     @Volatile private var appContext: Context? = null
 
     /** More than 90% of the memory the app may use is taken. */
@@ -593,6 +623,10 @@ object CrashCatcher {
         } ?: "?"
         "App open ${sinceStart}s · box on ${boxOn / 1440}d ${boxOn / 60 % 24}h ${boxOn % 60}m · app updated $updated · Java heap ${usedMb}/${maxMb} MiB used/max"
     }.getOrDefault("")
+
+    /** What fits when there is hardly any memory left. */
+    private fun shortReport(thread: Thread, error: Throwable): String =
+        "Nuvio Launcher ${BuildConfig.VERSION_NAME}\nThread: ${thread.name}\nROOT CAUSE: ${error.javaClass.name}\n" + error.stackTrace.take(8).joinToString("\n") { "    at $it" }
 
     private fun buildReport(thread: Thread, error: Throwable): String {
         // Put the root cause first: it's the most useful line when reading from a TV screen.
