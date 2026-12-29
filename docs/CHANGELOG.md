@@ -189,6 +189,7 @@ Everything since 1.3.0-beta.3.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
 - Player: a second subtitle you turn off stays off for that movie or show, also on the next episode, with another source and when you open it again.
+- Player: the next episode no longer shows the last episode's second subtitle, and the two subtitles are no longer drawn on top of each other.
 - Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.
 - Settings › Layout: Autoplay Trailer and the side menu's blur also say when Performance Mode has turned them off, and turning one on there makes it work.
 - Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
