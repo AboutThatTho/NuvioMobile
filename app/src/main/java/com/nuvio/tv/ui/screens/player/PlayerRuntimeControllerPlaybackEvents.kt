@@ -802,9 +802,13 @@ fun PlayerRuntimeController.onEvent(
             )
             currentPlayerSettingsForReport = updatedSettings
             _uiState.update { it.copy(audioTranscodingMode = event.mode) }
-            applyAudioTranscodingModeInPlace(updatedSettings)
-            scope.launch {
+            // Saved first: a player that is built again reads it from there. Then a moment, as each press of the button
+            // is the next choice and could start the video again.
+            audioTranscodingModeJob?.cancel()
+            audioTranscodingModeJob = scope.launch {
                 playerSettingsDataStore.setAudioTranscodingMode(event.mode)
+                delay(700)
+                applyAudioTranscodingModeInPlace(currentPlayerSettingsForReport)
             }
         }
         is PlayerEvent.OnSetCenterMixLevelDb -> {

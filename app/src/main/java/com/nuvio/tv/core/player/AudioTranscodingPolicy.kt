@@ -114,6 +114,14 @@ internal object AudioTranscodingPolicy {
         return format.channelCount > 2 || format.channelCount <= 0 || isDtsOrTrueHd
     }
 
+    /**
+     * Going from [previous] to [next] while [playing] is heard needs the player built again: a decoder keeps the output
+     * it was made with, so sound that was being converted, or is about to be, went on as it was.
+     */
+    fun needsNewPlayer(previous: AudioTranscodingPlan, next: AudioTranscodingPlan, playing: Format?): Boolean =
+        previous.forceAc3Capabilities != next.forceAc3Capabilities ||
+            previous != next && (shouldTranscodeFormat(previous, playing) || shouldTranscodeFormat(next, playing))
+
     fun preferredOutputFormats(plan: AudioTranscodingPlan, inputFormat: Format): List<Format> {
         if (!shouldTranscodeFormat(plan, inputFormat)) return emptyList()
         return if (plan.preferEac3) {
