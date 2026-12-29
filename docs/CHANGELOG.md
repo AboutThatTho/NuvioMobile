@@ -27,6 +27,8 @@ Everything since 1.3.0-beta.3.
 - Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.
 - Ambient Mode: Allow TV to Sleep lets the TV go to sleep by its own timers while the pictures show. It is off unless you turn it on.
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
+- nuTube: pressing Down from the tabs works again after you've moved along the first row. It used to do nothing.
+- nuTube: Download opens with the best quality highlighted, not "Save to" at the bottom.
 - On Demand: when a movie only your provider has comes to its end, you go back to On Demand. It used to open a page that said no add-on knows it.
 - On Demand on a TV: in the Classic and Grid layouts the page starts under the buttons at the top, which used to cover the group names. Turning Tidy View off keeps you on its switch.
 - Player: Audio Transcoding replaces Force AC-3. Choose Dolby Digital or Dolby Digital Plus, and which sound formats are converted to it for a soundbar or TV that can't play them. Your old choice carries over (by HeliumMarcos, #144).

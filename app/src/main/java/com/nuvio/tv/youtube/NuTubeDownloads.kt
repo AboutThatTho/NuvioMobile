@@ -83,6 +83,9 @@ internal fun youTubeDownloadChoices(formats: List<MediaFormat>, userAgent: Strin
         .sortedByDescending { it.height }
 }
 
+private fun YtDownloadChoice.sizeLabel(context: android.content.Context): String? =
+    bytes.takeIf { it > 0 }?.let { RecordingStorage.sizeLabel(context, it) }
+
 private enum class DownloadPage { QUALITY, SAVE_TO }
 
 /**
@@ -169,28 +172,30 @@ internal fun NuTubeDownloadSheet(target: YtDownloadTarget, feed: YouTubeViewMode
             onClose = onClose,
         ) { first ->
             val list = choices
-            when {
-                existing != null -> NuTubeSheetRow(
-                    label = stringResource(
+            val best = list?.firstOrNull()
+            // One row whatever it says, so the highlight stays on it when the sizes have been found.
+            NuTubeSheetRow(
+                label = when {
+                    existing != null -> stringResource(
                         if (existing.status == VodDownloadStatus.COMPLETE) R.string.nutube_dl_saved else R.string.nutube_dl_in_progress
-                    ),
-                    value = listOfNotNull(
+                    )
+                    problem != null -> checkNotNull(problem)
+                    best == null -> stringResource(R.string.nutube_dl_finding)
+                    else -> "${best.height}p"
+                },
+                value = when {
+                    existing != null -> listOfNotNull(
                         existing.height.takeIf { it > 0 }?.let { "${it}p" },
                         existing.total.takeIf { it > 0 }?.let { RecordingStorage.sizeLabel(context, it) },
-                    ).joinToString(" · ").ifBlank { null },
-                    requester = first,
-                    onClick = onClose,
-                )
-                problem != null -> NuTubeSheetRow(checkNotNull(problem), requester = first, onClick = onClose)
-                list == null -> NuTubeSheetRow(stringResource(R.string.nutube_dl_finding), requester = first, onClick = {})
-                else -> list.forEachIndexed { i, choice ->
-                    NuTubeSheetRow(
-                        label = "${choice.height}p",
-                        value = choice.bytes.takeIf { it > 0 }?.let { RecordingStorage.sizeLabel(context, it) },
-                        requester = if (i == 0) first else null,
-                        onClick = { start(choice) },
-                    )
-                }
+                    ).joinToString(" · ").ifBlank { null }
+                    problem != null -> null
+                    else -> best?.sizeLabel(context)
+                },
+                requester = first,
+                onClick = { if (existing != null || problem != null) onClose() else best?.let { start(it) } },
+            )
+            if (existing == null && problem == null) list?.drop(1)?.forEach { choice ->
+                NuTubeSheetRow(label = "${choice.height}p", value = choice.sizeLabel(context), onClick = { start(choice) })
             }
             Spacer(Modifier.height(10.dp))
             NuTubeSheetRow(

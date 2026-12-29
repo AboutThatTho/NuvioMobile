@@ -165,9 +165,14 @@ internal fun Modifier.feedRowsKeys(nav: FeedNavigation, rowsState: LazyListState
         )
 }
 
-/** On a row: Up and Down enter it at its first card; from the side (the side menu), at the card it was on. */
-internal fun Modifier.feedRow(nav: FeedNavigation, key: String, scope: CoroutineScope): Modifier =
+/**
+ * On a row: Up and Down enter it at its first card; from the side (the side menu), at the card it was on.
+ * [firstCard]: what the buttons above ask for on Down. Its card is gone while the row is part-way along, so the row answers for it.
+ */
+@Composable
+internal fun Modifier.feedRow(nav: FeedNavigation, key: String, scope: CoroutineScope, firstCard: FocusRequester? = null): Modifier =
     this.focusRequester(nav.rowFocus(key))
+        .then(if (firstCard != null && nav.rowState(key).partWayAlong()) Modifier.focusRequester(firstCard) else Modifier)
         .focusProperties {
             onExit = { nav.rowFocus(key).saveFocusedChild() }
             onEnter = {
@@ -184,3 +189,7 @@ internal fun Modifier.feedRow(nav: FeedNavigation, key: String, scope: Coroutine
             }
         }
         .focusGroup()
+
+/** Whether the row's first card has scrolled out; read this way, the row isn't drawn again for every card it passes. */
+@Composable
+private fun LazyListState.partWayAlong(): Boolean = remember(this) { derivedStateOf { firstVisibleItemIndex > 0 } }.value
