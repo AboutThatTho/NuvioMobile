@@ -833,6 +833,29 @@ class HomeStartupReviewFixesTest {
         runCurrent()
     }
 
+    @Test
+    fun `a row further down takes its new name when the language changes`() = runHomeTest {
+        val names = mutableListOf<String>()
+        val ids = List(8) { "c$it" }
+        val viewModel = newViewModel(catalogRepository = mockk(relaxed = true) {
+            every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
+                names += arg<String>(4)
+                flowOf(NetworkResult.Success(testRow("addon1", arg(3)).copy(catalogName = arg(4))))
+            }
+        })
+        viewModel.startCatalogLoad(HomeLayout.MODERN, ids)
+        advance(2_000)
+        viewModel.requestLazyCatalogLoad(key("c7"))
+        advance(2_000)
+        assertTrue("$names", "Catalog c7" in names && "Catalog c6" !in names)
+
+        val addon = testAddon("addon1", ids)
+        viewModel.loadAll(addon.copy(catalogs = addon.catalogs.map { it.copy(name = it.name.replace("Catalog", "Katalog")) }))
+        advance(2_000)
+        assertEquals("Katalog c7", viewModel.readCatalogRow(key("c7"))?.catalogName)
+        assertTrue("$names", "Katalog c6" !in names) // Never shown: still waits for its place
+    }
+
     private fun catalogGates(vararg catalogIds: String): CatalogGates =
         catalogIds.associateWith { CompletableDeferred<NetworkResult<CatalogRow>>() }
 

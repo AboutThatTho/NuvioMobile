@@ -502,6 +502,8 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             )
         }
 
+        reloadRenamedRows(lazyHomeCatalogs, generation)
+
         if (!shouldHoldStartupFlush && pendingCatalogLoads > 0) {
             // Immediately schedule an update so placeholder rows appear in the UI
             // while catalogs are still loading.

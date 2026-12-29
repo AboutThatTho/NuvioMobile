@@ -1074,7 +1074,7 @@ private fun gridSectionName(name: String, type: String, addonId: String, typeSuf
         "series" -> stringResource(R.string.type_series)
         else -> type.replaceFirstChar { it.uppercase() }
     }
-    return if (typeSuffix && label.isNotBlank() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(addonId)) "$shown - $label" else shown
+    return if (typeSuffix && label.isNotBlank() && !com.nuvio.tv.core.catalog.BuiltInCatalogs.namesItself(addonId)) "$shown - $label" else shown
 }
 
 @Composable

@@ -115,6 +115,10 @@ class BuiltInCatalogs @Inject constructor(
         fun isBuiltInKey(key: String): Boolean =
             key.startsWith(ADDON_ID_PREFIX) || key.startsWith(BASE_PREFIX) || key.startsWith(ASK_KEY_PREFIX) || key in ownKeys
 
+        /** A row Nuvio makes and names itself: its name goes without the catalog's " - Movie" ("Picked for You - Discover"). */
+        fun namesItself(addonId: String): Boolean =
+            addonId.startsWith(ADDON_ID_PREFIX) || addonId == AskCatalogProvider.ADDON_ID || com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(addonId)
+
         val None = BuiltInCatalogs(emptySet())
     }
 }
