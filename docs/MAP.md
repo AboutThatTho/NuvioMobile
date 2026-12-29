@@ -286,6 +286,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LinkSweep.kt`: LinkSweep
 - `PlainWebLink.kt`: PlainWebLink
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
+- `SoundSupport.kt`: SoundSupport
 - `SourceHealth.kt`: SourceHealth
 - `SourceWarmUp.kt`: SourceWarmUp
 - `StreamListFilter.kt`: StreamTagGroup, StreamTag, StreamListChoice, StreamListTally, StreamListFilter
@@ -1440,6 +1441,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EarlyVideoTest.kt`: EarlyVideoTest
 - `LinkSweepTest.kt`: LinkSweepTest
 - `PlainWebLinkTest.kt`: PlainWebLinkTest
+- `SoundSupportTest.kt`: SoundSupportTest
 - `StreamListFilterTest.kt`: StreamListFilterTest
 - `WatchQueueTest.kt`: WatchQueueTest
 - `WholeSeasonFilesTest.kt`: WholeSeasonFilesTest
