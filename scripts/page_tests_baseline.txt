@@ -3,7 +3,6 @@
 Detail
 Stream
 Search
-Library
 PlaylistDownloads
 DownloadsPage
 LiveTvPlayer

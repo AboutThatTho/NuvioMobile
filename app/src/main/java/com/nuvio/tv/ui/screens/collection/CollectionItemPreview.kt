@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
+import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -35,7 +36,17 @@ internal fun collectionPreviewItem(items: List<MetaPreview>, focusedKey: String?
     return items.getOrNull(index)?.takeIf { "${it.id}_$index" == focusedKey } ?: items.firstOrNull()
 }
 
-/** Non-interactive title information alongside the collection's poster grid. */
+/** These details, with the ones that are missing taken from the title's full [meta]. */
+internal fun MetaPreview.withMissingFrom(meta: Meta): MetaPreview = copy(
+    logo = logo?.takeIf { it.isNotBlank() } ?: meta.logo,
+    description = description?.takeIf { it.isNotBlank() } ?: meta.description,
+    genres = genres.ifEmpty { meta.genres },
+    imdbRating = imdbRating ?: meta.imdbRating,
+    releaseInfo = releaseInfo?.takeIf { it.isNotBlank() } ?: meta.releaseInfo,
+    runtime = runtime?.takeIf { it.isNotBlank() } ?: meta.runtime
+)
+
+/** Non-interactive title information alongside a poster grid (a collection's Tabs, Library). */
 @Composable
 internal fun CollectionItemPreview(
     item: MetaPreview?,

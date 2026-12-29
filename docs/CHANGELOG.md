@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Library on a TV has a new look: the filters are small drop-downs on one line at the top, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
+- Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
 - Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
 - Setup has fewer screens: one scan of the QR code starts everything. You sign in to Nuvio on your phone while the TV sets itself up, and Home opens by itself when both are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.

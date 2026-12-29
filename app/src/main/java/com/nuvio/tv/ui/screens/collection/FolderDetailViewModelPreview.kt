@@ -185,16 +185,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
                     previewMetadataResolved = true
                     val meta = metaResult.data
                     if (tabbedPreview && !(needsExternalAddon && externalMetaEnabled)) {
-                        updateItemInTabs(item.id) { merged ->
-                            merged.copy(
-                                logo = merged.logo?.takeIf { it.isNotBlank() } ?: meta.logo,
-                                description = merged.description?.takeIf { it.isNotBlank() } ?: meta.description,
-                                genres = merged.genres.ifEmpty { meta.genres },
-                                imdbRating = merged.imdbRating ?: meta.imdbRating,
-                                releaseInfo = merged.releaseInfo?.takeIf { it.isNotBlank() } ?: meta.releaseInfo,
-                                runtime = merged.runtime?.takeIf { it.isNotBlank() } ?: meta.runtime
-                            )
-                        }
+                        updateItemInTabs(item.id) { merged -> merged.withMissingFrom(meta) }
                     } else if (artworkStillMissing) {
                         // Only apply artwork — TMDB already provided the rest.
                         updateItemInTabs(item.id) { merged ->
