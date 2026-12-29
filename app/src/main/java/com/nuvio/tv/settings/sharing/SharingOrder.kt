@@ -85,7 +85,9 @@ internal object SharingOrder {
         group(HOME_SCREEN, "launcher_card_shape", "launcher_rows")
 
     private val bufferingSections: Map<String, String> =
-        group(AUDIO_OUT, "audio_amplification_db", "audio_output_channels", "center_mix_level_db", "downmix_enabled", "downmix_lfe_level",
+        group(AUDIO_OUT, "audio_amplification_db", "audio_output_channels", "audio_transcoding_mode",
+            "audio_transcoding_ac3_codecs", "audio_transcoding_eac3_codecs", "limit_eac3_to_five_one",
+            "center_mix_level_db", "downmix_enabled", "downmix_lfe_level",
             "downmix_normalization_enabled", "force_optical_passthrough", "maintain_original_audio_on_downmix", "night_mode",
             "persist_audio_amplification", "skip_silence") +
         group(VIDEO_HDR, "dv7_handling_mode", "dv7_libdovi_mode_override", "experimental_dv5_to_dv81_enabled",

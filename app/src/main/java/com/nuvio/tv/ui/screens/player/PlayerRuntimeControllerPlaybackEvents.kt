@@ -8,6 +8,7 @@ import androidx.media3.exoplayer.SeekParameters
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.BitrateAwareLoadControl
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.repository.SkipInterval
 import kotlinx.coroutines.delay
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.data.local.resetAssSubtitleAppearance
 import com.nuvio.tv.data.local.resetSubtitleAppearance
 import com.nuvio.tv.data.local.setAudioAmplificationDb
+import com.nuvio.tv.data.local.setAudioTranscodingMode
 import com.nuvio.tv.data.local.setCenterMixLevelDb
 import com.nuvio.tv.data.local.setNightMode
 import com.nuvio.tv.data.local.setPersistAudioAmplification
@@ -791,6 +793,18 @@ fun PlayerRuntimeController.onEvent(
             applyNightMode(event.mode)
             scope.launch {
                 playerSettingsDataStore.setNightMode(event.mode)
+            }
+        }
+        is PlayerEvent.OnSetAudioTranscodingMode -> {
+            val updatedSettings = currentPlayerSettingsForReport.copy(
+                audioTranscodingMode = event.mode,
+                forceOpticalPassthrough = event.mode == AudioTranscodingMode.AC3
+            )
+            currentPlayerSettingsForReport = updatedSettings
+            _uiState.update { it.copy(audioTranscodingMode = event.mode) }
+            applyAudioTranscodingModeInPlace(updatedSettings)
+            scope.launch {
+                playerSettingsDataStore.setAudioTranscodingMode(event.mode)
             }
         }
         is PlayerEvent.OnSetCenterMixLevelDb -> {

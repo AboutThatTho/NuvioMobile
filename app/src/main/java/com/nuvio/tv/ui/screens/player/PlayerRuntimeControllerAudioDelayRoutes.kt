@@ -7,6 +7,7 @@ import android.os.Build
 import android.util.Log
 import com.nuvio.tv.data.local.AudioOutputChannels
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** Debounce window so flapping add/remove events coalesce into one route decision. */
@@ -207,36 +208,75 @@ internal fun PlayerRuntimeController.applyBluetoothAudioRouteInPlace(isBluetooth
     sink?.setBluetoothForcePcm(isBluetooth)
 
     val settings = currentPlayerSettingsForReport
-    val forceOptical = !isBluetooth &&
-        settings.forceOpticalPassthrough &&
-        settings.decoderPriority != 0
+    val transcodingPlan = com.nuvio.tv.core.player.AudioTranscodingPolicy.resolve(
+        settings = settings,
+        isBluetooth = isBluetooth,
+        eac3EncoderAvailable = Eac3TranscodingSupport.available,
+        retryEac3AtFiveOne = retryEac3AtFiveOneForStreamUrl == currentStreamUrl
+    )
+    sink?.setAudioTranscodingPlan(transcodingPlan)
     val downmixEnabled = settings.effectiveDownmixEnabled || isBluetooth
     val outputChannels = if (isBluetooth) {
         AudioOutputChannels.CHANNELS_2_0
     } else {
         settings.audioOutputChannels
     }
-    ffmpegAudioRenderer?.setForceOpticalPassthrough(forceOptical)
-    if (downmixEnabled) {
-        ffmpegAudioRenderer?.setAudioOutputChannels(
-            outputChannels.ffmpegLayoutName,
-            outputChannels.channelCount
-        )
-        ffmpegAudioRenderer?.setDownmixNormalizationEnabled(!settings.maintainOriginalAudioOnDownmix)
-        ffmpegAudioRenderer?.setLfeMixLevel(settings.downmixLfeLevel.level)
-    } else {
-        ffmpegAudioRenderer?.setAudioOutputChannels(null, 0)
-        ffmpegAudioRenderer?.setDownmixNormalizationEnabled(false)
-        ffmpegAudioRenderer?.setLfeMixLevel(0f)
-    }
+    ffmpegAudioRenderer?.applyDownmixSettings(
+        downmixEnabled = downmixEnabled,
+        audioOutputChannels = outputChannels,
+        downmixNormalizationEnabled = !settings.maintainOriginalAudioOnDownmix,
+        lfeMixLevel = settings.downmixLfeLevel.level,
+        audioTranscodingPlan = transcodingPlan
+    )
 
     sink?.notifyAudioProcessingRequirementChanged()
+    updateAudioControlAvailability()
     _exoPlayer?.let { player ->
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().build()
         if (!wasPlaying || userPausedManually) {
             player.playWhenReady = false
             player.pause()
         }
+    }
+}
+
+/** Updates selective audio transcoding live during ExoPlayer playback, rebuilding only if needed. */
+internal fun PlayerRuntimeController.applyAudioTranscodingModeInPlace(
+    settings: com.nuvio.tv.data.local.PlayerSettings
+) {
+    val isBluetooth = currentAudioOutputRoute?.isBluetooth == true ||
+        AudioOutputRouteDetector.isBluetoothMediaOutput(context)
+    val previousPlan = playbackSpeedAwareAudioSink?.getAudioTranscodingPlan()
+        ?: com.nuvio.tv.core.player.AudioTranscodingPlan.INACTIVE
+    val newPlan = com.nuvio.tv.core.player.AudioTranscodingPolicy.resolve(
+        settings = settings,
+        isBluetooth = isBluetooth,
+        eac3EncoderAvailable = Eac3TranscodingSupport.available,
+        retryEac3AtFiveOne = retryEac3AtFiveOneForStreamUrl == currentStreamUrl
+    )
+    val needsCapabilitiesRebuild = previousPlan.forceAc3Capabilities != newPlan.forceAc3Capabilities
+    if (needsCapabilitiesRebuild &&
+        currentInternalPlayerEngine == com.nuvio.tv.data.local.InternalPlayerEngine.EXOPLAYER &&
+        _exoPlayer != null
+    ) {
+        val savedPosition = _exoPlayer?.currentPosition?.takeIf { it > 0L } ?: 0L
+        val paused = userPausedManually
+        scope.launch {
+            releasePlayer(flushPlaybackState = false)
+            if (savedPosition > 0L) {
+                _uiState.update { it.copy(pendingSeekPosition = savedPosition) }
+            }
+            reinitializeCurrentStream(startPaused = paused)
+        }
+        return
+    }
+    playbackSpeedAwareAudioSink?.setAudioTranscodingPlan(newPlan)
+    ffmpegAudioRenderer?.let { renderer ->
+        Eac3TranscodingSupport.applyPlan(renderer, newPlan)
+    }
+    playbackSpeedAwareAudioSink?.notifyAudioProcessingRequirementChanged()
+    _exoPlayer?.let { player ->
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().build()
     }
 }
 

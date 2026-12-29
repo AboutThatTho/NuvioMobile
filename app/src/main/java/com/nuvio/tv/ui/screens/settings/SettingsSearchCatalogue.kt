@@ -409,7 +409,13 @@ internal fun settingsSearchCatalogue(
             row(R.string.audio_enable_downmix_title, R.string.audio_enable_downmix_subtitle)
             row(R.string.audio_number_of_channels)
             if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.audio_tunneled, R.string.audio_tunneled_sub)
-            row(R.string.audio_force_optical_passthrough, R.string.audio_force_optical_passthrough_sub)
+            row(R.string.audio_transcoding_title, R.string.audio_transcoding_sub)
+            row(R.string.audio_transcoding_codec_truehd, R.string.audio_transcoding_codec_truehd_sub)
+            row(R.string.audio_transcoding_codec_dts, R.string.audio_transcoding_codec_dts_sub)
+            row(R.string.audio_transcoding_codec_dts_hd, R.string.audio_transcoding_codec_dts_hd_sub)
+            row(R.string.audio_transcoding_codec_eac3, R.string.audio_transcoding_codec_eac3_sub)
+            row(R.string.audio_transcoding_codec_other, R.string.audio_transcoding_codec_other_sub)
+            row(R.string.audio_transcoding_limit_eac3_51, R.string.audio_transcoding_limit_eac3_51_sub)
         }
         playback(PlaybackSection.SUBTITLES) {
             row(R.string.sub_preferred_lang)
