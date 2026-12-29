@@ -474,7 +474,7 @@ fun OnDemandHomeScreen(
                     val choices by viewModel.playlistChoices.collectAsStateWithLifecycle()
                     val picked by viewModel.pickedPlaylist.collectAsStateWithLifecycle()
                     MuiTidyHeader(
-                        playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, onPick = { viewModel.pickPlaylist(it) }) }) else null,
+                        playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, redesigned = true, onPick = { viewModel.pickPlaylist(it) }) }) else null,
                         moviesSelected = shownKind == VodKind.MOVIE,
                         showKinds = hasMovies && hasSeries,
                         onMovies = { switchTo(VodKind.MOVIE) },
@@ -795,16 +795,17 @@ internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: ()
     )
 }
 
-/** The playlist button at the top of the page and its list, dropping down from it. */
+/** The playlist button at the top of the page and its list, dropping down from it. [redesigned]: beside the redesigned page's own tabs. */
 @Composable
 internal fun PlaylistPicker(
     choices: List<OnDemandViewModel.VodPlaylistChoice>,
     picked: String?,
+    redesigned: Boolean = false,
     onPick: (String?) -> Unit
 ) {
     var open by remember { mutableStateOf(false) }
     val label = choices.firstOrNull { it.id == picked }?.name ?: stringResource(R.string.iptv_od_all_playlists)
-    MenuButton({ open = true }) { place, press -> MuiPlaylistButton(label, place, press) }
+    MenuButton({ open = true }) { place, press -> if (redesigned) MuiPlaylistButton(label, place, press) else PlaylistButton(label, place, press) }
     if (open) NuvioChoiceMenu(
         title = stringResource(R.string.iptv_od_show_from),
         // A hidden playlist stays in the list, to read why it can't be picked.

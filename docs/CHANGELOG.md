@@ -201,6 +201,7 @@ Everything since 1.3.0-beta.3.
 - On Demand: a group your provider brings back at the top of the page always shows. Sometimes it stayed away until you restarted the app.
 - On Demand on a phone: the arrow beside a row's name opens the whole list in the Modern layout. It did nothing before.
 - Update Now on a playlist updates its movies and series too, not only its channels.
+- On Demand: the playlist button looks like the buttons beside it and follows your theme. It could be black.
 
 ## 1.3.0-beta.3
 

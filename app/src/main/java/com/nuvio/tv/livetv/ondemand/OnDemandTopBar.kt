@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
@@ -25,6 +26,10 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.ButtonDefaults
+import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.spokenSwitch
 import com.nuvio.tv.mobile.LocalStatusBarRoom
@@ -138,7 +143,15 @@ internal fun OnDemandUnderTopBar(shown: Boolean, content: @Composable () -> Unit
 /** "Tidy View" with a small on/off switch: Trending rows and Genres / Directors instead of the groups. */
 @Composable
 private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
-    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { NuvioSwitch(on, ink = androidx.tv.material3.LocalContentColor.current) }
+    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { NuvioSwitch(on, ink = LocalContentColor.current) }
+)
+
+/** "Playlist  All Playlists ▾", as the buttons beside it. */
+@Composable
+internal fun PlaylistButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
+    label, onClick, modifier,
+    leading = { Text(stringResource(R.string.iptv_od_playlist), color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1) },
+    trailing = { Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize)) }
 )
 
 /** Movies, Series or Downloads: Nuvio's tab (ui/components/NuvioTabs.kt). */
