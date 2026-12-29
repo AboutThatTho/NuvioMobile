@@ -387,7 +387,8 @@ fun DiscoverScreen(
                 val play = { id: String -> readyModel.prepare(id) { onPlayMix(id) } }
                 val open = { id: String -> readyModel.prepare(id) { onOpenMix(id) } }
                 Box(heroBox.weight(1f), contentAlignment = heroPlace) {
-                    DiscoverReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
+                    if (readyState.failed) DiscoverReadyFailed(::focus, readyModel::retry)
+                    else DiscoverReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
                 }
                 DiscoverReadyTabs(
                     state = readyState,
@@ -398,6 +399,7 @@ fun DiscoverScreen(
                 )
                 DiscoverReadyTiles(readyState, stripHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
                 DiscoverReadyFirstFocus(readyState, viewModel.focusKey, entry)
+                DiscoverReadyAfterRetry(readyState, viewModel.focusKey, entry)
             } else if (countryOpen) {
                 val row = countryState.shownTab
                 val title = countryState.focusedTitle
