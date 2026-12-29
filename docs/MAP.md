@@ -3836,6 +3836,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/home
 
+- `AppsRowHeroAnchor.kt`: AppsRowHeroAnchor, VerticalRowSpan, findAppsRowHeroAnchor(), appsRowFitsBelowAnchor(), resolveHeroRowKeyForAppsAnchor(), resolveHeroItemIndexForAppsAnchor(), resolveAppsRowJumpScrollIndex(), calculateModernHomeVerticalScrollDistance(), toVerticalRowSpans()
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
 - `ClassicHomeContent.kt`: ClassicHomeContent(), toClassicFocusArtwork()
 - `ContinueWatchingAiringRules.kt`: FullyWatchedNextUpAction, fullyWatchedNextUpAction(), shouldDropFullyWatchedNextUpFromContinueWatching(), legacyShouldDropFullyWatchedNextUp(), mergeAiredNextEpisodeIntoBadgeCache(), isFullyWatchedAgainstAiredList()

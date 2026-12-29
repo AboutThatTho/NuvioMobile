@@ -174,6 +174,7 @@ internal fun ModernHomeRowsList(
     onExpansionInteractionNonceChange: (Int) -> Unit,
     blockLeftOnFirstExpandedItem: Boolean = false,
     onTopRowUp: (() -> Boolean)? = null,
+    rowHeightsPx: StableRef<MutableMap<String, Float>>? = null,
     modifier: Modifier = Modifier
 ) {
     // The Live TV row is a drawer over the row it belongs to: Continue Watching, or the first row without it.
@@ -544,6 +545,7 @@ internal fun ModernHomeRowsList(
                         .onPlaced {
                             rowBottomPx.floatValue = it.positionInParent().y + it.size.height
                             rowHeightPx.floatValue = it.size.height.toFloat()
+                            rowHeightsPx?.value?.set(row.key, rowHeightPx.floatValue)
                             if (rowIndex == 0) heroPeek?.measured(it.size.height, rowsViewportPx)
                         }
                         .graphicsLayer {
