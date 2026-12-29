@@ -72,7 +72,7 @@ object NuTubeSabr {
         val stream = streams[videoId] ?: return others()
         val manifest = SabrManifestParser.parse(stream.info)?.let(YouTubeAudioTracks::tidy) ?: return others()
         manifest.setSessionRefresher { token, callback -> refreshes.execute { callback.onSession(newSession(videoId, stream, token)) } }
-        val media = SabrMediaSource(item, manifest, http, SabrErrorPolicy)
+        val media = SabrMediaSource(item, manifest, http, SabrErrorPolicy(videoId))
         return if (stream.hasCaptions || addedSubtitles) MergingMediaSource(media, others()) else media
     }
 
@@ -108,12 +108,17 @@ object NuTubeSabr {
     }
 }
 
-/** A refused SABR stream stays refused: the error comes at once, and the player goes on with plain streams. */
+/**
+ * A refused SABR stream stays refused: it isn't asked again, and the player goes on with plain streams once it has played what it had.
+ * Those are looked up at once, as they are when a request has failed twice.
+ */
 @OptIn(UnstableApi::class)
-private object SabrErrorPolicy : DefaultLoadErrorHandlingPolicy() {
-    override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long =
-        if (SabrErrors.isFatal(loadErrorInfo.exception) || loadErrorInfo.exception.mediaHttpStatus() == 403) C.TIME_UNSET
-        else super.getRetryDelayMsFor(loadErrorInfo)
+internal class SabrErrorPolicy(private val videoId: String) : DefaultLoadErrorHandlingPolicy() {
+    override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
+        val refused = SabrErrors.isFatal(loadErrorInfo.exception) || loadErrorInfo.exception.mediaHttpStatus() == 403
+        if (refused || loadErrorInfo.errorCount == 2) NuTubeStreamRefresh.prepareToLeaveSabr(videoId)
+        return if (refused) C.TIME_UNSET else super.getRetryDelayMsFor(loadErrorInfo)
+    }
 
     override fun getFallbackSelectionFor(
         fallbackOptions: LoadErrorHandlingPolicy.FallbackOptions,

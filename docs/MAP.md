@@ -1244,7 +1244,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll()
-- `NuTubeSabr.kt`: NuTubeSabr
+- `NuTubeSabr.kt`: NuTubeSabr, SabrErrorPolicy
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
 - `NuTubeSeekPictures.kt`: NuTubeSeekPictures

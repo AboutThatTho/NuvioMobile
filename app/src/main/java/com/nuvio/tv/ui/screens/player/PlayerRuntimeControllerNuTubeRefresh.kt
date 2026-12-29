@@ -25,12 +25,12 @@ internal fun PlayerRuntimeController.tryNuTubeStreamRefresh(
     errorMessage: String
 ): Boolean {
     val videoId = nuTubeVideoId() ?: return false
-    NuTubeStreamRefresh.forget(videoId)
     if (NuTubeSabr.videoIdOf(currentStreamUrl) != null && error.isFromTheStream()) {
         Log.w(PlayerRuntimeController.TAG, "nuTube $videoId: the SABR stream failed; going on with plain streams", error)
         goOnWithNewLinks(videoId, errorMessage) { NuTubeStreamRefresh.leaveSabr(videoId) }
         return true
     }
+    NuTubeStreamRefresh.forget(videoId)
     if (error.findInvalidResponseCodeException()?.responseCode != 403) return false
     if (!NuTubeStreamRefresh.takeAttempt(videoId)) {
         Log.w(PlayerRuntimeController.TAG, "nuTube $videoId refused again; no refresh left")

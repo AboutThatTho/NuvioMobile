@@ -1,10 +1,14 @@
 package com.nuvio.tv.youtube
 
+import android.net.Uri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.MergingMediaSource
+import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.test.core.app.ApplicationProvider
 import com.liskovsoft.mediaserviceinterfaces.data.MediaFormat
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
@@ -13,6 +17,7 @@ import com.nuvio.sabr.SabrMediaSource
 import com.nuvio.sabr.manifest.SabrManifestParser
 import io.mockk.every
 import io.mockk.mockk
+import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -102,6 +107,33 @@ class NuTubeSabrTest {
         NuTubeSabr.turnOffForAWhile(nowMs = 0L)
         assertTrue(NuTubeSabr.isOff(nowMs = NuTubeSabr.OFF_MS - 1))
         assertFalse(NuTubeSabr.isOff(nowMs = NuTubeSabr.OFF_MS))
+    }
+
+    @Test fun `a refused SABR stream has its plain streams looked up at once, and used when it is left`() = runBlocking {
+        val calls = mutableListOf<String>()
+        val found = YtPlayable(url = "http://127.0.0.1/yt/abc.mpd", title = "", poster = null, videoId = "abc", lookedUpAt = 0L)
+        NuTubeStreamRefresh.register(object : NuTubeStreamRefresh.Source {
+            override fun forget(videoId: String) { calls += "forget" }
+            override fun forgetSabr(videoId: String) { calls += "forgetSabr" }
+            override fun prepare(videoId: String) { calls += "prepare" }
+            override suspend fun refresh(videoId: String): YtPlayable? = null
+            override suspend fun lookup(videoId: String, plain: Boolean) = Result.success(found).also { calls += "lookup plain=$plain" }
+        })
+        val policy = SabrErrorPolicy("abc")
+        fun failed(count: Int, error: IOException = IOException("reset")) =
+            LoadErrorHandlingPolicy.LoadErrorInfo(mockk(relaxed = true), mockk(relaxed = true), error, count)
+
+        assertTrue(policy.getRetryDelayMsFor(failed(1)) >= 0)
+        assertEquals(emptyList<String>(), calls)
+        assertTrue(policy.getRetryDelayMsFor(failed(2)) >= 0)
+        assertEquals(listOf("prepare"), calls)
+        val refused = HttpDataSource.InvalidResponseCodeException(403, null, null, emptyMap(), DataSpec(Uri.EMPTY), ByteArray(0))
+        assertEquals(C.TIME_UNSET, policy.getRetryDelayMsFor(failed(1, refused)))
+        assertEquals(listOf("prepare", "prepare"), calls)
+
+        calls.clear()
+        assertEquals(found, NuTubeStreamRefresh.leaveSabr("abc"))
+        assertEquals(listOf("forgetSabr", "lookup plain=true"), calls)
     }
 
     @Test fun `a video doesn't wait for the TV client to get ready, unless its sound is wanted`() {

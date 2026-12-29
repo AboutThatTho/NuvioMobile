@@ -314,6 +314,14 @@ class YouTubeViewModel @Inject constructor(
             runCatching { service.invalidateFormatCache() }
         }
 
+        override fun forgetSabr(videoId: String) {
+            resolved.remove(videoId)
+        }
+
+        override fun prepare(videoId: String) {
+            lookupById(videoId, "", null, plain = true)
+        }
+
         override suspend fun refresh(videoId: String): YtPlayable? {
             val old = resolved.remove(videoId)
             inflight.remove(videoId)?.cancel()

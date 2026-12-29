@@ -17,6 +17,12 @@ object NuTubeStreamRefresh {
         /** Drops the cached links for [videoId], so the next play looks the video up again. */
         fun forget(videoId: String)
 
+        /** Drops the kept answer with [videoId]'s SABR stream, not its plain streams. */
+        fun forgetSabr(videoId: String) {}
+
+        /** Starts looking up [videoId]'s plain streams, for a [lookup] to come. */
+        fun prepare(videoId: String) {}
+
         /** Looks [videoId] up again, after dropping its cached links. Null when nothing playable came back. */
         suspend fun refresh(videoId: String): YtPlayable?
 
@@ -93,10 +99,19 @@ object NuTubeStreamRefresh {
         return lookAgain(videoId)
     }
 
+    /**
+     * [videoId]'s SABR stream failed while the player still has some of it to play: its plain streams are looked up now, so
+     * [leaveSabr] finds them ready.
+     */
+    fun prepareToLeaveSabr(videoId: String) {
+        sources.lastOrNull()?.prepare(videoId)
+    }
+
     /** [videoId]'s SABR stream failed: its plain streams, and for a while the plain streams of every video. */
     suspend fun leaveSabr(videoId: String): YtPlayable? {
         NuTubeSabr.turnOffForAWhile()
-        return lookAgain(videoId)
+        sources.forEach { it.forgetSabr(videoId) }
+        return lookup(videoId, plain = true)?.getOrNull()
     }
 
     private suspend fun lookAgain(videoId: String): YtPlayable? {

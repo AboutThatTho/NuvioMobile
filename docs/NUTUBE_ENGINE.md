@@ -47,7 +47,8 @@ what it has and the server sends the next piece. `sabr-source/` plays them (Smar
   `tvFirst` is for Prefer 5.1 or Dolby sound, which only the TV clients have.
 - `youtube/NuTubeSabr.kt` keeps a video's SABR answer and gives the player a local address (`/yt/<id>.sabr.mpd`) that holds only the
   captions. `PlayerMediaSourceFactory` puts the SABR source beside it. An answer with both kinds plays as plain DASH.
-- When a SABR stream fails for any reason, `tryNuTubeStreamRefresh` goes on with plain streams from the same position, and every video is
+- When a SABR stream fails for any reason, `tryNuTubeStreamRefresh` goes on with plain streams from the same position (looked up
+  when the stream is refused, while the player plays what it still has: `SabrErrorPolicy`), and every video is
   asked for as plain streams for the next 30 minutes. To try it on a build made with `-Pdebuggable=true`: `adb shell setprop debug.nuvio.nutube403 20`.
 - The TV client needs a token, made in a hidden web page (seconds), good for 12 hours and kept between runs. `ensureLoaded` has the engine
   make it as nuTube opens (`warmUpCacheIfNeeded`). Anything that ends in `FormatInfoWrapper.resetClient()` (`invalidateCache()`,
