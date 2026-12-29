@@ -1541,4 +1541,14 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Rule broken, with the measurement: the app closed ("Cannot get View because the Modifier node is not currently attached"), every time
 - Expected: the page turns and what was typed stays
 - Cause: Compose changes a text box's magnifier while the pages move to the other layout; MobileTurnText.kt
-- Test: MobileTurnTextTest
+- Test: MobileTurnTextTest (what was typed stays); the crash only shows on a phone: 10 turns there, with the box in use on the first
+
+### UI-134 After turning the phone, Search's box can't be tapped
+- Status: open (next batch)
+- Severity: medium
+- Seen on: phone
+- Page and steps: open Search, turn the phone either way, tap the box
+- Rule broken, with the measurement: no keyboard and no highlight until the page is opened again; the page's buttons still work. Also in builds from before UI-133
+- Expected: the box takes a tap as before the turn
+- Cause: not found yet
+- Test: none
