@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /** Emit an initial value for every input of Home's combined row stream. */
 internal fun emptyHomeLiveRows(): HomeLiveRows = mockk(relaxUnitFun = true) {
     every { shownRows } returns MutableStateFlow(emptyList())
-    every { nuTubeOn } returns MutableStateFlow(true)
     every { names } returns MutableStateFlow(emptyMap())
     every { emptyRowIds } returns MutableStateFlow(emptySet())
     every { vodRows } returns MutableStateFlow(emptyMap())

@@ -816,7 +816,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Rozloženie lišty prehrávania"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Pridať skupinu playlistu"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Rýchle kanály"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Čo je v aplikácii, poradie v bočnom menu a stránka, ktorou sa otvára. Vypnutá stránka je vypnutá všade."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Čo je v aplikácii, poradie v bočnom menu a stránka, ktorou sa otvára."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK stránku zapne alebo vypne. Šípky ju posúvajú v menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Vypnuté: Nastavenia zmiznú z bočného menu. Ozubené koliesko hore na Domov ich stále otvorí."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tenká čiara medzi stránkami Nuvia a stránkami Live TV. Vypnuté: stránky sú o niečo bližšie pri sebe."</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Zobrazí sa v ponuke samo, keď vaše programy (história sledovania, knižnica alebo zvonček) majú prichádzajúce epizódy"</string>
     <string name="iptv_settings_always_in_the_menu">"Vždy v ponuke"</string>
     <string name="iptv_settings_live_tv_subtitle">"Sprievodca, Nahrávky, riadok Live TV na domovskej obrazovke a kanály vo vyhľadávaní"</string>
-    <string name="iptv_settings_sports_subtitle">"Stránka Šport, pripomienky zápasov a skóre na informačnej lište"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Vypnuté: žiadna stránka On Demand, žiadne On Demand vo vyhľadávaní ani v zozname streamov"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Nie je v ponuke. Filmy a seriály vášho poskytovateľa sa stále zobrazujú vo vyhľadávaní a v zozname streamov"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmy a seriály vášho poskytovateľa: stránka, vo vyhľadávaní a v zozname streamov"</string>

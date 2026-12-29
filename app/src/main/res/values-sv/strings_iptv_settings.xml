@@ -813,7 +813,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Spelfältets layout"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Lägg till en spellistegrupp"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Snabbkanaler"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Vad som finns i appen, ordningen i sidomenyn och sidan den öppnas på. En sida som är av är av överallt."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Vad som finns i appen, ordningen i sidomenyn och sidan den öppnas på."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK slår på eller av en sida. Pilarna flyttar den upp eller ner i menyn."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Av: Inställningar försvinner från sidomenyn. Kugghjulet högst upp på Hem öppnar den ändå."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Den tunna linjen mellan Nuvios sidor och Live TV-sidorna. Av: sidorna ligger lite tätare."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Visas i menyn av sig själv när dina program (tittarhistorik, Bibliotek eller en klocka) har avsnitt på gång"</string>
     <string name="iptv_settings_always_in_the_menu">"Alltid i menyn"</string>
     <string name="iptv_settings_live_tv_subtitle">"Guiden, Inspelningar, Live TV-raden på Hem och kanaler i Sök"</string>
-    <string name="iptv_settings_sports_subtitle">"Sportsidan, matchpåminnelser och resultat i infofältet"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Av: ingen On Demand-sida, ingen On Demand i Sök eller i strömlistan"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Inte i menyn. Din leverantörs filmer och serier visas fortfarande i Sök och i strömlistan"</string>
     <string name="iptv_settings_on_demand_subtitle">"Din leverantörs filmer och serier: sidan, i Sök och i strömlistan"</string>

@@ -817,7 +817,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Bố cục thanh phát"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Thêm nhóm danh sách phát"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Kênh nhanh"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Những gì có trong ứng dụng, thứ tự trong menu bên và trang mở đầu tiên. Trang đã tắt sẽ tắt ở mọi nơi."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Những gì có trong ứng dụng, thứ tự trong menu bên và trang mở đầu tiên."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK để bật hoặc tắt trang. Các mũi tên di chuyển trang trong menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Tắt: Cài đặt không còn trong menu bên. Bánh răng ở đầu Trang chủ vẫn mở được."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Đường mảnh giữa các trang của Nuvio và các trang Live TV. Tắt: các trang nằm gần nhau hơn một chút."</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Hiện riêng trong menu khi các chương trình của bạn (lịch sử xem, Thư viện hoặc chuông) có tập sắp ra"</string>
     <string name="iptv_settings_always_in_the_menu">"Luôn trong menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Hướng dẫn, Bản ghi, hàng Live TV trên Trang chính và các kênh trong Tìm kiếm"</string>
-    <string name="iptv_settings_sports_subtitle">"Trang Thể thao, nhắc nhở trận đấu và tỉ số trên thanh thông tin"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Tắt: không có trang On Demand, không có On Demand trong Tìm kiếm hay trong danh sách luồng"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Không có trong menu. Phim và loạt chương trình của nhà cung cấp vẫn hiện trong Tìm kiếm và trong danh sách luồng"</string>
     <string name="iptv_settings_on_demand_subtitle">"Phim và loạt chương trình của nhà cung cấp: trang, trong Tìm kiếm và trong danh sách luồng"</string>

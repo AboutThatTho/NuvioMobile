@@ -217,6 +217,8 @@ class SportsKnownChannelsTest {
         every { preferences.userState } returns MutableStateFlow(LiveUserState())
         every { preferences.sportsSettingsJson } returns MutableStateFlow(settings.toJson())
         every { preferences.sportsMineJson } returns followsJson
+        every { preferences.homeRowsJson } returns MutableStateFlow(null)
+        every { preferences.playlists } returns MutableStateFlow(emptyList())
         // No profile override. Keep the sidebar choice in the saved Sports settings.
         every { preferences.sportsShowInSidebar } returns MutableStateFlow<Boolean?>(null)
         val channels = mockk<LiveTvChannelStore>()

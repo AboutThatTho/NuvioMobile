@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Διάταξη γραμμής αναπαραγωγής"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Προσθήκη ομάδας λίστας"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Γρήγορα κανάλια"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Τι έχει η εφαρμογή, η σειρά στο πλευρικό μενού και η σελίδα με την οποία ανοίγει. Μια ανενεργή σελίδα είναι ανενεργή παντού."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Τι έχει η εφαρμογή, η σειρά στο πλευρικό μενού και η σελίδα με την οποία ανοίγει."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"Το OK ενεργοποιεί ή απενεργοποιεί μια σελίδα. Τα βέλη τη μετακινούν στο μενού."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Ανενεργό: οι Ρυθμίσεις φεύγουν από το πλευρικό μενού. Το γρανάζι στην κορυφή της Αρχικής τις ανοίγει ακόμα."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Η λεπτή γραμμή ανάμεσα στις σελίδες του Nuvio και του Live TV. Ανενεργό: οι σελίδες είναι λίγο πιο κοντά."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Εμφανίζεται μόνο του στο μενού μόλις οι σειρές σας (ιστορικό παρακολούθησης, Βιβλιοθήκη ή καμπανάκι) έχουν επεισόδια που έρχονται"</string>
     <string name="iptv_settings_always_in_the_menu">"Πάντα στο μενού"</string>
     <string name="iptv_settings_live_tv_subtitle">"Ο οδηγός, οι Εγγραφές, η σειρά Live TV στην Αρχική και κανάλια στην Αναζήτηση"</string>
-    <string name="iptv_settings_sports_subtitle">"Η σελίδα Αθλημάτων, οι υπενθυμίσεις αγώνων και τα σκορ στη μπάρα πληροφοριών"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Απενεργοποιημένο: καμία σελίδα On Demand, κανένα On Demand στην Αναζήτηση ή στη λίστα ροών"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Δεν είναι στο μενού. Οι ταινίες και οι σειρές του παρόχου σας εξακολουθούν να εμφανίζονται στην Αναζήτηση και στη λίστα ροών"</string>
     <string name="iptv_settings_on_demand_subtitle">"Οι ταινίες και οι σειρές του παρόχου σας: η σελίδα, στην Αναζήτηση και στη λίστα ροών"</string>

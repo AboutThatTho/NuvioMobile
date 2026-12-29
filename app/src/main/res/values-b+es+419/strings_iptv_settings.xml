@@ -92,7 +92,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Diseño de la barra de reproducción"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Agregar un grupo de la playlist"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Canales rápidos"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Qué hay en la app, su orden en el menú lateral y la página con la que se abre. Una página desactivada lo está en todas partes."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Qué hay en la app, su orden en el menú lateral y la página con la que se abre."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK activa o desactiva una página. Las flechas la suben o bajan en el menú."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Desactivado: Configuración sale del menú lateral. El engranaje en la parte superior de Inicio la sigue abriendo."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"La línea fina entre las páginas de Nuvio y las de TV en vivo. Desactivada: las páginas quedan un poco más juntas."</string>

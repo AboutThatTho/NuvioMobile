@@ -127,7 +127,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         SideMenuPages.LIVE_TV -> PageRow(stringResource(R.string.iptv_settings_live_tv), stringResource(R.string.iptv_settings_live_tv_subtitle), s.showInSidebar) {
             update { it.copy(showInSidebar = !it.showInSidebar) }
         }
-        SideMenuPages.SPORTS -> PageRow(stringResource(R.string.iptv_settings_sports), stringResource(R.string.iptv_settings_sports_subtitle), sportsSettings.showInSidebar) {
+        SideMenuPages.SPORTS -> PageRow(stringResource(R.string.iptv_settings_sports), stringResource(if (sportsSettings.showInSidebar) R.string.sportsui_settings_scores_and_schedules_and_which_of_your_channels else R.string.sidebar_sports_stays_on), sportsSettings.showInSidebar) {
             sports.updateSettings { it.copy(showInSidebar = !it.showInSidebar) }
         }
         SideMenuPages.ON_DEMAND -> {

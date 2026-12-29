@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Raspored trake za reprodukciju"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Dodaj grupu s popisa"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Brzi kanali"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Što je u aplikaciji, redoslijed u bočnom izborniku i stranica na kojoj se otvara. Isključena stranica isključena je svugdje."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Što je u aplikaciji, redoslijed u bočnom izborniku i stranica na kojoj se otvara."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK uključuje ili isključuje stranicu. Strelice je pomiču po izborniku."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Isključeno: Postavke nestaju iz bočnog izbornika. Zupčanik na vrhu Početne i dalje ih otvara."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka crta između stranica Nuvija i stranica Live TV-a. Isključeno: stranice su malo bliže."</string>
@@ -899,7 +899,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Pojavljuje se samo u izborniku kad tvoje serije (povijest gledanja, Biblioteka ili zvono) imaju epizode koje dolaze"</string>
     <string name="iptv_settings_always_in_the_menu">"Uvijek u izborniku"</string>
     <string name="iptv_settings_live_tv_subtitle">"Vodič, Snimke, redak Live TV-a na Početnoj i kanali u Pretraživanju"</string>
-    <string name="iptv_settings_sports_subtitle">"Stranica Sport, podsjetnici za utakmice i rezultati na info traci"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Isključeno: nema stranice On Demand, nema On Demanda u Pretraživanju ni na popisu streamova"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Nije u izborniku. Filmovi i serije tvog pružatelja i dalje se prikazuju u Pretraživanju i na popisu streamova"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmovi i serije tvog pružatelja: stranica, u Pretraživanju i na popisu streamova"</string>

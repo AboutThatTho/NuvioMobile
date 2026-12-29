@@ -29,11 +29,10 @@ internal fun HomeViewModel.observeYouTubeContinueWatching() {
         combine(
             YouTubeSettings.homeRowChanges,
             YouTubeProgress.changes,
-            layoutPreferenceDataStore.continueWatchingEnabled,
-            homeLiveRows.nuTubeOn
-        ) { settingsChanges, progressChanges, continueWatchingEnabled, nuTubeOn ->
+            layoutPreferenceDataStore.continueWatchingEnabled
+        ) { settingsChanges, progressChanges, continueWatchingEnabled ->
             val playing = (settingsChanges to progressChanges)
-            playing to (nuTubeOn && continueWatchingEnabled && YouTubeSettings.continueWatchingOnHome(appContext))
+            playing to (continueWatchingEnabled && YouTubeSettings.continueWatchingOnHome(appContext))
         }
             .distinctUntilChanged { old, new -> old == new }
             .map { (_, enabled) ->

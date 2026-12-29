@@ -196,7 +196,6 @@ fun SidebarPageMenu() {
         SideMenuPages.DISCOVER -> R.string.sidebar_page_hide_discover
         SideMenuPages.CALENDAR -> R.string.sidebar_page_hide_calendar
         SideMenuPages.LIVE_TV -> R.string.sidebar_page_hide_live_tv
-        SideMenuPages.SPORTS -> R.string.sidebar_page_hide_sports
         SideMenuPages.ON_DEMAND -> R.string.sidebar_page_hide_on_demand
         SideMenuPages.RECORDINGS -> R.string.sidebar_page_hide_recordings
         SideMenuPages.DOWNLOADS -> R.string.sidebar_page_hide_downloads
@@ -215,7 +214,7 @@ fun SidebarPageMenu() {
         )
         NuvioMenuRow(
             stringResource(R.string.sidebar_page_hide),
-            description = stringResource(hideNote),
+            description = if (id == SideMenuPages.SPORTS) sportsOffNote() else stringResource(hideNote),
             onClick = {
                 SidebarPageMenuRequest.close()
                 hide()
@@ -223,6 +222,10 @@ fun SidebarPageMenu() {
         )
     }
 }
+
+/** What goes on with the Sports page off, and where it comes back. */
+@Composable
+internal fun sportsOffNote(): String = stringResource(R.string.sidebar_sports_stays_on) + " " + stringResource(R.string.sidebar_page_hide_default)
 
 /**
  * For a side-menu entry's modifier: while [item] is carried by Move it gets the moving outline (as an app
