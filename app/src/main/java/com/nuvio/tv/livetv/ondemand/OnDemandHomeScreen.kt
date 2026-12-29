@@ -544,7 +544,7 @@ fun OnDemandHomeScreen(
                     onLongPress = longPress
                 )
             }
-            else -> Box(Modifier.fillMaxSize().onDemandEdgeFade(NuvioTheme.colors.Background)) { androidx.compose.runtime.key(focusEpoch, folderId) { when (ui.homeLayout) {
+            else -> androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides { uid, _, _ -> seeAllUid = uid }) { Box(Modifier.fillMaxSize().onDemandEdgeFade(NuvioTheme.colors.Background)) { androidx.compose.runtime.key(focusEpoch, folderId) { when (ui.homeLayout) {
                 HomeLayout.CLASSIC -> ClassicHomeContent(
                     uiState = ui,
                     posterCardStyle = posterCardStyle,
@@ -663,7 +663,7 @@ fun OnDemandHomeScreen(
                     onRequestLazyCatalogLoad = {},
                     onRowsShown = rowsShown
                 )
-            } } }
+            } } } }
         } }
 
         // Not over See all or a folder's page.
