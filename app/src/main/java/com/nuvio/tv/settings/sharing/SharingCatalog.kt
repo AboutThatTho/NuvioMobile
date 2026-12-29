@@ -181,6 +181,7 @@ internal object SharingCatalog {
         SharingField("profile:layout_settings","blur_unwatched_episodes","Blur unwatched episodes",SharingCategory.HOME,"Home & detail pages",true,true,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","catalog_addon_name_enabled","Show addon name on catalogs",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","catalog_type_suffix_enabled","Show type after catalog names",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
+        SharingField("profile:layout_settings","collection_item_preview_enabled","Collection item preview",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","classic_focus_gradient_enabled","Classic highlight gradient",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","compose_highlighter_enabled","Compose highlighter",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","continue_watching_click_action","Continue Watching: what OK does",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","str",false),

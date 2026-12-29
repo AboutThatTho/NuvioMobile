@@ -3312,4 +3312,6 @@
     <string name="subtitle_on">Ενεργό</string>
     <string name="livetv_guide_filter_unknown_help">Ενεργοποιήστε τη «Συμπερίληψη άγνωστων γλωσσών» στα φίλτρα καναλιών για να εμφανίζονται ροές χωρίς ετικέτα γλώσσας.</string>
     <string name="settings_integrations_subtitle">Οι λογαριασμοί παρακολούθησης και οι υπηρεσίες με τις οποίες συνεργάζεται το Nuvio</string>
+    <string name="layout_collection_item_preview">Προεπισκόπηση Στοιχείου Συλλογής</string>
+    <string name="layout_collection_item_preview_sub">Εμφάνιση πληροφοριών για τον επισημασμένο τίτλο δίπλα στο πλέγμα όταν η συλλογή χρησιμοποιεί καρτέλες.</string>
 </resources>

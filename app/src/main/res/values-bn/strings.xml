@@ -915,6 +915,8 @@
     <string name="layout_addon_name_sub">ক্যাটালগ টাইটেলের নিচে সোর্সের নাম দেখান।</string>
     <string name="layout_catalog_type">ক্যাটালগ টাইপ দেখান</string>
     <string name="layout_catalog_type_sub">ক্যাটালগ নামের পাশে টাইপ প্রত্যয় দেখান (মুভি/সিরিজ)।</string>
+    <string name="layout_collection_item_preview">সংগ্রহের আইটেমের পূর্বরূপ</string>
+    <string name="layout_collection_item_preview_sub">সংগ্রহে ট্যাব ব্যবহার করলে গ্রিডের পাশে হাইলাইট করা শিরোনামের তথ্য দেখান।</string>
     <string name="layout_hide_unreleased">অপ্রকাশিত কন্টেন্ট হাইড করুন</string>
     <string name="layout_hide_unreleased_sub">সিনেমা এবং শো লুকান যা এখনও মুক্তি পায়নি।</string>
     <string name="layout_section_detail">বিস্তারিত পৃষ্ঠা</string>

@@ -755,6 +755,8 @@
     <string name="layout_addon_name_sub">Vis kildenavn under katalogtitler.</string>
     <string name="layout_catalog_type">Vis katalogtype</string>
     <string name="layout_catalog_type_sub">Vis typesuffiks ved siden af katalognavnet (film/serie).</string>
+    <string name="layout_collection_item_preview">Forhåndsvisning af Samlingsindhold</string>
+    <string name="layout_collection_item_preview_sub">Vis oplysninger om den fremhævede titel ved siden af gitteret, når en samling bruger faner.</string>
     <string name="layout_hide_unreleased">Skjul uudgivet indhold</string>
     <string name="layout_hide_unreleased_sub">Skjul film og serier, der endnu ikke er udgivet.</string>
     <string name="layout_section_detail">Detaljeside</string>

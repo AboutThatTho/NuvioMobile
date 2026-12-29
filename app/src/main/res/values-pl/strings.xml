@@ -409,6 +409,8 @@
     <string name="layout_addon_name_sub">Pokaż nazwę źródła pod tytułami katalogów.</string>
     <string name="layout_catalog_type">Pokaż typ katalogu</string>
     <string name="layout_catalog_type_sub">Pokaż sufiks typu obok nazwy katalogu (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Podgląd Elementu Kolekcji</string>
+    <string name="layout_collection_item_preview_sub">Wyświetlaj informacje o wyróżnionym tytule obok siatki, gdy kolekcja korzysta z kart.</string>
     <string name="layout_section_detail">Strona szczegółów</string>
     <string name="layout_section_detail_desc">Ustawienia dla ekranów szczegółów i odcinków.</string>
     <string name="layout_section_continue_watching">Kontynuuj oglądanie</string>

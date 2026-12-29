@@ -2803,6 +2803,8 @@
     <string name="layout_discover_location_in_sidebar_desc">"Descobrir tem o seu próprio item no painel lateral."</string>
     <string name="layout_poster_labels_sub">"Mostrar títulos por baixo dos pósteres nas filas, na grelha e em Ver tudo."</string>
     <string name="layout_catalog_type_sub">"Mostrar o tipo junto ao nome do catálogo (Filme/Série)."</string>
+    <string name="layout_collection_item_preview">Pré-visualização de Itens da Coleção</string>
+    <string name="layout_collection_item_preview_sub">Mostra informações sobre o título destacado ao lado da grelha quando uma coleção utiliza separadores.</string>
     <string name="layout_hide_unreleased_sub">"Ocultar filmes e séries que ainda não estrearam."</string>
     <string name="layout_overall_ratings_sub_off">"As classificações padrão e TMDB estão ocultas. As definições do fornecedor MDBList têm prioridade nas páginas de detalhes."</string>
     <string name="layout_section_streams_desc">"Definições de apresentação dos resultados de streams e dos painéis de fontes do leitor."</string>

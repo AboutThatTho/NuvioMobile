@@ -350,6 +350,8 @@
     <string name="layout_addon_name_sub">कैटलॉग टाइटल के नीचे सोर्स नाम दिखाएँ।</string>
     <string name="layout_catalog_type">कैटलॉग प्रकार दिखाएँ</string>
     <string name="layout_catalog_type_sub">कैटलॉग नाम के पास प्रकार (मूवी/सीरीज़) दिखाएँ।</string>
+    <string name="layout_collection_item_preview">कलेक्शन आइटम का पूर्वावलोकन</string>
+    <string name="layout_collection_item_preview_sub">जब कलेक्शन में टैब का उपयोग हो, तो ग्रिड के बगल में हाइलाइट किए गए शीर्षक की जानकारी दिखाएं।</string>
     <string name="layout_hide_unreleased">अनरिलीज़ कंटेंट छुपाएँ</string>
     <string name="layout_hide_unreleased_sub">जो मूवी या शो अभी रिलीज़ नहीं हुए हैं उन्हें छुपाएँ।</string>
     <string name="layout_section_detail">डिटेल पेज</string>

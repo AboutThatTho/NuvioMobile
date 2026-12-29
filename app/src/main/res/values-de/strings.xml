@@ -722,6 +722,8 @@
     <string name="layout_addon_name_sub">Quellennamen unter Katalogtiteln anzeigen.</string>
     <string name="layout_catalog_type">Katalogtyp anzeigen</string>
     <string name="layout_catalog_type_sub">Typ-Suffix neben dem Katalognamen anzeigen (Film/Serie).</string>
+    <string name="layout_collection_item_preview">Sammlungsinhaltsvorschau</string>
+    <string name="layout_collection_item_preview_sub">Informationen zum markierten Titel neben dem Raster anzeigen, wenn eine Sammlung Tabs verwendet.</string>
     <string name="layout_hide_unreleased">Unveröffentlichte Inhalte ausblenden</string>
     <string name="layout_hide_unreleased_sub">Noch nicht veröffentlichte Filme und Serien ausblenden.</string>
 	<string name="layout_hide_calendar">Kalender ausblenden</string>

@@ -921,6 +921,8 @@
     <string name="layout_addon_name_sub">在目錄標題下方顯示來源名稱。</string>
     <string name="layout_catalog_type">顯示目錄類型</string>
     <string name="layout_catalog_type_sub">在目錄名稱旁顯示類型後綴 (電影/影集)。</string>
+    <string name="layout_collection_item_preview">合集內容預覽</string>
+    <string name="layout_collection_item_preview_sub">當合集使用分頁配置時，在格狀清單旁顯示目前反白作品的資訊。</string>
     <string name="layout_hide_unreleased">隱藏未發行內容</string>
     <string name="layout_hide_unreleased_sub">隱藏尚未發行的電影和節目。</string>
     <string name="layout_section_detail">詳情頁面</string>

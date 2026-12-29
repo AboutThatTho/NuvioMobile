@@ -1077,6 +1077,8 @@
     <string name="layout_addon_name_sub">Afficher le nom de la source sous les titres de catalogue.</string>
     <string name="layout_catalog_type">Afficher le type de catalogue</string>
     <string name="layout_catalog_type_sub">Afficher le suffixe de type à côté du nom du catalogue (Film/Série).</string>
+    <string name="layout_collection_item_preview">Aperçu des Titres de la Collection</string>
+    <string name="layout_collection_item_preview_sub">Afficher les informations du titre en surbrillance à côté de la grille lorsque la collection utilise des onglets.</string>
     <string name="layout_hide_unreleased">Masquer le contenu non sorti</string>
     <string name="layout_hide_unreleased_sub">Masquer les films et les séries qui ne sont pas encore sortis.</string>
     <string name="layout_section_detail">Page de détail</string>

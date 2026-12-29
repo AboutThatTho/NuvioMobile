@@ -1051,6 +1051,8 @@
     <string name="layout_addon_name_sub">Afișează numele sursei sub titlurile cataloagelor.</string>
     <string name="layout_catalog_type">Afișează tipul catalogului</string>
     <string name="layout_catalog_type_sub">Afișează sufixul tipului lângă numele catalogului (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Previzualizare Element din Colecție</string>
+    <string name="layout_collection_item_preview_sub">Afișează informații despre titlul evidențiat lângă grilă atunci când o colecție folosește file.</string>
     <string name="layout_hide_unreleased">Ascunde conținutul nelansat</string>
     <string name="layout_hide_unreleased_sub">Ascunde filmele și serialele care nu au fost lansate încă.</string>
     <string name="layout_section_detail">Pagina de detalii</string>

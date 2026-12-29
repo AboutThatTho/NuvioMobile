@@ -1096,6 +1096,8 @@
     <string name="layout_addon_name_sub">הצגת שם מקור מתחת לכותרות קטלוג.</string>
     <string name="layout_catalog_type">הצגת סוג קטלוג</string>
     <string name="layout_catalog_type_sub">הצגת סיומת סוג ליד שם הקטלוג (סרט/סדרה).</string>
+    <string name="layout_collection_item_preview">תצוגה מקדימה של פריט באוסף</string>
+    <string name="layout_collection_item_preview_sub">הצגת מידע על הכותר המסומן לצד רשת הפריטים כאשר האוסף משתמש בכרטיסיות.</string>
     <string name="layout_hide_unreleased">הסתרת תוכן שלא יצא</string>
     <string name="layout_hide_unreleased_sub">הסתרת סרטים וסדרות שטרם יצאו.</string>
     <string name="layout_section_detail">עמוד פרטים</string>

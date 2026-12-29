@@ -740,6 +740,8 @@
     <string name="layout_addon_name_sub">Zobraziť názov zdroja pod katalógovými titulmi.</string>
     <string name="layout_catalog_type">Zobraziť typ katalógu</string>
     <string name="layout_catalog_type_sub">Zobraziť typ (Film/Seriál) vedľa názvu katalógu.</string>
+    <string name="layout_collection_item_preview">Náhľad Položky Kolekcie</string>
+    <string name="layout_collection_item_preview_sub">Zobrazuje informácie o zvýraznenom titule vedľa mriežky, keď kolekcia používa karty.</string>
     <string name="layout_hide_unreleased">Skryť nevydaný obsah</string>
     <string name="layout_hide_unreleased_sub">Skryť filmy a seriály, ktoré ešte neboli vydané.</string>
     <string name="layout_section_detail">Detailná stránka</string>
