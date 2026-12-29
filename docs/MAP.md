@@ -232,12 +232,11 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, FOUND, timer, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, lostSince, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
 - `NavigationSounds.kt`: NavigationSounds
-- `PhoneAccountBridge.kt`: PhoneAccount, PhoneAccountStep, PhoneAccountBridge
 - `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `PreviousChannelButton.kt`: PreviousChannelButton
@@ -1189,14 +1188,14 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialog.kt`: HomeProblemDialog()
 - `LauncherHostCompose.kt`: LauncherSetupGate(), SetupSyncGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard()
-- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PromoSlogan(), promoCard()
+- `PhoneSetupPage.kt`: PhoneSetupPage(), SetupSkipAndHelp(), PromoSlogan(), promoCard()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
-- `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck(), ALL_SET_COLORS
+- `PreflightChecklist.kt`: CheckMark, PreflightChecklist(), SetupCheckMark(), AllSetCheck(), ALL_SET_COLORS
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupHelpDialog.kt`: SetupHelpDialog()
 - `SetupPage.kt`: SetupPage(), SetupPageTitle(), SetupPageBusy(), SetupLogoPlace, LocalSetupLogoPlace, SetupLogoSlide, rememberSetupLogoSlide()
-- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), SavedSetupOffer(), AccountOffer()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
+- `SetupProgressPage.kt`: SignInMark, SetupProgressPage()
 - `SetupSyncPage.kt`: SetupSyncPage()
 
 ## tv/ui/screens/stream
@@ -1871,7 +1870,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 - `SetupPageTest.kt`: SetupPageTest
-- `SetupPhoneAccountsTest.kt`: SetupPhoneAccountsTest
 - `SetupSyncPageTest.kt`: SetupSyncPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/stream

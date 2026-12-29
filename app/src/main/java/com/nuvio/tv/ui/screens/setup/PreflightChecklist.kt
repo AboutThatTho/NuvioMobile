@@ -67,7 +67,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-private enum class CheckMark { WAITING, CHECKING, ON, OFF }
+/** How one line of a setup checklist stands. */
+internal enum class CheckMark { WAITING, CHECKING, ON, OFF }
 
 /** Which row the checklist has got to; each one gets a moment on screen, so its result can be seen arriving. */
 private const val CHECK_DEV = 0
@@ -219,18 +220,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
 @Composable
 private fun PreflightRow(mark: CheckMark, name: String, body: String, button: String, focus: FocusRequester, onOpen: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        AnimatedContent(
-            targetState = mark,
-            transitionSpec = { (fadeIn() + scaleIn(initialScale = .5f)) togetherWith fadeOut() },
-            modifier = Modifier.size(MARK)
-        ) {
-            when (it) {
-                CheckMark.WAITING -> Spacer(Modifier.size(MARK))
-                CheckMark.CHECKING -> LoadingIndicator(Modifier.size(MARK))
-                CheckMark.ON -> Icon(Icons.Default.Check, contentDescription = null, tint = NuvioTheme.colors.Success, modifier = Modifier.size(MARK))
-                CheckMark.OFF -> Icon(Icons.Default.Warning, contentDescription = null, tint = NuvioTheme.colors.Warning, modifier = Modifier.size(MARK))
-            }
-        }
+        SetupCheckMark(mark)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             Text(
                 when (mark) {
@@ -247,6 +237,23 @@ private fun PreflightRow(mark: CheckMark, name: String, body: String, button: St
                 Text(body, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
                 Button(onClick = onOpen, modifier = Modifier.focusRequester(focus), scale = ButtonDefaults.scale(focusedScale = 1.04f)) { Text(button) }
             }
+        }
+    }
+}
+
+/** The sign in front of a setup checklist's line: nothing yet, busy, a check, or a warning. */
+@Composable
+internal fun SetupCheckMark(mark: CheckMark) {
+    AnimatedContent(
+        targetState = mark,
+        transitionSpec = { (fadeIn() + scaleIn(initialScale = .5f)) togetherWith fadeOut() },
+        modifier = Modifier.size(MARK)
+    ) {
+        when (it) {
+            CheckMark.WAITING -> Spacer(Modifier.size(MARK))
+            CheckMark.CHECKING -> LoadingIndicator(Modifier.size(MARK))
+            CheckMark.ON -> Icon(Icons.Default.Check, contentDescription = null, tint = NuvioTheme.colors.Success, modifier = Modifier.size(MARK))
+            CheckMark.OFF -> Icon(Icons.Default.Warning, contentDescription = null, tint = NuvioTheme.colors.Warning, modifier = Modifier.size(MARK))
         }
     }
 }

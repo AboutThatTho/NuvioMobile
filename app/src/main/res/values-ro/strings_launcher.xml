@@ -104,18 +104,10 @@
     <string name="profile_tv_inputs_label">"Intrări TV"</string>
     <string name="profile_tv_inputs_unavailable">"Intrările TV nu sunt disponibile pe acest dispozitiv"</string>
     <string name="self_setup_waiting">"Se așteaptă telefonul tău"</string>
-    <string name="self_setup_step_connect">"Se conectează la TV…"</string>
     <string name="self_setup_step_tunnel">"Pe TV, apasă Jos, apoi OK ca să permiți conexiunea."</string>
     <string name="self_setup_step_allow">"Pe TV, bifează Permite întotdeauna, apoi alege Permite."</string>
-    <string name="self_setup_step_home">"Se preia butonul Home…"</string>
-    <string name="self_setup_step_notifications">"Se permit notificările…"</string>
-    <string name="self_setup_step_checks">"Se verifică ce poate reda acest TV și viteza internetului…"</string>
     <string name="self_setup_step_signin">"Conectează-te la Nuvio pe telefon sau omite pasul de acolo."</string>
-    <string name="self_setup_step_accounts">"Conectează-ți conturile pe telefon sau omite pasul de acolo."</string>
-    <string name="setup_phone_go_back">"Conectat. Închide pagina de conectare de pe telefon sau scanează din nou acest cod."</string>
     <string name="self_setup_needs_code">"Introdu codul de asociere pe telefon."</string>
-    <string name="self_setup_done">"Gata. Apasă Home ca să încerci."</string>
-    <string name="self_setup_failed">"Configurarea nu a reușit: %1$s"</string>
     <string name="self_setup_scan_phone">"Scanează cu telefonul"</string>
     <string name="self_setup_unavailable_build">"Configurarea cu telefonul nu face parte din această versiune. Folosește butoanele de mai sus sau rulează comenzile de pe un calculator cu ADB."</string>
     <string name="settings_open_home_settings">"Setările ecranului principal din sistem"</string>
@@ -525,7 +517,6 @@
     <string name="launcher_settings_ambient_info_none">"Ascunde ambele"</string>
 <string name="setup_scan_heading">Scanează pentru a începe</string>
 <string name="setup_scan_body">Te conectăm la Nuvio și facem din Nuvio Launcher ecranul de pornire al dispozitivului.</string>
-<string name="setup_failed_retry">Apasă Încearcă din nou pe telefon sau alege ? pentru ajutor.</string>
 <string name="setup_phone_late">Telefonul nu se conectează? Alege ? pentru ajutor.</string>
 <string name="setup_help_title">Ai nevoie de ajutor?</string>
 <string name="setup_help_open">Nu poți scana? În aceeași rețea Wi-Fi, deschide</string>

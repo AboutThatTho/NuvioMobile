@@ -106,18 +106,10 @@
     <string name="profile_tv_inputs_label">"Đầu vào TV"</string>
     <string name="profile_tv_inputs_unavailable">"Thiết bị này không có đầu vào TV"</string>
     <string name="self_setup_waiting">"Đang chờ điện thoại của bạn"</string>
-    <string name="self_setup_step_connect">"Đang kết nối với TV…"</string>
     <string name="self_setup_step_tunnel">"Trên TV, nhấn Xuống rồi OK để cho phép yêu cầu kết nối."</string>
     <string name="self_setup_step_allow">"Trên TV, đánh dấu Luôn cho phép rồi chọn Cho phép."</string>
-    <string name="self_setup_step_home">"Đang tiếp quản nút Home…"</string>
-    <string name="self_setup_step_notifications">"Đang cho phép thông báo…"</string>
-    <string name="self_setup_step_checks">"Đang kiểm tra khả năng phát của TV và tốc độ internet…"</string>
     <string name="self_setup_step_signin">"Đăng nhập Nuvio trên điện thoại hoặc bỏ qua bước đó tại đấy."</string>
-    <string name="self_setup_step_accounts">"Kết nối các tài khoản của bạn trên điện thoại hoặc bỏ qua tại đấy."</string>
-    <string name="setup_phone_go_back">"Đã kết nối. Đóng trang đăng nhập trên điện thoại hoặc quét lại mã này."</string>
     <string name="self_setup_needs_code">"Nhập mã ghép nối trên điện thoại."</string>
-    <string name="self_setup_done">"Xong. Nhấn Home để thử."</string>
-    <string name="self_setup_failed">"Thiết lập không thành công: %1$s"</string>
     <string name="self_setup_scan_phone">"Quét bằng điện thoại"</string>
     <string name="self_setup_unavailable_build">"Phiên bản này không có thiết lập bằng điện thoại. Hãy dùng các nút ở trên hoặc chạy lệnh từ máy tính có ADB."</string>
     <string name="settings_open_home_settings">"Cài đặt màn hình chính của hệ thống"</string>
@@ -519,7 +511,6 @@
     <string name="launcher_settings_ambient_info_none">"Ẩn cả hai"</string>
 <string name="setup_scan_heading">Quét để bắt đầu</string>
 <string name="setup_scan_body">Chúng tôi sẽ đăng nhập Nuvio cho bạn và đặt Nuvio Launcher làm màn hình chính của thiết bị.</string>
-<string name="setup_failed_retry">Nhấn Thử lại trên điện thoại hoặc chọn ? để được trợ giúp.</string>
 <string name="setup_phone_late">Điện thoại không kết nối? Chọn ? để được trợ giúp.</string>
 <string name="setup_help_title">Cần trợ giúp?</string>
 <string name="setup_help_open">Không quét được? Trên cùng mạng Wi-Fi, hãy mở</string>

@@ -109,18 +109,10 @@
     <string name="profile_tv_inputs_label">"Tv-ingangen"</string>
     <string name="profile_tv_inputs_unavailable">"Tv-ingangen niet beschikbaar op dit apparaat"</string>
     <string name="self_setup_waiting">"Wachten op je telefoon"</string>
-    <string name="self_setup_step_connect">"Verbinden met de tv…"</string>
     <string name="self_setup_step_tunnel">"Druk op de tv op Omlaag en dan op OK om het verbindingsverzoek toe te staan."</string>
     <string name="self_setup_step_allow">"Vink op de tv Altijd toestaan aan en kies Toestaan."</string>
-    <string name="self_setup_step_home">"De Home-knop wordt overgenomen…"</string>
-    <string name="self_setup_step_notifications">"Meldingen toestaan…"</string>
-    <string name="self_setup_step_checks">"Controleren wat deze tv kan afspelen en hoe snel je internet is…"</string>
     <string name="self_setup_step_signin">"Meld je op je telefoon aan bij Nuvio, of sla het daar over."</string>
-    <string name="self_setup_step_accounts">"Koppel je accounts op je telefoon, of sla ze daar over."</string>
-    <string name="setup_phone_go_back">"Verbonden. Sluit de inlogpagina op je telefoon of scan deze code opnieuw."</string>
     <string name="self_setup_needs_code">"Voer de koppelingscode in op je telefoon."</string>
-    <string name="self_setup_done">"Klaar. Druk op Home om het te proberen."</string>
-    <string name="self_setup_failed">"Instellen mislukt: %1$s"</string>
     <string name="self_setup_scan_phone">"Scan met je telefoon"</string>
     <string name="self_setup_unavailable_build">"Instellen met de telefoon zit niet in deze versie van de app. Gebruik de knoppen hierboven of voer de opdrachten uit vanaf een computer met ADB."</string>
     <string name="settings_open_home_settings">"Home-instellingen van het systeem"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Beide verbergen"</string>
 <string name="setup_scan_heading">Scan om te beginnen</string>
 <string name="setup_scan_body">We melden je aan bij Nuvio en maken van Nuvio Launcher het startscherm van je apparaat.</string>
-<string name="setup_failed_retry">Druk op Opnieuw proberen op je telefoon, of kies ? voor hulp.</string>
 <string name="setup_phone_late">Maakt de telefoon geen verbinding? Kies ? voor hulp.</string>
 <string name="setup_help_title">Hulp nodig?</string>
 <string name="setup_help_open">Lukt scannen niet? Open op hetzelfde wifi-netwerk</string>

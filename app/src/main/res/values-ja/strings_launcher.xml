@@ -104,18 +104,10 @@
     <string name="profile_tv_inputs_label">"テレビ入力"</string>
     <string name="profile_tv_inputs_unavailable">"このデバイスではテレビ入力を利用できません"</string>
     <string name="self_setup_waiting">"スマホを待っています"</string>
-    <string name="self_setup_step_connect">"テレビに接続中…"</string>
     <string name="self_setup_step_tunnel">"テレビで下、OKの順に押して接続を許可してください。"</string>
     <string name="self_setup_step_allow">"テレビで「常に許可する」にチェックを入れ、「許可」を選んでください。"</string>
-    <string name="self_setup_step_home">"Homeボタンを引き継いでいます…"</string>
-    <string name="self_setup_step_notifications">"通知を許可しています…"</string>
-    <string name="self_setup_step_checks">"このテレビの再生能力とインターネット速度を確認中…"</string>
     <string name="self_setup_step_signin">"スマホでNuvioにログインするか、スマホでスキップしてください。"</string>
-    <string name="self_setup_step_accounts">"スマホでアカウントを連携するか、スマホでスキップしてください。"</string>
-    <string name="setup_phone_go_back">"接続しました。スマホのサインインページを閉じるか、このコードをもう一度スキャンしてください。"</string>
     <string name="self_setup_needs_code">"スマホにペア設定コードを入力してください。"</string>
-    <string name="self_setup_done">"完了しました。Homeを押して試してください。"</string>
-    <string name="self_setup_failed">"設定できませんでした：%1$s"</string>
     <string name="self_setup_scan_phone">"スマホでスキャン"</string>
     <string name="self_setup_unavailable_build">"このバージョンのアプリにはスマホでの設定がありません。上のボタンを使うか、パソコンからADBでコマンドを実行してください。"</string>
     <string name="settings_open_home_settings">"システムのホーム画面設定"</string>
@@ -519,7 +511,6 @@
     <string name="launcher_settings_ambient_info_none">"両方を非表示"</string>
 <string name="setup_scan_heading">スキャンして開始</string>
 <string name="setup_scan_body">Nuvio にサインインし、Nuvio Launcher をデバイスのホーム画面に設定します。</string>
-<string name="setup_failed_retry">スマートフォンで「再試行」を押すか、? を選んでヘルプを表示してください。</string>
 <string name="setup_phone_late">スマートフォンがつながりませんか？ ? を選ぶとヘルプが表示されます。</string>
 <string name="setup_help_title">お困りですか？</string>
 <string name="setup_help_open">スキャンできない場合は、同じ Wi-Fi で次を開いてください</string>

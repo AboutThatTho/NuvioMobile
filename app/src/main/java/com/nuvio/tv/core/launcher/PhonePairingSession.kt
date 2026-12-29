@@ -17,13 +17,15 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
  * Runs the on-device setup and lets a phone on the same network drive it, as a wizard (see [LauncherSetupPage]).
  * The phone path exists because the TV's "Pair device with pairing code" popup (and its code) goes away when the
- * user leaves Settings, so the code can't be typed into Nuvio on the TV. The page polls [statusBody], which also
- * reports the TV's debugging switches, so each step moves on by itself as the user flips it.
+ * user leaves Settings, so the code can't be typed into Nuvio on the TV. That code is all the setup needs the phone for:
+ * the run is the TV's own and carries on with the phone's page closed ([startWhenReady]). The page polls [statusBody],
+ * which also reports the TV's debugging switches, so each step moves on by itself as the user flips it.
  */
 internal class PhonePairingSession(
     context: Context,
@@ -37,7 +39,8 @@ internal class PhonePairingSession(
         data object NeedsCode : State
         /** [incomplete]: Home works, but something else (notifications) didn't switch on; the TV's own steps show it. */
         data class Done(val message: String? = null, val incomplete: Boolean = false) : State
-        data class Failed(val message: String) : State
+        /** [step] is the one that didn't work. */
+        data class Failed(val message: String, val step: SetupStep? = null) : State
     }
 
     private val appContext = context.applicationContext
@@ -65,6 +68,13 @@ internal class PhonePairingSession(
     private val mutablePhoneSeen = MutableStateFlow(false)
     /** The phone has opened the page at least once. */
     val phoneSeen: StateFlow<Boolean> = mutablePhoneSeen.asStateFlow()
+
+    private val mutablePageOpens = MutableStateFlow(0)
+    /** How often a phone has opened the page: goes up when the code is scanned again. */
+    val pageOpens: StateFlow<Int> = mutablePageOpens.asStateFlow()
+
+    /** The TV's debugging let the setup in, so the phone has no code left to type. */
+    @Volatile private var connected = false
 
     @Volatile private var pageHtml: String = ""
     private val logo: ByteArray? by lazy { com.nuvio.tv.ui.components.launcherLogoPng(appContext, LOGO_WIDTH_PX) }
@@ -100,6 +110,20 @@ internal class PhonePairingSession(
     }
 
     /**
+     * Starts the run by itself once a phone has scanned the code and the TV's debugging is on, whatever the phone shows
+     * by then. Only the first run: after that the person decides (the code, or Try Again).
+     */
+    fun startWhenReady() {
+        scope.launch {
+            phoneSeen.first { it }
+            while (mutableState.value is State.Idle) {
+                if (readSwitches().debugging) submit(null)
+                delay(READY_CHECK_MS)
+            }
+        }
+    }
+
+    /**
      * Connects and runs the whole setup. With no code it tries an earlier pairing (or network debugging) first,
      * and asks for the code only if the TV needs one. False when a run is already going or the code is malformed.
      */
@@ -107,8 +131,11 @@ internal class PhonePairingSession(
         if (pairingCode != null && !CODE.matches(pairingCode)) return false
         if (!begin()) return false
         scope.launch {
+            var at: SetupStep? = null
             val result = guarded {
                 setup.setUp(watcher.pairingPort, pairingCode, null) { step ->
+                    at = step
+                    if (step == SetupStep.HOME) connected = true
                     workingSince = System.currentTimeMillis()
                     mutableState.value = State.Working(step)
                 }
@@ -120,7 +147,7 @@ internal class PhonePairingSession(
             } else ""
             mutableState.value = result.fold(
                 onSuccess = { verified(checks) },
-                onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(appContext, it)) }
+                onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(appContext, it), at) }
             )
         }
         return true
@@ -135,7 +162,7 @@ internal class PhonePairingSession(
             (LauncherSetup.homeAppSet(appContext) && LauncherAccessibilityService.isServiceEnabled(appContext))
         fun notifications() = com.nuvio.tv.core.notification.LauncherNotificationListenerService.isAccessGranted(appContext)
         kotlinx.coroutines.withTimeoutOrNull(VERIFY_MS) { while (!home() || !notifications()) delay(500) }
-        if (!home()) return State.Failed("The TV was reached, but Home still opens its own launcher.")
+        if (!home()) return State.Failed("The TV was reached, but Home still opens its own launcher.", SetupStep.HOME)
         val message = if (notifications()) "Press Home on your remote to try it."
         else "Home is ready. Notifications didn't switch on: the TV shows that step next."
         return State.Done(listOf(message, checks).filter { it.isNotEmpty() }.joinToString("\n\n"), incomplete = !notifications())
@@ -144,11 +171,6 @@ internal class PhonePairingSession(
     @Volatile private var lastRequestMs = System.currentTimeMillis()
     /** How long since the phone last asked anything (its page asks every second while open). */
     fun idleForMs(): Long = System.currentTimeMillis() - lastRequestMs
-
-    @Volatile private var pageHidden = false
-
-    /** The phone is looking at something else: its setup page says it is hidden, or a phone that pauses hidden pages went quiet. */
-    val phoneAway: Boolean get() = pageHidden || idleForMs() > PAGE_QUIET_MS
 
     /** Marks the session busy. A run whose step has been going for longer than any step can take is treated as lost. */
     private fun begin(): Boolean = synchronized(this) {
@@ -203,16 +225,13 @@ internal class PhonePairingSession(
             "devOptions" to switches.devOptions,
             "debugging" to switches.debugging,
             "wireless" to wireless,
-            "nuvioOpen" to LauncherInFront.isOnScreen,
+            "connected" to connected,
             "pairingOpen" to (watcher.pairingPort != null),
-            "setUpBefore" to LauncherSelfSetup.wasSetUpFromPhone(appContext),
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
             "signInPending" to PhoneSignInBridge.pending.value,
-            "signInUrl" to PhoneSignInBridge.url.value,
-            "accountsPending" to PhoneAccountBridge.pending.value,
-            "account" to PhoneAccountBridge.status()
+            "signInUrl" to PhoneSignInBridge.url.value
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")
@@ -232,22 +251,17 @@ internal class PhonePairingSession(
         }
 
         private fun route(session: IHTTPSession): Response = when {
-            session.method == Method.GET && session.uri == "/" ->
+            session.method == Method.GET && session.uri == "/" -> {
+                mutablePageOpens.value++
                 newFixedLengthResponse(Response.Status.OK, "text/html", pageHtml)
+            }
             session.method == Method.GET && session.uri == "/logo.png" -> logo?.let {
                 newFixedLengthResponse(Response.Status.OK, "image/png", it.inputStream(), it.size.toLong())
             } ?: newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
-            session.method == Method.GET && session.uri == "/api/status" -> {
-                pageHidden = session.parms["away"] == "1"
-                json(Response.Status.OK, statusBody())
-            }
+            session.method == Method.GET && session.uri == "/api/status" -> json(Response.Status.OK, statusBody())
             session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
             session.method == Method.POST && session.uri == "/api/skip-signin" ->
                 json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
-            session.method == Method.POST && session.uri == "/api/account" -> {
-                runCatching { session.parseBody(HashMap()) }
-                json(Response.Status.OK, mapOf("ok" to PhoneAccountBridge.answer(session.parms["id"], session.parms["yes"] == "1", session.parms["combine"] == "1")))
-            }
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
 
@@ -266,7 +280,7 @@ internal class PhonePairingSession(
     }
 
     private companion object {
-        const val PAGE_QUIET_MS = 4_000L // The page asks every second
+        const val READY_CHECK_MS = 1_000L
         const val START_PORT = 8091
         const val MAX_ATTEMPTS = 10
         /** The whole run: coming back to Nuvio (5 minutes) and each of the TV's questions (3) have their own limits. */

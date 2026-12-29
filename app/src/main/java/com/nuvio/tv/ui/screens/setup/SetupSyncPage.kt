@@ -41,10 +41,10 @@ private const val GIVE_UP_MS = 75_000L
  * One that can't be opened here yet is said on the same page ([rememberSetupWait]).
  * Otherwise it offers to turn sync on (or to connect Google Drive in a build without our server). Every answer goes
  * straight on ([onDone], with whether to sync); the page stays only for something that needs the person. [onBack] null: nothing comes before
- * it, so Back leaves it for later. A phone or tablet draws it as [MobileSetupSync].
+ * it, so Back leaves it for later. [look] false: the setup is looking already, since the sign-in. A phone or tablet draws it as [MobileSetupSync].
  */
 @Composable
-internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone: (synced: Boolean) -> Unit) {
+internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, look: Boolean = true, onDone: (synced: Boolean) -> Unit) {
     var finished by remember { mutableStateOf(false) }
     fun finish(on: Boolean) {
         if (!finished) {
@@ -53,7 +53,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
             onDone(on)
         }
     }
-    LaunchedEffect(Unit) { sync.lookForSaved() }
+    LaunchedEffect(Unit) { if (look) sync.lookForSaved() }
     val saved by sync.saved.collectAsStateWithLifecycle()
     val state by sync.state.collectAsStateWithLifecycle()
     val connection by sync.connection.collectAsStateWithLifecycle()

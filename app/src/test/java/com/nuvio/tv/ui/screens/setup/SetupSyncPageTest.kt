@@ -69,4 +69,13 @@ class SetupSyncPageTest {
     @Config(qualifiers = "de-w960dp-h540dp-land-television-mdpi") @Test fun `it fits a TV in German`() = show(true)
     @Config(qualifiers = "w400dp-h800dp-port-mdpi") @Test fun `it fits a phone`() = show(false)
     @Config(qualifiers = "el-w400dp-h800dp-port-mdpi") @Test fun `it fits a phone in Greek`() = show(false)
+
+    @Test fun `it shows only with a Nuvio account`() {
+        val asking = mockk<LiveTvCloudSync>(relaxed = true) { every { needsAsking() } returns true }
+        var gate: Boolean? = null
+        compose.setContent { gate = SetupSyncGate({ false }, asking) }
+        compose.waitForIdle()
+        assertEquals(false, gate)
+        verify(exactly = 0) { asking.start(any()) }
+    }
 }

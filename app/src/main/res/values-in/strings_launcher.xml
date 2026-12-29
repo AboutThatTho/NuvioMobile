@@ -103,18 +103,10 @@
     <string name="profile_tv_inputs_label">"Input TV"</string>
     <string name="profile_tv_inputs_unavailable">"Input TV tidak tersedia di perangkat ini"</string>
     <string name="self_setup_waiting">"Menunggu ponsel Anda"</string>
-    <string name="self_setup_step_connect">"Menghubungkan ke TV…"</string>
     <string name="self_setup_step_tunnel">"Di TV, tekan Bawah lalu OK untuk mengizinkan permintaan koneksi."</string>
     <string name="self_setup_step_allow">"Di TV, centang Selalu izinkan, lalu pilih Izinkan."</string>
-    <string name="self_setup_step_home">"Mengambil alih tombol Beranda…"</string>
-    <string name="self_setup_step_notifications">"Mengizinkan notifikasi…"</string>
-    <string name="self_setup_step_checks">"Memeriksa yang bisa diputar TV ini dan kecepatan internet Anda…"</string>
     <string name="self_setup_step_signin">"Masuk ke Nuvio di ponsel, atau lewati di sana."</string>
-    <string name="self_setup_step_accounts">"Hubungkan akun Anda di ponsel, atau lewati di sana."</string>
-    <string name="setup_phone_go_back">"Terhubung. Tutup halaman masuk di ponsel, atau pindai kode ini lagi."</string>
     <string name="self_setup_needs_code">"Masukkan kode penyandingan di ponsel."</string>
-    <string name="self_setup_done">"Selesai. Tekan Beranda untuk mencobanya."</string>
-    <string name="self_setup_failed">"Penyiapan gagal: %1$s"</string>
     <string name="self_setup_scan_phone">"Pindai dengan ponsel Anda"</string>
     <string name="self_setup_unavailable_build">"Penyiapan lewat ponsel tidak termasuk dalam versi aplikasi ini. Gunakan tombol di atas, atau jalankan perintah dari komputer dengan ADB."</string>
     <string name="settings_open_home_settings">"Pengaturan Beranda Sistem"</string>
@@ -519,7 +511,6 @@
     <string name="launcher_settings_ambient_info_none">"Sembunyikan Keduanya"</string>
 <string name="setup_scan_heading">Pindai untuk Memulai</string>
 <string name="setup_scan_body">Kami akan memasukkan Anda ke Nuvio dan menjadikan Nuvio Launcher layar utama perangkat Anda.</string>
-<string name="setup_failed_retry">Tekan Coba Lagi di ponsel, atau pilih ? untuk bantuan.</string>
 <string name="setup_phone_late">Ponsel tidak tersambung? Pilih ? untuk bantuan.</string>
 <string name="setup_help_title">Butuh Bantuan?</string>
 <string name="setup_help_open">Tidak bisa memindai? Di Wi-Fi yang sama, buka</string>

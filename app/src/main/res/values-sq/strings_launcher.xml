@@ -103,18 +103,10 @@
     <string name="profile_tv_inputs_label">"Hyrjet e TV"</string>
     <string name="profile_tv_inputs_unavailable">"Hyrjet e TV nuk disponohen në këtë pajisje"</string>
     <string name="self_setup_waiting">"Në pritje të telefonit tënd"</string>
-    <string name="self_setup_step_connect">"Po lidhet me televizorin…"</string>
     <string name="self_setup_step_tunnel">"Në televizor, shtyp Poshtë, pastaj OK për të lejuar kërkesën e lidhjes."</string>
     <string name="self_setup_step_allow">"Në televizor, shëno Lejo gjithmonë, pastaj zgjidh Lejo."</string>
-    <string name="self_setup_step_home">"Po merret butoni Home…"</string>
-    <string name="self_setup_step_notifications">"Po lejohen njoftimet…"</string>
-    <string name="self_setup_step_checks">"Po kontrollohet çfarë luan ky televizor dhe shpejtësia e internetit…"</string>
     <string name="self_setup_step_signin">"Hyr në Nuvio në telefon ose kapërceje atje."</string>
-    <string name="self_setup_step_accounts">"Lidh llogaritë e tua në telefon ose kapërceji atje."</string>
-    <string name="setup_phone_go_back">"U lidh. Mbyll faqen e hyrjes në telefon ose skanoje përsëri këtë kod."</string>
     <string name="self_setup_needs_code">"Fut kodin e çiftimit në telefon."</string>
-    <string name="self_setup_done">"U krye. Shtyp Home për ta provuar."</string>
-    <string name="self_setup_failed">"Konfigurimi dështoi: %1$s"</string>
     <string name="self_setup_scan_phone">"Skano me telefonin tënd"</string>
     <string name="self_setup_unavailable_build">"Konfigurimi me telefon nuk është pjesë e këtij versioni të aplikacionit. Përdor butonat më sipër ose ekzekuto komandat nga një kompjuter me ADB."</string>
     <string name="settings_open_home_settings">"Cilësimet e ekranit kryesor të sistemit"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Fshihi të dyja"</string>
 <string name="setup_scan_heading">Skano për të filluar</string>
 <string name="setup_scan_body">Do të të identifikojmë në Nuvio dhe do ta bëjmë Nuvio Launcher ekranin bazë të pajisjes.</string>
-<string name="setup_failed_retry">Shtyp Provo përsëri në telefon ose zgjidh ? për ndihmë.</string>
 <string name="setup_phone_late">Telefoni nuk lidhet? Zgjidh ? për ndihmë.</string>
 <string name="setup_help_title">Të duhet ndihmë?</string>
 <string name="setup_help_open">Nuk skanon dot? Në të njëjtin Wi-Fi, hap</string>

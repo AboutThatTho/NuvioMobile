@@ -44,7 +44,6 @@ import com.nuvio.tv.core.launcher.LauncherAccessibilityService
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.core.launcher.LauncherSelfSetup
 import com.nuvio.tv.core.launcher.LauncherSetupCommands
-import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.ui.components.brandGradientBackground
@@ -126,9 +125,10 @@ private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 private enum class Stage { WELCOME, SIGN_IN, SYNC, STEPS }
 
 /**
- * First run: makes this app the TV's Home screen. Nuvio sign-in comes first ([needsSignIn]; [onSignInFinished] starts
- * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both
- * and offers Setup Sync, YouTube and Music ([SetupPhoneAccounts]); on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
+ * First run: makes this app the TV's Home screen. [needsSignIn]: Nuvio's sign-in is part of it ([onSignInFinished]
+ * starts the account sync). On the phone route one QR code starts it on the phone while the TV sets itself up
+ * ([PhoneSetupWelcome]); on the TV route Nuvio's sign-in screen shows before the steps. Then Setup Sync's page, if it
+ * needs an answer. Progress is read from the real system state, so it is
  * always right after a restart or a trip to Settings. Everything is optional and can be done later from Settings →
  * Launcher; "Skip Launcher Setup" leaves it all for later.
  */
@@ -153,18 +153,22 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
     // What it brings loads behind these pages, to be ready when Home opens.
     LaunchedEffect(Unit) { runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.startInSetup(context) } }
-    // Whether to sync, once that is known: answered, or on by itself because this account already had a saved setup.
+    // Whether to sync, once its page was answered.
     var syncAnswer by remember { mutableStateOf<Boolean?>(null) }
-    // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).
-    fun phoneAccounts() = if (fromSettings) emptyList() else listOfNotNull(
-        PhoneAccount.SYNC.takeIf { isSignedIn() && sync?.needsAsking() == true }, PhoneAccount.YOUTUBE
-    )
-    /** Setup Sync still needs the person: to say whether they want it, or because a yes got stuck (a question, being let in, no connection). */
+    // Signed in: a saved setup starts coming in while the TV's own steps still run.
+    var lookedForSaved by remember { mutableStateOf(false) }
+    fun signInFinished() {
+        onSignInFinished()
+        if (fromSettings || !isSignedIn() || sync?.needsAsking() != true) return
+        lookedForSaved = true
+        sync.lookForSaved()
+    }
+    /** Setup Sync still needs the person: to say whether they want it, because it is still bringing the setup in, or because it got stuck (a question, being let in, no connection). */
     fun syncNeedsPage(sync: LiveTvCloudSync): Boolean {
         val state = sync.state.value
         val connection = sync.connection.value
         return when (syncAnswer) {
-            null -> sync.needsAsking()
+            null -> sync.needsAsking() || (lookedForSaved && (state.prompt == CloudPrompt.Choose || sync.vault?.join?.value != null || !state.checked))
             false -> false
             true -> state.prompt == CloudPrompt.Choose || sync.vault?.join?.value != null ||
                 (!state.enabled && !state.busy && if (connection.connected) state.checked else !connection.busy)
@@ -203,17 +207,15 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
         ) {
             when (stage) {
                 Stage.WELCOME -> {
-                    // Where the phone setup works, the first screen is its QR code: the phone signs in and does the rest,
-                    // and the TV moves on by itself when it's done (PhoneSetupWelcome).
+                    // Where the phone setup works, the first screen is its QR code: the phone signs in while the TV
+                    // sets itself up, and the TV moves on by itself when both are done (PhoneSetupWelcome).
                     val phone = remember { com.nuvio.tv.core.launcher.PhoneSetupHost.start(context) }
                     if (phone != null) {
                         PhoneSetupWelcome(
                             session = phone,
                             needsSignIn = needsSignIn,
-                            onSignInFinished = onSignInFinished,
-                            accounts = ::phoneAccounts,
-                            sync = sync,
-                            onSync = { on -> syncAnswer = on; sync?.markAsked() },
+                            isSignedIn = isSignedIn,
+                            onSignInFinished = ::signInFinished,
                             onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
                             onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
                             onDone = { incomplete ->
@@ -229,7 +231,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
                     onBackPress = { stage = Stage.WELCOME },
                     onContinue = { onSignInFinished(); throughSync { stage = Stage.STEPS } }
                 )
-                Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { on -> syncAnswer = on; afterSync() }) }
+                Stage.SYNC -> sync?.let { SetupSyncPage(it, look = !lookedForSaved, onBack = { stage = beforeSync }, onDone = { on -> syncAnswer = on; afterSync() }) }
                 Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
             }
         }

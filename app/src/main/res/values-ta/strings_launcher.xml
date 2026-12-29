@@ -105,18 +105,10 @@
     <string name="profile_tv_inputs_label">"டிவி உள்ளீடுகள்"</string>
     <string name="profile_tv_inputs_unavailable">"இந்தச் சாதனத்தில் டிவி உள்ளீடுகள் இல்லை"</string>
     <string name="self_setup_waiting">"உங்கள் மொபைலுக்காகக் காத்திருக்கிறது"</string>
-    <string name="self_setup_step_connect">"டிவியுடன் இணைக்கிறது…"</string>
     <string name="self_setup_step_tunnel">"இணைப்புக் கோரிக்கையை அனுமதிக்க, டிவியில் கீழ், பிறகு OK அழுத்தவும்."</string>
     <string name="self_setup_step_allow">"டிவியில் \"எப்போதும் அனுமதி\" என்பதைக் குறித்து, \"அனுமதி\" என்பதைத் தேர்வுசெய்யவும்."</string>
-    <string name="self_setup_step_home">"முகப்பு பொத்தானை ஏற்கிறது…"</string>
-    <string name="self_setup_step_notifications">"அறிவிப்புகளை அனுமதிக்கிறது…"</string>
-    <string name="self_setup_step_checks">"இந்த டிவி எதை இயக்கும், இணைய வேகம் என்ன எனச் சரிபார்க்கிறது…"</string>
     <string name="self_setup_step_signin">"மொபைலில் Nuvio-இல் உள்நுழையவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
-    <string name="self_setup_step_accounts">"மொபைலில் உங்கள் கணக்குகளை இணைக்கவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
-    <string name="setup_phone_go_back">"இணைக்கப்பட்டது. உங்கள் மொபைலில் உள்நுழைவுப் பக்கத்தை மூடவும் அல்லது இந்தக் குறியீட்டை மீண்டும் ஸ்கேன் செய்யவும்."</string>
     <string name="self_setup_needs_code">"இணைப்புக் குறியீட்டை மொபைலில் உள்ளிடவும்."</string>
-    <string name="self_setup_done">"முடிந்தது. முயல முகப்பு பொத்தானை அழுத்தவும்."</string>
-    <string name="self_setup_failed">"அமைக்க முடியவில்லை: %1$s"</string>
     <string name="self_setup_scan_phone">"மொபைலால் ஸ்கேன் செய்யவும்"</string>
     <string name="self_setup_unavailable_build">"மொபைல் வழி அமைப்பு இந்த ஆப் பதிப்பில் இல்லை. மேலுள்ள பொத்தான்களைப் பயன்படுத்தவும் அல்லது ADB உள்ள கணினியிலிருந்து கட்டளைகளை இயக்கவும்."</string>
     <string name="settings_open_home_settings">"கணினி முகப்பு அமைப்புகள்"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"இரண்டையும் மறை"</string>
 <string name="setup_scan_heading">தொடங்க ஸ்கேன் செய்யவும்</string>
 <string name="setup_scan_body">உங்களை Nuvio-இல் உள்நுழையச் செய்து, Nuvio Launcher-ஐ உங்கள் சாதனத்தின் முகப்புத் திரையாக அமைப்போம்.</string>
-<string name="setup_failed_retry">உங்கள் போனில் மீண்டும் முயல் என்பதை அழுத்தவும் அல்லது உதவிக்கு ? ஐத் தேர்ந்தெடுக்கவும்.</string>
 <string name="setup_phone_late">போன் இணையவில்லையா? உதவிக்கு ? ஐத் தேர்ந்தெடுக்கவும்.</string>
 <string name="setup_help_title">உதவி வேண்டுமா?</string>
 <string name="setup_help_open">ஸ்கேன் செய்ய முடியவில்லையா? அதே Wi-Fi இல் திறக்கவும்</string>

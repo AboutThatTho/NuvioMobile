@@ -13,27 +13,29 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * First run, set up from the phone: the TV's first screen is the phone's QR code. The phone signs in to Nuvio first
- * ([PhoneSignInBridge]), then walks through the debugging switches while the TV runs the rest. The page and server are
+ * First run, set up from the phone: the TV's first screen is the phone's QR code. One scan starts both halves: the phone
+ * signs in to Nuvio ([PhoneSignInBridge]) while the TV sets itself up and shows how that goes. The page and server are
  * [PhonePairingSession] / [LauncherSetupPage].
  */
 internal object PhoneSetupHost {
     private var session: PhonePairingSession? = null
     private var watchdog: Job? = null
+    /** The TV shows the setup: it may be waiting for its owner long after the phone was put away. */
+    @Volatile var onScreen = false
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** The first-run session, started once. Null where the on-device setup isn't available. */
     fun start(context: Context): PhonePairingSession? = synchronized(this) {
         session?.let { return it }
         val setup = LocalAdbSetupFactory.create(context) ?: return null
-        val s = PhonePairingSession(context, setup).also { it.startPhoneServer() }
+        val s = PhonePairingSession(context, setup).also { it.startPhoneServer(); it.startWhenReady() }
         session = s
         // The page can run tools on this TV, so it doesn't stay open on the network for good: it closes once nobody
         // has used it for a while after the TV's part is done.
         watchdog = scope.launch {
             while (true) {
                 delay(60_000)
-                if (s.idleForMs() > IDLE_CLOSE_MS) {
+                if (!onScreen && s.idleForMs() > IDLE_CLOSE_MS) {
                     stop()
                     break
                 }
@@ -53,16 +55,16 @@ internal object PhoneSetupHost {
 
 /**
  * Nuvio sign-in, from the phone. On first run the setup's QR code also signs in: the wizard starts Nuvio's QR login
- * itself (SetupSignIn) and publishes its link here, and the phone page opens with it before the debugging steps, so
- * the account syncs in the background while the rest of the setup runs.
+ * itself (SetupPhoneSignIn) and publishes its link here for the phone page. The TV hears of the approval from Nuvio, so
+ * nobody has to come back to that page.
  */
 internal object PhoneSignInBridge {
     /** The link Nuvio's sign-in QR code holds, while the sign-in is still to do. */
     val url = MutableStateFlow<String?>(null)
-    /** Sign-in is still to do: the phone page shows it first. */
+    /** Sign-in is still to do. */
     val pending = MutableStateFlow(false)
     private val skips = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    /** The phone chose Skip. */
+    /** Skipped, on the phone or on the TV. */
     val skipRequests: SharedFlow<Unit> = skips
 
     fun skip(): Boolean = pending.value && skips.tryEmit(Unit)
