@@ -93,6 +93,17 @@ class PhoneSetupWelcomeTest {
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Check TV Settings")).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    @Test fun `a phone still on the service's page after signing in is called back, until it is`() {
+        session.startPhoneServer()
+        val url = session.phoneUrl
+        assumeNotNull(url)
+        URL("$url/api/status?away=1").readText()
+        show()
+        val callBack = hasText("Connected. Go back to the setup page on your phone.")
+        compose.waitUntil(5_000) { compose.onAllNodes(callBack).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(5_000) { URL("$url/api/status").readText(); compose.onAllNodes(callBack).fetchSemanticsNodes().isEmpty() }
+    }
+
     @Test fun `the longest Fire TV texts leave nothing cut off`() {
         val failure = "\"Allow debugging?\" wasn't answered on the TV. Try again, tick Always allow, then choose OK. If the TV doesn't ask, turn ADB debugging off and on first."
         var failed by mutableStateOf(false)

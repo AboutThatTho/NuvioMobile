@@ -145,6 +145,11 @@ internal class PhonePairingSession(
     /** How long since the phone last asked anything (its page asks every second while open). */
     fun idleForMs(): Long = System.currentTimeMillis() - lastRequestMs
 
+    @Volatile private var pageHidden = false
+
+    /** The phone is looking at something else: its setup page says it is hidden, or a phone that pauses hidden pages went quiet. */
+    val phoneAway: Boolean get() = pageHidden || idleForMs() > PAGE_QUIET_MS
+
     /** Marks the session busy. A run whose step has been going for longer than any step can take is treated as lost. */
     private fun begin(): Boolean = synchronized(this) {
         val now = System.currentTimeMillis()
@@ -232,7 +237,10 @@ internal class PhonePairingSession(
             session.method == Method.GET && session.uri == "/logo.png" -> logo?.let {
                 newFixedLengthResponse(Response.Status.OK, "image/png", it.inputStream(), it.size.toLong())
             } ?: newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
-            session.method == Method.GET && session.uri == "/api/status" -> json(Response.Status.OK, statusBody())
+            session.method == Method.GET && session.uri == "/api/status" -> {
+                pageHidden = session.parms["away"] == "1"
+                json(Response.Status.OK, statusBody())
+            }
             session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
             session.method == Method.POST && session.uri == "/api/skip-signin" ->
                 json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
@@ -258,6 +266,7 @@ internal class PhonePairingSession(
     }
 
     private companion object {
+        const val PAGE_QUIET_MS = 4_000L // The page asks every second
         const val START_PORT = 8091
         const val MAX_ATTEMPTS = 10
         /** The whole run: coming back to Nuvio (5 minutes) and each of the TV's questions (3) have their own limits. */
