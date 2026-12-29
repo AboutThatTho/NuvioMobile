@@ -191,8 +191,7 @@ fun MusicScreen(
     }
 
 
-    // Leaving Nuvio for the TV launcher (or another app) must not leave audio running.
-    // Pause instead of stop so the queue and position survive for the next visit.
+    // Whether it plays on without Nuvio on screen is decided in MediaAccess; the queue and position are kept either way.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->

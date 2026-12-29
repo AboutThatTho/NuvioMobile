@@ -118,7 +118,7 @@ class MusicPlaybackService : Service() {
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
-        if (owner == null || owner !== MusicRuntime.current || !MusicPlayer.isPlayingNow) {
+        if (owner == null || owner !== MusicRuntime.current || MusicPlayer.state.value.let { !it.isPlaying && !it.isBuffering }) {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         }

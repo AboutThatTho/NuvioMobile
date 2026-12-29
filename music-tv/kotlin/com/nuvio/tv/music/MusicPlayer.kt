@@ -31,7 +31,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.session.MediaSession
-import androidx.media3.session.SessionResult
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.durationMillis
@@ -226,7 +225,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
 
         player = exoPlayer
-        session = MediaSession.Builder(app, exoPlayer)
+        session = MediaSession.Builder(app, MusicSessionPlayer(exoPlayer, { !NuTubeBackground.owns(_state.value.song) }, { next() }, { previous() }))
             .setId("music-" + library.profile)
             .setCallback(mediaSessionCallback)
             .build()
@@ -1157,8 +1156,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     }
 
     /**
-     * Hardware and Bluetooth Next/Previous become player commands. The player holds one item
-     * at a time, so the default commands have nothing to move through; route them to our queue.
+     * Hardware and Bluetooth Next/Previous keys go to our queue, as [MusicSessionPlayer] sends Android's own buttons there.
      */
     private val mediaSessionCallback = object : MediaSession.Callback {
         // "Play …" from an assistant or an automation: found and queued by us, so nothing is handed to the player here.
@@ -1171,24 +1169,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 ?: return super.onAddMediaItems(session, controller, mediaItems)
             appContext?.let { app -> scope.launch { MusicLinks.playWords(app, words) } }
             return Futures.immediateFailedFuture(UnsupportedOperationException())
-        }
-
-        override fun onPlayerCommandRequest(
-            session: MediaSession,
-            controller: MediaSession.ControllerInfo,
-            @Player.Command command: Int
-        ): Int = when (command) {
-            Player.COMMAND_SEEK_TO_NEXT,
-            Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM -> {
-                next()
-                SessionResult.RESULT_SUCCESS
-            }
-            Player.COMMAND_SEEK_TO_PREVIOUS,
-            Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM -> {
-                previous()
-                SessionResult.RESULT_SUCCESS
-            }
-            else -> super.onPlayerCommandRequest(session, controller, command)
         }
 
         override fun onMediaButtonEvent(
