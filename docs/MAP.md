@@ -346,6 +346,7 @@ shared helpers: `docs/HELPERS.md`.
 - `KnownText.kt`: KnownText, knownText()
 - `LanguagePacks.kt`: LanguagePacks, localizedContext()
 - `PlainMessage.kt`: plainMessage(), plainStateMessage(), explainedReason()
+- `SettingsThreads.kt`: settingsThreads
 
 ## tv/core/vpn
 
@@ -1773,6 +1774,10 @@ shared helpers: `docs/HELPERS.md`.
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
 
+## app/src/test/java/com/nuvio/tv/ui/screens/player/autosync
+
+- `EmbeddedSubtitleCueStoreTest.kt`: EmbeddedSubtitleCueStoreTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
 
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
@@ -2648,7 +2653,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ReleaseInfoUtils.kt`: isUnreleased(), filterReleasedItems(), hasNoReleaseInfo()
 - `RuntimeFormat.kt`: formatRuntimeMinutes()
 - `RuntimeParser.kt`: parseRuntimeMinutes()
-- `SettingsThreads.kt`: settingsThreads
 - `TextNormalization.kt`: normalizeForMatching()
 - `ThrowableUtils.kt`: findCause()
 
@@ -3963,6 +3967,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
+- `PlayerRuntimeControllerReportLine.kt`: PlaybackReportStart, beginPlaybackReportLine(), writePlaybackReportLine(), playbackReportLine()
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), untriedSources(), nextSourceFallbackCandidate(), sourceFallbackKey()

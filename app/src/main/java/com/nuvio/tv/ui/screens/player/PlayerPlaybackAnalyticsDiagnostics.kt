@@ -67,7 +67,8 @@ internal class PlayerPlaybackAnalyticsDiagnostics(
     private var positionStallCount: Int = 0
     private var longestPositionStallMs: Long = 0L
 
-    private var droppedFrames: Int = 0
+    var droppedFrames: Int = 0
+        private set
     private var maxDroppedFramesInEvent: Int = 0
     private var videoDecoderName: String? = null
     private var videoDecoderInitMs: Long? = null
@@ -82,7 +83,8 @@ internal class PlayerPlaybackAnalyticsDiagnostics(
     private var audioDecoderName: String? = null
     private var audioDecoderInitMs: Long? = null
     private var audioDecoderReleaseCount: Int = 0
-    private var audioUnderrunCount: Int = 0
+    var audioUnderrunCount: Int = 0
+        private set
     private var audioUnderrunBufferSize: Int? = null
     private var audioUnderrunBufferSizeMs: Long? = null
     private var audioUnderrunElapsedSinceLastFeedMs: Long? = null

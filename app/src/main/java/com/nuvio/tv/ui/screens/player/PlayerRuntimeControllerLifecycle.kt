@@ -15,6 +15,7 @@ internal fun PlayerRuntimeController.releasePlayer(
     flushPlaybackState: Boolean,
     keepTorrentStream: Boolean = false
 ) {
+    writePlaybackReportLine()
     pauseWatchStatsPlayback()
     watchStatsMpvMediaRequested = false
     movieStartupAttempt?.mark(MovieStartupStep.STOP)

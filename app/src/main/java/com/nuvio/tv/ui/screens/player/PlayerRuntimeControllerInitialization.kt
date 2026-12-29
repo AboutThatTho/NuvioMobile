@@ -276,6 +276,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             forceDv7ToHevc = false
             mpvDelayStartAfterAfrSwitch = false
             playerInitializationStartedAtMs = System.currentTimeMillis()
+            beginPlaybackReportLine()
             // Reset per playback; only the ExoPlayer custom-buffer path sets a real value.
             effectiveBackBufferDurationMs = 0
             currentBitrateAwareLoadControl = null

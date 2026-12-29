@@ -1330,6 +1330,7 @@ object ReportShortener {
         // Parse, and keep each repeated line once (its last time), with how often it came.
         val byKey = LinkedHashMap<String, Line>()
         val lastVideo = lines.indexOfLast { "NuTube: " in it }
+        val lastPlayback = lines.indexOfLast { "Playback: " in it }
         lines.forEachIndexed { i, raw ->
             val m = TIME.find(raw)
             val secs = m?.groupValues?.get(1)?.toDoubleOrNull()
@@ -1340,7 +1341,7 @@ object ReportShortener {
             }
             var text = if (m != null) raw.substring(m.value.length) else raw
             val vpnWait = text.startsWith("VPN: vpn_verification_wait:")
-            val video = text.startsWith("NuTube: ")
+            val video = text.startsWith("NuTube: ") || text.startsWith("Playback: ")
             val cap = when {
                 video -> 400
                 text.startsWith("Multiview sample:") || text.startsWith("VPN: vpn_traffic:") || vpnWait -> 700
@@ -1350,7 +1351,7 @@ object ReportShortener {
             val sourceLookup = text.startsWith("Source lookup (")
             val prio = when {
                 sourceLookup && text.contains("On Demand only:") -> 0
-                video && i == lastVideo -> 0
+                video && (i == lastVideo || i == lastPlayback) -> 0
                 vpnWait || PROBLEM.containsMatchIn(text) -> 0
                 NOISE.any { text.contains(it) } -> 3
                 TIMING.containsMatchIn(text) -> 1

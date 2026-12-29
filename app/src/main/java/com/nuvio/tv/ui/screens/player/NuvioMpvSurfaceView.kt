@@ -355,6 +355,16 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         return (seconds * 1000.0).roundToLong().coerceAtLeast(0L)
     }
 
+    /** Frames the screen or the decoder had no time for, in this video; null when mpv doesn't say. */
+    fun droppedFrames(): Int? {
+        if (!initialized) return null
+        val counts = listOfNotNull(
+            runCatching { mpv.getPropertyInt("frame-drop-count") }.getOrNull(),
+            runCatching { mpv.getPropertyInt("decoder-frame-drop-count") }.getOrNull()
+        )
+        return if (counts.isEmpty()) null else counts.sum()
+    }
+
     /** Live HLS/DASH in mpv is typically reported as not seekable. VOD HLS is seekable. */
     fun isLiveStreamNow(): Boolean {
         if (!initialized) return false
