@@ -432,6 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Karusel görünürken ilk satırı ekranın ortasına koyar, yalnızca satırın tamamı sığıyorsa: ekrana sığandan fazla kartı olan satır solda kalır. Satıra indiğinde yeniden sola kayar."</string>
     <string name="performance_mode">Performans modu</string>
     <string name="performance_mode_desc">Yavaş cihazlarda Nuvio\'yu hafifletir: bulanıklık, genişleyen posterler, Ana Sayfa\'da fragmanlar ve hareketli görseller yok, arka planlar küçük, siz gezinirken güncellemeler bekler. Kapatınca ayarlarınız geri gelir.</string>
+    <string name="layout_expand_poster_held_back">Performans modu bunu kapattı. Yine de kullanmak için buradan açın.</string>
     <string name="performance_mode_automatic">Otomatik</string>
     <string name="performance_mode_automatic_desc">2 GB veya daha az belleği olan cihazlarda ya da Ana Sayfa sürekli takıldığında açık.</string>
     <string name="performance_mode_automatic_on">Otomatik (açık)</string>

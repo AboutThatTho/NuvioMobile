@@ -254,7 +254,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/performance
 
-- `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
+- `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), unlessPostersHeldBack(), SlowFrameWatch
 
 ## tv/core/player
 
@@ -553,6 +553,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), archiveOffsetMs(), seekArchiveTo(), describe()
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
 - `LiveWatching.kt`: LiveWatching
+- `ReplaySpeed.kt`: applyReplaySpeed()
 - `TsAheadWindow.kt`: TsAheadWindow
 
 ## tv/livetv/record
@@ -973,6 +974,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
+- `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
@@ -1002,6 +1004,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
 - `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, startSmoothCheck(), isConnected(), switchFromStoppingCard(), trySwitchAfterBreakdown()
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), sourceBadgeMergeKey(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), +5
+- `PlayerRuntimeControllerSpeed.kt`: loadRememberedSpeed(), rememberSpeed(), normalSpeedForLive()
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
@@ -1558,6 +1561,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ChannelAheadTest.kt`: ChannelAheadTest
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+- `ReplaySpeedTest.kt`: ReplaySpeedTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/sports
 
@@ -1592,6 +1596,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `PlainErrorTest.kt`: PlainErrorTest
+- `SpeedMenusTest.kt`: SpeedMenusTest
 
 ## app/src/test/java/com/nuvio/tv/mediaextras
 
@@ -1754,6 +1759,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
+- `RememberedSpeedTest.kt`: RememberedSpeedTest
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
 - `SecondSubtitleAutoTest.kt`: SecondSubtitleAutoTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
@@ -2685,8 +2691,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeDataStore.kt`: ThemeDataStore
 - `TmdbSettingsDataStore.kt`: TmdbSettingsDataStore
 - `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
-- `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
-- `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
 - `TrailerSettingsDataStore.kt`: TrailerSettingsDataStore, TrailerSettings
 - `TraktAuthDataStore.kt`: normalizeTraktTokenLifetimeSeconds(), TraktAuthState, TraktAuthDataStore
 - `TraktLibraryStorage.kt`: TraktLibraryDiskSnapshot, CachedTraktListTab, CachedTraktLibraryEntry, TraktLibraryStorage, AndroidTraktLibraryStorage
@@ -3328,7 +3332,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveWatchStats.kt`: watchStatsActivity()
 - `LocalTsPlaylistTracker.kt`: LocalTsPlaylistTracker
 - `LowMemoryLoadControl.kt`: LowMemoryLoadControl
-- `ReplaySpeed.kt`: applyReplaySpeed()
 - `TsSegmenter.kt`: TsSegmenter
 - `XtreamMediaDataSourceFactory.kt`: XtreamMediaDataSourceFactory
 
@@ -3904,7 +3907,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackMatchText.kt`: playbackMatchText(), refinePlaybackText()
 - `PlaybackSpeedAwareAudioRenderer.kt`: PlaybackSpeedAwareAudioRenderer
 - `PlaybackSpeedAwareAudioSink.kt`: PlaybackSpeedAwareAudioSink
-- `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlaybackStateTimingListener.kt`: PlaybackStateTimingListener
 - `PlaybackUrlCredentials.kt`: hasLikelyExpiringPlaybackCredentials()
 - `PlayerAspectScaleUtils.kt`: AspectMode, aspectModeAppliedToExoSurface(), nextAspectMode(), aspectModeLabel(), AspectScale, LibassOverlayMargins, libassOverlayMargins(), transformedChildBoundsInParent(), aspectModeNeedsVideoAspect(), readViewAspectRatio(), +6
@@ -3956,7 +3958,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), untriedSources(), nextSourceFallbackCandidate(), sourceFallbackKey()
-- `PlayerRuntimeControllerSpeed.kt`: loadRememberedSpeed(), rememberSpeed(), normalSpeedForLive()
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()

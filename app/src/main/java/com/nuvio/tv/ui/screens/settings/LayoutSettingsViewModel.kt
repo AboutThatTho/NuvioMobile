@@ -7,6 +7,8 @@ import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
+import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.core.performance.unlessPostersHeldBack
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.server.StreamBadgeConfigServer
@@ -37,6 +39,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -62,7 +65,9 @@ data class LayoutSettingsUiState(
     val catalogAddonNameEnabled: Boolean = true,
     val catalogTypeSuffixEnabled: Boolean = true,
     val classicFocusGradientEnabled: Boolean = false,
+    /** As it acts: off while Performance Mode holds it back. */
     val focusedPosterBackdropExpandEnabled: Boolean = true,
+    val expandPosterHeldBack: Boolean = false,
     val focusedPosterBackdropExpandDelaySeconds: Int = 3,
     val focusedPosterBackdropTrailerEnabled: Boolean = false,
     val focusedPosterBackdropTrailerMuted: Boolean = true,
@@ -311,8 +316,9 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropExpandEnabled = enabled) }
+            val chosen = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled
+            combine(chosen, chosen.unlessPostersHeldBack(), ::Pair).distinctUntilChanged().collectLatest { (enabled, acts) ->
+                updateUiStateIfChanged { it.copy(focusedPosterBackdropExpandEnabled = acts, expandPosterHeldBack = enabled && !acts) }
             }
         }
         viewModelScope.launch {
@@ -764,6 +770,7 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private fun setFocusedPosterBackdropExpandEnabled(enabled: Boolean) {
         if (_uiState.value.focusedPosterBackdropExpandEnabled == enabled) return
+        PerformanceMode.setExpandPosters(enabled)
         viewModelScope.launch {
             layoutPreferenceDataStore.setFocusedPosterBackdropExpandEnabled(enabled)
         }

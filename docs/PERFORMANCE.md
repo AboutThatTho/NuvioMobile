@@ -4,7 +4,7 @@ Nuvio One ships with a baseline profile, so Android precompiles the hot code pat
 
 ## Performance Mode
 
-Settings › Advanced › Performance Mode: Automatic (default), On or Off. It belongs to the device and isn't synced. Automatic is on for boxes with 2 GB of RAM or less, and turns itself on when Home keeps stuttering: a quarter of the frames late in four windows of 240 in a row. That is remembered until the app is updated. The user's own settings are passed over while it is on, never changed.
+Settings › Advanced › Performance Mode: Automatic (default), On or Off. It belongs to the device and isn't synced. Automatic is on for boxes with 2 GB of RAM or less, and turns itself on when Home keeps stuttering: a quarter of the frames late in four windows of 240 in a row. That is remembered until the app is updated. The user's own settings are passed over while it is on, never changed. One exception: Expand Focused Poster shows as off in Settings › Layout while the mode holds it back, and turning it on there makes posters open on this device anyway, until it is turned off or Performance Mode is chosen again (`PerformanceMode.expandPosters`).
 
 | What | While it is on |
 |---|---|

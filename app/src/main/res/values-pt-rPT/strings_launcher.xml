@@ -435,6 +435,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Coloca a primeira fila no meio do ecrã enquanto o carrossel é mostrado, só quando cabe inteira: uma fila com mais cartões do que cabem fica à esquerda. Volta para a esquerda quando desce até ela."</string>
     <string name="performance_mode">Modo de desempenho</string>
     <string name="performance_mode_desc">Torna o Nuvio mais leve em aparelhos lentos: sem desfoque, cartazes que se expandem, trailers no ecrã inicial ou imagens em movimento, fundos mais pequenos, e as atualizações esperam enquanto navega. As suas definições voltam quando é desligado.</string>
+    <string name="layout_expand_poster_held_back">Desativado pelo Modo de desempenho. Ative aqui para usar mesmo assim.</string>
     <string name="performance_mode_automatic">Automático</string>
     <string name="performance_mode_automatic_desc">Ligado em aparelhos com 2 GB de memória ou menos, ou quando o ecrã inicial encrava frequentemente.</string>
     <string name="performance_mode_automatic_on">Automático (ligado)</string>

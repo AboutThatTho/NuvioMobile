@@ -429,6 +429,7 @@
     <string name="layout_hero_landing_centred_row_sub">"顯示輪播時，把第一列放在螢幕中間，僅在整列放得下時生效：卡片多於螢幕空間的列仍靠左。向下移到該列時，它會滑回左側。"</string>
     <string name="performance_mode">效能模式</string>
     <string name="performance_mode_desc">讓 Nuvio 在較慢的裝置上更輕快：關閉模糊、海報展開、首頁預告片和動態畫面，背景圖較小，瀏覽時暫緩更新。關閉後恢復你的設定。</string>
+    <string name="layout_expand_poster_held_back">已被效能模式關閉。在此開啟即可照常使用。</string>
     <string name="performance_mode_automatic">自動</string>
     <string name="performance_mode_automatic_desc">在記憶體 2 GB 以下的裝置上，或首頁持續卡頓時開啟。</string>
     <string name="performance_mode_automatic_on">自動（開）</string>
