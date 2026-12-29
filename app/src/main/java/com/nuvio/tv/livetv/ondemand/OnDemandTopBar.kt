@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
@@ -143,7 +144,9 @@ internal fun OnDemandUnderTopBar(shown: Boolean, content: @Composable () -> Unit
 /** "Tidy View" with a small on/off switch: Trending rows and Genres / Directors instead of the groups. */
 @Composable
 private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
-    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { NuvioSwitch(on, ink = LocalContentColor.current) }
+    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on),
+    // The switch is taller than a line of text: it takes no more room than an icon, so the button is as tall as those beside it.
+    trailing = { Box(Modifier.height(ButtonDefaults.IconSize).wrapContentHeight(unbounded = true)) { NuvioSwitch(on, ink = LocalContentColor.current) } }
 )
 
 /** "Playlist  All Playlists ▾", as the buttons beside it. */

@@ -203,6 +203,9 @@ Everything since 1.3.0-beta.3.
 - On Demand on a phone: the arrow beside a row's name opens the whole list in the Modern layout. It did nothing before.
 - Update Now on a playlist updates its movies and series too, not only its channels.
 - On Demand: the playlist button looks like the buttons beside it and follows your theme. It could be black.
+- On Demand: posters, headings and the big picture are no longer darkened along the sides and bottom of the page, and Tidy View is as tall as the buttons beside it.
+- On Demand on a phone: the big picture at the top fades in under the buttons instead of starting at a hard line.
+- On Demand settings: while movies and series import, the progress shows once instead of three times.
 
 ## 1.3.0-beta.3
 

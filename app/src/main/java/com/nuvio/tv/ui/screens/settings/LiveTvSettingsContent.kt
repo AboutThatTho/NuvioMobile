@@ -579,7 +579,7 @@ internal fun LiveTvSettingsContent(
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_on_demand),
                     summary = when {
-                        onDemandStatus.loading -> onDemandStatus.message ?: context.getString(R.string.iptv_settings_importing_movies_and_series)
+                        onDemandStatus.loading -> context.getString(R.string.iptv_settings_importing_movies_and_series)
                         !onDemandHas -> context.getString(R.string.iptv_settings_nothing_imported_yet)
                         else -> context.getString(R.string.iptv_settings_movies_series_imported) + when {
                             !s.onDemandEnabled -> context.getString(R.string.iptv_settings_switched_off)
@@ -602,7 +602,7 @@ internal fun LiveTvSettingsContent(
                     SubHeading(context.getString(R.string.iptv_settings_providers))
                     SettingsActionRow(
                         context.getString(R.string.iptv_settings_update_movies_series_now),
-                        onDemandStatus.message ?: if (onDemandHas) context.getString(R.string.iptv_settings_imported_updates_once_a_day_by_itself) else context.getString(R.string.iptv_settings_nothing_imported_yet),
+                        onDemandStatus.message?.takeIf { !onDemandStatus.loading } ?: if (onDemandHas) context.getString(R.string.iptv_settings_imported_updates_once_a_day_by_itself) else context.getString(R.string.iptv_settings_nothing_imported_yet),
                         onClick = { viewModel.onDemand.refreshNow() }
                     )
                     // One switch per Xtream login (logins added before On Demand start switched off).

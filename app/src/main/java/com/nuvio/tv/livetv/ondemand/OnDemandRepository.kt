@@ -849,7 +849,10 @@ class OnDemandRepository @Inject constructor(
                 } catch (e: android.os.OperationCanceledException) {
                     queryContext.ensureActive()
                     throw e
-                } catch (e: Exception) { emptyList() }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not read a page of titles", e)
+                    emptyList()
+                }
                 var page = read()
                 if (hide && page.isNotEmpty()) {
                     // A page or two may come back with newly found titles to set aside.

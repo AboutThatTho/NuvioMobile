@@ -20,6 +20,7 @@ import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.testing.EveryScreen
 import com.nuvio.tv.ui.testing.LONG_NAME
 import com.nuvio.tv.ui.testing.Screens
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.RuntimeEnvironment
@@ -43,5 +44,15 @@ class OnDemandTopBarOnEveryScreenTest : EveryScreen("on demand bar") {
             val at = compose.onNode(hasContentDescription(words.getString(id)) or hasText(words.getString(id)), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
             assertTrue("$at", at.left >= 0f && at.right <= width && at.bottom <= 64 * 2)
         }
+    }
+
+    /** The switch inside Tidy View made that button taller than the rest. */
+    @Test @Config(qualifiers = Screens.TV) fun `the buttons are all the same height`() {
+        `on a TV`()
+        val words = RuntimeEnvironment.getApplication()
+        val heights = listOf(R.string.iptv_od_movies, R.string.iptv_od_tidy_view, R.string.iptv_od_playlist, R.string.iptv_od_downloads).associate { id ->
+            words.getString(id).let { it to compose.onNode(hasText(it)).fetchSemanticsNode().size.height }
+        }
+        assertEquals("$heights", 1, heights.values.toSet().size)
     }
 }
