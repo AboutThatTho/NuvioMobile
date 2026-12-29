@@ -24,6 +24,7 @@ The launcher runs for days, so every timer and every remembered answer counts.
 - Requests are built from `SharedHttp.builder()`, not `OkHttpClient.Builder()`: connections and threads are shared, and each client keeps its own queue. The players, the VPN, pictures and plugins stay apart.
 - Code that isn't ours (scraper add-ons) runs on `onExtensionThreads`, never on `Dispatchers.IO`: one add-on asking 100 sites took every shared thread.
 - When memory has grown a lot, `StandbyRestart` starts the app afresh in standby. Work that would be lost by that needs a foreground service or a line in its `inUse`.
+- A page that's off in Settings > Sidebar does no work and has no rows on Home (`livetv/data/PagesInUse.kt`). What it saved stays, and what is already set (recordings, reminders, Calendar plans) still runs.
 - Follow a flow instead of asking every few seconds, and stop when there is nothing to do.
 - A map kept for the life of the app is a `boundedCache`.
 - Settings are read on `settingsThreads` and pictures on their own threads, so work stuck on `Dispatchers.IO` can't hold them up.

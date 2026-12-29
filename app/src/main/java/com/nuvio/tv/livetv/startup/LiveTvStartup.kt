@@ -4,6 +4,7 @@ import android.content.Context
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.livetv.data.neededForWhatIsSet
 import com.nuvio.tv.livetv.data.PlaybackMemory
 import com.nuvio.tv.livetv.ondemand.OnDemandRepository
 import com.nuvio.tv.livetv.ui.GuideStationCache
@@ -76,8 +77,10 @@ object LiveTvPreload {
         com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteStill()
         val settings = prefs.settings.first()
         val playlists = prefs.playlists.first()
-        if (!settings.showInSidebar || playlists.none { it.liveEnabled }) return
+        if (playlists.none { it.liveEnabled }) return
         val repository = entry.liveTvRepository()
+        // Off (Settings → Sidebar): only for what is already set, such as a series recording.
+        if (!settings.showInSidebar && !repository.neededForWhatIsSet()) return
         repository.ensureLoaded(updateCheckDelayMs = 20_000)
 
         // Only prime a missing index on the existing delayed Home preload. On small boxes

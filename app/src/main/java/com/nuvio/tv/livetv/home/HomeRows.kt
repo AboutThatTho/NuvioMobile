@@ -4,6 +4,8 @@ package com.nuvio.tv.livetv.home
 
 import androidx.compose.runtime.Immutable
 import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.livetv.data.pageOn
+import com.nuvio.tv.livetv.data.sportsOn
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.ondemand.OnDemandRepository
 import com.nuvio.tv.livetv.ondemand.VodKind
@@ -204,13 +206,15 @@ class HomeLiveRows @Inject constructor(
         .distinctUntilChanged()
 
     /**
-     * The rows as Home needs them: while Live TV is hidden from the side menu, only Downloaded
-     * and Recordings (what you've saved stays reachable; the rest goes, like the tucked-away
-     * Live TV row).
+     * The rows as Home needs them: without those of a page that's off (Settings → Sidebar). They
+     * stay saved, and come back with the page.
      */
-    val shownRows: Flow<List<HomeLiveRow>> = combine(rows, prefs.settings) { r, s ->
-        if (s.showInSidebar) r else r.filter { it.isSavedRow }
+    val shownRows: Flow<List<HomeLiveRow>> = combine(rows, prefs.settings, prefs.sportsOn) { r, s, sports ->
+        r.filter { it.pageOn(s, sports) }
     }.distinctUntilChanged()
+
+    /** Whether nuTube is on: its Continue Watching row goes with the page. */
+    val nuTubeOn: Flow<Boolean> = prefs.settings.map { it.pageOn(com.nuvio.tv.livetv.calendar.SideMenuPages.YOUTUBE) }.distinctUntilChanged()
 
     // Resolve current provider labels, including rows added by an older client that saved a
     // manual name as its fallback. The stored row and source identity never change.

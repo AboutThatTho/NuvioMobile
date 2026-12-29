@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.sportsOn
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -22,6 +24,10 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.SAFETY_ROUND
  * up for a while (or the app has been, when it opened straight on Live TV). The saved scores
  * show meanwhile.
  */
+/** Sports is on (Settings → Sidebar), or one of its pages is open. */
+internal suspend fun SportsRepository.awaitPageInUse() {
+    combine(prefs.sportsOn, viewers) { on, open -> on || open > 0 }.first { it }
+}
 internal suspend fun SportsRepository.awaitFirstRound() {
     val t0 = System.currentTimeMillis()
     while (viewers.value == 0 && !followedGameOn() &&

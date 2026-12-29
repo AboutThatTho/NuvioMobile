@@ -168,8 +168,10 @@ class DiscoverEngine @Inject constructor(
                 }
                 while (true) {
                     refreshInBackground()
-                    com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover moods", com.nuvio.tv.core.runtime.JobNeed.LATER) { moodCheck.get().runIfDue() }
-                    com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover tags", com.nuvio.tv.core.runtime.JobNeed.LATER) { aiTags.get().runIfDue() }
+                    if (picksShown()) {
+                        com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover moods", com.nuvio.tv.core.runtime.JobNeed.LATER) { moodCheck.get().runIfDue() }
+                        com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover tags", com.nuvio.tv.core.runtime.JobNeed.LATER) { aiTags.get().runIfDue() }
+                    }
                     delay(checkEveryMs)
                 }
             }
@@ -177,8 +179,10 @@ class DiscoverEngine @Inject constructor(
     }
 
     private suspend fun refreshInBackground() = com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover picks", com.nuvio.tv.core.runtime.JobNeed.SOON) {
-        if (discoverPicksShown(store.current().settings, layout.get().discoverLocation.first() != DiscoverLocation.OFF)) refreshIfDue()
+        if (picksShown()) refreshIfDue()
     }
+
+    private suspend fun picksShown() = discoverPicksShown(store.current().settings, layout.get().discoverLocation.first() != DiscoverLocation.OFF)
 
     /** Drops what is held for a removed profile, or for every profile when [profileId] is null. */
     fun forget(profileId: Int?) {
