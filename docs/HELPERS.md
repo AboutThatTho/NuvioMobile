@@ -321,7 +321,7 @@ to change a line, change the KDoc.
   - `pageRowFade()`: [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do.
   - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].
   - `listTopFade()`: The same fade for a grid.
-  - `listEdgeFade()`: The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half.
+  - `listEdgeFade()`: [listEdgeFade] for a short grid that a finger scrolls.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `scrollArrowRoomDown()`
   - `clearOfFades()`: The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest.

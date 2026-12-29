@@ -444,7 +444,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 95 in 63 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 94 in 62 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -522,7 +522,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `ui/screens/stream/`
   - `StreamBestPick.kt` ×2
   - `StreamScreenCard.kt` ×4
-  - `StreamScreenList.kt`
 - `youtube/`
   - `YouTubePlayerPanel.kt`
 - `music/`
