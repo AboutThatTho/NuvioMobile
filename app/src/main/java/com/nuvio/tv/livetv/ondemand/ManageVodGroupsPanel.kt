@@ -292,7 +292,7 @@ internal fun ManageVodGroupsPanel(
                 val hint = @Composable {
                     LiveText(
                         stringResource(R.string.iptv_od_manage_hint),
-                        size = LiveType.Body, color = colors.TextSecondary
+                        size = LiveType.Body, color = colors.TextSecondary, maxLines = if (phone) Int.MAX_VALUE else 1
                     )
                 }
                 if (!phone) {
