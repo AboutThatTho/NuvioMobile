@@ -256,6 +256,12 @@ class OnDemandRepository @Inject constructor(
             }
             fillTitleKeys()
             BackgroundJobs.run("On Demand catalogs", JobNeed.LATER, limitMs = 20 * 60_000L) { refresh(force = false) }
+            // The launcher can run for weeks: each catalog comes up to date once a day, not only at a start.
+            while (true) {
+                kotlinx.coroutines.delay(DUE_CHECK_MS)
+                prefs.settings.first { it.onDemandEnabled }
+                if (catalogDue()) BackgroundJobs.run("On Demand catalogs", JobNeed.LATER, limitMs = 20 * 60_000L) { refresh(force = false) }
+            }
         }
         // A login with movies and series that arrives or is switched on later (from Google Drive
         // sync or a restore, which used to leave On Demand empty until "Update now" or a restart):
@@ -274,6 +280,12 @@ class OnDemandRepository @Inject constructor(
     }
 
     private suspend fun pageOn() = prefs.settings.first().onDemandEnabled
+
+    /** Whether a provider's movies and series were last imported a day or more ago. */
+    internal suspend fun catalogDue(now: Long = System.currentTimeMillis()): Boolean {
+        val stamps = prefs.onDemandImportTimes()
+        return prefs.playlists.first().any { it.enabled && it.hasVod && it.importVod && now - (stamps[it.id] ?: 0L) >= REFRESH_MS }
+    }
 
     private val keysMutex = Mutex()
 
@@ -1351,6 +1363,8 @@ class OnDemandRepository @Inject constructor(
         private const val TAG = "OnDemand"
         /** Re-import each provider once a day. */
         private const val REFRESH_MS = 24L * 60 * 60 * 1000
+        /** How often a running app looks whether a catalog is due. */
+        private const val DUE_CHECK_MS = 60 * 60_000L
         /** How long a list waits for its unchecked titles' languages before showing ("Hide non-English titles"). */
         private const val PAGE_CHECK_MS = 2_500L
         /** Search results checked before showing (the best matches; the rest are checked in the background). */

@@ -91,6 +91,11 @@ class PagesInUseTest {
             settings.value = LiveTvSettings()
             repository.refresh(force = false)
             coVerify(exactly = 1) { prefs.setOnDemandImportTime("a", any()) }
+            // While the app runs on, it is due again a day after the last import.
+            val day = 24 * 60 * 60_000L
+            coEvery { prefs.onDemandImportTimes() } returns mapOf("a" to 1_000L)
+            assertFalse(repository.catalogDue(now = day))
+            assertTrue(repository.catalogDue(now = day + 1_000L))
         } finally {
             unmockkStatic("com.nuvio.tv.livetv.data.LiveTvPreferencesExtrasKt")
         }
