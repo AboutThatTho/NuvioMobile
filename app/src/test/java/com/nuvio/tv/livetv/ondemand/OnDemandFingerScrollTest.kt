@@ -70,6 +70,9 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
 
+/** Grid's heading on On Demand, with a playlist's name in it. */
+private const val PAGE_TITLE = "On Demand - Harbour TV"
+
 /** Every On Demand group is reached by finger, in each Home layout: a finger moves no highlight, so the rows on screen ask for the next ones. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-port-mdpi", application = LayoutTestApp::class)
@@ -145,7 +148,8 @@ class OnDemandFingerScrollTest {
                     }),
                     gridFocusState = HomeScreenFocusState(), onNavigateToDetail = { _, _, _ -> }, onContinueWatchingClick = {},
                     onContinueWatchingDetails = {}, onNavigateToCatalogSeeAll = { _, _, _ -> }, onRemoveContinueWatching = { _, _, _, _ -> },
-                    onSaveGridFocusState = { _, _, _ -> }, onRowsShown = onRowsShown
+                    onSaveGridFocusState = { _, _, _ -> }, onRowsShown = onRowsShown,
+                    stickyTitle = PAGE_TITLE, headingWhenScrolled = bar
                 )
                 HomeLayout.MODERN -> {
                     val context = LocalContext.current
@@ -197,7 +201,7 @@ class OnDemandFingerScrollTest {
     private fun rowThings() = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { node ->
         val words = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
         words.none { it in barNames }
-    }.map { it.place() } + compose.onAllNodes(hasText("Group ", substring = true), useUnmergedTree = true).fetchSemanticsNodes().map { it.place() }
+    }.map { it.place() } + compose.onAllNodes(hasText("Group ", substring = true) or hasText(PAGE_TITLE), useUnmergedTree = true).fetchSemanticsNodes().map { it.place() }
 
     /** Sideways a phone has no height for a line of its own: the buttons make way while the page is scrolled, as Home's do. */
     private fun nothingUnderTheButtons(layout: HomeLayout) {
@@ -207,7 +211,7 @@ class OnDemandFingerScrollTest {
             settle(12)
         }
         fun clear(where: String) {
-            val buttons = barButtons()
+            val buttons = barButtons().filter { it.bottom > 0f } // Gone, they are above the screen
             val under = rowThings().filter { thing -> buttons.any { it.overlaps(thing) } }
             assertTrue("$layout, $where: $under under the buttons at $buttons", under.isEmpty())
         }
