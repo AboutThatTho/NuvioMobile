@@ -1081,6 +1081,8 @@
     <string name="layout_addon_name_sub">Muestra nombre de fuente bajo títulos de catálogo.</string>
     <string name="layout_catalog_type">Mostrar tipo de catálogo</string>
     <string name="layout_catalog_type_sub">Muestra sufijo de tipo junto al nombre del catálogo (Película/Series).</string>
+    <string name="layout_collection_item_preview">Vista Previa de la Colección</string>
+    <string name="layout_collection_item_preview_sub">Muestra información del título resaltado junto a la cuadrícula cuando una colección usa pestañas.</string>
     <string name="layout_hide_unreleased">Ocultar contenido no estrenado</string>
     <string name="layout_hide_unreleased_sub">Oculta películas y series que aún no se han estrenado.</string>
     <string name="layout_section_detail">Página de detalles</string>

@@ -955,6 +955,8 @@
     <string name="layout_addon_name_sub">إظهار اسم المصدر تحت عناوين القوائم.</string>
     <string name="layout_catalog_type">إظهار نوع القوائم</string>
     <string name="layout_catalog_type_sub">إظهار لاحقة النوع بجانب اسم القائمة (فيلم/مسلسل).</string>
+    <string name="layout_collection_item_preview">معاينة عناصر المجموعة</string>
+    <string name="layout_collection_item_preview_sub">عرض معلومات العنوان المحدد بجانب الشبكة عند استخدام علامات التبويب في المجموعة.</string>
     <string name="layout_hide_unreleased">إخفاء المحتوى الذي لم يصدر بعد</string>
     <string name="layout_hide_unreleased_sub">إخفاء الأفلام والمسلسلات التي لم تُصدر بعد.</string>
     <string name="layout_section_detail">صفحة التفاصيل</string>

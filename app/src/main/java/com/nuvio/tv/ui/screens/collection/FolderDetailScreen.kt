@@ -274,7 +274,8 @@ private fun FolderDetailContent(
                     },
                     onItemLongPress = { item, addonBaseUrl ->
                         viewModel.posterOptions.show(item, addonBaseUrl)
-                    }
+                    },
+                    onPreviewItemFocus = viewModel::onItemFocused
                 )
                 FolderViewMode.ROWS -> {
                     FolderHeader(folder = folder)
@@ -379,8 +380,11 @@ internal fun TabbedGridContent(
     onLoadMore: () -> Unit = {},
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
-    discoverAction: (@Composable () -> Unit)? = null
+    discoverAction: (@Composable () -> Unit)? = null,
+    onPreviewItemFocus: (MetaPreview) -> Unit = {}
 ) {
+    val showItemPreview = uiState.collectionItemPreviewEnabled &&
+        uiState.viewMode == FolderViewMode.TABBED_GRID && !com.nuvio.tv.mobile.MobileMode.scaffoldShown
     val tabFocusRequesters = remember(uiState.tabs.size) { uiState.tabs.indices.map { FocusRequester() } }
     var gridHasFocus by remember { mutableStateOf(false) }
     var gridScrollToTopTrigger by remember { mutableIntStateOf(0) }
@@ -561,7 +565,14 @@ internal fun TabbedGridContent(
                 }
             }
 
-            LaunchedEffect(items, tabFocusState.hasSavedFocus, tabFocusState.focusedItemKey) {
+            // Metadata enrichment changes the items without changing the grid's identity.
+            // Do not restore old focus each time the preview obtains another piece of metadata.
+            val restoreTargetAvailable = tabFocusState.focusedItemKey?.let { key ->
+                items.getOrNull(key.substringAfterLast('_').toIntOrNull() ?: -1)
+                    ?.let { "${it.id}_${key.substringAfterLast('_')}" == key }
+            } == true
+            val restoreKey = if (showItemPreview) restoreTargetAvailable else items
+            LaunchedEffect(restoreKey, uiState.selectedTabIndex, tabFocusState.hasSavedFocus, tabFocusState.focusedItemKey) {
                 val targetKey = tabFocusState.focusedItemKey ?: return@LaunchedEffect
                 if (!tabFocusState.hasSavedFocus) return@LaunchedEffect
                 repeat(8) {
@@ -598,7 +609,8 @@ internal fun TabbedGridContent(
             }
 
             val globalLandscape = LocalLandscapePosterMode.current
-            BoxWithConstraints {
+            Row(modifier = Modifier.fillMaxSize()) {
+            BoxWithConstraints(Modifier.weight(3f)) {
             val posterCardStyle = usualCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl * 2, NuvioTheme.spacing.lg, globalLandscape)
             LazyVerticalGrid(
                 state = gridState,
@@ -631,7 +643,10 @@ internal fun TabbedGridContent(
                         focusRequester = focusReq,
                         isWatched = isItemWatched(item),
                         showReleaseInfo = true,
-                        onFocused = { lastFocusedItemKey = itemKey },
+                        onFocused = {
+                            lastFocusedItemKey = itemKey
+                            if (showItemPreview) onPreviewItemFocus(item)
+                        },
                         onClick = {
                             HeroBackdropState.update(item.backdropUrl)
                             onNavigateToDetail(
@@ -702,6 +717,19 @@ internal fun TabbedGridContent(
                     }
                 }
             }
+            }
+                if (showItemPreview) {
+                    val focusedItem = collectionPreviewItem(items, lastFocusedItemKey)
+                    CollectionItemPreview(
+                        item = focusedItem,
+                        showRating = uiState.homeImdbRatingsVisibility.showRatings,
+                        modifier = Modifier.weight(1f).padding(
+                            top = NuvioTheme.spacing.lg,
+                            end = NuvioTheme.spacing.xl,
+                            bottom = NuvioTheme.spacing.xl
+                        )
+                    )
+                }
             }
         }
     }

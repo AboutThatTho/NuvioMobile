@@ -753,6 +753,8 @@
     <string name="layout_addon_name_sub">Показувати назву джерела під заголовками каталогів.</string>
     <string name="layout_catalog_type">Показувати тип каталогу</string>
     <string name="layout_catalog_type_sub">Показувати суфікс типу поряд з назвою каталогу (Фільм/Серіал).</string>
+    <string name="layout_collection_item_preview">Попередній перегляд елемента колекції</string>
+    <string name="layout_collection_item_preview_sub">Показувати інформацію про виділений заголовок поруч із сіткою, якщо колекція використовує вкладки.</string>
     <string name="layout_hide_unreleased">Приховати контент, що не вийшов</string>
     <string name="layout_hide_unreleased_sub">Приховати фільми та серіали, які ще не вийшли.</string>
     <string name="layout_section_detail">Сторінка деталей</string>

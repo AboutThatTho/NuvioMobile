@@ -203,6 +203,16 @@ private fun HomeSizeRows() {
 }
 
 @Composable
+internal fun CollectionItemPreviewSetting(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_collection_item_preview),
+        subtitle = stringResource(R.string.layout_collection_item_preview_sub),
+        checked = uiState.collectionItemPreviewEnabled,
+        onToggle = { onEvent(LayoutSettingsEvent.SetCollectionItemPreviewEnabled(!uiState.collectionItemPreviewEnabled)) }
+    )
+}
+
+@Composable
 internal fun LayoutHomeContentSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
@@ -224,6 +234,9 @@ internal fun LayoutHomeContentSection(
         )
     }
     LayoutRowNamesSection(uiState, onEvent)
+    if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
+        CollectionItemPreviewSetting(uiState, onEvent)
+    }
     SettingsToggleRow(
         title = stringResource(R.string.layout_hide_unreleased),
         subtitle = stringResource(R.string.layout_hide_unreleased_sub),

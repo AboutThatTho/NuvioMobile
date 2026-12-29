@@ -1063,6 +1063,8 @@
     <string name="layout_addon_name_sub">Katalog başlıklarının altında kaynağın (eklenti) adını göster.</string>
     <string name="layout_catalog_type">Katalog Türünü Göster</string>
     <string name="layout_catalog_type_sub">Katalog adının yanında tür sonekini (Film/Dizi) göster.</string>
+    <string name="layout_collection_item_preview">Koleksiyon Öğesi Önizlemesi</string>
+    <string name="layout_collection_item_preview_sub">Koleksiyon sekmeleri kullanırken vurgulanan içeriğin bilgilerini ızgaranın yanında gösterin.</string>
     <string name="layout_hide_unreleased">Yayınlanmamış İçerikleri Gizle</string>
     <string name="layout_hide_unreleased_sub">Henüz yayınlanmamış film ve dizileri gizler.</string>
     <string name="layout_section_detail">Detay Sayfası</string>

@@ -680,6 +680,8 @@
     <string name="layout_addon_name_sub">Visa källnamn under katalogtitlar.</string>
     <string name="layout_catalog_type">Visa katalogtyp</string>
     <string name="layout_catalog_type_sub">Visa typen (film eller serie) efter katalognamnet.</string>
+    <string name="layout_collection_item_preview">Förhandsvisning av Samlingsobjekt</string>
+    <string name="layout_collection_item_preview_sub">Visa information om den markerade titeln bredvid rutnätet när en samling använder flikar.</string>
     <string name="layout_hide_unreleased">Dölj osläppt innehåll</string>
     <string name="layout_hide_unreleased_sub">Dölj filmer och serier som inte har släppts ännu.</string>
     <string name="layout_section_detail">Detaljsida</string>

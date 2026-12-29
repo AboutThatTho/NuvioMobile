@@ -1062,6 +1062,8 @@
     <string name="layout_addon_name_sub">Toon bronnaam onder catalogustitels.</string>
     <string name="layout_catalog_type">Catalogustype tonen</string>
     <string name="layout_catalog_type_sub">Toon type achter catalogusnaam (Film/Serie).</string>
+    <string name="layout_collection_item_preview">Voorvertoning van Collectie-items</string>
+    <string name="layout_collection_item_preview_sub">Toon informatie over de gemarkeerde titel naast het raster wanneer een collectie tabbladen gebruikt.</string>
     <string name="layout_hide_unreleased">Niet-uitgebrachte inhoud verbergen</string>
     <string name="layout_hide_unreleased_sub">Verberg films en series die nog niet zijn uitgebracht.</string>
     <string name="layout_section_detail">Detailpagina</string>

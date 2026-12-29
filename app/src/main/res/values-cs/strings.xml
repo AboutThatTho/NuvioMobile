@@ -789,6 +789,8 @@
     <string name="layout_addon_name_sub">Zobrazit název zdroje pod názvy katalogů.</string>
     <string name="layout_catalog_type">Zobrazit typ katalogu</string>
     <string name="layout_catalog_type_sub">Zobrazit příponu typu vedle názvu katalogu (Film/Seriál).</string>
+    <string name="layout_collection_item_preview">Náhled Položky Kolekce</string>
+    <string name="layout_collection_item_preview_sub">Zobrazí informace o zvýrazněném titulu vedle mřížky, pokud kolekce používá karty.</string>
     <string name="layout_hide_unreleased">Skrýt nevydaný obsah</string>
     <string name="layout_hide_unreleased_sub">Skrýt filmy a seriály, které ještě nebyly vydány.</string>
     <string name="layout_section_detail">Stránka podrobností</string>

@@ -1082,6 +1082,8 @@
     <string name="layout_addon_name_sub">Prikaži naziv izvora ispod naslova kataloga.</string>
     <string name="layout_catalog_type">Prikaži vrstu kataloga</string>
     <string name="layout_catalog_type_sub">Prikaži vrstu uz naziv kataloga (film/serija).</string>
+    <string name="layout_collection_item_preview">Pregled Stavke Kolekcije</string>
+    <string name="layout_collection_item_preview_sub">Prikaži informacije o označenom naslovu uz mrežu kada kolekcija koristi kartice.</string>
     <string name="layout_hide_unreleased">Sakrij neobjavljeni sadržaj</string>
     <string name="layout_hide_unreleased_sub">Sakrij filmove i serije koji još nisu objavljeni.</string>
     <string name="layout_section_detail">Stranica detalja</string>

@@ -1099,6 +1099,8 @@
     <string name="layout_addon_name_sub">カタログタイトルの下にソース名を表示</string>
     <string name="layout_catalog_type">カタログタイプを表示</string>
     <string name="layout_catalog_type_sub">カタログ名の横にタイプを表示(映画/シリーズ)</string>
+    <string name="layout_collection_item_preview">コレクション項目のプレビュー</string>
+    <string name="layout_collection_item_preview_sub">コレクションでタブを使用する場合、グリッドの横に選択中の作品の情報を表示します。</string>
     <string name="layout_hide_unreleased">未公開コンテンツを非表示</string>
     <string name="layout_hide_unreleased_sub">まだ公開されていない映画や番組を非表示にする</string>
     <string name="layout_section_detail">詳細ページ</string>

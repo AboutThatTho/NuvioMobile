@@ -13,6 +13,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
+    val tabbedPreview = _uiState.value.viewMode == FolderViewMode.TABBED_GRID &&
+        _uiState.value.collectionItemPreviewEnabled
+    if (tabbedPreview) enrichFocusJob?.cancel()
     // Clear enriching for previous item immediately.
     if (_enrichingItemId.value != null && _enrichingItemId.value != item.id) {
         _enrichingItemId.value = null
@@ -35,7 +38,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         kotlinx.coroutines.delay(350)
 
         // Background-prefetch meta from addons so detail screen opens instantly.
-        if (backgroundMetaPrefetchedIds.add(item.id)) {
+        if (!tabbedPreview && backgroundMetaPrefetchedIds.add(item.id)) {
             viewModelScope.launch {
                 metaRepository.getMetaFromAllAddons(
                     type = item.apiType,
@@ -59,7 +62,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
             _enrichingItemId.value = item.id
         }
 
-        if (!tmdbEnabled && !externalMetaEnabled) {
+        if (!tmdbEnabled && !externalMetaEnabled && !tabbedPreview) {
             // No enrichment source is active — mark as failed so the hero
             // shows addon data immediately instead of waiting indefinitely.
             _failedEnrichmentIds.value = _failedEnrichmentIds.value + item.id
@@ -81,7 +84,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
             }
         }
 
-        if (enrichment == null && !externalMetaEnabled) {
+        if (enrichment == null && !externalMetaEnabled && !tabbedPreview) {
             // Mark as failed so the UI can show addon data immediately.
             if (item.id !in _enrichedPreviews.value) {
                 _failedEnrichmentIds.value = _failedEnrichmentIds.value + item.id
@@ -89,7 +92,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
             if (_enrichingItemId.value == item.id) _enrichingItemId.value = null
             return@launch
         }
-        enrichedItemIds.add(item.id)
+        if (!tabbedPreview) enrichedItemIds.add(item.id)
 
         // Apply TMDB enrichment if available.
         if (enrichment != null) {
@@ -135,7 +138,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         // If the trailer pipeline already ran for this item without a hit and
         // enrichment just brought localized YT ids, retry now using them as
         // fallback. Mirrors the behaviour in HomeViewModelPresentationPipeline.
-        if (enrichment != null) {
+        if (enrichment != null && !tabbedPreview) {
             val ytFallback = enrichment.trailers.mapNotNull { it.ytId }.firstOrNull()
             if (ytFallback != null && !_trailerPreviewUrls.value.containsKey(item.id)) {
                 trailerPreviewNegativeCache.remove(item.id)
@@ -163,13 +166,36 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         val artworkStillMissing = enrichment != null && !tmdbSettings.useArtwork &&
             item.logo.isNullOrBlank()
         val needsExternalAddon = enrichment == null || artworkStillMissing
-        if (needsExternalAddon && externalMetaEnabled) {
+        // A tab preview also needs the selected title's ordinary metadata when its catalog
+        // only supplied a poster and name. Fill absent fields without overriding preferences.
+        val previewItem = if (tabbedPreview) _uiState.value.tabs
+            .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == item.id } }
+            ?: item else item
+        val missingPreviewDetails = tabbedPreview && (
+            previewItem.logo.isNullOrBlank() || previewItem.description.isNullOrBlank() ||
+            previewItem.releaseInfo.isNullOrBlank() || previewItem.runtime.isNullOrBlank() ||
+            previewItem.genres.isEmpty() || previewItem.imdbRating == null
+        )
+        var previewMetadataResolved = !((needsExternalAddon && externalMetaEnabled) || missingPreviewDetails)
+        if ((needsExternalAddon && externalMetaEnabled) || missingPreviewDetails) {
             val metaResult = metaRepository.getMetaFromAllAddons(item.apiType, item.id, item.sourceAddonBaseUrl)
                 .first { it is NetworkResult.Success || it is NetworkResult.Error }
             when {
                 metaResult is NetworkResult.Success -> {
+                    previewMetadataResolved = true
                     val meta = metaResult.data
-                    if (artworkStillMissing) {
+                    if (tabbedPreview && !(needsExternalAddon && externalMetaEnabled)) {
+                        updateItemInTabs(item.id) { merged ->
+                            merged.copy(
+                                logo = merged.logo?.takeIf { it.isNotBlank() } ?: meta.logo,
+                                description = merged.description?.takeIf { it.isNotBlank() } ?: meta.description,
+                                genres = merged.genres.ifEmpty { meta.genres },
+                                imdbRating = merged.imdbRating ?: meta.imdbRating,
+                                releaseInfo = merged.releaseInfo?.takeIf { it.isNotBlank() } ?: meta.releaseInfo,
+                                runtime = merged.runtime?.takeIf { it.isNotBlank() } ?: meta.runtime
+                            )
+                        }
+                    } else if (artworkStillMissing) {
                         // Only apply artwork — TMDB already provided the rest.
                         updateItemInTabs(item.id) { merged ->
                             merged.copy(
@@ -186,12 +212,17 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
                                 logo = meta.logo?.takeIf { it.isNotBlank() } ?: merged.logo,
                                 genres = meta.genres.takeIf { it.isNotEmpty() } ?: merged.genres,
                                 imdbRating = meta.imdbRating ?: merged.imdbRating,
-                                releaseInfo = meta.releaseInfo?.takeIf { it.isNotBlank() } ?: merged.releaseInfo
+                                releaseInfo = meta.releaseInfo?.takeIf { it.isNotBlank() } ?: merged.releaseInfo,
+                                runtime = if (tabbedPreview) meta.runtime?.takeIf { it.isNotBlank() } ?: merged.runtime else merged.runtime
                             )
                         }
                     }
                 }
-                metaResult is NetworkResult.Error && metaResult.code == NetworkResult.SOURCE_SUFFICIENT_CODE -> {
+                metaResult is NetworkResult.Error &&
+                    (metaResult.code == NetworkResult.SOURCE_SUFFICIENT_CODE ||
+                     metaResult.code == NetworkResult.META_NOT_FOUND_CODE) -> {
+                    // Catalog has no additional metadata to provide.
+                    previewMetadataResolved = true
                     // Catalog already has the best available meta — no update needed.
                 }
                 else -> {
@@ -213,7 +244,9 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         if (enrichedItem != null) {
             publishEnrichedPreview(item.id, enrichedItem)
         }
-        enrichedItemIds.add(item.id)
+        if (!tabbedPreview || previewMetadataResolved) {
+            enrichedItemIds.add(item.id)
+        }
         rebuildFollowLayoutState()
     }
 }

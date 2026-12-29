@@ -728,6 +728,8 @@
     <string name="layout_addon_name_sub">Tampilkan nama sumber di bawah judul katalog.</string>
     <string name="layout_catalog_type">Tampilkan Tipe Katalog</string>
     <string name="layout_catalog_type_sub">Tampilkan sufiks tipe di sebelah nama katalog (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Pratinjau Item Koleksi</string>
+    <string name="layout_collection_item_preview_sub">Tampilkan informasi judul yang disorot di samping kisi saat koleksi menggunakan tab.</string>
     <string name="layout_hide_unreleased">Sembunyikan Konten Belum Dirilis</string>
     <string name="layout_hide_unreleased_sub">Sembunyikan film dan serial yang belum dirilis.</string>
     <string name="layout_section_detail">Halaman Detail</string>
