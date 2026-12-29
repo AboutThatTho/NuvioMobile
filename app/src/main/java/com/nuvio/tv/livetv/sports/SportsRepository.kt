@@ -277,7 +277,7 @@ class SportsRepository @Inject constructor(
      * non-league seasons. A game in both counts once (the fresher copy, from the page's days).
      */
     /** Moves on every minute, so games that are over by the clock stop showing as live without new data. */
-    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await() } }
+    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await(); com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle() } }
         .stateIn(scope, SharingStarted.Eagerly, System.currentTimeMillis() / 60_000L)
 
     private class KnownInputs(val ev: List<SportsEvent>, val extra: List<SportsEvent>)

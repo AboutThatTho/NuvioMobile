@@ -9,6 +9,8 @@ import android.util.JsonReader
 import android.util.JsonToken
 import android.os.SystemClock
 import android.util.Log
+import com.nuvio.tv.core.runtime.BackgroundJobs
+import com.nuvio.tv.core.runtime.JobNeed
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.PlaylistSource
@@ -236,21 +238,22 @@ class OnDemandRepository @Inject constructor(
             // a busy box made those lookups miss, leaving the home hero without year, genres
             // and description).
             kotlinx.coroutines.delay(START_DELAY_MS)
-            // Release years for titles imported before years were read from their names.
-            runCatching { db.fillMissingYears() }
-            // Space freed since last time (a playlist removed, smaller catalogs) back to the box.
-            com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-            runCatching { db.compact() }
-            // Learn each provider's title tags (for catalogs imported before this existed).
-            runCatching {
-                db.loadPrefixes()
-                prefs.playlists.first().filter { it.hasVod && it.importVod }.forEach { pl ->
-                    if (!db.hasLearnedPrefixes(pl.id)) db.learnPrefixes(pl.id)
+            BackgroundJobs.run("On Demand upkeep", JobNeed.LATER) {
+                // Release years for titles imported before years were read from their names.
+                runCatching { db.fillMissingYears() }
+                // Space freed since last time (a playlist removed, smaller catalogs) back to the box.
+                runCatching { db.compact() }
+                // Learn each provider's title tags (for catalogs imported before this existed).
+                runCatching {
+                    db.loadPrefixes()
+                    prefs.playlists.first().filter { it.hasVod && it.importVod }.forEach { pl ->
+                        if (!db.hasLearnedPrefixes(pl.id)) db.learnPrefixes(pl.id)
+                    }
+                    _version.value++
                 }
-                _version.value++
             }
             fillTitleKeys()
-            refresh(force = false)
+            BackgroundJobs.run("On Demand catalogs", JobNeed.LATER, limitMs = 20 * 60_000L) { refresh(force = false) }
         }
         // A login with movies and series that arrives or is switched on later (from Google Drive
         // sync or a restore, which used to leave On Demand empty until "Update now" or a restart):

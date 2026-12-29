@@ -168,18 +168,15 @@ class DiscoverEngine @Inject constructor(
                 }
                 while (true) {
                     refreshInBackground()
-                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                    moodCheck.get().runIfDue()
-                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                    aiTags.get().runIfDue()
+                    com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover moods", com.nuvio.tv.core.runtime.JobNeed.LATER) { moodCheck.get().runIfDue() }
+                    com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover tags", com.nuvio.tv.core.runtime.JobNeed.LATER) { aiTags.get().runIfDue() }
                     delay(checkEveryMs)
                 }
             }
         }
     }
 
-    private suspend fun refreshInBackground() {
-        com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+    private suspend fun refreshInBackground() = com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover picks", com.nuvio.tv.core.runtime.JobNeed.SOON) {
         if (discoverPicksShown(store.current().settings, layout.get().discoverLocation.first() != DiscoverLocation.OFF)) refreshIfDue()
     }
 

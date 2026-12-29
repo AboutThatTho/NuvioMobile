@@ -159,9 +159,8 @@ class LiveTvRecorder @Inject constructor(
         // Not during a movie or in standby, where it would keep the folder's drive awake.
         scope.launch {
             while (true) {
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
                 com.nuvio.tv.core.launcher.LauncherInFront.onScreen.first { it }
-                runCatching { recordingFiles.syncLibrary() }
+                runCatching { com.nuvio.tv.core.runtime.BackgroundJobs.run("Recordings on the network", com.nuvio.tv.core.runtime.JobNeed.SOON) { recordingFiles.syncLibrary() } }
                 delay(LIBRARY_SYNC_MS)
             }
         }

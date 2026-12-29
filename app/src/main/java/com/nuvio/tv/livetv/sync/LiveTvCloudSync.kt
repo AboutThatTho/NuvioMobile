@@ -145,20 +145,18 @@ class LiveTvCloudSync @Inject constructor(
         scope.launch {
             while (isActive) {
                 delay(15 * 60_000L)
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle() // Not during a movie or behind another app
-                if (isOn()) syncNow() else vault?.joinIfWaiting()
+                com.nuvio.tv.core.runtime.BackgroundJobs.run("Setup Sync", com.nuvio.tv.core.runtime.JobNeed.SOON) { if (isOn()) syncRound() else vault?.joinIfWaiting() }
             }
         }
         // Back in the app, or the TV was woken: another device may have saved something meanwhile. The few seconds
         // let the internet connection come back first.
         scope.launch {
-            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it && vault?.joinIfWaiting() != true) checkOnReturn() }
+            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it) com.nuvio.tv.core.runtime.BackgroundJobs.run("Setup Sync", com.nuvio.tv.core.runtime.JobNeed.SOON) { if (vault?.joinIfWaiting() != true) checkOnReturn() } }
         }
     }
 
     /** One quiet check for other devices' changes, unless there was one in the last two minutes; tried once more if it fails. */
     internal suspend fun checkOnReturn(retryAfterMs: Long = 20_000) {
-        com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold()
         repeat(2) { attempt ->
             if (attempt > 0) delay(retryAfterMs)
             mutex.withLock {
@@ -375,12 +373,14 @@ class LiveTvCloudSync @Inject constructor(
     // ------------------------------------------------------------------ what the settings screen does
 
     fun syncNow() {
+        scope.launch { syncRound() }
+    }
+
+    private suspend fun syncRound() {
         val uid = userId ?: return
-        scope.launch {
-            mutex.withLock {
-                if (!isAccount(uid)) return@withLock
-                if (isEnabled(uid)) reconcileAndReport(uid, doneMessage = text(R.string.iptv_status_sync_up_to_date))
-            }
+        mutex.withLock {
+            if (!isAccount(uid)) return@withLock
+            if (isEnabled(uid)) reconcileAndReport(uid, doneMessage = text(R.string.iptv_status_sync_up_to_date))
         }
     }
 

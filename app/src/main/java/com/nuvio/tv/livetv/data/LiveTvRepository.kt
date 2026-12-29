@@ -499,8 +499,7 @@ class LiveTvRepository @Inject constructor(
         compactJob?.cancel()
         compactJob = scope.launch {
             delay(30_000)
-            BackgroundWork.awaitIdle()
-            mutex.withLock { withContext(Dispatchers.IO) { guideDb.compact() } }
+            com.nuvio.tv.core.runtime.BackgroundJobs.run("Tidying the guide", com.nuvio.tv.core.runtime.JobNeed.LATER) { mutex.withLock { withContext(Dispatchers.IO) { guideDb.compact() } } }
         }
     }
 
