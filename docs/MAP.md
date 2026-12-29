@@ -533,6 +533,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/ondemand
 
+- `OnDemandAfterPlay.kt`: leaveProviderTitle()
 - `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
 - `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
 - `OnDemandDatabaseImport.kt`: categoryName(), fingerprint(), replace(), removeExcept()
