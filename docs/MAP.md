@@ -27,6 +27,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
 - `LoopbackAdbSetup.kt`: LoopbackAdbSetup
 
+## full/tv/core/plugin/cloudstream
+
+- `ExtensionThreads.kt`: onExtensionThreads()
+
 ## full/tv/updater
 
 - `UpdateInstallRoute.kt`: UpdateInstallRoute, updateInstallRoute()
@@ -237,6 +241,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `PreviousChannelButton.kt`: PreviousChannelButton
+- `StandbyRestart.kt`: StandbyRestart, StandbyRestartReceiver
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
 - `StockLauncherSwitch.kt`: StockLauncherSwitch
@@ -253,6 +258,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/network
 
 - `LineSpeedTest.kt`: LineSpeedTest
+- `SharedHttp.kt`: SharedHttp
 
 ## tv/core/notification
 
@@ -311,6 +317,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RatingLimit.kt`: RatingLimit, ratingRank(), usFilmCertification(), RatingLimitEntryPoint, ratingLimitGate(), ratingLimitGateOrNull(), ratingTitleKey()
 - `RatingLimitGate.kt`: TitleRating, RatingLimitGate
+
+## tv/core/runtime
+
+- `BackgroundJobs.kt`: JobNeed, BackgroundJobs, JobTurns
 
 ## tv/core/server
 
@@ -1428,6 +1438,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 - `PreviousChannelButtonTest.kt`: PreviousChannelButtonTest
+- `StandbyRestartTest.kt`: StandbyRestartTest
 - `StockLauncherSwitchTest.kt`: StockLauncherSwitchTest
 
 ## app/src/test/java/com/nuvio/tv/core/media
@@ -1437,6 +1448,10 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingLikeTest.kt`: NowPlayingLikeTest
 - `NowPlayingOpenTest.kt`: NowPlayingOpenTest
 - `SleepTimerTest.kt`: SleepTimerTest
+
+## app/src/test/java/com/nuvio/tv/core/network
+
+- `SharedHttpTest.kt`: SharedHttpTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
 
@@ -1459,6 +1474,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/player/dvmkv
 
 - `MatroskaDolbyAtmosDetectionTest.kt`: MatroskaDolbyAtmosDetectionTest
+
+## app/src/test/java/com/nuvio/tv/core/runtime
+
+- `BackgroundJobsTest.kt`: BackgroundJobsTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
@@ -1912,6 +1931,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LoopbackAdbSetupTest.kt`: LoopbackAdbSetupTest
 
+## app/src/testFull/java/com/nuvio/tv/core/plugin/cloudstream
+
+- `ExtensionThreadsTest.kt`: ExtensionThreadsTest
+
 ## app/src/testFull/java/com/nuvio/tv/updater/ui
 
 - `UpdatedBannerTest.kt`: UpdatedBannerTest
@@ -2240,7 +2263,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## full/tv/core/plugin/cloudstream
 
-- `ExtensionThreads.kt`: onExtensionThreads()
 - `ExternalExtensionLoader.kt`: ExternalExtensionLoader
 - `ExternalExtensionRunner.kt`: ExternalExtensionRunner
 - `ExternalExtractorRegistry.kt`: ExternalExtractorRegistry
@@ -2390,10 +2412,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
-## tv/core/launcher
-
-- `StandbyRestart.kt`: StandbyRestart, StandbyRestartReceiver
-
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -2410,7 +2428,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RealtimeSocketFactory.kt`: RealtimeSocketFactory
 - `RealtimeUrl.kt`: realtimeUrl()
 - `SafeApiCall.kt`: safeApiCall()
-- `SharedHttp.kt`: SharedHttp
 - `SourceNetworkRecovery.kt`: SourceNetworkRecovery, SourceNetworkRecoveryState
 - `StreamSpeedTester.kt`: StreamSpeedTester
 
@@ -2526,7 +2543,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/runtime
 
 - `AppRestarter.kt`: AppRestarter
-- `BackgroundJobs.kt`: JobNeed, BackgroundJobs, JobTurns
 
 ## tv/core/server
 

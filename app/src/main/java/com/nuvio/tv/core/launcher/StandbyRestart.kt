@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
  */
 object StandbyRestart {
     private const val TAG = "StandbyRestart"
-    private const val PREFS = "standby_restart" // sync-check: ok: when this TV last started afresh
+    private const val PREFS = "standby_restart"
     private const val KEY_AT = "at"
     private const val KEY_WHY = "why"
     private const val IN_STANDBY_FOR_MS = 20 * 60_000L
@@ -46,10 +46,13 @@ object StandbyRestart {
     /** Memory at the first standby of this run, with everything already warmed up: what later standbys are compared with. */
     private var firstPssMb = 0L
 
+    private fun prefsOf(app: Context) =
+        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE) // sync-check: ok: when this TV last started afresh
+
     /** Called once at app start, on a TV. */
     fun start(context: Context) {
         val app = context.applicationContext
-        val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val prefs = prefsOf(app)
         prefs.getString(KEY_WHY, null)?.let {
             LiveTvLoadReport.add("Started afresh in standby: $it")
             prefs.edit().remove(KEY_WHY).apply()
@@ -76,7 +79,7 @@ object StandbyRestart {
     private fun asleep(app: Context) = app.getSystemService(PowerManager::class.java)?.isInteractive == false
 
     private fun check(app: Context) {
-        val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val prefs = prefsOf(app)
         if (System.currentTimeMillis() - prefs.getLong(KEY_AT, 0L) in 0 until ONCE_EVERY_MS) return
         Runtime.getRuntime().gc()
         val runtime = Runtime.getRuntime()
