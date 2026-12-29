@@ -227,6 +227,8 @@ Everything since 1.3.0-beta.3.
 - On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
 - Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 - On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
+- Discover: a new Personalized Discover switch in Settings › Sidebar › Discover. Off, Discover is base Nuvio's page again: browse your add-ons by type, catalog and genre. Our picks, moods, channels and their Home rows go, your ratings stay, and you can still rate.
+- Discover set to Off now also clears its rows from Home and stops making picks in the background. Rating movies and shows, and your trackers, go on as before.
 
 ## 1.3.0-beta.3
 

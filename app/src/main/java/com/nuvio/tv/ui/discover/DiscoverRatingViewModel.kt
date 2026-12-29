@@ -14,6 +14,7 @@ import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingProviderRegistry
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -86,7 +87,7 @@ class DiscoverRatingViewModel @Inject constructor(
         }
     }
 
-    suspend fun shouldAsk(target: DiscoverAskTarget): Boolean = discoverShouldAsk(store.current(), target)
+    suspend fun shouldAsk(target: DiscoverAskTarget): Boolean = store.on.first() && discoverShouldAsk(store.current(), target)
 
     fun dropAsk() = store.clearAsk()
 

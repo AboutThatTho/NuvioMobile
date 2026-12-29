@@ -94,7 +94,7 @@ class DiscoverCatalogProvider @Inject constructor(
     override val addons: Flow<List<Addon>> = if (!DiscoverFeature.available) flowOf(emptyList()) else addonsFlow()
 
     internal fun addonsFlow(): Flow<List<Addon>> =
-        combine(engine.pool, store.profile, LocaleCache.tags) { pool, profile, _ -> addonsFor(pool, profile) }
+        combine(engine.pool, store.profile, store.on, LocaleCache.tags) { pool, profile, on, _ -> if (on) addonsFor(pool, profile) else emptyList() }
             .distinctUntilChanged()
             .onStart {
                 startOnce()
@@ -103,7 +103,7 @@ class DiscoverCatalogProvider @Inject constructor(
             }
 
     override val collections: Flow<List<Collection>> = if (!DiscoverFeature.available) flowOf(emptyList()) else
-        combine(engine.pool, store.profile, LocaleCache.tags, tileHeroes) { pool, profile, _, _ -> tilesFor(pool, profile) }.distinctUntilChanged()
+        combine(engine.pool, store.profile, store.on, LocaleCache.tags, tileHeroes) { pool, profile, on, _, _ -> if (on) tilesFor(pool, profile) else emptyList() }.distinctUntilChanged()
 
     override val rowChanges: Flow<Unit> = if (!DiscoverFeature.available) kotlinx.coroutines.flow.emptyFlow() else
         merge(folderSupport.changes, engine.pool.drop(1).map { })
@@ -148,7 +148,7 @@ class DiscoverCatalogProvider @Inject constructor(
         }
         scope.launch {
             delay(START_DELAY_MS)
-            combine(engine.pool.filterNotNull().map { it.builtAt }, store.profile.map { it.settings.tilesRow }) { builtAt, on -> builtAt to on }
+            combine(engine.pool.filterNotNull().map { it.builtAt }, store.profile.map { it.settings.tilesRow }, store.on) { builtAt, row, on -> builtAt to (row && on) }
                 .distinctUntilChanged()
                 .collectLatest { (builtAt, on) -> if (on) refreshTileHeroes(builtAt) else tileHeroes.value = emptyMap() }
         }

@@ -136,7 +136,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverArtwork.kt`: DiscoverArtwork, withChosenArt()
 - `DiscoverCatalogProvider.kt`: DiscoverCatalogProvider, discoverTasteSlotId(), discoverTasteSlotIndex(), DiscoverCatalogModule
 - `DiscoverCountryShelf.kt`: DiscoverCountryRow, DISCOVER_COUNTRY_FEWEST, DISCOVER_COUNTRY_TOP_SIZE, DISCOVER_COUNTRY_ROW_MOST, DISCOVER_COUNTRY_TOP_YEARS, DISCOVER_COUNTRY_CINEMA_WEEKS, DISCOVER_COUNTRY_KEPT_MS, DISCOVER_COUNTRY_RETRY_MS, DiscoverCountryCandidate, DiscoverCountryTitle, +20
-- `DiscoverEngine.kt`: discoverLimitSignature(), discoverLimitChanged(), discoverPicksShown(), discoverBackground, DiscoverEngine, discoverCertificationAtMost(), discoverKidsTvGenres(), toPick()
+- `DiscoverEngine.kt`: discoverLimitSignature(), discoverLimitChanged(), discoverBackground, DiscoverEngine, discoverCertificationAtMost(), discoverKidsTvGenres(), toPick()
 - `DiscoverFolderSupport.kt`: DiscoverListed, DiscoverFolderSupport
 - `DiscoverKeywordNames.kt`: discoverKeywordLanguages(), DiscoverKeywordNames
 - `DiscoverLeaveOut.kt`: DiscoverLeaveOut

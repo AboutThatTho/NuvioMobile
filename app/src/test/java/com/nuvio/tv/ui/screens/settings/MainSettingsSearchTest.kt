@@ -38,6 +38,14 @@ class MainSettingsSearchTest {
     }
 
     @Test
+    fun `with Discover off its search lines are the ratings only`() {
+        fun titles(on: Boolean) = settingsSearchCatalogue(mapOf(SettingsCategory.DISCOVER to "Discover"), false, discoverOn = on) { "resource $it" }.map { it.title }
+        assertTrue("resource ${R.string.discover_row_picked}" in titles(on = true))
+        assertTrue("resource ${R.string.discover_row_picked}" !in titles(on = false))
+        assertTrue("resource ${R.string.discover_ratings_enabled}" in titles(on = false))
+    }
+
+    @Test
     fun `sidebar settings are found by the names they had before`() {
         val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SIDE_MENU to "Sidebar"), false) { "resource $it" }
         fun found(query: String) = findSettings(catalogue, query).map { it.title }

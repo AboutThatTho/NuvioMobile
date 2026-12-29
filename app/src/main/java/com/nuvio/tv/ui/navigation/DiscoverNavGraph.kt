@@ -17,6 +17,7 @@ import com.nuvio.tv.core.discover.DiscoverMixCatalogProvider
 import com.nuvio.tv.domain.model.DiscoverFeature
 import com.nuvio.tv.ui.discover.DiscoverAskHost
 import com.nuvio.tv.ui.screens.player.PlayerExitReason
+import com.nuvio.tv.ui.screens.discover.ClassicDiscoverScreen
 import com.nuvio.tv.ui.screens.discover.DiscoverMixNavViewModel
 import com.nuvio.tv.ui.screens.discover.DiscoverMixOwnScreen
 import com.nuvio.tv.ui.screens.discover.DiscoverMixScreen
@@ -26,6 +27,7 @@ import com.nuvio.tv.ui.screens.discover.DiscoverQuickStartGate
 import com.nuvio.tv.ui.screens.discover.DiscoverQuickStartScreen
 import com.nuvio.tv.ui.screens.discover.DiscoverScreen
 import com.nuvio.tv.ui.screens.discover.DiscoverWordsScreen
+import com.nuvio.tv.ui.screens.discover.rememberDiscoverPersonalized
 import com.nuvio.tv.ui.screens.discover.ask.AskAccessViewModel
 import com.nuvio.tv.ui.screens.discover.ask.AskScreen
 
@@ -108,6 +110,10 @@ internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
 @Composable
 internal fun DiscoverMenuPage(navController: NavHostController, inMenu: Boolean) {
     if (!inMenu) BackToOpener(navController)
+    if (!rememberDiscoverPersonalized()) {
+        ClassicDiscoverScreen(onOpenTitle = { id, type, addon -> navController.navigate(Screen.Detail.createRoute(id, type, addon)) })
+        return
+    }
     DiscoverQuickStartGate(onOffer = { navController.navigate(Screen.DiscoverQuickStart.route) })
     DiscoverPage(navController)
 }

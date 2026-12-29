@@ -38,6 +38,10 @@ const val DISCOVER_IMPORTED_TASTE_TITLES = 200
 const val DISCOVER_IMPORTED_WEIGHT = 0.7
 
 data class DiscoverSettings(
+    /** Off: Discover is base Nuvio's page of add-on catalogs, without picks, moods, channels or rows on Home. */
+    val personalized: Boolean = true,
+    /** The catalog last chosen on that page. */
+    val classicCatalog: String = "",
     val ratingsEnabled: Boolean = true,
     val askAfterFilm: Boolean = true,
     val pickedRow: Boolean = true,
