@@ -312,6 +312,9 @@ fun FolderDetailViewModel.loadMoreItems(tabIndex: Int) {
                         )
                         s.copy(tabs = tabs)
                     }
+                    // "All" and the rows are copies: without this they stay loading and never ask for more.
+                    rebuildAllTab()
+                    rebuildFollowLayoutState()
                 }
                 NetworkResult.Loading -> {}
             }

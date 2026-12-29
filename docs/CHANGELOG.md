@@ -59,6 +59,11 @@ Everything since 1.3.0-beta.3.
 - nuTube on a phone: the Chapters heading on a video's page is written like the other headings.
 - Discover, Liked Songs and albums: the picture or colour at the top fades into the page without a visible line.
 - Rating a title: the Save button looks like a button.
+- A title's comments no longer ask for the same page over and over when it can't load, and a collection can load more titles again after a page fails.
+- Home with Full Hero Carousel on: going down to an Apps or Live TV row right under the carousel only moves the highlight. The carousel stays, instead of sliding away to leave the top half empty.
+- Home with Full Hero Carousel on: when the Apps row is right under another row, the title and picture at the top stay while you're on the apps instead of going blank. If both rows fit on the screen, nothing scrolls either.
+- Home with Full Hero Carousel on: the first Down from the carousel goes to the row right under it, even if that's Apps or Live TV. It used to skip past it.
+- Collections: in the grid, titles that couldn't load are asked for again when you move the highlight, instead of over and over by themselves.
 - Sports: a school you follow in two sports has the league in each row's name, such as "Kentucky (NCAAF)".
 - Phone: messages at the bottom, such as "Guide couldn't update", sit above the TV bar and the page buttons instead of behind them.
 - Music: the cards on Home start right under their row's name.
