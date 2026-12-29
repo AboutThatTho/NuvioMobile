@@ -426,7 +426,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuLogo.kt`: LauncherMenuLogo, MENU_LOGO_HEIGHT, rememberMenuLogoShown(), MenuLogo()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
-- `LauncherNavEffects.kt`: LauncherNavEffects(), openMenuPage()
+- `LauncherNavEffects.kt`: LauncherNavEffects(), openMenuPage(), openPlayer()
 - `LauncherNuvioFixes.kt`: rememberMusicActive()
 - `LauncherSectionBack.kt`: LauncherSectionBack()
 - `LauncherSidebarAppMenu.kt`: LauncherSidebarAppMenuRequest, LauncherSidebarAppMenu()
@@ -1537,6 +1537,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ManifestComponentNamesTest.kt`: ManifestComponentNamesTest
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
+- `OnePlayerTest.kt`: OnePlayerTest
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
 - `PlayerWindowTest.kt`: PlayerWindowTest
@@ -4024,7 +4025,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine()
 - `PlayerRuntimeControllerLifecycle.kt`: releasePlayer(), notifyAudioSessionUpdate()
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), clearNextEpisodeAndCancelPostPlay(), applyRecomputedNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), +4
-- `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), releaseInStandby(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), +16
+- `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), releaseInStandby(), isAppBackgroundStop(), takesOverFromLast(), resumeForLifecycle(), markMpvTracksStale(), +17
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9

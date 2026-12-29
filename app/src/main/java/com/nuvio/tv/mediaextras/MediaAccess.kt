@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.mediaextras
 
+import com.nuvio.tv.launcher.openPlayer
 import android.content.Context
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
@@ -69,7 +70,7 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
             profile, music,
             openVideos = { nav.navigate(Screen.YouTube.route) { launchSingleTop = true } },
             openMusic = { nav.navigate(Screen.Music.route) { launchSingleTop = true } },
-            openMusicVideo = { nav.navigate(musicVideoRoute(it)) },
+            openMusicVideo = { nav.openPlayer(musicVideoRoute(it)) },
         )
     }
 }
