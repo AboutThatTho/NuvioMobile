@@ -37,6 +37,10 @@ to change a line, change the KDoc.
   - `LocalButtonNames`
   - `showsName()`: Shows [name] in the row's [ButtonNameLine] while this button is highlighted.
   - `ButtonNameLine()`: The line under a row of icon buttons that names the highlighted one, right under it.
+- `CardDeal.kt`
+  - `dealtShare()`: How far (0 to 1) the card that leaves the pile [order]th is on its way when the whole deal is at [progress].
+  - `CardDeal`: The cards of a grid whose sort order or filter the user changes: see [rememberCardDeal].
+  - `rememberCardDeal()`: Deals a grid's cards out from a pile when the user changes the [arrangement] (sort order, filters): the old cards go back to the pile, the new ones fan out t...
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`

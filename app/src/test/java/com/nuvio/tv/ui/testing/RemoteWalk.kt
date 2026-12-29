@@ -26,10 +26,13 @@ fun ComposeContentTestRule.assertRemoteReachesAll(skip: (String) -> Boolean = { 
         .filter { it.layoutInfo.isPlaced && !it.boundsInRoot.isEmpty }
     fun lit() = controls().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true }
     fun light(id: Int): Boolean {
-        val node = controls().firstOrNull { it.id == id } ?: return false // Scrolled away: its neighbours were walked from it once
-        runOnUiThread { node.config[SemanticsActions.RequestFocus].action!!() }
-        settle()
-        return lit()?.id == id
+        repeat(2) { // A grid that remembers its place sends the first request there; from inside it, the second one arrives
+            val node = controls().firstOrNull { it.id == id } ?: return false // Scrolled away: its neighbours were walked from it once
+            runOnUiThread { node.config[SemanticsActions.RequestFocus].action!!() }
+            settle()
+            if (lit()?.id == id) return true
+        }
+        return false
     }
     val first = lit() ?: controls().first().also { light(it.id) }
     val names = linkedMapOf(first.id to first.label())

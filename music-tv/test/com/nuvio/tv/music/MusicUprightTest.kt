@@ -23,6 +23,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.isRoot
@@ -35,6 +36,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.DisplayCutoutCompat
@@ -50,7 +53,15 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.R
+import com.nuvio.tv.core.tvlink.OnTvParty
+import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.mobile.LocalStatusBarRoom
+import com.nuvio.tv.mobile.MobileMode
+import com.nuvio.tv.mobile.NearbyTv
+import com.nuvio.tv.mobile.PhoneTvLink
+import com.nuvio.tv.mobile.PhoneTvPages
+import com.nuvio.tv.mobile.PhoneTvState
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.prepareRadio
@@ -70,6 +81,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -423,6 +435,52 @@ open class MusicUprightTest {
     @Test fun `home's picture fills the top, a wide one`() = home("home wide", "We're Not Gonna Take It", video(1280, 720))
     @Test fun `home's picture without a video's black bars`() = home("home bars", "We're Not Gonna Take It", video(480, 360, bars = 45))
     @Test fun `home's picture, a square cover and a long name`() = home("home square", long, video(600, 600))
+
+    private fun swipeUp() { compose.onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp() }; settle(20) }
+
+    private fun party(name: String) {
+        MobileMode.phoneDevice = true
+        val field = MusicPartyManagerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST") val party = field.get(MusicPartyManager) as MutableStateFlow<MusicPartyState>
+        party.value = MusicPartyState(error = "No network address")
+        show { MusicTextTheme { Box(Modifier.fillMaxSize().padding(top = (STATUS_BAR / 2).dp)) { MusicPartyScreen { closed++ } } } }
+        look("party start $name")
+        swipeUp()
+        compose.onNodeWithText(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_party_start_button)).assertIsDisplayed()
+        look("party start $name end")
+        assertEquals("Nothing about a TV", 0, compose.onAllNodesWithText("TV", substring = true).fetchSemanticsNodes().size)
+        playing(song(3))
+        party.value = MusicPartyState(true, "http://192.168.100.100:45678/party/0123456789/", additions = 12, requireApproval = true, pending = (1..5).map { PartyPendingRequest("$it", song(it), "g", "Maximilian") })
+        settle()
+        look("party on $name")
+        swipeUp()
+        look("party on $name down")
+        repeat(4) { swipeUp() }
+        look("party on $name end")
+    }
+
+    @Test fun `the phone's own party`() = party("")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the phone's own party in German`() = party("german")
+
+    @Test fun `Party opens this phone's own page, and the TV's only while connected to it`() {
+        MobileMode.phoneDevice = true
+        var opened = 0
+        val tv = MutableStateFlow(PhoneTvState(tvs = listOf(NearbyTv("1", "Nvidia Shield", "10.0.0.2", 1), NearbyTv("2", "Nvidia Shield (2)", "10.0.0.3", 1))))
+        mockkObject(PhoneTvLink)
+        every { PhoneTvLink.state } returns tv
+        show { MusicTextTheme { Box(Modifier.padding(top = 40.dp)) {
+            MusicTopNavigation(MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() })
+        } } }
+        tap("Party")
+        assertEquals(1, opened)
+        assertFalse(PhoneTvPages.isOpen)
+        tv.value = tv.value.copy(connected = true, tv = tv.value.tvs.first(), now = TvState(party = OnTvParty()))
+        settle()
+        tap("Party")
+        assertEquals(1, opened)
+        assertTrue(PhoneTvPages.isOpen && PhoneTvPages.party)
+        PhoneTvPages.close()
+    }
 
     private companion object { const val STATUS_BAR = 104 }
 }

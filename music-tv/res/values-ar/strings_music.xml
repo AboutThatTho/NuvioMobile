@@ -299,8 +299,10 @@
     <string name="music_party_lock">"قفل"</string>
     <string name="music_party_no_network">"لا يوجد عنوان شبكة"</string>
     <string name="music_party_step_scan_help">"وجّه كاميرا الهاتف نحو التلفاز."</string>
+    <string name="music_party_step_scan_help_touch">"وجّه كاميرا هاتف آخر نحو هذا الهاتف."</string>
     <string name="music_party_locked_status">"الإضافات مقفلة"</string>
     <string name="music_party_start_help">"يمسح الضيوف رمز QR واحدًا، ويبحثون في كتالوج الموسيقى على هواتفهم، ويضيفون أغانٍ إلى قائمة هذا التلفاز. لا حاجة لتطبيق أو حساب."</string>
+    <string name="music_party_start_help_touch">"يمسح الضيوف الرمز المعروض على هذا الهاتف، ويبحثون في كتالوج الموسيقى على هواتفهم، ويضيفون أغانٍ إلى القائمة. لا حاجة لتطبيق أو حساب."</string>
     <string name="music_party_approve_decline">"وافق أو ارفض"</string>
     <string name="music_party_scan_join">"مسح للانضمام"</string>
     <string name="music_party_skip">"تخطي"</string>

@@ -768,6 +768,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `ButtonNames.kt`: ButtonName(), ButtonNames, LocalButtonNames, showsName(), ButtonNameLine()
+- `CardDeal.kt`: dealtShare(), CardDeal, rememberCardDeal()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
 - `DarkLogos.kt`: DarkLogos
@@ -848,7 +849,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/collection
 
-- `CollectionItemPreview.kt`: collectionPreviewItem(), CollectionItemPreview()
+- `CollectionItemPreview.kt`: collectionPreviewItem(), withMissingFrom(), CollectionItemPreview()
 - `CollectionPageEdges.kt`: collectionEdge(), collectionTop()
 - `FolderDetailFailures.kt`: afterFailure(), nothingLoaded(), failAllTab(), retryFailedSources(), FolderNothingHere()
 - `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
@@ -1693,6 +1694,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
+- `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneHomeRowsTest.kt`: PhoneHomeRowsTest
 - `PhoneLiveTurnTest.kt`: PhoneLiveTurnTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
@@ -1828,6 +1830,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/library
+
+- `LibraryPageTest.kt`: LibraryOnEveryScreenTest, LibraryPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 

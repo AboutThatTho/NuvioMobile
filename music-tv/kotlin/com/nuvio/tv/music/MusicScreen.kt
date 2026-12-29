@@ -101,7 +101,6 @@ import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
-import com.nuvio.tv.mobile.rememberTvNearby
 import com.nuvio.tv.mobile.rememberTvParty
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
@@ -1026,10 +1025,11 @@ internal fun MusicTopNavigation(
     // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
     val buttons: @Composable (Boolean) -> Unit = { copy ->
         fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
-        // Party stays lit while a party is running. A phone has none of its own: it runs the TV's ([PhoneTvPages.openParty]).
-        if (!rememberIsPhoneDevice()) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, to(barButtons.party), active = partyRunning)
-        else if (rememberTvNearby()) MusicRoundButton(
-            Icons.Default.Groups, stringResource(R.string.music_sidebar_party), PhoneTvPages::openParty, to(barButtons.party), active = rememberTvParty()?.running == true
+        // Party stays lit while a party is running. A phone connected to a TV runs the TV's, where the music plays, unless its own is on.
+        val tvParty = rememberTvParty()
+        MusicRoundButton(
+            Icons.Default.Groups, stringResource(R.string.music_sidebar_party), if (tvParty == null || partyRunning) onOpenParty else PhoneTvPages::openParty,
+            to(barButtons.party), active = partyRunning || tvParty?.running == true
         )
         MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),

@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Library on a TV has a new look: the filters are small drop-downs on one line at the top, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
+- Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
+- Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
 - Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
 - Setup has fewer screens: one scan of the QR code starts everything. You sign in to Nuvio on your phone while the TV sets itself up, and Home opens by itself when both are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
@@ -74,7 +77,8 @@ Everything since 1.3.0-beta.3.
 - The phone connects to your TV from one bar at the bottom of every page, in place of the TV buttons on Home and title pages. Connect while you're in nuTube, Music, Live TV or another section and the TV opens it too, unless a video is playing there.
 - Your phone follows the TV: while a nuTube video plays there, the remote opens on a page with its comments (live chat for a live video), chapters, what comes next, and like, dislike and subscribe. The remote is one tap away.
 - While Music plays on the TV, the phone shows the song and its queue: play or remove a song, or tap Add Songs and pick more while the TV plays on.
-- Run a Music party from your phone: while it is connected to the TV, open Party, press Start Party and let friends scan the code or send them the link. You choose who can add songs, approve requests and see who added what. The party plays on the TV, so the separate Party page on phones is gone.
+- Music on a phone: the Party button opens the phone's own Party page again, and it always shows. It opened the list of TVs, and was gone without one. While the phone is connected to a TV, it opens the TV's party.
+- Run a Music party from your phone: while it is connected to the TV, open Party, press Start Party and let friends scan the code or send them the link. You choose who can add songs, approve requests and see who added what. The party plays on the TV.
 - The phone's remote has a seek bar: drag it to any point in the video or song on the TV.
 - Music: a song's menu has Play Next and Add to Queue. With nothing playing, Add to Queue starts the queue with that song.
 - With your phone connected to the TV, adding a nuTube video or a song to the queue on the phone adds it to the TV's queue.
