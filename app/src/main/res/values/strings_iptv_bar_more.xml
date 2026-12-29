@@ -11,7 +11,7 @@
     <string name="iptv_bar_progress">Progress bar</string>
     <string name="iptv_bar_progress_hint">Always shown while paused</string>
     <string name="iptv_bar_clock">Clock</string>
-    <string name="iptv_bar_up_next">Up next</string>
+    <string name="iptv_bar_up_next">Up Next</string>
     <string name="iptv_bar_quick_tab">Quick Channels Tab</string>
     <string name="iptv_bar_quick_tab_hint">The tab under the bar (▼ opens it)</string>
     <string name="iptv_bar_bell">Bell</string>

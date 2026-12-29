@@ -49,9 +49,9 @@
 <string name="iptv_gear_sleep_minutes">%1$d minutes</string>
 <string name="iptv_gear_sleep_one_hour">1 hour</string>
 <string name="iptv_gear_sleep_hours">%1$s hours</string>
-<string name="iptv_gear_record_until_stop">Until I stop it</string>
-<string name="iptv_gear_record_until_show_ends">Until the show ends</string>
-<string name="iptv_gear_record_until_set_time">Until a set time</string>
+<string name="iptv_gear_record_until_stop">Until I Stop It</string>
+<string name="iptv_gear_record_until_show_ends">Until the Show Ends</string>
+<string name="iptv_gear_record_until_set_time">Until a Set Time</string>
 <string name="iptv_gear_record_stop_at">Stop at</string>
 <string name="iptv_gear_screen_size_hint">Applies to every channel</string>
 <string name="iptv_gear_recording">Recording</string>
@@ -117,7 +117,7 @@
     <string name="iptv_calendar_stays_on_calendar">It stays on your Calendar: %1$s</string>
     <string name="iptv_calendar_bell_home_note">Its new episodes on Home too</string>
     <string name="iptv_calendar_nothing_to_show">Nothing to show here yet</string>
-    <string name="iptv_calendar_on_now">On now</string>
+    <string name="iptv_calendar_on_now">On Now</string>
     <string name="iptv_calendar_watched_badge">✓ WATCHED</string>
     <string name="iptv_calendar_out_at_home">Out to watch at home</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
@@ -619,9 +619,9 @@
     <string name="iptv_sports_starting_in_minutes">Starting in %1$d minutes</string>
     <string name="iptv_sports_switches_by_itself">Switches to %1$s by itself at %2$s.</string>
     <string name="iptv_sports_watch_on_channel">Watch on %1$s</string>
-    <string name="iptv_sports_watch_on_channel_now">Watch on %1$s now</string>
-    <string name="iptv_sports_dont_switch">Don\'t switch to it</string>
-    <string name="iptv_sports_close_still_switches">Close (it still switches)</string>
+    <string name="iptv_sports_watch_on_channel_now">Watch on %1$s Now</string>
+    <string name="iptv_sports_dont_switch">Don\'t Switch to It</string>
+    <string name="iptv_sports_close_still_switches">Close (It Still Switches)</string>
     <string name="iptv_sports_switching_in">SWITCHING IN %1$d</string>
     <string name="iptv_sports_switch_now">Switch now</string>
     <string name="iptv_sports_full_time">FULL TIME</string>

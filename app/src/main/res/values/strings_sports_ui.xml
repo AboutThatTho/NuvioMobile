@@ -73,7 +73,7 @@
     <string name="sportsui_clinch_y">Clinched the division</string>
     <string name="sportsui_clinch_z">Clinched first in the conference</string>
     <string name="sportsui_close">Close</string>
-    <string name="sportsui_close_still_switches">Close (it still switches)</string>
+    <string name="sportsui_close_still_switches">Close (It Still Switches)</string>
     <string name="sportsui_col_driver">DRIVER</string>
     <string name="sportsui_col_last5">LAST 5</string>
     <string name="sportsui_col_team">TEAM</string>
@@ -90,7 +90,7 @@
     <string name="sportsui_didnt_start">DIDN\'T START</string>
     <string name="sportsui_dismiss">Dismiss</string>
     <string name="sportsui_done">Done</string>
-    <string name="sportsui_dont_switch">Don\'t switch to it</string>
+    <string name="sportsui_dont_switch">Don\'t Switch to It</string>
     <string name="sportsui_down_to">down to %1$s</string>
     <string name="sportsui_draw_caps">DRAW</string>
     <string name="sportsui_driver_caps">DRIVER</string>
@@ -557,7 +557,7 @@
     <string name="sportsui_watch_live_channel">Watch Live Channel</string>
     <string name="sportsui_watch_now">Watch Now</string>
     <string name="sportsui_watch_on">Watch on %1$s</string>
-    <string name="sportsui_watch_on_now">Watch on %1$s now</string>
+    <string name="sportsui_watch_on_now">Watch on %1$s Now</string>
     <string name="sportsui_watching_on">WATCHING ON</string>
     <string name="sportsui_weekly_show">WEEKLY SHOW</string>
     <string name="sportsui_weight">Weight %1$s</string>

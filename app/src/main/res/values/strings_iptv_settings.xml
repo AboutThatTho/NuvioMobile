@@ -724,8 +724,8 @@
     <string name="iptv_settings_open_group_default">"Default Group"</string>
     <string name="iptv_settings_open_group_default_desc">"All channels, or your first starred group if All channels is hidden"</string>
     <string name="iptv_gear_no_tracks_available">"No tracks available"</string>
-    <string name="iptv_gear_until_the_show_ends">"Until the show ends"</string>
-    <string name="iptv_gear_until_a_set_time">"Until a set time"</string>
+    <string name="iptv_gear_until_the_show_ends">"Until the Show Ends"</string>
+    <string name="iptv_gear_until_a_set_time">"Until a Set Time"</string>
     <string name="iptv_gear_stop_at">"Stop at"</string>
     <string name="iptv_gear_start_recording">"Start recording"</string>
     <string name="iptv_gear_close">"Close"</string>
@@ -745,8 +745,8 @@
     <string name="iptv_gear_no_groups_yet_add_a_playlist_first">"No groups yet. Add a playlist first."</string>
     <string name="iptv_gear_quick_channels_back">"‹  Quick channels"</string>
     <string name="iptv_gear_changes_show_right_away">"Changes show right away"</string>
-    <string name="iptv_gear_show_quick_channels">"Show quick channels"</string>
-    <string name="iptv_gear_opens_on">"Opens on"</string>
+    <string name="iptv_gear_show_quick_channels">"Show Quick Channels"</string>
+    <string name="iptv_gear_opens_on">"Opens On"</string>
     <string name="iptv_gear_the_list_it_shows_first">"The list it shows first"</string>
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">"LISTS · OK turns one on or off, the arrows move it"</string>
     <string name="iptv_gear_add_a_playlist_group_button">"+  Add a playlist group…"</string>
