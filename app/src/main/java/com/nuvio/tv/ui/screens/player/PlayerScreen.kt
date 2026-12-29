@@ -2172,16 +2172,16 @@ fun PlayerScreen(
             isCenterMixAvailable = uiState.isCenterMixAvailable,
             nightMode = uiState.nightMode,
             isNightModeAvailable = uiState.isNightModeAvailable,
+            audioTranscodingMode = uiState.audioTranscodingMode,
+            isAudioTranscodingAvailable = uiState.isAudioTranscodingAvailable,
+            isEac3TranscodingAvailable = uiState.isEac3TranscodingAvailable,
             onTrackSelected = { viewModel.onEvent(PlayerEvent.OnSelectAudioTrack(it)) },
             onAudioDelayChange = { viewModel.onEvent(PlayerEvent.OnSetAudioDelayMs(it)) },
             onAmplificationChange = { viewModel.onEvent(PlayerEvent.OnSetAudioAmplificationDb(it)) },
-            onPersistAmplificationChange = {
-                viewModel.onEvent(PlayerEvent.OnSetPersistAudioAmplification(it))
-            },
-            onCenterMixLevelChange = {
-                viewModel.onEvent(PlayerEvent.OnSetCenterMixLevelDb(it))
-            },
+            onPersistAmplificationChange = { viewModel.onEvent(PlayerEvent.OnSetPersistAudioAmplification(it)) },
+            onCenterMixLevelChange = { viewModel.onEvent(PlayerEvent.OnSetCenterMixLevelDb(it)) },
             onNightModeChange = { viewModel.onEvent(PlayerEvent.OnSetNightMode(it)) },
+            onAudioTranscodingModeChange = { viewModel.onEvent(PlayerEvent.OnSetAudioTranscodingMode(it)) },
             onDismiss = { viewModel.onEvent(PlayerEvent.OnDismissTransientOverlay) },
             modifier = Modifier
                 .fillMaxSize()

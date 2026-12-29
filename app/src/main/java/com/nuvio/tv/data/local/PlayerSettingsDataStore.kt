@@ -78,6 +78,10 @@ class PlayerSettingsDataStore @Inject constructor(
         booleanPreferencesKey("downmix_normalization_enabled")
     internal val tunnelingEnabledKey = booleanPreferencesKey("tunneling_enabled")
     internal val forceOpticalPassthroughKey = booleanPreferencesKey("force_optical_passthrough")
+    internal val audioTranscodingModeKey = stringPreferencesKey("audio_transcoding_mode")
+    internal val audioTranscodingAc3CodecsKey = stringSetPreferencesKey("audio_transcoding_ac3_codecs")
+    internal val audioTranscodingEac3CodecsKey = stringSetPreferencesKey("audio_transcoding_eac3_codecs")
+    internal val limitEac3ToFiveOneKey = booleanPreferencesKey("limit_eac3_to_five_one")
     internal val skipSilenceKey = booleanPreferencesKey("skip_silence")
     internal val nightModeKey = stringPreferencesKey("night_mode")
     internal val audioAmplificationDbKey = intPreferencesKey("audio_amplification_db")
@@ -508,7 +512,11 @@ class PlayerSettingsDataStore @Inject constructor(
                         ?: !(prefs[downmixNormalizationEnabledLegacyKey] ?: false),
                 downmixLfeLevel = DownmixLfeLevel.fromSettingValue(prefs[downmixLfeLevelKey]),
                 tunnelingEnabled = prefs[tunnelingEnabledKey] ?: false,
-                forceOpticalPassthrough = prefs[forceOpticalPassthroughKey] ?: false,
+                forceOpticalPassthrough = resolveAudioTranscodingMode(prefs) == AudioTranscodingMode.AC3,
+                audioTranscodingMode = resolveAudioTranscodingMode(prefs),
+                audioTranscodingAc3Codecs = resolveAudioTranscodingAc3Codecs(prefs),
+                audioTranscodingEac3Codecs = resolveAudioTranscodingEac3Codecs(prefs),
+                limitEac3ToFiveOne = prefs[limitEac3ToFiveOneKey] ?: false,
                 skipSilence = prefs[skipSilenceKey] ?: false,
                 nightMode = NightMode.fromSettingValue(prefs[nightModeKey]),
                 audioAmplificationDb = (prefs[audioAmplificationDbKey] ?: 0).coerceIn(
