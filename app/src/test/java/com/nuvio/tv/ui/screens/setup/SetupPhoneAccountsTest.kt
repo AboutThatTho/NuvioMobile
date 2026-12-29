@@ -174,6 +174,14 @@ class SetupPhoneAccountsTest {
         assertEquals(listOf("next true"), calls)
     }
 
+    @Test fun `a saved setup that can't open yet isn't asked about on the phone`() {
+        showSync()
+        saved.value = SavedSetup.CANT_OPEN
+        compose.waitForIdle()
+        assertEquals(listOf("next true"), calls)
+        verify(exactly = 0) { cloud.connect() }
+    }
+
     @Test fun `with nothing saved it asks, and a yes moves on at once`() {
         showSync()
         saved.value = SavedSetup.NONE

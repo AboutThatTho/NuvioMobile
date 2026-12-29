@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">設定、お気に入り、プレイリスト、ログインを保存します。</string>
     <string name="setup_vault_needs_nuvio">先に Nuvio にログインしてください。保存した設定を見つけるために使います。</string>
     <string name="setup_vault_join_title">このデバイスを承認</string>
-    <string name="setup_vault_join_body">すでに同期しているデバイスで最新版のアプリを開くと、このデバイスは自動で参加します。</string>
-    <string name="setup_vault_wait_title">ほかのデバイスを待っています</string>
+    <string name="setup_vault_join_body">最初に設定したデバイスで最新版のNuvio Launcherを開くと、保存した設定が自動でここに届きます。</string>
+    <string name="setup_vault_wait_title">保存した設定をまだ開けません</string>
     <string name="setup_vault_use_drive">Google ドライブのバックアップを使う</string>
-    <string name="setup_vault_use_drive_note">今すぐこのデバイスに設定を入れます。保存した設定が開けたら、残すものを選べます。</string>
+    <string name="setup_vault_use_drive_note">そのデバイスを使えませんか？Googleにログインすると、以前のバックアップを使えます。</string>
     <string name="setup_vault_drive_none">この Google ドライブに Nuvio のバックアップはありません。</string>
     <string name="setup_vault_later_note">このデバイスは確認を続け、できるようになると自動で参加します。</string>
     <string name="setup_vault_compare">両方のデバイスに同じ番号が表示されていることを確認し、両方で承認してください。</string>

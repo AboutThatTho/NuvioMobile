@@ -62,6 +62,10 @@ Everything since 1.3.0-beta.3.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
 - Setup Sync: the recovery code is gone. Start Over moved from the pop-up to Settings, where it shows while a device is waiting.
+- Setup: a device whose Nuvio account already has a saved setup is never asked to turn sync on. It joins by itself.
+- Setup Sync: test builds now use the same saved setup as the released app. Before, they had one of their own and replaced the released app's key in your Nuvio account, which kept new devices from opening the saved setup.
+- Setup Sync: a Music speed under 0.5x no longer stops sync on devices that still have 1.3.0-beta.3.
+- Setup: when your saved setup can't open yet, the page says what to do and why Google Drive is offered, without a pop-up over it. A device already connected to Google Drive starts from its backup by itself.
 - Setup Sync: Music's Liked Songs and the playlists you make in Nuvio are now the same on all your devices, for each profile. Songs from your own files and servers stay on the device that has them.
 - Setup Sync: sign in to Spotify on one device and your other devices are signed in too, so your Spotify playlists show on all of them. Disconnect signs all of them out.
 - nuTube on a phone: Stream Info fits an upright screen. It starts right under the video, and nothing is squeezed or cut off.

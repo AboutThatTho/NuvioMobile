@@ -64,7 +64,9 @@ class SetupVault internal constructor(
     private val secret: DeviceSecret,
     private val accountKey: AccountKey,
     private val appKey: String = "",
-    private val pollMs: Long = 3_000L
+    private val pollMs: Long = 3_000L,
+    /** Test builds before 1.3.0-beta.4 used a server of their own, and didn't note which. */
+    private val testBuild: Boolean = false
 ) : SetupStore {
     @Inject constructor(@ApplicationContext context: Context, auth: AuthManager, server: ServerConfiguration, accountKey: NuvioAccountKey) : this(
         // Someone's own Nuvio server has accounts ours can't check: they keep Google Drive.
@@ -72,7 +74,8 @@ class SetupVault internal constructor(
         ForkHttp.builder()
             .dns(com.nuvio.tv.core.network.IPv4FirstDns(com.nuvio.tv.livetv.data.ForkDns.app))
             .connectTimeout(20, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build(),
-        auth.authState, auth::accessToken, AndroidDeviceSecret, accountKey, BuildConfig.SETUP_SYNC_APP_KEY
+        auth.authState, auth::accessToken, AndroidDeviceSecret, accountKey, BuildConfig.SETUP_SYNC_APP_KEY,
+        testBuild = BuildConfig.NUVIO_CHANNEL == "test"
     )
 
     /** What this device holds once it is in. */
@@ -138,13 +141,19 @@ class SetupVault internal constructor(
 
     private fun load(): Seat? = runCatching {
         val o = JSONObject(secret.unlock(store.getString(KEY_SEAT, null) ?: return null))
+        if (if (o.has("server")) o.getString("server") != base?.host else testBuild) {
+            // A place on another server: sync stays on, and this device gets in to the setup saved on this one.
+            store.edit().clear().putString(KEY_WAITS, o.getString("owner")).apply()
+            waitsFor.value = o.getString("owner")
+            return null
+        }
         fun seat(box: SetupLock.Pair) = Seat(o.getString("owner"), o.optString("email").ifEmpty { null }, o.getString("device"), o.getString("sign").fromUrl64(), o.getString("key").fromUrl64(), o.getLong("epoch"), box)
         if (o.has("box")) seat(SetupLock.Pair(SetupLock.privateKey(o.getString("box").fromUrl64()), o.getString("boxPublic").fromUrl64()))
         else seat(SetupLock.newPair()).also(::write) // Got in before devices could be removed
     }.onFailure { Log.w(TAG, "This device's place in Setup Sync couldn't be read") }.getOrNull()
 
     private fun write(new: Seat) {
-        val o = JSONObject().put("owner", new.owner).put("email", new.email.orEmpty()).put("device", new.device)
+        val o = JSONObject().put("server", base?.host).put("owner", new.owner).put("email", new.email.orEmpty()).put("device", new.device)
             .put("sign", new.signKey.url64()).put("key", new.key.url64()).put("epoch", new.epoch)
             .put("box", new.box.private.encoded.url64()).put("boxPublic", new.box.public.url64())
         store.edit().putString(KEY_SEAT, secret.lock(o.toString())).apply()
@@ -224,8 +233,8 @@ class SetupVault internal constructor(
         val here = seat ?: return
         if (_erasedAt.value != null) inAccount = null
         if (inAccount === here || _erasedAt.value != null) return
-        val saved = accountKey.read(here.owner)
-        if (saved == null || saved.epoch != here.epoch || !saved.key.contentEquals(here.key)) {
+        fun mine(saved: SetupKey?) = saved != null && saved.epoch == here.epoch && saved.key.contentEquals(here.key)
+        if (!mine(accountKey.read(here.owner)) || !(accountKey.older(here.owner)?.let(::mine) ?: true)) {
             accountKey.write(here.owner, SetupKey(here.key, here.epoch))
             // Their next device depends on it, so make sure Nuvio's server really kept it.
             if (accountKey.read(here.owner)?.key?.contentEquals(here.key) != true) {
@@ -252,7 +261,7 @@ class SetupVault internal constructor(
     /** Turns sync on: this device becomes the first, or waits to be let in ([join]). Needs the Nuvio login. */
     override fun beginSignIn() = getIn { person ->
         var asking = true
-        while (asking) asking = !letIn(Waiting(person))
+        while (asking) asking = !letIn(knocked?.takeIf { it.owner.userId == person.userId } ?: Waiting(person))
     }
 
     /** For someone with no other device: this device's setup becomes the saved one. */
@@ -338,12 +347,88 @@ class SetupVault internal constructor(
 
     private suspend fun joinOnce(): Boolean {
         val person = login.value as? AuthState.FullAccount
-        val saved = if (base == null || seat != null || person == null) null else accountKey.read(person.userId)
-        if (person == null || saved == null) return false
+        if (base == null || seat != null || person == null) return false
+        // The server lets only a few wait at a time, so a key that was turned away isn't tried on every return to the app.
+        val keys = keys(person.userId).filterNot { it.key.url64() in refused }
+        if (keys.isEmpty()) return false
         val me = Waiting(person)
-        me.device = withLogin("/v1/devices", me, JSONObject()).getString("device")
-        finish(me, saved.key, saved.epoch)
-        return true
+        me.device = try {
+            withLogin("/v1/devices", me, JSONObject()).getString("device")
+        } catch (e: SetupRefused) {
+            // Nothing to wait for any more: Settings offers to turn sync on.
+            if (e.error == "nothing-saved" && waitsFor.value == person.userId) stopWaiting()
+            throw e
+        }
+        return tryKeys(me, keys)
+    }
+
+    /** What [findSaved] found. */
+    enum class Found { IN, CANT_OPEN, NOTHING, UNREACHABLE }
+
+    /** Looks for a setup saved to this account and joins it with the Nuvio login. One that can't be opened yet counts as sync turned on: this device [waits] for it. */
+    suspend fun findSaved(): Found = joiningQuietly.withLock {
+        val person = login.value as? AuthState.FullAccount
+        if (base == null || person == null) return@withLock Found.NOTHING
+        if (seat != null) return@withLock Found.IN
+        val me = Waiting(person)
+        try {
+            me.device = knock(me)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Looking for a saved setup: ${e.message}")
+            when ((e as? SetupRefused)?.error) {
+                "nothing-saved" -> return@withLock Found.NOTHING
+                TOO_MANY -> Unit // There is one, all the same
+                else -> return@withLock Found.UNREACHABLE
+            }
+        }
+        if (me.device != null) {
+            if (openWithLogin(me)) return@withLock Found.IN
+            knocked = me
+        }
+        waitFor(person.userId)
+        Found.CANT_OPEN
+    }
+
+    /** Asked to be let in by [findSaved] just now, for [letIn] to go on with. */
+    @Volatile private var knocked: Waiting? = null
+    private val refused = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /** Asks to be let in; answers with the name the server gives this device. */
+    private suspend fun knock(me: Waiting): String =
+        withLogin("/v1/devices", me, JSONObject().put("hello", SetupLock.hello(me.meet.public, me.random).url64())).getString("device")
+
+    private fun waitFor(owner: String) {
+        store.edit().putString(KEY_WAITS, owner).apply()
+        waitsFor.value = owner
+    }
+
+    private fun stopWaiting() {
+        store.edit().remove(KEY_WAITS).apply()
+        waitsFor.value = null
+    }
+
+    private suspend fun keys(owner: String) = listOfNotNull(accountKey.read(owner), accountKey.older(owner))
+
+    /** True once one of [keys] opened what is saved. */
+    private suspend fun tryKeys(me: Waiting, keys: List<SetupKey>): Boolean {
+        for (key in keys) try {
+            finish(me, key.key, key.epoch)
+            return true
+        } catch (e: SetupRefused) {
+            if (e.error != "wrong-key") throw e
+            refused += key.key.url64()
+        }
+        return false
+    }
+
+    @Volatile private var told: String? = null
+
+    /** Why the saved setup doesn't open, for the load report; the same reason once. */
+    private fun tell(why: String?) {
+        if (why != null && why != told) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Setup Sync: the saved setup didn't open, $why")
+        told = why
     }
 
     /** One more try at [joinByLogin], for a device that [waits]. */
@@ -353,18 +438,33 @@ class SetupVault internal constructor(
     }
 
     /** [me] gets in with the key from the Nuvio account, if it is there. */
-    private suspend fun openWithLogin(me: Waiting): Boolean = orNull("The key in the Nuvio account") {
-        val saved = accountKey.read(me.owner.userId) ?: return@orNull false
-        finish(me, saved.key, saved.epoch)
-        true
-    } ?: false
+    private suspend fun openWithLogin(me: Waiting): Boolean {
+        val keys = orNull("The key in the Nuvio account") { keys(me.owner.userId) }
+        val opened = if (keys == null) null else orNull("Opening with the key in the Nuvio account") { tryKeys(me, keys) }
+        tell(
+            when {
+                opened == true -> null
+                keys == null -> "the Nuvio account couldn't be read"
+                keys.isEmpty() -> "no key for it in the Nuvio account"
+                opened == null -> "the server couldn't be asked"
+                else -> "the key in the Nuvio account is for another one"
+            }
+        )
+        return opened == true
+    }
 
     /** True once in. False: nobody answered in time, so it asks again. */
     private suspend fun letIn(me: Waiting): Boolean {
-        val hello = SetupLock.hello(me.meet.public, me.random).url64()
-        val asked = try {
-            withLogin("/v1/devices", me, JSONObject().put("hello", hello))
+        knocked = null
+        if (me.device == null) try {
+            me.device = knock(me)
         } catch (e: SetupRefused) {
+            if (e.error == TOO_MANY) {
+                waitFor(me.owner.userId)
+                _join.value = SetupJoin()
+                delay(TOO_MANY_MS)
+                return false
+            }
             if (e.error != "nothing-saved") throw e
             try {
                 create(me)
@@ -374,11 +474,9 @@ class SetupVault internal constructor(
                 throw first
             }
         }
-        me.device = asked.getString("device")
         if (openWithLogin(me)) return true
         waiting = me
-        store.edit().putString(KEY_WAITS, me.owner.userId).apply()
-        waitsFor.value = me.owner.userId
+        waitFor(me.owner.userId)
         _join.value = SetupJoin()
         val until = android.os.SystemClock.elapsedRealtime() + ASK_AGAIN_MS
         var meeting: ByteArray? = null
@@ -754,5 +852,8 @@ class SetupVault internal constructor(
         const val ASK_AGAIN_MS = 9 * 60_000L
         /** The Nuvio account is looked at once for this many looks at our server. */
         const val LOOKS_PER_ACCOUNT_LOOK = 5
+        /** Three of this person's devices, or tries, wait already. The server forgets each after ten minutes. */
+        const val TOO_MANY = "too-many-waiting"
+        const val TOO_MANY_MS = 60_000L
     }
 }

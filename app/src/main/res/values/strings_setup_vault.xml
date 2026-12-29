@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Saves settings, favorites, playlists and logins.</string>
     <string name="setup_vault_needs_nuvio">Sign in to Nuvio first. Setup Sync finds your saved setup with it.</string>
     <string name="setup_vault_join_title">Approve This Device</string>
-    <string name="setup_vault_join_body">Open the latest version of the app on a device that already syncs, and this one joins by itself.</string>
-    <string name="setup_vault_wait_title">Waiting for Your Other Device</string>
+    <string name="setup_vault_join_body">Open the latest Nuvio Launcher on the device you set up first, and your saved setup comes here by itself.</string>
+    <string name="setup_vault_wait_title">Your Saved Setup Can\'t Open Yet</string>
     <string name="setup_vault_use_drive">Use Google Drive Backup</string>
-    <string name="setup_vault_use_drive_note">Fills this device now. Once your saved setup opens, you choose what to keep.</string>
+    <string name="setup_vault_use_drive_note">Can\'t get to that device? Sign in to Google for an older backup.</string>
     <string name="setup_vault_drive_none">There is no Nuvio backup in this Google Drive.</string>
     <string name="setup_vault_later_note">This device keeps checking, and joins by itself once it can.</string>
     <string name="setup_vault_compare">Check that both devices show this number, then confirm on both.</string>

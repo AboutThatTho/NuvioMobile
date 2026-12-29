@@ -92,6 +92,8 @@ internal fun SavedSetupOffer(sync: LiveTvCloudSync, connected: Boolean, onNext: 
         onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext, codeFirst = false
     )
     val next by rememberUpdatedState(onNext)
+    // On, but it doesn't open here yet: the TV's own page says what to do.
+    LaunchedEffect(saved) { if (saved == SavedSetup.CANT_OPEN) next(true) }
     val found = state.prompt == CloudPrompt.Choose
     LaunchedEffect(found, connected, state.checked) {
         PhoneAccountBridge.step.value = PhoneAccountStep(PhoneAccount.SYNC, locked = true, looking = !found, found = found)
