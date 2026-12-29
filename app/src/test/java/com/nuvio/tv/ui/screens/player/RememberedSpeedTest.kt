@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.core.party.PartyRepository
+import com.nuvio.tv.core.party.PartyUiState
 import com.nuvio.tv.data.local.TrackPreferenceDataStore
 import com.nuvio.tv.youtube.YouTubeProgress
 import com.nuvio.tv.youtube.YouTubeSettings
@@ -25,9 +27,11 @@ class RememberedSpeedTest {
 
     private fun player(id: String?, live: Boolean = false): PlayerRuntimeController {
         val ui = MutableStateFlow(PlayerUiState(isLive = live))
+        val noParty = mockk<PartyRepository>(relaxed = true) { every { state } returns MutableStateFlow(PartyUiState()) }
         return mockk<PlayerRuntimeController>(relaxed = true).also {
             every { it.contentId } returns id
             every { it.context } returns app
+            every { it.party } returns noParty
             every { it._uiState } returns ui
             every { it.trackPreferenceDataStore } returns store
         }
