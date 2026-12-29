@@ -20,7 +20,6 @@ internal class IecPassthroughAudioSink(
     private val hbrIecEnabled: Boolean = true,
     private val nanoTime: () -> Long = System::nanoTime,
     private val onDiagnosticEvent: ((String) -> Unit)? = null,
-    private val onIecFailed: (() -> Unit)? = null,
     private val keepAliveEnabled: Boolean = true,
     private val keepAliveThreadEnabled: Boolean = true,
     private val audioOutputReady: () -> Boolean = { true },
@@ -28,6 +27,7 @@ internal class IecPassthroughAudioSink(
     private val dtsHdIecEnabled: Boolean = true,
     private val trueHdBufferTargetMs: Int = IEC_BUFFER_TARGET_MS,
     private val outputRouteKey: (() -> String?)? = null,
+    private val receiverTakes: (String?) -> Boolean = { true },
     private val dtsKeepAliveEnabled: Boolean = true,
     private val onIecBecameReady: (() -> Unit)? = null,
     stallMemory: IecOutputStallWatch.Memory = IecOutputStallWatch.LocalMemory(),
@@ -306,7 +306,7 @@ internal class IecPassthroughAudioSink(
         if (probeAllowed(hbrAllowed)) trackFactory.startProbe()
         val tunnelReady = !tunnelingRequested
         val tryCustomHbr = hbrAllowed && !iecFailedThisSession && tunnelReady &&
-            (isTrueHd(inputFormat) || (iecCarries(inputFormat) && trackFactory.iec61937Ready()))
+            iecCarries(inputFormat) && (isTrueHd(inputFormat) || trackFactory.iec61937Ready())
         if (tryCustomHbr) {
             val opened = openIec(inputFormat)
             if (opened) {
@@ -715,7 +715,7 @@ internal class IecPassthroughAudioSink(
     }
 
     private fun iecCarries(format: Format): Boolean =
-        carriesOnIec(format.sampleMimeType, dtsHdIecEnabled)
+        carriesOnIec(format.sampleMimeType, dtsHdIecEnabled) && receiverTakes(format.sampleMimeType)
 
     private fun iecAvailable(format: Format): Boolean {
         if (!hbrIecAllowed()) return false
@@ -1761,7 +1761,6 @@ internal class IecPassthroughAudioSink(
         } else if (markIecUnusable) {
             trackFactory.markIecUnusable()
             iecFailedThisSession = true
-            onIecFailed?.invoke()
         }
         resetIecState(keepTrack = false)
         mode = Mode.FORWARD
