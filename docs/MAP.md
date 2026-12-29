@@ -1754,8 +1754,13 @@ shared helpers: `docs/HELPERS.md`.
 - `AmbientSlideTest.kt`: AmbientSlideTest
 - `AmbientTmdbGenresTest.kt`: AmbientTmdbGenresTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/collection
+
+- `FolderNextPageFailedTest.kt`: FolderNextPageFailedTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/detail
 
+- `CommentsNextPageFailedTest.kt`: CommentsNextPageFailedTest
 - `OneRateButtonTest.kt`: OneRateButtonTest
 - `PlaybackOrderButtonTest.kt`: PlaybackOrderButtonTest
 - `SearchBeforePlayTest.kt`: SearchBeforePlayTest
