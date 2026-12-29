@@ -3,6 +3,7 @@ package com.nuvio.tv.data.repository
 import android.content.Context
 import android.util.Log
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.data.mapper.toDomain
 import com.nuvio.tv.data.mapper.toEpisodeSchedule
 import com.nuvio.tv.data.mediaserver.ServerCatalog
@@ -72,17 +73,6 @@ class MetaRepositoryImpl @Inject constructor(
         private const val INSTALLED_ADDONS_WAIT_MS = 750L
     }
 
-    /**
-     * Creates a thread-safe LRU map that evicts oldest entries when [maxSize] is exceeded.
-     */
-    private fun <K, V> createLruCacheMap(maxSize: Int): MutableMap<K, V> {
-        val lru = object : LinkedHashMap<K, V>(maxSize, 0.75f, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<K, V>?): Boolean =
-                size > maxSize
-        }
-        return java.util.Collections.synchronizedMap(lru)
-    }
-
     /** Internal result type for the deferred meta lookup to distinguish
      *  "fetched meta", "nothing found", and "source addon already provides this data". */
     private sealed class MetaLookupResult {
@@ -128,11 +118,11 @@ class MetaRepositoryImpl @Inject constructor(
 
     // In-memory cache: "addonBaseUrl|type:id" -> CachedMeta with TTL.
     // Respects Cache-Control max-age from addon responses.
-    private val metaCache = createLruCacheMap<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
+    private val metaCache = boundedCache<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
     // Separate cache for full meta fetched from addons (bypasses catalog-level cache)
-    private val addonMetaCache = createLruCacheMap<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
-    private val primaryAddonMetaCache = createLruCacheMap<String, CachedMeta>(MAX_PRIMARY_META_CACHE_ENTRIES)
-    private val serverMetaCache = createLruCacheMap<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
+    private val addonMetaCache = boundedCache<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
+    private val primaryAddonMetaCache = boundedCache<String, CachedMeta>(MAX_PRIMARY_META_CACHE_ENTRIES)
+    private val serverMetaCache = boundedCache<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
 
     // In-flight deduplication: prevents concurrent coroutines from firing duplicate requests
     private val inFlightMeta = ConcurrentHashMap<String, Deferred<Meta?>>()

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.core.image.pictureIsMissing
 import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileHold
@@ -97,7 +98,7 @@ private val CwNewEpisodeBadgeColor = Color(0xFF1D4ED8)
 internal val CwNewSeasonBadgeColor = Color(0xFFB45309)
 internal val CwPremiereBadgeColor = Color(0xFF7C3AED)
 
-/** URLs that failed to load — skip them immediately on next recomposition. */
+/** Pictures their server says don't exist: skipped from then on. A failed connection doesn't count, or one bad moment would blank them until a restart. */
 internal val brokenImageUrls = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
 // How long a focused card waits before its title starts scrolling, so briefly passing focus stays still.
@@ -738,9 +739,9 @@ fun ContinueWatchingCard(
                 pinned = pinned,
                 progressFraction = progressFraction,
                 hasProgress = progress != null,
-                onImageError = {
+                onImageError = { error ->
                     if (!usesFallbackImage && effectiveImageModel != null) {
-                        brokenImageUrls.add(effectiveImageModel)
+                        if (pictureIsMissing(error)) brokenImageUrls.add(effectiveImageModel)
                         if (fallbackImageModel != null && fallbackImageModel != effectiveImageModel) {
                             usesFallbackImage = true
                         }
@@ -831,7 +832,7 @@ fun ContinueWatchingCard(
                         onError = {
                             // Primary image failed (e.g. broken thumbnail URL) — remember and try fallback.
                             if (!usesFallbackImage && effectiveImageModel != null) {
-                                brokenImageUrls.add(effectiveImageModel)
+                                if (pictureIsMissing(it.result.throwable)) brokenImageUrls.add(effectiveImageModel)
                                 if (fallbackImageModel != null && fallbackImageModel != effectiveImageModel) {
                                     usesFallbackImage = true
                                 }
@@ -988,7 +989,7 @@ private fun WideCardContent(
     pinned: Boolean,
     progressFraction: Float,
     hasProgress: Boolean,
-    onImageError: () -> Unit
+    onImageError: (Throwable) -> Unit
 ) {
     // The card takes its height from this row, so pin it here or a taller text column would stretch the card.
     Row(
@@ -1020,7 +1021,7 @@ private fun WideCardContent(
                     error = backgroundPainter,
                     fallback = backgroundPainter,
                     contentScale = ContentScale.Crop,
-                    onError = { onImageError() }
+                    onError = { onImageError(it.result.throwable) }
                 )
             }
             Row(Modifier.align(Alignment.TopStart)) {

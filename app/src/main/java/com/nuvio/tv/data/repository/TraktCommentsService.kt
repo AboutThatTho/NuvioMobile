@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.repository
 
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.data.remote.api.TraktApi
 import com.nuvio.tv.data.remote.dto.trakt.TraktCommentDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktIdsDto
@@ -55,7 +56,7 @@ class TraktCommentsService @Inject constructor(
     )
 
     private val cacheMutex = Mutex()
-    private val cache = mutableMapOf<String, TimedCache>()
+    private val cache = boundedCache<String, TimedCache>(40)
 
     suspend fun getCommentsPage(
         meta: Meta,

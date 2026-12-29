@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import android.util.Log
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.data.remote.api.TraktApi
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
@@ -36,9 +37,9 @@ class TraktEpisodeMappingService @Inject constructor(
         traktAuthService.getCurrentAuthState().isAuthenticated
 
     private val cacheMutex = Mutex()
-    private val mappingCache = mutableMapOf<String, EpisodeMappingEntry>()
-    private val traktEpisodesCache = mutableMapOf<String, List<EpisodeMappingEntry>>()
-    private val reverseMappingCache = mutableMapOf<String, EpisodeMappingEntry>()
+    private val mappingCache = boundedCache<String, EpisodeMappingEntry>(2000)
+    private val traktEpisodesCache = boundedCache<String, List<EpisodeMappingEntry>>(100)
+    private val reverseMappingCache = boundedCache<String, EpisodeMappingEntry>(2000)
     private val traktEpisodesInFlight = mutableMapOf<String, CompletableDeferred<List<EpisodeMappingEntry>>>()
 
     internal suspend fun prefetchEpisodeMapping(

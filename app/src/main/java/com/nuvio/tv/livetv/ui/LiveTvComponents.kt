@@ -548,10 +548,7 @@ internal object DeadLogos {
     }
 
     fun failed(url: String, error: Throwable) {
-        // Coil's HttpException reads "HTTP 404": only answers that mean "not there" count.
-        val code = error.message?.trim()?.takeIf { error.javaClass.simpleName == "HttpException" }
-            ?.removePrefix("HTTP")?.trim()?.take(3)?.toIntOrNull() ?: return
-        if (code in 400..499 && code != 408 && code != 429) {
+        if (com.nuvio.tv.core.image.pictureIsMissing(error)) {
             if (dead.size > 5_000) dead.clear()
             dead[url] = System.currentTimeMillis()
         }

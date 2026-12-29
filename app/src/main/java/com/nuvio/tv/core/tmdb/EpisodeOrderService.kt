@@ -2,6 +2,7 @@ package com.nuvio.tv.core.tmdb
 
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbEpisodeGroupDetails
 import com.nuvio.tv.domain.model.EpisodeOrder
@@ -10,7 +11,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,7 +22,7 @@ class EpisodeOrderService @Inject constructor(
 ) {
     private class Cached(val groups: List<TmdbEpisodeGroupDetails>, val at: Long)
 
-    private val cache = ConcurrentHashMap<Int, Cached>()
+    private val cache = boundedCache<Int, Cached>(40)
 
     /** The orders [meta] can be watched in besides its own, empty when TMDB has none; null when TMDB couldn't be asked. */
     suspend fun ordersFor(meta: Meta): List<EpisodeOrder>? {

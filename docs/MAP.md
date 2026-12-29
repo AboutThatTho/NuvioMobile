@@ -1736,6 +1736,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRowTilesTest.kt`: HomeRowTilesTest
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeSizeTest.kt`: HomeSizeTest
+- `HomeTopBarKeysTest.kt`: HomeTopBarKeysApp, HomeTopBarKeysTest
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
 - `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
@@ -2331,6 +2332,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/diagnostics
 
+- `AppHealthWatch.kt`: AppHealthWatch, SharedThreads
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
@@ -2340,6 +2342,8 @@ shared helpers: `docs/HELPERS.md`.
 - `CustomPosterFallbackInterceptor.kt`: CustomPosterFallbackInterceptor
 - `HardwareBitmapSettingInterceptor.kt`: HardwareBitmapSettingInterceptor
 - `ImageInvalidationBus.kt`: ImageInvalidationBus
+- `PictureRescue.kt`: PictureRescue, pictureIsMissing()
+- `PictureThreads.kt`: ownPictureThreads()
 - `PlaybackDecodeGate.kt`: PlaybackDecodeGate
 - `PlaybackImageCache.kt`: PlaybackImageCache, PlaybackImageCacheBudget
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
@@ -2627,6 +2631,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppLocaleContext.kt`: withAppLocale(), useAppLocaleForFormats(), languageOnly()
 - `AppLogo.kt`: readAppLogoBytes()
+- `BoundedCache.kt`: boundedCache()
 - `EpisodeReleaseDateParser.kt`: parseEpisodeReleaseLocalDate(), isEpisodeReleaseAired(), parseEpisodeReleaseInstant(), selectEpisodeReleaseValue()
 - `EpochDayMath.kt`: isLeapYear(), daysInMonth(), daysSinceEpoch(), decimalAt(), fractionMillisAt()
 - `Graphemes.kt`: firstGraphemeOrNull()

@@ -719,6 +719,8 @@ to change a line, change the KDoc.
   - `languageOnly()`: [locale] and nothing else: what isn't set keeps following the system.
 - `AppLogo.kt`
   - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
+- `BoundedCache.kt`
+  - `boundedCache()`: A map for keeping answers in memory, safe from any thread: past [most] entries the one used longest ago goes.
 - `EpisodeReleaseDateParser.kt`
   - `parseEpisodeReleaseLocalDate()`: Converts timestamped episode releases into the viewer's local calendar date.
   - `isEpisodeReleaseAired()`: Returns whether a known release has been reached.
