@@ -15,7 +15,12 @@ import kotlinx.coroutines.withTimeoutOrNull
  * A series' fully-watched badge as Details sees it: the ids it is saved under, whether every episode is
  * watched, and the profile whose episodes that was computed from (null while it is not one known profile).
  */
-internal data class SeriesWatchedBadge(val seriesIds: Set<String>, val allWatched: Boolean, val episodesProfileId: Int?)
+internal data class SeriesWatchedBadge(
+    val seriesIds: Set<String>,
+    val allWatched: Boolean,
+    val episodesProfileId: Int?,
+    val watchedFingerprint: String? = null
+)
 
 /**
  * Keeps a series' fully-watched badge in the active profile's saved badge ids in step with Details.
@@ -70,7 +75,14 @@ internal class SeriesWatchedBadgeSync(
             if (!complete) return@launch
             val badge = currentBadge() ?: return@launch
             // Changed under the holder's lock, so a write for another series (e.g. Home's) is kept.
-            watchedSeriesStateHolder.updateIdsWithValidation(badge.seriesIds, profileId) { ids ->
+            val fingerprints = badge.watchedFingerprint?.let { fp ->
+                badge.seriesIds.associateWith { fp }
+            }.orEmpty()
+            watchedSeriesStateHolder.updateIdsWithValidation(
+                validatedIds = badge.seriesIds,
+                profileId = profileId,
+                watchedFingerprints = fingerprints
+            ) { ids ->
                 if (badge.allWatched) ids + badge.seriesIds else ids - badge.seriesIds
             }
         }

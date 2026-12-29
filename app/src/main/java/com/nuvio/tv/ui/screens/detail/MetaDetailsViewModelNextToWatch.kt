@@ -74,19 +74,30 @@ internal fun MetaDetailsViewModel.currentSeriesWatchedBadge(): SeriesWatchedBadg
     val watchedEpisodes = _uiState.value.watchedEpisodes
     val progressMap = _uiState.value.episodeProgressMap
 
+    val allWatchedKeys = buildSet {
+        addAll(watchedEpisodes)
+        progressMap.forEach { (key, progress) ->
+            if (progress.isCompleted()) add(key)
+        }
+    }
     val allWatched = episodes.all { video ->
         val key = video.season!! to video.episode!!
-        key in watchedEpisodes || progressMap[key]?.isCompleted() == true
+        key in allWatchedKeys
     }
 
     val allIds = buildSet {
         add(contentId)
         meta.id.takeIf { it.isNotBlank() && it != contentId }?.let { add(it) }
         itemId.takeIf { it.isNotBlank() && it != contentId }?.let { add(it) }
+        val imdbId = listOf(contentId, meta.id, itemId).firstOrNull { it.startsWith("tt") }
+        if (imdbId != null) {
+            tmdbService.cachedTmdbId(imdbId)?.takeIf { it > 0 }?.let { tmdbId -> add("tmdb:$tmdbId") }
+        }
     }
     // Both inputs must come from one profile; until both have been read, the badge belongs to none.
     val episodesProfileId = watchedEpisodesProfileId?.takeIf { it == episodeProgressProfileId }
-    return SeriesWatchedBadge(allIds, allWatched, episodesProfileId)
+    val fingerprint = com.nuvio.tv.data.local.WatchedSeriesStateHolder.watchedEpisodesFingerprint(allWatchedKeys)
+    return SeriesWatchedBadge(allIds, allWatched, episodesProfileId, watchedFingerprint = fingerprint)
 }
 internal fun MetaDetailsViewModel.calculateNextToWatch() {
     refreshRewatchEpisodes()
