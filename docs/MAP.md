@@ -997,7 +997,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMix.kt`: MixCardStep, mixCardStep(), countMixDown(), isInMix(), recomputeMixNextEpisode(), queuedNext(), takeQueuedNext(), leftQueue(), evaluateMixNextCard(), playMixNext()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
 - `PlayerRuntimeControllerNextEpisodeReady.kt`: NEXT_EPISODE_LEAD_MS, readyNextEpisode(), nextEpisodePick()
-- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeErrorMessage()
+- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeStartPosition(), nuTubeErrorMessage()
 - `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()

@@ -72,6 +72,14 @@ private fun PlayerRuntimeController.goOnWithNewLinks(videoId: String, errorMessa
     }
 }
 
+/**
+ * Where a nuTube video starts again with new links, or null. The player starts there: started at the beginning, it loaded, decoded and
+ * showed that first, then jumped and did it all again, seconds of a still picture.
+ */
+internal fun PlayerRuntimeController.nuTubeStartPosition(): Long? = nuTubeStartPosition(nuTubeVideoId(), _uiState.value.pendingSeekPosition)
+
+internal fun nuTubeStartPosition(videoId: String?, pendingSeekMs: Long?): Long? = pendingSeekMs?.takeIf { videoId != null && it > 0L }
+
 /** Adds the nuTube client to an error message, so a screenshot of it says which client failed. */
 internal fun PlayerRuntimeController.nuTubeErrorMessage(message: String): String =
     nuTubeVideoId()?.let { message.withNuTubeClient(it) } ?: message

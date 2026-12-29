@@ -49,7 +49,7 @@ what it has and the server sends the next piece. `sabr-source/` plays them (Smar
   captions. `PlayerMediaSourceFactory` puts the SABR source beside it. An answer with both kinds plays as plain DASH.
 - When a SABR stream fails for any reason, `tryNuTubeStreamRefresh` goes on with plain streams from the same position (looked up
   when the stream is refused, while the player plays what it still has: `SabrErrorPolicy`), and every video is
-  asked for as plain streams for the next 30 minutes. To try it on a build made with `-Pdebuggable=true`: `adb shell setprop debug.nuvio.nutube403 20`.
+  asked for as plain streams for the next 30 minutes. The new player starts at that position (`nuTubeStartPosition`). To try it on a build made with `-Pdebuggable=true`: `adb shell setprop debug.nuvio.nutube403 20`.
 - The TV client needs a token, made in a hidden web page (seconds), good for 12 hours and kept between runs. `ensureLoaded` has the engine
   make it as nuTube opens (`warmUpCacheIfNeeded`). Anything that ends in `FormatInfoWrapper.resetClient()` (`invalidateCache()`,
   `importAccounts()`) throws it away: don't call those when nothing changed.
