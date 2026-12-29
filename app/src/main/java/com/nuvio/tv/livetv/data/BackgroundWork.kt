@@ -37,7 +37,7 @@ object BackgroundWork {
     }
 
     @Volatile private var liveTuneUntil: TimeMark? = null
-    @Volatile private var lastRemoteInputAt = -REMOTE_QUIET_MS
+    @Volatile private var lastRemoteInputAt = -AFTER_PLAYER_GAP_MS // No key yet counts as still, for the longest wait too
 
     private const val REMOTE_QUIET_MS = 250L
     private const val MAX_REMOTE_HOLD_MS = 500L
