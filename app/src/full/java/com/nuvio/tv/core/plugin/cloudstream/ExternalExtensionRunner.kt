@@ -27,11 +27,9 @@ import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.LocalScraperResult
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -64,13 +62,13 @@ class ExternalExtensionRunner @Inject constructor(
         mediaType: String,
         season: Int?,
         episode: Int?
-    ): List<LocalScraperResult> = withContext(Dispatchers.IO) {
+    ): List<LocalScraperResult> = onExtensionThreads {
         extensionLoader.ensureExtractorsLoaded(listOf(scraperId))
 
         val api = extensionLoader.getApi(scraperId)
         if (api == null) {
             Log.e(TAG, "No API loaded for scraper: $scraperId")
-            return@withContext emptyList()
+            return@onExtensionThreads emptyList()
         }
 
         try {
@@ -96,7 +94,7 @@ class ExternalExtensionRunner @Inject constructor(
         season: Int?,
         episode: Int?,
         diagnostics: TestDiagnostics
-    ): List<LocalScraperResult> = withContext(Dispatchers.IO) {
+    ): List<LocalScraperResult> = onExtensionThreads {
         extensionLoader.ensureExtractorsLoaded(listOf(scraperId), diagnostics)
 
         diagnostics.addStep("Loading DEX extension...")
@@ -105,7 +103,7 @@ class ExternalExtensionRunner @Inject constructor(
 
         if (api == null) {
             diagnostics.addStep("No MainAPI available after load")
-            return@withContext emptyList()
+            return@onExtensionThreads emptyList()
         }
 
         diagnostics.addStep("Using MainAPI: ${api.name} (${api.javaClass.simpleName})")
@@ -444,12 +442,14 @@ class ExternalExtensionRunner @Inject constructor(
         // trick that lets us return partial results from mega-aggregators.
         val completed = withTimeoutOrNull(LOADLINKS_TIMEOUT_MS) {
             try {
-                api.loadLinks(
-                    data = data,
-                    isCasting = false,
-                    subtitleCallback = { subtitles.add(it) },
-                    callback = { links.add(it) }
-                )
+                onExtensionThreads {
+                    api.loadLinks(
+                        data = data,
+                        isCasting = false,
+                        subtitleCallback = { subtitles.add(it) },
+                        callback = { links.add(it) }
+                    )
+                }
                 true
             } catch (e: Exception) {
                 Log.w(TAG, "TmdbProvider ${api.name} loadLinks threw: ${e.javaClass.simpleName} (${links.size} links collected)")
@@ -470,8 +470,9 @@ class ExternalExtensionRunner @Inject constructor(
         }
 
         Log.d(TAG, "TmdbProvider ${api.name}: ${links.size} links, ${subtitles.size} subs")
-        val domainSubtitles = subtitles.toDomainSubtitles(api.name)
-        return links.filterValid().map { link -> link.toLocalScraperResult(api.name, domainSubtitles) }
+        // Copies: an add-on that ran out of time may still be adding to them.
+        val domainSubtitles = subtitles.toList().toDomainSubtitles(api.name)
+        return links.toList().filterValid().map { link -> link.toLocalScraperResult(api.name, domainSubtitles) }
     }
 
     private suspend fun executeSearchBased(
@@ -599,12 +600,14 @@ class ExternalExtensionRunner @Inject constructor(
 
         val success = withTimeoutOrNull(LOADLINKS_TIMEOUT_MS) {
             try {
-                api.loadLinks(
-                    data = data,
-                    isCasting = false,
-                    subtitleCallback = { subtitles.add(it) },
-                    callback = { links.add(it) }
-                )
+                onExtensionThreads {
+                    api.loadLinks(
+                        data = data,
+                        isCasting = false,
+                        subtitleCallback = { subtitles.add(it) },
+                        callback = { links.add(it) }
+                    )
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "SearchBased ${api.name} loadLinks threw: ${e.javaClass.simpleName}: ${e.message}", e)
                 false
@@ -624,8 +627,9 @@ class ExternalExtensionRunner @Inject constructor(
         }
 
         Log.d(TAG, "SearchBased ${api.name}: ${links.size} links, ${subtitles.size} subs")
-        val domainSubtitles = subtitles.toDomainSubtitles(api.name)
-        return links.filterValid().map { link -> link.toLocalScraperResult(api.name, domainSubtitles) }
+        // Copies: an add-on that ran out of time may still be adding to them.
+        val domainSubtitles = subtitles.toList().toDomainSubtitles(api.name)
+        return links.toList().filterValid().map { link -> link.toLocalScraperResult(api.name, domainSubtitles) }
     }
 
     /** Extract year from SearchResponse concrete types (not in the interface). */
