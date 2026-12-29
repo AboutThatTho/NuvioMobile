@@ -160,6 +160,7 @@ internal fun NuTubeSearchBox(
             state.editing = true
         }
     } else {
+        com.nuvio.tv.core.tvlink.SuggestOnPhone(suggestions)
         // The box is selected like any other item on the page (it's just something the arrows land on),
         // and only starts taking text, with the keyboard, once OK is pressed on it.
         var boxFocused by remember { mutableStateOf(false) }

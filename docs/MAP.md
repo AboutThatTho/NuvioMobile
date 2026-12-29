@@ -349,7 +349,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
 - `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, +14
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
-- `TvSearches.kt`: TvSearchesEntryPoint, TvSearches
 
 ## tv/core/util
 
@@ -735,14 +734,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTouchSize.kt`: touchSizeAt(), fingerGap()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
-- `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
+- `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage()
-- `MobileTvNuTube.kt`: TvNuTubePage()
+- `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvVideoLine()
 - `MobileTvParty.kt`: PartyLine(), TvPartyPage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), MobileSleepingTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), +7
-- `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -1246,7 +1244,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChatSheet.kt`: NuTubeChatSheet(), NuTubeChatBody(), NuTubeChatCard()
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
-- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsBody(), CommentsOrder(), WriteBox(), NuTubeCommentsCard()
+- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsBody(), WriteBox(), NuTubeCommentsCard()
 - `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
@@ -2677,6 +2675,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
 
+## tv/core/tvlink
+
+- `TvTyping.kt`: TvTyping, SuggestOnPhone()
+
 ## tv/core/usenet
 
 - `BuiltInUsenetOrder.kt`: BuiltInUsenetOrder
@@ -3659,6 +3661,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
+
+## tv/mobile
+
+- `MobileTvChannel.kt`: ShownChannel, TvChannelPage(), channelVideos()
+- `MobileTvTyping.kt`: TvTypingPage()
 
 ## tv/settings/sharing
 

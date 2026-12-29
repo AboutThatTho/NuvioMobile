@@ -247,6 +247,9 @@ Everything since 1.3.0-beta.3.
 - A video you ask for from the phone always plays, also when another one was left open on the TV before you pressed Home.
 - Only one player is alive at a time: a video left open under another page gives up its decoder and connection once something else plays.
 - The crash report no longer misses crashes with memory full, a crash hidden by a quick restart, or a long freeze that went away by itself.
+- Phone remote: open a text box or search on the TV and your phone's keyboard opens by itself, with suggestions, and the words show on the TV as you type. The remote's separate search bar is gone.
+- Phone remote: tap the channel's picture on a nuTube video to see the channel's videos, and add any of them to play after this one or take them off again.
+- Phone remote: the page about what's playing looks cleaner, with a Video | Remote switch and a bigger play button.
 
 ## 1.3.0-beta.3
 

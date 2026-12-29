@@ -14,7 +14,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
-import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.launcher.LauncherInFront
@@ -27,7 +26,6 @@ import com.nuvio.tv.livetv.sports.SportsEventCodec
 import com.nuvio.tv.livetv.sports.SportsLive
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvPip
-import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.youtube.NuTubeBackground
@@ -90,8 +88,6 @@ internal object TvLinkHost : TvLinkOwner {
     val wanted = MutableStateFlow<Wanted?>(null)
     var player by mutableStateOf<WatchedOnTv?>(null)
     var playlist: PlaylistOnTv? = null
-    /** The open search page, which shows what a phone types. */
-    var typing: ((String) -> Unit)? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val keys = TvKeyPresses(onHome = { AndroidButtonActionPlatformBridge(context).startNuvioWithAction(ButtonAction.GoToTopOfHome) })
@@ -100,7 +96,7 @@ internal object TvLinkHost : TvLinkOwner {
     private var server: TvLinkServer? = null
     private var advert: NsdManager.RegistrationListener? = null
     private var watching: Job? = null
-    private val searches by lazy { TvSearches(context, scope) }
+    private val typing = TvTyping()
     /** After a no, nobody is asked for a while: a neighbour's phone can't keep putting the question up. */
     private var quietUntil = 0L
 
@@ -211,7 +207,14 @@ internal object TvLinkHost : TvLinkOwner {
             phones += phone
             _canGive.value = true
             if (watching?.isActive != true) watching = scope.launch {
-                launch { searches.watch() }
+                launch {
+                    // Sooner than the rest: the phone's keyboard opens with the box, and suggestions follow each letter.
+                    while (isActive) {
+                        val box = typing.look()
+                        if (box != state.value.typing) state.value = state.value.copy(typing = box)
+                        delay(if (box == null) 400L else 200L)
+                    }
+                }
                 while (isActive) { tell(); delay(1_000) }
             }
         }
@@ -238,11 +241,7 @@ internal object TvLinkHost : TvLinkOwner {
                 is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || message.what.movedAtMs >= 0L || !inFront() || playlist?.play(message.what.id) != true) {
                     open(message.what)
                 }
-                is PhoneSays.Type -> return@launch typing?.invoke(message.words) ?: Unit
-                is PhoneSays.Search -> {
-                    open(PlayOnTvRequest(PlayOnTvRequest.Kind.SEARCH, name = message.words, type = message.area.name))
-                    searches.searched(message.area)
-                }
+                is PhoneSays.Type -> typing.type(message)
                 // Only while Nuvio is in front: connecting doesn't take the screen from another app.
                 is PhoneSays.Page -> if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = message.route))
                 is PhoneSays.Party -> party(message)
@@ -282,19 +281,8 @@ internal object TvLinkHost : TvLinkOwner {
         if (!inFront()) bringUp()
     }
 
-    /** Where a search would look: in the part of Nuvio that is open. */
-    private fun area(now: TvState): Area = when (NuTubeBackground.currentRoute) {
-        Screen.YouTube.route -> Area.NUTUBE
-        Screen.Music.route -> Area.MUSIC
-        Screen.LiveTv.route, Screen.LiveTvPlayer.route -> Area.LIVE_TV
-        Screen.Search.route -> if (LiveTvSearchBridge.origin.value == LiveTvSearchBridge.LIVE_TV) Area.LIVE_TV else Area.MAIN
-        else -> if (player != null && now.nuTube.isNotEmpty()) Area.NUTUBE else Area.MAIN
-    }
-
     private fun tell() {
-        val now = look()
-        val area = area(now)
-        state.value = now.copy(awake = awake, given = given, search = TvSearch(area, searches.of(area)), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        state.value = look().copy(awake = awake, given = given, typing = typing.look(), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null

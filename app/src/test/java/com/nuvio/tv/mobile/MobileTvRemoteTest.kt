@@ -35,9 +35,8 @@ import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.player.WatchQueue
-import com.nuvio.tv.core.deeplink.AreaLink.Area
+import com.nuvio.tv.core.tvlink.OnTvField
 import com.nuvio.tv.core.tvlink.PhoneSays
-import com.nuvio.tv.core.tvlink.TvSearch
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MDBListRatings
@@ -54,6 +53,9 @@ import com.nuvio.tv.ui.screens.home.PhoneHeroTitle
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.asStable
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -113,36 +115,63 @@ class MobileTvRemoteTest {
     @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `the remote on a tablet`() = remote("tablet")
     @Test fun `the remote with nothing playing`() = remote("nothing", TvState())
 
-    private val searched = TvSearch(Area.MAIN, listOf("The Lord of the Rings: The Fellowship of the Ring Extended Edition", "breaking bad", "Heat", "severance", "The Bear", "Dune", "Andor", "Shogun"))
+    private val searchBox = OnTvField(5, suggestions = listOf("The Lord of the Rings: The Fellowship of the Ring Extended Edition", "breaking bad", "Heat", "severance", "The Bear", "Dune", "Andor", "Shogun"))
 
-    @Test fun `the remote with the search box`() = remote("search-box", film.copy(search = searched))
-    @Test @Config(qualifiers = "hu-w360dp-h640dp-port-xhdpi") fun `the search box on a small phone`() = remote("search-box-small", film.copy(search = searched.copy(area = Area.LIVE_TV)))
-
-    private fun search(name: String, search: TvSearch = searched) {
+    private fun typing(name: String, first: OnTvField = searchBox) {
         val said = mutableListOf<PhoneSays>()
         var closed = 0
+        var box by mutableStateOf(first)
         compose.mainClock.autoAdvance = false
-        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) { TvSearchPage(search, { said += it }) { closed++ } } } }
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) { TvTypingPage(living.name, box, { said += it }) { closed++ } } } }
         settle()
-        touch.picture(compose, "tv-search-$name")
+        touch.picture(compose, "tv-typing-$name")
         compose.assertTapsFit()
-        if (search.recent.isEmpty()) return
         compose.onNode(hasSetTextAction()).performTextInput("bRe")
         settle()
-        assertEquals(listOf<PhoneSays>(PhoneSays.Type("bRe")), said)
-        compose.onNodeWithText("Heat").assertDoesNotExist()
-        compose.onNode(hasSetTextAction()).performImeAction()
-        assertEquals(PhoneSays.Search("bRe", search.area), said.last())
-        compose.onNodeWithText("breaking bad").performClick()
-        assertEquals(PhoneSays.Search("breaking bad", search.area), said.last())
-        assertEquals(2, closed)
+        assertEquals(listOf<PhoneSays>(PhoneSays.Type("bRe", 5)), said)
+        box = box.copy(words = if (box.kind == OnTvField.Kind.PASSWORD) "" else "bRe", suggestions = box.suggestions?.let { listOf("breaking bad", "bread making for people who have never made bread at home before") })
+        settle(); settle()
+        touch.picture(compose, "tv-typing-$name-typed")
+        if (box.suggestions == null) compose.onNode(hasSetTextAction()).performImeAction()
+        else {
+            compose.onNodeWithText("Heat").assertDoesNotExist()
+            compose.onNodeWithText("breaking bad").performClick()
+        }
+        assertEquals(PhoneSays.Type(if (box.suggestions == null) "bRe" else "breaking bad", 5, done = true), said.last())
+        assertEquals(1, closed)
     }
 
-    @Test fun `searching the TV`() = search("phone")
-    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `searching Live TV in Tamil`() = search("tamil", searched.copy(area = Area.LIVE_TV))
-    @Test @Config(qualifiers = "iw-w360dp-h640dp-port-xhdpi") fun `searching nuTube in Hebrew`() = search("hebrew", searched.copy(area = Area.NUTUBE))
-    @Test @Config(qualifiers = "w924dp-h411dp-land-xhdpi") fun `searching Music sideways`() = search("sideways", searched.copy(area = Area.MUSIC))
-    @Test fun `nothing searched yet`() = search("empty", TvSearch())
+    @Test fun `typing a search on the TV`() = typing("phone")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `typing a search in Tamil`() = typing("tamil")
+    @Test @Config(qualifiers = "iw-w360dp-h640dp-port-xhdpi") fun `typing a search in Hebrew`() = typing("hebrew")
+    @Test @Config(qualifiers = "w924dp-h411dp-land-xhdpi") fun `typing a search sideways`() = typing("sideways")
+    @Test fun `typing a password`() = typing("password", OnTvField(5, kind = OnTvField.Kind.PASSWORD))
+
+    @Test fun `what the TV has in the box is what the phone has`() {
+        var box by mutableStateOf(OnTvField(5, "old"))
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Column { TvTypingPage(living.name, box, {}) {} } } }
+        settle()
+        box = OnTvField(5, "picked on the TV")
+        settle(); settle()
+        compose.onNodeWithText("picked on the TV").assertIsDisplayed()
+    }
+
+    @Test fun `a text box on the TV opens the page once and takes it away again`() {
+        val box = OnTvField(System.nanoTime())
+        val now = TvState(typing = box)
+        PhoneTvPages.boxChanged(box)
+        assertTrue(PhoneTvPages.isOpen)
+        assertEquals(box, PhoneTvPages.typing(now))
+        PhoneTvPages.boxChanged(null)
+        assertFalse(PhoneTvPages.isOpen)
+        PhoneTvPages.boxChanged(box)
+        PhoneTvPages.typingDone(box)
+        assertNull(PhoneTvPages.typing(now))
+        PhoneTvPages.boxChanged(null) // Typed: the remote stays, to choose a result
+        assertTrue(PhoneTvPages.isOpen)
+        PhoneTvPages.close()
+    }
 
     private val queue = listOf(
         QueuedTitle("tt1", "movie", "The Lord of the Rings: The Return of the King"),

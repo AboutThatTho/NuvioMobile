@@ -106,9 +106,9 @@ internal fun VideoCard(
     }
 }
 
-/** A video on one line, for History, playlists and the queue under the player: its picture, then its name, channel and views beside it. */
+/** A video on one line, for History, playlists and the queue under the player: its picture, then its name, channel and views beside it. [button]: at its end, in place of the menu's dots. */
 @Composable
-internal fun SmallVideo(item: YtItem, modifier: Modifier, onPlay: () -> Unit, onMenu: () -> Unit) {
+internal fun SmallVideo(item: YtItem, modifier: Modifier, onPlay: () -> Unit, onMenu: () -> Unit, button: @Composable () -> Unit = { MenuDots(onMenu, Modifier.offset(x = NuvioTheme.spacing.md)) }) {
     val (channel, facts) = remember(item) { cardInfoLines(item) }
     Row(
         Modifier.fillMaxWidth().mobileHold(onMenu).clickable(role = Role.Button, onClick = onPlay).then(modifier).padding(vertical = NuvioTheme.spacing.sm),
@@ -121,7 +121,7 @@ internal fun SmallVideo(item: YtItem, modifier: Modifier, onPlay: () -> Unit, on
                 channel?.let { Facts(it, 1) }
                 if (facts.isNotBlank()) Facts(facts, 1)
             }
-            MenuDots(onMenu, Modifier.offset(x = NuvioTheme.spacing.md))
+            button()
         }
     }
 }

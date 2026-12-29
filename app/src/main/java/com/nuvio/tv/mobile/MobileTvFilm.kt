@@ -42,7 +42,6 @@ import com.nuvio.tv.core.tvlink.OnTvChoice
 import com.nuvio.tv.core.tvlink.OnTvPerson
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.ui.components.NuvioSectionHeading
-import com.nuvio.tv.ui.components.NuvioSubTab
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.screens.player.formatTime
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -63,13 +62,13 @@ internal fun ColumnScope.TvFilmPage(tv: PhoneTvState, send: (PhoneSays) -> Unit,
     val part = picked?.takeIf { it in parts } ?: parts.firstOrNull() ?: return
     TvPageParts(
         head = {
-            TvTitle(tv.now.title, tv.now.detail, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg))
+            TvTitle(tv.now.title, tv.now.detail, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg), large = true)
             TvTransport(tv, send)
         }
     ) {
         Row(
             Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.xs), Arrangement.spacedBy(NuvioTheme.spacing.sm)
-        ) { parts.forEach { NuvioSubTab(stringResource(it.label), it == part, { picked = it }, lift = false) } }
+        ) { parts.forEach { TvChip(stringResource(it.label), it == part) { picked = it } } }
         val at = rememberTvPosition(tv)
         val chapter = film.chapters.indexOfLast { it.startMs <= at }
         key(part) {
