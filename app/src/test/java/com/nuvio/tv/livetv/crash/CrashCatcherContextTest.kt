@@ -102,6 +102,31 @@ class CrashCatcherContextTest {
         assertNull(exitReport())
     }
 
+    @Test fun `a crash whose own report could not be saved is told from Android's record`() {
+        every { exit.reason } returns ApplicationExitInfo.REASON_CRASH
+        assertTrue(requireNotNull(exitReport()).contains("APP CRASHED (its own report couldn't be saved)"))
+    }
+
+    @Test fun `a second close right after does not hide the first`() {
+        val application = RuntimeEnvironment.getApplication()
+        val after = mockk<ApplicationExitInfo>(relaxed = true) {
+            every { processName } returns application.packageName
+            every { timestamp } returns this@CrashCatcherContextTest.timestamp + 20_000L
+            every { reason } returns ApplicationExitInfo.REASON_USER_REQUESTED
+        }
+        every { exit.reason } returns ApplicationExitInfo.REASON_CRASH_NATIVE
+        val manager = context.getSystemService(ActivityManager::class.java)
+        every { manager.getHistoricalProcessExitReasons(application.packageName, 0, 5) } returns listOf(after, exit)
+        assertTrue(requireNotNull(exitReport()).contains("APP CRASHED IN NATIVE CODE"))
+        assertNull(exitReport()) // Told once
+    }
+
+    @Test fun `a long freeze that went away is kept, a short one is not`() {
+        assertNull(CrashCatcher.longFreeze(4_000L, mapOf("com.nuvio.tv.A" to 3), emptyList()))
+        val kept = requireNotNull(CrashCatcher.longFreeze(15_000L, mapOf("com.nuvio.tv.A" to 3), listOf("Look 1")))
+        assertTrue(kept.contains("answered again after 15s") && kept.contains("3x  com.nuvio.tv.A") && kept.endsWith("Look 1"))
+    }
+
     @Test fun `legacy CPU snapshot retains its contents and saved date beside a newer crash`() {
         val crash = "APP KILLED (signal 9)\nWhen: 2026-11-25 12:00:00"
         val legacy = "APP KEPT THE PROCESSOR BUSY (128% of one core over the last 30 s, while on screen)"

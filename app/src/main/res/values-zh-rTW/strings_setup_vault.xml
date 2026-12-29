@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">儲存設定、收藏、播放清單和登入資訊。</string>
     <string name="setup_vault_needs_nuvio">請先登入 Nuvio，以便找到您儲存的設定。</string>
     <string name="setup_vault_join_title">核准此裝置</string>
-    <string name="setup_vault_join_body">在已同步的裝置上開啟最新版本的應用程式，此裝置就會自動加入。</string>
-    <string name="setup_vault_wait_title">正在等待您的其他裝置</string>
+    <string name="setup_vault_join_body">在您最先設定的裝置上開啟最新版 Nuvio Launcher，儲存的設定就會自動來到這裡。</string>
+    <string name="setup_vault_wait_title">您儲存的設定暫時無法開啟</string>
     <string name="setup_vault_use_drive">使用 Google 雲端硬碟備份</string>
-    <string name="setup_vault_use_drive_note">現在就填入此裝置。儲存的設定可以開啟後，由您選擇保留哪些內容。</string>
+    <string name="setup_vault_use_drive_note">無法使用那台裝置？登入 Google 使用較早的備份。</string>
     <string name="setup_vault_drive_none">此 Google 雲端硬碟中沒有 Nuvio 備份。</string>
     <string name="setup_vault_later_note">此裝置會繼續檢查，並在可以時自動加入。</string>
     <string name="setup_vault_compare">請確認兩部裝置都顯示此號碼，然後在兩部裝置上確認。</string>

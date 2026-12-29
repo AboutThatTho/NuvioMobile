@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavController
+import com.nuvio.tv.launcher.openPlayer
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import dagger.hilt.android.EntryPointAccessors
@@ -91,7 +92,7 @@ internal fun rememberOnDemandResume(
                     val copy = OnDemandResume.resolve(context, at.contentId, at.type, at.season, at.episode)
                     // Something else was opened meanwhile.
                     if (navController.currentDestination?.route != Screen.Home.route) return@launch
-                    if (copy == null) otherwise() else navController.navigate(at.playerRoute(copy, startFromBeginning))
+                    if (copy == null) otherwise() else navController.openPlayer(at.playerRoute(copy, startFromBeginning))
                 } finally {
                     opening = false
                 }

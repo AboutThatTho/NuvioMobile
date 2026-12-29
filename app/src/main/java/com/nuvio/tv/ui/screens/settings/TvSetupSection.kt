@@ -138,7 +138,12 @@ class TvSetupViewModel @Inject constructor(
     val state: StateFlow<State> = _state.asStateFlow()
     private val store by lazy { context.getSharedPreferences("tv_setup", Context.MODE_PRIVATE) }
 
-    fun check() {
+    /** The first-run setup: what fits this TV, without asking. Undo stays in Settings. */
+    fun applyInSetup() {
+        viewModelScope.launch { check().join(); applyAll {} }
+    }
+
+    fun check() =
         viewModelScope.launch {
             val facts = withContext(Dispatchers.Default) { TvSetup.readFacts(context) }
             val player = playerSettings.playerSettings.first()
@@ -149,7 +154,6 @@ class TvSetupViewModel @Inject constructor(
                 canUndo = store.contains(UNDO)
             )
         }
-    }
 
     /** Applies every suggestion based on a fact; what was there before is saved for Undo. */
     fun applyAll(done: (Int) -> Unit) {

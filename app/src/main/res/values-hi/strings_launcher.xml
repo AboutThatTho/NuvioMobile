@@ -120,8 +120,6 @@
     <string name="setup_flow_step_of">"चरण %2$d में से %1$d"</string>
     <string name="setup_flow_title">"Nuvio को अपनी होम स्क्रीन बनाएँ"</string>
     <string name="setup_flow_welcome_body">"कुछ आसान चरणों से होम बटन Nuvio खोलेगा और आपके टीवी की सूचनाएँ दिखेंगी।"</string>
-    <string name="setup_compile_title">"आपके लिए तैयारी हो रही है…"</string>
-    <string name="setup_compile_body">"इसमें सिर्फ़ एक मिनट लगना चाहिए।"</string>
     <string name="preflight_item_dev">"डेवलपर विकल्प"</string>
     <string name="preflight_place_fire">"सेटिंग्स → मेरा Fire TV"</string>
     <string name="preflight_place_google">"सेटिंग्स → सिस्टम"</string>
@@ -158,18 +156,6 @@
     <string name="setup_step_done">"यह चरण पहले ही पूरा हो चुका है।"</string>
     <string name="setup_computer_title">"कंप्यूटर से सेटअप करें"</string>
     <string name="setup_computer_intro">"इसी Wi-Fi पर ADB वाले कंप्यूटर से इस टीवी से कनेक्ट करें, फिर नीचे की कमांड चलाएँ।"</string>
-    <string name="setup_finish_title">"सब कुछ तैयार हो रहा है"</string>
-    <string name="setup_finish_body">Nuvio इस टीवी के लिए खुद को ऑप्टिमाइज़ कर सकता है, ताकि शुरुआत से ही आसानी से चले।</string>
-    <string name="setup_finish_optimize">"अभी ऑप्टिमाइज़ करें"</string>
-<string name="setup_finish_optimize_note">करीब एक मिनट लगता है।</string>
-    <string name="setup_finish_skip_hint">स्टैंडबाय में यह अपने आप हो जाता है।</string>
-    <string name="setup_finish_working">"ऑप्टिमाइज़ हो रहा है… करीब एक मिनट लगेगा"</string>
-    <string name="setup_suggest_title">"इस टीवी के लिए सुझाई गई सेटिंग्स"</string>
-    <string name="setup_suggest_body">"Nuvio ने जाँचा कि यह टीवी क्या चला सकता है। इन बदलावों से प्लेबैक बेहतर होना चाहिए।"</string>
-    <string name="setup_suggest_apply">"सुझाव लागू करें"</string>
-<string name="setup_suggest_apply_note">सेटिंग्स → प्लेबैक में इन्हें वापस ले सकते हैं।</string>
-    <string name="setup_suggest_keep">"मेरी सेटिंग्स रखें"</string>
-<string name="setup_suggest_keep_note">प्लेबैक जैसा है वैसा ही रहेगा।</string>
     <string name="launcher_tool_check_home">"होम बटन जाँचें"</string>
     <string name="launcher_tool_check_home_desc">"दिखाता है कि होम दबाने पर कौन-सा लॉन्चर खुलता है।"</string>
     <string name="launcher_tool_restore">"टीवी के अपने लॉन्चर पर वापस जाएँ"</string>
@@ -403,8 +389,6 @@
     <string name="button_mapper_restore_default">"डिफ़ॉल्ट लौटाएँ"</string>
     <string name="button_mapper_previous">"पिछला"</string>
     <string name="button_mapper_global_status_active_value">"सक्रिय"</string>
-    <string name="setup_compile_why">मुझे यह क्यों दिख रहा है?</string>
-    <string name="setup_compile_why_body">नए इंस्टॉल या अपडेट के बाद, Google Play Store से इंस्टॉल न किए गए ऐप्स को एक \'ऑप्टिमाइज़ेशन\' चरण चाहिए। Nuvio Launcher इसे पहली बार डिवाइस स्टैंडबाय में जाने तक टालता है, ताकि आप इंस्टॉल के तुरंत बाद इस्तेमाल कर सकें।\n\nऑप्टिमाइज़ेशन से ऐप अधिक कुशल, सहज और भरोसेमंद चलता है। यह हर अपडेट के बाद केवल एक बार होता है।</string>
     <string name="preflight_checking">%1$s की जाँच हो रही है…</string>
     <string name="preflight_is_on">%1$s चालू है</string>
     <string name="preflight_is_off">%1$s अभी चालू नहीं है</string>

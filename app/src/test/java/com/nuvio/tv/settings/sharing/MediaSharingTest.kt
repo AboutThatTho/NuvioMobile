@@ -154,6 +154,20 @@ class MediaSharingTest {
         }
     }
 
+    @Test fun aMusicSpeedTooSlowForBeta3IsSentAsOneItReadsAndKeptHere() {
+        val field = SharingCatalog.byId.getValue("$music/playback_speed")
+        fun speed(value: Float) = SharingValue.encode(value)
+        assertEquals(speed(0.5f), MediaSharing.sent(field, speed(0.25f)))
+        assertEquals(speed(0.75f), MediaSharing.sent(field, speed(0.75f)))
+        assertEquals(null, MediaSharing.sent(field, null))
+        assertTrue(MediaSharing.isOwnSlower(field, speed(0.5f), speed(0.25f)))
+        assertFalse(MediaSharing.isOwnSlower(field, speed(1f), speed(0.25f)))
+        assertFalse(MediaSharing.isOwnSlower(field, speed(0.5f), speed(1f)))
+        assertFalse(MediaSharing.isOwnSlower(field, speed(0.5f), null))
+        val movies = SharingCatalog.byId.getValue("profile:track_preference/last_playback_speed")
+        assertEquals(speed(0.25f), MediaSharing.sent(movies, speed(0.25f)))
+    }
+
     @Test fun rejectIncorrectTypesAndUnsafeSpeedBeforeApplying() {
         for ((field, value) in listOf(autoplay to "true", SharingCatalog.byId.getValue("$music/playback_speed") to 0f)) {
             val entry = SharingTransfer.entry(field, 1, SharingValue.encode(value))

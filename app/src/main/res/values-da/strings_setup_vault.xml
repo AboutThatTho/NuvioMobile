@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Gemmer indstillinger, favoritter, playlister og logins.</string>
     <string name="setup_vault_needs_nuvio">Log først ind på Nuvio. Det er sådan, din gemte opsætning findes.</string>
     <string name="setup_vault_join_title">Godkend denne enhed</string>
-    <string name="setup_vault_join_body">Åbn den nyeste version af appen på en enhed, der allerede synkroniserer, så kommer denne med af sig selv.</string>
-    <string name="setup_vault_wait_title">Venter på din anden enhed</string>
+    <string name="setup_vault_join_body">Åbn den nyeste Nuvio Launcher på den enhed, du satte op først, så kommer din gemte opsætning hertil af sig selv.</string>
+    <string name="setup_vault_wait_title">Din gemte opsætning kan ikke åbnes endnu</string>
     <string name="setup_vault_use_drive">Brug Google Drive-sikkerhedskopi</string>
-    <string name="setup_vault_use_drive_note">Fylder denne enhed nu. Når din gemte opsætning åbnes, vælger du, hvad du vil beholde.</string>
+    <string name="setup_vault_use_drive_note">Kan du ikke komme til den enhed? Log ind på Google for en ældre sikkerhedskopi.</string>
     <string name="setup_vault_drive_none">Der er ingen Nuvio-sikkerhedskopi i dette Google Drive.</string>
     <string name="setup_vault_later_note">Denne enhed bliver ved med at tjekke og kommer selv med, så snart den kan.</string>
     <string name="setup_vault_compare">Tjek, at begge enheder viser dette tal, og bekræft på dem begge.</string>

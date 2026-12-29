@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Salva ajustes, favoritos, playlists e logins.</string>
     <string name="setup_vault_needs_nuvio">Entre no Nuvio primeiro. É assim que sua configuração salva é encontrada.</string>
     <string name="setup_vault_join_title">Aprovar este dispositivo</string>
-    <string name="setup_vault_join_body">Abra a versão mais recente do app em um dispositivo que já sincroniza e este entra sozinho.</string>
-    <string name="setup_vault_wait_title">Aguardando seu outro dispositivo</string>
+    <string name="setup_vault_join_body">Abra o Nuvio Launcher mais recente no primeiro dispositivo que você configurou e sua configuração salva chega aqui sozinha.</string>
+    <string name="setup_vault_wait_title">Sua configuração salva ainda não abre</string>
     <string name="setup_vault_use_drive">Usar backup do Google Drive</string>
-    <string name="setup_vault_use_drive_note">Preenche este dispositivo agora. Quando sua configuração salva abrir, você escolhe o que manter.</string>
+    <string name="setup_vault_use_drive_note">Não tem acesso a esse dispositivo? Entre no Google para usar um backup mais antigo.</string>
     <string name="setup_vault_drive_none">Não há backup do Nuvio neste Google Drive.</string>
     <string name="setup_vault_later_note">Este dispositivo continua verificando e entra sozinho assim que puder.</string>
     <string name="setup_vault_compare">Confira se os dois dispositivos mostram este número e confirme nos dois.</string>

@@ -36,6 +36,8 @@ internal fun YouTubeViewModel.openLink(
 ) {
     // The page's own feed must not load over what the link opens.
     feedRequested = true
+    // Asked again, or for another, while the last one is still being looked up: only the newest opens.
+    linkJob?.cancel()
     closeShorts()
     when (link) {
         is NuTubeLinks.Link.Search -> search(link.query)
@@ -55,7 +57,7 @@ internal fun YouTubeViewModel.openLink(
         is NuTubeLinks.Link.Video -> {
             // Under the player, for Back: the page's usual feed, unless a page is already there.
             if (_state.value.isEmpty && _state.value.subTitle == null) selectTab(_state.value.tab)
-            viewModelScope.launch {
+            linkJob = viewModelScope.launch {
                 val about = withContext(Dispatchers.IO) {
                     runCatching { service.mediaItemService.getMetadata(link.id) }.getOrNull()
                 }

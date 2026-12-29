@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.launcher.openPlayer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -10,7 +11,7 @@ import com.nuvio.tv.ui.screens.home.contentType
 /** Plays a saved download as its movie/episode, so it saves its place (resume, Continue Watching). */
 internal fun playDownload(navController: NavHostController, play: com.nuvio.tv.livetv.ondemand.VodDownloadPlay) {
     val id = play.contentId
-    navController.navigate(Screen.Player.createRoute(
+    navController.openPlayer(Screen.Player.createRoute(
         streamUrl = play.uri.toString(), title = play.title,
         contentType = if (id == null) Screen.PlaylistDownloads.CONTENT_TYPE else play.contentType,
         contentId = id, contentName = id?.let { play.contentName }, poster = play.poster,

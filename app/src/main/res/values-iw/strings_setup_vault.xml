@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">שומר הגדרות, מועדפים, רשימות השמעה ופרטי כניסה.</string>
     <string name="setup_vault_needs_nuvio">קודם יש להתחבר ל-Nuvio. כך נמצאת ההגדרה השמורה שלך.</string>
     <string name="setup_vault_join_title">אישור המכשיר הזה</string>
-    <string name="setup_vault_join_body">פתיחת הגרסה העדכנית של האפליקציה במכשיר שכבר מסתנכרן תצרף את המכשיר הזה מעצמו.</string>
-    <string name="setup_vault_wait_title">ממתין למכשיר האחר שלך</string>
+    <string name="setup_vault_join_body">פתיחת הגרסה העדכנית של Nuvio Launcher במכשיר שהוגדר ראשון תביא לכאן את ההגדרה השמורה מעצמה.</string>
+    <string name="setup_vault_wait_title">ההגדרה השמורה עדיין לא נפתחת</string>
     <string name="setup_vault_use_drive">שימוש בגיבוי מ-Google Drive</string>
-    <string name="setup_vault_use_drive_note">ממלא את המכשיר הזה עכשיו. כשההגדרה השמורה תיפתח, אפשר יהיה לבחור מה לשמור.</string>
+    <string name="setup_vault_use_drive_note">המכשיר הזה לא זמין? אפשר להתחבר ל-Google ולהביא גיבוי ישן יותר.</string>
     <string name="setup_vault_drive_none">אין גיבוי של Nuvio ב-Google Drive הזה.</string>
     <string name="setup_vault_later_note">המכשיר הזה ממשיך לבדוק ומצטרף מעצמו ברגע שאפשר.</string>
     <string name="setup_vault_compare">יש לבדוק ששני המכשירים מציגים את המספר הזה, ואז לאשר בשניהם.</string>

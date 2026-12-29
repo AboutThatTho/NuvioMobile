@@ -70,5 +70,4 @@ fun BoxScope.LauncherHomeOverlays(
     if (showNotificationsDrawer) {
         NotificationsDrawer(onDismiss = { showNotificationsDrawer = false })
     }
-    SetupCompileCover()
 }

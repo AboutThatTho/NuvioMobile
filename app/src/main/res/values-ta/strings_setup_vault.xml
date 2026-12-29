@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">அமைப்புகள், பிடித்தவை, பிளேலிஸ்ட்கள், உள்நுழைவுகளைச் சேமிக்கும்.</string>
     <string name="setup_vault_needs_nuvio">முதலில் Nuvio-இல் உள்நுழையவும். சேமித்த அமைப்பைக் கண்டறிய அது தேவை.</string>
     <string name="setup_vault_join_title">இந்தச் சாதனத்தை அனுமதி</string>
-    <string name="setup_vault_join_body">ஏற்கனவே ஒத்திசையும் சாதனத்தில் ஆப்பின் புதிய பதிப்பைத் திறந்தால், இது தானாகவே இணையும்.</string>
-    <string name="setup_vault_wait_title">உங்கள் மற்ற சாதனத்துக்காகக் காத்திருக்கிறது</string>
+    <string name="setup_vault_join_body">நீங்கள் முதலில் அமைத்த சாதனத்தில் புதிய Nuvio Launcher-ஐத் திறந்தால், சேமித்த அமைப்பு தானாகவே இங்கு வரும்.</string>
+    <string name="setup_vault_wait_title">சேமித்த அமைப்பை இன்னும் திறக்க முடியவில்லை</string>
     <string name="setup_vault_use_drive">Google Drive காப்புப்பிரதியைப் பயன்படுத்து</string>
-    <string name="setup_vault_use_drive_note">இந்தச் சாதனத்தை இப்போதே நிரப்பும். சேமித்த அமைப்பு திறந்ததும், எதை வைத்திருப்பது என்று தேர்வுசெய்வீர்கள்.</string>
+    <string name="setup_vault_use_drive_note">அந்தச் சாதனம் கிடைக்கவில்லையா? பழைய காப்புப்பிரதிக்கு Google-இல் உள்நுழையவும்.</string>
     <string name="setup_vault_drive_none">இந்த Google Drive-இல் Nuvio காப்புப்பிரதி இல்லை.</string>
     <string name="setup_vault_later_note">இந்தச் சாதனம் தொடர்ந்து சரிபார்த்து, முடிந்ததும் தானாகவே சேரும்.</string>
     <string name="setup_vault_compare">இரு சாதனங்களிலும் இந்த எண் தெரிகிறதா எனப் பார்த்து, இரண்டிலும் உறுதிசெய்யவும்.</string>

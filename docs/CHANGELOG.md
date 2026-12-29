@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Setup from your phone: if your saved setup can't open on this TV yet, you can start from your Google Drive backup on the phone you scanned with. One tap copies the code and opens Google, with nothing to scan or type on the TV.
+- Setup has fewer screens: scanning the QR code opens straight on the sign-in, and Home opens as soon as the TV's switches are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
 - Setup from your phone: after you connect YouTube, the phone goes straight back to the setup page. Nuvio's own site can't be closed for you, so once you're signed in there, the TV tells you to go back.
 - Phones and tablets: signing in to Trakt, Simkl, MDBList, debrid services, Google Drive, Plex or Silo brings you back to Nuvio as soon as it's approved, and signing in to Nuvio does so a little sooner.
 - Plex on a phone: approving the code in the browser no longer ends with a new code to approve.
@@ -71,6 +73,10 @@ Everything since 1.3.0-beta.3.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
 - Setup Sync: the recovery code is gone. Start Over moved from the pop-up to Settings, where it shows while a device is waiting.
+- Setup: a device whose Nuvio account already has a saved setup is never asked to turn sync on. It joins by itself.
+- Setup Sync: test builds now use the same saved setup as the released app. Before, they had one of their own and replaced the released app's key in your Nuvio account, which kept new devices from opening the saved setup.
+- Setup Sync: a Music speed under 0.5x no longer stops sync on devices that still have 1.3.0-beta.3.
+- Setup: when your saved setup can't open yet, the page says what to do and why Google Drive is offered, without a pop-up over it. A device already connected to Google Drive starts from its backup by itself.
 - Setup Sync: Music's Liked Songs and the playlists you make in Nuvio are now the same on all your devices, for each profile. Songs from your own files and servers stay on the device that has them.
 - Setup Sync: sign in to Spotify on one device and your other devices are signed in too, so your Spotify playlists show on all of them. Disconnect signs all of them out.
 - nuTube on a phone: Stream Info fits an upright screen. It starts right under the video, and nothing is squeezed or cut off.
@@ -243,6 +249,10 @@ Everything since 1.3.0-beta.3.
 - The phone's remote now works in other apps on the TV too, like Spotify. Press Control Other Apps once and type the code the TV shows. Google TV and Android TV only, not Fire TV.
 - Connecting a phone while a video plays on the TV: the question now shows on top of the video, without dimming it or taking over the player.
 - Closing that question, or not answering it, no longer counts as a no. Try again on the phone and the TV asks again.
+- Back leaves a video in one press. A video asked for more than once, from the phone or the TV, could open several players on top of each other: Back then went through old positions, and the app could freeze.
+- A video you ask for from the phone always plays, also when another one was left open on the TV before you pressed Home.
+- Only one player is alive at a time: a video left open under another page gives up its decoder and connection once something else plays.
+- The crash report no longer misses crashes with memory full, a crash hidden by a quick restart, or a long freeze that went away by itself.
 
 ## 1.3.0-beta.3
 

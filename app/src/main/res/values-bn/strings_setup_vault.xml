@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">সেটিংস, পছন্দ, প্লেলিস্ট ও লগইন সেভ করে।</string>
     <string name="setup_vault_needs_nuvio">আগে Nuvio-তে সাইন ইন করুন। এভাবেই আপনার সেভ করা সেটআপ খুঁজে পাওয়া যায়।</string>
     <string name="setup_vault_join_title">এই ডিভাইস অনুমোদন করুন</string>
-    <string name="setup_vault_join_body">আগে থেকেই সিঙ্ক হচ্ছে এমন ডিভাইসে অ্যাপের সর্বশেষ সংস্করণ খুলুন, এটি নিজে থেকেই যুক্ত হবে।</string>
-    <string name="setup_vault_wait_title">আপনার অন্য ডিভাইসের অপেক্ষায়</string>
+    <string name="setup_vault_join_body">যে ডিভাইসটি প্রথমে সেট আপ করেছিলেন, তাতে সর্বশেষ Nuvio Launcher খুলুন, সেভ করা সেটআপ নিজে থেকেই এখানে চলে আসবে।</string>
+    <string name="setup_vault_wait_title">আপনার সেভ করা সেটআপ এখনও খুলছে না</string>
     <string name="setup_vault_use_drive">Google Drive ব্যাকআপ ব্যবহার করুন</string>
-    <string name="setup_vault_use_drive_note">এখনই এই ডিভাইস ভরে দেয়। আপনার সেভ করা সেটআপ খুললে কী রাখবেন তা বেছে নেবেন।</string>
+    <string name="setup_vault_use_drive_note">ওই ডিভাইসটি হাতে নেই? পুরোনো ব্যাকআপের জন্য Google-এ সাইন ইন করুন।</string>
     <string name="setup_vault_drive_none">এই Google Drive-এ কোনো Nuvio ব্যাকআপ নেই।</string>
     <string name="setup_vault_later_note">এই ডিভাইস দেখতে থাকে এবং সম্ভব হলেই নিজে থেকে যোগ দেয়।</string>
     <string name="setup_vault_compare">দুটি ডিভাইসেই এই নম্বর দেখাচ্ছে কি না দেখুন, তারপর দুটিতেই নিশ্চিত করুন।</string>
