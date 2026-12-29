@@ -198,6 +198,9 @@ Everything since 1.3.0-beta.3.
 - On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
 - Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 - On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
+- On Demand: a group your provider brings back at the top of the page always shows. Sometimes it stayed away until you restarted the app.
+- On Demand on a phone: the arrow beside a row's name opens the whole list in the Modern layout. It did nothing before.
+- Update Now on a playlist updates its movies and series too, not only its channels.
 
 ## 1.3.0-beta.3
 
