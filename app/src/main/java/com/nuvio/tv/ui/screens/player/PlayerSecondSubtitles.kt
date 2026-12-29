@@ -363,7 +363,10 @@ sealed class SecondSubtitleEvent : PlayerEvent() {
 internal fun PlayerRuntimeController.onSecondSubtitleEvent(event: SecondSubtitleEvent) {
     when (event) {
         // Dual subtitles: the second track runs on its own ticker (Exo only).
-        is SecondSubtitleEvent.Select -> selectSecondAddonSubtitle(event.subtitle)
+        is SecondSubtitleEvent.Select -> {
+            rememberSecondSubtitleOff(event.subtitle == null)
+            selectSecondAddonSubtitle(event.subtitle)
+        }
         is SecondSubtitleEvent.SetStyle -> {
             val next = event.change(_uiState.value.secondSubtitleStyle)
             _uiState.update { it.copy(secondSubtitleStyle = next) }

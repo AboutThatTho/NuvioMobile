@@ -254,7 +254,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/performance
 
-- `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
+- `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), unlessPostersHeldBack(), SlowFrameWatch
 
 ## tv/core/player
 
@@ -1022,7 +1022,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerTimeFormat.kt`: formatTime()
 - `PlayerVideoZoom.kt`: VideoZoom, VideoZoomAxis, SurfaceZoomTransform, VideoZoomPolicy
 - `PrefetchWindowStore.kt`: PrefetchWindowStore
-- `SecondSubtitleAuto.kt`: watchSecondSubtitleAuto()
+- `SecondSubtitleAuto.kt`: watchSecondSubtitleAuto(), rememberSecondSubtitleOff()
 - `SevenBandEqualizerAudioProcessor.kt`: SevenBandEqualizerAudioProcessor
 - `SmoothPlaybackWatch.kt`: SmoothPlaybackWatch
 - `SourceSpeedTest.kt`: SourceSpeedTest

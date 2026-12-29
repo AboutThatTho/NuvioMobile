@@ -435,6 +435,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Mette la prima riga al centro dello schermo mentre è visibile il carosello, solo se ci sta tutta: una riga con più schede dello spazio disponibile resta a sinistra. Torna a sinistra quando scendi su di essa."</string>
     <string name="performance_mode">Modalità prestazioni</string>
     <string name="performance_mode_desc">Alleggerisce Nuvio sui dispositivi lenti: niente sfocatura, locandine che si espandono, trailer in Home o immagini animate, sfondi più piccoli e aggiornamenti in attesa mentre navighi. Le tue impostazioni tornano quando è disattivata.</string>
+    <string name="layout_expand_poster_held_back">Disattivato dalla Modalità prestazioni. Attivalo qui per usarlo comunque.</string>
     <string name="performance_mode_automatic">Automatica</string>
     <string name="performance_mode_automatic_desc">Attiva sui dispositivi con 2 GB di memoria o meno, o quando la Home continua a scattare.</string>
     <string name="performance_mode_automatic_on">Automatica (attiva)</string>

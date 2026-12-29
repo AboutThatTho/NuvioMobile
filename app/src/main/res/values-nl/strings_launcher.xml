@@ -432,6 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Zet de eerste rij in het midden van het scherm zolang de carrousel te zien is, alleen als de hele rij past: een rij met meer kaarten dan er ruimte is, blijft links. Hij schuift terug naar links als je ernaartoe gaat."</string>
     <string name="performance_mode">Prestatiemodus</string>
     <string name="performance_mode_desc">Maakt Nuvio lichter op tragere kastjes: geen vervaging, uitvouwende posters, trailers op het startscherm of bewegende beelden, kleinere achtergronden, en updates wachten terwijl je bladert. Je eigen instellingen komen terug als hij uit staat.</string>
+    <string name="layout_expand_poster_held_back">Uitgezet door Prestatiemodus. Zet het hier aan om het toch te gebruiken.</string>
     <string name="performance_mode_automatic">Automatisch</string>
     <string name="performance_mode_automatic_desc">Aan op kastjes met 2 GB geheugen of minder, of als het startscherm blijft haperen.</string>
     <string name="performance_mode_automatic_on">Automatisch (aan)</string>

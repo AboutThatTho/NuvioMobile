@@ -222,7 +222,9 @@ internal fun LayoutFocusedPosterSection(
     if (!isModernLandscape) {
         SettingsToggleRow(
             title = stringResource(R.string.layout_expand_poster),
-            subtitle = stringResource(R.string.layout_expand_poster_sub),
+            subtitle = stringResource(
+                if (uiState.expandPosterHeldBack) R.string.layout_expand_poster_held_back else R.string.layout_expand_poster_sub
+            ),
             checked = uiState.focusedPosterBackdropExpandEnabled,
             onToggle = {
                 onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropExpandEnabled(!uiState.focusedPosterBackdropExpandEnabled))
