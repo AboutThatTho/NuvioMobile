@@ -316,7 +316,7 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
         subtitleTracks = subtitleTracks
     )
     applyNuTubeAudioPreferenceIfUnset(tracks, audioTracks)
-    applyLosslessAudioDefaultIfUnset(audioTracks)
+    applyLosslessAudioDefaultIfUnset(tracks, audioTracks)
     if (currentStreamHasVideoTrack) {
         maybeScheduleFirstFrameWatchdog()
     } else {

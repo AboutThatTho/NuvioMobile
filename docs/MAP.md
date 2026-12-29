@@ -1073,6 +1073,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IecOutputStallWatch.kt`: IecOutputStallWatch
 - `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
 - `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
+- `IecReceiverFormats.kt`: IecReceiverFormats, IecReceiverReader
 - `IecStallMargin.kt`: IecStallMargin
 - `IecSteadyHeadClock.kt`: IecSteadyHeadClock
 - `IecTrackRelease.kt`: IecTrackRelease
@@ -1777,6 +1778,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
 
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
+- `IecReceiverFormatsTest.kt`: IecReceiverFormatsTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
 
