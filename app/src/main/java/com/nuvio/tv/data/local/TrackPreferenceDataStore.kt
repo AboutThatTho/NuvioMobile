@@ -32,7 +32,7 @@ class TrackPreferenceDataStore @Inject constructor(
         // almost certainly wrong.
         private const val SUB_DELAY_MS = "sub_delay_ms"
         private const val SECOND_SUB_OFF = "second_sub_off"
-        private const val PLAYBACK_SPEED = "playback_speed"
+        private val LAST_PLAYBACK_SPEED = floatPreferencesKey("last_playback_speed")
         // Manual zoom is per title/show (like the track choices), so the next episode opens the same.
         private const val ZOOM_SCALE_X = "zoom_scale_x"
         private const val ZOOM_SCALE_Y = "zoom_scale_y"
@@ -154,16 +154,13 @@ class TrackPreferenceDataStore @Inject constructor(
         )
     }
 
-    suspend fun savePlaybackSpeed(contentId: String, speed: Float?) {
-        store().edit { prefs ->
-            val k = floatKey(PLAYBACK_SPEED, contentId)
-            if (speed != null && speed != 1f) prefs[k] = speed else prefs.remove(k)
-        }
+    /** The speed last picked for a movie, show or recording: one for all of them. */
+    suspend fun savePlaybackSpeed(speed: Float) {
+        store().edit { it[LAST_PLAYBACK_SPEED] = speed }
     }
 
-    suspend fun loadPlaybackSpeed(contentId: String): Float? {
-        return (store().data.first().asMap()[floatKey(PLAYBACK_SPEED, contentId)] as? Number)?.toFloat()
-    }
+    suspend fun loadPlaybackSpeed(): Float =
+        (store().data.first().asMap()[LAST_PLAYBACK_SPEED] as? Number)?.toFloat()?.coerceIn(0.25f, 2f) ?: 1f
 }
 
 data class PersistedTrackPreference(

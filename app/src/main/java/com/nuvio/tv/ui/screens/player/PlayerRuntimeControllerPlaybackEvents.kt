@@ -877,13 +877,7 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleDelayOverlay = false
                 )
             }
-            contentId?.takeIf { it.isNotBlank() }?.let { id ->
-                scope.launch { trackPreferenceDataStore.savePlaybackSpeed(id, event.speed) }
-            }
-            // The next YouTube video starts at the speed you last picked.
-            if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
-                com.nuvio.tv.youtube.YouTubeSettings.setPlaybackSpeed(context, event.speed)
-            }
+            scope.launch { rememberSpeed(event.speed) }
             publishPartyPlayback(rate = event.speed)
         }
         PlayerEvent.OnToggleControls -> {

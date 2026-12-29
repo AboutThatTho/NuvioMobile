@@ -227,6 +227,7 @@ internal fun LiveTvPlaybackController.playResolved(
     currentUrl = url
     _state.value = LivePlaybackState(channelKey = channel.key, isBuffering = true, catchupTitle = catchupTitle)
         .copy(reconnectAttempt = reconnectAttempt)
+    applyReplaySpeed(replay = catchupTitle != null)
     if (catchupTitle == null) markStarting(channel.key)
     if (bufferFailedKey != null && bufferFailedKey != channel.key) bufferFailedKey = null
     // Rewind anytime (full screen): play through the rolling buffer instead.

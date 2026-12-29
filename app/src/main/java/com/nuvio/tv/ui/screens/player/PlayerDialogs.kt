@@ -539,7 +539,7 @@ private fun SpeedItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (speed == 1f) stringResource(R.string.player_speed_normal) else "${speed}x",
+                text = playbackSpeedLabel(speed),
                 style = MaterialTheme.typography.bodyLarge,
                 color = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary
             )

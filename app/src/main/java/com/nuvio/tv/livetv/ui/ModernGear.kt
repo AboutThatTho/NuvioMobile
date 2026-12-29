@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.VolumeUp
@@ -85,6 +86,8 @@ internal fun ModernGearMain(
     /** The bar shows Remind me (Play bar layout): then it's not repeated here. */
     bellOnBar: Boolean,
     hasQuality: Boolean,
+    /** The speed of the catch-up or recording playing; null on a live channel. */
+    speedLabel: String?,
     quickSettings: LiveTvSettings,
     background: String,
     onRecord: (() -> Unit)?,
@@ -111,6 +114,7 @@ internal fun ModernGearMain(
         add(Tile(Icons.Default.ClosedCaption, stringResource(R.string.mpb_subtitles), stringResource(if (captionsOn) R.string.mpb_on else R.string.mpb_off)) { onPage("subs") })
         add(Tile(Icons.Default.AspectRatio, stringResource(R.string.mpb_screen_size), sizeLabel, run = onSizing))
         add(Tile(Icons.Default.Bedtime, stringResource(R.string.mpb_sleep_timer), sleepLabel) { onPage("sleep") })
+        speedLabel?.let { add(Tile(Icons.Default.Speed, stringResource(R.string.player_speed_title), it) { onPage("speed") }) }
         if (hasQuality) add(Tile(Icons.Default.HighQuality, stringResource(R.string.mpb_quality), null) { onPage("quality") })
         if (onRecord != null) add(
             Tile(
