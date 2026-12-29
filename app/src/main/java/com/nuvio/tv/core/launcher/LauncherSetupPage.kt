@@ -197,7 +197,7 @@ function ticks(step){var i=steps.indexOf(step==='allow'||step==='tunnel'?'connec
  el('allow').classList.toggle('hide',step!=='allow');el('tunnel').classList.toggle('hide',step!=='tunnel')}
 function render(d){
  last=d.state==='working'?(d.step||'connect'):d.state;info=d;lostSince=0;
- if(signTab&&tabFor!==(d.signInPending?'nuvio':(d.account?d.account.id:''))){try{signTab.close()}catch(e){}signTab=null;window.focus()}
+ if(signTab&&tabFor!==(d.signInPending?'nuvio':(d.account&&d.account.link?d.account.id:''))){try{signTab.close()}catch(e){}signTab=null;window.focus()}
  // The first run opens on its first sign-in. Start is for a page opened again later, or without any sign-in to do.
  if(!started&&(d.signInPending||d.account)&&d.state==='idle'){started=true;el('welcome').classList.add('hide')}
  if(!started){el('start').textContent=d.setUpBefore?'Run Setup Again':'Start';return}
@@ -230,19 +230,20 @@ function signIn(d){
 function hold(title,text){show('hold');el('holdTitle').textContent=title;el('holdText').textContent=text}
 // The optional accounts, one after the other. The service's code is already here, so one tap copies it and opens the page.
 var ACC={sync:{title:'Sync This TV?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re saved in your own Google Drive.',locked:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re encrypted before they\'re saved, and only your Nuvio account can open them.',yes:'Turn On Sync',site:'Google'},
+drive:{title:'Your Saved Setup Can\'t Open Yet',body:'Open the latest Nuvio on the device you saved it from, and this TV picks it up by itself. If you can\'t, start from an older Google Drive backup.',yes:'Use Google Drive Backup',site:'Google'},
 youtube:{title:'Connect YouTube and Music',body:'Brings your subscriptions, playlists and liked songs to nuTube and Music, with one Google sign-in. You can also do it later on the TV.',yes:'Connect',site:'YouTube'}};
 // This account syncs already, so it isn't asked whether to, only what to do with what is on this TV.
 var FOUND={title:'We Found a Saved Setup',locked:'Your settings, playlists and guides were saved from another device or an earlier install. This TV has its own setup too. Use the saved one in its place, or combine both. If a setting differs, the saved one is used.',yes:'Use the Saved Setup'};
 function account(a){
- if(a.looking){accId=a.id;hold('Syncing Your Setup','Looking for a setup saved with your Nuvio account.');return}
+ if(a.looking){accId=a.id;if(a.id==='drive')hold('Bringing In Your Backup','Copying your settings from Google Drive to this TV.');else hold('Syncing Your Setup','Looking for a setup saved with your Nuvio account.');return}
  var t=a.found?FOUND:ACC[a.id],ready=!!(a.link&&a.code),busy=!!a.started&&!ready&&!a.message;accId=a.id;show('account');
- el('iconSync').classList.toggle('hide',a.id!=='sync');el('iconYoutube').classList.toggle('hide',a.id==='sync');
+ el('iconSync').classList.toggle('hide',a.id==='youtube');el('iconYoutube').classList.toggle('hide',a.id!=='youtube');
  el('accTitle').textContent=t.title;el('accBody').textContent=a.locked?t.locked:t.body;el('accErr').textContent=ready?'':(a.message||'');
  el('accCode').textContent=a.code||'';el('accCodeBox').style.visibility=ready?'visible':'hidden';
  // Sync on our own server has no page to open, so no code either.
  var waiting=ready&&opened[a.id]===a.code;
  el('accCodeBox').classList.toggle('hide',!!a.locked);el('accHint').classList.toggle('hide',!!a.locked);
- el('accMix').classList.toggle('hide',!a.found);el('accNo').textContent=a.found?'Not Now':'Skip';
+ el('accMix').classList.toggle('hide',!a.found);el('accNo').textContent=a.id==='drive'?'Do It Later':a.found?'Not Now':'Skip';
  el('accWait').classList.toggle('hide',!waiting);el('accWaitText').textContent='Waiting for '+t.site+'. This page moves on by itself.';
  var y=el('accYes');y.classList.toggle('off',busy);y.textContent=!ready&&a.message?'Try Again':waiting?'Open '+t.site+' Again':t.yes;
  if(ready)y.href=a.link;else y.removeAttribute('href')}

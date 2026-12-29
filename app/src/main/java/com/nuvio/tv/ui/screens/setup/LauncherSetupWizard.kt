@@ -156,9 +156,9 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     // Whether to sync, once that is known: answered, or on by itself because this account already had a saved setup.
     var syncAnswer by remember { mutableStateOf<Boolean?>(null) }
     // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).
-    fun phoneAccounts() = if (fromSettings) emptyList() else PhoneAccount.entries.filter {
-        it != PhoneAccount.SYNC || (isSignedIn() && sync?.needsAsking() == true)
-    }
+    fun phoneAccounts() = if (fromSettings) emptyList() else listOfNotNull(
+        PhoneAccount.SYNC.takeIf { isSignedIn() && sync?.needsAsking() == true }, PhoneAccount.YOUTUBE
+    )
     /** Setup Sync still needs the person: to say whether they want it, or because a yes got stuck (a question, being let in, no connection). */
     fun syncNeedsPage(sync: LiveTvCloudSync): Boolean {
         val state = sync.state.value

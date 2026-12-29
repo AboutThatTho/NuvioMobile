@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Setup from your phone: if your saved setup can't open on this TV yet, you can start from your Google Drive backup on the phone you scanned with. One tap copies the code and opens Google, with nothing to scan or type on the TV.
 - Setup has fewer screens: scanning the QR code opens straight on the sign-in, and Home opens as soon as the TV's switches are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
 - Setup from your phone: after you connect YouTube, the phone goes straight back to the setup page. Nuvio's own site can't be closed for you, so once you're signed in there, the TV tells you to go back.
 - Phones and tablets: signing in to Trakt, Simkl, MDBList, debrid services, Google Drive, Plex or Silo brings you back to Nuvio as soon as it's approved, and signing in to Nuvio does so a little sooner.
