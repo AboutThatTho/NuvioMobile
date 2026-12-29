@@ -22,6 +22,7 @@ Everything since 1.3.0-beta.3.
 - Less memory and fewer connections: most of the app now shares one set of internet connections, and a slow service no longer holds up the others.
 - Less background work: Setup Sync looks for changes from your other devices every 30 minutes instead of 15, recordings on a network folder are checked every 15 minutes instead of 3, and app updates once a day instead of twice. Coming back to Nuvio or opening Recordings still checks, and your own changes are still sent right away.
 - A page you switch off in Settings > Sidebar now costs next to nothing: On Demand stops downloading catalogs, Sports and Live TV stop loading and updating, Discover stops its checks, and their rows on Home go too, nuTube's and Music's included. Everything is kept and comes back with the page, and recordings and reminders you already set still run.
+- On Demand: new movies and episodes show up once a day even if Nuvio is never restarted. It used to check only when the app started.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
 - Discover: Channels says when it can't load, with a Retry button.
