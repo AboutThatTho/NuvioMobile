@@ -43,4 +43,13 @@ class MemoryBudgetTierTest {
     fun `unknown physical RAM keeps the heap`() {
         assertEquals(512L, MemoryBudget.budgetHeapMb(maxHeapMb = 512L, physicalRamBytes = 0L))
     }
+
+    @Test
+    fun `the player's own limit is lowered only where the app's memory can't spare it`() {
+        fun cap(heapMb: Long) = MemoryBudget.stockBufferCapBytes(MemoryBudget.snapshotFor(heapMb, twoGbRam).budgetMb)
+        assertEquals(100 * 1024 * 1024, cap(224L))
+        assertEquals(100 * 1024 * 1024, cap(256L))
+        assertEquals(null, cap(384L))
+        assertEquals(null, cap(512L))
+    }
 }

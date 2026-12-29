@@ -639,6 +639,7 @@ class PlayerRuntimeController(
     internal var isInBackground: Boolean = false
     internal var releaseDecoderOnBackground: Boolean = false
     internal var pendingBackgroundCrashRecovery: Boolean = false
+    internal var standbyReleaseJob: Job? = null
     internal var backgroundCrashSavedPositionMs: Long = 0L
 
     internal var skipIntervals: List<SkipInterval> = emptyList()

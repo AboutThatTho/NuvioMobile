@@ -179,6 +179,13 @@ Everything since 1.3.0-beta.3.
 - German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
+- Player: Nuvio no longer closes in the middle of a movie or show when a phone connected as its remote drops off.
+- Player: when a video stops for good while Nuvio is looking for a smoother source, it switches source or shows the error instead of loading forever.
+- Player: on devices with little memory the video buffer stays within what Nuvio can spare, so big files are less likely to make it close.
+- Player: a movie or show left paused when the TV goes to standby no longer holds on to its old connection overnight. It comes back paused at the same place.
+- Leaving a movie or show: the updates that waited while it was open start one at a time, so the page behind it doesn't freeze.
+- Player: live streams from add-ons no longer freeze soon after they start.
+- Player: a source that was only slow or busy is tried again after five minutes instead of two hours.
 
 ## 1.3.0-beta.3
 

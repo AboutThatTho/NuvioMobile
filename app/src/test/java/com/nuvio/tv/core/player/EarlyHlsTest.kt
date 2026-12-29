@@ -161,8 +161,15 @@ class EarlyHlsTest {
     @Test
     fun aLiveStreamIsLeftAlone() {
         files["master.m3u8"] = list("live", ended = false)
-        assertEquals(0L, read(startMs = 0).second)
+        val (bytes, loaded) = read(startMs = 0)
+        assertEquals(0L, loaded)
         assertEquals(listOf("master.m3u8"), opened)
+        // The player asks for the list again and again, and gets the new one each time.
+        val player = EarlyHlsSource(Server(), bytes)
+        for (count in 11..12) {
+            files["master.m3u8"] = list("live", count, ended = false)
+            assertArrayEquals(files["master.m3u8"], player.all("master.m3u8"))
+        }
     }
 
     @Test

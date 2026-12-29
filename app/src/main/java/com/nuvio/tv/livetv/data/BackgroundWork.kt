@@ -8,7 +8,9 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -39,6 +41,8 @@ object BackgroundWork {
 
     private const val REMOTE_QUIET_MS = 250L
     private const val MAX_REMOTE_HOLD_MS = 500L
+    private const val AFTER_PLAYER_GAP_MS = 750L
+    private const val AFTER_PLAYER_MAX_MS = 5_000L
 
     fun noteRemoteInput(at: Long) {
         lastRemoteInputAt = at
@@ -57,7 +61,7 @@ object BackgroundWork {
         }
     }
 
-    fun remoteInputActive(): Boolean = SystemClock.uptimeMillis() - lastRemoteInputAt < REMOTE_QUIET_MS
+    fun remoteInputActive(withinMs: Long = REMOTE_QUIET_MS): Boolean = SystemClock.uptimeMillis() - lastRemoteInputAt < withinMs
 
     /** Short foreground priority for opening a channel, including provider link resolution. */
     fun protectLiveTune() {
@@ -209,9 +213,29 @@ object BackgroundWork {
     /** Waits while Nuvio's player is open, or while the start-in-full-screen hold is on. */
     suspend fun awaitIdle() {
         com.nuvio.tv.core.launcher.LauncherInFront.await() // Also waits while another app is in front
-        if (nuvioPlaying.value || liveHold.value) {
+        while (nuvioPlaying.value || liveHold.value) {
+            val playerOpen = nuvioPlaying.value
             kotlinx.coroutines.flow.combine(nuvioPlaying, liveHold) { a, b -> !a && !b }.first { it }
+            if (playerOpen) awaitTurnAfterPlayer()
         }
+    }
+
+    private val afterPlayer = kotlinx.coroutines.sync.Mutex()
+
+    /**
+     * Work held back by the player goes on one job at a time once it closes, each when the remote has been still for a
+     * moment. A film paused overnight held back a day's updates, and all of them starting at the same instant froze
+     * the page behind it. An update you start yourself ([manual]) doesn't wait.
+     */
+    internal suspend fun awaitTurnAfterPlayer(manual: kotlinx.coroutines.flow.StateFlow<Boolean>? = null) {
+        val turn: suspend () -> Unit = {
+            afterPlayer.withLock {
+                val giveUp = TimeSource.Monotonic.markNow() + AFTER_PLAYER_MAX_MS.milliseconds
+                do delay(AFTER_PLAYER_GAP_MS) while (giveUp.hasNotPassedNow() && remoteInputActive(AFTER_PLAYER_GAP_MS))
+            }
+        }
+        if (manual == null) turn()
+        else kotlinx.coroutines.flow.merge(manual.filter { it }.map { }, kotlinx.coroutines.flow.flow { emit(turn()) }).first()
     }
 
     /**

@@ -28,7 +28,7 @@ class LinkSweepTest {
     )
 
     private suspend fun sweep(streams: List<Stream>, now: () -> Long = { 0L }, dead: (Stream) -> Boolean) =
-        LinkSweep.firstAlive(streams, now) { asked += it; dead(it) }
+        LinkSweep.firstAlive(streams, now) { asked += it; if (dead(it)) SourceHealth.Answer.GONE else SourceHealth.Answer.PLAYS }
 
     @Test
     fun manyDeadMirrorsDoNotStopIt() = runTest {
@@ -43,6 +43,21 @@ class LinkSweepTest {
     fun theBestWorkingOneWins() = runTest {
         val all = (1..5).map { link("One", it) }
         assertEquals(all[2], sweep(all) { it.name in setOf("One 1", "One 2") })
+    }
+
+    @Test
+    fun aSlowOrBusyOneIsPassedOverButSoonTriedAgain() = runTest {
+        val real = SourceHealth.now
+        var time = 0L
+        SourceHealth.now = { time }
+        try {
+            val all = (1..3).map { link("One", it) }
+            val answers = listOf(SourceHealth.Answer.GONE, SourceHealth.Answer.NOT_NOW, SourceHealth.Answer.PLAYS)
+            assertEquals(all[2], LinkSweep.firstAlive(all, { 0L }) { answers[all.indexOf(it)] })
+            assertTrue(SourceHealth.isResting(all[1]))
+            time = 6 * 60_000L
+            assertEquals(listOf(true, false, false), all.map(SourceHealth::isResting))
+        } finally { SourceHealth.now = real }
     }
 
     @Test
@@ -66,11 +81,11 @@ class LinkSweepTest {
         val all = (1..3).map { link("One", it) }
         val began = testScheduler.currentTime
         val picked = LinkSweep.aliveOrBest(backgroundScope, all) { stream ->
-            if (stream === all[0]) true else { kotlinx.coroutines.delay(4_000); false }
+            if (stream === all[0]) SourceHealth.Answer.GONE else { kotlinx.coroutines.delay(4_000); SourceHealth.Answer.PLAYS }
         }
         assertEquals("the dead one is known by then", all[1], picked)
         assertEquals(LinkSweep.START_AFTER_MS, testScheduler.currentTime - began)
-        assertNull(LinkSweep.aliveOrBest(backgroundScope, all) { true })
+        assertNull(LinkSweep.aliveOrBest(backgroundScope, all) { SourceHealth.Answer.GONE })
     }
 
     @Test

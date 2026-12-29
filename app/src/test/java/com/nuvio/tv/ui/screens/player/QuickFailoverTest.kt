@@ -4,6 +4,8 @@ import android.net.Uri
 import androidx.media3.common.C
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
+import com.nuvio.tv.core.player.SourceHealth
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,6 +36,11 @@ class QuickFailoverTest {
     @Test fun aSlowOrBusyServerKeepsItsRetries() {
         assertFalse(dead(IOException(SocketTimeoutException())))
         assertFalse(dead(answer(429)))
+    }
+
+    @Test fun aSlowOrBusyServerIsOnlyLeftForNow() {
+        listOf(answer(403), answer(429), IOException(SocketTimeoutException())).forEach { assertEquals("$it", SourceHealth.Answer.NOT_NOW, SourceHealth.answerOf(it)) }
+        listOf(answer(404), answer(503), IOException(ConnectException("refused"))).forEach { assertEquals("$it", SourceHealth.Answer.GONE, SourceHealth.answerOf(it)) }
     }
 
     @Test fun onlyThePlaylistSpeaksForAnHlsVideo() {

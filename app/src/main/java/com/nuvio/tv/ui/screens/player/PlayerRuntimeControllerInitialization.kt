@@ -679,10 +679,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                 // Stock LoadControl: DefaultLoadControl configured with 1.5s back buffer so 1s rewind doesn't clear buffer.
                 effectiveBackBufferDurationMs = 1_500
                 currentBitrateAwareLoadControl = null
+                val capBytes = MemoryBudget.stockBufferCapBytes()
                 Log.i(
                     PlayerRuntimeController.TAG,
-                    "BUFFER_GATE: engine=exo-stock master=off; DefaultLoadControl " +
-                            "(1.5s back buffer, no VOD cache) host=${diagnosticHost}"
+                    "BUFFER_GATE: engine=exo-stock master=off; DefaultLoadControl cap=$capBytes (1.5s back buffer, no VOD cache) host=${diagnosticHost}"
                 )
                 if (adaptiveBufferLimit != null) {
                     BitrateAwareLoadControl(
@@ -692,14 +692,14 @@ internal fun PlayerRuntimeController.initializePlayer(
                         bufferForPlaybackAfterRebufferMs = DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS,
                         backBufferDurationMs = effectiveBackBufferDurationMs,
                         retainBackBufferFromKeyframe = true,
-                        budgetBytes = null,
+                        budgetBytes = capBytes?.toLong(),
                         allocator = androidx.media3.exoplayer.upstream.DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE),
                         adaptiveBufferLimit = adaptiveBufferLimit
                     )
                 } else {
                     DefaultLoadControl.Builder()
                         .setBackBuffer(effectiveBackBufferDurationMs, /* retainBackBufferFromKeyframe = */ true)
-                        .build()
+                        .apply { capBytes?.let(::setTargetBufferBytes) }.build()
                 }
             }
 

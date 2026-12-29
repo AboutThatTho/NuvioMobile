@@ -36,7 +36,22 @@ internal class SmoothCheckState {
     /** Sources the viewer kept, or for which nothing better was found. */
     val left = mutableSetOf<String>()
     var job: Job? = null
+    /** The source [job] looks for another for. */
+    var replacing: String? = null
+    /** Why the video broke off for good, once it has: then there is nothing to go on with, and it is shown if nothing is found. */
+    var brokeOff: String? = null
+
+    /** [url] broke off with [message]. True when a search for another is on already, which then ends with the switch or the message. */
+    fun joinSearch(url: String, message: String): Boolean {
+        if (job?.isActive != true || replacing != url) return false
+        brokeOff = message
+        return true
+    }
 }
+
+/** Whether the source needs no replacing after all: it plays again, or the viewer paused it. Never once it broke off. */
+internal fun pickedUpAgain(brokeOff: Boolean, asked: Boolean, paused: Boolean, stuck: Boolean, runningOut: Boolean, waiting: Boolean, aheadMs: Long?): Boolean =
+    !brokeOff && !asked && (paused || stuck && !waiting || runningOut && !waiting && (aheadMs ?: Long.MAX_VALUE) > SmoothPlaybackWatch.LOW_MS)
 
 private const val LOOK_EVERY_MS = 1_000L
 /** After this many that did play, it isn't the sources: the connection itself is slow. Dead links don't count. */
@@ -134,7 +149,10 @@ internal fun PlayerRuntimeController.switchFromStoppingCard() {
  * another source is being looked for; [errorMessage] is shown if there is none.
  */
 internal fun PlayerRuntimeController.trySwitchAfterBreakdown(errorMessage: String): Boolean {
-    if (smoothCheck.job?.isActive == true) return true
+    if (smoothCheck.joinSearch(currentStreamUrl, errorMessage)) {
+        showRecoveryOverlay()
+        return true
+    }
     if (!hasRenderedFirstFrame || currentStreamUrl != autoSelectedSourceUrl || !canSwitchSource() || !isConnected()) return false
     forgetOtherVideo()
     if (smoothCheck.switches >= MAX_SWITCHES) return false
@@ -152,6 +170,8 @@ private fun PlayerRuntimeController.findSmootherSource(
     val video = currentVideoId ?: contentId ?: return
     val durationMs = currentPlaybackDurationMs()
     smoothCheck.job?.cancel()
+    smoothCheck.replacing = url
+    smoothCheck.brokeOff = errorMessage
     smoothCheck.job = scope.launch {
         // Joins the search Play already made.
         loadSourceStreams(forceRefresh = false)
@@ -165,7 +185,7 @@ private fun PlayerRuntimeController.findSmootherSource(
         val began = SystemClock.elapsedRealtime()
         while (tests < MAX_TESTS && SystemClock.elapsedRealtime() - began < TEST_BUDGET_MS && currentStreamUrl == url) {
             // However many are dead, they don't use up the tests.
-            val candidate = LinkSweep.firstAlive(left) { SourceSpeedTest.isDead(context, it) } ?: break
+            val candidate = LinkSweep.firstAlive(left) { SourceSpeedTest.ask(context, it) } ?: break
             left.removeAll { it === candidate || SourceHealth.isResting(it) }
             tests++
             val playable = (directDebridResolver.resolveToPlayableStream(candidate, currentSeason, currentEpisode)
@@ -176,7 +196,7 @@ private fun PlayerRuntimeController.findSmootherSource(
             val size = runCatching { DirectDebridStreamFilter.factsFor(candidate, rules).size }.getOrNull()
             val headroom = SourceSpeedTest.headroom(result, size, durationMs)
             Log.i(SMOOTH_TAG, "tested ${candidate.addonName}: answers=${result.answers} speed=${result.bitsPerSecond} headroom=$headroom")
-            if (!result.answers) { SourceHealth.rest(candidate); continue }
+            if (!result.answers) { SourceHealth.rest(candidate, SourceHealth.Answer.NOT_NOW); continue }
             val tested = Tested(candidate, playable, headroom)
             if (headroom == null || headroom >= ENOUGH_HEADROOM) { best = tested; break }
             if (headroom > (best?.headroom ?: 0.0)) best = tested
@@ -184,18 +204,17 @@ private fun PlayerRuntimeController.findSmootherSource(
         if (currentStreamUrl != url) return@launch
         val fast = best?.let { it.headroom == null || it.headroom >= ENOUGH_HEADROOM } == true
         // It picked up again or was paused meanwhile, or nothing here is faster than the connection: better left alone.
-        val recovered = !asked && errorMessage == null && (userPausedManually ||
-            stuck && !_uiState.value.isBuffering ||
-            runningOut && !_uiState.value.isBuffering && (aheadWhileLoading() ?: Long.MAX_VALUE) > SmoothPlaybackWatch.LOW_MS)
-        val next = best?.takeIf { (fast || stuck) && !recovered }
+        val broken = smoothCheck.brokeOff
+        val recovered = pickedUpAgain(broken != null, asked, userPausedManually, stuck, runningOut, _uiState.value.isBuffering, aheadWhileLoading())
+        val next = best?.takeIf { (fast || stuck || broken != null) && !recovered }
         if (next == null) {
             Log.i(SMOOTH_TAG, "keeping the source (tested $tests, recovered=$recovered)")
             smoothCheck.watch.restart()
             // One that only runs low may be looked at again when it really stops.
             if (!recovered && !runningOut) smoothCheck.left += url
             when {
-                errorMessage != null -> _uiState.update {
-                    it.copy(error = errorMessage, isBuffering = false, showLoadingOverlay = false, showPauseOverlay = false)
+                broken != null -> _uiState.update {
+                    it.copy(error = broken, isBuffering = false, showLoadingOverlay = false, showPauseOverlay = false)
                 }
                 asked -> showSourcesPanel()
             }
