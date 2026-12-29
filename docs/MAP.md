@@ -1593,6 +1593,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `PlainErrorTest.kt`: PlainErrorTest
 
+## app/src/test/java/com/nuvio/tv/mediaextras
+
+- `MusicPlaysOnTest.kt`: MusicPlaysOnTest
+
 ## app/src/test/java/com/nuvio/tv/mobile
 
 - `BackdropFacesTest.kt`: BackdropFacesTest
@@ -2076,6 +2080,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
 - `MusicQueueRows.kt`: MusicQueueRows()
 - `MusicSaver.kt`: MusicSaver
+- `MusicSessionPlayer.kt`: MusicSessionPlayer
 - `MusicSpotify.kt`: MusicSpotifyState, line, MusicSpotifyStore
 - `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
 - `MusicSpotifyLikes.kt`: SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
@@ -2132,6 +2137,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
+- `MusicSessionPlayerTest.kt`: MusicSessionPlayerTest
 - `MusicSpotifyLikesTest.kt`: MusicSpotifyLikesTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
