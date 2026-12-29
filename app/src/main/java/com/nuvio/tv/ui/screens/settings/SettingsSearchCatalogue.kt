@@ -11,6 +11,8 @@ internal fun settingsSearchCatalogue(
     phone: Boolean = false,
     /** Off: Settings > Discover shows ratings only. */
     discoverOn: Boolean = true,
+    /** Modern Sidebar Blur is offered on this device. */
+    menuBlurs: Boolean = true,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -346,7 +348,7 @@ internal fun settingsSearchCatalogue(
         fun look(title: Int, description: Int) = row(string(title), string(description) + before)
         if (!essentialMode) { // As LayoutSidebarSection
             if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            if (!phone) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
+            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
             if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
         }

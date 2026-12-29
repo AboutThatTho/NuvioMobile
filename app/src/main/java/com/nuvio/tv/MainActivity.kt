@@ -951,8 +951,7 @@ open class MainActivity : ComponentActivity() {
                     val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
                         com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)
                     val modernSidebarBlurEnabled =
-                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && !com.nuvio.tv.mobile.rememberIsPhoneDevice() && // Glass, phones: no live blur
-                            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && com.nuvio.tv.mobile.rememberMenuBlurs() // Glass, phones: no live blur
                     val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
 
                     // "Open the App On": that page is the first screen, in place of

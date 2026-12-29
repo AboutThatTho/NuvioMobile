@@ -3,6 +3,7 @@ package com.nuvio.tv.mobile
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
 import android.view.InputDevice
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -75,6 +76,10 @@ object MobileMode {
             InputDevice.getDeviceIds().any { InputDevice.getDevice(it)?.supportsSource(InputDevice.SOURCE_TOUCHSCREEN) == true }
         ).also { touchscreen = it }
 
+    /** Whether the side menu can be blurred glass (Modern Sidebar Blur): on a TV or tablet, not a phone, from Android 12. */
+    fun menuBlurs(c: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        (!isPhoneDevice(c) || c.resources.configuration.smallestScreenWidthDp >= TABLET_DP)
+
     /** The screen is taller than it is wide: show the mobile view. */
     fun isMobileView(c: Context): Boolean = heldView ?: (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT)
 }
@@ -112,4 +117,12 @@ fun rememberIsPhoneDevice(): Boolean {
     val config = LocalConfiguration.current
     val context = LocalContext.current
     return remember(config, context) { MobileMode.isPhoneDevice(context) }
+}
+
+/** [MobileMode.menuBlurs] for the current composition. */
+@Composable
+fun rememberMenuBlurs(): Boolean {
+    val config = LocalConfiguration.current
+    val context = LocalContext.current
+    return remember(config, context) { MobileMode.menuBlurs(context) }
 }

@@ -254,7 +254,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     val modernSidebarBlurEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernSidebarBlurEnabledKey] ?: false
+        prefs[modernSidebarBlurEnabledKey] ?: true
     }
 
     val modernLandscapePostersEnabled: Flow<Boolean> = profileFlow { prefs ->

@@ -322,8 +322,9 @@ fun SettingsScreen(
     val context = LocalContext.current
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val discoverOn = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, context::getString) }
+    val menuBlurs = com.nuvio.tv.mobile.rememberMenuBlurs() && !com.nuvio.tv.mobile.rememberIsMobileView() // Upright has no sidebar
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn, menuBlurs) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, menuBlurs, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
