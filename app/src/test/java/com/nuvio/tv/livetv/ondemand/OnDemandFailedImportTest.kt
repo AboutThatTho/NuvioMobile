@@ -202,7 +202,7 @@ class OnDemandFailedImportTest {
         assertNothingChanged()
     }
 
-    @Test fun `a playlist link whose titles came from the playlist still reads them there when the provider fails`() {
+    @Test fun `playlist titles are still read from the playlist when the provider fails`() {
         usePlaylistLink(entry)
         db.replace("p", VodKind.MOVIE, listOf("Old" to "Old"), sequenceOf(film("1").copy(id = "m3u:old", categoryId = "Old")))
         whole = ::error; ofGroup = { error() }

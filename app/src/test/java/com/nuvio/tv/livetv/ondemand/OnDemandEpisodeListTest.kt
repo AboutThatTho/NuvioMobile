@@ -104,7 +104,7 @@ class OnDemandEpisodeListTest {
         assertEquals("106", offered(1, 6))
     }
 
-    @Test fun `an episode already in the list asks nothing, and a missing one asks once in a while`() {
+    @Test fun `a listed episode asks nothing, a missing one once in a while`() {
         assertEquals("105", offered(1, 5))
         later()
         assertEquals("105", offered(1, 5))
@@ -134,7 +134,7 @@ class OnDemandEpisodeListTest {
         assertEquals(null, offered(3, 1))
     }
 
-    @Test fun `seasons sent as a list without numbers are only used when there is no doubt`() {
+    @Test fun `a list without season numbers is only used when there is no doubt`() {
         // One season: it can only be that one.
         episodes = "[${list(null, 1..3)}]"
         assertEquals("003", offered(1, 3))
