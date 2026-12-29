@@ -49,6 +49,7 @@ class BackgroundJobsTest {
         job(turns, "continue watching", JobNeed.NOW, takesMs = 5_000)
         runCurrent()
         assertEquals(listOf("upkeep starts", "continue watching starts"), ran)
+        assertEquals(listOf("upkeep", "continue watching"), turns.running)
         advanceTimeBy(4_000)
         assertTrue("next starts" !in ran)
         advanceTimeBy(5_000)

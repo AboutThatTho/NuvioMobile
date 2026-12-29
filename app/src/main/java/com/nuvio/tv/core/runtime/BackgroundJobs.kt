@@ -49,6 +49,9 @@ object BackgroundJobs {
     /** A job is running. */
     val busy: Boolean get() = turns.busy
 
+    /** The names of the jobs running now, for the report. */
+    internal val running: List<String> get() = turns.running
+
     /** Runs [block] in its turn. A job inside another job is part of it. */
     suspend fun <T> run(name: String, need: JobNeed, limitMs: Long = 3 * 60_000L, block: suspend () -> T): T =
         turns.run(name, need, limitMs, block)
@@ -60,7 +63,7 @@ internal class JobTurns(
     private val overdue: (name: String, minutes: Long) -> Unit,
     timerThreads: CoroutineDispatcher = Dispatchers.Default,
 ) {
-    private class Job(val need: JobNeed) {
+    private class Job(val name: String, val need: JobNeed) {
         @Volatile var go = CompletableDeferred<Unit>()
     }
 
@@ -76,10 +79,12 @@ internal class JobTurns(
 
     val busy: Boolean get() = synchronized(this) { current != null || ahead.isNotEmpty() }
 
+    val running: List<String> get() = synchronized(this) { (listOfNotNull(current) + ahead).map { it.name } }
+
     suspend fun <T> run(name: String, need: JobNeed, limitMs: Long, block: suspend () -> T): T {
         val outer = currentCoroutineContext()[InJob]
         if (outer?.inside(this) == true) return block()
-        val job = Job(need)
+        val job = Job(name, need)
         try {
             if (need == JobNeed.NOW) synchronized(this) { ahead += job } else takeTurn(job)
             val timer = timers.launch {
