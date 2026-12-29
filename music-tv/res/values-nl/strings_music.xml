@@ -299,8 +299,10 @@
     <string name="music_party_lock">"Vergrendelen"</string>
     <string name="music_party_no_network">"Geen netwerkadres"</string>
     <string name="music_party_step_scan_help">"Richt een telefooncamera op de tv."</string>
+    <string name="music_party_step_scan_help_touch">"Richt de camera van een andere telefoon op deze."</string>
     <string name="music_party_locked_status">"Toevoegingen vergrendeld"</string>
     <string name="music_party_start_help">"Gasten scannen één QR-code, zoeken de muziekcatalogus op hun telefoon en voegen nummers toe aan de wachtrij van deze tv. Geen app of account nodig."</string>
+    <string name="music_party_start_help_touch">"Gasten scannen de code op deze telefoon, zoeken in de muziekcatalogus op hun eigen telefoon en voegen nummers toe aan de wachtrij. Geen app of account nodig."</string>
     <string name="music_party_approve_decline">"Goedkeuren of weigeren"</string>
     <string name="music_party_scan_join">"Scan om mee te doen"</string>
     <string name="music_party_skip">"Overslaan"</string>

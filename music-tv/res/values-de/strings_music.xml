@@ -299,8 +299,10 @@
     <string name="music_party_lock">"Sperren"</string>
     <string name="music_party_no_network">"Keine Netzwerkadresse"</string>
     <string name="music_party_step_scan_help">"Richte eine Handykamera auf den Fernseher."</string>
+    <string name="music_party_step_scan_help_touch">"Richte die Kamera eines anderen Handys auf dieses."</string>
     <string name="music_party_locked_status">"Hinzufügen gesperrt"</string>
     <string name="music_party_start_help">"Gäste scannen einen QR-Code, suchen den Musikkatalog auf ihrem Telefon und fügen Songs zur Warteschlange dieses Fernsehers hinzu. Keine App oder Anmeldung nötig."</string>
+    <string name="music_party_start_help_touch">"Gäste scannen den Code auf diesem Handy, suchen auf ihrem eigenen im Musikkatalog und fügen Songs zur Warteschlange hinzu. Keine App oder Anmeldung nötig."</string>
     <string name="music_party_approve_decline">"Genehmigen oder ablehnen"</string>
     <string name="music_party_scan_join">"Zum Beitreten scannen"</string>
     <string name="music_party_skip">"Überspringen"</string>

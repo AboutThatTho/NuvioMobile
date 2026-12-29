@@ -293,8 +293,10 @@
     <string name="music_party_lock">"Bloquear"</string>
     <string name="music_party_no_network">"Sem endereço de rede"</string>
     <string name="music_party_step_scan_help">"Aponte a câmara do telefone para a TV."</string>
+    <string name="music_party_step_scan_help_touch">"Aponte a câmara de outro telefone para este."</string>
     <string name="music_party_locked_status">"Adições bloqueadas"</string>
     <string name="music_party_start_help">"Os convidados digitalizam um código QR, pesquisam o catálogo de música no telefone e adicionam músicas à fila desta TV. Não é necessária app nem conta."</string>
+    <string name="music_party_start_help_touch">"Os convidados digitalizam o código neste telefone, pesquisam o catálogo de música no deles e adicionam músicas à fila. Não é necessária app nem conta."</string>
     <string name="music_party_approve_decline">"Aprovar ou recusar"</string>
     <string name="music_party_scan_join">"Digitalize para entrar"</string>
     <string name="music_party_skip">"Saltar"</string>

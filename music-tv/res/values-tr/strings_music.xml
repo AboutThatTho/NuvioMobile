@@ -299,8 +299,10 @@
     <string name="music_party_lock">"Kilitle"</string>
     <string name="music_party_no_network">"Ağ adresi yok"</string>
     <string name="music_party_step_scan_help">"Telefon kamerasını televizyona doğrultun."</string>
+    <string name="music_party_step_scan_help_touch">"Başka bir telefonun kamerasını bu telefona doğrultun."</string>
     <string name="music_party_locked_status">"Eklemeler kilitli"</string>
     <string name="music_party_start_help">"Konuklar bir QR kodunu tarar, telefonlarında müzik kataloğunda arar ve bu televizyonun sırasına şarkı ekler. Uygulama veya hesap gerekmez."</string>
+    <string name="music_party_start_help_touch">"Konuklar bu telefondaki kodu tarar, kendi telefonlarında müzik kataloğunda arar ve sıraya şarkı ekler. Uygulama veya hesap gerekmez."</string>
     <string name="music_party_approve_decline">"Onayla veya reddet"</string>
     <string name="music_party_scan_join">"Katılmak için tara"</string>
     <string name="music_party_skip">"Atla"</string>

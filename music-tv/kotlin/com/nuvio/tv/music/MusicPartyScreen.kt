@@ -62,6 +62,9 @@ import com.nuvio.tv.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.ui.draw.clip
@@ -81,7 +84,7 @@ import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.ui.util.spokenHeading
 
 /**
- * The TV half of Party Mode: hosts the phone page, shows the QR code, and gives the
+ * The TV or phone half of Party Mode: hosts the phone page, shows the QR code, and gives the
  * host the final say over additions and the queue.
  */
 @Composable
@@ -107,7 +110,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
     }
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_sidebar_party),
                 subtitle = stringResource(R.string.music_party_everyone),
@@ -152,6 +155,7 @@ private fun PartyStartContent(
     startFocus: FocusRequester,
     onStart: () -> Unit
 ) {
+    val upright = rememberIsMobileView()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = 700.dp).verticalScroll(rememberScrollState()).padding(NuvioTheme.spacing.md),
@@ -179,23 +183,25 @@ private fun PartyStartContent(
                 fontSize = MusicType.Display,
                 lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.music_party_start_help),
+                text = stringResource(touchHint(R.string.music_party_start_help, R.string.music_party_start_help_touch)),
                 color = MusicPalette.textSecondary,
                 fontSize = MusicType.Body,
                 lineHeight = MusicType.BodyLine,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
             Spacer(Modifier.height(24.dp))
-            Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                val width = Modifier.weight(1f).fillMaxHeight()
-                PartyStep("1", stringResource(R.string.music_party_step_scan), stringResource(R.string.music_party_step_scan_help), width)
+            val steps: @Composable (Modifier) -> Unit = { width ->
+                PartyStep("1", stringResource(R.string.music_party_step_scan), stringResource(touchHint(R.string.music_party_step_scan_help, R.string.music_party_step_scan_help_touch)), width)
                 PartyStep("2", stringResource(R.string.nav_search), stringResource(R.string.music_party_step_search_help), width)
                 PartyStep("3", stringResource(R.string.music_party_step_add), stringResource(R.string.music_party_step_add_help), width)
             }
+            if (upright) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.fillMaxWidth()) }
+            else Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.weight(1f).fillMaxHeight()) }
             Spacer(Modifier.height(28.dp))
             MusicButton(
                 icon = Icons.Default.Groups,
@@ -244,7 +250,7 @@ private fun PartyActiveContent(
                         durationMs = playback.durationMs,
                         addedBy = now?.videoId?.let { MusicPartyManager.addedBy(it) },
                         // Beside the join card, as tall as it.
-                        modifier = width.heightIn(min = 160.dp)
+                        modifier = if (rememberIsMobileView()) width else width.heightIn(min = 160.dp)
                     )
                 }
             )
@@ -435,7 +441,7 @@ private fun PartyJoinCard(party: MusicPartyState, modifier: Modifier) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = party.url ?: stringResource(R.string.music_party_connect_wifi),
+                text = party.url ?: stringResource(touchHint(R.string.music_party_connect_wifi, R.string.error_network_required)),
                 color = if (party.url == null) MusicPalette.error else MusicPalette.textMuted,
                 fontSize = MusicType.Small,
                 maxLines = 2,
@@ -478,13 +484,14 @@ private fun PartyStatusCard(locked: Boolean, additions: Int, urlMissing: Boolean
             },
             color = if (locked) MusicPalette.error else MusicPalette.text,
             fontSize = MusicType.Small,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f)
         )
-        Spacer(Modifier.weight(1f))
         Text(
             text = stringResource(R.string.music_party_added_count, additions),
             color = MusicPalette.textMuted,
-            fontSize = MusicType.Tiny
+            fontSize = MusicType.Tiny,
+            maxLines = 1
         )
     }
 }
