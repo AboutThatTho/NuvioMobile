@@ -450,7 +450,7 @@ class OnDemandRepository @Inject constructor(
                 if (kind == VodKind.SERIES && fromProvider.getOrThrow()) runCatching { db.clearM3uEpisodes(pl.id) }
                 return
             }
-            if (!pl.vodInPlaylist || db.hasProviderTitles(pl.id, kind)) fromProvider.getOrThrow()
+            if (db.hasProviderTitles(pl.id, kind) || (!pl.vodInPlaylist && got == 0)) fromProvider.getOrThrow()
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
                 "On Demand \"${pl.name}\": the provider gave no ${if (kind == VodKind.MOVIE) "movies" else "series"}" +
                     (fromProvider.exceptionOrNull()?.let { " (${it.message ?: it.javaClass.simpleName})" } ?: "") +
@@ -650,11 +650,12 @@ class OnDemandRepository @Inject constructor(
             if (++n % 500 == 0) _status.value = OnDemandStatus(true, text(if (kind == VodKind.MOVIE) R.string.iptv_status_importing_movies_count else R.string.iptv_status_importing_series_count, pl.name, n), silent = quietImport)
         }
 
-        // 1. The whole list in one go (fastest).
+        // 1. The whole list in one go (fastest). An answer that isn't a list means there is nothing
+        //    (a provider without series, say), unless titles are saved: then it's a failure.
         var stoppedEarly: Throwable? = null
         val saved = db.replace(
             pl.id, kind, categories,
-            streamItems(pl, kind, "$api&action=$listAction", onStop = { stoppedEarly = it }, onItem = ::progress),
+            streamItems(pl, kind, "$api&action=$listAction", onStop = { if (it !is NotAList || db.count(pl.id, kind) > 0) stoppedEarly = it }, onItem = ::progress),
             complete = { stoppedEarly == null }
         )
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
@@ -719,6 +720,9 @@ class OnDemandRepository @Inject constructor(
     private fun problemTextResolved(pl: PlaylistSource, e: Throwable): String =
         if (pl.isStalker) com.nuvio.tv.livetv.stalker.StalkerGateway.safeUpdateErrorRes(e).let { text(it.res, *it.args.toTypedArray()) } else e.message ?: e.javaClass.simpleName
 
+    /** The provider answered with something other than a list (an expired login's details, say). */
+    private class NotAList(message: String) : Exception(message)
+
     /**
      * Streams one provider list straight into the database, a title at a time. If the provider
      * stops part-way, [onStop] is told and everything received so far is still yielded.
@@ -744,8 +748,7 @@ class OnDemandRepository @Inject constructor(
                 // Panels don't always send perfectly valid JSON; be forgiving.
                 reader.isLenient = true
                 try {
-                    // Not a list: an expired login's answer, for one.
-                    if (reader.peek() != JsonToken.BEGIN_ARRAY) { onStop(IllegalStateException(text(R.string.iptv_repository_status_generic_error))); return@sequence }
+                    if (reader.peek() != JsonToken.BEGIN_ARRAY) { onStop(NotAList(text(R.string.iptv_repository_status_generic_error))); return@sequence }
                     reader.beginArray()
                 } catch (e: Exception) {
                     onStop(e); return@sequence
