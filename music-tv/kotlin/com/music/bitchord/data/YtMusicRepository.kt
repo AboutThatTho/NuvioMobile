@@ -32,6 +32,7 @@ import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.VersionTimeMap
 import com.music.bitchord.data.model.WatchTarget
 import com.music.bitchord.data.sources.TrackMatcher
+import com.nuvio.tv.core.util.boundedCache
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -42,24 +43,23 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonObject
 import java.util.Locale
-import java.util.concurrent.ConcurrentHashMap
 
 /** Suspend API over Innertube. Every call returns a Result so the UI can show a real error. */
 object YtMusicRepository {
 
     private const val TAG = "BitChord"
-    private val moodGenreShelfCache = ConcurrentHashMap<String, List<HomeShelf>>()
+    private val moodGenreShelfCache = boundedCache<String, List<HomeShelf>>(40)
     // Includes unchanged video fallbacks as well as successful matches. The
     // queue prefetcher asks before a track becomes current; remembering its
     // answer makes the eventual player switch use the exact rendition whose
     // bytes were warmed, without repeating a 10–30 second catalogue search.
-    private val audioVersionCache = ConcurrentHashMap<String, Song>()
-    // Cache for video version lookups from audio tracks (null means no video found).
-    private val videoVersionCache = ConcurrentHashMap<String, Song?>()
+    private val audioVersionCache = boundedCache<String, Song>(1000)
+    // Cache for video version lookups from audio tracks (only the ones that have a video).
+    private val videoVersionCache = boundedCache<String, Song>(1000)
 
     // (from, to) -> YouTube's own alignment between two versions, kept for
     // both directions so switching back lines up without asking again.
-    private val versionTimeMaps = ConcurrentHashMap<Pair<String, String>, VersionTimeMap>()
+    private val versionTimeMaps = boundedCache<Pair<String, String>, VersionTimeMap>(400)
 
     fun cachedAudioVersion(videoId: String): Song? = audioVersionCache[videoId]
     fun cachedVideoVersion(videoId: String): Song? = videoVersionCache[videoId]
@@ -484,7 +484,6 @@ object YtMusicRepository {
             }
         }
         Log.w(TAG, "video switch: no video match for '${song.title}' by '${song.artist}'")
-        videoVersionCache[song.videoId] = null
         return null
     }
 
@@ -807,7 +806,7 @@ object YtMusicRepository {
      * fill-in, the playback service's own paging — and each of them only ever
      * calls [moreSongs] with it.
      */
-    private val showByToken = ConcurrentHashMap<String, String>()
+    private val showByToken = boundedCache<String, String>(200)
 
     /**
      * Whether [browseId] is a playlist the account made — see

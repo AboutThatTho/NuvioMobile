@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.repository
 
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.core.util.normalizeForMatching
 
 internal data class EpisodeMappingEntry(
@@ -196,9 +197,9 @@ private class AiredIndex(episodes: List<EpisodeMappingEntry>) {
     }
 }
 
-private val normalizedTitleCache = java.util.concurrent.ConcurrentHashMap<String, String>()
+private val normalizedTitleCache = boundedCache<String, String>(3_000)
 
-private fun normalizeEpisodeTitle(title: String?, cache: java.util.concurrent.ConcurrentHashMap<String, String>): String {
+private fun normalizeEpisodeTitle(title: String?, cache: MutableMap<String, String>): String {
     if (title == null) return ""
     return cache.getOrPut(title) {
         title.normalizeForMatching()

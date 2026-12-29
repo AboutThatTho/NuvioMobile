@@ -17,12 +17,12 @@ import com.music.bitchord.data.lyrics.forLyricsSearch
 import com.music.bitchord.data.lyrics.withSungEnds
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.durationMillis
+import com.nuvio.tv.core.util.boundedCache
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.withTimeoutOrNull
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 
 /**
@@ -51,7 +51,7 @@ object MusicLyricsRepository {
     private const val PROVIDER_TIMEOUT_MS = 5_000L
     private const val YOUTUBE_TIMEOUT_MS = 4_000L
 
-    private val cache = ConcurrentHashMap<String, List<Lyrics>>()
+    private val cache = boundedCache<String, List<Lyrics>>(60)
 
     /** The best lyrics as soon as they are certain, then every source that has some. */
     fun search(song: Song): Flow<Search> = channelFlow {

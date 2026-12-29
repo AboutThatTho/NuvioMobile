@@ -7,9 +7,14 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -17,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.util.concurrent.CountDownLatch
 
 class ProfileDataStoreFactoryStartupIoTest {
     @get:Rule val folder = TemporaryFolder()
@@ -88,6 +94,24 @@ class ProfileDataStoreFactoryStartupIoTest {
         store.edit { it[key] = "amoled" }
         assertTrue(target.exists())
         assertEquals("amoled", store.data.first()[key])
+    }
+
+    @Test
+    fun `settings are read and saved while the shared threads are all stuck`() = withFactory { factory ->
+        val release = CountDownLatch(1)
+        val stuck = List(64) { CoroutineScope(Dispatchers.IO).launch { release.await() } }
+        try {
+            val key = stringPreferencesKey("theme")
+            val read = withTimeoutOrNull(5_000) {
+                val store = factory.get(2, "stuck")
+                store.edit { it[key] = "amoled" }
+                store.data.first()[key]
+            }
+            assertEquals("amoled", read)
+        } finally {
+            release.countDown()
+            stuck.joinAll()
+        }
     }
 
     @Test

@@ -9,6 +9,8 @@ internal object EmbeddedSubtitleCueStore {
     private const val SEEK_DEDUP_WINDOW_MS = 1_500L
     private const val SEEK_TARGET_TOLERANCE_MS = 1_000L
     private const val MAX_RETAINED_GENERATIONS = 6
+    /** The video playing and the one it follows or that is getting ready. Older ones would stay in memory for days. */
+    private const val MAX_SOURCES = 2
 
     private data class Track(
         var language: String?,
@@ -24,6 +26,8 @@ internal object EmbeddedSubtitleCueStore {
     )
 
     private val lock = Any()
+    /** The videos kept, oldest first. */
+    private val recent = LinkedHashSet<String>()
     private val sources = mutableMapOf<String, MutableMap<String, Track>>()
     private val retainedGenerations = mutableMapOf<String, MutableList<RetainedGeneration>>()
     private val generations = mutableMapOf<String, Long>()
@@ -35,6 +39,7 @@ internal object EmbeddedSubtitleCueStore {
 
         var generation = 0L
         synchronized(lock) {
+            keepNewest(sourceKey)
             generation = (generations[sourceKey] ?: 0L) + 1L
             sources[sourceKey] = linkedMapOf()
             retainedGenerations.remove(sourceKey)
@@ -44,12 +49,28 @@ internal object EmbeddedSubtitleCueStore {
         }
     }
 
+    /** Drops everything about the videos before the last [MAX_SOURCES]. Call it inside [lock]. */
+    private fun keepNewest(sourceKey: String) {
+        recent.remove(sourceKey)
+        recent.add(sourceKey)
+        while (recent.size > MAX_SOURCES) {
+            val old = recent.first()
+            recent.remove(old)
+            sources.remove(old)
+            retainedGenerations.remove(old)
+            generations.remove(old)
+            lastSeekTargetMs.remove(old)
+            lastSeekWallMs.remove(old)
+        }
+    }
+
     fun beginNewGeneration(sourceKey: String, targetTimeMs: Long?) {
         if (sourceKey.isBlank()) return
 
         val now = SystemClock.elapsedRealtime()
         var generation: Long? = null
         synchronized(lock) {
+            keepNewest(sourceKey)
             val previousTarget = lastSeekTargetMs[sourceKey]
             val previousWall = lastSeekWallMs[sourceKey]
             val duplicateSeek =
@@ -94,6 +115,7 @@ internal object EmbeddedSubtitleCueStore {
         if (sourceKey.isBlank() || trackKey.isBlank()) return
 
         synchronized(lock) {
+            if (sourceKey !in recent) keepNewest(sourceKey)
             val track = sources
                 .getOrPut(sourceKey) { linkedMapOf() }
                 .getOrPut(trackKey) {

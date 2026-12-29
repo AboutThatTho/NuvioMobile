@@ -2648,6 +2648,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ReleaseInfoUtils.kt`: isUnreleased(), filterReleasedItems(), hasNoReleaseInfo()
 - `RuntimeFormat.kt`: formatRuntimeMinutes()
 - `RuntimeParser.kt`: parseRuntimeMinutes()
+- `SettingsThreads.kt`: settingsThreads
 - `TextNormalization.kt`: normalizeForMatching()
 - `ThrowableUtils.kt`: findCause()
 

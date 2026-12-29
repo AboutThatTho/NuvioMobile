@@ -194,6 +194,11 @@ Everything since 1.3.0-beta.3.
 - Switch Sources That Keep Stopping no longer asks first for a source you picked yourself. Pick that source again and Nuvio leaves it alone.
 - Auto Stream Selection on Manual always shows the source list, also for something you played before.
 - Player: when Nuvio picks a source, it prefers one whose sound your TV, soundbar or box can play.
+- Movies and shows: Nuvio forgets the subtitle lines of videos you watched earlier, so memory no longer grows with every movie until a restart.
+- Nothing syncs your setup or your ratings while a movie or show plays: that now waits until you're done.
+- Recordings on a network folder: Nuvio no longer checks the folder during a movie or while the TV sleeps, so the drive can rest.
+- Settings are read on their own, so pages and videos still open when other work in the app gets stuck.
+- Reminders, lyrics, trailers and Music take less work and memory in the background, and the little moving bars beside a playing channel redraw less often.
 
 ## 1.3.0-beta.3
 

@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
@@ -95,7 +96,7 @@ class LiveTvPreferences @Inject internal constructor(
     internal suspend fun close() = background.coroutineContext.job.cancelAndJoin()
 
     internal val rawStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = background,
+        scope = background + com.nuvio.tv.core.util.settingsThreads,
         produceFile = { context.preferencesDataStoreFile("live_tv") }
     )
 
@@ -106,7 +107,7 @@ class LiveTvPreferences @Inject internal constructor(
      * kept apart so saving it doesn't rewrite and re-read the main settings every time.
      */
     internal val deviceStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = background,
+        scope = background + com.nuvio.tv.core.util.settingsThreads,
         produceFile = { context.preferencesDataStoreFile("live_tv_device") }
     )
 

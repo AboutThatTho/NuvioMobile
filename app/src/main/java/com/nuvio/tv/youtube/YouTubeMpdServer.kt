@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import android.util.Log
+import com.nuvio.tv.core.util.boundedCache
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -114,9 +115,9 @@ object YouTubeMpdServer {
     // ---- translated captions ----
 
     /** Each video's translated caption addresses, in the order they were swapped out of the manifest. */
-    private val captionUrls = ConcurrentHashMap<String, List<String>>()
+    private val captionUrls = boundedCache<String, List<String>>(40)
     /** The language the video's own captions are in, read from the manifest; empty when unknown. */
-    private val captionLanguages = ConcurrentHashMap<String, String>()
+    private val captionLanguages = boundedCache<String, String>(40)
     private val translatedCache = ConcurrentHashMap<String, ByteArray>()
     private val sourceCache = ConcurrentHashMap<String, String>()
     private val segmentLock = Any()

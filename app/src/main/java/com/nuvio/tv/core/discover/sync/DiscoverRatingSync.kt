@@ -50,7 +50,7 @@ class DiscoverRatingSync @Inject constructor(
             .collectLatest { work ->
                 var failures = 0
                 while (work) {
-                    com.nuvio.tv.core.launcher.LauncherInFront.await()
+                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
                     val wait = runCatching { drain(profileId) }.getOrElse { error ->
                         if (error is CancellationException) throw error
                         Log.w(TAG, "send failed: ${error.javaClass.simpleName}")
@@ -149,7 +149,7 @@ class DiscoverRatingSync @Inject constructor(
                     }
                 }
                 while (true) {
-                    com.nuvio.tv.core.launcher.LauncherInFront.await()
+                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
                     val now = System.currentTimeMillis()
                     polled.forEach { client ->
                         if (client.connected() && now - store.lastPulled(profileId, client.providerId.storageId) >= PULL_EVERY_MS) {
