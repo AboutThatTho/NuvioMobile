@@ -440,7 +440,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sportsOffNote(), sidebarCarried(), SidebarCarriedFocus()
 - `TvArrivingVideo.kt`: TvArrivingVideo(), ArrivingPicture()
-- `TvLinkEffect.kt`: TvLinkEffect(), openAsked(), TvLinkQuestion()
+- `TvLinkEffect.kt`: TvLinkEffect(), openAsked()
 
 ## tv/livetv/calendar
 
@@ -3132,6 +3132,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
+- `TvLinkQuestion.kt`: TvLinkQuestionHost(), TvLinkQuestion(), TvLinkQuestionOverVideo(), TvLinkQuestionKeys
 
 ## tv/livetv/branding
 

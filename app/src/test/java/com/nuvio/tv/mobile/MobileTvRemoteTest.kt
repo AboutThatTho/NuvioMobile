@@ -373,6 +373,12 @@ class MobileTvRemoteTest {
         } finally { PhoneTvLink.pretend(PhoneTvState()) }
     }
 
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `nobody answered, and the TV is there to try again`() {
+        show("not-now", PhoneTvState(listOf(living), living, problem = PhoneTvState.Problem.NOT_NOW), sheet = true)
+        compose.onNodeWithText(text(R.string.tv_link_not_now, "Living Room TV")).assertIsDisplayed()
+        compose.onNodeWithText("Living Room TV").assertIsDisplayed()
+    }
+
     @Test fun `turned down`() {
         show("denied", PhoneTvState(listOf(living), living, problem = PhoneTvState.Problem.DENIED), sheet = true)
         compose.onNodeWithText(text(R.string.tv_link_denied, "Living Room TV")).assertIsDisplayed()

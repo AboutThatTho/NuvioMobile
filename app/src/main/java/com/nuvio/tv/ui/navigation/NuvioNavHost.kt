@@ -78,6 +78,7 @@ import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import androidx.compose.ui.input.key.type
 import com.nuvio.tv.launcher.PipWindowHost
+import com.nuvio.tv.launcher.TvLinkQuestionHost
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -149,6 +150,7 @@ fun NuvioNavHost(
                 DiscoverAskOverlay(navController)
                 NuTubePageCopy() // A phone's page while a video goes to that window
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
+                TvLinkQuestionHost(navController) // A new phone asks to play here, over any video too
             }
         }
     }

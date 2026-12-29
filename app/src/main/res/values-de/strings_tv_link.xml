@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Andere Apps steuern</string>
     <string name="tv_link_box_code">Gib den Code ein, der auf dem TV steht.</string>
     <string name="tv_link_box_wrong">Das ist nicht der Code auf dem TV. Versuche es noch einmal.</string>
+    <string name="tv_link_dont_allow">Nicht zulassen</string>
+    <string name="tv_link_not_now">Auf %1$s hat niemand geantwortet. Wähle es aus, um erneut zu fragen.</string>
 </resources>

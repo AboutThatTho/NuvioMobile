@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Styr andre apper</string>
     <string name="tv_link_box_code">Skriv inn koden som vises på TV-en.</string>
     <string name="tv_link_box_wrong">Det er ikke koden på TV-en. Prøv igjen.</string>
+    <string name="tv_link_dont_allow">Ikke tillat</string>
+    <string name="tv_link_not_now">Ingen svarte på %1$s. Velg den for å spørre igjen.</string>
 </resources>

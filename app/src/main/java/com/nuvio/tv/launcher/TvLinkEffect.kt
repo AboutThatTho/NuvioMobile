@@ -7,18 +7,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
-import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.core.tvlink.MovedVideo
@@ -27,18 +19,12 @@ import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.music.MusicLaunch
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.playQueued
-import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
-import com.nuvio.tv.ui.screens.settings.SettingsDialogActionRow
-import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
-import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 
-/** On a TV: listens for phones on the same Wi-Fi, asks about a new one, and opens what a phone asks to play. */
+/** On a TV: listens for phones on the same Wi-Fi, and opens what a phone asks to play. */
 @Composable
 internal fun TvLinkEffect(navController: NavHostController) {
     val context = LocalContext.current
@@ -55,8 +41,6 @@ internal fun TvLinkEffect(navController: NavHostController) {
         }
     }
     arriving?.let { TvArrivingVideo(it) { arriving = null } }
-    val asking by TvLinkHost.asking.collectAsStateWithLifecycle()
-    asking?.let { TvLinkQuestion(it.name, it.code, onAnswer = TvLinkHost::answer) }
 }
 
 /** Opens what the other screen asked for or handed over. */
@@ -92,23 +76,6 @@ internal suspend fun openAsked(context: android.content.Context, nav: NavHostCon
                     manualSelection = what.chooseSource, startFromBeginning = what.fromStart
                 )
             )
-        }
-    }
-}
-
-/** Asks the person at the TV whether a phone may play here. [code] is on that phone too. */
-@Composable
-internal fun TvLinkQuestion(phone: String, code: String, onAnswer: (Boolean) -> Unit) {
-    val no = remember { FocusRequester() }
-    LaunchedEffect(Unit) { no.requestFocusAfterFrames() }
-    NuvioDialog(onDismiss = { onAnswer(false) }, title = "") {
-        // Not the dialog's own title, which is one line: a phone's name can be long.
-        Text(stringResource(R.string.tv_link_ask_title, phone), Modifier.spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
-        Text(stringResource(R.string.tv_link_ask_text), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
-        Text(code, style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
-        SettingsDialogActionRow {
-            SettingsDialogActionButton(stringResource(R.string.action_cancel), { onAnswer(false) }, modifier = Modifier.focusRequester(no))
-            SettingsDialogActionButton(stringResource(R.string.tv_link_allow), { onAnswer(true) }, primary = true)
         }
     }
 }

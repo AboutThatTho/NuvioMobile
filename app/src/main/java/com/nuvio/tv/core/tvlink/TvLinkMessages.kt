@@ -68,9 +68,9 @@ internal sealed interface TvSays {
     @Serializable @SerialName("state") data class State(val state: TvState) : TvSays
 }
 
-/** [NOT_OPEN]: another app is in front, so nobody could be asked. [BUSY]: another phone is being asked about. */
+/** [DENIED]: the person chose Don't Allow. [NOT_NOW]: they closed the question or didn't answer it. [NOT_OPEN]: another app is in front, so nobody could be asked. [BUSY]: another phone is being asked about. */
 @Serializable
-internal enum class Refusal { DENIED, NOT_OPEN, BUSY }
+internal enum class Refusal { DENIED, NOT_NOW, NOT_OPEN, BUSY }
 
 @Serializable
 internal enum class TvKey { UP, DOWN, LEFT, RIGHT, SELECT, BACK, HOME }

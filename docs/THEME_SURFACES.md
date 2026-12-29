@@ -7,12 +7,14 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 59 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 60 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt`
+- `launcher/`
+  - `TvLinkQuestion.kt`
 - `livetv/mui/`
   - `MuiBackups.kt`
   - `MuiGamePage.kt`
@@ -97,7 +99,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `launcher/`
   - `LauncherMenuNames.kt`
   - `SidebarPageMenu.kt`
-  - `TvLinkEffect.kt`
+  - `TvLinkQuestion.kt`
 - `livetv/calendar/`
   - `CalendarLiveMenu.kt` ×4
   - `CalendarScreen.kt` ×2
@@ -703,13 +705,15 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 181 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 183 in 84 files.
 
 - `./`
   - `MainActivity.kt`
   - `MainSidebarLegacy.kt` ×6
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
+- `launcher/`
+  - `TvLinkQuestion.kt` ×2
 - `livetv/mui/`
   - `MuiGlass.kt` ×3
   - `MuiKit.kt`

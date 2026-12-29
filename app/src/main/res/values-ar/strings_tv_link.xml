@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">التحكم في التطبيقات الأخرى</string>
     <string name="tv_link_box_code">اكتب الرمز الظاهر على التلفاز.</string>
     <string name="tv_link_box_wrong">هذا ليس الرمز الظاهر على التلفاز. حاول مرة أخرى.</string>
+    <string name="tv_link_dont_allow">عدم السماح</string>
+    <string name="tv_link_not_now">لم يُجب أحد على %1$s. اختره للسؤال مرة أخرى.</string>
 </resources>
