@@ -190,6 +190,11 @@ Everything since 1.3.0-beta.3.
 - Player: a second subtitle you turn off stays off for that movie or show, also on the next episode, with another source and when you open it again.
 - Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.
 - Settings › Layout: Autoplay Trailer and the side menu's blur also say when Performance Mode has turned them off, and turning one on there makes it work.
+- Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
+- On Demand: a new episode of a daily show is offered as soon as your provider has it. Before, it could be missing until you restarted the app.
+- On Demand: shows whose provider sends the episodes in another form are offered too. They had no episodes before.
+- On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view, also held sideways.
+- Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 
 ## 1.3.0-beta.3
 
