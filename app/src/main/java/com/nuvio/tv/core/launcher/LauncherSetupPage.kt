@@ -198,6 +198,8 @@ function ticks(step){var i=steps.indexOf(step==='allow'||step==='tunnel'?'connec
 function render(d){
  last=d.state==='working'?(d.step||'connect'):d.state;info=d;lostSince=0;
  if(signTab&&tabFor!==(d.signInPending?'nuvio':(d.account?d.account.id:''))){try{signTab.close()}catch(e){}signTab=null;window.focus()}
+ // The first run opens on its first sign-in. Start is for a page opened again later, or without any sign-in to do.
+ if(!started&&(d.signInPending||d.account)&&d.state==='idle'){started=true;el('welcome').classList.add('hide')}
  if(!started){el('start').textContent=d.setUpBefore?'Run Setup Again':'Start';return}
  // First run: Nuvio sign-in comes first (or Skip), so the account syncs on the TV while the rest runs.
  if(d.signInPending&&!signinDone&&d.state==='idle'){signIn(d);return}

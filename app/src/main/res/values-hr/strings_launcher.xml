@@ -124,8 +124,6 @@
     <string name="setup_flow_step_of">"Korak %1$d od %2$d"</string>
     <string name="setup_flow_title">"Neka Nuvio bude tvoj početni zaslon"</string>
     <string name="setup_flow_welcome_body">"Nekoliko brzih koraka i tipka Home otvara Nuvio te prikazuje obavijesti TV-a."</string>
-    <string name="setup_compile_title">"Sve pripremamo za tebe…"</string>
-    <string name="setup_compile_body">"Ovo traje samo minutu."</string>
     <string name="preflight_item_dev">"Opcije za razvojne programere"</string>
     <string name="preflight_place_fire">"Postavke → Moj Fire TV"</string>
     <string name="preflight_place_google">"Postavke → Sustav"</string>
@@ -162,18 +160,6 @@
     <string name="setup_step_done">"Ovaj je korak već gotov."</string>
     <string name="setup_computer_title">"Postavi s računala"</string>
     <string name="setup_computer_intro">"Na računalu s ADB-om na istom Wi-Fiju poveži se s ovim TV-om, pa pokreni naredbu u nastavku."</string>
-    <string name="setup_finish_title">"Sve se priprema"</string>
-    <string name="setup_finish_body">Nuvio se može optimizirati za ovaj TV, pa radi glatko od samog početka.</string>
-    <string name="setup_finish_optimize">"Optimiziraj sada"</string>
-<string name="setup_finish_optimize_note">Traje oko minutu.</string>
-    <string name="setup_finish_skip_hint">Dogodit će se samo u mirovanju.</string>
-    <string name="setup_finish_working">"Optimiziram… traje oko minutu"</string>
-    <string name="setup_suggest_title">"Predložene postavke za ovaj TV"</string>
-    <string name="setup_suggest_body">"Nuvio je provjerio što ovaj TV može reproducirati. Ove bi promjene trebale izgladiti reprodukciju."</string>
-    <string name="setup_suggest_apply">"Primijeni prijedloge"</string>
-<string name="setup_suggest_apply_note">Možeš ih poništiti u Postavke → Reprodukcija.</string>
-    <string name="setup_suggest_keep">"Zadrži moje postavke"</string>
-<string name="setup_suggest_keep_note">Reprodukcija ostaje kakva je sada.</string>
     <string name="launcher_tool_check_home">"Provjeri tipku Home"</string>
     <string name="launcher_tool_check_home_desc">"Pokazuje koji se pokretač otvara kad pritisneš Home."</string>
     <string name="launcher_tool_restore">"Vrati se na pokretač TV-a"</string>
@@ -406,8 +392,6 @@
     </plurals>
     <string name="button_mapper_previous">"Prethodno"</string>
     <string name="launcher_settings_background_custom">"Prilagođeno"</string>
-    <string name="setup_compile_why">Zašto ovo vidim?</string>
-    <string name="setup_compile_why_body">Nakon nove instalacije ili ažuriranja aplikacije koje nisu iz trgovine Google Play trebaju korak „optimizacije”. Nuvio Launcher odgađa ga do prvog stavljanja uređaja u mirovanje, kako bi odmah nakon instalacije mogao početi.\n\nOptimizacija omogućuje učinkovitiji, glađi i pouzdaniji rad. Događa se samo jednom nakon svakog ažuriranja.</string>
     <string name="preflight_checking">Provjera: %1$s…</string>
     <string name="preflight_is_on">%1$s je uključeno</string>
     <string name="preflight_is_off">%1$s još nije uključeno</string>
