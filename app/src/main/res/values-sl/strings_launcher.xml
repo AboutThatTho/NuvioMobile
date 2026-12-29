@@ -112,7 +112,7 @@
     <string name="self_setup_step_checks">"Preverjanje, kaj lahko ta televizor predvaja in kako hiter je vaš internet…"</string>
     <string name="self_setup_step_signin">"Prijavite se v Nuvio na telefonu ali korak tam preskočite."</string>
     <string name="self_setup_step_accounts">"Povežite svoje račune na telefonu ali jih tam preskočite."</string>
-    <string name="setup_phone_go_back">"Povezano. Vrnite se na stran za nastavitev na telefonu."</string>
+    <string name="setup_phone_go_back">"Povezano. Zaprite stran za prijavo na telefonu ali znova skenirajte to kodo."</string>
     <string name="self_setup_needs_code">"Na telefonu vnesite kodo za seznanjanje."</string>
     <string name="self_setup_done">"Končano. Pritisnite Domov in preizkusite."</string>
     <string name="self_setup_failed">"Nastavitev ni uspela: %1$s"</string>

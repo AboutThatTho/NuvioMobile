@@ -111,7 +111,6 @@ internal fun PhoneSetupWelcome(
         is PhonePairingSession.State.Failed -> stringResource(R.string.self_setup_failed, s.message)
         PhonePairingSession.State.Idle -> stringResource(
             when {
-                callBack -> R.string.setup_phone_go_back
                 phoneLate -> R.string.setup_phone_late
                 signInPending && phoneSeen -> R.string.self_setup_step_signin
                 accountsPending && phoneSeen -> R.string.self_setup_step_accounts
@@ -122,7 +121,14 @@ internal fun PhoneSetupWelcome(
     val failed = state is PhonePairingSession.State.Failed
     PhoneSetupPage(
         phoneUrl = session.phoneUrl,
-        body = stringResource(if (failed) R.string.setup_failed_retry else R.string.setup_scan_body),
+        // Beside the code, because scanning it again also brings the phone back, however deep it is in another page.
+        body = stringResource(
+            when {
+                failed -> R.string.setup_failed_retry
+                callBack && state is PhonePairingSession.State.Idle -> R.string.setup_phone_go_back
+                else -> R.string.setup_scan_body
+            }
+        ),
         status = status,
         tone = when {
             failed -> PhoneSetupTone.FAILED

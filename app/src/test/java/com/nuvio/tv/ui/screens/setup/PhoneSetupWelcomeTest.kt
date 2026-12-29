@@ -99,7 +99,7 @@ class PhoneSetupWelcomeTest {
         assumeNotNull(url)
         URL("$url/api/status?away=1").readText()
         show()
-        val callBack = hasText("Connected. Go back to the setup page on your phone.")
+        val callBack = hasText("Connected. Close the sign-in page on your phone, or scan this code again.")
         compose.waitUntil(5_000) { compose.onAllNodes(callBack).fetchSemanticsNodes().isNotEmpty() }
         compose.waitUntil(5_000) { URL("$url/api/status").readText(); compose.onAllNodes(callBack).fetchSemanticsNodes().isEmpty() }
     }
