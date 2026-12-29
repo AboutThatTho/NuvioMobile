@@ -148,7 +148,7 @@ class TrackPreferenceDataStore @Inject constructor(
     }
 
     suspend fun loadPlaybackSpeed(): Float =
-        (store().data.first().asMap()[LAST_PLAYBACK_SPEED] as? Number)?.toFloat() ?: 1f
+        (store().data.first().asMap()[LAST_PLAYBACK_SPEED] as? Number)?.toFloat()?.coerceIn(0.25f, 2f) ?: 1f
 }
 
 data class PersistedTrackPreference(

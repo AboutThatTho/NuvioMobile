@@ -60,9 +60,9 @@ internal object MediaSharing {
         store(context, owner, slot(owner, key, profile, SharingPolicy.current))
 
     fun validate(field: SharingField, value: JsonElement) {
-        if (field.key == "playback_speed") {
+        if (field.key == "playback_speed" || field.key == "last_playback_speed") {
             val speed = value.jsonObject.getValue("v").jsonPrimitive.float
-            require(speed in (if (field.owner == MUSIC) 0.5f..2f else 0.25f..2f)) { "Invalid playback speed" }
+            require(speed in 0.25f..2f) { "Invalid playback speed" }
         }
     }
 }

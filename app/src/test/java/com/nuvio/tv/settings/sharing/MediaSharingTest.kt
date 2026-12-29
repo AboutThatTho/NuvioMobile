@@ -145,6 +145,15 @@ class MediaSharingTest {
         verify(exactly = 0) { personal.edit() }
     }
 
+    @Test fun everySpeedThePlayersOfferCanBeShared() {
+        for (id in listOf("$music/playback_speed", "profile:track_preference/last_playback_speed")) {
+            val field = SharingCatalog.byId.getValue(id)
+            for (speed in com.nuvio.tv.ui.screens.player.PLAYBACK_SPEEDS) {
+                SharingTransfer.incoming(SharingTransfer.wire(field, 1), SharingTransfer.entry(field, 1, SharingValue.encode(speed)), force = true)
+            }
+        }
+    }
+
     @Test fun rejectIncorrectTypesAndUnsafeSpeedBeforeApplying() {
         for ((field, value) in listOf(autoplay to "true", SharingCatalog.byId.getValue("$music/playback_speed") to 0f)) {
             val entry = SharingTransfer.entry(field, 1, SharingValue.encode(value))
