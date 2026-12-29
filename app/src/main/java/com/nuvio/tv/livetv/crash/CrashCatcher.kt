@@ -103,10 +103,7 @@ object CrashCatcher {
                 // Saved for Settings › Live TV › Help › Crash report (no screen pops up).
                 runCatching { file.writeText(report) }
                 Log.e(TAG, report)
-                runCatching {
-                    app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                        .putLong(KEY_SELF_KILL, System.currentTimeMillis()).commit()
-                }
+                runCatching { closingOnPurpose(app) }
                 Process.killProcess(Process.myPid())
                 exitProcess(10)
             } catch (t: Throwable) {
@@ -319,6 +316,11 @@ object CrashCatcher {
                 lines.entries.sortedByDescending { it.value }.take(12).forEach { (l, n) -> appendLine("    ${n}x  $l") }
             }
         }.trimEnd()
+    }
+
+    /** The app is about to end its own process: not a crash to report at the next start. */
+    internal fun closingOnPurpose(app: Context) {
+        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong(KEY_SELF_KILL, System.currentTimeMillis()).commit()
     }
 
     /**
