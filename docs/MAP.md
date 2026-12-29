@@ -440,6 +440,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sportsOffNote(), sidebarCarried(), SidebarCarriedFocus()
 - `TvArrivingVideo.kt`: TvArrivingVideo(), ArrivingPicture()
 - `TvLinkEffect.kt`: TvLinkEffect(), openAsked()
+- `TvLinkQuestion.kt`: TvLinkQuestionHost(), TvLinkQuestion(), TvLinkQuestionOverVideo(), TvLinkQuestionKeys
 
 ## tv/livetv/calendar
 
@@ -917,6 +918,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/home
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
+- `AppsRowHeroAnchor.kt`: AppsRowHeroAnchor, VerticalRowSpan, findAppsRowHeroAnchor(), appsRowFitsBelowAnchor(), findCarouselKeepingRow(), resolveHeroRowKey(), resolveAppsRowJumpScrollIndex(), calculateModernHomeVerticalScrollDistance(), toVerticalRowSpans()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
 - `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
@@ -1194,6 +1196,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupHelpDialog.kt`: SetupHelpDialog()
 - `SetupPage.kt`: SetupPage(), SetupPageTitle(), SetupPageBusy(), SetupLogoPlace, LocalSetupLogoPlace, SetupLogoSlide, rememberSetupLogoSlide()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
+- `SetupProgressPage.kt`: SignInMark, SetupProgressPage()
 - `SetupSyncPage.kt`: SetupSyncPage()
 
 ## tv/ui/screens/stream
@@ -1624,6 +1627,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverSyncTest.kt`: DiscoverSyncTest
 - `DriveSetupFileTest.kt`: DriveSetupFileTest
+- `KeyPlacesTest.kt`: KeyPlacesTest
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `LauncherSettingsSyncTest.kt`: LauncherSettingsSyncTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
@@ -1752,8 +1756,14 @@ shared helpers: `docs/HELPERS.md`.
 - `AmbientSlideTest.kt`: AmbientSlideTest
 - `AmbientTmdbGenresTest.kt`: AmbientTmdbGenresTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/collection
+
+- `FolderGridNextPageTest.kt`: FolderGridNextPageTest
+- `FolderNextPageFailedTest.kt`: FolderNextPageFailedTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/detail
 
+- `CommentsNextPageFailedTest.kt`: CommentsNextPageFailedTest
 - `OneRateButtonTest.kt`: OneRateButtonTest
 - `PlaybackOrderButtonTest.kt`: PlaybackOrderButtonTest
 - `SearchBeforePlayTest.kt`: SearchBeforePlayTest
@@ -1782,6 +1792,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `AppsRowHeroAnchorTest.kt`: AppsRowHeroAnchorTest
+- `CarouselKeepingRowTest.kt`: CarouselKeepingRowTest
 - `ContinueWatchingPinTest.kt`: ContinueWatchingPinTest
 - `ExpandPosterTest.kt`: ExpandPosterTest
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
@@ -1860,6 +1872,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 - `SetupPageTest.kt`: SetupPageTest
+- `SetupSyncPageTest.kt`: SetupSyncPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/stream
 
@@ -3129,7 +3142,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
-- `TvLinkQuestion.kt`: TvLinkQuestionHost(), TvLinkQuestion(), TvLinkQuestionOverVideo(), TvLinkQuestionKeys
 
 ## tv/livetv/branding
 
@@ -3873,7 +3885,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/home
 
-- `AppsRowHeroAnchor.kt`: AppsRowHeroAnchor, VerticalRowSpan, findAppsRowHeroAnchor(), appsRowFitsBelowAnchor(), findCarouselKeepingRow(), resolveHeroRowKey(), resolveAppsRowJumpScrollIndex(), calculateModernHomeVerticalScrollDistance(), toVerticalRowSpans()
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
 - `ClassicHomeContent.kt`: ClassicHomeContent(), toClassicFocusArtwork()
 - `ContinueWatchingAiringRules.kt`: FullyWatchedNextUpAction, fullyWatchedNextUpAction(), shouldDropFullyWatchedNextUpFromContinueWatching(), legacyShouldDropFullyWatchedNextUp(), mergeAiredNextEpisodeIntoBadgeCache(), isFullyWatchedAgainstAiredList()
@@ -4293,10 +4304,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UsenetStatsCard.kt`: usenetStatsCardItems(), SearchYield, searchYield(), averageResponseMs(), completion(), averageFirstByteMs(), StatsBarSource, StatsBar, statsBars()
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
-
-## tv/ui/screens/setup
-
-- `SetupProgressPage.kt`: SignInMark, SetupProgressPage()
 
 ## tv/ui/screens/stream
 
