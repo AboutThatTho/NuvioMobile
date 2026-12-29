@@ -548,6 +548,7 @@ class PlayerRuntimeController(
     internal var secondMeasuredPx: Int = 0
     internal var lastSecondLayout: Long = Long.MIN_VALUE
     internal var secondAutoTriedFor: Int? = null // SecondSubtitleAuto.kt
+    internal var secondSubtitleOff: Boolean? = null // the viewer's choice since the player opened
     init { watchSecondSubtitleAuto() }
     /** Cancels previous TEXT-track bounce jobs when subtitle delay is adjusted repeatedly. */
     internal var subtitleTimingRefreshJob: Job? = null

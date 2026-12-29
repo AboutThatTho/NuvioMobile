@@ -825,6 +825,7 @@ fun PlayerRuntimeController.onEvent(
                 message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
             )
             disableSubtitlesByUser()
+            rememberSecondSubtitleOff(true)
             stopSecondAddonSubtitle()
             _uiState.update {
                 it.copy(

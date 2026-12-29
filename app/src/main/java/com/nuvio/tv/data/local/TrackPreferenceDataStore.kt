@@ -31,6 +31,7 @@ class TrackPreferenceDataStore @Inject constructor(
         // one episode is not blindly reapplied to the next episode where it is
         // almost certainly wrong.
         private const val SUB_DELAY_MS = "sub_delay_ms"
+        private const val SECOND_SUB_OFF = "second_sub_off"
         private const val PLAYBACK_SPEED = "playback_speed"
         // Manual zoom is per title/show (like the track choices), so the next episode opens the same.
         private const val ZOOM_SCALE_X = "zoom_scale_x"
@@ -114,6 +115,17 @@ class TrackPreferenceDataStore @Inject constructor(
     suspend fun loadSubtitleDelayMs(videoId: String): Int? {
         return store().data.first()[intKey(SUB_DELAY_MS, videoId)]
     }
+
+    /** Whether the viewer turned the second subtitle off for this title/show; kept apart from [save], which rewrites its fields. */
+    suspend fun saveSecondSubtitleOff(contentId: String, off: Boolean) {
+        store().edit { prefs ->
+            val k = key(SECOND_SUB_OFF, contentId)
+            if (off) prefs[k] = "true" else prefs.remove(k)
+        }
+    }
+
+    suspend fun loadSecondSubtitleOff(contentId: String): Boolean =
+        store().data.first()[key(SECOND_SUB_OFF, contentId)] != null
 
     /** Saves the manual zoom for a title/show; an unzoomed picture is stored as nothing. */
     suspend fun saveVideoZoom(contentId: String, zoom: com.nuvio.tv.ui.screens.player.VideoZoom) {
