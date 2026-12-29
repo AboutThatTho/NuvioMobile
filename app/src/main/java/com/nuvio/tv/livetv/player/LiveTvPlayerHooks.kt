@@ -262,6 +262,7 @@ class LiveTvPlayerHooks @Inject constructor(
                 if (it.channelsAhead == 0) ChannelAhead.letGo()
                 playback.setBufferStorage(it.recordingStorage)
                 playback.captionsByDefault = it.captionsByDefault
+                playback.replaySpeed = it.replaySpeedPercent / 100f
             }
         }
     }

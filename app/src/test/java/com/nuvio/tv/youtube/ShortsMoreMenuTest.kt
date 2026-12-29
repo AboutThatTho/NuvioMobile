@@ -29,8 +29,8 @@ class ShortsMoreMenuTest {
     private fun open(download: Boolean) = compose.setContent {
         NuvioTheme {
             ShortsMoreMenu(
-                title = "Little Blep Cat", downloaded = false, info = null, channelHidden = false,
-                onDownload = if (download) ({ picked += "download" }) else null,
+                title = "Little Blep Cat", downloaded = false, info = null, channelHidden = false, speed = 1.75f,
+                onSpeed = { picked += "speed" }, onDownload = if (download) ({ picked += "download" }) else null,
                 onPlaylists = { picked += "playlists" }, onDislike = {}, onChannel = { _, _ -> }, onHideChannel = {}, onDismiss = {},
             )
         }
@@ -42,6 +42,13 @@ class ShortsMoreMenuTest {
         row(R.string.nutube_label_dislike).assertIsDisplayed()
         row(R.string.nutube_download).assertIsDisplayed().performClick()
         assertEquals(listOf("download"), picked)
+    }
+
+    @Test fun `Playback Speed says the speed that is on`() {
+        open(download = false)
+        compose.onNodeWithText("1.75x", useUnmergedTree = true).assertIsDisplayed()
+        row(R.string.player_speed_title).assertIsDisplayed().performClick()
+        assertEquals(listOf("speed"), picked)
     }
 
     @Test fun `beside the Short it has a button of its own instead`() {

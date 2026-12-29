@@ -533,8 +533,6 @@ enum class FrameRateSource {
     PROBE
 }
 
-val PLAYBACK_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
-
 data class StreamInfoData(
     // Stream source
     val addonName: String? = null,

@@ -553,6 +553,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), archiveOffsetMs(), seekArchiveTo(), describe()
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
 - `LiveWatching.kt`: LiveWatching
+- `ReplaySpeed.kt`: applyReplaySpeed()
 - `TsAheadWindow.kt`: TsAheadWindow
 
 ## tv/livetv/record
@@ -973,6 +974,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
+- `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
@@ -1002,6 +1004,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
 - `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, startSmoothCheck(), isConnected(), switchFromStoppingCard(), trySwitchAfterBreakdown()
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), sourceBadgeMergeKey(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), +5
+- `PlayerRuntimeControllerSpeed.kt`: loadRememberedSpeed(), rememberSpeed(), normalSpeedForLive()
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
@@ -1558,6 +1561,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ChannelAheadTest.kt`: ChannelAheadTest
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+- `ReplaySpeedTest.kt`: ReplaySpeedTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/sports
 
@@ -1592,6 +1596,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `PlainErrorTest.kt`: PlainErrorTest
+- `SpeedMenusTest.kt`: SpeedMenusTest
 
 ## app/src/test/java/com/nuvio/tv/mediaextras
 
@@ -1754,6 +1759,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
+- `RememberedSpeedTest.kt`: RememberedSpeedTest
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
@@ -3976,7 +3982,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSubtitleDataSource.kt`: SubtitleRoute, SubtitleRequestTarget, subtitleRequestTarget(), subtitleRouteRequest(), SubtitleRoutingDataSourceFactory
 - `PlayerSubtitleRtlFix.kt`: PlayerSubtitleRtlFix
 - `PlayerSubtitleUtils.kt`: PlayerSubtitleUtils
-- `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, shownEpisode, +10
+- `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, shownEpisode, +9
 - `PlayerViewModel.kt`: PlayerViewModel
 - `PlayerWatchStats.kt`: updateWatchStatsPlayback(), updateExoWatchStats(), refreshMpvWatchStats(), pauseWatchStatsPlayback(), resetWatchStatsPlayback(), vodWatchActivity()
 - `PlayerWebhookSession.kt`: PlayerWebhookSession, needsWebhookChapters(), updatePlaybackWebhook()

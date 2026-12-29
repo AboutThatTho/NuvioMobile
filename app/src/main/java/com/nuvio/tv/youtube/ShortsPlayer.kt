@@ -92,6 +92,7 @@ import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.muiTakeFocus
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.mobile.MobilePlayerButtons
+import com.nuvio.tv.ui.screens.player.SpeedSelectionDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlin.math.pow
@@ -112,7 +113,7 @@ internal object ShortsMotion {
 internal enum class ShortsSpot { VIDEO, SUBSCRIBE, LIKE, COMMENTS, DOWNLOAD, MORE }
 
 /** The panel open over the Short. */
-private enum class ShortsSheet { NONE, COMMENTS, MORE, DOWNLOAD, PLAYLISTS }
+private enum class ShortsSheet { NONE, COMMENTS, MORE, DOWNLOAD, PLAYLISTS, SPEED }
 
 /**
  * One player for a whole run of Shorts, plus Media3's preload manager, which starts loading the next Short (and keeps
@@ -163,6 +164,7 @@ private class ShortsSession(context: Context) {
         player.volume = 10.0.pow(YouTubeSettings.volumeOffsetDb(app) / 20.0).coerceAtMost(1.0).toFloat()
         // A Short plays round and round until you move on, like on YouTube.
         player.repeatMode = Player.REPEAT_MODE_ONE
+        player.setPlaybackSpeed(YouTubeSettings.shortsSpeed(app))
     }
 
     private fun entryFor(video: YtPlayable): Entry {
@@ -625,12 +627,23 @@ internal fun ShortsPlayer(
                     downloaded = rememberVideoDownloaded(video.videoId),
                     info = info.info,
                     channelHidden = info.channelHidden,
+                    speed = player.playbackParameters.speed,
+                    onSpeed = { sheet = ShortsSheet.SPEED },
                     // Beside the Short, Download has a button of its own.
                     onDownload = if (upright) ({ sheet = ShortsSheet.DOWNLOAD }) else null,
                     onPlaylists = { sheet = ShortsSheet.PLAYLISTS },
                     onDislike = { sheet = ShortsSheet.NONE; details.toggleDislike() },
                     onChannel = { id, name -> feed.openChannel(id, name); onClose() },
                     onHideChannel = { sheet = ShortsSheet.NONE; details.toggleHideChannel() },
+                    onDismiss = { sheet = ShortsSheet.NONE },
+                )
+                ShortsSheet.SPEED -> SpeedSelectionDialog(
+                    currentSpeed = player.playbackParameters.speed,
+                    onSpeedSelected = {
+                        player.setPlaybackSpeed(it)
+                        YouTubeSettings.setShortsSpeed(context, it)
+                        sheet = ShortsSheet.NONE
+                    },
                     onDismiss = { sheet = ShortsSheet.NONE },
                 )
                 ShortsSheet.COMMENTS, ShortsSheet.PLAYLISTS -> YouTubePlayerPanel(

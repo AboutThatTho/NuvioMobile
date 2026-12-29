@@ -829,6 +829,8 @@ data class LiveTvSettings(
     val channelsAhead: Int = 0,
     /** Turn closed captions on automatically when a channel has them. */
     val captionsByDefault: Boolean = false,
+    /** The speed last picked for catch-up and recordings, in percent. A live channel is always at 100. */
+    val replaySpeedPercent: Int = 100,
     val subtitleAppearance: LiveSubtitleAppearance = LiveSubtitleAppearance(),
     /** On-screen clock while watching: "always", "panel" (only with the info panel) or "never". */
     val clockMode: String = "panel",

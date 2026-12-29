@@ -301,7 +301,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 playCurrent()
             }
             p.playbackState == Player.STATE_ENDED || p.mediaItemCount == 0 -> playCurrent()
-            else -> { appContext?.livePlayback()?.stop(); p.play() }
+            else -> { appContext?.livePlayback()?.stop(); applySpeed(_state.value.song); p.play() }
         }
     }
 
@@ -592,9 +592,19 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     }
 
     fun setPlaybackSpeed(speed: Float) {
-        val safe = speed.coerceIn(0.5f, 2.0f)
-        MusicSettings.setPlaybackSpeed(safe)
-        player?.setPlaybackSpeed(safe)
+        MusicSettings.setPlaybackSpeed(speed)
+        applySpeed(_state.value.song)
+    }
+
+    /** Music's own speed, but a nuTube video carried on here keeps the speed it had, and a station is live. */
+    private fun applySpeed(song: Song?) {
+        player?.setPlaybackSpeed(
+            when {
+                NuTubeBackground.owns(song) -> NuTubeBackground.speed
+                RadioStation.isRadio(song) -> 1f
+                else -> MusicSettings.playbackSpeed.value
+            }
+        )
     }
 
     fun setFadeSeconds(seconds: Int) {
@@ -746,6 +756,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         // Stop the previous track straight away; otherwise it keeps playing while the new
         // stream is looked up, which reads as the wrong song being selected.
         runCatching { p.stop() }
+        applySpeed(picked)
         resolutionJob = scope.launch {
             _state.update {
                 it.copy(

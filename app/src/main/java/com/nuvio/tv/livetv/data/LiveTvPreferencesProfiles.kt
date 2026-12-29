@@ -409,6 +409,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         rewindAlways = p[Keys.rewindAlways] ?: d.rewindAlways,
         channelsAhead = (p[Keys.channelsAhead] ?: d.channelsAhead).coerceIn(0, 2),
         captionsByDefault = p[Keys.captionsByDefault] ?: d.captionsByDefault,
+        replaySpeedPercent = (p[Keys.replaySpeedPercent] ?: d.replaySpeedPercent).coerceIn(25, 200),
         subtitleAppearance = LiveSubtitleAppearance(
             sizePercent = p[Keys.subtitleSizePercent] ?: d.subtitleAppearance.sizePercent,
             verticalOffsetPercent = p[Keys.subtitleVerticalOffsetPercent] ?: d.subtitleAppearance.verticalOffsetPercent
