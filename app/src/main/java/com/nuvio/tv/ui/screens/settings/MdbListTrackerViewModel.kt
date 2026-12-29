@@ -154,6 +154,7 @@ class MdbListTrackerViewModel @Inject constructor(
                         MdbListDevicePollResult.Expired, MdbListDevicePollResult.Denied -> break
                     }
                 }
+                com.nuvio.tv.mobile.SignInPage.comeBack(context)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {

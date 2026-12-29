@@ -814,7 +814,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Raspored trake za reprodukciju"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Dodaj grupu s plejliste"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Brzi kanali"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Šta je u aplikaciji, redoslijed u bočnom meniju i stranica na kojoj se otvara. Isključena stranica je isključena svuda."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Šta je u aplikaciji, redoslijed u bočnom meniju i stranica na kojoj se otvara."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK uključuje ili isključuje stranicu. Strelice je pomjeraju gore ili dolje u meniju."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Isključeno: Postavke nestaju iz bočnog menija. Zupčanik na vrhu Početne ih i dalje otvara."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka linija između Nuvio stranica i Live TV stranica. Isključeno: stranice su malo bliže jedna drugoj."</string>
@@ -899,7 +899,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">Pojavljuje se u meniju samo kad vaše emisije (historija gledanja, Biblioteka ili zvono) imaju epizode koje dolaze</string>
     <string name="iptv_settings_always_in_the_menu">Uvijek u meniju</string>
     <string name="iptv_settings_live_tv_subtitle">Vodič, Snimci, red Live TV-a na Početnoj i kanali u Pretrazi</string>
-    <string name="iptv_settings_sports_subtitle">Stranica Sport, podsjetnici za utakmice i rezultati na info traci</string>
     <string name="iptv_settings_on_demand_subtitle_off">Isključeno: nema stranice On Demand, nema On Demand u Pretrazi ni u listi strimova</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">Nije u meniju. Filmovi i serije vašeg provajdera i dalje se prikazuju u Pretrazi i u listi strimova</string>
     <string name="iptv_settings_on_demand_subtitle">Filmovi i serije vašeg provajdera: stranica, u Pretrazi i u listi strimova</string>

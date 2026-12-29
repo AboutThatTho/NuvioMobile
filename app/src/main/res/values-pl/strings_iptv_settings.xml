@@ -820,7 +820,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Układ paska odtwarzania"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Dodaj grupę playlisty"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Szybkie kanały"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Co jest w aplikacji, kolejność w menu bocznym i strona, na której się otwiera. Wyłączona strona jest wyłączona wszędzie."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Co jest w aplikacji, kolejność w menu bocznym i strona, na której się otwiera."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK włącza lub wyłącza stronę. Strzałki przesuwają ją w menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Wyłączone: Ustawienia znikają z menu bocznego. Nadal otwiera je koło zębate u góry ekranu głównego."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Cienka linia między stronami Nuvio a stronami TV na żywo. Wyłączona: strony są nieco bliżej siebie."</string>
@@ -903,7 +903,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Pokazuje się w menu samo, gdy Twoje programy (historia oglądania, Biblioteka lub dzwonek) mają nadchodzące odcinki"</string>
     <string name="iptv_settings_always_in_the_menu">"Zawsze w menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Przewodnik, Nagrania, wiersz Live TV na Stronie głównej i kanały w wyszukiwarce"</string>
-    <string name="iptv_settings_sports_subtitle">"Strona Sport, przypomnienia o meczach i wyniki na pasku informacji"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Wyłączone: brak strony On Demand, brak On Demand w wyszukiwarce i na liście strumieni"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Nie ma w menu. Filmy i seriale Twojego dostawcy nadal pokazują się w wyszukiwarce i na liście strumieni"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmy i seriale Twojego dostawcy: strona, wyszukiwarka i lista strumieni"</string>

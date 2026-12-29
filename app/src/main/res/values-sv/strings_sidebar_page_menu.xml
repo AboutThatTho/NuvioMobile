@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Utforska flyttar in i Sök. Ta tillbaka den i Inställningar › Sidofält"</string>
     <string name="sidebar_page_hide_calendar">"Kommer tillbaka av sig själv när dina serier har avsnitt på gång. Stäng av helt i Inställningar › Sidofält"</string>
     <string name="sidebar_page_hide_live_tv">"Stänger också av Live TV-raden på Hem och kanaler i Sök. Ta tillbaka det i Inställningar › Sidofält"</string>
-    <string name="sidebar_page_hide_sports">"Stänger också av matchpåminnelser och resultat. Ta tillbaka det i Inställningar › Sidofält"</string>
+    <string name="sidebar_sports_stays_on">"Lag du följer, matchpåminnelser och resultat i Live-TV är kvar."</string>
     <string name="sidebar_page_hide_on_demand">"Filmer och serier visas fortfarande i Sök. Ta tillbaka det i Inställningar › Sidofält"</string>
     <string name="sidebar_page_hide_recordings">"Inspelningar finns kvar i Live TV. Ta tillbaka det i Inställningar › Sidofält"</string>
     <string name="sidebar_page_hide_downloads">"Nedladdningar finns kvar i On Demand och Bibliotek. Ta tillbaka det i Inställningar › Sidofält"</string>

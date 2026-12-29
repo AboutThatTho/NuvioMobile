@@ -817,7 +817,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Atkūrimo juostos išdėstymas"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Pridėti grojaraščio grupę"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Greitieji kanalai"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Kas yra programoje, tvarka šoniniame meniu ir puslapis, su kuriuo ji atsidaro. Išjungtas puslapis išjungtas visur."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Kas yra programoje, tvarka šoniniame meniu ir puslapis, su kuriuo ji atsidaro."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK įjungia arba išjungia puslapį. Rodyklės perkelia jį meniu aukštyn arba žemyn."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Išjungta: Nustatymai dingsta iš šoninio meniu. Krumpliaratis Pagrindinio viršuje vis tiek juos atidaro."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Plona linija tarp Nuvio puslapių ir Live TV puslapių. Išjungta: puslapiai kiek arčiau vienas kito."</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Atsiranda meniu savaime, kai jūsų laidos (žiūrėjimo istorija, biblioteka ar varpelis) turi artėjančių serijų"</string>
     <string name="iptv_settings_always_in_the_menu">"Visada meniu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Programa, Įrašai, Live TV eilutė pradžioje ir kanalai paieškoje"</string>
-    <string name="iptv_settings_sports_subtitle">"Sporto puslapis, rungtynių priminimai ir rezultatai informacijos juostoje"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Išjungta: nėra On Demand puslapio, nėra On Demand paieškoje ar srautų sąraše"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Ne meniu. Jūsų teikėjo filmai ir serialai vis tiek rodomi paieškoje ir srautų sąraše"</string>
     <string name="iptv_settings_on_demand_subtitle">"Jūsų teikėjo filmai ir serialai: puslapis, paieškoje ir srautų sąraše"</string>

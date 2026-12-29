@@ -753,7 +753,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">"Any group from any playlist, your own too"</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"After changing channel or pressing OK"</string>
     <string name="iptv_side_menu_menu_features">"Sidebar"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on."</string>
     <string name="phone_same_menu">"Sync Sidebar With TV"</string>
     <string name="phone_same_menu_on">"This device and your TV share the same pages, order and opening page."</string>
     <string name="phone_last_profile_sub">Skip Who\'s Watching and open the last profile used on this device. Your TV keeps its own choice.</string>
@@ -924,7 +924,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Shows up in the menu by itself once your shows (watch history, Library or a bell) have episodes coming"</string>
     <string name="iptv_settings_always_in_the_menu">"Always in the Menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"The guide, Recordings, the Live TV row on Home and channels in Search"</string>
-    <string name="iptv_settings_sports_subtitle">"The Sports page, game reminders and scores on the info bar"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Off: no On Demand page, no On Demand in Search or in the stream list"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Not in the menu. Your provider\'s movies and series still show in Search and in the stream list"</string>
     <string name="iptv_settings_on_demand_subtitle">"Your provider\'s movies and series: the page, in Search and in the stream list"</string>

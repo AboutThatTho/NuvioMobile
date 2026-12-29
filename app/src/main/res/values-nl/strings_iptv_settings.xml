@@ -816,7 +816,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Indeling van de afspeelbalk"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Playlistgroep toevoegen"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Snelle zenders"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Wat er in de app zit, de volgorde in het zijmenu en de pagina waarmee de app opent. Een pagina die uit staat, is overal uit."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Wat er in de app zit, de volgorde in het zijmenu en de pagina waarmee de app opent."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK zet een pagina aan of uit. De pijlen verplaatsen hem in het menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Uit: Instellingen verdwijnt uit het zijmenu. Het tandwiel bovenaan Home opent het nog steeds."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"De dunne lijn tussen de pagina\'s van Nuvio en die van live-tv. Uit: de pagina\'s staan iets dichter bij elkaar."</string>
@@ -901,7 +901,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Verschijnt vanzelf in het menu zodra je programma\'s (kijkgeschiedenis, Bibliotheek of een bel) afleveringen krijgen"</string>
     <string name="iptv_settings_always_in_the_menu">"Altijd in het menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"De gids, Opnames, de Live TV-rij op Home en zenders in Zoeken"</string>
-    <string name="iptv_settings_sports_subtitle">"De Sportpagina, wedstrijdherinneringen en scores op de infobalk"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Uit: geen On Demand-pagina, geen On Demand in Zoeken of in de streamlijst"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Niet in het menu. De films en series van je provider worden nog wel getoond in Zoeken en in de streamlijst"</string>
     <string name="iptv_settings_on_demand_subtitle">"De films en series van je provider: de pagina, in Zoeken en in de streamlijst"</string>

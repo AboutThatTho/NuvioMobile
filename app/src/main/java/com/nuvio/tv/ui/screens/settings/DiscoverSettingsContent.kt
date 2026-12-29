@@ -69,6 +69,7 @@ internal fun DiscoverSettingsContent(
     val ready = loadedProfile != null && askKeyKnown != null
     val trackerSignedIn by viewModel.trackerSignedIn.collectAsStateWithLifecycle()
     val settings = profile.settings
+    val on = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
     var showThumbs by rememberSaveable { mutableStateOf(false) }
     var showLeaveOut by remember { mutableStateOf(false) }
     var showLeaveOutLanguages by remember { mutableStateOf(false) }
@@ -143,7 +144,7 @@ internal fun DiscoverSettingsContent(
         item(key = "header") {
             SettingsDetailHeader(
                 title = stringResource(R.string.nav_discover),
-                subtitle = stringResource(R.string.discover_settings_subtitle)
+                subtitle = stringResource(if (on) R.string.discover_settings_subtitle else R.string.discover_settings_off_note)
             )
         }
         if (!ready) {
@@ -152,7 +153,7 @@ internal fun DiscoverSettingsContent(
             }
             return@LazyColumn
         }
-        item(key = "start") {
+        if (on) item(key = "start") {
             SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_your_taste),
@@ -180,7 +181,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "home") {
+        if (on) item(key = "home") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_on_home)) {
                 SettingsToggleRow(
                     title = stringResource(R.string.discover_row_picked),
@@ -220,7 +221,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "tune") {
+        if (on) item(key = "tune") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_leave_out),
@@ -239,7 +240,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "question") {
+        if (on) item(key = "question") {
             SettingsGroupCard(title = stringResource(R.string.discover_question_title)) {
                 SettingsActionRow(
                     title = stringResource(if (askHasKey) R.string.discover_question_settings_change else R.string.discover_question_settings_add),
@@ -256,10 +257,11 @@ internal fun DiscoverSettingsContent(
                     title = stringResource(R.string.discover_ratings_enabled),
                     subtitle = stringResource(R.string.discover_ratings_enabled_sub),
                     checked = settings.ratingsEnabled,
-                    onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } }
+                    onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } },
+                    modifier = if (!on && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
                 if (settings.ratingsEnabled) {
-                    SettingsToggleRow(
+                    if (on) SettingsToggleRow(
                         title = stringResource(R.string.discover_ask_enabled),
                         subtitle = stringResource(R.string.discover_ask_enabled_sub),
                         checked = settings.askAfterFilm,

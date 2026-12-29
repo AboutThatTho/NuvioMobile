@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Paraqitja e shiritit të luajtjes"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Shto një grup nga lista"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Kanalet e shpejta"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Çfarë ka në aplikacion, renditja në menunë anësore dhe faqja me të cilën hapet. Një faqe e çaktivizuar është e çaktivizuar kudo."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Çfarë ka në aplikacion, renditja në menunë anësore dhe faqja me të cilën hapet."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK aktivizon ose çaktivizon një faqe. Shigjetat e lëvizin lart ose poshtë në menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Joaktiv: Cilësimet largohen nga menuja anësore. Ingranazhi në krye të Faqes kryesore i hap gjithsesi."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Vija e hollë midis faqeve të Nuvio dhe faqeve të Live TV. Joaktiv: faqet qëndrojnë pak më afër."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Shfaqet vetë në menu sapo emisionet tuaja (historia e shikimit, Biblioteka ose një zile) të kenë episode në vazhdim"</string>
     <string name="iptv_settings_always_in_the_menu">"Gjithmonë në menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Udhëzuesi, Regjistrimet, rreshti Live TV në Ballinë dhe kanalet në Kërkim"</string>
-    <string name="iptv_settings_sports_subtitle">"Faqja e Sporteve, kujtesat e ndeshjeve dhe rezultatet në shiritin e infos"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Fikur: nuk ka faqe On Demand, nuk ka On Demand në Kërkim ose në listën e transmetimeve"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Jo në menu. Filmat dhe serialet e ofruesit tuaj prapë shfaqen në Kërkim dhe në listën e transmetimeve"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmat dhe serialet e ofruesit tuaj: faqja, në Kërkim dhe në listën e transmetimeve"</string>

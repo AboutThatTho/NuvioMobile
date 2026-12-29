@@ -9,6 +9,8 @@ internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
     phone: Boolean = false,
+    /** Off: Settings > Discover shows ratings only. */
+    discoverOn: Boolean = true,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -257,7 +259,7 @@ internal fun settingsSearchCatalogue(
         row("Anime-Skip", string(R.string.settings_animeskip_subtitle))
         row(R.string.webhook_title, R.string.webhook_summary)
     }
-    group(SettingsCategory.DISCOVER) {
+    if (discoverOn) group(SettingsCategory.DISCOVER) {
         row(R.string.discover_your_taste, R.string.discover_your_taste_sub)
         row(R.string.discover_picks_quick_title, R.string.discover_picks_quick_row_sub)
         row(R.string.discover_country_setting, R.string.discover_country_setting_sub)
@@ -269,6 +271,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.discover_row_mixes, R.string.discover_row_mixes_sub)
         row(R.string.discover_leave_out, R.string.discover_leave_out_sub)
         row(R.string.discover_leave_out_languages, R.string.discover_leave_out_languages_sub)
+    }
+    group(SettingsCategory.DISCOVER) {
         row(R.string.discover_ratings_enabled, R.string.discover_ratings_enabled_sub)
     }
     group(SettingsCategory.VPN) {

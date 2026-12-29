@@ -817,7 +817,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  再生バーのレイアウト"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  プレイリストのグループを追加"</string>
     <string name="iptv_gear_quick_channels_back">"‹  クイックチャンネル"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"アプリに表示する内容、サイドメニューの並び順、最初に開くページを設定します。オフにしたページはどこにも表示されません。"</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"アプリに表示する内容、サイドメニューの並び順、最初に開くページを設定します。"</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OKでページのオン/オフを切り替え、矢印でメニュー内を移動します。"</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"オフ：サイドメニューから設定が消えます。ホーム上部の歯車からは開けます。"</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"NuvioのページとLive TVのページの間の細い線です。オフ：ページの間隔が少し狭くなります。"</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"番組（視聴履歴、ライブラリ、ベル）に公開予定のエピソードがあると、メニューに単独で表示されます"</string>
     <string name="iptv_settings_always_in_the_menu">"常にメニュー内"</string>
     <string name="iptv_settings_live_tv_subtitle">"番組表、録画、ホームのLive TVの行、検索内のチャンネル"</string>
-    <string name="iptv_settings_sports_subtitle">"スポーツページ、試合のリマインダー、情報バーのスコア"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"オフ：On Demandページなし、検索やストリーム一覧にOn Demandなし"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"メニューにはありません。プロバイダーの映画とシリーズは引き続き検索とストリーム一覧に表示されます"</string>
     <string name="iptv_settings_on_demand_subtitle">"プロバイダーの映画とシリーズ：ページ、検索、ストリーム一覧"</string>

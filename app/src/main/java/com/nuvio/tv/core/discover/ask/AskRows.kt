@@ -22,6 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -241,7 +242,8 @@ class AskRowsStore @Inject constructor(
 class AskCatalogProvider @Inject constructor(
     private val rowsStore: AskRowsStore,
     private val service: dagger.Lazy<AskService>,
-    private val limits: dagger.Lazy<RatingLimitGate>
+    private val limits: dagger.Lazy<RatingLimitGate>,
+    private val discover: com.nuvio.tv.data.local.DiscoverStore
 ) : BuiltInCatalogProvider {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val refreshing = Mutex()
@@ -251,9 +253,9 @@ class AskCatalogProvider @Inject constructor(
 
     override val addons: Flow<List<Addon>> =
         if (!DiscoverAskFeature.available) flowOf(emptyList())
-        else rowsStore.rows.map { rows ->
+        else combine(rowsStore.rows, discover.on) { rows, on ->
             rowKeys = rows.map { homeKey(it.id) }
-            addonFor(rows)
+            if (on) addonFor(rows) else emptyList()
         }.distinctUntilChanged()
 
     override val defaultFirstKeys: List<String>

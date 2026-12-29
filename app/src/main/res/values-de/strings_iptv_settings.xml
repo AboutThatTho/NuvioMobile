@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Layout der Wiedergabeleiste"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Playlist-Gruppe hinzufügen"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Schnellsender"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Was die App enthält, die Reihenfolge im Seitenmenü und die Startseite beim Öffnen. Eine ausgeschaltete Seite ist überall aus."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Was die App enthält, die Reihenfolge im Seitenmenü und die Startseite beim Öffnen."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK schaltet eine Seite ein oder aus. Die Pfeile verschieben sie im Menü."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Aus: Einstellungen verschwindet aus dem Seitenmenü. Das Zahnrad oben auf der Startseite öffnet es weiterhin."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Die dünne Linie zwischen den Nuvio-Seiten und den Live-TV-Seiten. Aus: Die Seiten rücken etwas näher zusammen."</string>
@@ -901,7 +901,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Erscheint von allein im Menü, sobald deine Sendungen (Verlauf, Bibliothek oder eine Glocke) Folgen in Aussicht haben"</string>
     <string name="iptv_settings_always_in_the_menu">"Immer im Menü"</string>
     <string name="iptv_settings_live_tv_subtitle">"Der Guide, Aufnahmen, die Live TV-Zeile auf Home und Sender in der Suche"</string>
-    <string name="iptv_settings_sports_subtitle">"Die Sports-Seite, Spielerinnerungen und Spielstände in der Infobar"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Aus: keine On Demand-Seite, kein On Demand in der Suche oder in der Streamliste"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Nicht im Menü. Filme und Serien deines Anbieters erscheinen weiterhin in der Suche und in der Streamliste"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filme und Serien deines Anbieters: die Seite, in der Suche und in der Streamliste"</string>

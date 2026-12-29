@@ -352,7 +352,7 @@ internal object TvLinkHost : TvLinkOwner {
     /** The game that is on a channel. None with Hide Scores on: the page about it is all scores. */
     private fun gameOn(channel: String): OnTvGame? {
         val settings = EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java).sportsRepository().settings.value
-        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.showInSidebar && !settings.hideScores && it.away != null && it.home != null } ?: return null
+        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.inUse && !settings.hideScores && it.away != null && it.home != null } ?: return null
         return OnTvGame(SportsEventCodec.encode(listOf(game)), settings.scoreDelaySeconds * 1_000L)
     }
 

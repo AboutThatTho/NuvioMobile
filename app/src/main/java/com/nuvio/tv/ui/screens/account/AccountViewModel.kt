@@ -366,7 +366,6 @@ class AccountViewModel @Inject constructor(
                 authManager.exchangeTvLoginSession(code = code, deviceNonce = nonce, traceId = traceId).fold(
                     onSuccess = {
                         Log.d(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange ok elapsedMs=${SystemClock.elapsedRealtime() - startedAtMs}")
-                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                         pullRemoteData().onFailure { e ->
                             Log.e(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange pullRemoteData failed, continuing error=${e.diagnosticSummary()}", e)
                         }
@@ -380,7 +379,6 @@ class AccountViewModel @Inject constructor(
                             if (activeQrLoginTraceId == traceId) startQrLoginPolling()
                             return@fold
                         }
-                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
@@ -641,6 +639,7 @@ class AccountViewModel @Inject constructor(
                         Log.d(TAG, "QR_LOGIN[${traceId ?: "-"}] poll attempt=$attempt approved; starting exchange")
                         cancelQrLoginPolling()
                         exchangeQrLogin()
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context) // Not after the exchange: the app does that in front
                     }
                     "expired", "used", "cancelled" -> {
                         Log.w(TAG, "QR_LOGIN[${traceId ?: "-"}] poll attempt=$attempt terminal status=$normalizedStatus")

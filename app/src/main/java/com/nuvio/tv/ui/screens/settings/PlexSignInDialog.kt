@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.SignInPage
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
@@ -35,12 +37,14 @@ internal fun PlexSignInDialog(
 ) {
     val flow = viewModel.plexSignIn
     val state by flow.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     LaunchedEffect(Unit) { flow.start(onConnected) }
+    LaunchedEffect(flow) { flow.state.collect { if (it.step != PlexSignInStep.CODE) SignInPage.comeBack(context) } }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_STOP -> flow.pause()
+                Lifecycle.Event.ON_STOP -> if (!SignInPage.open) flow.pause() // On a phone, Plex's page is in front of the app
                 Lifecycle.Event.ON_START -> flow.resume()
                 else -> Unit
             }

@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Setup from your phone: after you connect YouTube, the phone goes straight back to the setup page. Nuvio's own site can't be closed for you, so once you're signed in there, the TV tells you to go back.
+- Phones and tablets: signing in to Trakt, Simkl, MDBList, debrid services, Google Drive, Plex or Silo brings you back to Nuvio as soon as it's approved, and signing in to Nuvio does so a little sooner.
+- Plex on a phone: approving the code in the browser no longer ends with a new code to approve.
 - Home: Down from the info bar at the top right goes back to the page in the Classic and Grid layouts with the hero turned off. The remote used to get stuck up there.
 - Pictures no longer go blank until you restart the app when other work in the app gets stuck: they now load on their own.
 - Pictures that couldn't load because the TV had just woken up, or memory was full, are tried again. Continue Watching no longer gives up on a picture after one bad moment.
@@ -21,7 +24,13 @@ Everything since 1.3.0-beta.3.
 - If memory has filled up a lot, Nuvio starts afresh by itself while the TV is in standby. Never with a video open, music playing, a download going, or a recording running or about to start.
 - Less memory and fewer connections: most of the app now shares one set of internet connections, and a slow service no longer holds up the others.
 - Less background work: Setup Sync looks for changes from your other devices every 30 minutes instead of 15, recordings on a network folder are checked every 15 minutes instead of 3, and app updates once a day instead of twice. Coming back to Nuvio or opening Recordings still checks, and your own changes are still sent right away.
-- A page you switch off in Settings > Sidebar now costs next to nothing: On Demand stops downloading catalogs, Sports and Live TV stop loading and updating, Discover stops its checks, and their rows on Home go too, nuTube's and Music's included. Everything is kept and comes back with the page, and recordings and reminders you already set still run.
+- A page you switch off in Settings > Sidebar stops the background work that nothing else uses: On Demand stops downloading catalogs, Live TV stops updating, Discover stops its checks. Everything is kept and comes back with the page, and recordings and reminders you already set still run.
+- Switching off the Sports page no longer switches off scores and the game card in Live TV, game reminders, score alerts, or your teams in the Calendar. They have their own switches in Settings > Sports.
+- Rows you added to Home from Sports, nuTube or Music stay there when you take the page off the menu.
+- Settings stays in the menu while Home is hidden too, so there is always a way back to it.
+- Hide Non-English Titles: checking a big On Demand catalog in the background now goes a few titles at a time with rests in between, instead of keeping the box busy the whole time. Titles on screen are still checked first.
+- Trakt: matching Continue Watching to your add-ons' episode numbers no longer loads up to eight shows at once.
+- The report on a busy box now names the background job running and which known services the app was talking to. It never holds addresses, titles or add-on names.
 - On Demand: new movies and episodes show up once a day even if Nuvio is never restarted. It used to check only when the app started.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
@@ -231,6 +240,8 @@ Everything since 1.3.0-beta.3.
 - On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
 - Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 - On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
+- Discover: a new Personalized Discover switch in Settings › Sidebar › Discover. Off, Discover is base Nuvio's page again: browse your add-ons by type, catalog and genre. Our picks, moods, channels and their Home rows go, your ratings stay, and you can still rate.
+- Discover set to Off now also clears its rows from Home and stops making picks in the background. Rating movies and shows, and your trackers, go on as before.
 - With more than one TV, the phone now finds them all more reliably. Switch TV in the remote moves you to another one, and Disconnect shows the TVs you can connect to instead.
 - The Connect bar on the phone goes away while the TV is in standby. You can still connect from More, and the first button you press wakes the TV.
 - The phone's remote now works in other apps on the TV too, like Spotify. Press Control Other Apps once and type the code the TV shows. Google TV and Android TV only, not Fire TV.

@@ -1345,9 +1345,9 @@ open class MainActivity : ComponentActivity() {
                                 add(if (line) item.copy(sectionStart = true) else item)
                             }
                             launcherMenu.unpinnedPlaying?.let { add(it) } // The app playing, if not pinned
-                            // Settings can be taken off the menu (Settings → Sidebar); the gear at the top
-                            // of Home still opens it.
-                            if (pages.SETTINGS !in hiddenPages) add(
+                            // Settings can be taken off the menu (Settings → Sidebar): Home's gear still opens
+                            // it, so it stays in the menu while Home is hidden too.
+                            if (pages.settingsInMenu(hiddenPages, homeHidden)) add(
                                 DrawerItem(
                                     route = Screen.Settings.route,
                                     label = strNavSettings,

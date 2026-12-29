@@ -63,6 +63,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val follows by calendar.follows.collectAsStateWithLifecycle()
     val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    val discoverStore = remember(context) { com.nuvio.tv.ui.screens.discover.discoverStoreOrNull(context) }
+    val discoverProfile by remember(discoverStore) { discoverStore?.profile ?: kotlinx.coroutines.flow.flowOf(null) }.collectAsStateWithLifecycle(initialValue = null)
     val discover by layout.discoverLocation.collectAsStateWithLifecycle(initialValue = DiscoverLocation.IN_SEARCH)
     val onDemandHas by onDemand.hasContent.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -127,7 +129,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         SideMenuPages.LIVE_TV -> PageRow(stringResource(R.string.iptv_settings_live_tv), stringResource(R.string.iptv_settings_live_tv_subtitle), s.showInSidebar) {
             update { it.copy(showInSidebar = !it.showInSidebar) }
         }
-        SideMenuPages.SPORTS -> PageRow(stringResource(R.string.iptv_settings_sports), stringResource(R.string.iptv_settings_sports_subtitle), sportsSettings.showInSidebar) {
+        SideMenuPages.SPORTS -> PageRow(stringResource(R.string.iptv_settings_sports), stringResource(if (sportsSettings.showInSidebar) R.string.sportsui_settings_scores_and_schedules_and_which_of_your_channels else R.string.sidebar_sports_stays_on), sportsSettings.showInSidebar) {
             sports.updateSettings { it.copy(showInSidebar = !it.showInSidebar) }
         }
         SideMenuPages.ON_DEMAND -> {
@@ -313,7 +315,15 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             ),
             selectedValue = discover,
             onOptionSelected = { v -> scope.launch { layout.setDiscoverLocation(v) }; dialog = null },
-            onDismiss = { dialog = null }
+            onDismiss = { dialog = null },
+            below = if (discover == DiscoverLocation.OFF) null else { {
+                val personal = discoverProfile?.settings?.personalized != false
+                SettingsToggleRow(
+                    stringResource(R.string.discover_personalized),
+                    stringResource(if (personal) R.string.discover_personalized_on else R.string.discover_personalized_off),
+                    personal, onToggle = { scope.launch { discoverStore?.update { it.copy(personalized = !personal) } } }
+                )
+            } }
         )
         "on_demand" -> SettingsSingleChoiceDialog(
             title = stringResource(R.string.iptv_settings_on_demand),
