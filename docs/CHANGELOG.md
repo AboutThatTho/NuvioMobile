@@ -184,6 +184,7 @@ Everything since 1.3.0-beta.3.
 - German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
+- Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
 
 ## 1.3.0-beta.3
 

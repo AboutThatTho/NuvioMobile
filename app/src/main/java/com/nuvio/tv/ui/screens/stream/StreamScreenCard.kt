@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalDensity
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.livetv.ondemand.shownSourceName
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import androidx.tv.material3.Border
@@ -234,7 +235,7 @@ internal fun StreamCard(
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
 
                     Text(
-                        text = stream.addonName,
+                        text = shownSourceName(stream.addonName),
                         style = MaterialTheme.typography.labelSmall.copy(
                             textDirection = stream.addonName.contentTextDirection()
                         ),
