@@ -187,6 +187,8 @@ Everything since 1.3.0-beta.3.
 - Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
 - On Demand: a new episode of a daily show is offered as soon as your provider has it. Before, it could be missing until you restarted the app.
 - On Demand: shows whose provider sends the episodes in another form are offered too. They had no episodes before.
+- On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view, also held sideways.
+- Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 
 ## 1.3.0-beta.3
 
