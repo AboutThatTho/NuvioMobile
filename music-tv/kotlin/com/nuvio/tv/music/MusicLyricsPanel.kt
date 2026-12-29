@@ -1,9 +1,13 @@
 package com.nuvio.tv.music
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -35,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -118,12 +121,16 @@ internal fun LyricsPanel(
     positionMs: Long,
     size: LyricsSize,
     modifier: Modifier = Modifier,
-    /** Shows where the lyrics come from, with Try Another Source while there is one. */
-    onTryAnother: (() -> Unit)? = null,
-    onTryAnotherFocus: (Boolean) -> Unit = {}
+    /** Shows where the lyrics come from under them, with Try Another Source while there is one. */
+    onTryAnother: (() -> Unit)? = null
 ) {
     Column(modifier.fillMaxHeight()) {
-        when (state) {
+        // The next song's lyrics, or the same from another source: the old ones fade out, then the new ones in.
+        AnimatedContent(
+            state, Modifier.weight(1f).fillMaxWidth(),
+            transitionSpec = { (fadeIn(tween(350, delayMillis = 200)) togetherWith fadeOut(tween(200))).using(null) },
+            contentKey = { (it as? MusicLyricsViewModel.State.Ready)?.lyrics ?: it }, label = "lyrics" // theme-check: ok: an animation name, not shown
+        ) { shown -> Column(Modifier.fillMaxSize()) { when (shown) {
             MusicLyricsViewModel.State.Idle -> Box(
                 Modifier.weight(1f).fillMaxWidth(),
                 contentAlignment = Alignment.TopStart
@@ -155,37 +162,39 @@ internal fun LyricsPanel(
                 )
             }
             is MusicLyricsViewModel.State.Ready -> {
-                if (state.lyrics.hasTiming) SungLyrics(state.lyrics.lines, positionMs, size)
-                else UntimedLyrics(state.lyrics.lines, size)
-                if (onTryAnother != null) LyricsSourceLine(state, onTryAnother, onTryAnotherFocus)
+                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size)
+                else UntimedLyrics(shown.lyrics.lines, size)
             }
-        }
+        } } }
+        if (onTryAnother != null && state is MusicLyricsViewModel.State.Ready) LyricsSourceLine(state, onTryAnother)
     }
 }
 
 /** Under the lyrics: their source, and the way to the next one when these don't match the song. */
 @Composable
-private fun LyricsSourceLine(state: MusicLyricsViewModel.State.Ready, onTryAnother: () -> Unit, onFocus: (Boolean) -> Unit) = Row(
+private fun LyricsSourceLine(state: MusicLyricsViewModel.State.Ready, onTryAnother: () -> Unit) = Row(
     // As tall with the button as without, so the lyrics don't move when it comes.
     Modifier.fillMaxWidth().heightIn(min = NuvioTheme.spacing.xxxl),
     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     verticalAlignment = Alignment.CenterVertically
 ) {
-    val source = state.lyrics.source.let { if (it == MusicLyricsRepository.CAPTIONS) stringResource(R.string.music_lyrics_captions) else it }
-    Text(
-        text = stringResource(R.string.music_lyrics_source, source),
-        color = MusicLook.OnImage.copy(alpha = 0.6f),
-        fontSize = MusicType.Small,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.weight(1f, fill = false)
-    )
+    LyricsSource(state, MusicType.Small, Modifier.weight(1f, fill = false))
     if (state.others) CompositionLocalProvider(LocalGlassButtons provides true) {
         MusicButton(
             stringResource(R.string.music_lyrics_try_another), onTryAnother,
-            Modifier.onFocusChanged { onFocus(it.isFocused) }, lift = false, compact = true
+            lift = false, compact = true
         )
     }
+}
+
+/** Where the lyrics come from. */
+@Composable
+internal fun LyricsSource(state: MusicLyricsViewModel.State.Ready, size: TextUnit, modifier: Modifier) {
+    val source = state.lyrics.source.let { if (it == MusicLyricsRepository.CAPTIONS) stringResource(R.string.music_lyrics_captions) else it }
+    Text(
+        text = stringResource(R.string.music_lyrics_source, source), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = size,
+        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier
+    )
 }
 
 /** Lyrics without times: all of them, to scroll through. */

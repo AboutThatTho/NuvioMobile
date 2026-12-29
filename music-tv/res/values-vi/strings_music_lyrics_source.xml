@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">Lời bài hát: %1$s</string>
     <string name="music_lyrics_try_another">Thử nguồn khác</string>
     <string name="music_lyrics_captions">Phụ đề YouTube</string>
+    <string name="music_clean_view">Chế độ xem tối giản</string>
 </resources>

@@ -702,7 +702,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 183 in 84 files.
+Other values of the theme (`NuvioTheme.skin`). 184 in 84 files.
 
 - `./`
   - `MainActivity.kt`
@@ -804,7 +804,7 @@ Other values of the theme (`NuvioTheme.skin`). 183 in 84 files.
   - `NuTubeChannelPage.kt`
   - `YouTubeChatSettings.kt`
 - `music/`
-  - `MusicControls.kt` ×2
+  - `MusicControls.kt` ×3
   - `MusicSpotifyCard.kt`
 
 ## Not themed, on purpose

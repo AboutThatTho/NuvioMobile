@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">歌詞：%1$s</string>
     <string name="music_lyrics_try_another">換一個來源</string>
     <string name="music_lyrics_captions">YouTube 字幕</string>
+    <string name="music_clean_view">簡潔檢視</string>
 </resources>

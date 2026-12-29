@@ -4,4 +4,5 @@
     <string name="music_lyrics_source">Lyrics: %1$s</string>
     <string name="music_lyrics_try_another">Try Another Source</string>
     <string name="music_lyrics_captions">YouTube Captions</string>
+    <string name="music_clean_view">Clean View</string>
 </resources>

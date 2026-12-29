@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">Žodžiai: %1$s</string>
     <string name="music_lyrics_try_another">Bandyti kitą šaltinį</string>
     <string name="music_lyrics_captions">„YouTube“ subtitrai</string>
+    <string name="music_clean_view">Švarus rodinys</string>
 </resources>

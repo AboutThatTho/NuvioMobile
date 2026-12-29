@@ -6,6 +6,12 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
+- Try Another Source for lyrics is now a small button beside the Lyrics, Up Next and Info tabs, and the lyrics fade from one source to the next.
+- The full screen button in Now Playing opens a Clean View: just the cover, the song, its lyrics and the seek bar. OK pauses, Back leaves.
+- Now Playing's Info shows the artist, the album and more releases at once, with nothing cut off.
+- Songs in Up Next and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
+- Closing a menu in Now Playing keeps the highlight on the button that opened it, and Right stops at the end of the buttons instead of jumping up to Info.
 - Library on a TV has a new look: the filters are small drop-downs on one line at the top, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
 - Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
