@@ -99,7 +99,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/stream/StreamScreen` | Backdrop, Sections, List, Card |
 | `ui/screens/stream/StreamScreenViewModel` | `StreamScreen`: Badges, External, Filter, Playback, Resolve, SourceChips |
 | `ui/screens/collection/FolderDetailViewModel` | Load, Layout, Paging, FocusState, Sources, Preview |
-| `ui/screens/library/LibraryScreen` | `Library`: Cloud, Selectors |
+| `ui/screens/library/LibraryScreen` | `Library`: Cloud, Selectors, TopLine (the TV's top line) |
 | `ui/screens/search/SearchScreen` | `Search`: Recent, InputField, AppRows (nuTube and Music) |
 | `ui/screens/addon/AddonManagerScreen` | `AddonManager`: EntryCards, Dialogs, Cards |
 | `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |

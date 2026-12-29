@@ -983,7 +983,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/library
 
 - `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
-- `LibrarySelectors.kt`: LibraryViewModeRow(), CloudRefreshButton(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
+- `LibrarySelectors.kt`: LibraryViewModeRow(), CloudRefreshButton(), label(), LibraryFilter, LibraryFilters, libraryFilters(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), +1
+- `LibraryTopLine.kt`: LibraryTitleRoom, LibraryTopLine()
 
 ## tv/ui/screens/party
 

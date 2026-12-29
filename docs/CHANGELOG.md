@@ -6,8 +6,10 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
-- Library on a TV has a new look: the filters are small drop-downs on one line at the top, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
+- Library on a TV has a new look: one line at the top has the list's name (press it for your other lists, Cloud and Servers), Filters, Sort and the rest in a "…" menu, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
 - Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
+- Library on a TV: filters in use are named beside the list, and one button clears them all.
+- Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
 - Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
