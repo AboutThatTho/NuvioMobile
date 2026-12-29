@@ -429,7 +429,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Đặt hàng đầu tiên ở giữa màn hình khi băng chuyền đang hiện, chỉ khi cả hàng vừa màn hình: hàng có nhiều thẻ hơn chỗ trống vẫn nằm bên trái. Hàng trượt về bên trái khi bạn đi xuống đó."</string>
     <string name="performance_mode">Chế độ hiệu năng</string>
     <string name="performance_mode_desc">Giúp Nuvio nhẹ hơn trên thiết bị chậm: không làm mờ, không phóng to áp phích, không phát trailer trên Trang chủ hay hình động, nền nhỏ hơn và cập nhật đợi khi bạn đang duyệt. Cài đặt của bạn trở lại khi tắt.</string>
-    <string name="layout_expand_poster_held_back">Bị tắt bởi Chế độ hiệu năng. Bật tại đây để vẫn sử dụng.</string>
+    <string name="layout_turned_off_by_performance_mode">Bị tắt bởi Chế độ hiệu năng. Bật tại đây để vẫn sử dụng.</string>
     <string name="performance_mode_automatic">Tự động</string>
     <string name="performance_mode_automatic_desc">Bật cho thiết bị có bộ nhớ từ 2 GB trở xuống, hoặc khi Trang chủ liên tục bị giật.</string>
     <string name="performance_mode_automatic_on">Tự động (Bật)</string>

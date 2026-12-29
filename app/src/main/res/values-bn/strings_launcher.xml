@@ -432,7 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"ক্যারোসেল দেখানোর সময় প্রথম সারিটি পর্দার মাঝখানে রাখে, শুধু পুরো সারি আঁটলে: জায়গার চেয়ে বেশি কার্ডের সারি বাঁ দিকেই থাকে। নিচে নামলে এটি আবার বাঁ দিকে সরে যায়।"</string>
     <string name="performance_mode">পারফরম্যান্স মোড</string>
     <string name="performance_mode_desc">ধীর ডিভাইসে Nuvio হালকা করে: ঝাপসা ভাব, বড় হওয়া পোস্টার, হোমে ট্রেলার বা চলমান শিল্পকর্ম বন্ধ, ছোট ব্যাকড্রপ, আর ব্রাউজ করার সময় আপডেট অপেক্ষা করে। বন্ধ করলে আপনার সেটিংস ফিরে আসে।</string>
-    <string name="layout_expand_poster_held_back">পারফরম্যান্স মোড এটি বন্ধ রেখেছে। তবুও ব্যবহার করতে এখানে চালু করুন।</string>
+    <string name="layout_turned_off_by_performance_mode">পারফরম্যান্স মোড এটি বন্ধ রেখেছে। তবুও ব্যবহার করতে এখানে চালু করুন।</string>
     <string name="performance_mode_automatic">অটো</string>
     <string name="performance_mode_automatic_desc">২ জিবি বা কম মেমরির ডিভাইসে, বা হোম বারবার আটকালে চালু হয়।</string>
     <string name="performance_mode_automatic_on">অটো (চালু)</string>

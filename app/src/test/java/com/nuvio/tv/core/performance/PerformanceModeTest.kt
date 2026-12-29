@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.performance
 
+import com.nuvio.tv.core.performance.PerformanceMode.Effect
 import com.nuvio.tv.core.performance.PerformanceMode.Setting
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -53,15 +54,15 @@ class PerformanceModeTest {
     }
 
     @Test
-    fun `turning expanding posters on yourself wins over the mode`() = runTest {
-        suspend fun acts(chosen: Boolean = true) = flowOf(chosen).unlessPostersHeldBack().first()
+    fun `turning an effect on yourself wins over the mode`() = runTest {
+        suspend fun acts(chosen: Boolean = true) = flowOf(chosen).unlessPerformanceMode(Effect.EXPAND_POSTERS).first()
         assertTrue(acts())
         PerformanceMode.set(Setting.ON)
         assertFalse("held back", acts())
-        PerformanceMode.setExpandPosters(true)
+        PerformanceMode.keep(Effect.EXPAND_POSTERS, true)
         assertTrue(acts())
         assertFalse("off for this profile", acts(chosen = false))
-        assertFalse("other effects stay off", flowOf(true).unlessPerformanceMode().first())
+        (Effect.entries - Effect.EXPAND_POSTERS).forEach { assertFalse("$it stays off", flowOf(true).unlessPerformanceMode(it).first()) }
         PerformanceMode.set(Setting.ON)
         assertFalse("the mode chosen again", acts())
     }

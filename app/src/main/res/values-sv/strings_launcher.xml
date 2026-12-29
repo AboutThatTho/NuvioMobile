@@ -432,7 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Placerar första raden mitt på skärmen medan karusellen visas, bara när hela raden får plats: en rad med fler kort än skärmen rymmer stannar till vänster. Den glider tillbaka åt vänster när du går ner till den."</string>
     <string name="performance_mode">Prestandaläge</string>
     <string name="performance_mode_desc">Gör Nuvio lättare på långsamma boxar: ingen oskärpa, expanderande affischer, trailrar på startskärmen eller rörliga bilder, mindre bakgrunder, och uppdateringar väntar medan du bläddrar. Dina egna inställningar kommer tillbaka när det stängs av.</string>
-    <string name="layout_expand_poster_held_back">Avstängt av Prestandaläge. Slå på det här för att använda det ändå.</string>
+    <string name="layout_turned_off_by_performance_mode">Avstängt av Prestandaläge. Slå på det här för att använda det ändå.</string>
     <string name="performance_mode_automatic">Automatiskt</string>
     <string name="performance_mode_automatic_desc">På för boxar med 2 GB minne eller mindre, eller när startskärmen hela tiden hackar.</string>
     <string name="performance_mode_automatic_on">Automatiskt (på)</string>

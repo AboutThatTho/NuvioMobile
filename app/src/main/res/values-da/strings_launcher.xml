@@ -432,7 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Placerer første række midt på skærmen, mens karrusellen vises, men kun når hele rækken kan være der: En række med flere kort, end der er plads til, bliver til venstre. Den glider tilbage til venstre, når du går ned til den."</string>
     <string name="performance_mode">Ydelsestilstand</string>
     <string name="performance_mode_desc">Gør Nuvio lettere på langsomme bokse: ingen sløring, udvidende plakater, trailere på startskærmen eller bevægelige billeder, mindre baggrunde, og opdateringer venter, mens du browser. Dine egne indstillinger kommer tilbage, når den er slået fra.</string>
-    <string name="layout_expand_poster_held_back">Slået fra af Ydelsestilstand. Slå det til her for at bruge det alligevel.</string>
+    <string name="layout_turned_off_by_performance_mode">Slået fra af Ydelsestilstand. Slå det til her for at bruge det alligevel.</string>
     <string name="performance_mode_automatic">Automatisk</string>
     <string name="performance_mode_automatic_desc">Slået til på bokse med 2 GB hukommelse eller mindre, eller når startskærmen bliver ved med at hakke.</string>
     <string name="performance_mode_automatic_on">Automatisk (til)</string>

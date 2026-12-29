@@ -429,7 +429,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Menempatkan baris pertama di tengah layar saat korsel tampil, hanya jika seluruh baris muat: baris dengan kartu lebih banyak dari ruang layar tetap di kiri. Baris bergeser kembali ke kiri saat Anda turun ke sana."</string>
     <string name="performance_mode">Mode Performa</string>
     <string name="performance_mode_desc">Membuat Nuvio lebih ringan di perangkat lambat: tanpa blur, poster yang melebar, trailer di Beranda atau gambar bergerak, latar lebih kecil, dan pembaruan menunggu selagi Anda menjelajah. Pengaturan Anda kembali saat dimatikan.</string>
-    <string name="layout_expand_poster_held_back">Dinonaktifkan oleh Mode Performa. Aktifkan di sini untuk tetap menggunakannya.</string>
+    <string name="layout_turned_off_by_performance_mode">Dinonaktifkan oleh Mode Performa. Aktifkan di sini untuk tetap menggunakannya.</string>
     <string name="performance_mode_automatic">Otomatis</string>
     <string name="performance_mode_automatic_desc">Aktif untuk perangkat bermemori 2 GB atau kurang, atau saat Beranda terus tersendat.</string>
     <string name="performance_mode_automatic_on">Otomatis (Aktif)</string>

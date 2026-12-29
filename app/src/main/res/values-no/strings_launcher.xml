@@ -432,7 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Plasserer første rad midt på skjermen mens karusellen vises, bare når hele raden får plass: En rad med flere kort enn det er plass til, blir stående til venstre. Den glir tilbake til venstre når du går ned til den."</string>
     <string name="performance_mode">Ytelsesmodus</string>
     <string name="performance_mode_desc">Gjør Nuvio lettere på tregere bokser: ingen uskarphet, utvidende plakater, trailere på startskjermen eller bevegelige bilder, mindre bakgrunner, og oppdateringer venter mens du blar. Dine egne innstillinger kommer tilbake når den er av.</string>
-    <string name="layout_expand_poster_held_back">Slått av av Ytelsesmodus. Slå det på her for å bruke det likevel.</string>
+    <string name="layout_turned_off_by_performance_mode">Slått av av Ytelsesmodus. Slå det på her for å bruke det likevel.</string>
     <string name="performance_mode_automatic">Automatisk</string>
     <string name="performance_mode_automatic_desc">På for bokser med 2 GB minne eller mindre, eller når startskjermen stadig hakker.</string>
     <string name="performance_mode_automatic_on">Automatisk (på)</string>

@@ -254,7 +254,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/performance
 
-- `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), unlessPostersHeldBack(), SlowFrameWatch
+- `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
 
 ## tv/core/player
 
@@ -1781,6 +1781,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
 - `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest
+- `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest

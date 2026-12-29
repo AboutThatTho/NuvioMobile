@@ -435,7 +435,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel, solo cuando cabe entera: una fila con más tarjetas de las que caben se queda a la izquierda. Vuelve a la izquierda cuando bajas a ella."</string>
     <string name="performance_mode">Modo de rendimiento</string>
     <string name="performance_mode_desc">Aligera Nuvio en equipos lentos: sin desenfoque, pósteres que se amplían, tráileres en el inicio ni imágenes en movimiento, fondos más pequeños, y las actualizaciones esperan mientras navegas. Tus ajustes vuelven al desactivarlo.</string>
-    <string name="layout_expand_poster_held_back">Desactivado por el Modo de rendimiento. Actívalo aquí para usarlo de todos modos.</string>
+    <string name="layout_turned_off_by_performance_mode">Desactivado por el Modo de rendimiento. Actívalo aquí para usarlo de todos modos.</string>
     <string name="performance_mode_automatic">Automático</string>
     <string name="performance_mode_automatic_desc">Activado en equipos con 2 GB de memoria o menos, o cuando el inicio va a tirones.</string>
     <string name="performance_mode_automatic_on">Automático (activado)</string>

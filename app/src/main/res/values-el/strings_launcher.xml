@@ -432,7 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Τοποθετεί την πρώτη σειρά στη μέση της οθόνης όσο εμφανίζεται το καρουζέλ, μόνο όταν χωράει ολόκληρη: μια σειρά με περισσότερες κάρτες από όσες χωρούν μένει αριστερά. Επιστρέφει αριστερά όταν κατεβείτε σε αυτήν."</string>
     <string name="performance_mode">Λειτουργία απόδοσης</string>
     <string name="performance_mode_desc">Ελαφραίνει το Nuvio σε πιο αργές συσκευές: χωρίς θόλωμα, επεκτεινόμενες αφίσες, τρέιλερ στην Αρχική ή κινούμενα γραφικά, μικρότερα φόντα, και οι ενημερώσεις περιμένουν ενώ περιηγείστε. Οι ρυθμίσεις σας επανέρχονται όταν απενεργοποιηθεί.</string>
-    <string name="layout_expand_poster_held_back">Απενεργοποιήθηκε από τη Λειτουργία απόδοσης. Ενεργοποιήστε το εδώ για να το χρησιμοποιήσετε ούτως ή άλλως.</string>
+    <string name="layout_turned_off_by_performance_mode">Απενεργοποιήθηκε από τη Λειτουργία απόδοσης. Ενεργοποιήστε το εδώ για να το χρησιμοποιήσετε ούτως ή άλλως.</string>
     <string name="performance_mode_automatic">Αυτόματα</string>
     <string name="performance_mode_automatic_desc">Ενεργή σε συσκευές με 2 GB μνήμης ή λιγότερη, ή όταν η Αρχική κολλάει συνεχώς.</string>
     <string name="performance_mode_automatic_on">Αυτόματα (ενεργή)</string>

@@ -432,7 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"E vendos rreshtin e parë në mes të ekranit kur shfaqet karuseli, vetëm kur e gjithë rreshti zë vend: një rresht me më shumë karta sesa ka vend mbetet majtas. Kthehet majtas kur zbret tek ai."</string>
     <string name="performance_mode">Modaliteti i performancës</string>
     <string name="performance_mode_desc">E lehtëson Nuvio-n në pajisje të ngadalta: pa turbullim, postera që zgjerohen, trailerë në faqen kryesore apo pamje lëvizëse, sfonde më të vogla dhe përditësimet presin ndërsa shfleton. Cilësimet e tua kthehen kur fiket.</string>
-    <string name="layout_expand_poster_held_back">Çaktivizuar nga Modaliteti i performancës. Aktivizojeni këtu për ta përdorur gjithsesi.</string>
+    <string name="layout_turned_off_by_performance_mode">Çaktivizuar nga Modaliteti i performancës. Aktivizojeni këtu për ta përdorur gjithsesi.</string>
     <string name="performance_mode_automatic">Automatik</string>
     <string name="performance_mode_automatic_desc">Aktiv në pajisje me 2 GB memorie ose më pak, ose kur faqja kryesore ngec vazhdimisht.</string>
     <string name="performance_mode_automatic_on">Automatik (aktiv)</string>

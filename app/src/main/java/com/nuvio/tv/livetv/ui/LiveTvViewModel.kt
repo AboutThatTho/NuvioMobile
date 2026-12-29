@@ -6,6 +6,7 @@ import com.nuvio.tv.livetv.data.programDetails
 import com.nuvio.tv.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
@@ -162,7 +163,7 @@ class LiveTvViewModel @Inject constructor(
     /** Nuvio's side-menu appearance (Layout settings), so Live TV panels can match it. */
     val menuStyle: StateFlow<LiveMenuStyle> = combine(
         layoutPrefs.modernSidebarEnabled,
-        layoutPrefs.modernSidebarBlurEnabled.unlessPerformanceMode()
+        layoutPrefs.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR)
     ) { modern, blur ->
         when {
             com.nuvio.tv.mobile.MobileMode.isPhoneDevice(recorder.appContext) -> LiveMenuStyle.MODERN // A phone or tablet has the modern menu, without its live blur

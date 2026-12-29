@@ -438,7 +438,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Umieszcza pierwszy rząd na środku ekranu, gdy widać karuzelę, tylko jeśli mieści się cały: rząd z większą liczbą kart niż się mieści zostaje po lewej. Wraca na lewo, gdy do niego zejdziesz."</string>
     <string name="performance_mode">Tryb wydajności</string>
     <string name="performance_mode_desc">Odciąża Nuvio na wolniejszych urządzeniach: bez rozmycia, rozszerzających się plakatów, zwiastunów na ekranie głównym i ruchomej grafiki, mniejsze tła, a aktualizacje czekają, gdy przeglądasz. Po wyłączeniu wracają twoje ustawienia.</string>
-    <string name="layout_expand_poster_held_back">Wyłączone przez Tryb wydajności. Włącz tutaj, aby mimo to używać.</string>
+    <string name="layout_turned_off_by_performance_mode">Wyłączone przez Tryb wydajności. Włącz tutaj, aby mimo to używać.</string>
     <string name="performance_mode_automatic">Automatycznie</string>
     <string name="performance_mode_automatic_desc">Włączony na urządzeniach z 2 GB pamięci lub mniej albo gdy ekran główny stale się zacina.</string>
     <string name="performance_mode_automatic_on">Automatycznie (wł.)</string>
