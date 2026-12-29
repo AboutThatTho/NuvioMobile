@@ -867,7 +867,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverPickerScreen.kt`: DiscoverPickerScreen()
 - `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
 - `DiscoverPicksScreens.kt`: DISCOVER_QUICK_START_COUNT, DiscoverQuickState, DiscoverQuickStartViewModel, DiscoverQuickStartGate(), DiscoverQuickStartScreen(), DiscoverWordsState, DiscoverWordsViewModel, DiscoverWordsScreen()
-- `DiscoverReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, DiscoverReadyTileState, DiscoverReadyState, DiscoverReadyMixesViewModel, discoverDistinctArt(), discoverDistinctNames(), readyMixName(), DiscoverReadyHero(), discoverReadyTabKey(), +3
+- `DiscoverReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, DiscoverReadyTileState, DiscoverReadyState, DiscoverReadyMixesViewModel, discoverDistinctArt(), discoverDistinctNames(), readyMixName(), DiscoverReadyHero(), DiscoverReadyFailed(), +5
 - `DiscoverScreen.kt`: DiscoverFocusRoom, DiscoverEndRoom, DiscoverRowRoom, discoverReadingStyle(), DiscoverScreen(), DiscoverTopRow(), toPreview(), DiscoverPageTitle(), discoverRowBounds(), discoverRowExit(), +2
 - `DiscoverScreenDialogs.kt`: DiscoverWhoLabel, discoverWhoLabel(), DiscoverLengthMenu(), DiscoverWhoDialog()
 - `DiscoverStatsPage.kt`: DiscoverStatsPage()
@@ -923,7 +923,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarShade.kt`: TOP_BAR_SHADE, topBarShade()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
 - `HomeTvInputs.kt`: loadPassthroughInputs(), rememberTvInputsOpener()
-- `HomeViewModelBuiltInRows.kt`: observeBuiltInRowChangesPipeline()
+- `HomeViewModelBuiltInRows.kt`: observeBuiltInRowChangesPipeline(), reloadRenamedRows()
 - `HomeViewModelCatalogMerge.kt`: mergeRefreshedCatalogRow(), refreshVisibleCatalogsPipeline()
 - `HomeViewModelCwEnrichment.kt`: enrichVisibleContinueWatchingItems(), enrichPremiereNextUpItem(), applyContinueWatchingEnrichmentOverlay(), clearStaleFullyWatchedForAiredNextUp(), hasEpisodeAired()
 - `HomeViewModelCwMeta.kt`: CwMetaSummary, CwVideoSummary, resolveVideoForProgress(), CW_META_NEGATIVE_CACHE_TTL_MS, resolveCwMeta(), resolveMetaForProgress(), resolveBadgeGroup(), buildLightweightEpisodeVideoId(), persistLocalContinueWatchingMetadata(), isSeriesTypeCW(), +3
@@ -1632,6 +1632,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneSettingsPagesTest.kt`: PhoneSettingsPagesTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
+- `PipSidewaysTest.kt`: PipSidewaysTest
 - `PlayOnTvTest.kt`: PlayOnTvTest
 - `RowDragTest.kt`: RowDragTest
 - `SmallRoundButtonsTest.kt`: SmallRoundButtonsTest
