@@ -14,6 +14,14 @@ can be put in the Library and opened like any show:
     Evening Teacup Daily     the provider sends "episodes" as a list instead of by season number
     Weekend Teacup Daily     the provider numbers its one season by year: found by the episode number alone
 /hide-newest makes the provider (not the add-on) lag one episode behind, as a real one does; /show-newest undoes it.
+
+For a re-import that fails, open one of these, then use Update Now on the playlist in the app:
+    /lists/error      every movie and series list answers HTTP 500
+    /lists/expired    they answer with an expired login's object instead of a list
+    /lists/cut        the whole list breaks off half-way, and asking by group fails
+    /lists/one-group  the whole list breaks off, and by group only the first group fails
+    /lists/fewer      complete lists, without the first group's titles (so those must go)
+    /lists/ok         back to normal
 """
 import argparse
 import json
@@ -41,6 +49,8 @@ KINDS = {"movie": (26, 1000), "series": (23, 5000)}
 DAILY = {"9001": "Morning Teacup Daily", "9002": "Evening Teacup Daily", "9003": "Weekend Teacup Daily"}
 episode_count = 5
 provider_behind = 0
+LISTS = ("ok", "error", "expired", "cut", "one-group", "fewer")
+lists = "ok"
 
 
 def groups(kind):
@@ -151,11 +161,27 @@ def answer(query, base):
     return []
 
 
+def list_reply(query, base):
+    """A movie or series list as [lists] says: (HTTP status, body)."""
+    kind = "movie" if query["action"] in ("get_vod_categories", "get_vod_streams") else "series"
+    first, only = groups(kind)[0][0], query.get("category_id")
+    if lists == "error" or (lists == "cut" and only) or (lists == "one-group" and only == first):
+        return 500, b"[]"
+    if lists == "expired":
+        return 200, json.dumps({"user_info": {"auth": 0, "status": "Expired"}}).encode()
+    rows = answer(query, base)
+    if lists == "fewer" and not query["action"].endswith("categories"):
+        rows = [row for row in rows if row["category_id"] != first]
+    body = json.dumps(rows).encode()
+    whole = query["action"] in ("get_vod_streams", "get_series") and not only
+    return 200, body[:len(body) // 2] if whole and lists in ("cut", "one-group") else body
+
+
 class Handler(BaseHTTPRequestHandler):
     log = False
 
     def do_GET(self):
-        global episode_count, provider_behind
+        global episode_count, provider_behind, lists
         url = urlparse(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
         if self.log:
@@ -167,6 +193,9 @@ class Handler(BaseHTTPRequestHandler):
                 provider_behind = int(url.path == "/hide-newest")
             text = f"The add-on lists {episode_count} episodes, the provider {episode_count - provider_behind}\n"
             return self.reply(text.encode(), "text/plain")
+        if url.path.startswith("/lists/") and url.path[7:] in LISTS:
+            lists = url.path[7:]
+            return self.reply(f"The provider's lists: {lists}\n".encode(), "text/plain")
         known = addon(url.path, "http://" + self.headers.get("Host", "127.0.0.1"))
         if known is not None:
             return self.reply(json.dumps(known).encode(), "application/json")
@@ -174,6 +203,9 @@ class Handler(BaseHTTPRequestHandler):
             if (query.get("username"), query.get("password")) != ("fake", "fake"):
                 return self.reply(json.dumps({"user_info": {"auth": 0}}).encode(), "application/json")
             base = "http://" + self.headers.get("Host", "127.0.0.1")
+            if query.get("action") in ("get_vod_categories", "get_series_categories", "get_vod_streams", "get_series"):
+                status, body = list_reply(query, base)
+                return self.reply(body, "application/json", status)
             return self.reply(json.dumps(answer(query, base)).encode(), "application/json")
         if url.path == "/xmltv.php":
             return self.reply(b'<?xml version="1.0" encoding="UTF-8"?><tv></tv>', "application/xml")
@@ -182,8 +214,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(png(int(seed) if seed.isdigit() else 0), "image/png")
         self.send_error(404)
 
-    def reply(self, body, kind):
-        self.send_response(200)
+    def reply(self, body, kind, status=200):
+        self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
