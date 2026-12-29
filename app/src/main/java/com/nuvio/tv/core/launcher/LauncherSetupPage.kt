@@ -87,11 +87,12 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 
 <div id="signin" class="page hide">
 <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div><h1>Sign In to Nuvio</h1>
-<p>Brings your add-ons, library and watch progress to this TV, and gets them loading while you finish the setup. You can also do it later in the TV's Settings.</p>
+<p>Your add-ons, library and watch progress load on the TV while you finish the setup.</p>
+<p><b>When Nuvio says “Device linked”, close its page to come back here.</b></p>
 <a class="primary off" id="signBtn">Sign In</a>
 <div class="wait gap hide" id="signWait"><div class="spin"></div>Waiting for Nuvio. This page moves on by itself.</div>
 <button class="quiet" id="signSkip">Skip Sign-In</button>
-<p class="small">Sign-in opens in a new tab. Once it says “Device linked”, close that tab to come back here; this page carries on by itself.</p>
+<p class="small">Can't find this page again? Scan the code on the TV once more. You can also sign in later in the TV's Settings.</p>
 </div>
 
 <div id="account" class="page hide">
@@ -265,7 +266,7 @@ function poll(){clearTimeout(timer);var stop=window.AbortController?new AbortCon
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 // Opened from here, the sign-in tab can be closed from here too, which brings this page back.
 // Not Nuvio's: its site cuts a tab off from the page that opened it (Cross-Origin-Opener-Policy) and takes no return
-// address, so that step says to come back, and so does the TV (PhonePairingSession.phoneAway).
+// address, so that step says to close it, and the TV says so too, or to scan its code again (PhonePairingSession.phoneAway).
 function openTab(e,a,what){var t=window.open(a.href,'nuvioSignIn');if(t){e.preventDefault();signTab=t;tabFor=what}
  opened[what]=what==='nuvio'?true:el('accCode').textContent;if(info)render(info)}
 el('signBtn').onclick=function(e){openTab(e,this,'nuvio')};
