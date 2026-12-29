@@ -61,7 +61,7 @@ Everything since 1.3.0-beta.3.
 - While Music plays on the TV, the phone shows the song and its queue: play or remove a song, or tap Add Songs and pick more while the TV plays on.
 - Run a Music party from your phone: while it is connected to the TV, open Party, press Start Party and let friends scan the code or send them the link. You choose who can add songs, approve requests and see who added what. The party plays on the TV, so the separate Party page on phones is gone.
 - The phone's remote has a seek bar: drag it to any point in the video or song on the TV.
-- Music: a song's menu has Play Next and Add to Queue while another song plays.
+- Music: a song's menu has Play Next and Add to Queue. With nothing playing, Add to Queue starts the queue with that song.
 - With your phone connected to the TV, adding a nuTube video or a song to the queue on the phone adds it to the TV's queue.
 - Move a video from your phone to the TV: swipe a full-screen video up, or press the TV button in the player. It slides up on the TV and goes on where you were. Movies, shows and nuTube.
 - Move a video from the TV to your phone: with your phone connected, the TV's player has a Watch on Phone button. The phone goes on where the TV was, and the TV closes the video.
