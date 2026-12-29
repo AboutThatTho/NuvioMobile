@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.home
 
 import android.util.Log
 import com.nuvio.tv.core.performance.unlessPerformanceMode
+import com.nuvio.tv.core.performance.unlessPostersHeldBack
 import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -133,7 +134,7 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
     }
 
     val focusedBackdropPrefsFlow = combine(
-        layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode(),
+        layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPostersHeldBack(),
         layoutPreferenceDataStore.focusedPosterBackdropExpandDelaySeconds,
         layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode(),
         layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted,

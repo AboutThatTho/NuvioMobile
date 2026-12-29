@@ -438,6 +438,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Prvo vrsto postavi na sredino zaslona, dokler je prikazan vrtiljak, le če se prilega cela: vrsta z več karticami, kot jih gre na zaslon, ostane levo. Ko se spustite nanjo, zdrsne nazaj v levo."</string>
     <string name="performance_mode">Način zmogljivosti</string>
     <string name="performance_mode_desc">Razbremeni Nuvio na počasnejših napravah: brez zameglitve, širjenja plakatov, napovednikov na domačem zaslonu in premikajočih se slik, manjša ozadja, posodobitve pa počakajo med brskanjem. Ob izklopu se vrnejo vaše nastavitve.</string>
+    <string name="layout_expand_poster_held_back">Izklopil ga je Način zmogljivosti. Vklopite ga tukaj, če ga želite vseeno uporabljati.</string>
     <string name="performance_mode_automatic">Samodejno</string>
     <string name="performance_mode_automatic_desc">Vklopljen na napravah z 2 GB pomnilnika ali manj ali ko se domači zaslon nenehno zatika.</string>
     <string name="performance_mode_automatic_on">Samodejno (vklopljeno)</string>

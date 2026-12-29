@@ -29,6 +29,7 @@ object PerformanceMode {
     private const val PREFS = "performance_mode"
     private const val KEY_SETTING = "setting"
     private const val KEY_STRUGGLED_VERSION = "struggled_version"
+    private const val KEY_EXPAND_POSTERS = "expand_posters"
 
     private var preferences: SharedPreferences? = null
     private val slowFrames = SlowFrameWatch()
@@ -47,12 +48,17 @@ object PerformanceMode {
     /** Performance Mode is on, chosen or automatically. */
     val active: StateFlow<Boolean> = _active.asStateFlow()
 
+    private val _expandPosters = MutableStateFlow(false)
+    /** The user turned expanding posters on themselves on this device, so they open whatever the mode says. */
+    val expandPosters: StateFlow<Boolean> = _expandPosters.asStateFlow()
+
     /** Called once as the app starts, before anything reads [active]. */
     fun init(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         preferences = prefs
         smallBox = isSmallBox(NuvioExoPlayerPerformanceHelper.getDevicePhysicalRamBytes(context))
         struggled = prefs.getInt(KEY_STRUGGLED_VERSION, 0) == BuildConfig.VERSION_CODE
+        _expandPosters.value = prefs.getBoolean(KEY_EXPAND_POSTERS, false)
         _setting.value = Setting.entries.firstOrNull { it.name == prefs.getString(KEY_SETTING, null) } ?: Setting.AUTOMATIC
         refresh()
     }
@@ -60,7 +66,14 @@ object PerformanceMode {
     fun set(setting: Setting) {
         preferences?.edit()?.putString(KEY_SETTING, setting.name)?.apply()
         _setting.value = setting
+        setExpandPosters(false) // The latest choice wins
         refresh()
+    }
+
+    /** The user's own press on Expand Focused Poster, on or off. */
+    fun setExpandPosters(on: Boolean) {
+        preferences?.edit()?.putBoolean(KEY_EXPAND_POSTERS, on)?.apply()
+        _expandPosters.value = on
     }
 
     /** One frame drawn on Home. When too many keep coming late, Automatic turns the mode on. */
@@ -92,6 +105,12 @@ object PerformanceMode {
 /** An effect's own switch, reading as off while Performance Mode is on. */
 fun Flow<Boolean>.unlessPerformanceMode(): Flow<Boolean> =
     combine(this, PerformanceMode.active) { enabled, performance -> enabled && !performance }
+
+/** Expand Focused Poster's switch as it acts: off while Performance Mode is on, unless the user turned it on here. */
+fun Flow<Boolean>.unlessPostersHeldBack(): Flow<Boolean> =
+    combine(this, PerformanceMode.active, PerformanceMode.expandPosters) { enabled, performance, chosen ->
+        enabled && (!performance || chosen)
+    }
 
 /** Tells a box that can't keep up from a passing stutter: a quarter of the frames late, four windows in a row. */
 internal class SlowFrameWatch {

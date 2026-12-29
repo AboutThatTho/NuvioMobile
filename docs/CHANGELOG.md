@@ -187,6 +187,7 @@ Everything since 1.3.0-beta.3.
 - German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
+- Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.
 
 ## 1.3.0-beta.3
 
