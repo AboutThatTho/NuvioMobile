@@ -12,7 +12,9 @@ internal class PlaybackReportStart {
     var atElapsedMs = 0L
 }
 
-internal fun PlayerRuntimeController.beginPlaybackReportLine() {
+/** Notes when this video was started, for the start-up times and its line in the report. */
+internal fun PlayerRuntimeController.markPlayerStart() {
+    playerInitializationStartedAtMs = System.currentTimeMillis()
     reportStart.kind = when {
         nuTubeVideoId() != null -> "nuTube"
         com.nuvio.tv.core.player.isStalkerPlaybackAddress(currentStreamUrl) -> "IPTV"
