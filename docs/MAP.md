@@ -620,7 +620,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sync
 
-- `AccountKey.kt`: SetupKey, AccountKey, NuvioAccountKey
+- `AccountKey.kt`: SetupKey, AccountKey, NuvioAccountKey, KeyPlaces
 - `DeviceSecret.kt`: DeviceSecret, AndroidDeviceSecret
 - `DiscoverSync.kt`: DiscoverSync, DiscoverList
 - `DriveSetupFile.kt`: DriveSetupFile
@@ -633,7 +633,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupServer.kt`: SetupRefused, url64(), fromUrl64(), SetupServer
 - `SetupStore.kt`: DriveSave, DriveCopy, SetupStore
 - `SetupVault.kt`: SetupJoin, SetupApproval, SetupVault
-- `SetupVaultDialogs.kt`: SyncDialog(), SetupJoinDialog(), SetupApproveDialog(), SetupDevicesDialog(), SetupMovedDialog()
+- `SetupVaultDialogs.kt`: SyncDialog(), SetupWait, rememberSetupWait(), SetupJoinDialog(), SetupApproveDialog(), SetupDevicesDialog(), SetupMovedDialog()
 - `VpnListGuard.kt`: VpnListGuard
 
 ## tv/livetv/thumbs
@@ -1626,6 +1626,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverSyncTest.kt`: DiscoverSyncTest
 - `DriveSetupFileTest.kt`: DriveSetupFileTest
+- `KeyPlacesTest.kt`: KeyPlacesTest
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `LauncherSettingsSyncTest.kt`: LauncherSettingsSyncTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
@@ -1863,6 +1864,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 - `SetupPageTest.kt`: SetupPageTest
 - `SetupPhoneAccountsTest.kt`: SetupPhoneAccountsTest
+- `SetupSyncPageTest.kt`: SetupSyncPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/stream
 
