@@ -79,6 +79,7 @@ import androidx.core.content.res.use
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
 import androidx.metrics.performance.JankStats
 import androidx.metrics.performance.PerformanceMetricsState
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -314,6 +315,9 @@ open class MainActivity : ComponentActivity() {
     lateinit var trackingProgressRefreshCoordinator: TrackingProgressRefreshCoordinator
 
     @Inject
+    lateinit var sourceNetworkRecovery: com.nuvio.tv.core.network.SourceNetworkRecovery
+
+    @Inject
     lateinit var startupSyncService: dagger.Lazy<StartupSyncService>
 
     @Inject
@@ -386,6 +390,8 @@ open class MainActivity : ComponentActivity() {
 
     /** True until the first onResume after onCreate completes. */
     private var isFirstResumeAfterCreate = false
+    private var lastPausedAtElapsedMs = 0L
+    private var networkRecoveryObserverStarted = false
     private var launchAnimation: LaunchAnimationState? = null
 
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -1746,13 +1752,33 @@ open class MainActivity : ComponentActivity() {
         } else {
             runForegroundResumeSync()
         }
+        val resumedAfterStandbyOrBackground = lastPausedAtElapsedMs > 0L &&
+            (android.os.SystemClock.elapsedRealtime() - lastPausedAtElapsedMs) >= RESUME_INVALIDATE_THRESHOLD_MS
+        lastPausedAtElapsedMs = 0L
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-            val refreshIntent = if (firstResume) {
+            profileManager.activeProfileReady.first { it }
+            val refreshIntent = if (firstResume || resumedAfterStandbyOrBackground) {
                 TrackingRefreshIntent.INVALIDATED
             } else {
                 TrackingRefreshIntent.AUTOMATIC
             }
             trackingProgressRefreshCoordinator.refreshConnected(refreshIntent)
+        }
+        observeTrackingNetworkRecovery()
+    }
+
+    private fun observeTrackingNetworkRecovery() {
+        if (networkRecoveryObserverStarted) return
+        networkRecoveryObserverStarted = true
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+            var lastGeneration = sourceNetworkRecovery.generation.value
+            sourceNetworkRecovery.generation.collect { generation ->
+                if (generation == lastGeneration) return@collect
+                lastGeneration = generation
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@collect
+                profileManager.activeProfileReady.first { it }
+                trackingProgressRefreshCoordinator.refreshConnected(TrackingRefreshIntent.INVALIDATED)
+            }
         }
     }
 
@@ -1791,6 +1817,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        lastPausedAtElapsedMs = android.os.SystemClock.elapsedRealtime()
         launcher.onPause()
         LiveTvRecordingService.onAppLeaving(applicationContext)
         super.onPause()
@@ -1880,5 +1907,9 @@ open class MainActivity : ComponentActivity() {
         launcher.onDestroy()
         super.onDestroy()
         PluginRuntimeHooks.onActivityDestroy()
+    }
+
+    private companion object {
+        const val RESUME_INVALIDATE_THRESHOLD_MS = 15_000L
     }
 }

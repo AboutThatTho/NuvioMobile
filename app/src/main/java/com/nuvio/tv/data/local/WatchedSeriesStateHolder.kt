@@ -65,12 +65,30 @@ class WatchedSeriesStateHolder internal constructor(
         private const val FEATURE = "watched_series_cache"
         private val KEY = stringSetPreferencesKey("fully_watched_ids")
         private val REVALIDATE_KEY = stringPreferencesKey("revalidate_after")
+        private val FINGERPRINTS_KEY = stringPreferencesKey("validated_watched_fingerprints")
         private val VALIDATION_RESET_KEY = intPreferencesKey("validation_reset_version")
         private const val VALIDATION_RESET_VERSION = 1
         private const val DEFAULT_TTL_MS = 7L * 24 * 60 * 60 * 1000 // 7 days
         /** The wait before the holder retries a load of the active profile that did not land; it doubles up to [LOAD_RETRY_MAX_DELAY_MS]. */
         internal const val LOAD_RETRY_INITIAL_DELAY_MS = 500L
         internal const val LOAD_RETRY_MAX_DELAY_MS = 30_000L
+
+        /**
+         * Deterministic, compact fingerprint of the watched `(season, episode)` pairs for a series.
+         * Persisted alongside validation deadlines so a permanent "not fully watched" deadline
+         * (`Long.MAX_VALUE`) is automatically invalidated whenever the user's watched episodes
+         * change (whether in-app or synced from Trakt/Simkl while the TV was off).
+         */
+        fun watchedEpisodesFingerprint(episodes: Set<Pair<Int, Int>>): String {
+            if (episodes.isEmpty()) return "0:0"
+            val sorted = episodes.sortedWith(compareBy<Pair<Int, Int>>({ it.first }, { it.second }))
+            var hash = -3750763034362895579L // FNV-1a 64-bit offset basis
+            for ((season, episode) in sorted) {
+                hash = (hash xor season.toLong()) * 1099511628211L
+                hash = (hash xor episode.toLong()) * 1099511628211L
+            }
+            return "${episodes.size}:${java.lang.Long.toUnsignedString(hash, 16)}"
+        }
     }
 
     /** A queued DataStore write. [onDropped] runs instead of [run] for an entry the queue drops unrun. */
@@ -82,18 +100,22 @@ class WatchedSeriesStateHolder internal constructor(
         val removedIds: Set<String> = emptySet(),
         val idsCleared: Boolean = false,
         val removedDeadlines: Set<String> = emptySet(),
-        val deadlinesCleared: Boolean = false
+        val deadlinesCleared: Boolean = false,
+        val removedFingerprints: Set<String> = emptySet(),
+        val fingerprintsCleared: Boolean = false
     )
 
     /**
-     * The in-memory badge ids and revalidation deadlines (contentId → epochMs when a re-check is
-     * needed), with the profile they belong to, replaced as one value. [profileId] is null when
-     * nothing is held; [loaded] is true once [profileId]'s persisted state has been merged in.
+     * The in-memory badge ids, revalidation deadlines (contentId → epochMs when a re-check is
+     * needed), and watched-episode fingerprints recorded when each series was validated, with the
+     * profile they belong to, replaced as one value. [profileId] is null when nothing is held;
+     * [loaded] is true once [profileId]'s persisted state has been merged in.
      */
     private data class Memory(
         val profileId: Int? = null,
         val ids: Set<String> = emptySet(),
         val deadlines: Map<String, Long> = emptyMap(),
+        val fingerprints: Map<String, String> = emptyMap(),
         val loaded: Boolean = false,
         val pending: PendingWrites = PendingWrites(),
         val optimistic: Map<String, SeriesToggle> = emptyMap()
@@ -249,8 +271,9 @@ class WatchedSeriesStateHolder internal constructor(
         // from the aired episodes, including when the old deadline is still on disk.
         val ids = if (toggle.watched) current.ids + affected else current.ids - affected
         write(
-            cleared, ids, current.deadlines - affected,
+            cleared, ids, current.deadlines - affected, current.fingerprints - affected,
             removedDeadlines = if (current.loaded) affected.intersect(current.deadlines.keys) else affected,
+            removedFingerprints = if (current.loaded) affected.intersect(current.fingerprints.keys) else affected,
             removedIds = if (toggle.watched) emptySet() else affected
         )
     }
@@ -259,6 +282,12 @@ class WatchedSeriesStateHolder internal constructor(
     private fun activeDeadlines(): Map<String, Long> {
         val current = memory.value
         return if (current.profileId == profileManager.activeProfileId.value) current.deadlines else emptyMap()
+    }
+
+    /** The active profile's memory snapshot if it belongs to the active profile, else null. */
+    private fun activeMemory(): Memory? {
+        val current = memory.value
+        return current.takeIf { it.profileId == profileManager.activeProfileId.value }
     }
 
     /**
@@ -325,10 +354,12 @@ class WatchedSeriesStateHolder internal constructor(
                 awaitQueuedWrites()
                 val persisted: Set<String>
                 val loadedRevalidateMap: Map<String, Long>
+                val loadedFingerprintsMap: Map<String, String>
                 if (factory.isProfileDeleted(profileId)) {
                     // Its store is gone, and opening it would create it again: the profile loads as empty.
                     persisted = emptySet()
                     loadedRevalidateMap = emptyMap()
+                    loadedFingerprintsMap = emptyMap()
                 } else {
                     val prefs = store(profileId).data.first()
                     persisted = prefs[KEY] ?: emptySet()
@@ -337,9 +368,11 @@ class WatchedSeriesStateHolder internal constructor(
                         // first write to reach the store applies it before its own change (see [enqueueWrite]),
                         // so a deadline written since the read is kept.
                         loadedRevalidateMap = emptyMap()
+                        loadedFingerprintsMap = emptyMap()
                         enqueueWrite(profileId) { }
                     } else {
                         loadedRevalidateMap = parseTimestamps(prefs[REVALIDATE_KEY])
+                        loadedFingerprintsMap = parseFingerprints(prefs[FINGERPRINTS_KEY])
                     }
                 }
                 synchronized(this) {
@@ -351,7 +384,7 @@ class WatchedSeriesStateHolder internal constructor(
                     val current = memory.value
                     memory.value = if (current.profileId != profileId) {
                         // Memory is empty or holds another profile's ids: start from this profile's disk state.
-                        Memory(profileId, persisted, loadedRevalidateMap, loaded = true)
+                        Memory(profileId, persisted, loadedRevalidateMap, loadedFingerprintsMap, loaded = true)
                     } else {
                         // Writes for this profile landed before its load: apply them on top of the persisted
                         // state instead of replacing it. Their stored deltas may already be in [persisted];
@@ -363,9 +396,18 @@ class WatchedSeriesStateHolder internal constructor(
                         } else {
                             loadedRevalidateMap - pending.removedDeadlines
                         }
+                        val baseFingerprints = if (pending.fingerprintsCleared) {
+                            emptyMap()
+                        } else {
+                            loadedFingerprintsMap - pending.removedFingerprints
+                        }
                         Memory(
-                            profileId, baseIds + pending.addedIds, baseDeadlines + current.deadlines,
-                            loaded = true, optimistic = current.optimistic
+                            profileId,
+                            baseIds + pending.addedIds,
+                            baseDeadlines + current.deadlines,
+                            baseFingerprints + current.fingerprints,
+                            loaded = true,
+                            optimistic = current.optimistic
                         )
                     }
                 }
@@ -436,7 +478,15 @@ class WatchedSeriesStateHolder internal constructor(
         val ids = current.ids + contentIds
         if (ids == current.ids) return
         val removedDeadlines = if (current.loaded) contentIds.intersect(current.deadlines.keys) else contentIds
-        write(current, ids, current.deadlines - contentIds, removedDeadlines = removedDeadlines)
+        val removedFingerprints = if (current.loaded) contentIds.intersect(current.fingerprints.keys) else contentIds
+        write(
+            current,
+            ids,
+            current.deadlines - contentIds,
+            current.fingerprints - contentIds,
+            removedDeadlines = removedDeadlines,
+            removedFingerprints = removedFingerprints
+        )
     }
 
     /**
@@ -491,13 +541,17 @@ class WatchedSeriesStateHolder internal constructor(
         current: Memory,
         ids: Set<String>,
         deadlines: Map<String, Long>,
+        fingerprints: Map<String, String> = current.fingerprints,
         removedDeadlines: Set<String> = current.deadlines.keys - deadlines.keys,
         deadlinesCleared: Boolean = false,
+        removedFingerprints: Set<String> = current.fingerprints.keys - fingerprints.keys,
+        fingerprintsCleared: Boolean = false,
         removedIds: Set<String> = current.ids - ids
     ) {
         val profileId = current.profileId ?: return
         val addedIds = ids - current.ids
         val setDeadlines = deadlines.filter { (id, deadline) -> current.deadlines[id] != deadline }
+        val setFingerprints = fingerprints.filter { (id, fp) -> current.fingerprints[id] != fp }
         val pending = if (current.loaded) {
             current.pending
         } else {
@@ -506,19 +560,27 @@ class WatchedSeriesStateHolder internal constructor(
                 addedIds = p.addedIds - removedIds + addedIds,
                 removedIds = p.removedIds - addedIds + removedIds,
                 removedDeadlines = p.removedDeadlines - setDeadlines.keys + removedDeadlines,
-                deadlinesCleared = p.deadlinesCleared || deadlinesCleared
+                deadlinesCleared = p.deadlinesCleared || deadlinesCleared,
+                removedFingerprints = p.removedFingerprints - setFingerprints.keys + removedFingerprints,
+                fingerprintsCleared = p.fingerprintsCleared || fingerprintsCleared
             )
         }
-        memory.value = current.copy(ids = ids, deadlines = deadlines, pending = pending)
+        memory.value = current.copy(ids = ids, deadlines = deadlines, fingerprints = fingerprints, pending = pending)
         val idsChanged = addedIds.isNotEmpty() || removedIds.isNotEmpty()
         val deadlinesChanged = setDeadlines.isNotEmpty() || removedDeadlines.isNotEmpty()
-        if (!idsChanged && !deadlinesChanged && !deadlinesCleared) return
+        val fingerprintsChanged = setFingerprints.isNotEmpty() || removedFingerprints.isNotEmpty()
+        if (!idsChanged && !deadlinesChanged && !deadlinesCleared && !fingerprintsChanged && !fingerprintsCleared) return
         enqueueWrite(profileId) { prefs ->
             if (idsChanged) prefs[KEY] = (prefs[KEY].orEmpty() - removedIds) + addedIds
             if (deadlinesCleared) {
                 prefs.remove(REVALIDATE_KEY)
             } else if (deadlinesChanged) {
                 prefs[REVALIDATE_KEY] = gson.toJson(parseTimestamps(prefs[REVALIDATE_KEY]) - removedDeadlines + setDeadlines)
+            }
+            if (fingerprintsCleared) {
+                prefs.remove(FINGERPRINTS_KEY)
+            } else if (fingerprintsChanged) {
+                prefs[FINGERPRINTS_KEY] = gson.toJson(parseFingerprints(prefs[FINGERPRINTS_KEY]) - removedFingerprints + setFingerprints)
             }
         }
     }
@@ -533,6 +595,7 @@ class WatchedSeriesStateHolder internal constructor(
                         // the store, before its own change, never after it.
                         if ((prefs[VALIDATION_RESET_KEY] ?: 0) < VALIDATION_RESET_VERSION) {
                             prefs.remove(REVALIDATE_KEY)
+                            prefs.remove(FINGERPRINTS_KEY)
                             prefs[VALIDATION_RESET_KEY] = VALIDATION_RESET_VERSION
                         }
                         transform(prefs)
@@ -571,32 +634,45 @@ class WatchedSeriesStateHolder internal constructor(
         ids: Set<String>,
         validatedIds: Set<String>,
         revalidateAt: Map<String, Long> = emptyMap(),
-        profileId: Int = profileManager.activeProfileId.value
+        profileId: Int = profileManager.activeProfileId.value,
+        watchedFingerprints: Map<String, String> = emptyMap()
     ) {
         val current = claimMemoryFor(profileId) ?: return
-        applyValidation(current, ids, validatedIds, revalidateAt)
+        applyValidation(current, ids, validatedIds, revalidateAt, watchedFingerprints)
     }
 
     private fun applyValidation(
         current: Memory,
         ids: Set<String>,
         validatedIds: Set<String>,
-        revalidateAt: Map<String, Long>
+        revalidateAt: Map<String, Long>,
+        watchedFingerprints: Map<String, String> = emptyMap()
     ) {
         val idsChanged = current.ids != ids
         val now = System.currentTimeMillis()
         val defaultDeadline = now + DEFAULT_TTL_MS
         val updated = current.deadlines.toMutableMap()
+        val updatedFingerprints = current.fingerprints.toMutableMap()
         validatedIds.forEach { id ->
             updated[id] = revalidateAt[id] ?: defaultDeadline
+            val fp = watchedFingerprints[id]
+            if (fp != null) {
+                updatedFingerprints[id] = fp
+            } else if (revalidateAt[id] == Long.MAX_VALUE) {
+                // A permanent negative deadline written without a watched-episode fingerprint must
+                // drop any stale fingerprint so the next badge pass with episode data re-checks it.
+                updatedFingerprints.remove(id)
+            }
         }
         // Prune entries for series no longer in badge set AND not freshly validated.
         // Skip pruning when only adding deadlines (validatedIds not in ids) to avoid
         // removing deadlines set by earlier calls in the same async inject loop.
         if (idsChanged) {
-            updated.keys.retainAll(ids + validatedIds)
+            val retained = ids + validatedIds
+            updated.keys.retainAll(retained)
+            updatedFingerprints.keys.retainAll(retained)
         }
-        write(current, ids, updated)
+        write(current, ids, updated, updatedFingerprints)
     }
 
     /**
@@ -612,13 +688,14 @@ class WatchedSeriesStateHolder internal constructor(
         profileId: Int = profileManager.activeProfileId.value,
         revalidateAt: Map<String, Long> = emptyMap(),
         forceValidation: Boolean = false,
+        watchedFingerprints: Map<String, String> = emptyMap(),
         transform: (Set<String>) -> Set<String>
     ): Set<String>? {
         val current = claimMemoryFor(profileId) ?: return null
         val ids = transform(current.ids)
         if (!isActive(profileId)) return null
         if (forceValidation || ids != current.ids) {
-            applyValidation(current, ids, validatedIds, revalidateAt)
+            applyValidation(current, ids, validatedIds, revalidateAt, watchedFingerprints)
         }
         if (!isActive(profileId)) return null
         return visibleIds(memory.value, profileId, includePending = true)
@@ -626,10 +703,31 @@ class WatchedSeriesStateHolder internal constructor(
 
     /**
      * Returns true if the given series does not yet need re-validation.
+     * When [watchedFingerprint] is supplied, a series whose watched episodes changed since it was
+     * validated — or that carries a legacy permanent negative deadline (`Long.MAX_VALUE`) with no
+     * fingerprint — is treated as stale so Home re-evaluates its badge.
      */
-    fun isSeriesValidationFresh(contentId: String): Boolean {
-        val deadline = activeDeadlines()[contentId] ?: return false
-        return System.currentTimeMillis() < deadline
+    fun isSeriesValidationFresh(contentId: String, watchedFingerprint: String? = null): Boolean {
+        val current = activeMemory() ?: return false
+        return !isSeriesStale(contentId, System.currentTimeMillis(), current, watchedFingerprint)
+    }
+
+    private fun isSeriesStale(
+        contentId: String,
+        now: Long,
+        current: Memory,
+        watchedFingerprint: String?
+    ): Boolean {
+        val deadline = current.deadlines[contentId] ?: return true
+        if (now >= deadline) return true
+        if (watchedFingerprint != null) {
+            val storedFingerprint = current.fingerprints[contentId]
+            if (storedFingerprint != null && storedFingerprint != watchedFingerprint) return true
+            if (storedFingerprint == null && contentId !in current.ids && deadline == Long.MAX_VALUE) {
+                return true
+            }
+        }
+        return false
     }
 
     /**
@@ -646,7 +744,14 @@ class WatchedSeriesStateHolder internal constructor(
     @Synchronized
     fun clearValidationState(profileId: Int = profileManager.activeProfileId.value) {
         val current = claimMemoryFor(profileId) ?: return
-        write(current, current.ids, emptyMap(), deadlinesCleared = true)
+        write(
+            current,
+            current.ids,
+            emptyMap(),
+            emptyMap(),
+            deadlinesCleared = true,
+            fingerprintsCleared = true
+        )
     }
 
     /**
@@ -664,21 +769,31 @@ class WatchedSeriesStateHolder internal constructor(
         if (contentIds.isEmpty()) return
         val current = claimMemoryFor(profileId) ?: return
         val updated = current.deadlines - contentIds
+        val updatedFingerprints = current.fingerprints - contentIds
         // Before the load, the persisted deadlines of [contentIds] are not in memory yet.
-        if (current.loaded && updated.size == current.deadlines.size) return
-        write(current, current.ids, updated, removedDeadlines = contentIds)
+        if (current.loaded && updated.size == current.deadlines.size && updatedFingerprints.size == current.fingerprints.size) return
+        write(
+            current,
+            current.ids,
+            updated,
+            updatedFingerprints,
+            removedDeadlines = contentIds,
+            removedFingerprints = contentIds
+        )
     }
 
     /**
      * Filters the given set to only those series that need re-validation
-     * (past their revalidation deadline or never validated).
+     * (past their revalidation deadline, never validated, or whose watched episodes changed).
      */
-    fun filterStaleIds(ids: Set<String>): Set<String> {
+    fun filterStaleIds(
+        ids: Set<String>,
+        watchedFingerprints: Map<String, String> = emptyMap()
+    ): Set<String> {
         val now = System.currentTimeMillis()
-        val deadlines = activeDeadlines()
+        val current = activeMemory() ?: return ids
         return ids.filter { id ->
-            val deadline = deadlines[id] ?: return@filter true
-            now >= deadline
+            isSeriesStale(id, now, current, watchedFingerprints[id])
         }.toSet()
     }
 
@@ -687,6 +802,14 @@ class WatchedSeriesStateHolder internal constructor(
         return runCatching {
             val type = object : TypeToken<Map<String, Long>>() {}.type
             gson.fromJson<Map<String, Long>>(json, type) ?: emptyMap()
+        }.getOrDefault(emptyMap())
+    }
+
+    private fun parseFingerprints(json: String?): Map<String, String> {
+        if (json.isNullOrBlank()) return emptyMap()
+        return runCatching {
+            val type = object : TypeToken<Map<String, String>>() {}.type
+            gson.fromJson<Map<String, String>>(json, type) ?: emptyMap()
         }.getOrDefault(emptyMap())
     }
 }

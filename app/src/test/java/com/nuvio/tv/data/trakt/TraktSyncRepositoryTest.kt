@@ -10,6 +10,7 @@ import io.mockk.mockk
 import java.io.IOException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.encodeToString
@@ -237,5 +238,48 @@ class TraktSyncRepositoryTest {
         assertNull(storage.payloads[1])
         assertFalse(repository.state.value.snapshot.isInitialized)
         assertTrue(repository.projection.value.watchedShowEpisodes.isEmpty())
+    }
+
+    @Test
+    fun `an invalidated refresh waiting behind a failed sync retries instead of being swallowed`() = runBlocking {
+        val firstStarted = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val releaseFirst = kotlinx.coroutines.CompletableDeferred<Unit>()
+        var attempts = 0
+        val gatedRemote = object : TraktSyncRemote {
+            override suspend fun fetchActivities(): TraktSyncActivities {
+                attempts += 1
+                if (attempts == 1) {
+                    firstStarted.complete(Unit)
+                    releaseFirst.await()
+                    throw IOException("wake-up offline")
+                }
+                return TraktSyncActivities(all = "2026-12-09T09:00:00.000Z")
+            }
+            override suspend fun fetchWatchedMovies() = listOf(shawshank)
+            override suspend fun fetchWatchedShows() = listOf(sugar)
+            override suspend fun fetchPlayback() = emptyList<TraktSyncPlayback>()
+            override suspend fun fetchDroppedShows() = emptyList<TraktSyncMedia>()
+            override suspend fun fetchRatings() = emptyList<TraktSyncRating>()
+        }
+        val profiles = mockk<ProfileManager> { every { activeProfileId } returns profileId }
+        val auth = mockk<TraktAuthService> {
+            coEvery { getCurrentAuthState() } returns TraktAuthState(accessToken = "token", refreshToken = "refresh")
+        }
+        val repository = TraktSyncRepository(TraktSyncEngine(gatedRemote), storage, auth, profiles)
+
+        val firstJob = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).let { scope ->
+            val job1 = scope.launch { repository.refresh(TrackingRefreshIntent.INVALIDATED) }
+            firstStarted.await()
+            val job2 = scope.launch { repository.refresh(TrackingRefreshIntent.INVALIDATED) }
+            delay(50L)
+            releaseFirst.complete(Unit)
+            job1.join()
+            job2.join()
+            job1
+        }
+        assertTrue(firstJob.isCompleted)
+        assertEquals(2, attempts)
+        assertTrue(repository.state.value.snapshot.isInitialized)
+        assertTrue(repository.projection.value.isMovieWatched("tt0111161", null))
     }
 }

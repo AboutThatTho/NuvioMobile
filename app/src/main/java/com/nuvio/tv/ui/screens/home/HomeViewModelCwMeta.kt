@@ -313,23 +313,65 @@ internal suspend fun HomeViewModel.resolveMetaForProgress(
 
 /**
  * Resolves badge episodes for a group of sibling IDs (same show).
- * Resolves only the primary ID, then cross-caches under all siblings.
+ * Resolves once from the first ID that yields metadata (IMDB IDs are sorted first),
+ * then cross-caches the aired episodes and next-season revalidation timestamp under all siblings.
+ * Returns the resolved aired-episode set, or null if resolution failed transiently.
  */
-internal suspend fun HomeViewModel.resolveBadgeGroup(group: List<String>) {
+internal suspend fun HomeViewModel.resolveBadgeGroup(group: List<String>): Set<Pair<Int, Int>>? {
+    if (group.isEmpty()) return null
+    val existing = synchronized(cwBadgeEpisodeCache) {
+        group.firstNotNullOfOrNull { id ->
+            cwBadgeEpisodeCache["series:$id"] ?: cwBadgeEpisodeCache["tv:$id"]
+        }
+    }
+    if (existing != null) {
+        val existingNextMs = group.firstNotNullOfOrNull { cwBadgeNextSeasonMs[it] }
+        synchronized(cwBadgeEpisodeCache) {
+            group.forEach { id ->
+                cwBadgeEpisodeCache.putIfAbsent("series:$id", existing)
+                if (existingNextMs != null) cwBadgeNextSeasonMs.putIfAbsent(id, existingNextMs)
+            }
+        }
+        return existing
+    }
+
     for (id in group) {
-        val alreadyCached = synchronized(cwBadgeEpisodeCache) {
-            cwBadgeEpisodeCache.containsKey("series:$id") ||
-                cwBadgeEpisodeCache.containsKey("tv:$id")
+        val resolved = resolveBadgeEpisodes(id, "series")
+        if (resolved != null) {
+            val nextMs = cwBadgeNextSeasonMs[id]
+            synchronized(cwBadgeEpisodeCache) {
+                group.forEach { siblingId ->
+                    cwBadgeEpisodeCache["series:$siblingId"] = resolved
+                    cwBadgeNegativeCacheTimestamps.remove(siblingId)
+                    if (nextMs != null) cwBadgeNextSeasonMs[siblingId] = nextMs
+                }
+            }
+            return resolved
         }
-        if (!alreadyCached) {
-            resolveBadgeEpisodes(id, "series")
-        }
+    }
+    val nowMs = SystemClock.elapsedRealtime()
+    synchronized(cwBadgeNegativeCacheTimestamps) {
+        group.forEach { id -> cwBadgeNegativeCacheTimestamps[id] = nowMs }
+    }
+    return null
+}
+
+internal fun HomeViewModel.isBadgeGroupInNegativeCooldown(
+    group: List<String>,
+    nowMs: Long = SystemClock.elapsedRealtime()
+): Boolean = synchronized(cwBadgeNegativeCacheTimestamps) {
+    group.isNotEmpty() && group.all { id ->
+        val failedAt = cwBadgeNegativeCacheTimestamps[id] ?: return@all false
+        val elapsed = nowMs - failedAt
+        elapsed in 0L until HomeViewModel.CW_BADGE_NEGATIVE_TTL_MS
     }
 }
 
 /**
  * Lightweight badge-only resolve: fetches meta and extracts only aired (season, episode) pairs.
  * Does NOT populate cwMetaCache — keeps memory minimal for badge evaluation of many series.
+ * Transient failures are NOT stored as permanent nulls in [cwBadgeEpisodeCache]; callers apply
+ * a short cooldown via [cwBadgeNegativeCacheTimestamps] so wake-up/network recoveries retry.
  */
 private suspend fun HomeViewModel.resolveBadgeEpisodes(
     contentId: String,
@@ -337,7 +379,7 @@ private suspend fun HomeViewModel.resolveBadgeEpisodes(
 ): Set<Pair<Int, Int>>? {
     val cacheKey = "$contentType:$contentId"
     synchronized(cwBadgeEpisodeCache) {
-        if (cwBadgeEpisodeCache.containsKey(cacheKey)) return cwBadgeEpisodeCache[cacheKey]
+        cwBadgeEpisodeCache[cacheKey]?.let { return it }
     }
     val existingSummary = synchronized(cwMetaCache) {
         cwMetaCache[cacheKey] ?: cwMetaCache["series:$contentId"] ?: cwMetaCache["tv:$contentId"]
@@ -354,40 +396,56 @@ private suspend fun HomeViewModel.resolveBadgeEpisodes(
     }
 
     if (contentId.startsWith("trakt:")) {
-        synchronized(cwBadgeEpisodeCache) { cwBadgeEpisodeCache[cacheKey] = null }
         return null
     }
     val idCandidates = buildList {
+        if (contentId.startsWith("tmdb:", ignoreCase = true)) {
+            val numeric = contentId.substringAfter(':').substringBefore(':').toIntOrNull()
+            if (numeric != null) {
+                val resolvedImdb = withTimeoutOrNull(2_500L) {
+                    runCatching { tmdbService.tmdbToImdb(numeric, "series") }.getOrNull()
+                }?.takeIf { it.isNotBlank() }
+                if (resolvedImdb != null) add(resolvedImdb)
+            }
+        }
         add(contentId)
-        if (contentId.startsWith("tmdb:")) add(contentId.substringAfter(':'))
+        if (contentId.startsWith("tmdb:", ignoreCase = true)) {
+            add(contentId.substringAfter(':'))
+        }
     }.distinct()
     val typeCandidates = listOf(contentType, "series", "tv").distinct()
-    val useAllAddons = externalMetaPrefetchEnabled
+    val lookupModes = if (externalMetaPrefetchEnabled) {
+        listOf(true)
+    } else {
+        listOf(false, true)
+    }
 
-    for (type in typeCandidates) {
-        for (candidateId in idCandidates) {
-            val result = withTimeoutOrNull(2_500L) {
-                if (useAllAddons) {
-                    metaRepository.getMetaFromAllAddons(type = type, id = candidateId)
-                        .first { it !is NetworkResult.Loading }
-                } else {
-                    metaRepository.getMetaFromPrimaryAddon(type = type, id = candidateId)
-                        .first { it !is NetworkResult.Loading }
+    for (useAllAddons in lookupModes) {
+        for (type in typeCandidates) {
+            for (candidateId in idCandidates) {
+                val result = withTimeoutOrNull(5_000L) {
+                    if (useAllAddons) {
+                        metaRepository.getMetaFromAllAddons(type = type, id = candidateId)
+                            .first { it !is NetworkResult.Loading }
+                    } else {
+                        metaRepository.getMetaFromPrimaryAddon(type = type, id = candidateId)
+                            .first { it !is NetworkResult.Loading }
+                    }
+                } ?: continue
+                val meta = (result as? NetworkResult.Success<*>)?.data as? Meta ?: continue
+                val summary = meta.toCwSummary()
+                val episodes = summary.watchableEpisodes()
+                    .mapNotNull { v -> v.season?.let { s -> v.episode?.let { e -> s to e } } }
+                    .toSet()
+                if (episodes.isEmpty()) continue
+                summary.earliestRevalidationMs()?.let { ms ->
+                    cwBadgeNextSeasonMs[contentId] = ms
                 }
-            } ?: continue
-            val meta = (result as? NetworkResult.Success<*>)?.data as? Meta ?: continue
-            val summary = meta.toCwSummary()
-            val episodes = summary.watchableEpisodes()
-                .mapNotNull { v -> v.season?.let { s -> v.episode?.let { e -> s to e } } }
-                .toSet()
-            summary.earliestRevalidationMs()?.let { ms ->
-                cwBadgeNextSeasonMs[contentId] = ms
+                synchronized(cwBadgeEpisodeCache) { cwBadgeEpisodeCache[cacheKey] = episodes }
+                return episodes
             }
-            synchronized(cwBadgeEpisodeCache) { cwBadgeEpisodeCache[cacheKey] = episodes }
-            return episodes
         }
     }
-    synchronized(cwBadgeEpisodeCache) { cwBadgeEpisodeCache[cacheKey] = null }
     return null
 }
 
@@ -520,14 +578,20 @@ internal fun extractImdbIdFromContentId(contentId: String): String? {
 
 internal fun HomeViewModel.publishBadgeUpdate(
     allWatchedEpisodes: Map<String, Set<Pair<Int, Int>>>,
-    pipelineProfileId: Int
+    pipelineProfileId: Int,
+    resolvedEpisodesOverride: Map<String, Set<Pair<Int, Int>>> = emptyMap(),
+    subsetIds: Set<String>? = null
 ) {
+    val candidateKeys = if (subsetIds != null) {
+        allWatchedEpisodes.keys.filter { it in subsetIds }
+    } else {
+        allWatchedEpisodes.keys
+    }
     val validatedNotFullyWatched = mutableSetOf<String>()
-    val updatedFullyWatched = allWatchedEpisodes.keys
+    val updatedFullyWatched = candidateKeys
         .filter { contentId ->
-            val cacheKey = "series:$contentId"
-            val airedEpisodes = synchronized(cwBadgeEpisodeCache) {
-                cwBadgeEpisodeCache[cacheKey] ?: cwBadgeEpisodeCache["tv:$contentId"]
+            val airedEpisodes = resolvedEpisodesOverride[contentId] ?: synchronized(cwBadgeEpisodeCache) {
+                cwBadgeEpisodeCache["series:$contentId"] ?: cwBadgeEpisodeCache["tv:$contentId"]
             } ?: return@filter false
             if (airedEpisodes.isEmpty()) return@filter false
             val watched = allWatchedEpisodes[contentId] ?: return@filter false
@@ -540,41 +604,40 @@ internal fun HomeViewModel.publishBadgeUpdate(
             allWatched || fullyWatchedByCount
         }
         .toSet()
-    // Expand IDs: for each fully-watched IMDB ID, also include the
-    // "tmdb:<id>" variant so catalogs that use TMDB IDs get the badge too.
-    // Additionally expand with anime-tracker siblings (mal:, kitsu:, anidb:, anilist:)
-    // so catalogs using those IDs also show the badge.
+    if (updatedFullyWatched.isEmpty() && validatedNotFullyWatched.isEmpty()) return
+
+    // Expand IDs: for each evaluated IMDB ID, also include the "tmdb:<id>" variant and
+    // non-ambiguous sibling IDs so catalogs using IMDB, TMDB, or anime IDs stay in sync.
     val siblingMap = cwLastShowIdSiblings
-    val expandedFullyWatched = buildSet {
-        addAll(updatedFullyWatched)
-        for (contentId in updatedFullyWatched) {
+    val watchedFingerprints = mutableMapOf<String, String>()
+    fun expandWithFingerprint(sourceIds: Set<String>): Set<String> = buildSet {
+        for (contentId in sourceIds) {
+            val fp = allWatchedEpisodes[contentId]?.let {
+                com.nuvio.tv.data.local.WatchedSeriesStateHolder.watchedEpisodesFingerprint(it)
+            }
+            add(contentId)
+            if (fp != null) watchedFingerprints[contentId] = fp
             if (contentId.startsWith("tt")) {
-                tmdbService.cachedTmdbId(contentId)?.let { tmdbId ->
-                    add("tmdb:$tmdbId")
+                tmdbService.cachedTmdbId(contentId)?.takeIf { it > 0 }?.let { tmdbId ->
+                    val tmdbKey = "tmdb:$tmdbId"
+                    add(tmdbKey)
+                    if (fp != null) watchedFingerprints.putIfAbsent(tmdbKey, fp)
                 }
             }
-            siblingMap[contentId]?.forEach { siblingId ->
-                if (siblingId != contentId && !siblingId.startsWith("__")) {
-                    add(siblingId)
+            val siblings = siblingMap[contentId]
+            if (siblings != null && "__ambiguous__" !in siblings) {
+                siblings.forEach { siblingId ->
+                    if (siblingId != contentId && !siblingId.startsWith("__")) {
+                        add(siblingId)
+                        if (fp != null) watchedFingerprints.putIfAbsent(siblingId, fp)
+                    }
                 }
             }
         }
     }
-    val expandedNotFullyWatched = buildSet {
-        addAll(validatedNotFullyWatched)
-        for (contentId in validatedNotFullyWatched) {
-            if (contentId.startsWith("tt")) {
-                tmdbService.cachedTmdbId(contentId)?.let { tmdbId ->
-                    add("tmdb:$tmdbId")
-                }
-            }
-            siblingMap[contentId]?.forEach { siblingId ->
-                if (siblingId != contentId && !siblingId.startsWith("__")) {
-                    add(siblingId)
-                }
-            }
-        }
-    }
+
+    val expandedFullyWatched = expandWithFingerprint(updatedFullyWatched)
+    val expandedNotFullyWatched = expandWithFingerprint(validatedNotFullyWatched) - expandedFullyWatched
     val allValidatedIds = expandedFullyWatched + expandedNotFullyWatched
     val revalidateAt = buildMap {
         for (contentId in expandedFullyWatched) {
@@ -589,7 +652,8 @@ internal fun HomeViewModel.publishBadgeUpdate(
         validatedIds = allValidatedIds,
         profileId = pipelineProfileId,
         revalidateAt = revalidateAt,
-        forceValidation = true
+        forceValidation = true,
+        watchedFingerprints = watchedFingerprints
     ) { ids ->
         (ids - expandedNotFullyWatched) + expandedFullyWatched
     }

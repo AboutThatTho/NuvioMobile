@@ -115,7 +115,8 @@ class HomeViewModel @Inject constructor(
         mdbListRepository
     ),
     // Discover's rows.
-    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
+    internal val sourceNetworkRecovery: com.nuvio.tv.core.network.SourceNetworkRecovery? = null
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -132,6 +133,8 @@ class HomeViewModel @Inject constructor(
         private const val MAX_ENRICHMENT_CACHE_SIZE = 64
         private const val MAX_PREFETCH_CACHE_SIZE = 64
         private const val MAX_CW_CACHE_SIZE = 64
+        private const val MAX_BADGE_CACHE_SIZE = 256
+        internal const val CW_BADGE_NEGATIVE_TTL_MS = 2L * 60_000L
     }
 
     internal val _uiState = MutableStateFlow(HomeUiState())
@@ -327,12 +330,17 @@ class HomeViewModel @Inject constructor(
     internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = boundedCache(MAX_CW_CACHE_SIZE)
     internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = boundedCache(MAX_CW_CACHE_SIZE)
     /** Ultra-light cache for badge evaluation: contentId → set of aired (season, episode) pairs. */
-    internal val cwBadgeEpisodeCache: MutableMap<String, Set<Pair<Int, Int>>?> = boundedCache(MAX_CW_CACHE_SIZE)
+    internal val cwBadgeEpisodeCache: MutableMap<String, Set<Pair<Int, Int>>?> = boundedCache(MAX_BADGE_CACHE_SIZE)
+    /** Short-lived cooldown timestamps for transient badge meta fetch failures (not permanent nulls). */
+    internal val cwBadgeNegativeCacheTimestamps: MutableMap<String, Long> = boundedCache(MAX_BADGE_CACHE_SIZE)
     /** Per-series earliest upcoming season release date (epochMs) for smart TTL scheduling. */
-    internal val cwBadgeNextSeasonMs: MutableMap<String, Long> = boundedCache(MAX_CW_CACHE_SIZE)
-    /** Snapshot of watchedShowEpisodes keys from the last badge evaluation cycle. */
+    internal val cwBadgeNextSeasonMs: MutableMap<String, Long> = boundedCache(MAX_BADGE_CACHE_SIZE)
+    /**
+     * Watched-episode fingerprints from the last badge evaluation cycle that ran to completion
+     * without transient fetch failures. Updated ONLY after resolution and publication finish.
+     */
     @Volatile
-    internal var cwLastBadgeEpisodeKeys: Set<String> = emptySet()
+    internal var cwLastCompletedBadgeSignature: Map<String, String> = emptyMap()
     /** Cached show ID siblings from the last badge evaluation cycle (for anime ID expansion). */
     @Volatile
     internal var cwLastShowIdSiblings: Map<String, Set<String>> = emptyMap()
@@ -528,6 +536,7 @@ class HomeViewModel @Inject constructor(
                     libraryPremiereEnrichmentLoaded = false
                     cwMetaNegativeCacheTimestamps.clear()
                     cwBadgeEpisodeCache.clear()
+                    cwBadgeNegativeCacheTimestamps.clear()
                     cwBadgeNextSeasonMs.clear()
                     cwTmdbIdCache.clear()
                     cwNextUpResolutionCache.clear()
@@ -540,7 +549,7 @@ class HomeViewModel @Inject constructor(
                     cwEnrichedNextUpOverlay.clear()
                     cwDiskSeededNextUpOverlayIds.clear()
                     cwEnrichedInProgressOverlay.clear()
-                    cwLastBadgeEpisodeKeys = emptySet()
+                    cwLastCompletedBadgeSignature = emptyMap()
                     cwLastShowIdSiblings = emptyMap()
                     cwPendingRewatchCloseContentIds.clear()
                     cwOptimisticRewatchRuns.value = emptyMap()
@@ -622,6 +631,26 @@ class HomeViewModel @Inject constructor(
                 }
             }
         }
+
+        // Retry series badge lookups that failed transiently while waking up offline.
+        sourceNetworkRecovery?.let { recovery ->
+            viewModelScope.launch {
+                var lastGeneration = recovery.generation.value
+                recovery.generation.collect { generation ->
+                    if (generation == lastGeneration) return@collect
+                    lastGeneration = generation
+                    val hadFailedBadges = synchronized(cwBadgeNegativeCacheTimestamps) {
+                        val nonEmpty = cwBadgeNegativeCacheTimestamps.isNotEmpty()
+                        cwBadgeNegativeCacheTimestamps.clear()
+                        nonEmpty
+                    }
+                    if (hadFailedBadges) {
+                        cwLastCompletedBadgeSignature = emptyMap()
+                        cwPipelineRefreshTrigger.value++
+                    }
+                }
+            }
+        }
     }
 
     private fun clearAllCwInMemoryCaches() {
@@ -630,6 +659,7 @@ class HomeViewModel @Inject constructor(
         libraryPremiereEnrichmentLoaded = false
         cwMetaNegativeCacheTimestamps.clear()
         cwBadgeEpisodeCache.clear()
+        cwBadgeNegativeCacheTimestamps.clear()
         cwBadgeNextSeasonMs.clear()
         cwTmdbIdCache.clear()
         cwNextUpResolutionCache.clear()
@@ -642,7 +672,7 @@ class HomeViewModel @Inject constructor(
         cwEnrichedNextUpOverlay.clear()
         cwDiskSeededNextUpOverlayIds.clear()
         cwEnrichedInProgressOverlay.clear()
-        cwLastBadgeEpisodeKeys = emptySet()
+        cwLastCompletedBadgeSignature = emptyMap()
         cwLastShowIdSiblings = emptyMap()
         watchedSeriesStateHolder.clearValidationState()
         _uiState.update { it.copy(continueWatchingItems = emptyList(), youtubeContinueWatchingItems = emptyList(), upcomingItems = emptyList()) }

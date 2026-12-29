@@ -84,6 +84,9 @@ class TraktSyncRepository @Inject constructor(
                         nowEpochMs = System.currentTimeMillis(),
                         failedAtEpochMs = current.failedAtEpochMs
                     )
+            },
+            allowRetryAfterPriorCompletion = {
+                intent != TrackingRefreshIntent.AUTOMATIC && _state.value.failedAtEpochMs != null
             }
         ) {
             refreshSnapshot(profileId, generation)
