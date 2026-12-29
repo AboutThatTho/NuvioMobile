@@ -1232,6 +1232,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeLibrary.kt`: LIBRARY_LISTS, NuTubeLibraryLine(), refreshLibrary(), libraryRefreshed()
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeLiveWindow.kt`: NuTubeLiveWindow, NuTubeLivePicture()
+- `NuTubeLookupLine.kt`: LookupTurn, LookupLine, firstUnlessStopped()
 - `NuTubeOldNames.kt`: NuTubeOldNames
 - `NuTubePhoneFeed.kt`: PhoneEntry, PhoneFeed, phoneFeed()
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
@@ -1858,6 +1859,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeLiveChatTest.kt`: NuTubeLiveChatTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
+- `NuTubeLookupLineTest.kt`: NuTubeLookupLineTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
