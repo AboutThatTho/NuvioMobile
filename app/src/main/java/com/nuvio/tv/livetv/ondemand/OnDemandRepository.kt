@@ -439,17 +439,18 @@ class OnDemandRepository @Inject constructor(
     /**
      * An M3U playlist's movies or series. With a login the provider accepts, they come from the
      * provider like an Xtream login's (fuller details); otherwise, or when that doesn't work,
-     * from the playlist's own movie and episode entries.
+     * from the playlist's own movie and episode entries. Titles that came from the provider stay
+     * when it fails: the playlist's entries would take their place until the next import.
      */
     private suspend fun importM3uSource(pl: PlaylistSource, kind: VodKind) {
         if (pl.m3uLogin != null) {
             val fromProvider = runCatching { importKindInner(pl.withVodLogin(), kind) }
             val got = runCatching { db.count(pl.id, kind) }.getOrDefault(0)
             if (fromProvider.isSuccess && got > 0) {
-                if (kind == VodKind.SERIES) runCatching { db.clearM3uEpisodes(pl.id) }
+                if (kind == VodKind.SERIES && fromProvider.getOrThrow()) runCatching { db.clearM3uEpisodes(pl.id) }
                 return
             }
-            if (!pl.vodInPlaylist) fromProvider.getOrThrow()
+            if (!pl.vodInPlaylist || db.hasProviderTitles(pl.id, kind)) fromProvider.getOrThrow()
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
                 "On Demand \"${pl.name}\": the provider gave no ${if (kind == VodKind.MOVIE) "movies" else "series"}" +
                     (fromProvider.exceptionOrNull()?.let { " (${it.message ?: it.javaClass.simpleName})" } ?: "") +
@@ -536,7 +537,7 @@ class OnDemandRepository @Inject constructor(
             if (++n % 500 == 0) _status.value = OnDemandStatus(true, text(if (kind == VodKind.MOVIE) R.string.iptv_status_importing_movies_count else R.string.iptv_status_importing_series_count, pl.name, n), silent = quietImport)
         }
         if (kind == VodKind.MOVIE) {
-            // Categories first (the database writes them before the titles), then the titles.
+            // Categories first (the database takes them with the titles), then the titles.
             val categories = LinkedHashSet<String>()
             m3uVodEntries(file).forEach { if (episodeName(it) == null) categories += it.group }
             val saved = db.replace(pl.id, kind, categories.map { it to it }, m3uVodEntries(file).filter { episodeName(it) == null }.map { e ->
@@ -626,7 +627,11 @@ class OnDemandRepository @Inject constructor(
         }
     }
 
-    private fun importKindInner(pl: PlaylistSource, kind: VodKind) {
+    /**
+     * Movies or series from an Xtream login. True when everything was read; false when part of it came
+     * (added, nothing removed, [lastProblem] says why). Throws, with nothing changed, when no title came.
+     */
+    private fun importKindInner(pl: PlaylistSource, kind: VodKind): Boolean {
         val api = pl.xtreamApiUrl()
         val catAction = if (kind == VodKind.MOVIE) "get_vod_categories" else "get_series_categories"
         val listAction = if (kind == VodKind.MOVIE) "get_vod_streams" else "get_series"
@@ -649,20 +654,21 @@ class OnDemandRepository @Inject constructor(
         var stoppedEarly: Throwable? = null
         val saved = db.replace(
             pl.id, kind, categories,
-            streamItems(pl, kind, "$api&action=$listAction", onStop = { stoppedEarly = it }, onItem = ::progress)
+            streamItems(pl, kind, "$api&action=$listAction", onStop = { stoppedEarly = it }, onItem = ::progress),
+            complete = { stoppedEarly == null }
         )
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
             "On Demand \"${pl.name}\": ${"%,d".format(saved)} $what, ${categories.size} categories; " +
                 "${"%,d".format(db.lastChanges.first)} new or changed, ${"%,d".format(db.lastChanges.second)} removed"
         )
-        val firstProblem = stoppedEarly ?: return
+        val firstProblem = stoppedEarly ?: return true
 
         // 2. Some panels cut off huge lists part-way (an "EOFException" partway through).
         //    Ask again one category at a time: many small lists instead of one huge one.
         if (categories.isEmpty()) {
-            reportStop(pl, kind, saved, firstProblem)
             if (saved == 0) throw firstProblem
-            return
+            reportStop(pl, kind, saved, firstProblem)
+            return false
         }
         Log.w(TAG, "${pl.name}: $what list stopped after $saved; importing by category", firstProblem)
         n = 0
@@ -683,10 +689,11 @@ class OnDemandRepository @Inject constructor(
                 if (problem?.message?.contains("429") == true) break
             }
         }
-        val total = db.replace(pl.id, kind, categories, byCategory)
+        // Fewer titles than the cut-off list gave (or none): this provider can't list by category, so nothing is removed.
+        var readAll = false
+        val total = db.replace(pl.id, kind, categories, byCategory, complete = { readAll = failedCategories == 0 && n > 0 && n >= saved; readAll })
+        if (total == 0 && saved == 0) throw firstProblem
         if (total < saved) {
-            // Category by category did worse: go back to what the full list gave.
-            db.replace(pl.id, kind, categories, streamItems(pl, kind, "$api&action=$listAction", onStop = {}, onItem = {}))
             reportStop(pl, kind, saved, firstProblem)
         } else if (failedCategories > 0) {
             lastProblem = text(
@@ -694,6 +701,7 @@ class OnDemandRepository @Inject constructor(
                 pl.name, total, failedCategories
             )
         }
+        return readAll
     }
 
     private fun reportStop(pl: PlaylistSource, kind: VodKind, saved: Int, e: Throwable) {
@@ -736,7 +744,8 @@ class OnDemandRepository @Inject constructor(
                 // Panels don't always send perfectly valid JSON; be forgiving.
                 reader.isLenient = true
                 try {
-                    if (reader.peek() != JsonToken.BEGIN_ARRAY) { reader.skipValue(); return@sequence }
+                    // Not a list: an expired login's answer, for one.
+                    if (reader.peek() != JsonToken.BEGIN_ARRAY) { onStop(IllegalStateException(text(R.string.iptv_repository_status_generic_error))); return@sequence }
                     reader.beginArray()
                 } catch (e: Exception) {
                     onStop(e); return@sequence

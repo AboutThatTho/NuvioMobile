@@ -11,6 +11,11 @@ fun OnDemandDatabase.count(playlistId: String, kind: VodKind): Int =
     readableDatabase.rawQuery("SELECT COUNT(*) FROM items WHERE pl = ? AND kind = ?", arrayOf(playlistId, kind.key)).use {
         if (it.moveToFirst()) it.getInt(0) else 0
     }
+/** Some of a playlist's saved titles came from its provider, not from the playlist's own entries. */
+fun OnDemandDatabase.hasProviderTitles(playlistId: String, kind: VodKind): Boolean =
+    readableDatabase.rawQuery(
+        "SELECT 1 FROM items WHERE pl = ? AND kind = ? AND id NOT LIKE '${OnDemandRepository.M3U_ID}%' LIMIT 1", arrayOf(playlistId, kind.key)
+    ).use { it.moveToFirst() }
 fun OnDemandDatabase.hasAny(): Boolean =
     readableDatabase.rawQuery("SELECT 1 FROM items LIMIT 1", null).use { it.moveToFirst() }
 fun OnDemandDatabase.count(kind: VodKind): Int =

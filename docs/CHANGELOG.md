@@ -195,6 +195,7 @@ Everything since 1.3.0-beta.3.
 - On Demand: shows whose provider sends the episodes in another form are offered too. They had no episodes before.
 - On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view, also held sideways.
 - Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
+- On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
 
 ## 1.3.0-beta.3
 
