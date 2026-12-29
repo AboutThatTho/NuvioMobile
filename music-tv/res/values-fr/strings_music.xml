@@ -298,8 +298,10 @@
     <string name="music_party_lock">"Verrouiller"</string>
     <string name="music_party_no_network">"Aucune adresse réseau"</string>
     <string name="music_party_step_scan_help">"Pointez la caméra d’un téléphone vers le téléviseur."</string>
+    <string name="music_party_step_scan_help_touch">"Pointez la caméra d’un autre téléphone vers celui-ci."</string>
     <string name="music_party_locked_status">"Ajouts verrouillés"</string>
     <string name="music_party_start_help">"Les invités scannent un QR code, cherchent le catalogue musical sur leur téléphone et ajoutent des chansons à la file de ce téléviseur. Aucune app ni compte nécessaire."</string>
+    <string name="music_party_start_help_touch">"Les invités scannent le code sur ce téléphone, cherchent dans le catalogue musical sur le leur et ajoutent des chansons à la file. Aucune app ni compte nécessaire."</string>
     <string name="music_party_approve_decline">"Approuver ou refuser"</string>
     <string name="music_party_scan_join">"Scanner pour rejoindre"</string>
     <string name="music_party_skip">"Passer"</string>

@@ -1682,6 +1682,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
+- `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneHomeRowsTest.kt`: PhoneHomeRowsTest
 - `PhoneLiveTurnTest.kt`: PhoneLiveTurnTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest

@@ -298,8 +298,10 @@
     <string name="music_party_lock">"Заблокировать"</string>
     <string name="music_party_no_network">"Нет сетевого адреса"</string>
     <string name="music_party_step_scan_help">"Наведите камеру телефона на телевизор."</string>
+    <string name="music_party_step_scan_help_touch">"Наведите камеру другого телефона на этот."</string>
     <string name="music_party_locked_status">"Добавления заблокированы"</string>
     <string name="music_party_start_help">"Гости сканируют один QR-код, ищут музыкальный каталог на телефоне и добавляют песни в очередь этого телевизора. Приложение и аккаунт не нужны."</string>
+    <string name="music_party_start_help_touch">"Гости сканируют код на этом телефоне, ищут музыку в каталоге на своём и добавляют песни в очередь. Приложение и аккаунт не нужны."</string>
     <string name="music_party_approve_decline">"Одобрить или отклонить"</string>
     <string name="music_party_scan_join">"Сканируйте, чтобы присоединиться"</string>
     <string name="music_party_skip">"Пропустить"</string>

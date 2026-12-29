@@ -314,8 +314,10 @@
     <string name="music_party_lock">"Lock"</string>
     <string name="music_party_no_network">"No network address"</string>
     <string name="music_party_step_scan_help">"Point a phone camera at the TV."</string>
+    <string name="music_party_step_scan_help_touch">"Point another phone's camera at this one."</string>
     <string name="music_party_locked_status">"Additions locked"</string>
     <string name="music_party_start_help">"Guests scan one QR code, search the music catalog on their phone, and add songs to this TV's queue. No app or account needed."</string>
+    <string name="music_party_start_help_touch">"Guests scan the code on this phone, search the music catalog on theirs, and add songs to the queue. No app or account needed."</string>
     <string name="music_party_approve_decline">"Approve or decline"</string>
     <string name="music_party_scan_join">"Scan to Join"</string>
     <string name="music_party_skip">"Skip"</string>
