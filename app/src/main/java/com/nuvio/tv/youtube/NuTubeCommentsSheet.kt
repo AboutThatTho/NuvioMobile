@@ -62,6 +62,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
@@ -125,7 +126,7 @@ internal fun ColumnScope.NuTubeCommentsBody(
             snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= lines.size - NEAR_END }
                 .collect { near -> if (near && more) viewModel.loadMoreComments() }
         }
-        LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)) {
+        LazyColumn(Modifier.fillMaxSize().listTopFade(list), list, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)) {
             onTop?.let { item("top") { it() } }
             items(lines, key = { it.key }, contentType = { it::class }) { line ->
                 when (line) {

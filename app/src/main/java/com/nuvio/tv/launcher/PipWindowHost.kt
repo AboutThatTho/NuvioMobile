@@ -209,7 +209,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Bo
     val inUpright by remember { derivedStateOf { growth.value > 0f } }
     val shape = if (inUpright) RoundedCornerShape(NuvioTheme.radii.lg * (1f - growth.value)) else RoundedCornerShape(NuvioTheme.radii.lg)
     val share = com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction)
-    val margin = NuvioTheme.spacing.xl
+    val margin = if (com.nuvio.tv.mobile.rememberSidewaysPhone()) NuvioTheme.spacing.md else NuvioTheme.spacing.xl
     val barRoom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp
     val statusBar = WindowInsets.statusBars
     val below = remember { intArrayOf(0) } // From its place down to the lowest one
