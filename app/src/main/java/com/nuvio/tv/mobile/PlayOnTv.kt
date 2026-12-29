@@ -16,7 +16,7 @@ import com.nuvio.tv.music.toStored
 import com.nuvio.tv.youtube.NuTubeHandoff
 import com.nuvio.tv.youtube.YouTubeProgress
 
-/** While the phone is connected to a TV ([PhoneTvLink]), what would start playing here plays there instead. */
+/** While the phone is connected to a TV ([PhoneTvLink]), what would start playing here plays there instead. A video or channel opens the remote here ([PhoneTvPages]). */
 internal object PlayOnTv {
     private var channelWentAt = 0L
     /** The channel just picked went to the TV, so there is nothing to show full screen here. */
@@ -26,6 +26,7 @@ internal object PlayOnTv {
     fun takesChannel(key: String, name: String, picked: Boolean): Boolean {
         val went = picked && PhoneTvLink.play(PlayOnTvRequest(PlayOnTvRequest.Kind.CHANNEL, key, name))
         channelWentAt = if (went) SystemClock.elapsedRealtime() else 0L
+        if (went) PhoneTvPages.open()
         return went
     }
 
@@ -90,7 +91,10 @@ internal fun playsOnTv(nav: NavHostController, entry: NavBackStackEntry): Boolea
         else PhoneTvLink.play(asked)
         takes.also { entry.savedStateHandle[WENT] = it }
     }
-    if (went) LaunchedEffect(entry.id) { nav.popBackStack(entry.destination.id, inclusive = true) }
+    if (went) LaunchedEffect(entry.id) {
+        nav.popBackStack(entry.destination.id, inclusive = true)
+        PhoneTvPages.open()
+    }
     return went
 }
 
