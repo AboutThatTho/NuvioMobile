@@ -191,6 +191,8 @@ Everything since 1.3.0-beta.3.
 - Leaving a movie or show: the updates that waited while it was open start one at a time, so the page behind it doesn't freeze.
 - Player: live streams from add-ons no longer freeze soon after they start.
 - Player: a source that was only slow or busy is tried again after five minutes instead of two hours.
+- Auto Stream Selection on Manual always shows the source list, also for something you played before.
+- Player: when Nuvio picks a source, it prefers one whose sound your TV, soundbar or box can play.
 
 ## 1.3.0-beta.3
 

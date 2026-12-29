@@ -83,6 +83,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var onDemandAdultGuard: dagger.Lazy<com.nuvio.tv.livetv.ondemand.OnDemandAdultGuard>
     @Inject lateinit var plexArtworkSigner: dagger.Lazy<PlexArtworkSigner>
     @Inject lateinit var siloArtworkRefresher: dagger.Lazy<SiloArtworkRefresher>
+    @Inject lateinit var playerSettings: dagger.Lazy<com.nuvio.tv.data.local.PlayerSettingsDataStore>
     @Inject lateinit var sharingAuth: dagger.Lazy<com.nuvio.tv.core.auth.AuthManager>
     @Inject lateinit var libraryStatusAutomation: dagger.Lazy<LibraryStatusAutomation>
     @Inject lateinit var homeCatalogPrefetcher: dagger.Lazy<HomeCatalogPrefetcher>
@@ -161,6 +162,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)
         com.nuvio.tv.livetv.sports.SportsLeagueLogos.install(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
+        com.nuvio.tv.core.player.SoundSupport.init(this)
         // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
@@ -175,6 +177,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             com.nuvio.tv.core.webhook.PlaybackHooks.load(this@NuvioApplication)
             sharingAuth.get().authState.collect { com.nuvio.tv.settings.sharing.SharingPolicy.ensureAccount() }
         }
+        appStartupScope.launch { playerSettings.get().playerSettings.collect { com.nuvio.tv.core.player.SoundSupport.follow(it) } }
         registerActivityLifecycleCallbacks(com.nuvio.tv.core.usenet.UsenetAppLifecycle())
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {

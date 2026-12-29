@@ -246,6 +246,8 @@ internal fun PlaybackStreamSelectionSection(
         onToggle = { onUpdate { setPreloadNextEpisodeSources(!settings.preloadNextEpisodeSources) } }
     )
 
+    // Manual always shows the source list.
+    if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) return
     SettingsToggleRow(
         title = stringResource(R.string.autoplay_reuse_last_link),
         subtitle = stringResource(R.string.autoplay_reuse_last_link_sub),
