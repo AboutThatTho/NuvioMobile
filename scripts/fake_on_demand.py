@@ -12,7 +12,7 @@ It is also a small add-on (install http://10.0.2.2:8899/manifest.json) that know
 can be put in the Library and opened like any show:
     Morning Teacup Daily     http://127.0.0.1:8899/add-episode gives it one more episode while the app runs
     Evening Teacup Daily     the provider sends "episodes" as a list instead of by season number
-    Weekend Teacup Daily     the provider numbers its seasons by year, so its episodes aren't matched
+    Weekend Teacup Daily     the provider numbers its one season by year: found by the episode number alone
 /hide-newest makes the provider (not the add-on) lag one episode behind, as a real one does; /show-newest undoes it.
 """
 import argparse
