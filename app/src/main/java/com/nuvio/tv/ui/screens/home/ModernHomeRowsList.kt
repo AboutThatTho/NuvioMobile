@@ -367,7 +367,6 @@ internal fun ModernHomeRowsList(
                 .recompositionHighlighter()
                 .padding(bottom = catalogBottomPadding)
                 .focusRequester(contentFocusRequester)
-                .downFromHomeTopBar()
                 .focusProperties {
                     onEnter = {
                         focusRestorerRequester().takeIf { it != FocusRequester.Default }?.tryRequestFocus()

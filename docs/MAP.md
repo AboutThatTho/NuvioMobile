@@ -1756,6 +1756,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
+- `StandbyReleaseTest.kt`: StandbyReleaseTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
 
