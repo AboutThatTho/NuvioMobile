@@ -60,6 +60,7 @@ import com.nuvio.tv.ui.components.SourceChipStatus
 import com.nuvio.tv.ui.components.SourceStatusFilterChip
 import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.ondemand.shownSourceName
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import androidx.compose.ui.res.stringResource
@@ -209,7 +210,7 @@ internal fun StreamItem(
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
 
                     Text(
-                        text = stream.addonName,
+                        text = shownSourceName(stream.addonName),
                         style = MaterialTheme.typography.labelSmall.copy(
                             textDirection = stream.addonName.contentTextDirection()
                         ),
@@ -452,7 +453,7 @@ internal fun AddonFilterChips(
             val isSelectable = addon in addons && chipStatus == SourceChipStatus.SUCCESS
             val requesterIdx = if (hasRefresh) i + 2 else i + 1
             SourceStatusFilterChip(
-                name = addon,
+                name = shownSourceName(addon),
                 isSelected = selectedAddon == addon,
                 status = chipStatus,
                 isSelectable = isSelectable,

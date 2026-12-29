@@ -3,6 +3,8 @@ package com.nuvio.tv.ui.screens.discover
 import com.nuvio.tv.core.discover.DiscoverReadyMixes
 import com.nuvio.tv.core.discover.DiscoverReadyTab
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
@@ -28,6 +30,15 @@ class DiscoverReadyTilesTest {
     fun `a tile still loading stays as it is`() {
         val waiting = DiscoverReadyTileState(mixes[1])
         assertEquals(listOf("riverdale", null), discoverDistinctArt(listOf(tile(0, "riverdale"), waiting)).map { it.art })
+    }
+
+    @Test
+    fun `the page says so only when no channel got an answer`() {
+        val nothing = mixes.take(3).map { DiscoverReadyTileState(it, loaded = true) }
+        assertTrue(DiscoverReadyState(tiles = nothing).failed)
+        assertFalse(DiscoverReadyState(tiles = nothing.map { it.copy(loaded = false) }).failed)
+        assertFalse(DiscoverReadyState(tiles = nothing.drop(1) + nothing[0].copy(names = listOf("Cheers"))).failed)
+        assertFalse(DiscoverReadyState().failed)
     }
 
     @Test

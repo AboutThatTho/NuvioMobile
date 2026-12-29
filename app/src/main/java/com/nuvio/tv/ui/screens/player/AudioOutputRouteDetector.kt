@@ -34,20 +34,20 @@ internal object AudioOutputRouteDetector {
         val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
             ?: return null
 
-        val mediaRouted = detectMediaRoutedDevice(audioManager)
-        if (mediaRouted != null) {
-            return mediaRouted.toRoute()
-        }
+        return mediaOutputDevice(audioManager)?.toRoute()
+    }
 
-        // Fallback: rank connected output devices. Bluetooth media sinks win when present
-        // so headphone connect is detected even if attribute routing is unavailable.
-        val device = audioManager
+    /** The output media sound goes to, or null when it can't be told. */
+    fun mediaOutputDevice(context: Context): AudioDeviceInfo? =
+        (context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.let(::mediaOutputDevice)
+
+    // Without attribute routing: rank connected output devices. Bluetooth media sinks win when present
+    // so headphone connect is detected even if attribute routing is unavailable.
+    private fun mediaOutputDevice(audioManager: AudioManager): AudioDeviceInfo? =
+        detectMediaRoutedDevice(audioManager) ?: audioManager
             .getDevices(AudioManager.GET_DEVICES_OUTPUTS)
             .minByOrNull { routeRank(it.type) }
             ?.takeIf { routeRank(it.type) < ROUTE_RANK_UNSUPPORTED }
-
-        return device?.toRoute()
-    }
 
     /**
      * Whether media audio is currently (or will be) routed to a Bluetooth sink.

@@ -41,6 +41,7 @@ import com.nuvio.tv.core.discover.discoverRegion
 import com.nuvio.tv.core.discover.suitsFamily
 import com.nuvio.tv.data.local.DiscoverMixStore
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -85,6 +86,8 @@ data class DiscoverReadyState(
     val focused: String? = null,
     val savedIds: Set<String> = emptySet()
 ) {
+    /** Nothing could be looked up for any channel: no internet, most likely. */
+    val failed: Boolean get() = tiles.isNotEmpty() && tiles.all { it.loaded && it.names.isEmpty() }
     val focusedTile: DiscoverReadyTileState? get() = tiles.firstOrNull { it.mix.id == focused } ?: tiles.firstOrNull()
 }
 
@@ -145,8 +148,13 @@ class DiscoverReadyMixesViewModel @Inject constructor(
         }
     }
 
+    /** Looks everything up again; what is shown stays until there is an answer. */
+    fun retry() = load(_state.value.tab, tabMixes(_state.value.tab))
+
+    private fun tabMixes(tab: DiscoverReadyTab) = DiscoverReadyMixes.tab(tab, family, LocalDate.now(), discoverRegion(), taste)
+
     private fun showTab(tab: DiscoverReadyTab) {
-        val mixes = DiscoverReadyMixes.tab(tab, family, LocalDate.now(), discoverRegion(), taste)
+        val mixes = tabMixes(tab)
         _state.update { now ->
             DiscoverReadyState(
                 tab = tab,
@@ -155,12 +163,17 @@ class DiscoverReadyMixesViewModel @Inject constructor(
                 savedIds = now.savedIds
             )
         }
+        load(tab, mixes)
+    }
+
+    private fun load(tab: DiscoverReadyTab, mixes: List<DiscoverReadyMix>) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             coroutineScope {
                 mixes.filter { it.id !in loaded }.map { mix -> async { mix to runCatching { tileFor(mix) }.getOrNull() } }.awaitAll()
             }.forEach { (mix, tile) ->
-                if (tile != null) loaded[mix.id] = tile
+                // One without an answer is asked for again next time.
+                if (tile != null && (tile.hidden || tile.names.isNotEmpty())) loaded[mix.id] = tile
             }
             _state.update { now -> if (now.tab != tab) now else now.copy(tiles = discoverDistinctArt(now.tiles.map { loaded[it.mix.id] ?: it.copy(loaded = true) }.filterNot { it.hidden })) }
         }
@@ -279,6 +292,29 @@ internal fun DiscoverReadyHero(
                 DiscoverCircle(stringResource(R.string.discover_premix_adjust), { onAdjust(recipe.encode()) }, focus(READY_FOCUS_ADJUST)) { DiscoverCircleIcon(Icons.Default.Tune) }
             }
         }
+    }
+}
+
+/** In place of the hero while nothing could be looked up: says so, with Retry where Play is. */
+@Composable
+internal fun DiscoverReadyFailed(focus: (String) -> Modifier, onRetry: () -> Unit) {
+    DiscoverHeroFit(NuvioTheme.spacing.md) {
+        Text(stringResource(R.string.library_server_load_failed, stringResource(R.string.discover_premix_word)), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
+        Text(
+            stringResource(R.string.nutube_check_connection), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary,
+            modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
+        )
+        NuvioActionButton(stringResource(R.string.action_retry), onRetry, focus(READY_FOCUS_PLAY))
+    }
+}
+
+/** Retry goes once there is an answer: the highlight moves on to Play, which takes its place. */
+@Composable
+internal fun DiscoverReadyAfterRetry(state: DiscoverReadyState, last: String?, entry: (String) -> FocusRequester) {
+    var failed by remember { mutableStateOf(state.failed) }
+    LaunchedEffect(state.failed) {
+        if (failed && !state.failed && last == READY_FOCUS_PLAY) entry(READY_FOCUS_PLAY).requestFocusAfterFrames()
+        failed = state.failed
     }
 }
 

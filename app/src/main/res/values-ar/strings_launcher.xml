@@ -444,6 +444,7 @@
     <string name="layout_hero_landing_centred_row_sub">"يضع الصف الأول في وسط الشاشة أثناء ظهور العرض الدوّار، فقط عندما يتسع الصف كله: الصف الذي فيه بطاقات أكثر مما تتسع له الشاشة يبقى في مكانه. ويعود إلى البداية عندما تنزل إليه."</string>
     <string name="performance_mode">وضع الأداء</string>
     <string name="performance_mode_desc">يجعل Nuvio أخف على الأجهزة الأبطأ: دون تمويه أو ملصقات متوسعة أو إعلانات تشويقية في الرئيسية أو صور متحركة، وخلفيات أصغر، وتنتظر التحديثات أثناء تصفحك. تعود إعداداتك عند إيقافه.</string>
+    <string name="layout_turned_off_by_performance_mode">أوقفه وضع الأداء. شغّله هنا لاستخدامه رغم ذلك.</string>
     <string name="performance_mode_automatic">تلقائي</string>
     <string name="performance_mode_automatic_desc">يعمل على الأجهزة ذات ذاكرة 2 جيجابايت أو أقل، أو عند تقطّع الرئيسية باستمرار.</string>
     <string name="performance_mode_automatic_on">تلقائي (مفعّل)</string>

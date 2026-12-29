@@ -27,7 +27,8 @@ private const val CLOSE_MS = 160
 @Composable
 internal fun mobilePipFraction(tv: Float): Float = when {
     rememberIsMobileView() -> (tv + 0.2f).coerceAtMost(0.7f)
-    rememberIsCompact() -> tv.coerceAtLeast(0.34f)
+    // Held sideways it stays under a title page's row of buttons.
+    rememberIsCompact() -> (tv - 0.06f).coerceAtLeast(0.3f)
     else -> tv
 }
 

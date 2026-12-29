@@ -62,6 +62,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.languageCodeToName
+import com.nuvio.tv.livetv.ondemand.shownSourceName
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.components.skinAccentFocusInk
 import com.nuvio.tv.ui.components.skinNavFill
@@ -169,7 +170,7 @@ private fun StreamInfoContent(data: StreamInfoData) {
             Column {
                 if (data.addonName != null) {
                     Text(
-                        text = data.addonName,
+                        text = shownSourceName(data.addonName),
                         style = MaterialTheme.typography.headlineMedium,
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,

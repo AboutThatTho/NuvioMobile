@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.collection
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.CatalogRow
@@ -82,9 +83,9 @@ internal fun FolderDetailViewModel.loadFolder() {
         val modernFullScreenBackdrop = layoutPreferenceDataStore.modernHeroFullScreenBackdropEnabled.first()
         val alwaysShowLandscapeClearlogo = layoutPreferenceDataStore.alwaysShowLandscapeClearlogo.first()
         val heroDescriptionAutoScrollEnabled = layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled.first()
-        val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode().first()
+        val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode(PerformanceMode.Effect.EXPAND_POSTERS).first()
         val focusedPosterBackdropExpandDelaySeconds = layoutPreferenceDataStore.focusedPosterBackdropExpandDelaySeconds.first()
-        val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode().first()
+        val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode(PerformanceMode.Effect.HOME_TRAILERS).first()
         val focusedPosterBackdropTrailerMuted = layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.first()
         val focusedPosterBackdropTrailerPlaybackTarget =
             layoutPreferenceDataStore.focusedPosterBackdropTrailerPlaybackTarget.first()

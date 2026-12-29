@@ -247,7 +247,7 @@ to change a line, change the KDoc.
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
-  - `skinTabFill()`: Fill of the tab you are on.
+  - `skinTabFill()`: Fill of the tab you are on: the side menu's for the page you are on, where the theme has one (Material).
   - `skinTabInk()`: Text and icon of the tab you are on.
   - `skinTabBorder()`: Edge of a tab at rest: the accent's round the one you are on where the theme outlines it.
   - `NuvioTabDefaults`

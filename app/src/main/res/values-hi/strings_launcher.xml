@@ -432,6 +432,7 @@
     <string name="layout_hero_landing_centred_row_sub">"कैरोसेल दिखने के दौरान पहली रो को स्क्रीन के बीच में रखता है, सिर्फ़ तब जब पूरी रो आ जाए: जगह से ज़्यादा कार्ड वाली रो बाईं ओर ही रहती है। नीचे जाने पर यह वापस बाईं ओर खिसक जाती है।"</string>
     <string name="performance_mode">प्रदर्शन मोड</string>
     <string name="performance_mode_desc">धीमे डिवाइस पर Nuvio को हल्का बनाता है: न धुंधलापन, न फैलते पोस्टर, न होम पर ट्रेलर या चलती कलाकृति, छोटे बैकड्रॉप, और ब्राउज़ करते समय अपडेट रुकते हैं। बंद करने पर आपकी सेटिंग्स लौट आती हैं।</string>
+    <string name="layout_turned_off_by_performance_mode">प्रदर्शन मोड ने इसे बंद रखा है। फिर भी इस्तेमाल करने के लिए इसे यहाँ चालू करें।</string>
     <string name="performance_mode_automatic">ऑटो</string>
     <string name="performance_mode_automatic_desc">2 GB या कम मेमोरी वाले डिवाइस पर, या जब होम बार-बार अटकता है, तब चालू।</string>
     <string name="performance_mode_automatic_on">ऑटो (चालू)</string>

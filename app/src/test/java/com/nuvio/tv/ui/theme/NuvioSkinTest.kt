@@ -124,6 +124,16 @@ class NuvioSkinTest {
     }
 
     @Test
+    fun `Material's chosen tab stands out from the others`() {
+        val skin = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.Ocean)
+        val tab = skin.navSelected!!
+        assertTrue("from the others", contrast(tab.fill, skin.palette.backgroundCard) >= 2.5f)
+        assertTrue("from the page", contrast(tab.fill, skin.palette.background) >= 3f)
+        assertTrue("its name", contrast(tab.content, tab.fill) >= 4.5f)
+        assertTrue("from the highlight", contrast(skin.navFocus!!.fill, tab.fill) >= 2.5f)
+    }
+
+    @Test
     fun `the built-in themes need nothing put right`() {
         for (id in listOf(AppSkin.GLASS, AppSkin.MATERIAL)) {
             val picked = NuvioSkins.of(id, ThemeColors.Ocean).palette

@@ -435,6 +435,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Pune primul rând în mijlocul ecranului cât timp se vede caruselul, doar când încape tot: un rând cu mai multe carduri decât încap rămâne în stânga. Revine la stânga când cobori la el."</string>
     <string name="performance_mode">Mod performanță</string>
     <string name="performance_mode_desc">Face Nuvio mai ușor pe dispozitive lente: fără estompare, afișe care se extind, trailere pe ecranul principal sau imagini animate, fundaluri mai mici, iar actualizările așteaptă cât navighezi. Setările tale revin când e oprit.</string>
+    <string name="layout_turned_off_by_performance_mode">Dezactivat de Mod performanță. Activați aici pentru a folosi oricum.</string>
     <string name="performance_mode_automatic">Automat</string>
     <string name="performance_mode_automatic_desc">Pornit pe dispozitive cu 2 GB de memorie sau mai puțin ori când ecranul principal se sacadează des.</string>
     <string name="performance_mode_automatic_on">Automat (pornit)</string>

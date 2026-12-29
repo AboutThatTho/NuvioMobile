@@ -11,8 +11,16 @@ Everything since 1.3.0-beta.3.
 - Pictures that couldn't load because the TV had just woken up, or memory was full, are tried again. Continue Watching no longer gives up on a picture after one bad moment.
 - Nuvio no longer slowly uses more memory the longer it stays open: the details it keeps about movies, shows and people now have a limit.
 - The report you can send us now shows memory use over time, and what the app is stuck on if it gets stuck.
+- Playback speed is remembered. nuTube, Shorts, Music, movies and shows, and Live TV's catch-up and recordings each start at the speed you last picked there.
+- Every player has the same speeds: 0.25x, 0.5x, 0.75x, Normal, 1.25x, 1.5x, 1.75x and 2x. Shorts, catch-up and recordings have a Playback Speed choice for the first time.
+- nuTube: Picture-in-Picture and background audio keep the speed the video was playing at.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
+- Discover: Channels says when it can't load, with a Retry button.
+- Home: Discover's rows take the new language as soon as you change it, and no longer end in "- Discover".
+- Phone held sideways: the small video window no longer covers a title page's buttons, and a nuTube channel's banner is darker behind its name.
+- nuTube on a phone: comments fade out under the buttons above them.
+- Material theme: the tab you are on stands out more.
 - Phone: a profile's menu says whose it is, and Cancel on Edit Profile no longer looks like the main button.
 - Ambient Mode: Artwork From lets you pick where the pictures come from: your catalogs, Continue Watching, your watchlist, and the movies and shows trending on TMDB. Pick as many as you like (by dondarrion, #127).
 - Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.
@@ -20,6 +28,7 @@ Everything since 1.3.0-beta.3.
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
 - Player: Dolby Atmos is recognised from the sound itself in MKV files, Blu-ray files and MPV, also when the track's name doesn't say so (#141).
 - Player: DTS-HD tracks say which kind they are, such as DTS-HD MA or DTS:X.
+- Player: movies with Dolby TrueHD or DTS-HD sound no longer play silently on a TV or soundbar that can't decode them; the app decodes the sound itself. A lossless track the device can't play is no longer picked either.
 - Phone: a menu that opens near the side of the screen no longer touches the edge, such as Rate on Discover.
 - nuTube on a phone: the Chapters heading on a video's page is written like the other headings.
 - Discover, Liked Songs and albums: the picture or colour at the top fades into the page without a visible line.
@@ -199,6 +208,16 @@ Everything since 1.3.0-beta.3.
 - Recordings on a network folder: Nuvio no longer checks the folder during a movie or while the TV sleeps, so the drive can rest.
 - Settings are read on their own, so pages and videos still open when other work in the app gets stuck.
 - Reminders, lyrics, trailers and Music take less work and memory in the background, and the little moving bars beside a playing channel redraw less often.
+- Player: a second subtitle you turn off stays off for that movie or show, also on the next episode, with another source and when you open it again.
+- Player: the next episode no longer shows the last episode's second subtitle, and the two subtitles are no longer drawn on top of each other.
+- Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.
+- Settings › Layout: Autoplay Trailer and the side menu's blur also say when Performance Mode has turned them off, and turning one on there makes it work.
+- Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
+- On Demand: a new episode of a daily show is offered as soon as your provider has it. Before, it could be missing until you restarted the app.
+- On Demand: shows whose provider sends the episodes in another form are offered too. They had no episodes before.
+- On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
+- Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
+- On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
 
 ## 1.3.0-beta.3
 

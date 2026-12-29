@@ -483,6 +483,15 @@ class LiveTvPlaybackController @Inject constructor(
 
     /** Live paused without the pause buffer (no room, setting off, couldn't record). */
     @Volatile internal var plainPausedLive = false
+    /** The speed last picked for catch-up and recordings. A live channel has none. */
+    internal var replaySpeed = 1f
+        set(value) {
+            if (field == value) return
+            field = value
+            if (replaySpeedOn) _player?.setPlaybackSpeed(value)
+        }
+    /** The player has [replaySpeed] now. */
+    internal var replaySpeedOn = false
     @Volatile internal var noRoomNoticeAt = 0L
 
     /**

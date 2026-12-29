@@ -14,13 +14,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -53,7 +56,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.mobile.TABLET_DP
+import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
@@ -114,6 +121,12 @@ internal fun ManageVodGroupsPanel(
     // Where each spot sits in the list: Tidy View's title, its parts, "Hidden" and its lines, "Groups", then the groups.
     val hiddenStart = if (tidy != null) 1 + parts.size + 1 else 0
     val groupStart = if (tidy != null) hiddenStart + maxOf(hidden.size, 1) + 1 else 0
+    // A phone: as wide as it allows, room for a finger, and the buttons for the whole list on its first line, so the
+    // groups have the height. An upright one also gives a group's buttons a line of their own, under its name.
+    val phone = rememberIsCompact()
+    val twoLines = phone && LocalConfiguration.current.screenWidthDp < TABLET_DP
+    val square = if (phone) 44.dp else 34.dp
+    val head = if (phone) 1 else 0
     /** The last Tidy View spot (Up from the first group goes there). */
     fun lastTidySpot(): PanelSpot? = when {
         tidy == null -> null
@@ -138,14 +151,16 @@ internal fun ManageVodGroupsPanel(
     // Keep the highlighted group in view.
     LaunchedEffect(spot) {
         val line = when (val s = spot) {
-            is PanelSpot.Line -> groupStart + s.index
-            is PanelSpot.Part -> 1 + s.index
-            is PanelSpot.Hidden -> hiddenStart + s.index
+            is PanelSpot.Line -> head + groupStart + s.index
+            is PanelSpot.Part -> head + 1 + s.index
+            is PanelSpot.Hidden -> head + hiddenStart + s.index
             else -> return@LaunchedEffect
         }
         val visible = listState.layoutInfo.visibleItemsInfo
         val first = visible.firstOrNull()?.index ?: 0
         val last = visible.lastOrNull()?.index ?: 0
+        // By touch the line pressed is on the screen already: it stays under the finger.
+        if (phone && line in first..last) return@LaunchedEffect
         if (line < first + 1 || line > last - 1) runCatching { listState.animateScrollToItem((line - 3).coerceAtLeast(0)) }
     }
 
@@ -186,11 +201,10 @@ internal fun ManageVodGroupsPanel(
         Box(modifier = Modifier.fillMaxWidth().fillMaxHeight(), contentAlignment = Alignment.CenterEnd) {
             Column(
                 modifier = Modifier
-                    .padding(24.dp)
-                    .width(500.dp)
+                    .then(if (phone) Modifier.padding(NuvioTheme.spacing.sm).widthIn(max = 640.dp).fillMaxWidth() else Modifier.padding(24.dp).width(500.dp))
                     .fillMaxHeight()
                     .skinPanel(RoundedCornerShape(22.dp), border = null)
-                    .padding(20.dp)
+                    .padding(if (phone) NuvioTheme.spacing.md else 20.dp)
                     .focusRequester(keys)
                     .spokenCursor(when (val s = spot) {
                         is PanelSpot.Line -> edited.getOrNull(s.index)?.let { g ->
@@ -275,12 +289,30 @@ internal fun ManageVodGroupsPanel(
             ) {
                 LiveText(stringResource(R.string.iptv_od_manage_groups), size = LiveType.Large, weight = FontWeight.Bold, color = colors.TextPrimary, modifier = Modifier.spokenHeading())
                 Spacer(Modifier.height(6.dp))
-                LiveText(
-                    stringResource(R.string.iptv_od_manage_hint),
-                    size = LiveType.Body, color = colors.TextSecondary
-                )
-                Spacer(Modifier.height(14.dp))
+                val hint = @Composable {
+                    LiveText(
+                        stringResource(R.string.iptv_od_manage_hint),
+                        size = LiveType.Body, color = colors.TextSecondary, maxLines = if (phone) Int.MAX_VALUE else 1
+                    )
+                }
+                if (!phone) {
+                    hint()
+                    Spacer(Modifier.height(14.dp))
+                }
                 LazyColumn(state = listState, modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (phone) item(key = "all") {
+                        Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                            hint()
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                PanelButton(stringResource(R.string.iptv_od_select_all), primary = false, focused = spot == PanelSpot.SelectAll, onClick = { press(PanelSpot.SelectAll) }, modifier = Modifier.weight(1f))
+                                PanelButton(stringResource(R.string.iptv_od_deselect_all), primary = false, focused = spot == PanelSpot.DeselectAll, onClick = { press(PanelSpot.DeselectAll) }, modifier = Modifier.weight(1f))
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                PanelButton(stringResource(R.string.iptv_od_reset_default), primary = false, focused = spot == PanelSpot.Reset, onClick = { press(PanelSpot.Reset) }, modifier = Modifier.weight(1f))
+                                PanelButton(stringResource(R.string.quick_settings_all_settings), primary = false, focused = spot == PanelSpot.AllSettings, onClick = { press(PanelSpot.AllSettings) }, modifier = Modifier.weight(1f))
+                            }
+                        }
+                    }
                     if (tidy != null) {
                         item(key = "tidy_title") { SectionTitle(stringResource(R.string.iptv_od_tidy_view)) }
                         itemsIndexed(parts, key = { _, p -> "part_" + p.id }) { i, p ->
@@ -292,6 +324,7 @@ internal fun ManageVodGroupsPanel(
                                     .background(if (on) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
                                     .spokenSwitch(p.on)
                                     .clickable(role = Role.Switch) { press(PanelSpot.Part(i)) }
+                                    .then(if (phone) Modifier.heightIn(min = 48.dp) else Modifier)
                                     .padding(horizontal = 8.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -319,7 +352,7 @@ internal fun ManageVodGroupsPanel(
                                     LiveText(h.name, size = LiveType.Title, maxLines = 1, color = colors.TextPrimary)
                                     LiveText(stringResource(if (h.director) R.string.iptv_od_directors else R.string.iptv_od_genres), size = LiveType.Small, color = colors.TextTertiary)
                                 }
-                                SortChip(label = stringResource(R.string.iptv_od_unhide), custom = false, focused = on, onClick = { press(PanelSpot.Hidden(i)) })
+                                SortChip(label = stringResource(R.string.iptv_od_unhide), custom = false, focused = on, height = square, onClick = { press(PanelSpot.Hidden(i)) })
                             }
                         }
                         item(key = "groups_title") { SectionTitle(stringResource(R.string.iptv_od_groups)) }
@@ -327,14 +360,12 @@ internal fun ManageVodGroupsPanel(
                     itemsIndexed(edited, key = { _, g -> g.uid }) { i, g ->
                         val lineSpot = spot as? PanelSpot.Line
                         val onLine = lineSpot?.index == i
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(if (onLine) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
-                                .padding(horizontal = 8.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                        val line = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (onLine) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
+                            .padding(horizontal = 8.dp, vertical = 6.dp)
+                        val name: @Composable RowScope.() -> Unit = {
                             ToggleSwitch(
                                 on = g.visible,
                                 focused = onLine && lineSpot?.control == GroupControl.TOGGLE,
@@ -346,33 +377,46 @@ internal fun ManageVodGroupsPanel(
                                 LiveText(g.displayName, size = LiveType.Title, maxLines = 1, color = if (g.visible) colors.TextPrimary else colors.TextSecondary)
                                 LiveText(stringResource(if (g.kind == VodKind.SERIES) R.string.iptv_od_series else R.string.iptv_od_movies), size = LiveType.Small, color = colors.TextTertiary)
                             }
+                        }
+                        val controls = @Composable {
                             SortChip(
                                 label = sortLabel(g.sort) ?: stringResource(R.string.iptv_od_default),
                                 custom = g.sort != null,
                                 focused = onLine && lineSpot?.control == GroupControl.SORT,
+                                height = square,
                                 onClick = { press(PanelSpot.Line(i, GroupControl.SORT)) }
                             )
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.Edit, stringResource(R.string.iptv_od_rename_group), onLine && lineSpot?.control == GroupControl.RENAME, onClick = { press(PanelSpot.Line(i, GroupControl.RENAME)) })
+                            IconSquare(Icons.Default.Edit, stringResource(R.string.iptv_od_rename_group), onLine && lineSpot?.control == GroupControl.RENAME, square, onClick = { press(PanelSpot.Line(i, GroupControl.RENAME)) })
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.KeyboardArrowUp, stringResource(R.string.cd_move_up), onLine && lineSpot?.control == GroupControl.UP, enabled = i > 0, onClick = { press(PanelSpot.Line(i, GroupControl.UP)) })
+                            IconSquare(Icons.Default.KeyboardArrowUp, stringResource(R.string.cd_move_up), onLine && lineSpot?.control == GroupControl.UP, square, enabled = i > 0, onClick = { press(PanelSpot.Line(i, GroupControl.UP)) })
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.KeyboardArrowDown, stringResource(R.string.cd_move_down), onLine && lineSpot?.control == GroupControl.DOWN, enabled = i < edited.lastIndex, onClick = { press(PanelSpot.Line(i, GroupControl.DOWN)) })
+                            IconSquare(Icons.Default.KeyboardArrowDown, stringResource(R.string.cd_move_down), onLine && lineSpot?.control == GroupControl.DOWN, square, enabled = i < edited.lastIndex, onClick = { press(PanelSpot.Line(i, GroupControl.DOWN)) })
+                        }
+                        if (twoLines) Column(line, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, content = name)
+                            Row(Modifier.align(Alignment.End), verticalAlignment = Alignment.CenterVertically) { controls() }
+                        } else Row(line, verticalAlignment = Alignment.CenterVertically) {
+                            name()
+                            controls()
                         }
                     }
                 }
-                Spacer(Modifier.height(14.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PanelButton(stringResource(R.string.iptv_od_select_all), primary = false, focused = spot == PanelSpot.SelectAll, onClick = { press(PanelSpot.SelectAll) }, modifier = Modifier.weight(1f))
-                    PanelButton(stringResource(R.string.iptv_od_deselect_all), primary = false, focused = spot == PanelSpot.DeselectAll, onClick = { press(PanelSpot.DeselectAll) }, modifier = Modifier.weight(1f))
+                Spacer(Modifier.height(if (phone) NuvioTheme.spacing.sm else 14.dp))
+                if (phone) PanelButton(stringResource(R.string.iptv_od_done), primary = true, focused = spot == PanelSpot.Done, onClick = { press(PanelSpot.Done) }, modifier = Modifier.fillMaxWidth())
+                else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        PanelButton(stringResource(R.string.iptv_od_select_all), primary = false, focused = spot == PanelSpot.SelectAll, onClick = { press(PanelSpot.SelectAll) }, modifier = Modifier.weight(1f))
+                        PanelButton(stringResource(R.string.iptv_od_deselect_all), primary = false, focused = spot == PanelSpot.DeselectAll, onClick = { press(PanelSpot.DeselectAll) }, modifier = Modifier.weight(1f))
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        PanelButton(stringResource(R.string.iptv_od_reset_default), primary = false, focused = spot == PanelSpot.Reset, onClick = { press(PanelSpot.Reset) }, modifier = Modifier.weight(1f))
+                        PanelButton(stringResource(R.string.iptv_od_done), primary = true, focused = spot == PanelSpot.Done, onClick = { press(PanelSpot.Done) }, modifier = Modifier.weight(1f))
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    PanelButton(stringResource(R.string.quick_settings_all_settings), primary = false, focused = spot == PanelSpot.AllSettings, onClick = { press(PanelSpot.AllSettings) }, modifier = Modifier.fillMaxWidth())
                 }
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PanelButton(stringResource(R.string.iptv_od_reset_default), primary = false, focused = spot == PanelSpot.Reset, onClick = { press(PanelSpot.Reset) }, modifier = Modifier.weight(1f))
-                    PanelButton(stringResource(R.string.iptv_od_done), primary = true, focused = spot == PanelSpot.Done, onClick = { press(PanelSpot.Done) }, modifier = Modifier.weight(1f))
-                }
-                Spacer(Modifier.height(8.dp))
-                PanelButton(stringResource(R.string.quick_settings_all_settings), primary = false, focused = spot == PanelSpot.AllSettings, onClick = { press(PanelSpot.AllSettings) }, modifier = Modifier.fillMaxWidth())
             }
         }
     }
@@ -453,11 +497,11 @@ private fun ToggleSwitch(on: Boolean, focused: Boolean, name: String?, onClick: 
 }
 
 @Composable
-private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, focused: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, focused: Boolean, size: Dp, enabled: Boolean = true, onClick: () -> Unit) {
     val colors = NuvioTheme.colors
     Box(
         modifier = Modifier
-            .size(34.dp)
+            .size(size)
             .nuvioRowLook(focused, RoundedCornerShape(8.dp), LiveLook.Tint.copy(alpha = 0.08f))
             .clickable(role = Role.Button, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
@@ -476,5 +520,5 @@ private fun PanelButton(label: String, primary: Boolean, focused: Boolean, onCli
 
 /** The group's sort on its line ("A–Z", or "Default" when it follows Default Sort Order). */
 @Composable
-private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: () -> Unit) =
-    NuvioButtonLook(label, focused, Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onClick), selected = custom, height = 34.dp)
+private fun SortChip(label: String, custom: Boolean, focused: Boolean, height: Dp, onClick: () -> Unit) =
+    NuvioButtonLook(label, focused, Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onClick), selected = custom, height = height)

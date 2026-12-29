@@ -62,7 +62,7 @@ jobs:
           - group: pages
             tests: com.nuvio.tv.ui.screens.home.* com.nuvio.tv.ui.screens.discover.* com.nuvio.tv.ui.screens.detail.* com.nuvio.tv.ui.screens.player.* com.nuvio.tv.ui.screens.stream.* com.nuvio.tv.ui.screens.setup.* com.nuvio.tv.ui.screens.profile.*
           - group: live
-            tests: com.nuvio.tv.livetv.calendar.* com.nuvio.tv.livetv.home.* com.nuvio.tv.livetv.mui.* com.nuvio.tv.livetv.sync.* com.nuvio.tv.livetv.ui.*
+            tests: com.nuvio.tv.livetv.calendar.* com.nuvio.tv.livetv.home.* com.nuvio.tv.livetv.mui.* com.nuvio.tv.livetv.ondemand.OnDemandFingerScrollTest com.nuvio.tv.livetv.sync.* com.nuvio.tv.livetv.ui.*
           - group: phone and nuTube
             tests: com.nuvio.tv.mobile.* com.nuvio.tv.youtube.* com.nuvio.tv.launcher.* com.nuvio.tv.radio.* com.nuvio.tv.music.* com.nuvio.tv.SideMenu*
     steps:

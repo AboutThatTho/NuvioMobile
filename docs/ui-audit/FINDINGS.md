@@ -1242,3 +1242,53 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Also affects: "On Now" and "Up Next" everywhere
 - Pictures: none
 - Test: none
+
+### UI-104 Discover's Channels was empty without internet
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: turn the internet off > Discover > Channels
+- Rule broken, with the measurement: no message and no way on: empty tiles only
+- Expected: a message and Retry, as other pages
+- Cause: a failed look-up counted as an answer
+- Test: DiscoverPagesTest, DiscoverReadyTilesTest
+
+### UI-105 Discover's rows on Home kept the old language
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: Settings > Appearance > App Language, then Home
+- Rule broken, with the measurement: "Picked for You - Discover" in German; right only after a restart. "- Discover" is the raw type, English in every language
+- Expected: the new language at once, no type
+- Cause: a reload skips lower rows that are there already; the check for Nuvio's own rows was only on the placeholder
+- Test: HomeStartupReviewFixesTest
+
+### UI-106 The small window covered a title page's buttons
+- Status: fixed
+- Severity: low
+- Seen on: phone sideways
+- Page and steps: play an episode > small window > the title's page
+- Rule broken, with the measurement: two of the round buttons lay under it
+- Expected: clear of the row of buttons
+- Cause: a TV's share of a much lower screen
+- Test: PipSidewaysTest
+
+### UI-107 nuTube comments were cut hard, and a banner ran through the channel's name
+- Status: fixed
+- Severity: low
+- Seen on: phone (banner: sideways)
+- Page and steps: a video > Comments, scroll; a channel's page
+- Rule broken, with the measurement: a line cut in half under the sort buttons; the banner's own words behind the name and buttons
+- Expected: a fade; the banner darker there
+- Cause: no fade on the list; the banner's shade was made for a TV
+- Test: none
+
+### UI-108 Material's chosen tab stood out little
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: Launcher Theme > Material > Library
+- Rule broken, with the measurement: chosen and other tabs nearly the same blue
+- Expected: the side menu's colour for the page you are on
+- Cause: the tab took the highlight colour of rows
+- Test: NuvioSkinTest

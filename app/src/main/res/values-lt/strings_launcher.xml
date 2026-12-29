@@ -438,6 +438,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Kol rodoma karuselė, pirmą eilutę laiko ekrano viduryje, tik jei telpa visa: eilutė, kurioje kortelių daugiau, nei telpa, lieka kairėje. Nusileidus į ją, ji grįžta į kairę."</string>
     <string name="performance_mode">Našumo režimas</string>
     <string name="performance_mode_desc">Palengvina „Nuvio“ lėtesniuose įrenginiuose: nėra suliejimo, didėjančių plakatų, anonsų pradžios ekrane ar judančių vaizdų, mažesni fonai, o atnaujinimai laukia, kol naršote. Išjungus grįžta jūsų nustatymai.</string>
+    <string name="layout_turned_off_by_performance_mode">Išjungta dėl našumo režimo. Įjunkite čia, jei vis tiek norite naudoti.</string>
     <string name="performance_mode_automatic">Automatinis</string>
     <string name="performance_mode_automatic_desc">Įjungtas įrenginiuose su 2 GB ar mažiau atminties arba kai pradžios ekranas nuolat stringa.</string>
     <string name="performance_mode_automatic_on">Automatinis (įjungtas)</string>

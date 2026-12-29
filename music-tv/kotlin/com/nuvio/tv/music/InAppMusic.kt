@@ -48,6 +48,11 @@ internal object InAppMusic {
 
     val isPlayingNow: Boolean get() = player?.isPlayingNow == true
 
+    /** The speed songs play at. */
+    val speed: Float get() = MusicRuntime.current?.musicSettings?.playbackSpeed?.value ?: 1f
+
+    fun setSpeed(speed: Float) { player?.setPlaybackSpeed(speed) }
+
     /** The open Music for the profile in use, opened first when it isn't. Its saved files are read off the main thread. */
     suspend fun open(context: Context, profile: Int = YouTubeAccountScopes.activeProfile): MusicRuntime =
         withContext(Dispatchers.Main.immediate) {

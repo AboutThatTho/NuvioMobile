@@ -431,7 +431,7 @@ Shorts (the Shorts tab, Shorts shelves, and any card YouTube marks as a Short) o
 | **Up** from Subscribe, **Down** from the row | Previous / next Short (the highlight stays) |
 | **Left / Right** on the row | Move between Like, Comments, Download and More |
 | **Left** from Subscribe or Like | Back to the Short |
-| **OK** on a button | Subscribe / unsubscribe, like / unlike, open the comments, Download (the sizes, or the quality set in Settings › Downloads), open More (save to playlist, dislike, open channel, never show this channel) |
+| **OK** on a button | Subscribe / unsubscribe, like / unlike, open the comments, Download (the sizes, or the quality set in Settings › Downloads), open More (save to playlist, dislike, playback speed, open channel, never show this channel) |
 | **Info** or **Menu** | Opens More |
 | **Back** on a button | Back to the Short |
 | **Back** on the Short | Closes Shorts, back on the card you opened them from |

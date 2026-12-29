@@ -27,6 +27,7 @@ import androidx.media3.exoplayer.upstream.BandwidthMeter
 import com.nuvio.tv.core.player.DolbyVisionCodecFallback
 import com.nuvio.tv.core.player.MovieStartupTrace
 import com.nuvio.tv.ui.screens.player.iec.IecPassthroughAudioSink
+import com.nuvio.tv.ui.screens.player.iec.IecReceiverReader
 
 internal class SubtitleOffsetRenderersFactory(
     context: Context,
@@ -140,6 +141,7 @@ internal class SubtitleOffsetRenderersFactory(
             sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
             hbrIecEnabled = !bluetoothForcePcm && !forceOpticalPassthrough,
             outputRouteKey = { AudioOutputRouteDetector.detect(context)?.key },
+            receiverTakes = IecReceiverReader(context)::takes,
             onIecBecameReady = {
                 android.os.Handler(android.os.Looper.getMainLooper()).post {
                     speedAwareSink?.notifyAudioProcessingRequirementChanged()

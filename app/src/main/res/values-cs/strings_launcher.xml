@@ -438,6 +438,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Umístí první řádek doprostřed obrazovky, když je zobrazen karusel, jen když se vejde celý: řádek s více kartami, než se vejde, zůstane vlevo. Když na něj sjedete, vrátí se doleva."</string>
     <string name="performance_mode">Režim výkonu</string>
     <string name="performance_mode_desc">Odlehčí Nuvio na pomalejších zařízeních: bez rozostření, rozšiřujících se plakátů, trailerů na domovské obrazovce a pohyblivé grafiky, menší pozadí a aktualizace počkají, než přestanete procházet. Po vypnutí se vrátí vaše nastavení.</string>
+    <string name="layout_turned_off_by_performance_mode">Vypnuto Režimem výkonu. Zapněte to zde, chcete-li to přesto používat.</string>
     <string name="performance_mode_automatic">Automaticky</string>
     <string name="performance_mode_automatic_desc">Zapnuto na zařízeních s 2 GB paměti či méně, nebo když se domovská obrazovka opakovaně seká.</string>
     <string name="performance_mode_automatic_on">Automaticky (zapnuto)</string>

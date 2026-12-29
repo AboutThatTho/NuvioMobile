@@ -20,6 +20,7 @@ before touching it.
 - The Library tab `NuTubeLibrary` (rows from `NuTubeYours`; an upright phone draws it as the You page), in place of History and Playlists tabs; TV: the row of other videos under the player's buttons `NuTubePlayerRow`, and the page of them Down opens `NuTubeRelatedPage`; phone: sideways swipe between tabs `mobile/MobileTabSwipe`.
 - Carrying on after the player closes: a TV's picture-in-picture window is the same player with its picture moved (`launcher/PlayerWindow.kt`);
   background audio, and a phone's window (picture `NuTubeWindowPicture`, `NuTubeHandoff`), hand the sound to Music's player: `NuTubeBackground`;
+  both keep the video's speed (`NuTubeBackground.speed`), whatever Music's own is;
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page
   (`NuTubeSubscriptions`), pictures while seeking (`NuTubeSeekPictures`) and downloads (shown on the shared Downloads page).

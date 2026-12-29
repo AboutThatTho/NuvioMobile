@@ -429,6 +429,7 @@
     <string name="layout_hero_landing_centred_row_sub">"カルーセルの表示中、最初の行を画面の中央に置きます。行全体が収まる場合だけで、画面に入りきらない行は左のままです。その行へ下りると左に戻ります。"</string>
     <string name="performance_mode">パフォーマンスモード</string>
     <string name="performance_mode_desc">性能の低い端末でNuvioを軽くします: ぼかし、ポスターの拡大、ホームの予告編や動くアートを無効にし、背景を小さくして、閲覧中は更新を待ちます。オフにすると元の設定に戻ります。</string>
+    <string name="layout_turned_off_by_performance_mode">パフォーマンスモードによりオフになっています。それでも使うには、ここでオンにしてください。</string>
     <string name="performance_mode_automatic">自動</string>
     <string name="performance_mode_automatic_desc">メモリが2GB以下の端末、またはホームがたびたびカクつくときにオンになります。</string>
     <string name="performance_mode_automatic_on">自動（オン）</string>
