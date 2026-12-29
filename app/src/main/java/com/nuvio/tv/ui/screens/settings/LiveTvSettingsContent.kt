@@ -231,7 +231,7 @@ internal fun LiveTvSettingsContent(
             SettingsGroupCard {
                 SettingsActionRow(
                     title = context.getString(R.string.iptv_settings_live_tv_is_turned_off),
-                    subtitle = context.getString(R.string.iptv_settings_the_guide_its_row_on_home_and_everything),
+                    subtitle = com.nuvio.tv.mobile.menuSettingsPath(R.string.iptv_settings_the_guide_its_row_on_home_and_everything),
                     value = context.getString(R.string.iptv_settings_turn_on),
                     onClick = { update { it.copy(showInSidebar = true) } }
                 )
@@ -583,7 +583,7 @@ internal fun LiveTvSettingsContent(
                         !onDemandHas -> context.getString(R.string.iptv_settings_nothing_imported_yet)
                         else -> context.getString(R.string.iptv_settings_movies_series_imported) + when {
                             !s.onDemandEnabled -> context.getString(R.string.iptv_settings_switched_off)
-                            s.onDemandInSidebar -> context.getString(R.string.iptv_settings_in_the_side_menu)
+                            s.onDemandInSidebar && !com.nuvio.tv.mobile.rememberIsMobileView() -> context.getString(R.string.iptv_settings_in_the_side_menu)
                             else -> ""
                         }
                     },

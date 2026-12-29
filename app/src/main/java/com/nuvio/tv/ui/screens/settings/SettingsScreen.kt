@@ -179,7 +179,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents)
     SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.media_music_enabled), Icons.Default.MusicNote)
-    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(R.string.iptv_side_menu_menu_features), Icons.Default.Menu)
+    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(com.nuvio.tv.mobile.menuSettingsName()), Icons.Default.Menu)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange)
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune)
 }

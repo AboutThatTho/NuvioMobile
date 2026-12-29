@@ -748,6 +748,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">சேனல் மாற்றிய பிறகு அல்லது OK அழுத்திய பிறகு</string>
     <string name="iptv_side_menu_menu_features">"பக்கப்பட்டி"</string>
     <string name="phone_same_menu">"பக்கப்பட்டியை டிவியுடன் ஒத்திசை"</string>
+    <string name="phone_menu_bar">"மெனு பட்டி"</string>
+    <string name="phone_sync_menu_bar">"மெனு பட்டியை டிவியுடன் ஒத்திசை"</string>
+    <string name="phone_app_bar">"சூழல் மெனு பட்டி"</string>
+    <string name="phone_app_bar_sub">"nuTube மற்றும் இசையில், பட்டி அந்தப் பயன்பாட்டின் பக்கங்களைக் காட்டும். Nuvio பக்கங்கள் அனைத்தும் மேலும் என்பதில் இருக்கும்."</string>
     <string name="phone_same_menu_on">"இந்தச் சாதனமும் உங்கள் டிவியும் ஒரே பக்கங்கள், வரிசை, தொடக்கப் பக்கத்தைப் பகிர்கின்றன."</string>
     <string name="phone_last_profile_sub">சுயவிவரத் தேர்வைத் தவிர்த்து, இந்தச் சாதனத்தில் கடைசியாகப் பயன்படுத்திய சுயவிவரத்தைத் திறக்கும். உங்கள் டிவியின் சொந்தத் தேர்வு மாறாது.</string>
     <string name="phone_same_menu_off">"இந்தச் சாதனத்திற்குச் சொந்தப் பக்கங்கள், வரிசை, தொடக்கப் பக்கம் உள்ளன."</string>

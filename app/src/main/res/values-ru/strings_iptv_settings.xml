@@ -753,6 +753,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">После смены канала или нажатия OK</string>
     <string name="iptv_side_menu_menu_features">"Боковая панель"</string>
     <string name="phone_same_menu">"Синхронизировать панель с телевизором"</string>
+    <string name="phone_menu_bar">"Панель меню"</string>
+    <string name="phone_sync_menu_bar">"Синхронизировать панель меню с телевизором"</string>
+    <string name="phone_app_bar">"Контекстная панель меню"</string>
+    <string name="phone_app_bar_sub">"В nuTube и Музыке панель показывает страницы этого приложения. Все страницы Nuvio находятся в разделе «Ещё»."</string>
     <string name="phone_same_menu_on">"На этом устройстве и телевизоре одни и те же страницы, их порядок и стартовая страница."</string>
     <string name="phone_last_profile_sub">Пропускает выбор профиля и открывает последний профиль, использованный на этом устройстве. У телевизора остаётся своя настройка.</string>
     <string name="phone_same_menu_off">"У этого устройства свои страницы, их порядок и стартовая страница."</string>

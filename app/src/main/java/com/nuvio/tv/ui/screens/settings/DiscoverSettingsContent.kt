@@ -144,7 +144,7 @@ internal fun DiscoverSettingsContent(
         item(key = "header") {
             SettingsDetailHeader(
                 title = stringResource(R.string.nav_discover),
-                subtitle = stringResource(if (on) R.string.discover_settings_subtitle else R.string.discover_settings_off_note)
+                subtitle = if (on) stringResource(R.string.discover_settings_subtitle) else com.nuvio.tv.mobile.menuSettingsPath(R.string.discover_settings_off_note)
             )
         }
         if (!ready) {

@@ -749,6 +749,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Nakon promjene kanala ili pritiska na OK</string>
     <string name="iptv_side_menu_menu_features">"Bočna traka"</string>
     <string name="phone_same_menu">"Sinhroniziraj bočnu traku s TV-om"</string>
+    <string name="phone_menu_bar">"Traka menija"</string>
+    <string name="phone_sync_menu_bar">"Sinhroniziraj traku menija s TV-om"</string>
+    <string name="phone_app_bar">"Kontekstualna traka menija"</string>
+    <string name="phone_app_bar_sub">"U nuTubeu i Muzici traka prikazuje stranice te aplikacije. Sve Nuvio stranice su pod Više."</string>
     <string name="phone_same_menu_on">"Ovaj uređaj i TV dijele iste stranice, redoslijed i početnu stranicu."</string>
     <string name="phone_last_profile_sub">Preskoči izbor profila i otvori posljednji profil korišten na ovom uređaju. Vaš TV zadržava svoj izbor.</string>
     <string name="phone_same_menu_off">"Ovaj uređaj ima svoje stranice, redoslijed i početnu stranicu."</string>

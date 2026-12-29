@@ -308,6 +308,14 @@ fun YouTubeScreen(
         search.collapse()
     }
 
+    fun openTab(tab: YtTab) {
+        collapseSearch()
+        if (upright && state.tab == tab && state.subTitle == null && !state.isEmpty) phoneTopTick++ else viewModel.selectTab(tab)
+    }
+    // On a phone the tabs and Search are in the bar at the bottom.
+    val inBar = com.nuvio.tv.mobile.rememberAppBarOn()
+    if (inBar) NuTubeBarPages(tabs, state, search, ::openTab)
+
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
     com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null, beside = upright)
@@ -363,14 +371,14 @@ fun YouTubeScreen(
                 val searchBox = @Composable {
                     // Upright it opens over the whole line, with room for the microphone.
                     val width = if (upright) LocalConfiguration.current.screenWidthDp.dp - lineStart - CARD_EDGE - CHIP_FOCUS_GAP - NUVIO_TAB_ROUND - 12.dp else SEARCH_WIDTH
-                    NuTubeSearchBox(search, suggestions, headerDownFocus, viewModel::suggest, viewModel::search, openWidth = width)
+                    NuTubeSearchBox(search, suggestions, headerDownFocus, viewModel::suggest, viewModel::search, openWidth = width, iconShown = !inBar)
                 }
                 // Upright, as in the YouTube app: the tabs first, then Search and your profile, which make way for the search box.
                 val searching = upright && (search.expanded || search.shown)
                 if (!upright) searchBox()
                 // The tabs, or the name of the channel or playlist you're in.
                 if (!searching) Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                    val subTitle = state.subTitle
+                    val subTitle = state.subTitle ?: (if (state.tab == YtTab.HOME) "nuTube" else stringResource(state.tab.titleRes)).takeIf { inBar }
                     if (subTitle != null && state.channel != null) {
                         // A channel's name is in its header, under this line.
                         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
@@ -415,8 +423,7 @@ fun YouTubeScreen(
                                         modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                     ) {
                                         if (tabMove.placeAt(tab.name, tabs.map { it.name })) return@TabChip
-                                        collapseSearch()
-                                        if (upright && state.tab == tab && !state.isEmpty) phoneTopTick++ else viewModel.selectTab(tab)
+                                        openTab(tab)
                                     }
                                 } }
                             }
