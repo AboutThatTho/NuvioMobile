@@ -740,7 +740,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvMusic.kt`: TvMusicPage()
 - `MobileTvNuTube.kt`: TvNuTubePage()
 - `MobileTvParty.kt`: PartyLine(), TvPartyPage()
-- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), MobileOnTvBar(), +6
+- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), MobileSleepingTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), +7
 - `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -877,6 +877,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/discover
 
+- `ClassicDiscoverScreen.kt`: ClassicDiscoverActions, ClassicDiscoverScreen(), ClassicDiscoverContent()
+- `ClassicDiscoverViewModel.kt`: ClassicCatalog, ClassicDiscoverState, classicCatalogs(), ClassicDiscoverViewModel
 - `DiscoverAddToMix.kt`: DiscoverAddToMixViewModel, discoverMixPreview(), HideDialogWindowWhile(), DiscoverAddToMixLine(), DiscoverAddToMixDialog(), DiscoverMixNameDialog()
 - `DiscoverCountryPage.kt`: DiscoverCountryState, DiscoverCountryViewModel, discoverCountryName(), discoverCountryRowName(), discoverCountryWhy(), DiscoverCountryTabs(), discoverCountryTabKey(), DiscoverCountryTiles(), DiscoverCountryFirstFocus()
 - `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverArtLabel(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +5
@@ -886,6 +888,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixScreen.kt`: DiscoverMixScreen()
 - `DiscoverMixViewModel.kt`: comingWithout(), mixQueueTiles(), DiscoverMixUiState, DiscoverMixViewModel
 - `DiscoverNavViewModel.kt`: DiscoverNavViewModel
+- `DiscoverOn.kt`: DiscoverStoreEntryPoint, discoverStoreOrNull(), rememberDiscoverOn(), rememberDiscoverPersonalized()
 - `DiscoverPageParts.kt`: DISCOVER_BACKDROP_WIDTH, DISCOVER_TILE_IMAGE_WIDTH, DiscoverBackdrop(), DiscoverWord(), discoverCentredStyle(), discoverCardColors(), discoverCardBorder(), DiscoverCircle(), CIRCLE, DiscoverTabItem, +6
 - `DiscoverPickerScreen.kt`: DiscoverPickerScreen()
 - `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
@@ -1755,6 +1758,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
 
+- `ClassicDiscoverScreenTest.kt`: ClassicDiscoverScreenTest, ClassicDiscoverRemoteTest
+- `ClassicDiscoverViewModelTest.kt`: ClassicDiscoverViewModelTest
 - `DiscoverKidsLeftoversTest.kt`: DiscoverKidsLeftoversTest
 - `DiscoverKidsMoodsTest.kt`: DiscoverKidsMoodsTest
 - `DiscoverMixOwnTest.kt`: DiscoverMixOwnTest
@@ -3651,6 +3656,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
+
+## tv/mobile
+
+- `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
+- `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 
 ## tv/settings/sharing
 

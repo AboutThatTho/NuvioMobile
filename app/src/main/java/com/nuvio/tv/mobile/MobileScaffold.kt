@@ -246,6 +246,7 @@ internal fun MobileMoreSheet(
             }
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
         }
+        MobileSleepingTvRow(close)
         pages.forEach { item ->
             val selected = item.route == selectedRoute
             MobileSheetRow(item.label, selected, onClick = { close { onSelect(item) } }) {

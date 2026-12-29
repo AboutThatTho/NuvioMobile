@@ -24,6 +24,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 internal interface TvLinkOwner {
     val name: String
     val state: StateFlow<TvState>
+    /** False in standby. */
+    val awake: Boolean
     fun knows(phone: String): Boolean
     /** Why nobody can be asked about a new phone now, or null. */
     suspend fun cannotAsk(): Refusal?
@@ -70,7 +72,9 @@ internal class TvLinkServer(private val identity: TvLinkIdentity, private val ow
         val key = TvLinkIdentity.peerOf(phone.session)
         val input = DataInputStream(phone.inputStream.buffered())
         val out = DataOutputStream(phone.outputStream.buffered())
-        val hello = TvLinkWire.fromPhone(input) as? PhoneSays.Hello ?: return
+        val first = TvLinkWire.fromPhone(input)
+        if (first == PhoneSays.Look) return TvLinkWire.send(out, TvSays.Here(owner.awake))
+        val hello = first as? PhoneSays.Hello ?: return
         if (!owner.knows(key) && !letIn(key, hello, input, out)) return
         TvLinkWire.send(out, TvSays.Welcome(owner.name))
         owner.connected(key)

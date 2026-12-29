@@ -229,6 +229,9 @@ Everything since 1.3.0-beta.3.
 - On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
 - Discover: a new Personalized Discover switch in Settings › Sidebar › Discover. Off, Discover is base Nuvio's page again: browse your add-ons by type, catalog and genre. Our picks, moods, channels and their Home rows go, your ratings stay, and you can still rate.
 - Discover set to Off now also clears its rows from Home and stops making picks in the background. Rating movies and shows, and your trackers, go on as before.
+- With more than one TV, the phone now finds them all more reliably. Switch TV in the remote moves you to another one, and Disconnect shows the TVs you can connect to instead.
+- The Connect bar on the phone goes away while the TV is in standby. You can still connect from More, and the first button you press wakes the TV.
+- The phone's remote now works in other apps on the TV too, like Spotify. Press Control Other Apps once and type the code the TV shows. Google TV and Android TV only, not Fire TV.
 
 ## 1.3.0-beta.3
 
