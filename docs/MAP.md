@@ -1926,6 +1926,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `UpdatedBannerTest.kt`: UpdatedBannerTest
 
+## ffmpeg-decoder-downmix/src/main/java/androidx/media3/decoder/ffmpeg
+
+- `EncodedEosDecoder.java`
+
 ## mediaservicecore/j2v8
 
 - `build.gradle.kts`
