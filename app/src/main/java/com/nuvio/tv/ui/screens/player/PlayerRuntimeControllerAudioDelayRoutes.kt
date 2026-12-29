@@ -254,8 +254,7 @@ internal fun PlayerRuntimeController.applyAudioTranscodingModeInPlace(
         eac3EncoderAvailable = Eac3TranscodingSupport.available,
         retryEac3AtFiveOne = retryEac3AtFiveOneForStreamUrl == currentStreamUrl
     )
-    val needsCapabilitiesRebuild = previousPlan.forceAc3Capabilities != newPlan.forceAc3Capabilities
-    if (needsCapabilitiesRebuild &&
+    if (com.nuvio.tv.core.player.AudioTranscodingPolicy.needsNewPlayer(previousPlan, newPlan, _exoPlayer?.audioFormat) &&
         currentInternalPlayerEngine == com.nuvio.tv.data.local.InternalPlayerEngine.EXOPLAYER &&
         _exoPlayer != null
     ) {
