@@ -739,7 +739,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvMusic.kt`: TvMusicPage()
 - `MobileTvNuTube.kt`: TvNuTubePage()
 - `MobileTvParty.kt`: PartyLine(), TvPartyPage()
-- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), MobileOnTvBar(), +6
+- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), MobileSleepingTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), +7
 - `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -1934,6 +1934,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/testFull/java/com/nuvio/tv/core/plugin/cloudstream
 
 - `ExtensionThreadsTest.kt`: ExtensionThreadsTest
+
+## app/src/testFull/java/com/nuvio/tv/updater
+
+- `UpdateCheckIntervalTest.kt`: UpdateCheckIntervalTest
 
 ## app/src/testFull/java/com/nuvio/tv/updater/ui
 
@@ -3645,6 +3649,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
+
+## tv/mobile
+
+- `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
+- `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 
 ## tv/settings/sharing
 
