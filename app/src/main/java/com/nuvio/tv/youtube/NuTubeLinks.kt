@@ -37,6 +37,8 @@ internal fun YouTubeViewModel.openLink(
     // The page's own feed must not load over what the link opens.
     feedRequested = true
     closeShorts()
+    // Not for a video: it starts first, and the TV client is made ready after it (resolveBlocking).
+    if (link !is NuTubeLinks.Link.Video) warmUpTv()
     when (link) {
         is NuTubeLinks.Link.Search -> search(link.query)
         is NuTubeLinks.Link.Channel -> openLinkedChannel(link)
