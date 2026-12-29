@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Odkrywaj przenosi się do Szukaj. Przywrócisz to w Ustawienia › Pasek boczny"</string>
     <string name="sidebar_page_hide_calendar">"Wraca samo, gdy twoje seriale mają nadchodzące odcinki. Całkiem wyłączysz to w Ustawienia › Pasek boczny"</string>
     <string name="sidebar_page_hide_live_tv">"Wyłącza też rząd TV na żywo na ekranie głównym i kanały w Szukaj. Przywrócisz to w Ustawienia › Pasek boczny"</string>
-    <string name="sidebar_page_hide_sports">"Wyłącza też przypomnienia o meczach i wyniki. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_sports_stays_on">"Obserwowane drużyny, przypomnienia o meczach i wyniki w telewizji na żywo pozostają włączone."</string>
     <string name="sidebar_page_hide_on_demand">"Filmy i seriale nadal są w Szukaj. Przywrócisz to w Ustawienia › Pasek boczny"</string>
     <string name="sidebar_page_hide_recordings">"Nagrania zostają w TV na żywo. Przywrócisz to w Ustawienia › Pasek boczny"</string>
     <string name="sidebar_page_hide_downloads">"Pobrane zostają w Na żądanie i Bibliotece. Przywrócisz to w Ustawienia › Pasek boczny"</string>

@@ -46,7 +46,10 @@ class DiscoverCatalogProviderTest {
             every { getString(any(), *anyVararg()) } returns "text"
         }
         val engine = mockk<DiscoverEngine> { every { this@mockk.pool } returns MutableStateFlow(pool) }
-        val store = mockk<DiscoverStore> { every { this@mockk.profile } returns flowOf(profile) }
+        val store = mockk<DiscoverStore> {
+            every { this@mockk.profile } returns flowOf(profile)
+            every { on } returns discoverOn
+        }
         val folders = mockk<DiscoverFolderSupport> {
             every { changes } returns kotlinx.coroutines.flow.emptyFlow()
             coEvery { withoutSeen(any()) } answers { firstArg<List<MetaPreview>>().filterNot { it.id in hide } }
@@ -63,13 +66,17 @@ class DiscoverCatalogProviderTest {
             every { this@mockk.pool } returns pool
             coEvery { loadSaved() } answers { pool.value = saved }
         }
-        val store = mockk<DiscoverStore> { every { this@mockk.profile } returns flowOf(DiscoverProfile()) }
+        val store = mockk<DiscoverStore> {
+            every { this@mockk.profile } returns flowOf(DiscoverProfile())
+            every { on } returns discoverOn
+        }
         val folders = mockk<DiscoverFolderSupport> { every { changes } returns kotlinx.coroutines.flow.emptyFlow() }
         val sync = mockk<com.nuvio.tv.core.discover.sync.DiscoverRatingSync>(relaxed = true)
         return DiscoverCatalogProvider(artwork, context, engine, store, mockk(relaxed = true), folders, mockk(relaxed = true), dagger.Lazy { sync })
             .also { started += it }
     }
 
+    private val discoverOn = MutableStateFlow(true)
     private val started = mutableListOf<DiscoverCatalogProvider>()
 
     @After
@@ -94,6 +101,18 @@ class DiscoverCatalogProviderTest {
         kotlinx.coroutines.delay(200)
         assertEquals(2, seen.size)
         job.cancel()
+    }
+
+    @Test
+    fun `with Discover off its rows leave Home, and come back with it`() = runBlocking {
+        discoverOn.value = false
+        val p = startingProvider(MutableStateFlow(null), fullPool)
+        assertTrue(p.addonsFlow().first().isEmpty())
+        discoverOn.value = true
+        assertTrue(p.addonsFlow().first().isNotEmpty())
+        // A tile's page still opens, from a list or a channel someone saved.
+        discoverOn.value = false
+        assertTrue(p.collectionForFolders(DiscoverCatalogProvider.TILES_COLLECTION_ID) != null)
     }
 
     @Test

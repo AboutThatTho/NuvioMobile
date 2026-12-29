@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  প্লে বারের বিন্যাস"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  প্লেলিস্টের গ্রুপ যোগ করুন"</string>
     <string name="iptv_gear_quick_channels_back">"‹  দ্রুত চ্যানেল"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"অ্যাপে কী আছে, সাইড মেনুতে তার ক্রম এবং যে পেজে অ্যাপ খোলে। বন্ধ করা পেজ সবখানেই বন্ধ থাকে।"</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"অ্যাপে কী আছে, সাইড মেনুতে তার ক্রম এবং যে পেজে অ্যাপ খোলে।"</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK পেজ চালু বা বন্ধ করে। তীরচিহ্ন এটিকে মেনুতে উপরে বা নিচে সরায়।"</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"বন্ধ: সেটিংস সাইড মেনু থেকে সরে যায়। হোমের উপরের গিয়ার দিয়ে তবু খোলা যায়।"</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio-র পেজ ও Live TV পেজের মাঝের সরু রেখা। বন্ধ: পেজগুলো একটু কাছাকাছি থাকে।"</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"আপনার শোর (দেখার ইতিহাস, লাইব্রেরি বা বেল) পর্ব আসতে শুরু করলে মেনুতে নিজে থেকেই দেখা যায়"</string>
     <string name="iptv_settings_always_in_the_menu">"সবসময় মেনুতে"</string>
     <string name="iptv_settings_live_tv_subtitle">"গাইড, রেকর্ডিং, হোমে Live TV সারি ও সার্চে চ্যানেল"</string>
-    <string name="iptv_settings_sports_subtitle">"স্পোর্টস পাতা, খেলার রিমাইন্ডার ও ইনফো বারে স্কোর"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"বন্ধ: কোনো On Demand পাতা নেই, সার্চ বা স্ট্রিম তালিকায় On Demand নেই"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"মেনুতে নেই। আপনার প্রোভাইডারের মুভি ও সিরিজ তবুও সার্চ ও স্ট্রিম তালিকায় দেখা যায়"</string>
     <string name="iptv_settings_on_demand_subtitle">"আপনার প্রোভাইডারের মুভি ও সিরিজ: পাতা, সার্চ ও স্ট্রিম তালিকায়"</string>

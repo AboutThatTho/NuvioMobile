@@ -822,7 +822,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  تخطيط شريط التشغيل"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  إضافة مجموعة من قائمة التشغيل"</string>
     <string name="iptv_gear_quick_channels_back">"‹  القنوات السريعة"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"محتويات التطبيق وترتيبها في القائمة الجانبية والصفحة التي يفتح عليها. الصفحة المعطّلة تكون معطّلة في كل مكان."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"محتويات التطبيق وترتيبها في القائمة الجانبية والصفحة التي يفتح عليها."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK يشغّل الصفحة أو يوقفها. والأسهم تحركها في القائمة."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"معطّل: تختفي الإعدادات من القائمة الجانبية. ويبقى الترس أعلى الرئيسية يفتحها."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"الخط الرفيع بين صفحات Nuvio وصفحات Live TV. معطّل: تتقارب الصفحات قليلًا."</string>
@@ -905,7 +905,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"يظهر في القائمة تلقائيًا عندما يكون لعروضك (سجل المشاهدة أو المكتبة أو جرس) حلقات قادمة"</string>
     <string name="iptv_settings_always_in_the_menu">"دائمًا في القائمة"</string>
     <string name="iptv_settings_live_tv_subtitle">"الدليل، والتسجيلات، وصف Live TV في الرئيسية، والقنوات في البحث"</string>
-    <string name="iptv_settings_sports_subtitle">"صفحة الرياضة، وتذكيرات المباريات، والنتائج على شريط المعلومات"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"متوقف: لا صفحة On Demand، ولا On Demand في البحث أو في قائمة البث"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"ليس في القائمة. ما زالت أفلام ومسلسلات مزوّدك تظهر في البحث وفي قائمة البث"</string>
     <string name="iptv_settings_on_demand_subtitle">"أفلام ومسلسلات مزوّدك: الصفحة، وفي البحث وفي قائمة البث"</string>

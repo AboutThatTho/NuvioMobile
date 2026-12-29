@@ -266,6 +266,7 @@ to change a line, change the KDoc.
   - `openLink()`: Opens [link] in this device's browser, with [copy] (a sign-in code) ready to paste; says so when it can't, as on a TV without a browser.
   - `OpenLinkButton()`: Beside every QR code, on a TV, tablet or phone: the same page opened here, without a second device to scan it with.
   - `openLinkLabel()`
+  - `googleCodeLink()`: Google's page for approving a device's [code].
   - `shownLink()`: An address as people read it: no "https://", and none of the code that follows a "?".
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
@@ -706,6 +707,8 @@ to change a line, change the KDoc.
   - `realtimeUrl()`
 - `SafeApiCall.kt`
   - `safeApiCall()`
+- `SharedHttp.kt`
+  - `SharedHttp`: The one client every ordinary request is built from: features share its connections, threads and security set-up instead of each keeping their own, and keep...
 - `SourceNetworkRecovery.kt`
   - `SourceNetworkRecovery`: App-scoped recovery signal for metadata; ordinary VPN traffic polls are deliberately ignored.
   - `SourceNetworkRecoveryState`: Keep initial/duplicate callbacks and unverified Android VPN interfaces from triggering retries.

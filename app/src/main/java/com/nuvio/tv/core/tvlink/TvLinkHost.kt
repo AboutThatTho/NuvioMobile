@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.os.PowerManager
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -16,6 +17,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
+import com.nuvio.tv.core.launcher.LauncherInFront
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.core.player.WatchQueue
@@ -41,6 +43,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -103,6 +106,7 @@ internal object TvLinkHost : TvLinkOwner {
 
     override lateinit var name: String
     override val state = MutableStateFlow(TvState())
+    override val awake: Boolean get() = context.getSystemService(PowerManager::class.java)?.isInteractive != false
 
     fun start(appContext: Context) {
         if (::context.isInitialized) return
@@ -119,14 +123,22 @@ internal object TvLinkHost : TvLinkOwner {
         }
     }
 
-    /** Tells phones on the network that this TV is here, again on each network it joins. */
+    /** Tells phones on the network that this TV is here, again on each network it joins, and for as long as it isn't in standby. */
     private fun advertise(port: Int, key: String) {
         val nsd = context.getSystemService(NsdManager::class.java) ?: return
-        fun register() {
+        fun register(tries: Int = 5) {
             advert?.let { runCatching { nsd.unregisterService(it) } }
+            advert = null
+            if (!LauncherInFront.screenIsOn.value) return
             val listener = object : NsdManager.RegistrationListener {
                 override fun onServiceRegistered(info: NsdServiceInfo) = Unit
-                override fun onRegistrationFailed(info: NsdServiceInfo, code: Int) = Unit
+                override fun onRegistrationFailed(info: NsdServiceInfo, code: Int) {
+                    val failed = this
+                    scope.launch {
+                        delay(5_000L)
+                        if (advert === failed && tries > 0) { advert = null; register(tries - 1) }
+                    }
+                }
                 override fun onServiceUnregistered(info: NsdServiceInfo) = Unit
                 override fun onUnregistrationFailed(info: NsdServiceInfo, code: Int) = Unit
             }
@@ -144,6 +156,7 @@ internal object TvLinkHost : TvLinkOwner {
                 override fun onAvailable(network: Network) { scope.launch { register() } }
             })
         }.onFailure { register() }
+        scope.launch { LauncherInFront.screenIsOn.drop(1).collect { register() } }
     }
 
     override fun knows(phone: String) = known.name(phone) != null
@@ -216,6 +229,10 @@ internal object TvLinkHost : TvLinkOwner {
     override fun act(phone: String, message: PhoneSays) {
         scope.launch {
             if (phones.remove(phone)) phones += phone // The one used last
+            if (!awake && (message is PhoneSays.Play || message is PhoneSays.Key)) {
+                wake()
+                if (message is PhoneSays.Key) return@launch // As on the TV's own remote, the first press only wakes it
+            }
             when (message) {
                 is PhoneSays.Key -> return@launch keys.press(phone, message.key, message.phase)
                 is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || message.what.movedAtMs >= 0L || !inFront() || playlist?.play(message.what.id) != true) {
@@ -277,10 +294,17 @@ internal object TvLinkHost : TvLinkOwner {
     private fun tell() {
         val now = look()
         val area = area(now)
-        state.value = now.copy(given = given, search = TvSearch(area, searches.of(area)), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        state.value = now.copy(awake = awake, given = given, search = TvSearch(area, searches.of(area)), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null
+
+    @Suppress("DEPRECATION") // The new way needs a page on screen, and there is none in standby
+    private fun wake() {
+        runCatching {
+            context.getSystemService(PowerManager::class.java).newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "nuvio:phone").acquire(1_000L)
+        }
+    }
 
     private fun bringUp() {
         runCatching {
@@ -328,7 +352,7 @@ internal object TvLinkHost : TvLinkOwner {
     /** The game that is on a channel. None with Hide Scores on: the page about it is all scores. */
     private fun gameOn(channel: String): OnTvGame? {
         val settings = EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java).sportsRepository().settings.value
-        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.showInSidebar && !settings.hideScores && it.away != null && it.home != null } ?: return null
+        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.inUse && !settings.hideScores && it.away != null && it.home != null } ?: return null
         return OnTvGame(SportsEventCodec.encode(listOf(game)), settings.scoreDelaySeconds * 1_000L)
     }
 

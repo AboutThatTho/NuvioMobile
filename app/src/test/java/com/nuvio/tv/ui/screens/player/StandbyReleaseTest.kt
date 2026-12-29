@@ -63,4 +63,16 @@ class StandbyReleaseTest {
         runCurrent()
         verify(exactly = 0) { any<PlayerRuntimeController>().releasePlayer(any(), any()) }
     }
+
+    @Test
+    fun `a video left open under another page gives up its player when another plays`() = runTest {
+        val left = film()
+        val next = film(away = false)
+        left.takesOverFromLast()
+        next.takesOverFromLast()
+        verify(exactly = 1) { left.releasePlayer(flushPlaybackState = false, keepTorrentStream = any()) }
+        verify(exactly = 1) { left.pendingBackgroundCrashRecovery = true }
+        next.takesOverFromLast()
+        verify(exactly = 0) { next.releasePlayer(any(), any()) }
+    }
 }

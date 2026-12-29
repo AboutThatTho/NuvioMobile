@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.SignInPage
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -47,7 +49,9 @@ internal fun SiloSignInDialog(
 ) {
     val flow = viewModel.siloSignIn
     val state by flow.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     LaunchedEffect(Unit) { flow.start(onConnected) }
+    LaunchedEffect(flow) { flow.state.collect { if (it.step != SiloSignInStep.CODE) SignInPage.comeBack(context) } }
     DisposableEffect(Unit) { onDispose { flow.close() } }
     val busy = state.busy || state.step == SiloSignInStep.SIGNING_IN
     val serverName = state.server?.name

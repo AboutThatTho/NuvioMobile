@@ -9,6 +9,8 @@ import android.util.JsonReader
 import android.util.JsonToken
 import android.os.SystemClock
 import android.util.Log
+import com.nuvio.tv.core.runtime.BackgroundJobs
+import com.nuvio.tv.core.runtime.JobNeed
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.PlaylistSource
@@ -208,7 +210,7 @@ class OnDemandRepository @Inject constructor(
                     // At start-up lists already leave marked titles out; the background check
                     // waits until the app has settled.
                     first = false
-                    if (on) { kotlinx.coroutines.delay(START_DELAY_MS); startLanguageCheck() }
+                    if (on) { kotlinx.coroutines.delay(START_DELAY_MS); if (pageOn()) startLanguageCheck() }
                     return@collect
                 }
                 if (on) {
@@ -236,21 +238,30 @@ class OnDemandRepository @Inject constructor(
             // a busy box made those lookups miss, leaving the home hero without year, genres
             // and description).
             kotlinx.coroutines.delay(START_DELAY_MS)
-            // Release years for titles imported before years were read from their names.
-            runCatching { db.fillMissingYears() }
-            // Space freed since last time (a playlist removed, smaller catalogs) back to the box.
-            com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-            runCatching { db.compact() }
-            // Learn each provider's title tags (for catalogs imported before this existed).
-            runCatching {
-                db.loadPrefixes()
-                prefs.playlists.first().filter { it.hasVod && it.importVod }.forEach { pl ->
-                    if (!db.hasLearnedPrefixes(pl.id)) db.learnPrefixes(pl.id)
+            // Off (Settings → Sidebar): none of it until it is switched on. The saved catalogs stay.
+            prefs.settings.first { it.onDemandEnabled }
+            BackgroundJobs.run("On Demand upkeep", JobNeed.LATER) {
+                // Release years for titles imported before years were read from their names.
+                runCatching { db.fillMissingYears() }
+                // Space freed since last time (a playlist removed, smaller catalogs) back to the box.
+                runCatching { db.compact() }
+                // Learn each provider's title tags (for catalogs imported before this existed).
+                runCatching {
+                    db.loadPrefixes()
+                    prefs.playlists.first().filter { it.hasVod && it.importVod }.forEach { pl ->
+                        if (!db.hasLearnedPrefixes(pl.id)) db.learnPrefixes(pl.id)
+                    }
+                    _version.value++
                 }
-                _version.value++
             }
             fillTitleKeys()
-            refresh(force = false)
+            BackgroundJobs.run("On Demand catalogs", JobNeed.LATER, limitMs = 20 * 60_000L) { refresh(force = false) }
+            // The launcher can run for weeks: each catalog comes up to date once a day, not only at a start.
+            while (true) {
+                kotlinx.coroutines.delay(DUE_CHECK_MS)
+                prefs.settings.first { it.onDemandEnabled }
+                if (catalogDue()) BackgroundJobs.run("On Demand catalogs", JobNeed.LATER, limitMs = 20 * 60_000L) { refresh(force = false) }
+            }
         }
         // A login with movies and series that arrives or is switched on later (from Google Drive
         // sync or a restore, which used to leave On Demand empty until "Update now" or a restart):
@@ -262,6 +273,18 @@ class OnDemandRepository @Inject constructor(
                 .drop(1)
                 .collect { refreshSoon() }
         }
+        // Switched on again: bring the catalogs up to date now, not at the next start.
+        scope.launch {
+            prefs.settings.map { it.onDemandEnabled }.distinctUntilChanged().drop(1).collect { on -> if (on) refreshSoon() else languages.stopSweep() }
+        }
+    }
+
+    private suspend fun pageOn() = prefs.settings.first().onDemandEnabled
+
+    /** Whether a provider's movies and series were last imported a day or more ago. */
+    internal suspend fun catalogDue(now: Long = System.currentTimeMillis()): Boolean {
+        val stamps = prefs.onDemandImportTimes()
+        return prefs.playlists.first().any { it.enabled && it.hasVod && it.importVod && now - (stamps[it.id] ?: 0L) >= REFRESH_MS }
     }
 
     private val keysMutex = Mutex()
@@ -310,7 +333,9 @@ class OnDemandRepository @Inject constructor(
         dropped.forEach { prefs.setOnDemandImportTime(it, 0L) }
         val stamps = prefs.onDemandImportTimes()
         val now = System.currentTimeMillis()
+        val on = pageOn()
         for (pl in playlists) {
+            if (!force && !on) break // The page is off: nothing is downloaded by itself
             if (onlyId != null && pl.id != onlyId) continue
             val last = stamps[pl.id] ?: 0L
             if (!force && now - last < REFRESH_MS) continue
@@ -351,8 +376,10 @@ class OnDemandRepository @Inject constructor(
             runCatching { db.markForeign(pl.id) }
             _version.value++
         }
-        fillTitleKeys()
-        if (hideForeign) startLanguageCheck()
+        if (on || force) {
+            fillTitleKeys()
+            if (hideForeign) startLanguageCheck()
+        }
         _hasContent.value = runCatching { db.hasAny() }.getOrDefault(_hasContent.value)
         // A problem stays visible in Settings → Live TV → On Demand (no more silent failures).
         // Every login's problem, not only the last one imported.
@@ -1339,6 +1366,8 @@ class OnDemandRepository @Inject constructor(
         private const val TAG = "OnDemand"
         /** Re-import each provider once a day. */
         private const val REFRESH_MS = 24L * 60 * 60 * 1000
+        /** How often a running app looks whether a catalog is due. */
+        private const val DUE_CHECK_MS = 60 * 60_000L
         /** How long a list waits for its unchecked titles' languages before showing ("Hide non-English titles"). */
         private const val PAGE_CHECK_MS = 2_500L
         /** Search results checked before showing (the best matches; the rest are checked in the background). */

@@ -229,6 +229,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             // granted the permission. Reads system settings, so it runs off the main thread.
             runCatching { com.nuvio.tv.core.launcher.AccessibilityWatchdog.start(this) }
             runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Speed-up compile at standby
+            if (!com.nuvio.tv.mobile.MobileMode.isPhoneDevice(this)) com.nuvio.tv.core.launcher.StandbyRestart.start(this)
         }
     }
 

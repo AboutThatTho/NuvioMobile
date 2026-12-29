@@ -61,7 +61,7 @@ enum class CloudPrompt {
 }
 
 /** The first-run setup's look for a setup this account already saved ([LiveTvCloudSync.lookForSaved]). */
-enum class SavedSetup { LOOKING, FOUND, NONE }
+enum class SavedSetup { LOOKING, FOUND, CANT_OPEN, NONE }
 
 /** This device starting from the Google Drive backup, as its saved setup can't open here yet ([LiveTvCloudSync.startFromDrive]). */
 data class DriveStart(val busy: Boolean = false, val done: Boolean = false, val message: String? = null)
@@ -82,7 +82,7 @@ enum class CloudChoice { UseSaved, Combine, Later }
  *  - connected on a TV with no setup, and a saved copy exists: restored, no question;
  *  - an account with no saved copy and a TV with a setup: asks once whether to back it up;
  *  - an account with a saved copy and a TV with a different setup: asks once what to do;
- *  - after that: syncs by itself (when Live TV settings change, every 15 minutes, and at start).
+ *  - after that: syncs by itself (when Live TV settings change, every 30 minutes, on coming back, and at start).
  */
 @Singleton
 class LiveTvCloudSync @Inject constructor(
@@ -144,21 +144,19 @@ class LiveTvCloudSync @Inject constructor(
         }
         scope.launch {
             while (isActive) {
-                delay(15 * 60_000L)
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle() // Not during a movie or behind another app
-                if (isOn()) syncNow() else vault?.joinIfWaiting()
+                delay(30 * 60_000L)
+                com.nuvio.tv.core.runtime.BackgroundJobs.run("Setup Sync", com.nuvio.tv.core.runtime.JobNeed.SOON) { if (isOn()) syncRound() else vault?.joinIfWaiting() }
             }
         }
         // Back in the app, or the TV was woken: another device may have saved something meanwhile. The few seconds
         // let the internet connection come back first.
         scope.launch {
-            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it && vault?.joinIfWaiting() != true) checkOnReturn() }
+            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it) com.nuvio.tv.core.runtime.BackgroundJobs.run("Setup Sync", com.nuvio.tv.core.runtime.JobNeed.SOON) { if (vault?.joinIfWaiting() != true) checkOnReturn() } }
         }
     }
 
     /** One quiet check for other devices' changes, unless there was one in the last two minutes; tried once more if it fails. */
     internal suspend fun checkOnReturn(retryAfterMs: Long = 20_000) {
-        com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold()
         repeat(2) { attempt ->
             if (attempt > 0) delay(retryAfterMs)
             mutex.withLock {
@@ -353,14 +351,29 @@ class LiveTvCloudSync @Inject constructor(
     /**
      * Whoever already syncs doesn't have to say so again on a new device: it joins with the Nuvio sign-in alone. What to
      * do with a setup of its own is then the only question ([CloudPrompt.Choose]). [SavedSetup.NONE]: nothing found, so
-     * the setup asks whether to sync at all.
+     * the setup asks whether to sync at all. [SavedSetup.CANT_OPEN]: there is one, so syncing is on, but this device has to
+     * wait for its key. It keeps trying, and meanwhile starts from the Google Drive backup if Drive is connected already.
      */
     fun lookForSaved() {
+        if (vault != null && _saved.value == SavedSetup.CANT_OPEN) {
+            if (vault.join.value == null && !_driveStart.value.done) connect()
+            return
+        }
         _saved.value = SavedSetup.LOOKING
         scope.launch {
-            val joining = scope.async { vault != null && joinsByItself() && vault.joinByLogin() }
-            val found = withTimeoutOrNull(LOOK_MS) { joining.await() } == true
-            _saved.value = if (found) SavedSetup.FOUND else SavedSetup.NONE
+            val looking = scope.async {
+                if (vault == null || !joinsByItself()) return@async SetupVault.Found.NOTHING
+                vault.findSaved().takeIf { it != SetupVault.Found.UNREACHABLE } ?: run { delay(1_000); vault.findSaved() }
+            }
+            when (withTimeoutOrNull(LOOK_MS) { looking.await() }) {
+                SetupVault.Found.IN -> _saved.value = SavedSetup.FOUND
+                SetupVault.Found.CANT_OPEN -> {
+                    connect()
+                    _saved.value = SavedSetup.CANT_OPEN
+                    if (drive.account.value != null) startFromDrive()
+                }
+                else -> _saved.value = SavedSetup.NONE
+            }
         }
     }
 
@@ -375,12 +388,14 @@ class LiveTvCloudSync @Inject constructor(
     // ------------------------------------------------------------------ what the settings screen does
 
     fun syncNow() {
+        scope.launch { syncRound() }
+    }
+
+    private suspend fun syncRound() {
         val uid = userId ?: return
-        scope.launch {
-            mutex.withLock {
-                if (!isAccount(uid)) return@withLock
-                if (isEnabled(uid)) reconcileAndReport(uid, doneMessage = text(R.string.iptv_status_sync_up_to_date))
-            }
+        mutex.withLock {
+            if (!isAccount(uid)) return@withLock
+            if (isEnabled(uid)) reconcileAndReport(uid, doneMessage = text(R.string.iptv_status_sync_up_to_date))
         }
     }
 

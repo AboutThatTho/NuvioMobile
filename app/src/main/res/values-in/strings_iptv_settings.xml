@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Tata letak bilah putar"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Tambah grup playlist"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Saluran cepat"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Isi aplikasi, urutannya di menu samping, dan halaman yang terbuka pertama. Halaman yang nonaktif tidak tampil di mana pun."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Isi aplikasi, urutannya di menu samping, dan halaman yang terbuka pertama."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK menyalakan atau mematikan halaman. Panah memindahkannya ke atas atau bawah di menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Nonaktif: Pengaturan hilang dari menu samping. Roda gigi di atas Beranda tetap membukanya."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Garis tipis antara halaman Nuvio dan halaman Live TV. Nonaktif: jarak antarhalaman sedikit lebih rapat."</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Muncul sendiri di menu begitu acaramu (riwayat tontonan, Library, atau lonceng) punya episode yang akan datang"</string>
     <string name="iptv_settings_always_in_the_menu">"Selalu di menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Panduan, Rekaman, baris Live TV di Beranda, dan channel di Pencarian"</string>
-    <string name="iptv_settings_sports_subtitle">"Halaman Olahraga, pengingat pertandingan, dan skor di bar info"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Mati: tidak ada halaman On Demand, tidak ada On Demand di Pencarian atau di daftar stream"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Tidak di menu. Film dan serial penyediamu tetap tampil di Pencarian dan di daftar stream"</string>
     <string name="iptv_settings_on_demand_subtitle">"Film dan serial penyediamu: halaman, di Pencarian, dan di daftar stream"</string>

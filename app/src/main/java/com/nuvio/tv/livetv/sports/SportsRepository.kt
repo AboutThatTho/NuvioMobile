@@ -46,6 +46,7 @@ import javax.inject.Singleton
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.livetv.data.sportsStillNeeded
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
@@ -107,8 +108,8 @@ class SportsRepository @Inject constructor(
 
     // Sports on/off is chosen per profile (Settings → Sidebar): the shared settings
     // carry the first profile's choice, and each other profile's own choice sits on top.
-    val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar) { json, flag ->
-        SportsSettings.fromJson(json).let { if (flag == null) it else it.copy(showInSidebar = flag) }
+    val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar, prefs.sportsStillNeeded) { json, flag, needed ->
+        SportsSettings.fromJson(json).let { it.copy(showInSidebar = flag ?: it.showInSidebar, stillNeeded = needed) }
     }.stateIn(scope, SharingStarted.Eagerly, SportsSettings())
 
     private val savedFollows = prefs.sportsMineJson.map { SportsFollows.fromJson(it) }
@@ -277,7 +278,7 @@ class SportsRepository @Inject constructor(
      * non-league seasons. A game in both counts once (the fresher copy, from the page's days).
      */
     /** Moves on every minute, so games that are over by the clock stop showing as live without new data. */
-    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await() } }
+    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await(); com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle() } }
         .stateIn(scope, SharingStarted.Eagerly, System.currentTimeMillis() / 60_000L)
 
     private class KnownInputs(val ev: List<SportsEvent>, val extra: List<SportsEvent>)
@@ -569,6 +570,7 @@ class SportsRepository @Inject constructor(
             }
         }
         scope.launch {
+            awaitPageInUse()
             // Reading the saved scores is a lot of work at start-up: low priority, so the screen
             // and the video come first.
             val t0 = System.currentTimeMillis()
@@ -609,7 +611,12 @@ class SportsRepository @Inject constructor(
             awaitFirstRound()
             runCatching { updateLoop() }.onFailure { Log.w(TAG, "Sports updates stopped", it) }
         }
-        scope.launch { matchLoop() }
+        scope.launch { awaitPageInUse(); matchLoop() }
+        scope.launch {
+            settings.map { it.inUse }.distinctUntilChanged().collect { on ->
+                if (!on) matcher.releaseIndexes() else if (matchMissed) kickMatch("Sports switched on")
+            }
+        }
     }
 
     internal val otherLeaguesWanted = MutableStateFlow(false)

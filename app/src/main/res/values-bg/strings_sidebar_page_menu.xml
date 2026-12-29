@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"„Открийте“ се мести в „Търсене“. Връща се от Настройки › Странична лента"</string>
     <string name="sidebar_page_hide_calendar">"Връща се само, когато сериалите ви имат предстоящи епизоди. Изключва се напълно от Настройки › Странична лента"</string>
     <string name="sidebar_page_hide_live_tv">"Изключва и реда Live TV в Начало, и каналите в „Търсене“. Връща се от Настройки › Странична лента"</string>
-    <string name="sidebar_page_hide_sports">"Изключва и напомнянията за мачове и резултатите. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_sports_stays_on">"Отборите, които следвате, напомнянията за мачове и резултатите в телевизията на живо остават включени."</string>
     <string name="sidebar_page_hide_on_demand">"Филмите и сериалите пак се показват в „Търсене“. Връща се от Настройки › Странична лента"</string>
     <string name="sidebar_page_hide_recordings">"„Записи“ остава в Live TV. Връща се от Настройки › Странична лента"</string>
     <string name="sidebar_page_hide_downloads">"„Изтегляния“ остава в On Demand и „Библиотека“. Връща се от Настройки › Странична лента"</string>

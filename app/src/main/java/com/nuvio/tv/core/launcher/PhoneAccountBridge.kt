@@ -4,14 +4,17 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 
-/** What the first-run setup offers to connect from the phone after the Nuvio sign-in, in this order. Each can be skipped. */
-internal enum class PhoneAccount(val id: String) { SYNC("sync"), YOUTUBE("youtube") }
+/**
+ * What the first-run setup offers to connect from the phone after the Nuvio sign-in, in this order. Each can be skipped.
+ * [DRIVE] only comes up inside [SYNC], when the saved setup can't open here yet: an older backup to start from.
+ */
+internal enum class PhoneAccount(val id: String) { SYNC("sync"), DRIVE("drive"), YOUTUBE("youtube") }
 
 /**
  * The offer the phone shows now. Once its sign-in is [started] it holds the service's own sign-in page ([link]) and the
  * [code] to enter there, or the [message] that says why that didn't work. [locked]: Setup Sync keeps the setup on our
  * own server rather than in Google Drive, and the page says so. [looking]: whether this account already has a saved
- * setup isn't known yet. [found]: it has, and this TV has one too, so the page asks which to use.
+ * setup isn't known yet, or its backup is being brought in. [found]: it has, and this TV has one too, so the page asks which to use.
  */
 internal data class PhoneAccountStep(
     val account: PhoneAccount,

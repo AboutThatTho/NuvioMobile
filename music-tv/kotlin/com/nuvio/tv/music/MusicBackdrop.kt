@@ -14,6 +14,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.artworkAt
+import com.nuvio.tv.core.network.SharedHttp
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -22,7 +23,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import okhttp3.OkHttpClient
 import okhttp3.Request
 
 /**
@@ -42,7 +42,7 @@ internal object MusicBackdrop {
     /** One picture at a time: they are only ever wanted a card at a time. */
     private val drawing = Mutex()
     private val ready = ConcurrentHashMap<String, String>()
-    private val http = OkHttpClient.Builder()
+    private val http = SharedHttp.builder()
         .connectTimeout(6, TimeUnit.SECONDS)
         .readTimeout(10, TimeUnit.SECONDS)
         .build()

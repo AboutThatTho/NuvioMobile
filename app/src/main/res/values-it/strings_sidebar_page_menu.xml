@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Scopri passa dentro Cerca. Ripristinala in Impostazioni › Barra laterale"</string>
     <string name="sidebar_page_hide_calendar">"Torna da sola quando le tue serie hanno episodi in arrivo. Disattivala del tutto in Impostazioni › Barra laterale"</string>
     <string name="sidebar_page_hide_live_tv">"Disattiva anche la riga TV in diretta nella Home e i canali in Cerca. Ripristinala in Impostazioni › Barra laterale"</string>
-    <string name="sidebar_page_hide_sports">"Disattiva anche i promemoria delle partite e i risultati. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_sports_stays_on">"Le squadre seguite, i promemoria delle partite e i risultati nella TV in diretta restano attivi."</string>
     <string name="sidebar_page_hide_on_demand">"Film e serie restano in Cerca. Ripristinala in Impostazioni › Barra laterale"</string>
     <string name="sidebar_page_hide_recordings">"Registrazioni resta in TV in diretta. Ripristinala in Impostazioni › Barra laterale"</string>
     <string name="sidebar_page_hide_downloads">"Download resta in On Demand e Libreria. Ripristinala in Impostazioni › Barra laterale"</string>

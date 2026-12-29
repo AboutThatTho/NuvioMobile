@@ -65,7 +65,6 @@ class SetupVaultDialogsTest {
     }
 
     @Test fun `waiting to be let in`() = fits { SetupJoinDialog(sync(vault(SetupJoin()))) }
-    @Test fun `waiting to be let in, in the setup`() = fits { SetupJoinDialog(sync(vault(SetupJoin())), inSetup = true) }
     @Test fun `waiting without Google Drive in this build`() = fits { SetupJoinDialog(sync(vault(SetupJoin()), drive = DriveSyncState())) }
     @Test fun `reading the backup`() = fits { SetupJoinDialog(sync(vault(SetupJoin()), DriveStart(busy = true))) }
     @Test fun `no backup there`() = fits { SetupJoinDialog(sync(vault(SetupJoin()), DriveStart(message = "In diesem Google Drive ist keine Nuvio-Sicherung."))) }

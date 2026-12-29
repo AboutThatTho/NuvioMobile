@@ -3,11 +3,11 @@ package com.nuvio.tv.music
 import android.content.Context
 import android.content.SharedPreferences
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
@@ -39,7 +39,7 @@ data class EmbyAlbum(
 )
 
 class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
-    private val client = OkHttpClient.Builder()
+    private val client = SharedHttp.builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(45, TimeUnit.SECONDS)
         .build()

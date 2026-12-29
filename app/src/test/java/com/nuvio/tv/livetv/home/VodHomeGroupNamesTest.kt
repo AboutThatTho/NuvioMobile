@@ -42,6 +42,8 @@ class VodHomeGroupNamesTest {
             every { userState } returns user
             every { settings } returns settingsFlow
             every { playlists } returns MutableStateFlow(emptyList())
+            every { sportsSettingsJson } returns MutableStateFlow(null)
+            every { sportsShowInSidebar } returns MutableStateFlow(null)
         }
         val channels = mockk<LiveTvChannelStore> {
             every { displayChannels } returns MutableStateFlow(emptyList())

@@ -374,7 +374,8 @@ class TraktTrackingProgressProvider @Inject constructor(
     )
 
     private companion object {
-        val MAPPING_CONCURRENCY = maxOf(2, minOf(Runtime.getRuntime().availableProcessors() * 2, 16))
+        /** Each brings a show's whole episode list: more at once kept the box busy, and what is known shows meanwhile. */
+        const val MAPPING_CONCURRENCY = 3
         const val MAPPING_STORAGE_VERSION = 1
         const val MAPPING_MAX_AGE_MS = 30L * 24 * 60 * 60 * 1000
         const val MAPPING_SAVE_DELAY_MS = 1_000L

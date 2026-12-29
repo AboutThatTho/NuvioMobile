@@ -814,7 +814,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Aspectul barei de redare"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Adaugă un grup din playlist"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Canale rapide"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Ce conține aplicația, ordinea din meniul lateral și pagina cu care se deschide. O pagină oprită este oprită peste tot."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Ce conține aplicația, ordinea din meniul lateral și pagina cu care se deschide."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK pornește sau oprește o pagină. Săgețile o mută în meniu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Oprit: Setări dispare din meniul lateral. Rotița din partea de sus a paginii Acasă le deschide în continuare."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Linia subțire dintre paginile Nuvio și paginile Live TV. Oprit: paginile stau puțin mai aproape."</string>
@@ -899,7 +899,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Apare singur în meniu odată ce emisiunile tale (istoric de vizionare, Bibliotecă sau un clopoțel) au episoade care urmează"</string>
     <string name="iptv_settings_always_in_the_menu">"Mereu în meniu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Ghidul, Înregistrările, rândul Live TV de pe Acasă și canalele din Căutare"</string>
-    <string name="iptv_settings_sports_subtitle">"Pagina Sport, mementourile de meciuri și scorurile de pe bara de informații"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Dezactivat: fără pagină On Demand, fără On Demand în Căutare sau în lista de fluxuri"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Nu este în meniu. Filmele și serialele furnizorului tău apar în continuare în Căutare și în lista de fluxuri"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmele și serialele furnizorului tău: pagina, în Căutare și în lista de fluxuri"</string>

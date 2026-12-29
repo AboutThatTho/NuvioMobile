@@ -818,7 +818,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Oynatma çubuğu düzeni"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Oynatma listesi grubu ekle"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Hızlı kanallar"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Uygulamada neler olduğu, yan menüdeki sırası ve açılış sayfası. Kapalı bir sayfa her yerde kapalıdır."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Uygulamada neler olduğu, yan menüdeki sırası ve açılış sayfası."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK bir sayfayı açar veya kapatır. Oklar menüde yukarı veya aşağı taşır."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Kapalı: Ayarlar yan menüden çıkar. Ana sayfanın üstündeki dişli yine açar."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio sayfaları ile Canlı TV sayfaları arasındaki ince çizgi. Kapalı: sayfalar biraz daha yakın durur."</string>
@@ -901,7 +901,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Programlarının (izleme geçmişi, Kitaplık veya zil) yaklaşan bölümleri olunca menüde kendiliğinden görünür"</string>
     <string name="iptv_settings_always_in_the_menu">"Her zaman menüde"</string>
     <string name="iptv_settings_live_tv_subtitle">"Rehber, Kayıtlar, Ana Sayfa\'daki Live TV satırı ve Arama\'daki kanallar"</string>
-    <string name="iptv_settings_sports_subtitle">"Spor sayfası, maç hatırlatmaları ve bilgi çubuğundaki skorlar"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Kapalı: On Demand sayfası yok, Arama\'da veya yayın listesinde On Demand yok"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Menüde değil. Sağlayıcının filmleri ve dizileri Arama\'da ve yayın listesinde yine de görünür"</string>
     <string name="iptv_settings_on_demand_subtitle">"Sağlayıcının filmleri ve dizileri: sayfa, Arama\'da ve yayın listesinde"</string>

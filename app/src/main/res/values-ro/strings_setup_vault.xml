@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Salvează setări, favorite, liste și conectări.</string>
     <string name="setup_vault_needs_nuvio">Conectează-te mai întâi la Nuvio. Așa este găsită configurarea ta salvată.</string>
     <string name="setup_vault_join_title">Aprobă acest dispozitiv</string>
-    <string name="setup_vault_join_body">Deschide cea mai nouă versiune a aplicației pe un dispozitiv care se sincronizează deja, iar acesta se alătură singur.</string>
-    <string name="setup_vault_wait_title">Se așteaptă celălalt dispozitiv</string>
+    <string name="setup_vault_join_body">Deschide cel mai nou Nuvio Launcher pe primul dispozitiv configurat, iar configurarea salvată vine aici singură.</string>
+    <string name="setup_vault_wait_title">Configurarea salvată nu se deschide încă</string>
     <string name="setup_vault_use_drive">Folosește copia din Google Drive</string>
-    <string name="setup_vault_use_drive_note">Completează acum acest dispozitiv. Când se deschide configurarea salvată, alegi ce păstrezi.</string>
+    <string name="setup_vault_use_drive_note">Nu ai acces la acel dispozitiv? Conectează-te la Google pentru o copie mai veche.</string>
     <string name="setup_vault_drive_none">Nu există nicio copie Nuvio în acest Google Drive.</string>
     <string name="setup_vault_later_note">Acest dispozitiv verifică în continuare și se alătură singur imediat ce poate.</string>
     <string name="setup_vault_compare">Verifică dacă ambele dispozitive arată acest număr, apoi confirmă pe amândouă.</string>

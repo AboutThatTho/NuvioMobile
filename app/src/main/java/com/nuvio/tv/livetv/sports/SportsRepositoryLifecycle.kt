@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.sportsInUse
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -16,6 +18,10 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.FIRST_ROUND_FALLBAC
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.MINUTE
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.SAFETY_ROUND
 
+/** Something uses Sports ([com.nuvio.tv.livetv.data.sportsInUse]), or one of its pages is open. */
+internal suspend fun SportsRepository.awaitPageInUse() {
+    combine(prefs.sportsInUse, viewers) { on, open -> on || open > 0 }.first { it }
+}
 /**
  * The first scores round (network) waits, so it doesn't land while Home is loading: until
  * the Sports page opens, a followed team is playing with Scoring Alerts on, or Home has been

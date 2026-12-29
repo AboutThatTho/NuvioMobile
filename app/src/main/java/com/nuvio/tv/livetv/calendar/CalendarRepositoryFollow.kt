@@ -48,12 +48,10 @@ fun CalendarRepository.start() {
         }
         build(fetch = false)
         while (!com.nuvio.tv.livetv.startup.AppSettled.settledFor(afterMs = 30_000, fallbackMs = 45_000)) delay(1_000)
-        refresh(force = false)
-        // Then every few hours while the app is open.
+        // Now, then every few hours while the app is open.
         while (true) {
+            com.nuvio.tv.core.runtime.BackgroundJobs.run("Calendar", com.nuvio.tv.core.runtime.JobNeed.SOON) { if (!isOff) build(fetch = true) }
             delay(3 * CalendarSources.HOUR)
-            com.nuvio.tv.core.launcher.LauncherInFront.await()
-            refresh(force = false)
         }
     }
     // Another Nuvio profile picked: the Calendar and Home's upcoming row held the last

@@ -351,6 +351,8 @@ sealed class MatchReason {
 
 data class SportsSettings(
     val showInSidebar: Boolean = true,
+    /** With the page off: something still on uses Sports (Live TV's scores, a team you follow). Worked out, never saved. */
+    val stillNeeded: Boolean = false,
     /** "" = from the TV's own country. */
     val region: String = "",
     val hideScores: Boolean = false,
@@ -414,6 +416,9 @@ data class SportsSettings(
     /** Allow an automatic channel check while another stream is open. */
     val checkChannelsDuringPlayback: Boolean = false
 ) {
+    /** Sports works in the background and in Live TV: its page is on, or something else needs it. */
+    val inUse: Boolean get() = showInSidebar || stillNeeded
+
     /** What OK on a live game does on this TV: Off until a mode is picked. */
     val gameAutoplay: SportsAutoplayMode get() = gameAutoplayChoice ?: SportsAutoplayMode.OFF
 

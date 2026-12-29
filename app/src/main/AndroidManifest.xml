@@ -116,6 +116,10 @@
         </provider>
 
         <!-- Brings the launcher's home screen rows up to date (a new show, a new score). -->
+        <!-- Starts the app again after it started afresh in standby. -->
+        <receiver
+            android:name=".core.launcher.StandbyRestartReceiver"
+            android:exported="false" />
         <!-- The alarm that ends the sleep timer. -->
         <receiver
             android:name=".core.media.SleepTimerReceiver"

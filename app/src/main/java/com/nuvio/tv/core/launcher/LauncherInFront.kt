@@ -49,6 +49,8 @@ object LauncherInFront {
             }
         })
         if (screenReceiver != null) return
+        // Started in standby (StandbyRestart), it is off already.
+        screenOn.value = activity.getSystemService(android.os.PowerManager::class.java)?.isInteractive != false
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 screenOn.value = intent.action != Intent.ACTION_SCREEN_OFF

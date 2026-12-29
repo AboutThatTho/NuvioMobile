@@ -155,13 +155,12 @@ class LiveTvRecorder @Inject constructor(
                 runCatching { clearOld() }
             }
         }
-        // Other TVs' recordings on the network folder: now, then every few minutes while the launcher is in use.
+        // Other TVs' recordings on the network folder: now, then now and again while the launcher is in use.
         // Not during a movie or in standby, where it would keep the folder's drive awake.
         scope.launch {
             while (true) {
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
                 com.nuvio.tv.core.launcher.LauncherInFront.onScreen.first { it }
-                runCatching { recordingFiles.syncLibrary() }
+                runCatching { com.nuvio.tv.core.runtime.BackgroundJobs.run("Recordings on the network", com.nuvio.tv.core.runtime.JobNeed.SOON) { recordingFiles.syncLibrary() } }
                 delay(LIBRARY_SYNC_MS)
             }
         }
@@ -1443,8 +1442,8 @@ class LiveTvRecorder @Inject constructor(
         const val TAG = "LiveTvRecorder"
         /** Below this much free space, recording stops (or the oldest recordings make room). */
         const val MIN_FREE = 500L * 1024 * 1024
-        /** How often other TVs' recordings on the network folder are checked for. */
-        const val LIBRARY_SYNC_MS = 3L * 60_000
+        /** How often other TVs' recordings on the network folder are checked for. The Recordings page checks more often while it's open. */
+        const val LIBRARY_SYNC_MS = 15L * 60_000
         const val DAY_MS = 24L * 60 * 60_000
         /** How often "Delete recordings after" checks again while the app stays open. */
         const val CLEAR_OLD_EVERY_MS = 12L * 60 * 60_000

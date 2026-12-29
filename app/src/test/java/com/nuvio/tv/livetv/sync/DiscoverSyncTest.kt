@@ -12,6 +12,7 @@ import com.nuvio.tv.core.discover.ask.AskRowsStore
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.DiscoverMixStore
 import com.nuvio.tv.data.local.DiscoverStore
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.domain.model.DiscoverMixShow
 import com.nuvio.tv.domain.model.DiscoverRating
@@ -54,7 +55,8 @@ class DiscoverSyncTest {
             every { get(any(), any()) } answers { store(firstArg(), secondArg()) }
         }
         private val manager = mockk<ProfileManager> { every { activeProfileId } returns active }
-        val discover = DiscoverStore(factory, manager)
+        val layout = LayoutPreferenceDataStore(factory, manager)
+        val discover = DiscoverStore(factory, manager, layout)
         val mixes = DiscoverMixStore(factory, manager)
         val asks = AskRowsStore(factory, manager)
         val sync = DiscoverSync(factory)
@@ -79,6 +81,30 @@ class DiscoverSyncTest {
 
     private val up = DiscoverRating.values().first()
     private val down = DiscoverRating.values().last()
+
+    @Test
+    fun `turning Personalized Discover off, and the catalog chosen there, reach the other device`() = runTest {
+        val tv = Device()
+        val phone = Device()
+        tv.discover.update { it.copy(personalized = false, classicCatalog = "cinemeta_movie_top") }
+        phone.sync(tv.sync(null))
+        assertEquals(false to "cinemeta_movie_top", phone.discover.current().settings.let { it.personalized to it.classicCatalog })
+        assertEquals(false, phone.discover.on.first())
+    }
+
+    @Test
+    fun `Discover runs only while it is personalized and has a place`() = runTest {
+        val tv = Device()
+        assertEquals(true, tv.discover.on.first())
+        tv.layout.setDiscoverLocation(com.nuvio.tv.domain.model.DiscoverLocation.OFF)
+        assertEquals(false, tv.discover.on.first())
+        tv.layout.setDiscoverLocation(com.nuvio.tv.domain.model.DiscoverLocation.IN_SIDEBAR)
+        assertEquals(true, tv.discover.on.first())
+        tv.discover.update { it.copy(personalized = false) }
+        assertEquals(false, tv.discover.on.first())
+        tv.rate("tt1", DiscoverRating.LOVE, 5)
+        assertEquals(mapOf("tt1" to DiscoverRating.LOVE), tv.ratings()) // Rating goes on
+    }
 
     @Test fun theFirstSyncKeepsBothDevicesThingsAndTheNewerThumb() = runTest {
         val tv = Device(); val phone = Device()

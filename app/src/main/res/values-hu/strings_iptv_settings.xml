@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Lejátszósáv elrendezése"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Listacsoport hozzáadása"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Gyorscsatornák"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Mi legyen az appban, milyen sorrendben az oldalmenüben, és melyik oldallal induljon. Ami ki van kapcsolva, mindenhol ki van."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Mi legyen az appban, milyen sorrendben az oldalmenüben, és melyik oldallal induljon."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"Az OK be- vagy kikapcsol egy oldalt. A nyilak mozgatják a menüben."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Ki: a Beállítások eltűnik az oldalmenüből. A Kezdőlap tetején lévő fogaskerék továbbra is megnyitja."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"A vékony vonal a Nuvio és a Live TV oldalai között. Ki: az oldalak kicsit közelebb kerülnek egymáshoz."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Magától megjelenik a menüben, amint a műsoraidnak (nézési előzmények, Könyvtár vagy csengő) jönnek részei"</string>
     <string name="iptv_settings_always_in_the_menu">"Mindig a menüben"</string>
     <string name="iptv_settings_live_tv_subtitle">"A műsorújság, a Felvételek, a Live TV sor a Kezdőlapon és a csatornák a Keresésben"</string>
-    <string name="iptv_settings_sports_subtitle">"A Sport oldal, a meccsemlékeztetők és az eredmények az infósávon"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Ki: nincs On Demand oldal, nincs On Demand a Keresésben vagy a streamlistában"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Nincs a menüben. A szolgáltatód filmjei és sorozatai továbbra is megjelennek a Keresésben és a streamlistában"</string>
     <string name="iptv_settings_on_demand_subtitle">"A szolgáltatód filmjei és sorozatai: az oldal, a Keresésben és a streamlistában"</string>

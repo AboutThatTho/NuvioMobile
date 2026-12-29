@@ -16,9 +16,9 @@ import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemStoryboard
+import com.nuvio.tv.core.network.SharedHttp
 import java.io.File
 import java.util.concurrent.TimeUnit
-import okhttp3.OkHttpClient
 import okhttp3.Request
 
 private const val TAG = "StoryboardPreview"
@@ -65,7 +65,7 @@ internal class YouTubeStoryboardFrameSource(
     private val directory = YouTubeStoryboardCache.directory(context, videoId)
     private val sheets = LruCache<String, ByteArray>(MEMORY_SHEETS)
     private val http by lazy {
-        OkHttpClient.Builder()
+        SharedHttp.builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
             .followRedirects(true)

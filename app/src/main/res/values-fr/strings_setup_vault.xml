@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Enregistre réglages, favoris, playlists et identifiants.</string>
     <string name="setup_vault_needs_nuvio">Connectez-vous d’abord à Nuvio. Cela permet de retrouver votre configuration enregistrée.</string>
     <string name="setup_vault_join_title">Approuver cet appareil</string>
-    <string name="setup_vault_join_body">Ouvrez la dernière version de l’application sur un appareil déjà synchronisé et celui-ci se joindra tout seul.</string>
-    <string name="setup_vault_wait_title">En attente de votre autre appareil</string>
+    <string name="setup_vault_join_body">Ouvrez la dernière version de Nuvio Launcher sur le premier appareil configuré, et votre configuration arrive ici toute seule.</string>
+    <string name="setup_vault_wait_title">Votre configuration enregistrée ne s’ouvre pas encore</string>
     <string name="setup_vault_use_drive">Utiliser la sauvegarde Google Drive</string>
-    <string name="setup_vault_use_drive_note">Remplit cet appareil maintenant. Dès que votre configuration enregistrée s’ouvre, vous choisissez quoi garder.</string>
+    <string name="setup_vault_use_drive_note">Cet appareil n’est pas à portée ? Connectez-vous à Google pour une sauvegarde plus ancienne.</string>
     <string name="setup_vault_drive_none">Il n’y a pas de sauvegarde Nuvio dans ce Google Drive.</string>
     <string name="setup_vault_later_note">Cet appareil continue de vérifier et se joint tout seul dès que possible.</string>
     <string name="setup_vault_compare">Vérifiez que les deux appareils affichent ce numéro, puis confirmez sur les deux.</string>

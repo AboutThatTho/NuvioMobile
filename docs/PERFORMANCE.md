@@ -20,6 +20,11 @@ For every device: 2 GB boxes count as small whatever heap Android gives the app 
 The launcher runs for days, so every timer and every remembered answer counts.
 
 - A loop waits on `BackgroundWork.awaitIdle()` each round: not during a movie, nor behind another app. `LauncherInFront.await()` alone still runs during Nuvio's own movies. Work that only matters to someone looking waits on `LauncherInFront.onScreen` too, which keeps it out of standby.
+- A job that uses the network or storage runs in its turn: `BackgroundJobs.run(name, need) { }` (`core/runtime/BackgroundJobs.kt`). One at a time, the most needed first (`JobNeed`), each with a time limit after which the others go on and the report names it. It waits for movies by itself. Never for something a person is waiting on, a recording or a reminder.
+- Requests are built from `SharedHttp.builder()`, not `OkHttpClient.Builder()`: connections and threads are shared, and each client keeps its own queue. The players, the VPN, pictures and plugins stay apart.
+- Code that isn't ours (scraper add-ons) runs on `onExtensionThreads`, never on `Dispatchers.IO`: one add-on asking 100 sites took every shared thread.
+- When memory has grown a lot, `StandbyRestart` starts the app afresh in standby. Work that would be lost by that needs a foreground service or a line in its `inUse`.
+- A page that's off in Settings > Sidebar stops only the work nothing else uses (`livetv/data/PagesInUse.kt`); in doubt, the work goes on. Rows added to Home stay (only Live TV and On Demand switched off take theirs), and what is set by hand (recordings, reminders, Calendar plans, followed teams) still runs. Ask `SportsSettings.inUse`, not `showInSidebar`, before stopping anything of Sports.
 - Follow a flow instead of asking every few seconds, and stop when there is nothing to do.
 - A map kept for the life of the app is a `boundedCache`.
 - Settings are read on `settingsThreads` and pictures on their own threads, so work stuck on `Dispatchers.IO` can't hold them up.

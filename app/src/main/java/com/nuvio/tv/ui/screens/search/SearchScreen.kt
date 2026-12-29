@@ -113,7 +113,8 @@ fun SearchScreen(
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
     onPlayOnDemand: (url: String, title: String, type: String, poster: String?, contentId: String, contentName: String, season: Int?, episode: Int?, episodeName: String?) -> Unit = { _, _, _, _, _, _, _, _, _ -> }
 ) {
-    val askHasKey by askAccess.hasKey.collectAsState()
+    val hasAskKey by askAccess.hasKey.collectAsState()
+    val askHasKey = hasAskKey && com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
     var askLineFocusCount by remember { mutableStateOf(0) }
     val askLineFocus = remember { FocusRequester() }
     val uiState by viewModel.uiState.collectAsState()

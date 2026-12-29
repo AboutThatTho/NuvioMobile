@@ -818,7 +818,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Disposition de la barre de lecture"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Ajouter un groupe de playlist"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Chaînes rapides"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Ce que contient l\'appli, son ordre dans le menu latéral et la page d\'ouverture. Une page désactivée l\'est partout."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Ce que contient l\'appli, son ordre dans le menu latéral et la page d\'ouverture."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK active ou désactive une page. Les flèches la déplacent dans le menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Désactivé : Paramètres quitte le menu latéral. L\'engrenage en haut de l\'accueil l\'ouvre toujours."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"La fine ligne entre les pages de Nuvio et celles de la TV en direct. Désactivée : les pages sont un peu plus rapprochées."</string>
@@ -902,7 +902,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"S\'affiche dans le menu tout seul une fois que vos émissions (historique, Bibliothèque ou cloche) ont des épisodes à venir"</string>
     <string name="iptv_settings_always_in_the_menu">"Toujours dans le menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"Le guide, Enregistrements, la rangée Live TV sur Accueil et les chaînes dans Recherche"</string>
-    <string name="iptv_settings_sports_subtitle">"La page Sports, les rappels de matchs et les scores sur la barre d\'infos"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Désactivé : pas de page On Demand, pas de On Demand dans Recherche ni dans la liste des flux"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Pas dans le menu. Les films et séries de votre fournisseur s\'affichent toujours dans Recherche et dans la liste des flux"</string>
     <string name="iptv_settings_on_demand_subtitle">"Les films et séries de votre fournisseur : la page, dans Recherche et dans la liste des flux"</string>

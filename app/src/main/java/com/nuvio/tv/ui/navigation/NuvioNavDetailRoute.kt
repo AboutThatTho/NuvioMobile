@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.launcher.openPlayer
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
@@ -294,7 +295,7 @@ internal fun NavGraphBuilder.detailDestination(navController: NavHostController,
                       com.nuvio.tv.livetv.ondemand.OnDemandPlay.resolve(context, uid, season, episode)
                   }.getOrNull()
                   if (resolved == null) openStreams()
-                  else navController.navigate(
+                  else navController.openPlayer(
                       Screen.Player.createRoute(
                           streamUrl = resolved.url,
                           title = resolved.title,

@@ -13,6 +13,7 @@ import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.IPv4FirstDns
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.core.util.withAppLocale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +27,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -77,7 +77,7 @@ class MusicDriveUploaderStore internal constructor(private val library: MusicRun
     private val FOLDER_NAME = "Nuvio Music"
 
     private val scope = CoroutineScope(SupervisorJob(library.job) + Dispatchers.IO)
-    private val http = OkHttpClient.Builder()
+    private val http = SharedHttp.builder()
         .dns(IPv4FirstDns())
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)

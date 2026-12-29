@@ -75,26 +75,48 @@ internal fun SyncDialog(title: String, body: String, onDismiss: () -> Unit, numb
 /** "123456" as "123 456", easier to compare across a room. */
 private fun spaced(digits: String) = digits.chunked(3).joinToString(" ")
 
+/** What to say while the saved setup can't be opened here. [problem]: [body] is what went wrong with the backup. */
+internal class SetupWait(val title: String, val body: String, val busy: Boolean, val problem: Boolean, val answers: List<SyncAnswer>)
+
 /**
- * Shown while this device waits to be let in: it can start from the Google Drive backup meanwhile, and joins by itself once
- * the key is in the Nuvio account. Another device can also let it in, and then both show the same number. [onLeft]: it was
- * left for later, or this device has the backup now; either way it keeps trying.
+ * This device's saved setup can't be opened yet: it can start from the Google Drive backup meanwhile, and joins by itself once
+ * the key is in the Nuvio account. [onLeft]: it was left for later, or this device has the backup now; either way it keeps trying.
  */
 @Composable
-internal fun SetupJoinDialog(sync: LiveTvCloudSync, inSetup: Boolean = false, onLeft: () -> Unit = {}) {
-    val vault = sync.vault ?: return
-    val state by vault.join.collectAsState()
+internal fun rememberSetupWait(sync: LiveTvCloudSync, onLeft: () -> Unit): SetupWait? {
+    val vault = sync.vault ?: return null
     val backup by sync.driveStart.collectAsState()
     val drive by sync.driveConnection.collectAsState()
     val left by rememberUpdatedState(onLeft)
     LaunchedEffect(backup.done) { if (backup.done) { sync.driveStartSeen(); left() } }
-    val join = state ?: return
     var tried by remember { mutableStateOf(false) }
-    val later = { vault.cancelSignIn(); sync.driveStartSeen(); onLeft() }
+    val busy = backup.busy || (tried && drive.busy && drive.message == null)
+    val problem = (backup.message ?: drive.message.takeIf { tried }).takeUnless { busy }
+    return SetupWait(
+        stringResource(R.string.setup_vault_wait_title), problem ?: stringResource(R.string.setup_vault_join_body), busy, problem != null,
+        listOfNotNull(
+            SyncAnswer(R.string.setup_vault_use_drive, R.string.setup_vault_use_drive_note, Icons.Default.CloudDownload) { tried = true; sync.startFromDrive() }.takeIf { drive.available && !busy },
+            SyncAnswer(R.string.setup_sync_later, R.string.setup_vault_later_note, Icons.Default.Schedule) { vault.cancelSignIn(); sync.driveStartSeen(); onLeft() }
+        )
+    )
+}
+
+/**
+ * Shown over the app while this device waits to be let in ([rememberSetupWait]). Another device can also let it in, and then
+ * both show the same number. In the setup its own page says what it waits for, and only the number and Google's sign-in come over it.
+ */
+@Composable
+internal fun SetupJoinDialog(sync: LiveTvCloudSync, inSetup: Boolean = false) {
+    val vault = sync.vault ?: return
+    val state by vault.join.collectAsState()
+    val drive by sync.driveConnection.collectAsState()
+    val wait = if (inSetup) null else rememberSetupWait(sync) {}
+    val join = state
+    if (join == null && !inSetup) return
     val first = remember { FocusRequester() }
-    LaunchedEffect(join.digits, join.confirmed, backup, drive.signIn, drive.busy) { delay(80); runCatching { first.requestFocus() } }
+    LaunchedEffect(join, wait?.busy, wait?.body, drive.signIn) { delay(80); runCatching { first.requestFocus() } }
     val signIn = drive.signIn
-    val digits = join.digits
+    val digits = join?.digits
     when {
         digits != null -> SyncDialog(
             stringResource(R.string.setup_vault_join_title),
@@ -107,20 +129,11 @@ internal fun SetupJoinDialog(sync: LiveTvCloudSync, inSetup: Boolean = false, on
             } else PromoChoice(stringResource(R.string.action_cancel), Modifier.focusRequester(first)) { vault.cancelSignIn() }
         }
         signIn != null -> DriveSignInDialog(signIn, onCancel = sync::cancelDriveStart)
-        else -> {
-            val busy = backup.busy || (tried && drive.busy && drive.message == null)
-            val problem = (backup.message ?: drive.message.takeIf { tried }).takeUnless { busy }
-            SyncDialog(
-                stringResource(R.string.setup_vault_wait_title),
-                if (busy) stringResource(R.string.iptv_settings_syncing) else problem ?: stringResource(R.string.setup_vault_join_body),
-                onDismiss = later, warning = problem != null, inSetup = inSetup
-            ) {
-                val answers = listOfNotNull(
-                    SyncAnswer(R.string.setup_vault_use_drive, R.string.setup_vault_use_drive_note, Icons.Default.CloudDownload) { tried = true; sync.startFromDrive() }.takeIf { drive.available && !busy },
-                    SyncAnswer(R.string.setup_sync_later, R.string.setup_vault_later_note, Icons.Default.Schedule, later)
-                )
-                answers.forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(first) else Modifier) }
-            }
+        wait != null -> SyncDialog(
+            wait.title, if (wait.busy) stringResource(R.string.iptv_settings_syncing) else wait.body,
+            onDismiss = wait.answers.last().onClick, warning = wait.problem
+        ) {
+            wait.answers.forEachIndexed { i, it -> it.Tile(if (i == 0) Modifier.focusRequester(first) else Modifier) }
         }
     }
 }

@@ -8,6 +8,7 @@ package com.nuvio.tv.music
 
 import android.content.Context
 import android.util.Xml
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +17,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import okhttp3.Credentials
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.xmlpull.v1.XmlPullParser
@@ -59,7 +59,7 @@ class MusicWebDavStore internal constructor(private val library: MusicRuntime) {
     private val _config = MutableStateFlow(WebDavConfig())
     val config: StateFlow<WebDavConfig> = _config.asStateFlow()
 
-    private val client = OkHttpClient.Builder()
+    private val client = SharedHttp.builder()
         .followRedirects(false)
         .followSslRedirects(false)
         .connectTimeout(15, TimeUnit.SECONDS)

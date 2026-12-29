@@ -89,7 +89,7 @@ fun SportsPinsHost(navController: NavController) {
     }
 
     val show = pins.isNotEmpty() && playing && !hidden &&
-        settings.showInSidebar && settings.pinnedScores && !settings.hideScores
+        settings.inUse && settings.pinnedScores && !settings.hideScores
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
         AnimatedVisibility(
             visible = show,

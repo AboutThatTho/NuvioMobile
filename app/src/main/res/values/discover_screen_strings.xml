@@ -192,4 +192,10 @@
     <string name="discover_country_setting">Show My Country in Discover</string>
     <string name="discover_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your device is set to; Change Country on the page picks another.</string>
     <string name="licenses_attributions_justwatch_body">Streaming availability data from JustWatch.</string>
+    <string name="discover_personalized">Personalized Discover</string>
+    <string name="discover_personalized_on">Picks, moods and channels made for you, here and on Home</string>
+    <string name="discover_personalized_off">The classic Discover: browse your add-ons by type, catalog and genre</string>
+    <string name="discover_classic_none">No catalogs yet</string>
+    <string name="discover_classic_none_sub">Install an add-on with a catalog to browse it here</string>
+    <string name="discover_settings_off_note">Picks, moods and channels are off. Settings › Sidebar › Discover turns them on.</string>
 </resources>

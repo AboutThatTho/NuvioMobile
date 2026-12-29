@@ -101,7 +101,7 @@ fun SportsHost(navController: NavController) {
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
     val settings by repo.settings.collectAsState()
-    if (!settings.showInSidebar) return
+    if (!settings.inUse) return
 
     // ---- reminders
     var due by remember { mutableStateOf<Pair<SportsEvent, String>?>(null) }
@@ -336,7 +336,7 @@ fun SportsScoreTag(channelKey: String?) {
     } ?: return
     val settings by repo.settings.collectAsState()
     val scores by SportsLive.byChannel.collectAsState()
-    if (!settings.showInSidebar || !settings.scoreOnInfoBar || settings.hideScores) return
+    if (!settings.inUse || !settings.scoreOnInfoBar || settings.hideScores) return
     val ev = scores[channelKey] ?: return
     val league = SportsCatalog.league(ev.leagueId) ?: return
     val sides = ev.ordered(league.sport)
@@ -376,7 +376,7 @@ fun SportsCornerCard(channelKey: String?, use24h: Boolean, modifier: Modifier = 
     } ?: return
     val settings by repo.settings.collectAsState()
     val cards by SportsLive.cardByChannel.collectAsState()
-    if (!settings.showInSidebar || !settings.scoreOnInfoBar || !settings.cornerCard) return
+    if (!settings.inUse || !settings.scoreOnInfoBar || !settings.cornerCard) return
     val ev = cards[channelKey] ?: return
     val league = SportsCatalog.league(ev.leagueId) ?: return
     val sides = ev.ordered(league.sport)
@@ -416,7 +416,7 @@ fun rememberLiveGameOn(channelKey: String?): SportsEvent? {
     } ?: return null
     val settings by repo.settings.collectAsState()
     val cards by SportsLive.cardByChannel.collectAsState()
-    if (!settings.showInSidebar) return null
+    if (!settings.inUse) return null
     val ev = cards[channelKey] ?: return null
     return ev.takeIf { it.away != null && it.home != null }
 }

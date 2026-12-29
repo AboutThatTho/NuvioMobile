@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Menyimpan pengaturan, favorit, playlist, dan login.</string>
     <string name="setup_vault_needs_nuvio">Masuk ke Nuvio dulu. Dengan itu penyiapan tersimpan Anda ditemukan.</string>
     <string name="setup_vault_join_title">Setujui Perangkat Ini</string>
-    <string name="setup_vault_join_body">Buka versi terbaru aplikasi di perangkat yang sudah disinkronkan, dan perangkat ini akan bergabung sendiri.</string>
-    <string name="setup_vault_wait_title">Menunggu Perangkat Anda yang Lain</string>
+    <string name="setup_vault_join_body">Buka Nuvio Launcher terbaru di perangkat yang pertama Anda siapkan, dan penyiapan tersimpan akan datang ke sini sendiri.</string>
+    <string name="setup_vault_wait_title">Penyiapan Tersimpan Anda Belum Bisa Dibuka</string>
     <string name="setup_vault_use_drive">Gunakan Cadangan Google Drive</string>
-    <string name="setup_vault_use_drive_note">Mengisi perangkat ini sekarang. Setelah penyiapan tersimpan terbuka, Anda memilih yang ingin disimpan.</string>
+    <string name="setup_vault_use_drive_note">Tidak bisa memakai perangkat itu? Masuk ke Google untuk cadangan yang lebih lama.</string>
     <string name="setup_vault_drive_none">Tidak ada cadangan Nuvio di Google Drive ini.</string>
     <string name="setup_vault_later_note">Perangkat ini terus memeriksa dan bergabung sendiri begitu bisa.</string>
     <string name="setup_vault_compare">Pastikan kedua perangkat menampilkan nomor ini, lalu konfirmasi di keduanya.</string>

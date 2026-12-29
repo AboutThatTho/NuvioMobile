@@ -205,7 +205,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
 internal fun CalendarRepository.gamesFingerprint(): Int {
     val s = settings.value
     val ss = sports.settings.value
-    if (!s.calendarSports || !ss.showInSidebar) return 0
+    if (!s.calendarSports || !ss.inUse) return 0
     val f = sports.follows.value
     val eventLeagues = followedEventLeagues(f)
     if (f.teams.isEmpty() && eventLeagues.isEmpty()) return 0
@@ -244,7 +244,7 @@ internal fun CalendarRepository.withGames(base: List<CalendarEntry>): List<Calen
 internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
     val s = settings.value
     val ss = sports.settings.value
-    if (!s.calendarSports || !ss.showInSidebar) return emptyList()
+    if (!s.calendarSports || !ss.inUse) return emptyList()
     val f = sports.follows.value
     val eventLeagues = followedEventLeagues(f)
     if (f.teams.isEmpty() && eventLeagues.isEmpty()) return emptyList()

@@ -1,8 +1,8 @@
 package com.nuvio.tv.youtube
 
 import android.util.Log
+import com.nuvio.tv.core.network.SharedHttp
 import okhttp3.FormBody
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
@@ -60,7 +60,7 @@ internal object YouTubeCaptionTranslation {
     private val http by lazy {
         // Redirects are not followed: a captcha block is a redirect, and following it would read as
         // a successful HTML page rather than the refusal it is.
-        OkHttpClient.Builder()
+        SharedHttp.builder()
             .followRedirects(false)
             .followSslRedirects(false)
             .connectTimeout(10, TimeUnit.SECONDS)

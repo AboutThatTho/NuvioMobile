@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -9,8 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.music.bitchord.data.model.Song
@@ -28,6 +31,7 @@ import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.MenuPage
 import com.nuvio.tv.youtube.AccountScope
 import io.mockk.coEvery
+import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
@@ -35,6 +39,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -127,6 +132,40 @@ open class MusicMenusTest {
         } } }
         page.check("Song", "$language song menu")
         listOf(R.string.nutube_queue_next, R.string.nutube_queue_add).forEach { compose.onNodeWithText(app.getString(it)).assertExists() }
+    }
+
+    private fun songMenu(name: String) {
+        var open by mutableStateOf(false)
+        page.show { MusicTextTheme { Box(Modifier.padding(40.dp)) {
+            NuvioActionButton("Song", { open = true })
+            if (open) MusicSongMenu(Song("v2", long, "Artist 2", null, localUri = "https://a.invalid/2"), {}, { open = false })
+        } } }
+        page.check("Song", "$language $name")
+    }
+
+    @Test
+    @Config(application = MusicScreenTestApp::class)
+    fun `with nothing on, Add to Queue starts the queue`() {
+        mockkObject(MusicSecurePreferencesStore.Companion) // No Android keystore here
+        try {
+            every { MusicSecurePreferencesStore.create(any(), any()) } answers { app.getSharedPreferences(secondArg(), Context.MODE_PRIVATE) }
+            songMenu("song menu with nothing on")
+            compose.onNodeWithText(app.getString(R.string.nutube_queue_next)).assertDoesNotExist()
+            compose.onNodeWithText(app.getString(R.string.nutube_queue_add)).performSemanticsAction(SemanticsActions.OnClick)
+            // The player opens first, partly off the main thread
+            repeat(100) { if (InAppMusic.state.value.song == null) { Thread.sleep(20); page.settle() } }
+            assertEquals(listOf("v2"), MusicPlayer.state.value.queue.map { it.videoId })
+            assertEquals("v2", MusicPlayer.state.value.song?.videoId)
+        } finally {
+            unmockkObject(MusicSecurePreferencesStore.Companion)
+        }
+    }
+
+    @Test
+    fun `radio has no queue to add a song to`() {
+        playing(station.toSong())
+        songMenu("song menu during radio")
+        listOf(R.string.nutube_queue_next, R.string.nutube_queue_add).forEach { compose.onNodeWithText(app.getString(it)).assertDoesNotExist() }
     }
 
     @Test
