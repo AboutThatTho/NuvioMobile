@@ -71,7 +71,7 @@ private fun LiveTvPreferences.moveGroupIds(p: MutablePreferences, move: GroupIdM
             }
             val set = value.filterIsInstance<String>().toSet()
             val moved = set.mapTo(LinkedHashSet()) { change(it) }
-            if (moved != set) p[stringSetPreferencesKey(key.name)] = moved
+            if (moved != set) p[stringSetPreferencesKey(key.name)] = moved // sync-check: ok: written back under the name it already has
             continue
         }
         val raw = value as? String ?: continue
@@ -112,6 +112,6 @@ private fun LiveTvPreferences.moveGroupIds(p: MutablePreferences, move: GroupIdM
             }
             else -> null
         }
-        if (new != null && new != raw) p[stringPreferencesKey(key.name)] = new
+        if (new != null && new != raw) p[stringPreferencesKey(key.name)] = new // sync-check: ok: written back under the name it already has
     }
 }
