@@ -124,8 +124,6 @@
     <string name="setup_flow_step_of">"ステップ %1$d / %2$d"</string>
     <string name="setup_flow_title">"Nuvioをホーム画面にする"</string>
     <string name="setup_flow_welcome_body">"簡単な手順で、HomeボタンでNuvioが開き、テレビの通知も表示されます。"</string>
-    <string name="setup_compile_title">"準備をしています…"</string>
-    <string name="setup_compile_body">"1分ほどで終わります。"</string>
     <string name="preflight_item_dev">"開発者向けオプション"</string>
     <string name="preflight_place_fire">"設定 → My Fire TV"</string>
     <string name="preflight_place_google">"設定 → システム"</string>
@@ -162,18 +160,6 @@
     <string name="setup_step_done">"このステップは完了しています。"</string>
     <string name="setup_computer_title">"パソコンから設定"</string>
     <string name="setup_computer_intro">"同じWi-FiにあるADB入りのパソコンからこのテレビに接続し、下のコマンドを実行してください。"</string>
-    <string name="setup_finish_title">"準備をしています"</string>
-    <string name="setup_finish_body">Nuvioをこのテレビ向けに最適化して、最初から滑らかに動かせます。</string>
-    <string name="setup_finish_optimize">"今すぐ最適化"</string>
-<string name="setup_finish_optimize_note">1分ほどかかります。</string>
-    <string name="setup_finish_skip_hint">スタンバイ中に自動で行われます。</string>
-    <string name="setup_finish_working">"最適化中…1分ほどかかります"</string>
-    <string name="setup_suggest_title">"このテレビへのおすすめ設定"</string>
-    <string name="setup_suggest_body">"このテレビで再生できるものを確認しました。次の変更で再生が滑らかになるはずです。"</string>
-    <string name="setup_suggest_apply">"おすすめを適用"</string>
-<string name="setup_suggest_apply_note">設定 → 再生から元に戻せます。</string>
-    <string name="setup_suggest_keep">"今の設定のままにする"</string>
-<string name="setup_suggest_keep_note">再生の設定は今のままです。</string>
     <string name="launcher_tool_check_home">"Homeボタンを確認"</string>
     <string name="launcher_tool_check_home_desc">"Homeを押したときに開くランチャーを表示します。"</string>
     <string name="launcher_tool_restore">"テレビ標準のランチャーに戻す"</string>
@@ -400,8 +386,6 @@
         <item quantity="other">"%1$d時間"</item>
     </plurals>
     <string name="button_mapper_previous">"前へ"</string>
-    <string name="setup_compile_why">これが表示される理由</string>
-    <string name="setup_compile_why_body">新規インストールや更新の後、Google Playストア以外から入れたアプリには「最適化」が必要です。Nuvio Launcherは、初めてデバイスをスタンバイにするまでこの処理を後回しにするため、インストール直後から使えます。\n\n最適化するとアプリがより効率よく、なめらかで安定して動きます。更新のたびに一度だけ行われます。</string>
     <string name="preflight_checking">%1$sを確認中…</string>
     <string name="preflight_is_on">%1$sは有効です</string>
     <string name="preflight_is_off">%1$sはまだ有効ではありません</string>
