@@ -446,11 +446,13 @@ fun OnDemandHomeScreen(
             }
         )
     }
+    var tidyTurned by remember { mutableStateOf(false) }
     androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.core.player.LocalTrailerPlayerPool provides ownPool) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .onPreviewKeyEvent { e ->
+                if (e.type == KeyEventType.KeyDown) tidyTurned = false
                 // Menu button: Manage VOD Groups, from anywhere on the page.
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) {
                     // On a title: Fix Match or Manage VOD Groups. Elsewhere: Manage VOD Groups.
@@ -464,15 +466,18 @@ fun OnDemandHomeScreen(
         // code either way, so turning the phone doesn't start it again.
         val topBar = seeAllUid == null && !inFolder && !modernTidy
         // Tidy View's page has its buttons in another place: the highlight goes along to its switch, or it was gone.
-        var tidyTurned by remember { mutableStateOf(false) }
         val turnTidy = { tidyTurned = true; viewModel.setTidy(!tidyOn) }
         LaunchedEffect(tidyOn) {
-            if (!tidyTurned) return@LaunchedEffect
+            // The page takes the highlight when its titles arrive: the switch keeps it until the next key.
+            repeat(TIDY_HOLDS) {
+                if (!tidyTurned) return@LaunchedEffect
+                repeat(2) { withFrameNanos { } }
+                runCatching { toolbarFocus.requestFocus() }
+                kotlinx.coroutines.delay(TIDY_HOLD_MS)
+            }
             tidyTurned = false
-            repeat(2) { withFrameNanos { } }
-            runCatching { toolbarFocus.requestFocus() }
         }
-        OnDemandUnderTopBar(topBar) { when {
+        OnDemandUnderTopBar(topBar, headingsFirst = ui.homeLayout != HomeLayout.MODERN) { when {
             // The redesigned page has a narrower margin of its own than Home's layouts, which the page is moved aside for.
             modernTidy -> PageBesideMenu(com.nuvio.tv.LocalForkPageInset.current.let { it - insetForMargin(it, HOME_MARGIN) }) { com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
                 Column(
@@ -883,3 +888,6 @@ internal fun splitFixYear(text: String): Pair<String, Int?> {
 
 private val FIX_YEAR = Regex("\\s*\\(?((?:19|20)\\d{2})\\)?\\s*$")
 
+/** How long Tidy View's switch keeps the highlight while the page loads: this many times, this far apart. */
+private const val TIDY_HOLDS = 30
+private const val TIDY_HOLD_MS = 100L

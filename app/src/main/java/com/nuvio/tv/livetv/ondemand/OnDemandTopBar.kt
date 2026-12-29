@@ -129,12 +129,13 @@ private fun Modifier.leavesByTouch(): Modifier {
 }
 
 /**
- * The page [OnDemandTopBar] belongs to ([content]): under it on an upright phone while it is [shown]; its own background
+ * The page [OnDemandTopBar] belongs to ([content]): under it on an upright phone while it is [shown], and on a TV when
+ * the layout starts with headings instead of a picture ([headingsFirst]: Classic and Grid); its own background
  * still reaches up behind the bar and the status bar.
  */
 @Composable
-internal fun OnDemandUnderTopBar(shown: Boolean, content: @Composable () -> Unit) {
-    val bar = if (shown && rememberIsMobileView()) OnDemandTopLineHeight else 0.dp
+internal fun OnDemandUnderTopBar(shown: Boolean, headingsFirst: Boolean = false, content: @Composable () -> Unit) {
+    val bar = if (shown && (rememberIsMobileView() || headingsFirst && !rememberIsPhoneDevice())) OnDemandTopLineHeight else 0.dp
     val above = LocalStatusBarRoom.current
     val barPx = with(LocalDensity.current) { bar.roundToPx() }
     CompositionLocalProvider(LocalStatusBarRoom provides remember(above, barPx) { { above() + barPx } }) {
