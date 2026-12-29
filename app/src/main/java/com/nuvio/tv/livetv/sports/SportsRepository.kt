@@ -569,6 +569,7 @@ class SportsRepository @Inject constructor(
             }
         }
         scope.launch {
+            awaitPageInUse()
             // Reading the saved scores is a lot of work at start-up: low priority, so the screen
             // and the video come first.
             val t0 = System.currentTimeMillis()
@@ -609,7 +610,8 @@ class SportsRepository @Inject constructor(
             awaitFirstRound()
             runCatching { updateLoop() }.onFailure { Log.w(TAG, "Sports updates stopped", it) }
         }
-        scope.launch { matchLoop() }
+        scope.launch { awaitPageInUse(); matchLoop() }
+        scope.launch { settings.map { it.showInSidebar }.distinctUntilChanged().collect { if (!it) matcher.releaseIndexes() } }
     }
 
     internal val otherLeaguesWanted = MutableStateFlow(false)

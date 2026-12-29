@@ -93,6 +93,7 @@ class LiveTvHomeRowViewModel @Inject constructor(
             while (true) {
                 // Nothing to keep up to date while a movie or episode plays in Nuvio's player.
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+                settings.first { it.showInSidebar } // Not while Live TV is off
                 _now.value = System.currentTimeMillis()
                 // Keep the hours around now loaded from the guide database as time passes.
                 repository.loadHomeGuide(rowChannels.replayCache.lastOrNull()?.let { (list, s) ->

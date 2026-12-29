@@ -210,7 +210,7 @@ class OnDemandRepository @Inject constructor(
                     // At start-up lists already leave marked titles out; the background check
                     // waits until the app has settled.
                     first = false
-                    if (on) { kotlinx.coroutines.delay(START_DELAY_MS); startLanguageCheck() }
+                    if (on) { kotlinx.coroutines.delay(START_DELAY_MS); if (pageOn()) startLanguageCheck() }
                     return@collect
                 }
                 if (on) {
@@ -238,6 +238,8 @@ class OnDemandRepository @Inject constructor(
             // a busy box made those lookups miss, leaving the home hero without year, genres
             // and description).
             kotlinx.coroutines.delay(START_DELAY_MS)
+            // Off (Settings → Sidebar): none of it until it is switched on. The saved catalogs stay.
+            prefs.settings.first { it.onDemandEnabled }
             BackgroundJobs.run("On Demand upkeep", JobNeed.LATER) {
                 // Release years for titles imported before years were read from their names.
                 runCatching { db.fillMissingYears() }
@@ -265,7 +267,13 @@ class OnDemandRepository @Inject constructor(
                 .drop(1)
                 .collect { refreshSoon() }
         }
+        // Switched on again: bring the catalogs up to date now, not at the next start.
+        scope.launch {
+            prefs.settings.map { it.onDemandEnabled }.distinctUntilChanged().drop(1).collect { on -> if (on) refreshSoon() else languages.stopSweep() }
+        }
     }
+
+    private suspend fun pageOn() = prefs.settings.first().onDemandEnabled
 
     private val keysMutex = Mutex()
 
@@ -313,7 +321,9 @@ class OnDemandRepository @Inject constructor(
         dropped.forEach { prefs.setOnDemandImportTime(it, 0L) }
         val stamps = prefs.onDemandImportTimes()
         val now = System.currentTimeMillis()
+        val on = pageOn()
         for (pl in playlists) {
+            if (!force && !on) break // The page is off: nothing is downloaded by itself
             if (onlyId != null && pl.id != onlyId) continue
             val last = stamps[pl.id] ?: 0L
             if (!force && now - last < REFRESH_MS) continue
@@ -354,8 +364,10 @@ class OnDemandRepository @Inject constructor(
             runCatching { db.markForeign(pl.id) }
             _version.value++
         }
-        fillTitleKeys()
-        if (hideForeign) startLanguageCheck()
+        if (on || force) {
+            fillTitleKeys()
+            if (hideForeign) startLanguageCheck()
+        }
         _hasContent.value = runCatching { db.hasAny() }.getOrDefault(_hasContent.value)
         // A problem stays visible in Settings → Live TV → On Demand (no more silent failures).
         // Every login's problem, not only the last one imported.

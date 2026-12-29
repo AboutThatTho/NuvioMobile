@@ -345,6 +345,7 @@ class LiveTvRecordingScheduler @Inject constructor(
     fun start() {
         if (started) return
         started = true
+        repository.recordingsSet = { _schedules.value.isNotEmpty() || _series.value.isNotEmpty() || _repeats.value.isNotEmpty() }
         scope.launch {
             prefs.settings.collect { st ->
                 padPreMs = st.recordPreMinutes.coerceAtLeast(0) * 60_000L

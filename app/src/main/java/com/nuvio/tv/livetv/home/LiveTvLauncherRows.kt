@@ -116,6 +116,12 @@ object LiveTvLauncherRows {
         val store = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val helper = PreviewChannelHelper(context)
         LauncherImages.tidy(context)
+        val sportsOn = prefs.sportsShowInSidebarNow()
+        if (!settings.showInSidebar && !sportsOn) {
+            // Both off (Settings → Sidebar): empty rows, and no more waking up for them.
+            for (row in wanted) publish(context, helper, store, row, emptyList(), shape)
+            return
+        }
 
         // The channels: the app's own list when it's loaded (with your renames), otherwise the
         // copy kept from last time (an update while the app isn't open).
@@ -217,7 +223,7 @@ object LiveTvLauncherRows {
         var nextChange = Long.MAX_VALUE
         var sportsLive = false
         for (row in wanted) {
-            val items: List<Item>? = when (row) {
+            val items: List<Item>? = if (if (row == ROW_SPORTS) !sportsOn else !settings.showInSidebar) emptyList() else when (row) {
                 ROW_FAVORITES -> user.favorites.mapNotNull { sources[it] }.take(MAX_ITEMS).map(::channelItem)
                 ROW_RECENT -> user.recent.mapNotNull { sources[it] }.take(MAX_ITEMS).map(::channelItem)
                 ROW_SPORTS -> when {
