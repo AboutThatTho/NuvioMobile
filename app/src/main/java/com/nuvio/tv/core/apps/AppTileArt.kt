@@ -53,6 +53,9 @@ object AppTileArt {
         return out
     }
 
+    /** True for a picture shaped like a TV banner, not like an icon. */
+    fun isWide(b: Bitmap): Boolean = b.width > b.height * 1.3f
+
     /** An adaptive icon drawn full-bleed, or null for any other kind of icon. */
     fun fullBleed(drawable: Drawable): Bitmap? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || drawable !is AdaptiveIconDrawable) return null

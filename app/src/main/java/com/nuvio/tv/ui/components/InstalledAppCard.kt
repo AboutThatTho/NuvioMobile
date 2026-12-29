@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.tv.material3.Icon
+import com.nuvio.tv.core.apps.AppTileArt
 import com.nuvio.tv.R
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -120,7 +121,8 @@ fun InstalledAppCard(
         com.nuvio.tv.core.apps.AppTileShape.SQUARE -> androidx.compose.ui.graphics.RectangleShape
         com.nuvio.tv.core.apps.AppTileShape.PILL -> RoundedCornerShape(50)
     }
-    val bannerArt = app.isTvApp && !tileShape.usesIcon
+    // A banner fills the tile, also one an icon pack gives an app that has none itself.
+    val bannerArt = !tileShape.usesIcon && (app.isTvApp || image?.let { AppTileArt.isWide(it) } == true)
     // The name under the tile: always on other screens; on Home only for the icon shapes, as the App names setting says
     // (a banner carries its own name, a pill shows it inside). Its room is kept while hidden, so the row doesn't jump.
     val nameUnder = !isPill && (showLabel || (tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.OFF))

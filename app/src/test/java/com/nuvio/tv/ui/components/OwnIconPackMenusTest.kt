@@ -45,7 +45,7 @@ class OwnIconPackMenusTest {
         asTelevision()
         val chooser = AppIconChooser(
             currentChoice = null, ownPackInstalled = installed, ownPackDownload = download, downloadOwnPack = { downloads++ },
-            loadPacks = { packs }, loadIcons = { opened += it; emptyList() }, choose = {}, chooseImage = { true }, setGlobalPack = {}
+            loadPacks = { packs }, iconNames = { opened += it; emptyList() }, loadIcon = { _, _ -> null }, choose = {}, chooseImage = { true }, setGlobalPack = {}
         )
         compose.setContent { NuvioTheme { AppIconChoiceDialog(InstalledApp("a.b", "Netflix", true), chooser, onDismiss = {}) } }
         compose.waitForIdle()

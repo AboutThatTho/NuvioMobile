@@ -40,9 +40,9 @@ class IconChoiceTest {
 
     @Test
     fun `an app's own icons are offered first, then those named after it`() {
-        val every = listOf("netflix", "netflix_icon", "my_sky", "sky_news", "sky", "sky_icon", "skyline")
-        assertEquals(listOf("sky", "sky_icon", "my_sky", "sky_news"), IconChoice.firstFor("Sky", "sky", every))
-        assertEquals(listOf("netflix", "netflix_icon"), IconChoice.firstFor("Netflix", null, every))
+        val every = listOf("netflix", "my_sky", "sky_news", "sky", "skyline")
+        assertEquals(listOf("sky", "my_sky", "sky_news"), IconChoice.firstFor("Sky", "sky", every))
+        assertEquals(listOf("netflix"), IconChoice.firstFor("Netflix", null, every))
         assertEquals(emptyList<String>(), IconChoice.firstFor("Other", null, every))
     }
 

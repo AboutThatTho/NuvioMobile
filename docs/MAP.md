@@ -88,13 +88,14 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
 - `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
 - `AppsRowVisibility.kt`: AppsRowVisibility
-- `IconPackManager.kt`: IconPackInfo, IconPackEntry, IconPackData, PackPicture, IconPackManager
+- `IconPackManager.kt`: IconPackInfo, IconPackData, PackPicture, PackNames, IconPackManager
 - `InstalledApps.kt`: MenuApp, InstalledApp, AppTileImages, InstalledAppsRepository, IconChoice, AppOrder, AppHidden, AppLabels
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
+- `OwnPackDownload.kt`: OwnPackDownload
 - `RecentApps.kt`: RecentApps
 
 ## tv/core/audio
@@ -1178,7 +1179,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
-- `SettingsMenu.kt`: settingsHaveOwnMenu(), inMenuOrder(), opensPage(), withMenuIcon(), pageSectionSpec(), PageLinkSettingsContent(), SettingsMenuPanel(), SettingsMenuItemHeight
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
@@ -1736,6 +1736,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSettingsDropTest.kt`: NuvioSettingsDropTest
 - `NuvioTileTest.kt`: NuvioTileTest
 - `OpenLinkTest.kt`: OpenLinkTest
+- `OwnIconPackMenusTest.kt`: OwnIconPackMenusTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 - `WatchQueuePagesTest.kt`: WatchQueuePagesTest
@@ -2368,10 +2369,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
-
-## tv/core/apps
-
-- `OwnPackDownload.kt`: OwnPackDownload
 
 ## tv/core/auth
 

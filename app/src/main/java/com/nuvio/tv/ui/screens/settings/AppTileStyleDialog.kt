@@ -47,6 +47,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.core.apps.AppTileArt
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppTileShape
 import com.nuvio.tv.core.apps.InstalledApp
@@ -137,7 +138,7 @@ private fun PreviewTile(app: InstalledApp, shape: AppTileShape, load: suspend (I
                 Text(app.label, color = Color.White, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 6.dp))
             }
         } else {
-            Art(bitmap, if (shape == AppTileShape.BANNER && !app.isTvApp) ContentScale.Fit else ContentScale.Crop)
+            Art(bitmap, if (shape == AppTileShape.BANNER && !app.isTvApp && bitmap?.let { AppTileArt.isWide(it) } != true) ContentScale.Fit else ContentScale.Crop)
         }
     }
 }

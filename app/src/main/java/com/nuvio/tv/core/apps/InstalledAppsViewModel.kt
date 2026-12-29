@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.apps
 
 import android.graphics.Bitmap
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -59,7 +60,8 @@ class InstalledAppsViewModel @Inject constructor(
         ownPackDownload = ownPackDownload.status.takeIf { ownPackDownload.available },
         downloadOwnPack = { repository.downloadOwnPack(useForAll = false) },
         loadPacks = { iconPackManager.getInstalledIconPacks() },
-        loadIcons = { iconPackManager.loadIconsForPack(it, app) },
+        iconNames = { iconPackManager.iconNames(it, app) },
+        loadIcon = { pack, name -> iconPackManager.loadSpecificIcon(pack, name) },
         choose = { repository.setAppIcon(app, it) },
         chooseImage = { repository.setCustomIcon(app, it) },
         setGlobalPack = { repository.setIconPack(it) }
@@ -75,8 +77,10 @@ class AppIconChooser(
     val ownPackDownload: StateFlow<OwnPackDownload.Status>?,
     val downloadOwnPack: () -> Unit,
     val loadPacks: suspend () -> List<IconPackInfo>,
-    /** A pack's icons, this app's own first. */
-    val loadIcons: suspend (packPackage: String) -> List<IconPackEntry>,
+    /** The names of a pack's icons, this app's own first. */
+    val iconNames: suspend (packPackage: String) -> List<String>,
+    /** One of them, loaded when it comes into view: a pack can have thousands. */
+    val loadIcon: suspend (packPackage: String, name: String) -> ImageBitmap?,
     /** An [IconChoice] for this app, or null to follow the icon pack again. */
     val choose: (String?) -> Unit,
     /** Use the image at this address (picked in a file manager) as this app's icon. False when it can't be used. */

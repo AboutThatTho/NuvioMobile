@@ -25,12 +25,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -47,7 +49,6 @@ import com.nuvio.tv.core.apps.AppIconChooser
 import com.nuvio.tv.core.apps.IconPackManager
 import com.nuvio.tv.core.apps.OwnPackDownload
 import com.nuvio.tv.core.apps.IconChoice
-import com.nuvio.tv.core.apps.IconPackEntry
 import com.nuvio.tv.core.apps.IconPackInfo
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.screens.settings.PictureBrowserDialog
@@ -189,8 +190,8 @@ private fun ColumnScope.PackIcons(
     onPick: (String) -> Unit,
     onUseForAll: () -> Unit
 ) {
-    var icons by remember(pack.packageName) { mutableStateOf<List<IconPackEntry>?>(null) }
-    LaunchedEffect(pack.packageName) { icons = runCatching { chooser.loadIcons(pack.packageName) }.getOrDefault(emptyList()) }
+    var icons by remember(pack.packageName) { mutableStateOf<List<String>?>(null) }
+    LaunchedEffect(pack.packageName) { icons = runCatching { chooser.iconNames(pack.packageName) }.getOrDefault(emptyList()) }
     // Above the grid, so it is one press of Up away instead of past every icon.
     NuvioMenuRow(stringResource(R.string.app_menu_apply_pack_to_all_short), onClick = onUseForAll)
     val loaded = icons
@@ -212,10 +213,11 @@ private fun ColumnScope.PackIcons(
                 // Room for the focus ring at the edges.
                 contentPadding = PaddingValues(4.dp)
             ) {
-                items(loaded.size, key = { loaded[it].drawableName }) { index ->
-                    val entry = loaded[index]
+                items(loaded.size, key = { loaded[it] }) { index ->
+                    val name = loaded[index]
+                    val icon by produceState<ImageBitmap?>(null, name) { value = runCatching { chooser.loadIcon(pack.packageName, name) }.getOrNull() }
                     Surface(
-                        onClick = { onPick(entry.drawableName) },
+                        onClick = { onPick(name) },
                         // Nuvio's card look: card colour, the theme's focus ring.
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                         colors = ClickableSurfaceDefaults.colors(
@@ -230,12 +232,14 @@ private fun ColumnScope.PackIcons(
                             .then(if (index == 0) Modifier.focusRequester(firstIcon) else Modifier)
                     ) {
                         Box(Modifier.fillMaxWidth().height(72.dp).padding(6.dp), contentAlignment = Alignment.Center) {
-                            Image(
-                                bitmap = entry.icon,
-                                contentDescription = entry.drawableName.replace('_', ' '),
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.size(width = 100.dp, height = 60.dp)
-                            )
+                            icon?.let {
+                                Image(
+                                    bitmap = it,
+                                    contentDescription = name.replace('_', ' '),
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(width = 100.dp, height = 60.dp)
+                                )
+                            }
                         }
                     }
                 }

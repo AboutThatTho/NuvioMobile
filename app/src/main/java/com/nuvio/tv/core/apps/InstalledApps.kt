@@ -526,14 +526,12 @@ object IconChoice {
         if (saved == null) IconPackManager.DEFAULT_PACK.takeIf(installed) else saved.takeIf { it.isNotBlank() }
 
     /**
-     * The drawables of a pack ([every]) to offer first for an app called [label]: its [own] pictures, then those named
-     * after it.
+     * The drawables of a pack ([every]) to offer first for an app called [label]: its [own], then those named after it.
      */
     fun firstFor(label: String, own: String?, every: List<String>): List<String> {
-        val square = own?.let { PackPicture.ICON.nameFor(it) }?.takeIf { it in every }
         val name = label.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
         val named = if (name.length < 3) emptyList() else every.filter { "_${it.lowercase()}_".contains("_${name}_") }
-        return (listOfNotNull(own, square) + named).distinct()
+        return (listOfNotNull(own) + named).distinct()
     }
 
     /** Changes whenever the pack or this app's own choice does. */
