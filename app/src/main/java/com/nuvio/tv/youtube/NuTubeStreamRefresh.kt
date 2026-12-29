@@ -20,8 +20,8 @@ object NuTubeStreamRefresh {
         /** Looks [videoId] up again, after dropping its cached links. Null when nothing playable came back. */
         suspend fun refresh(videoId: String): YtPlayable?
 
-        /** Looks [videoId] up, using the cached links when they are still fresh. */
-        suspend fun lookup(videoId: String): Result<YtPlayable> =
+        /** Looks [videoId] up, using the cached links when they are still fresh. [plain] for a player that can't play SABR. */
+        suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable> =
             refresh(videoId)?.let { Result.success(it) } ?: Result.failure(IllegalStateException("No stream for $videoId"))
 
         /** The qualities [videoId] can be downloaded in, with new links. */
@@ -90,13 +90,26 @@ object NuTubeStreamRefresh {
      */
     suspend fun refresh(videoId: String): YtPlayable? {
         refuseClientOf(videoId)
+        return lookAgain(videoId)
+    }
+
+    /** [videoId]'s SABR stream failed: its plain streams, and for a while the plain streams of every video. */
+    suspend fun leaveSabr(videoId: String): YtPlayable? {
+        NuTubeSabr.turnOffForAWhile()
+        return lookAgain(videoId)
+    }
+
+    private suspend fun lookAgain(videoId: String): YtPlayable? {
         forget(videoId)
         // The newest view model; every one skips the refused client, so any of them will do.
         return sources.lastOrNull()?.refresh(videoId)
     }
 
-    /** Looks [videoId] up through the newest view model, without marking any client refused. Null when none is open. */
-    suspend fun lookup(videoId: String): Result<YtPlayable>? = sources.lastOrNull()?.lookup(videoId)
+    /**
+     * Looks [videoId] up through the newest view model, without marking any client refused. Null when none is open.
+     * [plain] for a player that can't play SABR ([NuTubeSabr]).
+     */
+    suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable>? = sources.lastOrNull()?.lookup(videoId, plain)
 
     /** New download links for [videoId]; null when no view model is open or YouTube gave none. */
     suspend fun downloadChoices(videoId: String): List<YtDownloadChoice>? {

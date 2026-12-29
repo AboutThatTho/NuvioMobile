@@ -133,7 +133,7 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         val manager = YouTubeAccountScopes.engine(context, library.account)
 
         if (refresh) PlaybackFormats.forgetLastFormat()
-        runCatching { manager.resetPlaybackClient() }
+        runCatching { manager.beginLookup(true, false) }
         var info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         var attempts = 0
         // The start of a song from a refused client is still better than no song.
@@ -206,7 +206,7 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         }
         val context = appContext ?: error("MusicStreamResolver.init() has not been called")
         val manager = YouTubeAccountScopes.engine(context, library.account)
-        runCatching { manager.resetPlaybackClient() }
+        runCatching { manager.beginLookup(true, false) }
         var info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         var attempts = 0
         while ((!playable(info, videoId) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {

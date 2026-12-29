@@ -14,8 +14,11 @@ public interface ServiceManager {
     void warmUpCacheIfNeeded();
     void switchNextClient();
     void switchNextClientNow();
-    /** Back to the engine's default playback client, which has HLS for live streams. */
-    void resetPlaybackClient();
+    /**
+     * Starts the lookup of a video's streams. plainStreams: for a player that can't play SABR, the clients that answer with plain
+     * DASH are asked first. tvFirst: a TV client is asked first, whichever worked last.
+     */
+    void beginLookup(boolean plainStreams, boolean tvFirst);
     void switchNextSubsFormat();
     void reloadPlayerResponse(String videoId, String reloadPlaybackToken);
     void allowRestrictedVideos(boolean allow);

@@ -1,5 +1,8 @@
 package com.nuvio.tv.youtube
 
+import androidx.media3.common.C
+import com.nuvio.sabr.manifest.AdaptationSet
+import com.nuvio.sabr.manifest.SabrManifest
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.io.ByteArrayInputStream
@@ -38,21 +41,17 @@ internal object YouTubeAudioTracks {
     }
 
     private fun inferredChannelsForRepresentation(rep: Element): Int? {
-        inferredChannelsForRepresentationId(rep.getAttribute("id"))?.let { return it }
-        val codecs = rep.getAttribute("codecs").lowercase()
-        if (codecs.startsWith("ec-3") || codecs.startsWith("ec+3") || codecs.startsWith("ac-3")) {
-            val bw = rep.getAttribute("bandwidth").toIntOrNull() ?: 0
-            return if (bw >= 256_000) 6 else 2
-        }
-        return null
+        return inferredChannels(rep.getAttribute("id"), rep.getAttribute("codecs"), rep.getAttribute("bandwidth").toIntOrNull() ?: 0)
     }
 
-    private fun needs48kSamplingRate(rep: Element): Boolean {
-        val base = rep.getAttribute("id").trim().substringBefore('-')
-        if (base in RATE_48K_ITAGS) return true
-        val codecs = rep.getAttribute("codecs").lowercase()
-        return codecs.startsWith("ec-3") || codecs.startsWith("ec+3") || codecs.startsWith("ac-3")
+    private fun inferredChannels(id: String?, codecs: String, bitrate: Int): Int? {
+        inferredChannelsForRepresentationId(id)?.let { return it }
+        return if (isDolby(codecs)) { if (bitrate >= 256_000) 6 else 2 } else null
     }
+
+    private fun isDolby(codecs: String): Boolean = codecs.lowercase().let { it.startsWith("ec-3") || it.startsWith("ec+3") || it.startsWith("ac-3") }
+
+    private fun needs48kSamplingRate(id: String, codecs: String): Boolean = id.trim().substringBefore('-') in RATE_48K_ITAGS || isDolby(codecs)
 
     enum class Kind(val label: String) { ORIGINAL("original"), DUBBED("dubbed"), AUTO("auto-dubbed"), DESCRIPTIVE("audio description"), UNKNOWN("") }
 
@@ -85,6 +84,44 @@ internal object YouTubeAudioTracks {
         return locale.getDisplayName(Locale.ENGLISH).takeIf { it.isNotBlank() && !it.equals(code, true) } ?: code
     }
 
+    /** What plays by default: the original; else English; else the first. */
+    private fun defaultOf(tracks: Collection<Track>): Track = tracks.firstOrNull { it.kind == Kind.ORIGINAL }
+        ?: tracks.firstOrNull { it.code.startsWith("en", ignoreCase = true) && it.kind != Kind.DESCRIPTIVE && it.kind != Kind.AUTO }
+        ?: tracks.firstOrNull { it.kind != Kind.DESCRIPTIVE }
+        ?: tracks.first()
+
+    private fun Track.sameAs(other: Track) = code.equals(other.code, ignoreCase = true) && kind == other.kind
+
+    private fun labelOf(track: Track): String =
+        language(track.code) + (track.kind.label.takeIf { it.isNotBlank() }?.let { " \u00B7 $it" } ?: "")
+
+    /** The same for a SABR stream: its sound tracks are named and ordered as a DASH manifest's are. */
+    fun tidy(manifest: SabrManifest): SabrManifest {
+        val (sounds, others) = manifest.adaptationSets.partition { it.type == C.TRACK_TYPE_AUDIO }
+        if (sounds.isEmpty()) return manifest
+        val parsed = sounds.map { it to parse(it.language.orEmpty()) }
+        val default = defaultOf(parsed.map { it.second })
+        val named = parsed.sortedBy { !it.second.sameAs(default) }.map { (set, track) ->
+            val role = when {
+                track.sameAs(default) -> C.ROLE_FLAG_MAIN
+                track.kind == Kind.DESCRIPTIVE -> C.ROLE_FLAG_DESCRIBES_VIDEO
+                track.kind == Kind.DUBBED || track.kind == Kind.AUTO -> C.ROLE_FLAG_DUB
+                else -> C.ROLE_FLAG_ALTERNATE
+            }
+            AdaptationSet(set.type, set.language, set.representations.map { sound ->
+                val format = sound.format
+                val codecs = format.codecs.orEmpty()
+                sound.copyWithFormat(
+                    format.buildUpon().setLanguage(track.code).setLabel(labelOf(track)).setRoleFlags(role)
+                        .setSampleRate(if (needs48kSamplingRate(format.id.orEmpty(), codecs)) 48_000 else format.sampleRate)
+                        .setChannelCount(inferredChannels(format.id, codecs, format.bitrate) ?: format.channelCount)
+                        .build()
+                )
+            })
+        }
+        return manifest.copyWithAdaptationSets(others + named)
+    }
+
     /** The manifest with its sound tracks named and ordered; the manifest as it was if anything goes wrong. */
     fun tidy(manifest: ByteArray): ByteArray = runCatching {
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(ByteArrayInputStream(manifest))
@@ -96,12 +133,8 @@ internal object YouTubeAudioTracks {
         }
         if (audioSets.isEmpty()) return@runCatching manifest
         val parsed = audioSets.associateWith { parse(attr(it, "lang")) }
-        // The default: the original; else English; else the first.
-        val defaultTrack = parsed.entries.firstOrNull { it.value.kind == Kind.ORIGINAL }?.value
-            ?: parsed.entries.firstOrNull { it.value.code.startsWith("en", ignoreCase = true) && it.value.kind != Kind.DESCRIPTIVE && it.value.kind != Kind.AUTO }?.value
-            ?: parsed.entries.firstOrNull { it.value.kind != Kind.DESCRIPTIVE }?.value
-            ?: parsed.values.first()
-        fun isDefault(t: Track) = t.code.equals(defaultTrack.code, ignoreCase = true) && t.kind == defaultTrack.kind
+        val defaultTrack = defaultOf(parsed.values)
+        fun isDefault(t: Track) = t.sameAs(defaultTrack)
         for ((set, track) in parsed) {
             val element = set as Element
             element.setAttribute("lang", track.code)
@@ -109,7 +142,7 @@ internal object YouTubeAudioTracks {
             kids(set, "Label").forEach { set.removeChild(it) }
             kids(set, "Role").forEach { set.removeChild(it) }
             val label = doc.createElement("Label").apply {
-                textContent = language(track.code) + (track.kind.label.takeIf { it.isNotBlank() }?.let { " \u00B7 $it" } ?: "")
+                textContent = labelOf(track)
             }
             val role = doc.createElement("Role").apply {
                 setAttribute("schemeIdUri", ROLE_SCHEME)
@@ -124,7 +157,7 @@ internal object YouTubeAudioTracks {
             set.insertBefore(label, set.firstChild)
             for (rep in kids(set, "Representation")) {
                 val repEl = rep as? Element ?: continue
-                if (needs48kSamplingRate(repEl) && repEl.getAttribute("audioSamplingRate") != "48000") {
+                if (needs48kSamplingRate(repEl.getAttribute("id"), repEl.getAttribute("codecs")) && repEl.getAttribute("audioSamplingRate") != "48000") {
                     repEl.setAttribute("audioSamplingRate", "48000")
                 }
                 if (kids(repEl, "AudioChannelConfiguration").isNotEmpty()) continue

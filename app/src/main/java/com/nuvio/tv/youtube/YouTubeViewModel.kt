@@ -310,12 +310,14 @@ class YouTubeViewModel @Inject constructor(
         // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
         override fun forget(videoId: String) {
             resolved.remove(videoId)
+            resolved.remove(lookupKey(videoId, plain = true))
             runCatching { service.invalidateFormatCache() }
         }
 
         override suspend fun refresh(videoId: String): YtPlayable? {
             val old = resolved.remove(videoId)
             inflight.remove(videoId)?.cancel()
+            inflight.remove(lookupKey(videoId, plain = true))?.cancel()
             runCatching { service.invalidateFormatCache() }
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
@@ -324,7 +326,7 @@ class YouTubeViewModel @Inject constructor(
             }?.also { resolved[videoId] = it }
         }
 
-        override suspend fun lookup(videoId: String): Result<YtPlayable> = lookupById(videoId, "", null).await()
+        override suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable> = lookupById(videoId, "", null, plain).await()
 
         override suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> = this@YouTubeViewModel.downloadChoices(videoId)
     }

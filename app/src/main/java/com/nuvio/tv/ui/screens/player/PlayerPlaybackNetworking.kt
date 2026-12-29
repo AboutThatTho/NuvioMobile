@@ -335,12 +335,14 @@ internal object PlayerPlaybackNetworking {
 
     fun createHttpClient(
         defaultHeaders: Map<String, String> = emptyMap(),
-        useLongReadTimeout: Boolean = false
+        useLongReadTimeout: Boolean = false,
+        readTimeoutMs: Int? = null
     ): OkHttpClient {
         val builder = playbackHttpClient.newBuilder()
         if (useLongReadTimeout) {
             builder.readTimeout(LOOPBACK_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         }
+        readTimeoutMs?.let { builder.readTimeout(it.toLong(), TimeUnit.MILLISECONDS) }
         val proxyHeaders = defaultHeaders.filterKeys { key ->
             !key.equals("Range", ignoreCase = true)
         }
@@ -370,6 +372,7 @@ internal object PlayerPlaybackNetworking {
         defaultHeaders: Map<String, String> = emptyMap(),
         useLongReadTimeout: Boolean = false,
         recordVpnMedia: Boolean = true,
+        readTimeoutMs: Int? = null,
     ): DataSource.Factory {
         val requestHeaders = defaultHeaders.mapNotNull { (rawKey, rawValue) ->
             val key = rawKey.trim()
@@ -380,7 +383,7 @@ internal object PlayerPlaybackNetworking {
                 key to value
             }
         }.toMap()
-        val client = createHttpClient(requestHeaders, useLongReadTimeout)
+        val client = createHttpClient(requestHeaders, useLongReadTimeout, readTimeoutMs)
         val httpFactory = OkHttpDataSource.Factory(com.nuvio.vpn.android.VpnHttpClient.wrap(client)).apply {
             setDefaultRequestProperties(requestHeaders)
             if (requestHeaders.none { it.key.equals("User-Agent", ignoreCase = true) }) {

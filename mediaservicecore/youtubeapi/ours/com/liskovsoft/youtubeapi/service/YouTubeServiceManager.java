@@ -121,8 +121,8 @@ public class YouTubeServiceManager implements ServiceManager {
     }
 
     @Override
-    public void resetPlaybackClient() {
-        FormatInfoWrapper.resetClient();
+    public void beginLookup(boolean plainStreams, boolean tvFirst) {
+        FormatInfoWrapper.beginLookup(plainStreams, tvFirst);
     }
 
     @Override

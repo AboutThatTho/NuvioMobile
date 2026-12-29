@@ -20,11 +20,21 @@ internal object FormatInfoWrapper {
     private val mLegacyProvider: (AppClient, String, String?) -> MediaItemFormatInfo? =
         { client, videoId, clickTrackingParams -> getFormatInfoLegacy(client, videoId, clickTrackingParams) }
     private val lock = Any()
+    // SmartTube's order: the TV clients first. TV answers with SABR streams, which play through sabr-source.
     private val CLIENT_LIST = arrayOf(
-        // Nuvio fork: first, because it returns plain DASH streams without a proof-of-origin token.
+        Pair(AppClient.TV, ProviderType.LEGACY), // Supports auth. Fixes "please sign in" bug! (the best for Premium users)
+        Pair(AppClient.TV_DOWNGRADED, ProviderType.LEGACY), // works with old UAs like old Cobalt and old Xbox (non-tcl players)
+        Pair(AppClient.TV_SAMSUNG, ProviderType.LEGACY), // Supports auth. Still contains DASH formats
+        Pair(AppClient.VISIONOS, ProviderType.LEGACY), // no url formats
+        Pair(AppClient.WEB, ProviderType.INNERTUBE), // Fix video clip blocked in current location
+        Pair(AppClient.WEB_EMBED, ProviderType.LEGACY), // Restricted (18+) videos (not working)
+    )
+    // Nuvio fork: for what can't play SABR (Shorts, previews, downloads, Music), and for a video whose SABR stream failed.
+    private val PLAIN_CLIENT_LIST = arrayOf(
+        // First, because it returns plain DASH streams without a proof-of-origin token.
         // The TV client below is SABR-only and spends seconds on that token before giving up.
         Pair(AppClient.VISIONOS, ProviderType.LEGACY), // no url formats
-        // Nuvio fork: second, for connections where YouTube turns VISIONOS away as a bot. Plain DASH streams without a token too.
+        // Second, for connections where YouTube turns VISIONOS away as a bot. Plain DASH streams without a token too.
         Pair(AppClient.TV_DOWNGRADED, ProviderType.LEGACY), // works with old UAs like old Cobalt and old Xbox (non-tcl players)
         Pair(AppClient.TV, ProviderType.LEGACY), // Supports auth. Fixes "please sign in" bug! (the best for Premium users)
         Pair(AppClient.TV_SAMSUNG, ProviderType.LEGACY), // Supports auth. Still contains DASH formats
@@ -41,9 +51,10 @@ internal object FormatInfoWrapper {
         //AppClient.TV_SIMPLY, // hangs?
         //AppClient.ANDROID_SDK_LESS, // doesn't require pot (hangs on Cronet!)
     )
-    private var mActualClient: Pair<AppClient, ProviderType>? = null
+    private var mRecentClient: Pair<AppClient, ProviderType>? = null
     private var mNextClient: Pair<AppClient, ProviderType>? = null
     private var mIsUnplayable: Boolean = false
+    private var mIsPlainStreams: Boolean = false
 
     @JvmStatic
     fun getFormatInfo(videoId: String?, clickTrackingParams: String?): MediaItemFormatInfo? {
@@ -78,12 +89,33 @@ internal object FormatInfoWrapper {
     @JvmStatic
     fun switchNextClient(force: Boolean) {
         // Try to reset pot cache for the last video
-        if (!force && !mIsUnplayable && (mActualClient?.let { PoTokenGate.resetCache(it.first) } ?: false)) {
+        if (!force && !mIsUnplayable && (mRecentClient?.let { PoTokenGate.resetCache(it.first) } ?: false)) {
             return
         }
 
         // And last, try to switch the client
         switchNextClientInt()
+    }
+
+    /**
+     * Nuvio fork: a new lookup starts. For [plainStreams] the clients that answer with plain DASH are asked first, and the one that
+     * works isn't remembered: the next video still starts with the client SABR played with. [tvFirst] starts with a TV client
+     * whatever worked last: only they have the 5.1 sound.
+     */
+    @JvmStatic
+    fun beginLookup(plainStreams: Boolean, tvFirst: Boolean) {
+        synchronized(lock) {
+            if (plainStreams || mIsPlainStreams) {
+                mCachedFormatInfo = null
+            }
+
+            mIsPlainStreams = plainStreams
+            mNextClient = when {
+                !tvFirst -> null
+                plainStreams -> PLAIN_CLIENT_LIST.first { it.first == AppClient.TV_DOWNGRADED }
+                else -> CLIENT_LIST[0]
+            }
+        }
     }
 
     @JvmStatic
@@ -128,13 +160,15 @@ internal object FormatInfoWrapper {
     }
 
     private fun firstPlayable(videoId: String, clickTrackingParams: String?): MediaItemFormatInfo? {
-        return firstInfoWith(videoId, clickTrackingParams) { !it.isUnplayable() }
-            ?: firstInfoWith(videoId, clickTrackingParams) { it.urlFormats != null } // fallback to regular formats (480p)
+        return firstInfoWith(videoId, clickTrackingParams, true) { !it.isUnplayable() }
             ?: firstInfoWith(videoId, clickTrackingParams) { true } // fallback to error result
     }
 
-    private fun firstInfoWith(videoId: String, clickTrackingParams: String?, infoTester: (MediaItemFormatInfo) -> Boolean): MediaItemFormatInfo? {
-        val beginClient = getClient()
+    private fun firstInfoWith(videoId: String,
+                              clickTrackingParams: String?,
+                              persist: Boolean = false,
+                              infoTester: (MediaItemFormatInfo) -> Boolean): MediaItemFormatInfo? {
+        val beginClient = mNextClient ?: getClient()
         var nextClient = beginClient
 
         do {
@@ -144,11 +178,13 @@ internal object FormatInfoWrapper {
             val result = getProvider(nextClient)(nextClient.first, videoId, clickTrackingParams)
 
             if (result != null && infoTester(result)) {
-                persistRecentTypeIfNeeded(nextClient, result)
+                mNextClient = nextClient // the next switch goes on from it
+                if (persist && !mIsPlainStreams)
+                    persistRecentClient(nextClient, result)
                 return result
             }
 
-            nextClient = Helpers.getNextValue(CLIENT_LIST, nextClient)
+            nextClient = Helpers.getNextValue(getClientList(), nextClient)
         } while (nextClient != beginClient)
 
         return null
@@ -201,31 +237,33 @@ internal object FormatInfoWrapper {
         return MediaServiceData.instance()
     }
 
+    private fun getClientList() = if (mIsPlainStreams) PLAIN_CLIENT_LIST else CLIENT_LIST
+
     private fun getClient(): Pair<AppClient, ProviderType> {
-        return mNextClient ?: CLIENT_LIST[0]
+        return mRecentClient.takeUnless { mIsPlainStreams } ?: getClientList()[0]
     }
 
     @JvmStatic
     fun getActualClient(): AppClient {
-        return (mNextClient ?: CLIENT_LIST[0]).first
+        return (mRecentClient ?: CLIENT_LIST[0]).first
     }
 
     private fun switchNextClientInt() {
-        mNextClient = Helpers.getNextValue(CLIENT_LIST, mActualClient)
+        mNextClient = Helpers.getNextValue(getClientList(), mNextClient ?: getClient())
     }
 
     private fun resetClientInt() {
         mNextClient = null
-        mActualClient = CLIENT_LIST[0]
-        persistClient()
+        mRecentClient = null
+        persistClient(null)
     }
 
-    private fun persistClient() {
+    private fun persistClient(client: Pair<AppClient, ProviderType>?) {
         if (!GlobalPreferences.isInitialized()) {
-            return;
+            return
         }
 
-        val appClient = mActualClient?.first
+        val appClient = client?.first
 
         val ordinal = appClient?.ordinal ?: -1
 
@@ -233,12 +271,21 @@ internal object FormatInfoWrapper {
             getData().clientType = ordinal
     }
 
-    private fun persistRecentTypeIfNeeded(client: Pair<AppClient, ProviderType>, videoInfo: MediaItemFormatInfo?) {
-        if (videoInfo == null || videoInfo.isUnplayable() || client == mActualClient) {
+    private fun persistRecentClient(client: Pair<AppClient, ProviderType>, videoInfo: MediaItemFormatInfo?) {
+        if (videoInfo == null || videoInfo.isUnplayable()) {
             return
         }
 
-        mActualClient = client
-        persistClient()
+        // Nuvio fork: WEB_EMBED is the last resort (18+ videos, or YouTube turning every other client away for a moment). Remembered, it
+        // was asked first for every video after that one.
+        if (client.first == AppClient.WEB_EMBED) {
+            return
+        }
+
+        // Skip live and past live because they may have a glitches
+        if (!videoInfo.isLive && !videoInfo.isLiveContent)
+            mRecentClient = client
+
+        persistClient(client)
     }
 }

@@ -79,20 +79,22 @@ internal fun YouTubeViewModel.toItem(i: MediaItem): YtItem? {
 
 // ---- playback ----
 /** One lookup at a time: they all move the engine's shared "current client", and a pile of them starves scrolling. */
-private val LOOKUP_LOCK = Any()
+internal val LOOKUP_LOCK = Any()
 
 /**
  * Looks up the stream details for [videoId]; slow (several requests), so call off the main thread. A lookup that is
  * [cancelled] (the card it was warming lost focus) stops after its current request instead of running to the end.
+ * [plain] is for a player that can't play SABR ([NuTubeSabr]).
  */
 internal fun YouTubeViewModel.resolveBlocking(
     videoId: String,
     title: String,
     thumbnail: String?,
+    plain: Boolean = false,
     cancelled: () -> Boolean = { false }
 ): YtPlayable = synchronized(LOOKUP_LOCK) {
     if (cancelled()) throw kotlinx.coroutines.CancellationException("lookup for $videoId no longer needed")
-    resolveLocked(videoId, title, thumbnail, cancelled)
+    resolveLocked(videoId, title, thumbnail, plain || NuTubeSabr.isOff(), cancelled)
 }
 
 /** The qualities [target] can be downloaded in, best first. */
@@ -100,23 +102,19 @@ internal suspend fun YouTubeViewModel.downloadChoices(target: YtDownloadTarget):
 
 internal suspend fun YouTubeViewModel.downloadChoices(videoId: String): List<YtDownloadChoice> =
     kotlinx.coroutines.withContext(Dispatchers.IO) {
-        val info = synchronized(LOOKUP_LOCK) { formatInfo(videoId) { false } }
+        val info = synchronized(LOOKUP_LOCK) { formatInfo(videoId, plain = true) { false } }
         if (info.isLive) error(text(R.string.nutube_dl_err_live))
         youTubeDownloadChoices(info.adaptiveFormats.orEmpty(), info.clientInfo?.userAgent.orEmpty(), videoId, info.clientInfo?.clientName.orEmpty())
             .ifEmpty { error(text(R.string.nutube_dl_err_none)) }
     }
 
 /** The first answer with streams this app can play, asking as each of the engine's clients in turn. */
-private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolean): MediaItemFormatInfo {
+private fun YouTubeViewModel.formatInfo(videoId: String, plain: Boolean, cancelled: () -> Boolean): MediaItemFormatInfo {
     val preferTvSurroundClient = YouTubeSettings.audioPreference(context) != YouTubeSettings.AUDIO_AUTO
-    // Start from the default client every time, as nuTube did in 1.2.5. Starting from the last client that worked
-    // let a resumed video land on one whose links YouTube refuses (HTTP 403). VISIONOS returns plain DASH quickly,
-    // but does not return YouTube's TV 5.1 Dolby formats (E-AC-3 / AC-3 / AAC 5.1); when the user explicitly prefers
-    // 5.1 or Dolby audio, try TV clients first (TV_DOWNGRADED -> TV -> TV_SAMSUNG) and fall back to VISIONOS if needed.
-    runCatching { service.resetPlaybackClient() }
-    if (preferTvSurroundClient) {
-        runCatching { service.switchNextClientNow() }
-    }
+    // As SmartTube: the client that worked last, at first TV, whose SABR streams the main player plays. A player that needs
+    // plain streams starts with VISIONOS, which returns plain DASH quickly but not YouTube's TV 5.1 Dolby formats (E-AC-3 /
+    // AC-3 / AAC 5.1); when the user explicitly prefers 5.1 or Dolby audio, the TV clients go first, then VISIONOS.
+    service.beginLookup(plain, preferTvSurroundClient)
     val startedAt = android.os.SystemClock.elapsedRealtime()
     val deadline = startedAt + LOOKUP_BUDGET_MS
     fun since() = android.os.SystemClock.elapsedRealtime() - startedAt
@@ -149,12 +147,11 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
         }
     }
     Log.i(TAG, "first lookup $videoId client=${info.clientInfo?.clientName} at ${since()}ms")
-    // YouTube answers some client types with SABR only (no plain stream URLs), which the stock
-    // player can't read. Step through the engine's other clients until one returns streams we can play.
+    // Step through the engine's other clients until one returns streams this player can play.
     var attempts = 0
     val maxSwitches = if (preferTvSurroundClient) 3 else MAX_CLIENT_SWITCHES
-    while (!playable(info) && attempts++ < maxSwitches) {
-        Log.i(TAG, "client ${info.clientInfo?.clientName} gave no plain streams " +
+    while (!playable(info, plain) && attempts++ < maxSwitches) {
+        Log.i(TAG, "client ${info.clientInfo?.clientName} gave no streams to play " +
             "(sabr=${info.containsSabrFormats()} unplayable=${info.isUnplayable}); switching")
         service.switchNextClientNow()
         info = try {
@@ -169,9 +166,9 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
         Log.i(TAG, "lookup with client=${info.clientInfo?.clientName} at ${since()}ms")
     }
     // If TV surround clients couldn't deliver a playable stream, fall back to the default VISIONOS client.
-    if (preferTvSurroundClient && !playable(info) && remainingMs() > 0L) {
-        Log.i(TAG, "TV surround clients gave no plain streams for $videoId; falling back to default client")
-        runCatching { service.resetPlaybackClient() }
+    if (preferTvSurroundClient && !playable(info, plain) && remainingMs() > 0L) {
+        Log.i(TAG, "TV surround clients gave no streams to play for $videoId; falling back to default client")
+        service.beginLookup(true, false)
         info = try {
             nextInfo()
         } catch (e: Throwable) {
@@ -190,27 +187,30 @@ private fun YouTubeViewModel.resolveLocked(
     videoId: String,
     title: String,
     thumbnail: String?,
+    plain: Boolean,
     cancelled: () -> Boolean
 ): YtPlayable {
     val startedAt = android.os.SystemClock.elapsedRealtime()
     fun since() = android.os.SystemClock.elapsedRealtime() - startedAt
-    val info = formatInfo(videoId, cancelled)
+    val info = formatInfo(videoId, plain, cancelled)
     if (!info.isLive) runCatching { info.createStoryboard() }.getOrNull()?.let { YouTubeStoryboards.put(videoId, it) }
     Log.i(TAG, "formats video=$videoId dash=${info.containsDashFormats()} " +
         "sabr=${info.containsSabrFormats()} hls=${info.containsHlsUrl()} " +
         "adaptive=${info.adaptiveFormats?.size} urlFormats=${info.urlFormats?.size ?: 0} " +
-        "live=${info.isLive} client=${info.clientInfo?.clientName}")
+        "hdr=${NuTubeSabr.hdrFormats(info)} live=${info.isLive} client=${info.clientInfo?.clientName}")
     Log.i(TAG, "live sources video=$videoId hls=${info.hlsManifestUrl != null} " +
         "dashManifest=${!info.dashManifestUrl.isNullOrBlank()} urlFormats=${info.urlFormats?.size ?: 0}")
     // YouTube VODs play through ExoPlayer, which can use the generated DASH manifest for
-    // quality switching and seeking. Live streams use HLS.
+    // quality switching and seeking, or YouTube's SABR stream. Live streams use HLS.
     val url = if (info.isLive) {
         info.hlsManifestUrl
             ?: dashUrl(videoId, info)
             ?: info.dashManifestUrl
             ?: info.urlFormats?.firstOrNull()?.url
     } else {
-        dashUrl(videoId, info)
+        dashUrl(videoId, info).takeIf { plain || plainPlayable(info) }
+            ?: sabrUrl(videoId, info).takeIf { !plain }
+            ?: dashUrl(videoId, info)
             ?: info.hlsManifestUrl
             ?: info.dashManifestUrl
             ?: info.urlFormats?.firstOrNull()?.url
@@ -230,26 +230,32 @@ private fun YouTubeViewModel.resolveLocked(
         isLive = info.isLive
     )
 }
+/** What a lookup of [id] is kept under: a player that can't play SABR has links of its own. */
+internal fun lookupKey(id: String, plain: Boolean): String = if (plain) "$id/plain" else id
+internal fun YtItem.lookupKey(id: String): String = lookupKey(id, plain = needsPlainStreams)
+/** A live stream plays by HLS or DASH, and the Shorts player keeps plain streams. */
+private val YtItem.needsPlainStreams: Boolean get() = isLive || isShorts
 /** One lookup per video at a time: hovering a card and then pressing OK share the same request. */
 internal fun YouTubeViewModel.lookup(video: YtItem): Deferred<Result<YtPlayable>> {
     val id = video.videoId ?: return CompletableDeferred(Result.failure(IllegalStateException("Not a video")))
-    return lookupById(id, video.title, video.thumbnail)
+    return lookupById(id, video.title, video.thumbnail, video.needsPlainStreams)
 }
-internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: String?): Deferred<Result<YtPlayable>> {
+internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: String?, plain: Boolean = false): Deferred<Result<YtPlayable>> {
     val prefVersion = YouTubeSettings.audioPreferenceVersion
     if (resolvedAudioPrefVersion != prefVersion) {
         resolved.clear()
         resolvedAudioPrefVersion = prefVersion
     }
-    resolved[id]?.takeIf { it.isFresh }?.let { return CompletableDeferred(Result.success(it)) }
-    return inflight.getOrPut(id) {
+    val key = lookupKey(id, plain)
+    resolved[key]?.takeIf { it.isFresh }?.let { return CompletableDeferred(Result.success(it)) }
+    return inflight.getOrPut(key) {
         viewModelScope.async(Dispatchers.IO) {
-            runCatching { resolveBlocking(id, title, thumbnail) { !isActive } }.also { r ->
+            runCatching { resolveBlocking(id, title, thumbnail, plain) { !isActive } }.also { r ->
                 r.getOrNull()?.let {
                     if (resolved.size >= MAX_CACHED) resolved.clear()
-                    resolved[id] = it
+                    resolved[key] = it
                 }
-                inflight.remove(id)
+                inflight.remove(key)
             }
         }
     }
