@@ -171,7 +171,15 @@ fun EssentialPlaybackSettingsContent(
                     icon = Icons.Default.Download,
                     expanded = downloadsOpen,
                     onToggle = { downloadsOpen = !downloadsOpen }
-                ) { DownloadsSettingsSection() }
+                ) {
+                    DownloadsSettingsSection(
+                        showDownloadButtons = settings?.showDownloadButtons ?: true,
+                        onShowDownloadButtonsChange = { enabled ->
+                            coroutineScope.launch { viewModel.setShowDownloadButtons(enabled) }
+                        },
+                        showDownloadButtonsEnabled = settings != null
+                    )
+                }
             }
         }
         SettingsVerticalScrollIndicators(state = listState)

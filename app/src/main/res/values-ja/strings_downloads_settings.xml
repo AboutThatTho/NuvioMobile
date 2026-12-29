@@ -22,4 +22,6 @@
     <string name="dls_backup">バックアップ</string>
     <string name="dls_drive">Google ドライブ</string>
     <string name="dls_drive_hint">音楽 › ローカルからダウンロードした曲をアップロード</string>
+    <string name="dls_show_download_buttons">ダウンロードボタンを表示</string>
+    <string name="dls_show_download_buttons_hint">映画やシリーズのページおよびホームメニューにダウンロードオプションを表示します。</string>
 </resources>

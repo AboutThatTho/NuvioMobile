@@ -22,4 +22,6 @@
     <string name="dls_backup">Резервная копия</string>
     <string name="dls_drive">Google Диск</string>
     <string name="dls_drive_hint">Загрузить скачанные песни из Музыка › Локальное</string>
+    <string name="dls_show_download_buttons">Показывать кнопки загрузки</string>
+    <string name="dls_show_download_buttons_hint">Показывать параметры загрузки на страницах фильмов и сериалов, а также в меню главного экрана.</string>
 </resources>

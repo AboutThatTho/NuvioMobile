@@ -22,4 +22,6 @@
     <string name="dls_backup">Kopje rezervë</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Ngarko këngët e shkarkuara nga Muzika › Lokale</string>
+    <string name="dls_show_download_buttons">Shfaq butonat e shkarkimit</string>
+    <string name="dls_show_download_buttons_hint">Shfaq opsionet e shkarkimit në faqet e filmave dhe serialeve dhe në menytë e ekranit kryesor.</string>
 </resources>

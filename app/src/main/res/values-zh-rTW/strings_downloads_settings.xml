@@ -22,4 +22,6 @@
     <string name="dls_backup">備份</string>
     <string name="dls_drive">Google 雲端硬碟</string>
     <string name="dls_drive_hint">從 音樂 › 本機 上傳已下載的歌曲</string>
+    <string name="dls_show_download_buttons">顯示下載按鈕</string>
+    <string name="dls_show_download_buttons_hint">在電影和影集頁面以及主頁選單中顯示下載選項。</string>
 </resources>

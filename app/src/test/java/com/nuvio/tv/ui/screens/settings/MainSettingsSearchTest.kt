@@ -54,4 +54,22 @@ class MainSettingsSearchTest {
         assertTrue("resource ${R.string.iptv_settings_line_above_live_tv}" in found("How the Menu Looks"))
         assertTrue("resource ${R.string.layout_modern_sidebar_blur}" in found("Sidebar & Navigation"))
     }
+
+    @Test
+    fun `show download buttons toggle is searchable under Playback Downloads`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.PLAYBACK to "Playback"), false) { id ->
+            when (id) {
+                R.string.dls_title -> "Downloads"
+                R.string.dls_show_download_buttons -> "Show Download Buttons"
+                R.string.dls_show_download_buttons_hint -> "Show download options on movie and series pages and in Home menus."
+                else -> "resource $id"
+            }
+        }
+        val result = findSettings(catalogue, "Show Download Buttons").single()
+        assertEquals("Playback › Downloads", result.breadcrumb)
+        assertEquals(
+            SettingsSearchDestination(SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS.name),
+            result.destination
+        )
+    }
 }

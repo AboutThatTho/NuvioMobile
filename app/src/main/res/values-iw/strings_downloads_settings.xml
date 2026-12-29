@@ -22,4 +22,6 @@
     <string name="dls_backup">גיבוי</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">העלאת שירים שהורדו מ-מוזיקה › מקומי</string>
+    <string name="dls_show_download_buttons">הצג לחצני הורדה</string>
+    <string name="dls_show_download_buttons_hint">הצג אפשרויות הורדה בדפי סרטים וסדרות ובתפריטי מסך הבית.</string>
 </resources>

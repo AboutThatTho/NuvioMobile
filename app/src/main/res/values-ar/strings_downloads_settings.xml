@@ -22,4 +22,6 @@
     <string name="dls_backup">النسخ الاحتياطي</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">رفع الأغاني المنزّلة من الموسيقى › المحلي</string>
+    <string name="dls_show_download_buttons">إظهار أزرار التنزيل</string>
+    <string name="dls_show_download_buttons_hint">إظهار خيارات التنزيل في صفحات الأفلام والمسلسلات وقوائم الشاشة الرئيسية.</string>
 </resources>

@@ -22,4 +22,6 @@
     <string name="dls_backup">Kopia zapasowa</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Prześlij pobrane utwory z Muzyka › Lokalne</string>
+    <string name="dls_show_download_buttons">Pokaż przyciski pobierania</string>
+    <string name="dls_show_download_buttons_hint">Pokazuje opcje pobierania na stronach filmów i seriali oraz w menu ekranu głównego.</string>
 </resources>

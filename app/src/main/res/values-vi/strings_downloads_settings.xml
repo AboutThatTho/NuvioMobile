@@ -22,4 +22,6 @@
     <string name="dls_backup">Sao lưu</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Tải lên bài hát đã tải từ Nhạc › Cục bộ</string>
+    <string name="dls_show_download_buttons">Hiển thị nút tải xuống</string>
+    <string name="dls_show_download_buttons_hint">Hiển thị tùy chọn tải xuống trên trang phim, phim bộ và trong menu Màn hình chính.</string>
 </resources>

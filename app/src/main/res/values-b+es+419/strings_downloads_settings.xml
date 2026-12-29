@@ -22,4 +22,6 @@
     <string name="dls_backup">Copia de seguridad</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Sube las canciones descargadas desde Música › Local</string>
+    <string name="dls_show_download_buttons">Mostrar botones de descarga</string>
+    <string name="dls_show_download_buttons_hint">Muestra opciones de descarga en páginas de películas y series y en los menús de Inicio.</string>
 </resources>
