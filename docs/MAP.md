@@ -918,6 +918,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/home
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
+- `AppsRowHeroAnchor.kt`: AppsRowHeroAnchor, VerticalRowSpan, findAppsRowHeroAnchor(), appsRowFitsBelowAnchor(), resolveHeroRowKeyForAppsAnchor(), resolveHeroItemIndexForAppsAnchor(), resolveAppsRowJumpScrollIndex(), calculateModernHomeVerticalScrollDistance(), toVerticalRowSpans()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
 - `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
@@ -1789,6 +1790,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `AppsRowHeroAnchorTest.kt`: AppsRowHeroAnchorTest
 - `ContinueWatchingPinTest.kt`: ContinueWatchingPinTest
 - `ExpandPosterTest.kt`: ExpandPosterTest
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
