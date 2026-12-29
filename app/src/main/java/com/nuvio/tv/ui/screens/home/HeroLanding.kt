@@ -109,6 +109,15 @@ internal class HeroPeek {
     /** The rows' own hero shows alone, all of it: only then does it play trailers. */
     fun rowsHeroWhole(): Boolean = touchScroll == null && pastHero()
 
+    /** The Full Hero Carousel is on and has titles (set by [HeroLandingHost]). */
+    var carouselOn by mutableStateOf(false)
+
+    /** The highlight is on a first row with no hero of its own (Apps, Live TV): the carousel stays (set by ModernHomeContent). */
+    var firstRowKeepsCarousel by mutableStateOf<() -> Boolean>({ false })
+
+    /** Down from the hero is about to go to the rows: to the one showing under it (set by ModernHomeContent). */
+    var beforeDown: () -> Unit = {}
+
     /** Settings › Layout › Center a Short First Row. */
     var centresShortRow by mutableStateOf(false)
 
@@ -213,6 +222,7 @@ internal fun HeroLandingHost(
     androidx.compose.runtime.SideEffect {
         viewModel.landing = landing
         viewModel.slideIndex = slideIndex
+        peek.carouselOn = active
     }
     // The last page change was the remote's: the carousel then waits longer before it moves on by itself.
     var pagedByHand by remember { mutableStateOf(false) }
@@ -303,6 +313,7 @@ internal fun HeroLandingHost(
     BackHandler(enabled = active && !landing && rowsFocused) { HeroLanding.focusHero() }
 
     val showLanding = active && landing
+    val rowKeepsCarousel by remember { derivedStateOf { peek.firstRowKeepsCarousel() } }
     val overDrawer = active && !landing && peek.heroOverDrawer && LiveTvHomeDrawer.open
     var pageHeightPx by remember { mutableIntStateOf(0) }
     val margin = with(LocalDensity.current) { PEEK_BOTTOM_MARGIN.toPx() }
@@ -311,6 +322,7 @@ internal fun HeroLandingHost(
             showLanding -> 0f
             // By the Live TV row's height, so it sits where the first row did under the hero.
             overDrawer -> (LiveTvHomeDrawer.heightPx / peek.shiftPx(pageHeightPx.toFloat(), margin).coerceAtLeast(1f)).coerceAtMost(1f)
+            active && rowKeepsCarousel -> 0f // Only the highlight moves: the carousel and the row are both on screen
             else -> 1f
         },
         animationSpec = tween(HERO_SLIDE_MS),
@@ -396,6 +408,7 @@ internal fun HeroLandingHost(
                             event.key == Key.DirectionDown -> {
                                 buttons.closeChoices()
                                 downIntent = true
+                                peek.beforeDown()
                                 if (!rowsRequester.tryRequestFocus() && !focusManager.moveFocus(FocusDirection.Down)) downIntent = false
                                 true
                             }

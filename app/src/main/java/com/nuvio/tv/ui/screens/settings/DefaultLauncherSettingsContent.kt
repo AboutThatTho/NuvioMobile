@@ -247,7 +247,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                     AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
                     AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
                     AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
-                    AppsBackdropMode.HERO -> R.string.launcher_settings_background_hero_desc
                     AppsBackdropMode.NONE -> R.string.launcher_settings_background_none_desc
                 }
             ),
@@ -497,7 +496,6 @@ private fun AppsBackdropMode.label(): String = stringResource(
         AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow
         AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork
         AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom
-        AppsBackdropMode.HERO -> R.string.launcher_settings_background_hero
         AppsBackdropMode.NONE -> R.string.launcher_settings_none
     }
 )

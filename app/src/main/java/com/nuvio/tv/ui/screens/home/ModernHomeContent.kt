@@ -219,12 +219,10 @@ fun ModernHomeContent(
     val stableRowHeightsPx = remember { StableRef<MutableMap<String, Float>>(rowHeightsPx) }
     val stableRowListStates = remember { StableRef<MutableMap<String, LazyListState>>(rowListStates) }
     val stableLoadMoreRequestedTotals = remember { StableRef<MutableMap<String, Int>>(loadMoreRequestedTotals) }
-    val appsContext = androidx.compose.ui.platform.LocalContext.current
-    com.nuvio.tv.core.apps.AppsRowBackdropStore.ensureLoaded(appsContext)
-    val appsBackdropMode by com.nuvio.tv.core.apps.AppsRowBackdropStore.mode.collectAsState()
-    val appsHeroAnchor = remember(carouselRows) { findAppsRowHeroAnchor(carouselRows.list) }
-    val keepHeroForApps = appsBackdropMode == com.nuvio.tv.core.apps.AppsBackdropMode.HERO && appsHeroAnchor != null && !touchHome
-    val latestKeepHeroForApps = rememberUpdatedState(keepHeroForApps)
+    // Under the Full Hero Carousel a row without a hero of its own leaves the hero, and the page, where they are.
+    val keepsHero = heroPeek?.carouselOn == true && !touchHome
+    val appsHeroAnchor = remember(carouselRows, keepsHero) { if (keepsHero) findAppsRowHeroAnchor(carouselRows.list) else null }
+    val carouselKeepingKey = remember(carouselRows, keepsHero, showingLive) { if (keepsHero && !showingLive) findCarouselKeepingRow(carouselRows.list) else null }
     val latestAppsHeroAnchor = rememberUpdatedState(appsHeroAnchor)
     val enrichedCardArtStore = remember {
         EnrichedCardArtStore(Snapshot.withoutReadObservation { enrichedPreviews.value })
@@ -359,7 +357,6 @@ fun ModernHomeContent(
         val scrollIndex = resolveAppsRowJumpScrollIndex(
             appsRowIndex = rowIndex,
             anchor = latestAppsHeroAnchor.value,
-            keepHeroEnabled = latestKeepHeroForApps.value,
             rowHeightsPx = rowHeightsPx,
             rowSpacingPx = jumpRowSpacingPx,
             viewportHeightPx = verticalRowListState.layoutInfo.viewportSize.height.toFloat(),
@@ -642,6 +639,27 @@ fun ModernHomeContent(
         }
     }
 
+    if (heroPeek != null) {
+        val keepsCarousel = remember(carouselKeepingKey) { { carouselKeepingKey != null && activeRowKey.value == carouselKeepingKey } }
+        androidx.compose.runtime.SideEffect {
+            heroPeek.firstRowKeepsCarousel = keepsCarousel
+            // Home starts on the first poster row (homeStartRow), but Down goes to the row showing under the carousel.
+            heroPeek.beforeDown = {
+                // A Live TV row without channels takes no room and can't be highlighted.
+                if (carouselKeepingKey != null && (rowHeightsPx[carouselKeepingKey] ?: 0f) > 0f && verticalRowListState.firstVisibleItemIndex == 0) {
+                    initialAutoSelectedKey = null // Chosen by hand: not handed on to a poster row that loads later
+                    pendingRowFocusKey.value = null // Home's start-up asked for the poster row's card
+                    pendingRowFocusIndex.value = null
+                    val index = focusedItemByRow[carouselKeepingKey] ?: 0
+                    focusHolder.activeRowKey = carouselKeepingKey
+                    focusHolder.activeItemIndex = index
+                    activeRowKey.value = carouselKeepingKey
+                    activeItemIndex.intValue = index
+                }
+            }
+        }
+    }
+
     LaunchedEffect(focusState.verticalScrollIndex, focusState.verticalScrollOffset) {
         val targetIndex = focusState.verticalScrollIndex
         val targetOffset = focusState.verticalScrollOffset
@@ -706,7 +724,7 @@ fun ModernHomeContent(
     }
     LaunchedEffect(Unit) {
         snapshotFlow { activeRowKey.value }.collect { key ->
-            if (!latestKeepHeroForApps.value &&
+            if (latestAppsHeroAnchor.value == null &&
                 heroRowBeforeKey.value == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY &&
                 key != com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
             ) {
@@ -854,21 +872,19 @@ fun ModernHomeContent(
             val rowHorizontalPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Narrower on a phone
 
             val phoneCatalogsLate = rememberPhoneCatalogsLate()
-            val activeCarouselItemState = remember(carouselRows, rowByKey, touchHero, appsHeroAnchor, keepHeroForApps) {
+            val heroRowKeyState = remember(carouselRows, appsHeroAnchor, carouselKeepingKey) {
+                derivedStateOf { resolveHeroRowKey(activeRowKey.value, appsHeroAnchor, carouselKeepingKey, carouselRows.list) }
+            }
+            val activeCarouselItemState = remember(carouselRows, rowByKey, touchHero, heroRowKeyState) {
                 derivedStateOf {
-                    val activeKey = activeRowKey.value
+                    val heroKey = heroRowKeyState.value
                     val phoneHeroRow = if (touchHero) pickPhoneHeroRow(carouselRows.list, phoneCatalogsLate.value) else null // The phone's hero is static: the first catalog row
-                    val resolvedRowKey = resolveHeroRowKeyForAppsAnchor(activeKey, appsHeroAnchor, keepHeroForApps)
-                    val row = if (phoneHeroRow != null) phoneHeroRow else if (resolvedRowKey == null) null
-                    else rowByKey[resolvedRowKey]
+                    val row = if (phoneHeroRow != null) phoneHeroRow else if (heroKey == null) null
+                    else rowByKey[heroKey]
                     
-                    val index = if (phoneHeroRow != null) phoneHero.index else resolveHeroItemIndexForAppsAnchor(
-                        activeRowKey = activeKey,
-                        activeItemIndex = activeItemIndex.intValue,
-                        focusedItemByRow = focusedItemByRow,
-                        anchor = appsHeroAnchor,
-                        keepHeroEnabled = keepHeroForApps
-                    )
+                    val index = if (phoneHeroRow != null) phoneHero.index
+                    else if (heroKey == activeRowKey.value) activeItemIndex.intValue
+                    else focusedItemByRow[heroKey] ?: 0 // Kept while the highlight is on the apps
                     val clampedIdx = row?.let {
                         index.coerceIn(0, (it.items.size - 1).coerceAtLeast(0))
                     } ?: 0
@@ -878,9 +894,9 @@ fun ModernHomeContent(
 
             // A highlighted Live TV or Sports card's own hero (see LiveHomeHero).
             val liveRowHeroState = com.nuvio.tv.livetv.home.LiveHomeHero.hero.collectAsStateWithLifecycle()
-            val resolvedHeroState = remember(activeCarouselItemState, enrichedPreviews, enrichingItemId, uiState.heroEnrichmentEnabled, uiState.homeImdbRatingsVisibility, failedEnrichmentIds, appsHeroAnchor, keepHeroForApps) {
+            val resolvedHeroState = remember(activeCarouselItemState, enrichedPreviews, enrichingItemId, uiState.heroEnrichmentEnabled, uiState.homeImdbRatingsVisibility, failedEnrichmentIds, heroRowKeyState) {
                 derivedStateOf {
-                    val liveKey = activeRowKey.value?.takeIf { com.nuvio.tv.livetv.home.isLiveHomeRowKey(it) }
+                    val liveKey = heroRowKeyState.value?.takeIf { com.nuvio.tv.livetv.home.isLiveHomeRowKey(it) }
                     if (liveKey != null) {
                         val live = liveRowHeroState.value?.takeIf { it.rowKey == liveKey }
                         if (live != null) {
@@ -930,7 +946,7 @@ fun ModernHomeContent(
                     val effectiveEnrichmentActive = activeCarouselItem == null || enrichmentActive ||
                         (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed && !musicCard)
                     
-                    val activeRowKeyVal = resolveHeroRowKeyForAppsAnchor(activeRowKey.value, appsHeroAnchor, keepHeroForApps)
+                    val activeRowKeyVal = heroRowKeyState.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }
                     val activeRowFallbackBackdrop = activeRow?.items?.list?.firstNotNullOfOrNull { item ->
                         item.heroPreview.backdrop?.takeIf { it.isNotBlank() }
@@ -1131,7 +1147,6 @@ fun ModernHomeContent(
                             canScrollBackward = verticalRowListState.canScrollBackward,
                             visibleRows = verticalRowListState.layoutInfo.visibleItemsInfo.toVerticalRowSpans(),
                             anchor = latestAppsHeroAnchor.value,
-                            keepHeroEnabled = latestKeepHeroForApps.value,
                             activeRowKey = activeRowKey.value,
                             rowHeightsPx = rowHeightsPx,
                             rowSpacingPx = rowSpacingPx,
@@ -1216,8 +1231,8 @@ fun ModernHomeContent(
                     onFirstFrameRendered = onFirstFrameRenderedLambda
                 )
             }
-            // A highlighted Apps-row app replaces the hero picture with its own artwork unless Keep Hero is active.
-            val appsRowShowing = AppsRowBackdrop(coverHero = true, suppressForHero = keepHeroForApps)
+            // A highlighted Apps-row app replaces the hero picture with its own artwork, unless it keeps the hero.
+            val appsRowShowing = AppsRowBackdrop(coverHero = true, suppressForHero = appsHeroAnchor != null || carouselKeepingKey == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY)
 
             val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 44.dp) // Fork
             val mobileHeroEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, rowHorizontalPadding) // Fork
@@ -1230,9 +1245,9 @@ fun ModernHomeContent(
             }
 
             // A highlighted Live TV or Sports card gets its own text block (LiveHeroTitle).
-            val liveHeroShownState = remember(livePreview) {
+            val liveHeroShownState = remember(livePreview, heroRowKeyState) {
                 derivedStateOf {
-                    val liveKey = activeRowKey.value?.takeIf { com.nuvio.tv.livetv.home.isLiveHomeRowKey(it) }
+                    val liveKey = heroRowKeyState.value?.takeIf { com.nuvio.tv.livetv.home.isLiveHomeRowKey(it) }
                     livePreview?.rowHero ?: liveRowHeroState.value?.takeIf { liveKey != null && it.rowKey == liveKey }
                 }
             }

@@ -5,8 +5,8 @@ import com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
 import kotlin.math.abs
 
 /**
- * Pairs Modern Home's Apps row with the eligible hero-bearing row immediately above it when
- * [com.nuvio.tv.core.apps.AppsBackdropMode.HERO] is active.
+ * Pairs Modern Home's Apps row with the eligible hero-bearing row immediately above it: with the Full Hero Carousel
+ * on, going down onto the apps keeps that row and its hero in place.
  */
 internal data class AppsRowHeroAnchor(
     val appsRowIndex: Int,
@@ -47,42 +47,41 @@ internal fun appsRowFitsBelowAnchor(
     return anchorTopInsetPx + anchorRowHeightPx + rowSpacingPx + appsRowHeightPx + bottomFocusMarginPx <= viewportHeightPx
 }
 
-/** Resolves which row key drives Modern Home's hero when the Apps row keeps the row above's hero. */
-internal fun resolveHeroRowKeyForAppsAnchor(
-    activeRowKey: String?,
-    anchor: AppsRowHeroAnchor?,
-    keepHeroEnabled: Boolean
-): String? = if (keepHeroEnabled && anchor != null && activeRowKey == INSTALLED_APPS_CATALOG_KEY) {
-    anchor.anchorRowKey
-} else {
-    activeRowKey
-}
+/**
+ * The first row when it has no hero of its own (Apps, Live TV): under the Full Hero Carousel it keeps the carousel in
+ * view instead of sliding up to an empty top half. Null when the first row has posters.
+ */
+internal fun findCarouselKeepingRow(rows: List<HeroCarouselRow>): String? =
+    rows.firstOrNull()?.key?.takeUnless { isHomeStartRow(it) }
 
-/** Resolves which item index drives Modern Home's hero when the Apps row keeps the row above's hero. */
-internal fun resolveHeroItemIndexForAppsAnchor(
+/**
+ * Which row's hero Modern Home shows: the highlighted row's, except that the Apps row keeps the hero of the row above
+ * it ([anchor]), and a first row that keeps the carousel ([carouselKeepingKey]) has the next poster row's ready
+ * underneath, so nothing flashes by on the way between the two.
+ */
+internal fun resolveHeroRowKey(
     activeRowKey: String?,
-    activeItemIndex: Int,
-    focusedItemByRow: Map<String, Int>,
     anchor: AppsRowHeroAnchor?,
-    keepHeroEnabled: Boolean
-): Int = if (keepHeroEnabled && anchor != null && activeRowKey == INSTALLED_APPS_CATALOG_KEY) {
-    focusedItemByRow[anchor.anchorRowKey] ?: 0
-} else {
-    activeItemIndex
+    carouselKeepingKey: String?,
+    rows: List<HeroCarouselRow>
+): String? = when {
+    activeRowKey == null -> null
+    activeRowKey == carouselKeepingKey -> rows.firstOrNull { isHomeStartRow(it.key) }?.key ?: activeRowKey
+    anchor != null && activeRowKey == INSTALLED_APPS_CATALOG_KEY -> anchor.anchorRowKey
+    else -> activeRowKey
 }
 
 /** Returns the row index AppsRowJump should scroll to so the Apps row stays paired beneath its anchor when it fits. */
 internal fun resolveAppsRowJumpScrollIndex(
     appsRowIndex: Int,
     anchor: AppsRowHeroAnchor?,
-    keepHeroEnabled: Boolean,
     rowHeightsPx: Map<String, Float>,
     rowSpacingPx: Float,
     viewportHeightPx: Float,
     bottomFocusMarginPx: Float,
     anchorTopPaddingPx: Float = 0f
 ): Int {
-    if (!keepHeroEnabled || anchor == null || anchor.appsRowIndex != appsRowIndex) return appsRowIndex
+    if (anchor == null || anchor.appsRowIndex != appsRowIndex) return appsRowIndex
     val anchorHeight = rowHeightsPx[anchor.anchorRowKey] ?: return appsRowIndex
     val appsHeight = rowHeightsPx[INSTALLED_APPS_CATALOG_KEY] ?: return appsRowIndex
     val anchorTopInsetPx = if (anchor.anchorRowIndex == 0) 0f else anchorTopPaddingPx
@@ -103,8 +102,8 @@ internal fun resolveAppsRowJumpScrollIndex(
 }
 
 /**
- * Computes Modern Home's vertical BringIntoView scroll distance. When [keepHeroEnabled] is active and the focused card
- * belongs to the Apps row, keeps the anchor row at the top of the rows viewport with the Apps row visible below it
+ * Computes Modern Home's vertical BringIntoView scroll distance. With an [anchor] and the focused card in the
+ * Apps row, keeps the anchor row at the top of the rows viewport with the Apps row visible below it
  * (both when entering from above and when returning from below), falling back to standard scrolling if both rows
  * cannot fit without clipping.
  */
@@ -116,7 +115,6 @@ internal fun calculateModernHomeVerticalScrollDistance(
     canScrollBackward: Boolean,
     visibleRows: List<VerticalRowSpan>,
     anchor: AppsRowHeroAnchor?,
-    keepHeroEnabled: Boolean,
     activeRowKey: String?,
     rowHeightsPx: Map<String, Float>,
     rowSpacingPx: Float,
@@ -129,7 +127,7 @@ internal fun calculateModernHomeVerticalScrollDistance(
         if (d < 0f && !canScrollBackward) 0f else d
     }
 
-    if (!keepHeroEnabled || anchor == null) return defaultDistance
+    if (anchor == null) return defaultDistance
 
     val childMid = offset + size * 0.5f
     val containingRow = visibleRows.firstOrNull { childMid >= it.offset - 1f && childMid <= it.offset + it.size + 1f }

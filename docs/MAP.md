@@ -918,7 +918,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/home
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
-- `AppsRowHeroAnchor.kt`: AppsRowHeroAnchor, VerticalRowSpan, findAppsRowHeroAnchor(), appsRowFitsBelowAnchor(), resolveHeroRowKeyForAppsAnchor(), resolveHeroItemIndexForAppsAnchor(), resolveAppsRowJumpScrollIndex(), calculateModernHomeVerticalScrollDistance(), toVerticalRowSpans()
+- `AppsRowHeroAnchor.kt`: AppsRowHeroAnchor, VerticalRowSpan, findAppsRowHeroAnchor(), appsRowFitsBelowAnchor(), findCarouselKeepingRow(), resolveHeroRowKey(), resolveAppsRowJumpScrollIndex(), calculateModernHomeVerticalScrollDistance(), toVerticalRowSpans()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
 - `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
@@ -1757,6 +1757,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/collection
 
+- `FolderGridNextPageTest.kt`: FolderGridNextPageTest
 - `FolderNextPageFailedTest.kt`: FolderNextPageFailedTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/detail
@@ -1791,6 +1792,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
 - `AppsRowHeroAnchorTest.kt`: AppsRowHeroAnchorTest
+- `CarouselKeepingRowTest.kt`: CarouselKeepingRowTest
 - `ContinueWatchingPinTest.kt`: ContinueWatchingPinTest
 - `ExpandPosterTest.kt`: ExpandPosterTest
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
@@ -3846,7 +3848,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionEditorViewModel.kt`: CollectionEditorDraftSnapshot, CollectionEditorUiState, AvailableCatalog, AddonCatalogInfo, TmdbBuilderMode, TmdbPresetSource, CollectionEditorViewModel
 - `CollectionManagementScreen.kt`: CollectionManagementScreen(), ImportContent()
 - `CollectionManagementViewModel.kt`: ImportMode, CollectionManagementUiState, CollectionManagementViewModel
-- `FolderDetailScreen.kt`: FolderDetailScreen()
+- `FolderDetailScreen.kt`: FolderDetailScreen(), TabbedGridContent()
 - `FolderDetailViewModel.kt`: FolderDetailUiState, FolderTab, FolderDetailGridFocusState, TRAILER_PREVIEW_DEBOUNCE_MS, FolderDetailViewModel, filteredForRelease()
 
 ## tv/ui/screens/detail

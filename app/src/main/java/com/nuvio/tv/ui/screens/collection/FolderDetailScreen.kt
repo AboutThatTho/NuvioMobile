@@ -101,7 +101,6 @@ import com.nuvio.tv.ui.screens.home.ModernHomeContent
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.snapshotFlow
 import com.nuvio.tv.ui.components.fittedTo
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -369,7 +368,7 @@ private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
 
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-private fun TabbedGridContent(
+internal fun TabbedGridContent(
     uiState: FolderDetailUiState,
     folder: com.nuvio.tv.domain.model.CollectionFolder,
     tabFocusState: FolderDetailGridFocusState,
@@ -576,18 +575,24 @@ private fun TabbedGridContent(
             }
 
             val catalogRow = currentTab.catalogRow
-            LaunchedEffect(gridState, items.size) {
+            val latestCatalogRow by rememberUpdatedState(catalogRow)
+            val latestOnLoadMore by rememberUpdatedState(onLoadMore)
+            // Goes up with every page that loads, in any of the tab's lists, and stays put when one fails.
+            val pagesLoaded by rememberUpdatedState(uiState.tabs.sumOf { it.catalogRow?.currentPage ?: 0 })
+            LaunchedEffect(gridState, uiState.selectedTabIndex, tabFocusState.focusedItemKey) {
+                // A page that failed is asked for again only once the highlight moves, not over and over by itself.
+                var askedAt: Pair<Int, String?>? = null
                 snapshotFlow {
                     val lastVisible = gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
                     val total = gridState.layoutInfo.totalItemsCount
-                    lastVisible to total
+                    val row = latestCatalogRow
+                    val wanted = total > 0 && lastVisible >= total - 10 && row != null && row.hasMore && !row.isLoading
+                    if (wanted) pagesLoaded to lastFocusedItemKey else null
                 }
-                    .distinctUntilChanged()
-                    .collect { (lastVisible, total) ->
-                        if (total > 0 && lastVisible >= total - 10) {
-                            if (catalogRow != null && catalogRow.hasMore && !catalogRow.isLoading) {
-                                onLoadMore()
-                            }
+                    .collect { at ->
+                        if (at != null && at != askedAt) {
+                            askedAt = at
+                            latestOnLoadMore()
                         }
                     }
             }

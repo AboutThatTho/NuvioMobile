@@ -19,8 +19,6 @@ enum class AppsBackdropMode(val key: String) {
     ARTWORK("artwork"),
     /** A picture of the user's own ([AppsRowBackdropStore.wallpaper]); the glow until one is chosen. */
     CUSTOM("custom"),
-    /** Keeps the row above's hero and scroll position on Modern Home when the Apps row sits below it. */
-    HERO("hero"),
     /** Nothing: Home's plain background. */
     NONE("none")
 }

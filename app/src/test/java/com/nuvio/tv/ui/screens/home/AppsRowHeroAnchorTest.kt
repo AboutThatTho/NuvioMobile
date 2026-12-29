@@ -1,13 +1,11 @@
 package com.nuvio.tv.ui.screens.home
 
-import com.nuvio.tv.core.apps.AppsBackdropMode
 import com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.ui.util.StableList
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppsRowHeroAnchorTest {
@@ -39,38 +37,25 @@ class AppsRowHeroAnchorTest {
     }
 
     @Test
-    fun `resolves hero row and remembered item index from anchor while apps row is active`() {
-        val anchor = AppsRowHeroAnchor(appsRowIndex = 1, anchorRowIndex = 0, anchorRowKey = MODERN_CONTINUE_WATCHING_ROW_KEY)
-        val focusedByRow = mapOf(MODERN_CONTINUE_WATCHING_ROW_KEY to 2, INSTALLED_APPS_CATALOG_KEY to 4)
+    fun `the hero shown is the row above's on the apps, and the next poster row's on a first row that keeps the carousel`() {
+        val cw = fakeRow(MODERN_CONTINUE_WATCHING_ROW_KEY, 3)
+        val apps = fakeRow(INSTALLED_APPS_CATALOG_KEY, 3)
+        val below = listOf(cw, apps)
+        val anchor = findAppsRowHeroAnchor(below)
+        assertNull("Continue Watching has a hero of its own", findCarouselKeepingRow(below))
+        assertEquals(cw.key, resolveHeroRowKey(apps.key, anchor, null, below))
+        assertEquals("catalog_movies", resolveHeroRowKey("catalog_movies", anchor, null, below))
+        assertEquals("without the carousel, the apps' own", apps.key, resolveHeroRowKey(apps.key, null, null, below))
 
-        assertEquals(
-            MODERN_CONTINUE_WATCHING_ROW_KEY,
-            resolveHeroRowKeyForAppsAnchor(INSTALLED_APPS_CATALOG_KEY, anchor, keepHeroEnabled = true)
-        )
-        assertEquals(
-            2,
-            resolveHeroItemIndexForAppsAnchor(INSTALLED_APPS_CATALOG_KEY, 4, focusedByRow, anchor, keepHeroEnabled = true)
-        )
+        val first = listOf(apps, cw)
+        val keeping = findCarouselKeepingRow(first)
+        assertEquals(apps.key, keeping)
+        assertEquals(cw.key, resolveHeroRowKey(apps.key, null, keeping, first))
+        assertEquals(cw.key, resolveHeroRowKey(cw.key, null, keeping, first))
+        assertEquals("nothing else to show", apps.key, resolveHeroRowKey(apps.key, null, keeping, listOf(apps)))
 
-        // Disabled mode keeps Apps row itself.
-        assertEquals(
-            INSTALLED_APPS_CATALOG_KEY,
-            resolveHeroRowKeyForAppsAnchor(INSTALLED_APPS_CATALOG_KEY, anchor, keepHeroEnabled = false)
-        )
-        assertEquals(
-            4,
-            resolveHeroItemIndexForAppsAnchor(INSTALLED_APPS_CATALOG_KEY, 4, focusedByRow, anchor, keepHeroEnabled = false)
-        )
-
-        // Other rows are untouched.
-        assertEquals(
-            "catalog_movies",
-            resolveHeroRowKeyForAppsAnchor("catalog_movies", anchor, keepHeroEnabled = true)
-        )
-        assertEquals(
-            3,
-            resolveHeroItemIndexForAppsAnchor("catalog_movies", 3, focusedByRow, anchor, keepHeroEnabled = true)
-        )
+        val live = fakeRow("livetv_favorites", 0)
+        assertEquals("Live TV too", live.key, findCarouselKeepingRow(listOf(live, cw)))
     }
 
     @Test
@@ -94,7 +79,6 @@ class AppsRowHeroAnchorTest {
             canScrollBackward = false,
             visibleRows = visible,
             anchor = anchor,
-            keepHeroEnabled = true,
             activeRowKey = INSTALLED_APPS_CATALOG_KEY,
             rowHeightsPx = heights,
             rowSpacingPx = 48f,
@@ -126,7 +110,6 @@ class AppsRowHeroAnchorTest {
             canScrollBackward = false,
             visibleRows = visible,
             anchor = anchor,
-            keepHeroEnabled = true,
             activeRowKey = INSTALLED_APPS_CATALOG_KEY, // even if BringIntoView runs before activeRowKey flips
             rowHeightsPx = heights,
             rowSpacingPx = 48f,
@@ -158,7 +141,6 @@ class AppsRowHeroAnchorTest {
             canScrollBackward = true,
             visibleRows = visibleBeforeScroll,
             anchor = anchor,
-            keepHeroEnabled = true,
             activeRowKey = INSTALLED_APPS_CATALOG_KEY,
             rowHeightsPx = heights,
             rowSpacingPx = 48f,
@@ -181,7 +163,6 @@ class AppsRowHeroAnchorTest {
             canScrollBackward = true,
             visibleRows = visibleMidScroll,
             anchor = anchor,
-            keepHeroEnabled = true,
             activeRowKey = INSTALLED_APPS_CATALOG_KEY,
             rowHeightsPx = heights,
             rowSpacingPx = 48f,
@@ -214,7 +195,6 @@ class AppsRowHeroAnchorTest {
             canScrollBackward = false,
             visibleRows = visible,
             anchor = anchor,
-            keepHeroEnabled = true,
             activeRowKey = INSTALLED_APPS_CATALOG_KEY,
             rowHeightsPx = heights,
             rowSpacingPx = 48f,
@@ -245,7 +225,6 @@ class AppsRowHeroAnchorTest {
             canScrollBackward = true,
             visibleRows = visible,
             anchor = anchor,
-            keepHeroEnabled = true,
             activeRowKey = INSTALLED_APPS_CATALOG_KEY,
             rowHeightsPx = heights,
             rowSpacingPx = 48f,
@@ -270,25 +249,15 @@ class AppsRowHeroAnchorTest {
 
         assertEquals(
             0,
-            resolveAppsRowJumpScrollIndex(1, anchor, true, fittingHeights, 48f, 560f, 16f, 4f)
+            resolveAppsRowJumpScrollIndex(1, anchor, fittingHeights, 48f, 560f, 16f, 4f)
         )
         assertEquals(
             1,
-            resolveAppsRowJumpScrollIndex(1, anchor, true, overflowingHeights, 48f, 560f, 16f, 4f)
+            resolveAppsRowJumpScrollIndex(1, anchor, overflowingHeights, 48f, 560f, 16f, 4f)
         )
         assertEquals(
             1,
-            resolveAppsRowJumpScrollIndex(1, anchor, false, fittingHeights, 48f, 560f, 16f, 4f)
-        )
-    }
-
-    @Test
-    fun `hero backdrop mode key round trips`() {
-        assertEquals("hero", AppsBackdropMode.HERO.key)
-        assertTrue(AppsBackdropMode.values().any { it == AppsBackdropMode.HERO })
-        assertEquals(
-            AppsBackdropMode.HERO,
-            AppsBackdropMode.values().firstOrNull { it.key == "hero" }
+            resolveAppsRowJumpScrollIndex(1, null, fittingHeights, 48f, 560f, 16f, 4f)
         )
     }
 
