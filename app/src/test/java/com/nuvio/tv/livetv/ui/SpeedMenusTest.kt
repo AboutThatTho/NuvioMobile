@@ -50,7 +50,7 @@ class SpeedMenusTest {
 
     @Test fun `every speed is on the page, and nothing is cut off`() {
         page.show { Gear("speed", 1.5f) }
-        for (speed in listOf("0.25x", "0.5x", "0.75x", "Normal", "1.25x", "1.5x", "1.75x", "2x")) assertEquals(speed, 1, count(speed))
+        for (speed in listOf("0.25x", "0.5x", "0.75x", "Normal", "1.25x", "1.5x", "1.75x", "2.0x")) assertEquals(speed, 1, count(speed))
         compose.assertNothingCutOff { page.settle() }
     }
 
