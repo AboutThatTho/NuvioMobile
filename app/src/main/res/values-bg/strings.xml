@@ -968,6 +968,8 @@
     <string name="layout_addon_name_sub">Показване на името на източника под заглавията на каталога.</string>
     <string name="layout_catalog_type">Показване на типа каталог</string>
     <string name="layout_catalog_type_sub">Показване на суфикса на типа до името на каталога (филм/сериал).</string>
+    <string name="layout_collection_item_preview">Преглед на елемент от колекцията</string>
+    <string name="layout_collection_item_preview_sub">Показва информация за маркираното заглавие до решетката, когато колекцията използва раздели.</string>
     <string name="layout_hide_unreleased">Скриване на неиздадено съдържание</string>
     <string name="layout_hide_unreleased_sub">Скриване на филми и предавания, които все още не са издадени.</string>
     <string name="layout_section_detail">Страница с подробности</string>

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -13,129 +14,99 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
-import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.launcher.PhonePairingSession
+import com.nuvio.tv.core.launcher.PhoneSetupHost
 import com.nuvio.tv.core.launcher.PhoneSignInBridge
-import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
-import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * Launcher first run: the setup starts with the phone's QR code. The phone signs in to Nuvio first ([needsSignIn]:
- * SetupPhoneSignIn, so the account syncs while the rest runs), is offered the other [accounts] ([SetupPhoneAccounts]:
- * Setup Sync, YouTube and Music), then walks through the switches while the TV runs the rest; once it's done the TV moves on by itself ([onDone]). The TV's own switches are only brought up when they stop
- * the setup (PreflightChecklist). Everything for when it doesn't work, and the step-by-step TV flow, is behind the "?"
- * ([SetupHelpDialog]); "Skip Launcher Setup" leaves the launcher features for later. Drawn by [PhoneSetupPage].
+ * Launcher first run: the setup starts with the phone's QR code. One scan starts both halves at once. The phone signs in
+ * to Nuvio ([needsSignIn]: SetupPhoneSignIn) and is done with that; the TV sets itself up meanwhile and shows how both
+ * go ([SetupProgressPage]), with whatever it needs. Once both are done or skipped it moves on by itself ([onDone]).
+ * The TV's own switches come up when they stop the setup (PreflightChecklist). Everything for when it doesn't work, and
+ * the step-by-step TV flow, is behind the "?" ([SetupHelpDialog]); "Skip Launcher Setup" leaves the launcher features
+ * for later. The first screen itself is drawn by [PhoneSetupPage].
  */
 @Composable
 internal fun PhoneSetupWelcome(
     session: PhonePairingSession,
     needsSignIn: Boolean,
+    isSignedIn: () -> Boolean,
     onSignInFinished: () -> Unit,
-    accounts: () -> List<PhoneAccount>,
-    sync: LiveTvCloudSync?,
-    onSync: (Boolean) -> Unit,
     onTvInstead: () -> Unit,
     onSkip: () -> Unit,
     onDone: (incomplete: Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    // Kept running under the dialogs too.
-    if (needsSignIn) SetupPhoneSignIn(onFinished = onSignInFinished)
-    var accountsPending by remember { mutableStateOf(true) }
-    if (accountsPending) SetupPhoneAccounts(ready = !needsSignIn, accounts, sync, onSync, onFinished = { accountsPending = false })
-    val signInPending by PhoneSignInBridge.pending.collectAsStateWithLifecycle()
+    // Kept running under the dialogs too, and until it says so itself: [needsSignIn] can turn false a moment before.
+    var signingIn by remember { mutableStateOf(needsSignIn) }
+    if (signingIn) SetupPhoneSignIn(onFinished = { signingIn = false; onSignInFinished() })
     // While the user is in the TV's Settings flipping switches, the TV can freeze Nuvio in the background.
     DisposableEffect(Unit) {
+        PhoneSetupHost.onScreen = true
         ExternalPlaybackKeepAliveService.start(context)
-        onDispose { ExternalPlaybackKeepAliveService.stop(context) }
+        onDispose {
+            PhoneSetupHost.onScreen = false
+            ExternalPlaybackKeepAliveService.stop(context)
+        }
     }
     val state by session.state.collectAsStateWithLifecycle()
-    LaunchedEffect(state) {
+    LaunchedEffect(state, signingIn) {
         val done = state as? PhonePairingSession.State.Done
-        if (done != null) {
+        if (done != null && !signingIn) {
             delay(1_500)
             onDone(done.incomplete)
         }
     }
     val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
-    // A sign-in is done, but the phone still shows the service's page, which can't always be closed from here.
-    var callBack by remember { mutableStateOf(false) }
-    LaunchedEffect(signInPending, accountsPending) {
-        while (phoneSeen && !signInPending && session.phoneAway) { callBack = true; delay(SWITCH_CHECK_MS) }
-        callBack = false
-    }
     var checkTv by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
-    // The phone is here (done with the sign-ins, or skipped them) but can't get on, or a run failed: when that's because
-    // this TV's debugging is off, say so here with the way to switch it on. Once for each time it gets stuck.
-    LaunchedEffect(phoneSeen, signInPending, accountsPending, state) {
-        val stuck = state is PhonePairingSession.State.Idle || state is PhonePairingSession.State.Failed
-        if (!phoneSeen || signInPending || accountsPending || !stuck) return@LaunchedEffect
+    // The TV can't be reached, or wants its pairing code typed on the phone: when that's because this TV's debugging is
+    // off, or its code still has to be opened, say so here with the way to it. Once for each time it gets stuck.
+    LaunchedEffect(phoneSeen, state) {
+        val needsCode = state is PhonePairingSession.State.NeedsCode
+        if (!phoneSeen || !needsCode && state !is PhonePairingSession.State.Idle && state !is PhonePairingSession.State.Failed) return@LaunchedEffect
         delay(SWITCH_CHECK_MS)
-        if (!withContext(Dispatchers.IO) { session.readSwitches() }.debugging) { help = false; checkTv = true }
+        if (needsCode || !withContext(Dispatchers.IO) { session.readSwitches() }.debugging) { help = false; checkTv = true }
     }
     // Back from the TV's Settings with the phone still waiting for the pairing code: the checklist shows what's left.
     LifecycleResumeEffect(session) {
         if (session.state.value is PhonePairingSession.State.NeedsCode) checkTv = true
         onPauseOrDispose {}
     }
+    // Asked for again, the code stays until a phone has opened its page once more.
+    val pageOpens by session.pageOpens.collectAsStateWithLifecycle()
+    var codeShownAt by remember { mutableIntStateOf(-1) }
+    val showCode = !phoneSeen || codeShownAt == pageOpens
     // Long enough to have scanned the code: if no phone has asked for the page by then, point to the help.
     var phoneLate by remember { mutableStateOf(false) }
-    LaunchedEffect(phoneSeen) {
+    LaunchedEffect(showCode) {
         phoneLate = false
-        if (!phoneSeen) { delay(PHONE_LATE_MS); phoneLate = true }
+        if (showCode) { delay(PHONE_LATE_MS); phoneLate = true }
     }
     // The focus starts on the "?", which a stray press of OK can't skip the setup with.
-    val helpFocus = remember { FocusRequester() }
-    LaunchedEffect(checkTv, help) { if (!checkTv && !help) { delay(150); helpFocus.tryRequestFocus() } }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(checkTv, help, showCode) { if (showCode && !checkTv && !help) { delay(150); focus.tryRequestFocus() } }
 
-    val status = when (val s = state) {
-        is PhonePairingSession.State.Working -> stringResource(
-            when (s.step) {
-                SetupStep.PROMPTS_AHEAD -> R.string.preflight_debug_fire_note
-                SetupStep.TUNNEL -> R.string.self_setup_step_tunnel
-                SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
-                SetupStep.HOME -> R.string.self_setup_step_home
-                SetupStep.NOTIFICATIONS -> R.string.self_setup_step_notifications
-                SetupStep.CHECKS -> R.string.self_setup_step_checks
-                SetupStep.CONNECT, null -> R.string.self_setup_step_connect
-            }
-        )
-        PhonePairingSession.State.NeedsCode -> stringResource(R.string.self_setup_needs_code)
-        is PhonePairingSession.State.Done -> stringResource(R.string.self_setup_done)
-        is PhonePairingSession.State.Failed -> stringResource(R.string.self_setup_failed, s.message)
-        PhonePairingSession.State.Idle -> stringResource(
-            when {
-                phoneLate -> R.string.setup_phone_late
-                signInPending && phoneSeen -> R.string.self_setup_step_signin
-                accountsPending && phoneSeen -> R.string.self_setup_step_accounts
-                else -> R.string.self_setup_waiting
-            }
-        )
-    }
-    val failed = state is PhonePairingSession.State.Failed
-    PhoneSetupPage(
+    if (showCode) PhoneSetupPage(
         phoneUrl = session.phoneUrl,
-        // Beside the code, because scanning it again also brings the phone back, however deep it is in another page.
-        body = stringResource(
-            when {
-                failed -> R.string.setup_failed_retry
-                callBack && state is PhonePairingSession.State.Idle -> R.string.setup_phone_go_back
-                else -> R.string.setup_scan_body
-            }
-        ),
-        status = status,
-        tone = when {
-            failed -> PhoneSetupTone.FAILED
-            state is PhonePairingSession.State.Done -> PhoneSetupTone.DONE
-            else -> PhoneSetupTone.BUSY
-        },
-        helpFocus = helpFocus,
+        body = stringResource(R.string.setup_scan_body),
+        status = stringResource(if (phoneLate) R.string.setup_phone_late else R.string.self_setup_waiting),
+        helpFocus = focus,
+        onSkip = onSkip,
+        onHelp = { help = true }
+    ) else SetupProgressPage(
+        state = state,
+        signIn = if (signingIn) SignInMark.WAITING else if (isSignedIn()) SignInMark.DONE else SignInMark.SKIPPED,
+        covered = checkTv || help,
+        onRetry = { session.submit(null) },
+        onShowCode = { codeShownAt = session.pageOpens.value },
+        onCheckTv = { checkTv = true },
+        onSkipSignIn = { PhoneSignInBridge.skip() },
         onSkip = onSkip,
         onHelp = { help = true }
     )

@@ -10,10 +10,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -40,6 +43,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -78,6 +82,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tvlink.KeyPhase
+import com.nuvio.tv.core.tvlink.OnTvField
 import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
@@ -102,8 +107,18 @@ import kotlinx.coroutines.launch
 internal object PhoneTvPages {
     var isOpen by mutableStateOf(false)
         private set
-    /** The page shows [TvSearchPage] over the remote. */
-    var searching by mutableStateOf(false)
+    /** The last text box on the TV that was typed in or put away here: it doesn't open the keyboard again. */
+    private var typed by mutableLongStateOf(0L)
+    /** Opened by a text box on the TV, not by hand: goes when the box does. */
+    private var byBox = false
+    /** The text box on the TV that this page shows [TvTypingPage] for. */
+    fun typing(now: TvState): OnTvField? = now.typing?.takeIf { it.number != typed }
+    fun typingDone(box: OnTvField) { typed = box.number; byBox = false }
+    /** The TV opened a text box, or left the one it had. */
+    fun boxChanged(box: OnTvField?) {
+        if (box != null && !isOpen) { isOpen = true; byBox = true } else if (box == null && byBox) close()
+    }
+
     /** The page shows [TvPartyPage] over what plays. */
     var party by mutableStateOf(false)
 
@@ -137,7 +152,8 @@ internal object PhoneTvPages {
     fun close() {
         page = null
         isOpen = false
-        searching = false
+        byBox = false
+        PhoneTvLink.state.value.now.typing?.let { typed = it.number }
         party = false
         picking = false
         PhoneBoxLink.cancel()
@@ -165,6 +181,7 @@ internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWi
 internal fun rememberTvParty(): OnTvParty? = PhoneTvLink.state.collectAsStateWithLifecycle().value.takeIf { it.connected }?.now?.party
 
 /** On a phone, for as long as the app shows: looks for TVs, and holds the page about them. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) {
     val context = LocalContext.current
@@ -176,7 +193,10 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     VideoMovesEffect(state, nav)
     LaunchedEffect(state.connected) { if (state.connected) PhoneTvPages.connected() }
     val typesCode = PhoneBoxLink.control.collectAsStateWithLifecycle().value.let { it == BoxControl.CODE || it == BoxControl.WRONG_CODE }
-    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (typesCode || PhoneTvPages.searching || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
+    val box = if (state.connected) PhoneTvPages.typing(state.now) else null
+    val busy = WindowInsets.isImeVisible && !PhoneTvPages.isOpen // Someone is typing on the phone itself
+    LaunchedEffect(box?.number, busy) { if (!busy) PhoneTvPages.boxChanged(box) }
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (typesCode || box != null || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
         TvPages(state, onOpenMusic = { close(onOpenMusic) }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
     }
     // The TV went away while something else was open here.
@@ -285,17 +305,17 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
         state.connected && tv != null -> {
             val remote = @Composable { named: Boolean -> TvRemote(tv.name.takeIf { named }, state, PhoneTvLink::send) }
             val control by PhoneBoxLink.control.collectAsStateWithLifecycle()
-            // After a search the remote is what is needed, to choose a result.
-            var searched by remember { mutableStateOf(false) }
-            val search = state.now.search
+            // After typing the remote is what is needed, to choose a result.
+            var typed by remember { mutableStateOf(false) }
+            val box = PhoneTvPages.typing(state.now)
             val party = state.now.party
             if (PhoneTvPages.picking) {
                 BackHandler { PhoneTvPages.picking = false }
                 TvList(state.tvs, current = tv) { if (it.id == tv.id) PhoneTvPages.picking = false else PhoneTvLink.connect(it) }
             } else if (control == BoxControl.CODE || control == BoxControl.WRONG_CODE) TvCodePage(tv.name, wrong = control == BoxControl.WRONG_CODE)
-            else if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
+            else if (box != null) TvTypingPage(tv.name, box, PhoneTvLink::send) { PhoneTvPages.typingDone(box); typed = true }
             else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
-            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched, onOpenPerson = onOpenPerson) { remote(false) }
+            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {
             Heading(tv.name)
@@ -371,9 +391,9 @@ private fun Heading(text: String) = Text(
 )
 
 @Composable
-private fun Line(text: String, maxLines: Int = 4) = Text(
+private fun Line(text: String) = Text(
     text, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm), style = MaterialTheme.typography.bodyMedium,
-    color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center, maxLines = maxLines, overflow = TextOverflow.Ellipsis
+    color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center, maxLines = 4, overflow = TextOverflow.Ellipsis
 )
 
 /** The remote: the TV's own buttons, held as long as they are held here, and pause and skip for what plays. [name]: none where the page has it already. */
@@ -383,20 +403,19 @@ private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Un
     val control by PhoneBoxLink.control.collectAsStateWithLifecycle()
     val otherApp = now.awake && !now.inFront && control != BoxControl.READY
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        name?.let { Heading(it) }
-        now.search?.let { TvSearchButton(it) { PhoneTvPages.searching = true } }
-        Line(
+        name?.let { TvName(it) }
+        val about = now.awake && !otherApp
+        if (about && now.title.isNotEmpty()) TvTitle(now.title, now.detail, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm), centered = true)
+        else if (!about) Line(
             when {
                 !now.awake -> stringResource(R.string.tv_link_asleep, state.tv?.name.orEmpty())
-                otherApp -> stringResource(R.string.tv_link_other_app)
-                now.detail.isNotEmpty() && now.title.isNotEmpty() -> "${now.detail}  •  ${now.title}"
-                else -> now.title
-            }, maxLines = if (now.awake && !otherApp) 2 else 4
+                else -> stringResource(R.string.tv_link_other_app)
+            }
         )
         if (otherApp && control != BoxControl.NONE) NuvioActionButton(stringResource(if (control == BoxControl.ASKING) R.string.music_mx_connecting else R.string.tv_link_box_start), PhoneBoxLink::start)
         TvSeekBar(state, send, Modifier.padding(horizontal = NuvioTheme.spacing.xl))
         fun press(key: TvKey) = { phase: KeyPhase -> if (!PhoneBoxLink.press(key, phase)) send(PhoneSays.Key(key, phase)) }
-        Box(Modifier.padding(vertical = NuvioTheme.spacing.md).size(232.dp).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f), CircleShape)) {
+        Box(Modifier.padding(vertical = NuvioTheme.spacing.md).size(248.dp).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f), CircleShape)) {
             HeldButton(Icons.Default.KeyboardArrowUp, stringResource(R.string.tv_link_up), Modifier.align(Alignment.TopCenter), press(TvKey.UP))
             HeldButton(Icons.Default.KeyboardArrowDown, stringResource(R.string.tv_link_down), Modifier.align(Alignment.BottomCenter), press(TvKey.DOWN))
             // Left and right stay where they are on a remote, in every language.
@@ -459,12 +478,13 @@ internal fun SkipButton(now: TvState, forward: Boolean, send: (PhoneSays) -> Uni
 }
 
 @Composable
-internal fun PlayPause(now: TvState, size: Dp = BUTTON, send: (PhoneSays) -> Unit = { PhoneTvLink.send(it) }) =
-    TapButton(if (now.playing) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (now.playing) R.string.now_playing_pause else R.string.now_playing_play), size) { send(PhoneSays.Pause(now.playing)) }
+internal fun PlayPause(now: TvState, size: Dp = BUTTON, filled: Boolean = false, send: (PhoneSays) -> Unit = { PhoneTvLink.send(it) }) =
+    TapButton(if (now.playing) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (now.playing) R.string.now_playing_pause else R.string.now_playing_play), size, filled) { send(PhoneSays.Pause(now.playing)) }
 
 @Composable
-internal fun TapButton(icon: ImageVector, label: String, size: Dp = BUTTON, onClick: () -> Unit) =
-    Box(Modifier.size(size).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) { Icon(icon, label, tint = NuvioTheme.colors.TextPrimary) }
+internal fun TapButton(icon: ImageVector, label: String, size: Dp = BUTTON, filled: Boolean = false, onClick: () -> Unit) = Box(
+    Modifier.size(size).clip(CircleShape).then(if (filled) Modifier.background(NuvioTheme.colors.TextPrimary) else Modifier).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center
+) { Icon(icon, label, Modifier.size(if (filled) 34.dp else 28.dp), tint = if (filled) NuvioTheme.colors.Background else NuvioTheme.colors.TextPrimary) }
 
 /** A button of the TV's remote: down as the finger lands and up as it lifts, repeating while it stays. No [icon]: its name shows. */
 @Composable

@@ -105,18 +105,10 @@
     <string name="profile_tv_inputs_label">"TV-bemenetek"</string>
     <string name="profile_tv_inputs_unavailable">"Ezen az eszközön nincsenek TV-bemenetek"</string>
     <string name="self_setup_waiting">"Várakozás a telefonodra"</string>
-    <string name="self_setup_step_connect">"Csatlakozás a TV-hez…"</string>
     <string name="self_setup_step_tunnel">"A TV-n nyomd meg a Le, majd az OK gombot a csatlakozás engedélyezéséhez."</string>
     <string name="self_setup_step_allow">"A TV-n jelöld be a Mindig engedélyezés négyzetet, majd válaszd az Engedélyezést."</string>
-    <string name="self_setup_step_home">"A Home gomb átvétele…"</string>
-    <string name="self_setup_step_notifications">"Értesítések engedélyezése…"</string>
-    <string name="self_setup_step_checks">"Annak ellenőrzése, mit tud lejátszani a TV, és milyen gyors a neted…"</string>
     <string name="self_setup_step_signin">"Jelentkezz be a Nuvióba a telefonodon, vagy ott hagyd ki."</string>
-    <string name="self_setup_step_accounts">"Csatlakoztasd a fiókjaidat a telefonodon, vagy ott hagyd ki."</string>
-    <string name="setup_phone_go_back">"Csatlakoztatva. Zárd be a bejelentkezési oldalt a telefonodon, vagy olvasd be újra ezt a kódot."</string>
     <string name="self_setup_needs_code">"Írd be a párosítási kódot a telefonodon."</string>
-    <string name="self_setup_done">"Kész. Nyomd meg a Home gombot, és próbáld ki."</string>
-    <string name="self_setup_failed">"A beállítás nem sikerült: %1$s"</string>
     <string name="self_setup_scan_phone">"Olvasd be a telefonoddal"</string>
     <string name="self_setup_unavailable_build">"A telefonos beállítás nincs benne ebben a verzióban. Használd a fenti gombokat, vagy futtasd a parancsokat számítógépről, ADB-vel."</string>
     <string name="settings_open_home_settings">"Rendszer kezdőképernyő-beállításai"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Mindkettő elrejtése"</string>
 <string name="setup_scan_heading">Olvasd be a kezdéshez</string>
 <string name="setup_scan_body">Bejelentkeztetünk a Nuvióba, és a Nuvio Launchert állítjuk be az eszköz kezdőképernyőjének.</string>
-<string name="setup_failed_retry">Nyomd meg az Újra gombot a telefonodon, vagy válaszd a ? gombot segítségért.</string>
 <string name="setup_phone_late">Nem csatlakozik a telefon? Válaszd a ? gombot segítségért.</string>
 <string name="setup_help_title">Segítségre van szükséged?</string>
 <string name="setup_help_open">Nem tudod beolvasni? Ugyanazon a Wi-Fi-n nyisd meg</string>

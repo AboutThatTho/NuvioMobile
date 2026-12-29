@@ -686,6 +686,8 @@
     <string name="layout_addon_name_sub">Prikaži ime vira pod naslovi kataloga.</string>
     <string name="layout_catalog_type">Prikaži vrsto kataloga</string>
     <string name="layout_catalog_type_sub">Prikaži pripono vrste ob imenu kataloga (Film/Serija).</string>
+    <string name="layout_collection_item_preview">Predogled Elementa Zbirke</string>
+    <string name="layout_collection_item_preview_sub">Prikaži informacije o označenem naslovu ob mreži, ko zbirka uporablja zavihke.</string>
     <string name="layout_hide_unreleased">Skrij neizdano vsebino</string>
     <string name="layout_hide_unreleased_sub">Skrij filme in serije, ki še niso bili izdani.</string>
     <string name="layout_section_detail">Stran s podrobnostmi</string>

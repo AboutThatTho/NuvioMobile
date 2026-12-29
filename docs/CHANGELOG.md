@@ -6,9 +6,11 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
-- Setup from your phone: if your saved setup can't open on this TV yet, you can start from your Google Drive backup on the phone you scanned with. One tap copies the code and opens Google, with nothing to scan or type on the TV.
-- Setup has fewer screens: scanning the QR code opens straight on the sign-in, and Home opens as soon as the TV's switches are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
-- Setup from your phone: after you connect YouTube, the phone goes straight back to the setup page. Nuvio's own site can't be closed for you, so once you're signed in there, the TV tells you to close it or to scan the code again, which also brings you back.
+- Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
+- Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
+- Setup has fewer screens: one scan of the QR code starts everything. You sign in to Nuvio on your phone while the TV sets itself up, and Home opens by itself when both are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
+- Setup: the TV now shows every step, any problem and a Try Again button, so you're done with the phone once you've signed in there. A TV that needs a pairing code asks for it on the phone before the sign-in.
+- Setup no longer asks you to connect YouTube. Do that in nuTube or Music whenever you like.
 - Phones and tablets: signing in to Trakt, Simkl, MDBList, debrid services, Google Drive, Plex or Silo brings you back to Nuvio as soon as it's approved, and signing in to Nuvio does so a little sooner.
 - Plex on a phone: approving the code in the browser no longer ends with a new code to approve.
 - Home: Down from the info bar at the top right goes back to the page in the Classic and Grid layouts with the hero turned off. The remote used to get stuck up there.
@@ -280,6 +282,9 @@ Everything since 1.3.0-beta.3.
 - A video you ask for from the phone always plays, also when another one was left open on the TV before you pressed Home.
 - Only one player is alive at a time: a video left open under another page gives up its decoder and connection once something else plays.
 - The crash report no longer misses crashes with memory full, a crash hidden by a quick restart, or a long freeze that went away by itself.
+- Phone remote: open a text box or search on the TV and your phone's keyboard opens by itself, with suggestions, and the words show on the TV as you type. The remote's separate search bar is gone.
+- Phone remote: tap the channel's picture on a nuTube video to see the channel's videos, and add any of them to play after this one or take them off again.
+- Phone remote: the page about what's playing looks cleaner, with a Video | Remote switch and a bigger play button.
 
 ## 1.3.0-beta.3
 

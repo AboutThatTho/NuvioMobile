@@ -5,14 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.runtime.Composable
@@ -37,8 +36,8 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
     TvPageParts(
         head = {
             Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically) {
-                MusicArtwork(now.picture, Modifier.size(88.dp), name = now.title)
-                if (now.title.isNotEmpty()) TvTitle(now.title, now.detail, Modifier.weight(1f))
+                MusicArtwork(now.picture, Modifier.size(112.dp), name = now.title)
+                if (now.title.isNotEmpty()) TvTitle(now.title, now.detail, Modifier.weight(1f), large = true)
                 else TvTitle(stringResource(R.string.music_party_waiting_first), stringResource(R.string.music_party_everyone), Modifier.weight(1f))
                 if (now.party?.running == false) TapButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party)) { PhoneTvPages.party = true }
             }
@@ -46,25 +45,25 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
             now.party?.takeIf { it.running }?.let { PartyLine(it) { PhoneTvPages.party = true } }
         }
     ) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
-            NuvioSectionHeading(stringResource(R.string.playback_section_up_next), Modifier.weight(1f), small = true)
-            NuvioActionButton(stringResource(R.string.tv_link_add_songs), onOpenMusic, icon = Icons.Default.Add, compact = true, lift = false)
-        }
+        NuvioSectionHeading(stringResource(R.string.playback_section_up_next), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
         if (now.songs.isEmpty() && now.title.isNotEmpty()) Text(
             stringResource(if (now.party?.running == true) R.string.music_party_nothing_queued else R.string.music_p2_this_is_the_last_track), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
         )
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)) {
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)) {
             itemsIndexed(now.songs) { at, song ->
                 Row(
                     Modifier.fillMaxWidth().clickable(role = Role.Button) { send(PhoneSays.PickSong(song.id, at, remove = false)) }
                         .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.xs, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
                     Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically
                 ) {
-                    MusicArtwork(song.picture, Modifier.size(44.dp), cornerRadius = NuvioTheme.radii.sm, iconSize = 16.dp, name = song.title)
+                    MusicArtwork(song.picture, Modifier.size(52.dp), cornerRadius = NuvioTheme.radii.sm, iconSize = 16.dp, name = song.title)
                     TvTitle(song.title, listOfNotNull(song.by?.let { stringResource(R.string.music_party_added_by, it) }, song.artist).joinToString("  •  "), Modifier.weight(1f))
                     TapButton(Icons.Default.Close, stringResource(R.string.nutube_queue_remove)) { send(PhoneSays.PickSong(song.id, at, remove = true)) }
                 }
             }
         }
+        NuvioActionButton(
+            stringResource(R.string.tv_link_add_songs), onOpenMusic, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm).height(48.dp), lift = false // theme-check: ok: a finger-sized, full-width button
+        )
     }
 }

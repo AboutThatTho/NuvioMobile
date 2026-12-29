@@ -103,18 +103,10 @@
     <string name="profile_tv_inputs_label">"ТВ входове"</string>
     <string name="profile_tv_inputs_unavailable">"ТВ входовете не са достъпни на това устройство"</string>
     <string name="self_setup_waiting">"Изчаква се телефонът ви"</string>
-    <string name="self_setup_step_connect">"Свързване с телевизора…"</string>
     <string name="self_setup_step_tunnel">"На телевизора натиснете Надолу, после OK, за да разрешите заявката за свързване."</string>
     <string name="self_setup_step_allow">"На телевизора отметнете „Винаги да се разрешава“ и изберете „Разрешаване“."</string>
-    <string name="self_setup_step_home">"Поемане на бутона „Начало“…"</string>
-    <string name="self_setup_step_notifications">"Разрешаване на известията…"</string>
-    <string name="self_setup_step_checks">"Проверка какво може да пуска този телевизор и колко бърз е интернетът ви…"</string>
     <string name="self_setup_step_signin">"Влезте в Nuvio от телефона си или го пропуснете там."</string>
-    <string name="self_setup_step_accounts">"Свържете акаунтите си от телефона или ги пропуснете там."</string>
-    <string name="setup_phone_go_back">"Свързано. Затворете страницата за вход на телефона си или сканирайте кода отново."</string>
     <string name="self_setup_needs_code">"Въведете кода за сдвояване на телефона си."</string>
-    <string name="self_setup_done">"Готово. Натиснете „Начало“, за да опитате."</string>
-    <string name="self_setup_failed">"Настройването не успя: %1$s"</string>
     <string name="self_setup_scan_phone">"Сканирайте с телефона"</string>
     <string name="self_setup_unavailable_build">"Настройването от телефон не е част от тази версия. Използвайте бутоните по-горе или изпълнете командите от компютър с ADB."</string>
     <string name="settings_open_home_settings">"Системни настройки за начален екран"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Скриване и на двете"</string>
 <string name="setup_scan_heading">Сканирайте, за да започнете</string>
 <string name="setup_scan_body">Ще ви впишем в Nuvio и ще направим Nuvio Launcher начален екран на устройството ви.</string>
-<string name="setup_failed_retry">Натиснете „Опитай отново“ на телефона си или изберете ? за помощ.</string>
 <string name="setup_phone_late">Телефонът не се свързва? Изберете ? за помощ.</string>
 <string name="setup_help_title">Нужна ви е помощ?</string>
 <string name="setup_help_open">Не можете да сканирате? В същата Wi-Fi мрежа отворете</string>

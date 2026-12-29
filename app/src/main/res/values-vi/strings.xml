@@ -1077,6 +1077,8 @@
     <string name="layout_addon_name_sub">Hiển thị tên nguồn bên dưới tiêu đề danh mục.</string>
     <string name="layout_catalog_type">Hiển thị loại danh mục</string>
     <string name="layout_catalog_type_sub">Hiển thị hậu tố loại bên cạnh tên danh mục (Phim/Loạt phim).</string>
+    <string name="layout_collection_item_preview">Xem Trước Mục trong Bộ Sưu Tập</string>
+    <string name="layout_collection_item_preview_sub">Hiển thị thông tin về nội dung được tô sáng bên cạnh lưới khi bộ sưu tập sử dụng các thẻ.</string>
     <string name="layout_hide_unreleased">Ẩn nội dung chưa phát hành</string>
     <string name="layout_hide_unreleased_sub">Ẩn phim và chương trình chưa được phát hành.</string>
     <string name="layout_section_detail">Trang chi tiết</string>

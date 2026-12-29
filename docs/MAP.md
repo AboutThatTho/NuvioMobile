@@ -232,12 +232,11 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, FOUND, timer, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, lostSince, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
 - `NavigationSounds.kt`: NavigationSounds
-- `PhoneAccountBridge.kt`: PhoneAccount, PhoneAccountStep, PhoneAccountBridge
 - `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `PreviousChannelButton.kt`: PreviousChannelButton
@@ -349,7 +348,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
 - `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, +14
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
-- `TvSearches.kt`: TvSearchesEntryPoint, TvSearches
+- `TvTyping.kt`: TvTyping, SuggestOnPhone()
 
 ## tv/core/util
 
@@ -738,14 +737,15 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTouchSize.kt`: touchSizeAt(), fingerGap()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
-- `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
+- `MobileTvChannel.kt`: ShownChannel, TvChannelPage(), channelVideos()
+- `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
 - `MobileTvMusic.kt`: TvMusicPage()
-- `MobileTvNuTube.kt`: TvNuTubePage()
+- `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvVideoLine()
 - `MobileTvParty.kt`: PartyLine(), TvPartyPage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), MobileSleepingTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), +7
-- `MobileTvSearch.kt`: TvSearchButton(), TvSearchPage()
+- `MobileTvTyping.kt`: TvTypingPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -846,6 +846,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/collection
 
+- `CollectionItemPreview.kt`: collectionPreviewItem(), CollectionItemPreview()
 - `CollectionPageEdges.kt`: collectionEdge(), collectionTop()
 - `FolderDetailFailures.kt`: afterFailure(), nothingLoaded(), failAllTab(), retryFailedSources(), FolderNothingHere()
 - `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
@@ -1191,14 +1192,14 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialog.kt`: HomeProblemDialog()
 - `LauncherHostCompose.kt`: LauncherSetupGate(), SetupSyncGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard()
-- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PromoSlogan(), promoCard()
+- `PhoneSetupPage.kt`: PhoneSetupPage(), SetupSkipAndHelp(), PromoSlogan(), promoCard()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
-- `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck(), ALL_SET_COLORS
+- `PreflightChecklist.kt`: CheckMark, PreflightChecklist(), SetupCheckMark(), AllSetCheck(), ALL_SET_COLORS
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupHelpDialog.kt`: SetupHelpDialog()
 - `SetupPage.kt`: SetupPage(), SetupPageTitle(), SetupPageBusy(), SetupLogoPlace, LocalSetupLogoPlace, SetupLogoSlide, rememberSetupLogoSlide()
-- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), SavedSetupOffer(), AccountOffer()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
+- `SetupProgressPage.kt`: SignInMark, SetupProgressPage()
 - `SetupSyncPage.kt`: SetupSyncPage()
 
 ## tv/ui/screens/stream
@@ -1250,7 +1251,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChatSheet.kt`: NuTubeChatSheet(), NuTubeChatBody(), NuTubeChatCard()
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentTaps, CommentItemRow(), MoreRepliesRow(), CommentsSortBar()
-- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsBody(), CommentsOrder(), WriteBox(), NuTubeCommentsCard()
+- `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsBody(), WriteBox(), NuTubeCommentsCard()
 - `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
@@ -1505,6 +1506,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/tvlink
 
 - `TvLinkTest.kt`: TvLinkTest
+- `TvTypingTest.kt`: TvTypingTest
 
 ## app/src/test/java/com/nuvio/tv/core/util
 
@@ -1766,6 +1768,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/collection
 
+- `CollectionItemPreviewTest.kt`: CollectionItemPreviewTest
 - `FolderGridNextPageTest.kt`: FolderGridNextPageTest
 - `FolderNextPageFailedTest.kt`: FolderNextPageFailedTest
 
@@ -1881,7 +1884,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 - `SetupPageTest.kt`: SetupPageTest
-- `SetupPhoneAccountsTest.kt`: SetupPhoneAccountsTest
 - `SetupSyncPageTest.kt`: SetupSyncPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/stream
@@ -4363,7 +4365,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
-- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutRowNamesSection(), LayoutHomeContentSection(), LayoutSidebarSection()
+- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutRowNamesSection(), CollectionItemPreviewSetting(), LayoutHomeContentSection(), LayoutSidebarSection()
 - `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
 - `LayoutSettingsScreen.kt`: LayoutSettingsScreen(), LayoutSettingsContent()
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState

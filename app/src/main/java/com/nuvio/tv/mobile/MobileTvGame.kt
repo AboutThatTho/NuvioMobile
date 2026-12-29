@@ -33,7 +33,6 @@ import com.nuvio.tv.livetv.sports.gamePanelTabs
 import com.nuvio.tv.livetv.sports.heldExtras
 import com.nuvio.tv.livetv.sports.rememberGameDetails
 import com.nuvio.tv.livetv.sports.scoringPlays
-import com.nuvio.tv.ui.components.NuvioSubTab
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 
@@ -55,9 +54,9 @@ internal fun ColumnScope.TvGamePage(tv: PhoneTvState, send: (PhoneSays) -> Unit,
             var chosen by remember(game.id) { mutableStateOf("") }
             val shown = tabs.firstOrNull { it.key == chosen } ?: tabs.firstOrNull()
             Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.lg),
                 Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically
-            ) { tabs.forEach { tab -> NuvioSubTab(tab.label, selected = tab == shown, onClick = { chosen = tab.key }, lift = false) } }
+            ) { tabs.forEach { tab -> TvChip(tab.label, tab == shown) { chosen = tab.key } } }
             // As big as on this phone's own Sports pages.
             key(shown?.key) {
                 MuiPartScale { GameTabBody(shown, loading = about.extras == null, padding = PaddingValues(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.lg)) }

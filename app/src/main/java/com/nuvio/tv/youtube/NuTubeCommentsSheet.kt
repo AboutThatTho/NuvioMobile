@@ -111,10 +111,10 @@ internal fun BoxScope.NuTubeCommentsSheet(viewModel: YouTubePlayerViewModel, sta
     }
 }
 
-/** The comments with their replies, and the box to write in under them. [onTop] goes above the first one and scrolls with them. */
+/** The comments with their replies, and the box to write in under them. */
 @Composable
 internal fun ColumnScope.NuTubeCommentsBody(
-    viewModel: YouTubePlayerViewModel, state: YtPlayerState, onSeekTo: (Long) -> Unit, listModifier: Modifier = Modifier, onTop: (@Composable () -> Unit)? = null
+    viewModel: YouTubePlayerViewModel, state: YtPlayerState, onSeekTo: (Long) -> Unit, listModifier: Modifier = Modifier
 ) {
     var answering by remember { mutableStateOf<YtComment?>(null) }
     var menuFor by remember { mutableStateOf<YtComment?>(null) }
@@ -127,7 +127,6 @@ internal fun ColumnScope.NuTubeCommentsBody(
                 .collect { near -> if (near && more) viewModel.loadMoreComments() }
         }
         LazyColumn(Modifier.fillMaxSize().listTopFade(list), list, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)) {
-            onTop?.let { item("top") { it() } }
             items(lines, key = { it.key }, contentType = { it::class }) { line ->
                 when (line) {
                     is SheetLine.More -> MoreRepliesRow(line.loading) { viewModel.loadMoreOfThread(line.of) }
@@ -184,7 +183,7 @@ private fun SheetHeader(state: YtPlayerState, onSort: (Boolean) -> Unit, onClose
 }
 
 @Composable
-internal fun CommentsOrder(state: YtPlayerState, onSort: (Boolean) -> Unit) {
+private fun CommentsOrder(state: YtPlayerState, onSort: (Boolean) -> Unit) {
     if (state.info?.newestCommentsKey != null) Box(Modifier.padding(horizontal = NuvioTheme.spacing.lg)) {
         CommentsSortBar(state.commentsSort, focused = false) { onSort(it == 1) }
     }

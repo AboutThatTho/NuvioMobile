@@ -1123,6 +1123,8 @@
     <string name="layout_addon_name_sub">Mostre o nome do addon abaixo dos títulos.</string>
     <string name="layout_catalog_type">Tipo de conteúdo</string>
     <string name="layout_catalog_type_sub">Indique se é Filme ou Série ao lado do nome do catálogo.</string>
+    <string name="layout_collection_item_preview">Prévia de Itens da Coleção</string>
+    <string name="layout_collection_item_preview_sub">Mostra informações sobre o título em destaque ao lado da grade quando uma coleção usa abas.</string>
     <string name="layout_hide_unreleased">Ocultar não lançados</string>
     <string name="layout_hide_unreleased_sub">Esconda títulos que ainda não estrearam.</string>
     <string name="layout_section_detail">Página de Detalhes</string>

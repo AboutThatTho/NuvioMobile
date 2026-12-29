@@ -102,18 +102,10 @@
     <string name="profile_tv_inputs_label">"Tv-indgange"</string>
     <string name="profile_tv_inputs_unavailable">"Tv-indgange er ikke tilgængelige på denne enhed"</string>
     <string name="self_setup_waiting">"Venter på din telefon"</string>
-    <string name="self_setup_step_connect">"Opretter forbindelse til tv\'et…"</string>
     <string name="self_setup_step_tunnel">"Tryk på Ned og derefter OK på tv\'et for at tillade anmodningen om forbindelse."</string>
     <string name="self_setup_step_allow">"Sæt kryds ved Tillad altid på tv\'et, og vælg Tillad."</string>
-    <string name="self_setup_step_home">"Overtager Hjem-knappen…"</string>
-    <string name="self_setup_step_notifications">"Tillader notifikationer…"</string>
-    <string name="self_setup_step_checks">"Tjekker, hvad dette tv kan afspille, og din internethastighed…"</string>
     <string name="self_setup_step_signin">"Log ind på Nuvio på din telefon, eller spring det over der."</string>
-    <string name="self_setup_step_accounts">"Tilslut dine konti på din telefon, eller spring dem over der."</string>
-    <string name="setup_phone_go_back">"Forbundet. Luk loginsiden på din telefon, eller scan koden igen."</string>
     <string name="self_setup_needs_code">"Indtast parringskoden på din telefon."</string>
-    <string name="self_setup_done">"Færdig. Tryk på Hjem for at prøve."</string>
-    <string name="self_setup_failed">"Opsætningen mislykkedes: %1$s"</string>
     <string name="self_setup_scan_phone">"Scan med din telefon"</string>
     <string name="self_setup_unavailable_build">"Opsætning via telefon er ikke med i denne version af appen. Brug knapperne ovenfor, eller kør kommandoerne fra en computer med ADB."</string>
     <string name="settings_open_home_settings">"Systemets startskærmsindstillinger"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Skjul begge"</string>
 <string name="setup_scan_heading">Scan for at komme i gang</string>
 <string name="setup_scan_body">Vi logger dig ind på Nuvio og gør Nuvio Launcher til enhedens startskærm.</string>
-<string name="setup_failed_retry">Tryk på Prøv igen på telefonen, eller vælg ? for at få hjælp.</string>
 <string name="setup_phone_late">Opretter telefonen ikke forbindelse? Vælg ? for at få hjælp.</string>
 <string name="setup_help_title">Brug for hjælp?</string>
 <string name="setup_help_open">Kan du ikke scanne? Åbn på samme Wi-Fi</string>

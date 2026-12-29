@@ -105,18 +105,10 @@
     <string name="profile_tv_inputs_label">"TV vstupy"</string>
     <string name="profile_tv_inputs_unavailable">"TV vstupy nie sú v tomto zariadení dostupné"</string>
     <string name="self_setup_waiting">"Čaká sa na váš telefón"</string>
-    <string name="self_setup_step_connect">"Pripája sa k televízoru…"</string>
     <string name="self_setup_step_tunnel">"Na televízore stlačte Dole a potom OK, čím povolíte pripojenie."</string>
     <string name="self_setup_step_allow">"Na televízore označte Vždy povoliť a vyberte Povoliť."</string>
-    <string name="self_setup_step_home">"Preberá sa tlačidlo Home…"</string>
-    <string name="self_setup_step_notifications">"Povoľujú sa upozornenia…"</string>
-    <string name="self_setup_step_checks">"Zisťuje sa, čo televízor dokáže prehrať, a rýchlosť internetu…"</string>
     <string name="self_setup_step_signin">"Prihláste sa do Nuvia v telefóne alebo to tam preskočte."</string>
-    <string name="self_setup_step_accounts">"Pripojte svoje účty v telefóne alebo ich tam preskočte."</string>
-    <string name="setup_phone_go_back">"Pripojené. Zatvorte prihlasovaciu stránku v telefóne alebo znova naskenujte tento kód."</string>
     <string name="self_setup_needs_code">"Zadajte párovací kód v telefóne."</string>
-    <string name="self_setup_done">"Hotovo. Stlačte Home a vyskúšajte to."</string>
-    <string name="self_setup_failed">"Nastavenie zlyhalo: %1$s"</string>
     <string name="self_setup_scan_phone">"Naskenujte telefónom"</string>
     <string name="self_setup_unavailable_build">"Nastavenie telefónom nie je v tejto verzii aplikácie. Použite tlačidlá vyššie alebo spustite príkazy z počítača cez ADB."</string>
     <string name="settings_open_home_settings">"Systémové nastavenia domovskej obrazovky"</string>
@@ -528,7 +520,6 @@
     <string name="launcher_settings_ambient_info_none">"Skryť oboje"</string>
 <string name="setup_scan_heading">Začnite naskenovaním</string>
 <string name="setup_scan_body">Prihlásime vás do Nuvio a nastavíme Nuvio Launcher ako domovskú obrazovku zariadenia.</string>
-<string name="setup_failed_retry">V telefóne stlačte Skúsiť znova alebo vyberte ? pre pomoc.</string>
 <string name="setup_phone_late">Telefón sa nepripája? Vyberte ? pre pomoc.</string>
 <string name="setup_help_title">Potrebujete pomoc?</string>
 <string name="setup_help_open">Nedá sa naskenovať? V rovnakej sieti Wi-Fi otvorte</string>

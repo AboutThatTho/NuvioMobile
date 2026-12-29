@@ -6,7 +6,6 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
 import androidx.compose.runtime.Immutable
-import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
@@ -46,10 +45,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("took") data class Took(val number: Long) : PhoneSays
     /** One of [OnTvFilm.audio] or [OnTvFilm.subtitles], by its id. */
     @Serializable @SerialName("choose") data class Choose(val audio: Boolean, val id: String) : PhoneSays
-    /** The search as it is being typed, shown on the TV while its search page is open. */
-    @Serializable @SerialName("type") data class Type(val words: String) : PhoneSays
-    /** Searches for [words] on the TV, in [TvSearch.area]. */
-    @Serializable @SerialName("search") data class Search(val words: String, val area: Area = Area.MAIN) : PhoneSays
+    /** All of what is typed so far in [TvState.typing] of this [number]. [done]: the keyboard's own search or done key. */
+    @Serializable @SerialName("type") data class Type(val words: String, val number: Long = 0L, val done: Boolean = false) : PhoneSays
     /** Opens this page of the menu on the TV, unless something fills its screen. */
     @Serializable @SerialName("page") data class Page(val route: String) : PhoneSays
     /** Something about the party in Music. [id]: the song asked for, of [OnTvParty.requests]. */
@@ -126,8 +123,8 @@ internal data class PlayOnTvRequest(
     /** The video was playing on the other screen, up to here; -1 for one that starts anew. */
     val movedAtMs: Long = -1L,
 ) {
-    /** [SEARCH]: for [name], in the area [type]. [PAGE]: the menu's page [id]. */
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, SEARCH, PAGE }
+    /** [PAGE]: the menu's page [id]. */
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, PAGE }
 }
 
 /** A video the TV hands to the phone with the key [to]. [number]: a new one each time. */
@@ -160,10 +157,12 @@ internal data class OnTvChoice(val id: String, val name: String, val about: Stri
 @Immutable
 internal data class OnTvGame(val event: String, val delayMs: Long = 0L)
 
-/** Where a search from the phone looks: in what the TV has open. [recent]: what was searched for there, newest first. */
+/** The text box open on the TV, which the phone types in. [number]: a new one each time. [suggestions]: null for a box that isn't a search. */
 @Serializable
 @Immutable
-internal data class TvSearch(val area: Area = Area.MAIN, val recent: List<String> = emptyList())
+internal data class OnTvField(val number: Long, val words: String = "", val kind: Kind = Kind.TEXT, val suggestions: List<String>? = null) {
+    @Serializable enum class Kind { TEXT, NUMBER, PIN, PASSWORD }
+}
 
 /** The party in the TV's Music: guests on the Wi-Fi open [url] and add songs to the queue. [asksFirst]: they wait in [requests] for a yes. */
 @Serializable
@@ -207,8 +206,7 @@ internal data class TvState(
     val film: OnTvFilm? = null,
     val game: OnTvGame? = null,
     val given: GivenVideo? = null,
-    /** Null from a TV that can't be searched from a phone. */
-    val search: TvSearch? = null,
+    val typing: OnTvField? = null,
     /** Null from a TV whose party can't be run from a phone. */
     val party: OnTvParty? = null,
 ) {

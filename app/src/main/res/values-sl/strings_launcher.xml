@@ -104,18 +104,10 @@
     <string name="profile_tv_inputs_label">"TV-vhodi"</string>
     <string name="profile_tv_inputs_unavailable">"TV-vhodi v tej napravi niso na voljo"</string>
     <string name="self_setup_waiting">"Čakanje na vaš telefon"</string>
-    <string name="self_setup_step_connect">"Povezovanje s televizorjem…"</string>
     <string name="self_setup_step_tunnel">"Na televizorju pritisnite dol in nato OK, da dovolite zahtevo za povezavo."</string>
     <string name="self_setup_step_allow">"Na televizorju označite Vedno dovoli, nato izberite Dovoli."</string>
-    <string name="self_setup_step_home">"Prevzemanje gumba Domov…"</string>
-    <string name="self_setup_step_notifications">"Dovoljevanje obvestil…"</string>
-    <string name="self_setup_step_checks">"Preverjanje, kaj lahko ta televizor predvaja in kako hiter je vaš internet…"</string>
     <string name="self_setup_step_signin">"Prijavite se v Nuvio na telefonu ali korak tam preskočite."</string>
-    <string name="self_setup_step_accounts">"Povežite svoje račune na telefonu ali jih tam preskočite."</string>
-    <string name="setup_phone_go_back">"Povezano. Zaprite stran za prijavo na telefonu ali znova skenirajte to kodo."</string>
     <string name="self_setup_needs_code">"Na telefonu vnesite kodo za seznanjanje."</string>
-    <string name="self_setup_done">"Končano. Pritisnite Domov in preizkusite."</string>
-    <string name="self_setup_failed">"Nastavitev ni uspela: %1$s"</string>
     <string name="self_setup_scan_phone">"Skenirajte s telefonom"</string>
     <string name="self_setup_unavailable_build">"Nastavitev s telefonom ni del te različice aplikacije. Uporabite gumbe zgoraj ali zaženite ukaze iz računalnika z ADB."</string>
     <string name="settings_open_home_settings">"Sistemske nastavitve začetnega zaslona"</string>
@@ -528,7 +520,6 @@
     <string name="launcher_settings_ambient_info_none">"Skrij oboje"</string>
 <string name="setup_scan_heading">Optično preberite za začetek</string>
 <string name="setup_scan_body">Prijavili vas bomo v Nuvio in Nuvio Launcher nastavili za začetni zaslon naprave.</string>
-<string name="setup_failed_retry">V telefonu pritisnite Poskusi znova ali izberite ? za pomoč.</string>
 <string name="setup_phone_late">Telefon se ne poveže? Izberite ? za pomoč.</string>
 <string name="setup_help_title">Potrebujete pomoč?</string>
 <string name="setup_help_open">Ne morete prebrati kode? V istem omrežju Wi-Fi odprite</string>

@@ -108,18 +108,10 @@
     <string name="profile_tv_inputs_label">"Wejścia TV"</string>
     <string name="profile_tv_inputs_unavailable">"Wejścia TV są niedostępne na tym urządzeniu"</string>
     <string name="self_setup_waiting">"Czekam na telefon"</string>
-    <string name="self_setup_step_connect">"Łączenie z telewizorem…"</string>
     <string name="self_setup_step_tunnel">"Na telewizorze naciśnij Dół, a potem OK, aby zezwolić na połączenie."</string>
     <string name="self_setup_step_allow">"Na telewizorze zaznacz Zawsze zezwalaj, a potem wybierz Zezwól."</string>
-    <string name="self_setup_step_home">"Przejmowanie przycisku Home…"</string>
-    <string name="self_setup_step_notifications">"Zezwalanie na powiadomienia…"</string>
-    <string name="self_setup_step_checks">"Sprawdzanie, co ten telewizor potrafi odtworzyć i jak szybki jest internet…"</string>
     <string name="self_setup_step_signin">"Zaloguj się do Nuvio na telefonie albo pomiń to tam."</string>
-    <string name="self_setup_step_accounts">"Połącz swoje konta na telefonie albo pomiń to tam."</string>
-    <string name="setup_phone_go_back">"Połączono. Zamknij stronę logowania na telefonie lub zeskanuj ten kod ponownie."</string>
     <string name="self_setup_needs_code">"Wpisz kod parowania na telefonie."</string>
-    <string name="self_setup_done">"Gotowe. Naciśnij Home, aby wypróbować."</string>
-    <string name="self_setup_failed">"Konfiguracja nie powiodła się: %1$s"</string>
     <string name="self_setup_scan_phone">"Zeskanuj telefonem"</string>
     <string name="self_setup_unavailable_build">"Ta wersja aplikacji nie ma konfiguracji telefonem. Użyj przycisków powyżej lub uruchom polecenia z komputera z ADB."</string>
     <string name="settings_open_home_settings">"Systemowe ustawienia ekranu głównego"</string>
@@ -528,7 +520,6 @@
     <string name="launcher_settings_ambient_info_none">"Ukryj oba"</string>
 <string name="setup_scan_heading">Zeskanuj, aby zacząć</string>
 <string name="setup_scan_body">Zalogujemy cię do Nuvio i ustawimy Nuvio Launcher jako ekran główny urządzenia.</string>
-<string name="setup_failed_retry">Naciśnij Spróbuj ponownie na telefonie albo wybierz ?, aby uzyskać pomoc.</string>
 <string name="setup_phone_late">Telefon się nie łączy? Wybierz ?, aby uzyskać pomoc.</string>
 <string name="setup_help_title">Potrzebujesz pomocy?</string>
 <string name="setup_help_open">Nie możesz zeskanować? W tej samej sieci Wi-Fi otwórz</string>

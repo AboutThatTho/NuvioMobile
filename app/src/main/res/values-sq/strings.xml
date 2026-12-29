@@ -812,6 +812,8 @@
     <string name="layout_addon_name_sub">Shfaq emrin e burimit nën titujt e katalogëve.</string>
     <string name="layout_catalog_type">Shfaq llojin e katalogut</string>
     <string name="layout_catalog_type_sub">Shfaq prapashtesën e llojit pranë emrit të katalogut (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Pamja Paraprake e Elementit të Koleksionit</string>
+    <string name="layout_collection_item_preview_sub">Shfaq informacionin për titullin e theksuar pranë rrjetës kur koleksioni përdor skeda.</string>
     <string name="layout_hide_unreleased">Fshih përmbajtjen e papublikuar</string>
     <string name="layout_hide_unreleased_sub">Fshih filmat dhe serialet që ende nuk janë publikuar.</string>
     <string name="layout_section_detail">Faqja e detajeve</string>

@@ -77,6 +77,7 @@ internal fun FolderDetailViewModel.loadFolder() {
         val modernPosterLabelsEnabled = layoutPreferenceDataStore.modernPosterLabelsEnabled.first()
         val catalogAddonNameEnabled = layoutPreferenceDataStore.catalogAddonNameEnabled.first()
         val catalogTypeSuffixEnabled = layoutPreferenceDataStore.catalogTypeSuffixEnabled.first()
+        val collectionItemPreviewEnabled = layoutPreferenceDataStore.collectionItemPreviewEnabled.first()
         val hideUnreleasedContent = layoutPreferenceDataStore.hideUnreleasedContent.first()
         val showFullReleaseDate = layoutPreferenceDataStore.showFullReleaseDate.first()
         val modernLandscapePosters = layoutPreferenceDataStore.modernLandscapePostersEnabled.first()
@@ -179,6 +180,7 @@ internal fun FolderDetailViewModel.loadFolder() {
                 modernPosterLabelsEnabled = modernPosterLabelsEnabled,
                 catalogAddonNameEnabled = catalogAddonNameEnabled,
                 catalogTypeSuffixEnabled = catalogTypeSuffixEnabled,
+                collectionItemPreviewEnabled = collectionItemPreviewEnabled,
                 hideUnreleasedContent = hideUnreleasedContent,
                 showFullReleaseDate = showFullReleaseDate,
                 modernLandscapePostersEnabled = modernLandscapePosters,

@@ -62,9 +62,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.PartyChange
 import com.nuvio.tv.core.tvlink.PartyRequest
+import com.nuvio.tv.core.tvlink.QueuePlace
+import com.nuvio.tv.youtube.NuTubeChannel
+import com.nuvio.tv.youtube.YouTubeViewModel
+import com.nuvio.tv.youtube.YtRow
+import com.nuvio.tv.youtube.YtUiState
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -130,7 +134,7 @@ class MobileTvCompanionTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) {
-                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }, onOpenPerson = { id, name -> opened = id to name }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
+                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }, { channelPage }, onOpenPerson = { id, name -> opened = id to name }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
             } }
         }
         picture(name)
@@ -150,7 +154,38 @@ class MobileTvCompanionTest {
         tap(text(R.string.playback_section_up_next)); picture("nutube-$name-next")
         tap("From the Playlist")
         assertEquals("p1", (sent.last() as PhoneSays.Play).what.id)
+        compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_add)).onFirst().performClick()
+        assertEquals(QueuePlace.LAST, (sent.last() as PhoneSays.Video).place)
     }
+
+    private val channelState = MutableStateFlow(YtUiState(loading = false))
+    private val channelPage = mockk<YouTubeViewModel>(relaxed = true) { every { state } returns channelState }
+
+    private fun channel(name: String) {
+        channelState.value = YtUiState(
+            loading = false, rows = listOf(YtRow("Videos", (1..9).map(::related).mapIndexed { i, it -> if (i == 1) it.copy(title = long) else it }), YtRow("Shorts", listOf(related(20).copy(isShorts = true)))),
+            channel = NuTubeChannel("UC1", "The Workshop", handle = "@theworkshop", facts = listOf("1.2M subscribers", "412 videos"))
+        )
+        show("channel-$name-before", video)
+        tap(long)
+        picture("channel-$name")
+        compose.onNodeWithText("Related 20").assertDoesNotExist()
+        compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_add)).onFirst().performClick()
+        assertEquals(QueuePlace.LAST, (sent.last() as PhoneSays.Video).place)
+        tap("Related 1")
+        assertEquals("r1", (sent.last() as PhoneSays.Play).what.id)
+        now = video.copy(nuTube = "v2") // The TV went on: the channel stays
+        settle()
+        compose.onNodeWithText("Related 1").assertIsDisplayed()
+        compose.onNodeWithContentDescription(text(R.string.action_back)).performClick()
+        settle()
+        compose.onNodeWithText("Related 1").assertDoesNotExist()
+    }
+
+    @Test fun `the channel's videos can be queued`() = channel("phone")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `the channel in Tamil`() = channel("tamil")
+    @Test @Config(qualifiers = "iw-$SMALL") fun `the channel in Hebrew`() = channel("hebrew")
+    @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `the channel on a phone held sideways`() = channel("sideways")
 
     @Test fun `a nuTube video opens on its comments`() = nuTube("phone")
     @Test @Config(qualifiers = "de-$SMALL") fun `a nuTube video on a small phone in German`() = nuTube("german")
@@ -298,7 +333,8 @@ class MobileTvCompanionTest {
         tap(text(R.string.subtitle_dialog_title)); picture("film-$name-subtitles")
         tap("None")
         assertEquals(PhoneSays.Choose(audio = false, "off"), sent.last())
-        tap(text(R.string.audio_dialog_title)); picture("film-$name-audio")
+        compose.onNodeWithText(text(R.string.audio_dialog_title)).performSemanticsAction(SemanticsActions.OnClick) // Past the edge where the names are long
+        settle(); picture("film-$name-audio")
         tap("Commentary with the director, the writers and most of the cast")
         assertEquals(PhoneSays.Choose(audio = true, "1"), sent.last())
     }
@@ -337,7 +373,8 @@ class MobileTvCompanionTest {
         compose.onNodeWithText("Song 3").assertIsDisplayed()
         tap(text(R.string.tv_link_remote))
         touch.picture(compose, "companion-sheet-remote")
-        compose.onNodeWithText(text(R.string.music_mx_disconnect)).performScrollTo().assertIsDisplayed()
+        toEnd()
+        compose.onNodeWithText(text(R.string.music_mx_disconnect)).assertIsDisplayed()
     }
 
     @Test fun `a tap and a drag on the seek bar go there once the finger lifts`() {

@@ -1076,6 +1076,8 @@
     <string name="layout_addon_name_sub">Forrás nevének megjelenítése a katalóguscímek alatt.</string>
     <string name="layout_catalog_type">Katalógustípus megjelenítése</string>
     <string name="layout_catalog_type_sub">Típusjelölés megjelenítése a katalógus neve mellett (Film/Sorozat).</string>
+    <string name="layout_collection_item_preview">Gyűjteményelem Előnézete</string>
+    <string name="layout_collection_item_preview_sub">Lapfüleket használó gyűjteményben a kijelölt cím adatainak megjelenítése a rács mellett.</string>
     <string name="layout_hide_unreleased">Még meg nem jelent tartalmak elrejtése</string>
     <string name="layout_hide_unreleased_sub">A még meg nem jelent filmek és sorozatok elrejtése.</string>
     <string name="layout_section_detail">Adatlap</string>

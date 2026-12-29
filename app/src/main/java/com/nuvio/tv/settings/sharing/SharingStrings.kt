@@ -263,6 +263,7 @@ internal object SharingStrings {
         "profile:layout_settings/blur_unwatched_episodes" to R.string.sharing_f_profile_layout_settings_blur_unwatched_episodes,
         "profile:layout_settings/catalog_addon_name_enabled" to R.string.sharing_f_profile_layout_settings_catalog_addon_name_enabled,
         "profile:layout_settings/catalog_type_suffix_enabled" to R.string.sharing_f_profile_layout_settings_catalog_type_suffix_enabled,
+        "profile:layout_settings/collection_item_preview_enabled" to R.string.layout_collection_item_preview,
         "profile:layout_settings/classic_focus_gradient_enabled" to R.string.sharing_f_profile_layout_settings_classic_focus_gradient_enabled,
         "profile:layout_settings/compose_highlighter_enabled" to R.string.sharing_f_profile_layout_settings_compose_highlighter_enabled,
         "profile:layout_settings/continue_watching_click_action" to R.string.sharing_f_profile_layout_settings_continue_watching_click_action,
