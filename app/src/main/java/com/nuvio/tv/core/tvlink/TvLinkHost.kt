@@ -80,7 +80,9 @@ internal object TvLinkHost : TvLinkOwner {
     private const val PREFS = "phone_tv_link"
 
     /** A phone waiting for an answer on the TV. */
-    class Asking(val name: String, val code: String) { internal val answer = CompletableDeferred<Boolean>() }
+    class Asking(val phone: String, val name: String, val code: String) { internal val answer = CompletableDeferred<Answer>() }
+    /** [NOT_NOW]: the question was closed, which refuses nobody. */
+    enum class Answer { ALLOW, DONT_ALLOW, NOT_NOW }
     /** What a phone asked to play, until the app's pages take it ([TvLinkEffect]). Old ones are dropped. */
     class Wanted(val what: PlayOnTvRequest, private val at: Long = SystemClock.elapsedRealtime()) {
         fun isFresh() = SystemClock.elapsedRealtime() - at < 60_000L
@@ -101,8 +103,8 @@ internal object TvLinkHost : TvLinkOwner {
     private var advert: NsdManager.RegistrationListener? = null
     private var watching: Job? = null
     private val searches by lazy { TvSearches(context, scope) }
-    /** After a no, nobody is asked for a while: a neighbour's phone can't keep putting the question up. */
-    private var quietUntil = 0L
+    /** The phone last told Don't Allow, and when it may be asked about again: at once the first time, in case that was a slip; after that not for a while, so a neighbour's phone can't keep putting the question up. */
+    private var denied: Pair<String, Long>? = null
 
     override lateinit var name: String
     override val state = MutableStateFlow(TvState())
@@ -161,25 +163,34 @@ internal object TvLinkHost : TvLinkOwner {
 
     override fun knows(phone: String) = known.name(phone) != null
 
-    override suspend fun cannotAsk(): Refusal? = withContext(Dispatchers.Main) {
+    override suspend fun cannotAsk(phone: String): Refusal? = withContext(Dispatchers.Main) {
+        // The same phone tries again: its question from before has nobody waiting for it any more.
+        asking.value?.takeIf { it.phone == phone }?.let { old ->
+            old.answer.complete(Answer.NOT_NOW)
+            asking.compareAndSet(old, null)
+        }
         when {
             asking.value != null -> Refusal.BUSY
-            SystemClock.elapsedRealtime() < quietUntil -> Refusal.DENIED
+            denied.let { it?.first == phone && SystemClock.elapsedRealtime() < it.second } -> Refusal.DENIED
             !inFront() -> Refusal.NOT_OPEN
             else -> null
         }
     }
 
-    override suspend fun ask(phone: String, name: String, code: String): Boolean {
-        val question = Asking(name, code)
-        if (!asking.compareAndSet(null, question)) return false
-        val yes = try { withTimeoutOrNull(TvLinkClient.ASK_MS) { question.answer.await() } } finally { asking.compareAndSet(question, null) }
-        if (yes == true) known.remember(phone, name)
-        if (yes == false) quietUntil = SystemClock.elapsedRealtime() + 60_000L
-        return yes == true
+    override suspend fun ask(phone: String, name: String, code: String): Refusal? {
+        val question = Asking(phone, name, code)
+        if (!asking.compareAndSet(null, question)) return Refusal.BUSY
+        val answer = try { withTimeoutOrNull(TvLinkClient.ASK_MS) { question.answer.await() } } finally { asking.compareAndSet(question, null) }
+        return withContext(Dispatchers.Main) {
+            when (answer) {
+                Answer.ALLOW -> { denied = null; known.remember(phone, name); null }
+                Answer.DONT_ALLOW -> { denied = phone to (if (denied?.first == phone) SystemClock.elapsedRealtime() + 60_000L else 0L); Refusal.DENIED }
+                Answer.NOT_NOW, null -> Refusal.NOT_NOW
+            }
+        }
     }
 
-    fun answer(yes: Boolean) { asking.value?.answer?.complete(yes) }
+    fun answer(answer: Answer) { asking.value?.answer?.complete(answer) }
 
     private val phones = mutableListOf<String>()
     private var given: GivenVideo? = null

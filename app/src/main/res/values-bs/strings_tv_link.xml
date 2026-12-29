@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Upravljaj drugim aplikacijama</string>
     <string name="tv_link_box_code">Unesite kod prikazan na TV-u.</string>
     <string name="tv_link_box_wrong">To nije kod s TV-a. Pokušajte ponovo.</string>
+    <string name="tv_link_dont_allow">Ne dozvoli</string>
+    <string name="tv_link_not_now">Niko nije odgovorio na uređaju %1$s. Izaberite ga da pitate ponovo.</string>
 </resources>

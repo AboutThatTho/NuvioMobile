@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">பிற செயலிகளைக் கட்டுப்படுத்து</string>
     <string name="tv_link_box_code">டிவியில் தெரியும் குறியீட்டை உள்ளிடவும்.</string>
     <string name="tv_link_box_wrong">இது டிவியில் உள்ள குறியீடு அல்ல. மீண்டும் முயலுங்கள்.</string>
+    <string name="tv_link_dont_allow">அனுமதிக்க வேண்டாம்</string>
+    <string name="tv_link_not_now">%1$s-இல் யாரும் பதிலளிக்கவில்லை. மீண்டும் கேட்க அதைத் தேர்ந்தெடுக்கவும்.</string>
 </resources>

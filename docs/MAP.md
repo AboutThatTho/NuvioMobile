@@ -440,7 +440,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sportsOffNote(), sidebarCarried(), SidebarCarriedFocus()
 - `TvArrivingVideo.kt`: TvArrivingVideo(), ArrivingPicture()
-- `TvLinkEffect.kt`: TvLinkEffect(), openAsked(), TvLinkQuestion()
+- `TvLinkEffect.kt`: TvLinkEffect(), openAsked()
+- `TvLinkQuestion.kt`: TvLinkQuestionHost(), TvLinkQuestion(), TvLinkQuestionOverVideo(), TvLinkQuestionKeys
 
 ## tv/livetv/calendar
 

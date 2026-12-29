@@ -266,6 +266,8 @@ Everything since 1.3.0-beta.3.
 - With more than one TV, the phone now finds them all more reliably. Switch TV in the remote moves you to another one, and Disconnect shows the TVs you can connect to instead.
 - The Connect bar on the phone goes away while the TV is in standby. You can still connect from More, and the first button you press wakes the TV.
 - The phone's remote now works in other apps on the TV too, like Spotify. Press Control Other Apps once and type the code the TV shows. Google TV and Android TV only, not Fire TV.
+- Connecting a phone while a video plays on the TV: the question now shows on top of the video, without dimming it or taking over the player.
+- Closing that question, or not answering it, no longer counts as a no. Try again on the phone and the TV asks again.
 - Back leaves a video in one press. A video asked for more than once, from the phone or the TV, could open several players on top of each other: Back then went through old positions, and the app could freeze.
 - A video you ask for from the phone always plays, also when another one was left open on the TV before you pressed Home.
 - Only one player is alive at a time: a video left open under another page gives up its decoder and connection once something else plays.

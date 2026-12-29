@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">控制其他應用程式</string>
     <string name="tv_link_box_code">輸入電視上顯示的代碼。</string>
     <string name="tv_link_box_wrong">這不是電視上的代碼。請再試一次。</string>
+    <string name="tv_link_dont_allow">不允許</string>
+    <string name="tv_link_not_now">%1$s 上無人回應。選擇它可再次詢問。</string>
 </resources>

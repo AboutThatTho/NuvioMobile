@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Andere apps bedienen</string>
     <string name="tv_link_box_code">Typ de code die op de tv staat.</string>
     <string name="tv_link_box_wrong">Dat is niet de code op de tv. Probeer het opnieuw.</string>
+    <string name="tv_link_dont_allow">Niet toestaan</string>
+    <string name="tv_link_not_now">Niemand antwoordde op %1$s. Kies hem om het opnieuw te vragen.</string>
 </resources>

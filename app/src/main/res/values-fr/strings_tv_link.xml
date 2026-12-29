@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Contrôler les autres applications</string>
     <string name="tv_link_box_code">Saisissez le code affiché sur la TV.</string>
     <string name="tv_link_box_wrong">Ce n\'est pas le code affiché sur la TV. Réessayez.</string>
+    <string name="tv_link_dont_allow">Ne pas autoriser</string>
+    <string name="tv_link_not_now">Personne n\'a répondu sur %1$s. Choisissez-la pour redemander.</string>
 </resources>

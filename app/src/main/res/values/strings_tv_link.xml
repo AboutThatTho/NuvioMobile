@@ -34,4 +34,6 @@
     <string name="tv_link_box_start">Control Other Apps</string>
     <string name="tv_link_box_code">Type the code shown on the TV.</string>
     <string name="tv_link_box_wrong">That isn\'t the code on the TV. Try again.</string>
+    <string name="tv_link_dont_allow">Don\'t Allow</string>
+    <string name="tv_link_not_now">Nobody answered on %1$s. Choose it to ask again.</string>
 </resources>

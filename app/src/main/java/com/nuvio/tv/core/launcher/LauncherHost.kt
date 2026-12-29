@@ -178,6 +178,7 @@ class LauncherHost(
         if (mapper != null && mapper.captureController.isListening()) {
             if (forwardToMapper(mapper, event)) return true
         }
+        if (com.nuvio.tv.launcher.TvLinkQuestionKeys.onKey(event)) return true // A question over a video
         // Picture-in-picture: holding Back goes to the small window, and the arrows move it while it's being moved.
         if (!ambient().isShowing.value && com.nuvio.tv.launcher.PipWindow.onKey(event)) return true
         // The remote's Apps button opens the launcher's own Apps page instead of the TV's app list.

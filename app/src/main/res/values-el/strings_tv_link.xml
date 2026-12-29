@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Έλεγχος άλλων εφαρμογών</string>
     <string name="tv_link_box_code">Πληκτρολογήστε τον κωδικό που εμφανίζεται στην τηλεόραση.</string>
     <string name="tv_link_box_wrong">Δεν είναι αυτός ο κωδικός της τηλεόρασης. Δοκιμάστε ξανά.</string>
+    <string name="tv_link_dont_allow">Να μην επιτραπεί</string>
+    <string name="tv_link_not_now">Κανείς δεν απάντησε στο %1$s. Επιλέξτε το για να ρωτήσετε ξανά.</string>
 </resources>
