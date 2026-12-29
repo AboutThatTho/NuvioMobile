@@ -63,6 +63,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
@@ -86,12 +87,16 @@ internal fun AudioSelectionOverlay(
     isCenterMixAvailable: Boolean,
     nightMode: NightMode,
     isNightModeAvailable: Boolean,
+    audioTranscodingMode: AudioTranscodingMode,
+    isAudioTranscodingAvailable: Boolean,
+    isEac3TranscodingAvailable: Boolean,
     persistAmplification: Boolean,
     onTrackSelected: (Int) -> Unit,
     onAudioDelayChange: (Int) -> Unit,
     onAmplificationChange: (Int) -> Unit,
     onCenterMixLevelChange: (Int) -> Unit,
     onNightModeChange: (NightMode) -> Unit,
+    onAudioTranscodingModeChange: (AudioTranscodingMode) -> Unit,
     onPersistAmplificationChange: (Boolean) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
@@ -104,6 +109,7 @@ internal fun AudioSelectionOverlay(
     val centerMinusFocusRequester = remember { FocusRequester() }
     val centerPlusFocusRequester = remember { FocusRequester() }
     val nightModeFocusRequester = remember { FocusRequester() }
+    val transcodingFocusRequester = remember { FocusRequester() }
     val persistFocusRequester = remember { FocusRequester() }
     val listState = rememberLazyListState()
     val currentDelayMs = audioDelayMs.coerceIn(AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS)
@@ -227,6 +233,9 @@ internal fun AudioSelectionOverlay(
                         isCenterMixAvailable = isCenterMixAvailable,
                         nightMode = nightMode,
                         isNightModeAvailable = isNightModeAvailable,
+                        audioTranscodingMode = audioTranscodingMode,
+                        isAudioTranscodingAvailable = isAudioTranscodingAvailable,
+                        isEac3TranscodingAvailable = isEac3TranscodingAvailable,
                         persistAmplification = persistAmplification,
                         delayMinusFocusRequester = delayMinusFocusRequester,
                         delayPlusFocusRequester = delayPlusFocusRequester,
@@ -235,6 +244,7 @@ internal fun AudioSelectionOverlay(
                         centerMinusFocusRequester = centerMinusFocusRequester,
                         centerPlusFocusRequester = centerPlusFocusRequester,
                         nightModeFocusRequester = nightModeFocusRequester,
+                        transcodingFocusRequester = transcodingFocusRequester,
                         persistFocusRequester = persistFocusRequester,
                         leftFocusRequester = tracksFocusRequester,
                         onAudioDelayChange = onAudioDelayChange,
@@ -244,6 +254,7 @@ internal fun AudioSelectionOverlay(
                         },
                         onCenterMixLevelChange = onCenterMixLevelChange,
                         onNightModeChange = onNightModeChange,
+                        onAudioTranscodingModeChange = onAudioTranscodingModeChange,
                         onPersistAmplificationChange = onPersistAmplificationChange
                     )
                 }
@@ -393,6 +404,9 @@ private fun AudioControlsContent(
     isCenterMixAvailable: Boolean,
     nightMode: NightMode,
     isNightModeAvailable: Boolean,
+    audioTranscodingMode: AudioTranscodingMode,
+    isAudioTranscodingAvailable: Boolean,
+    isEac3TranscodingAvailable: Boolean,
     persistAmplification: Boolean,
     delayMinusFocusRequester: FocusRequester,
     delayPlusFocusRequester: FocusRequester,
@@ -401,12 +415,14 @@ private fun AudioControlsContent(
     centerMinusFocusRequester: FocusRequester,
     centerPlusFocusRequester: FocusRequester,
     nightModeFocusRequester: FocusRequester,
+    transcodingFocusRequester: FocusRequester,
     persistFocusRequester: FocusRequester,
     leftFocusRequester: FocusRequester,
     onAudioDelayChange: (Int) -> Unit,
     onAmplificationChange: (Int, AudioControlFocusTarget) -> Unit,
     onCenterMixLevelChange: (Int) -> Unit,
     onNightModeChange: (NightMode) -> Unit,
+    onAudioTranscodingModeChange: (AudioTranscodingMode) -> Unit,
     onPersistAmplificationChange: (Boolean) -> Unit
 ) {
     val currentDelayMs = audioDelayMs.coerceIn(AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS)
@@ -419,10 +435,10 @@ private fun AudioControlsContent(
     val canDecreaseCenterMix = isCenterMixAvailable && currentCenterMixDb > CENTER_MIX_LEVEL_MIN_DB
     val canIncreaseCenterMix = isCenterMixAvailable && currentCenterMixDb < CENTER_MIX_LEVEL_MAX_DB
 
-    val belowCenterFocusRequester = if (isNightModeAvailable) {
-        nightModeFocusRequester
-    } else {
-        persistFocusRequester
+    val belowCenterFocusRequester = when {
+        isNightModeAvailable -> nightModeFocusRequester
+        isAudioTranscodingAvailable -> transcodingFocusRequester
+        else -> persistFocusRequester
     }
     val firstDelayFocusRequester = if (canDecreaseDelay) {
         delayMinusFocusRequester
@@ -630,7 +646,11 @@ private fun AudioControlsContent(
                         .focusProperties {
                             start = persistLeftFocusRequester
                             up = persistUpFocusRequester
-                            down = persistFocusRequester
+                            down = if (isAudioTranscodingAvailable) {
+                                transcodingFocusRequester
+                            } else {
+                                persistFocusRequester
+                            }
                         },
                     selected = nightModeOn,
                     edge = quietEdge()
@@ -639,6 +659,49 @@ private fun AudioControlsContent(
                         text = stringResource(R.string.audio_night_mode_value, nightModeLevelLabel(nightMode)),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (nightModeOn) NuvioTheme.colors.OnSecondary else Color.White,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                    )
+                }
+            }
+
+            if (isAudioTranscodingAvailable) {
+                val transcodingOn = audioTranscodingMode != AudioTranscodingMode.OFF
+                val transcodingModes = if (isEac3TranscodingAvailable) {
+                    listOf(
+                        AudioTranscodingMode.OFF,
+                        AudioTranscodingMode.AC3,
+                        AudioTranscodingMode.EAC3
+                    )
+                } else {
+                    listOf(
+                        AudioTranscodingMode.OFF,
+                        AudioTranscodingMode.AC3
+                    )
+                }
+                NuvioPlayerCard(
+                    onClick = {
+                        val nextIdx = (transcodingModes.indexOf(audioTranscodingMode).coerceAtLeast(0) + 1) %
+                            transcodingModes.size
+                        onAudioTranscodingModeChange(transcodingModes[nextIdx])
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(transcodingFocusRequester)
+                        .focusProperties {
+                            start = persistLeftFocusRequester
+                            up = if (isNightModeAvailable) nightModeFocusRequester else persistUpFocusRequester
+                            down = persistFocusRequester
+                        },
+                    selected = transcodingOn,
+                    edge = quietEdge()
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.audio_transcoding_overlay_value,
+                            audioTranscodingShortLabel(audioTranscodingMode)
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (transcodingOn) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
                     )
                 }
@@ -658,7 +721,11 @@ private fun AudioControlsContent(
                     }
                     .focusProperties {
                         start = persistLeftFocusRequester
-                        up = if (isNightModeAvailable) nightModeFocusRequester else persistUpFocusRequester
+                        up = when {
+                            isAudioTranscodingAvailable -> transcodingFocusRequester
+                            isNightModeAvailable -> nightModeFocusRequester
+                            else -> persistUpFocusRequester
+                        }
                     },
                 selected = persistAmplification,
                 edge = quietEdge()
@@ -848,6 +915,13 @@ private fun nightModeLevelLabel(mode: NightMode): String = when (mode) {
     NightMode.LIGHT -> stringResource(R.string.audio_night_mode_light)
     NightMode.MEDIUM -> stringResource(R.string.audio_night_mode_medium)
     NightMode.STRONG -> stringResource(R.string.audio_night_mode_strong)
+}
+
+@Composable
+private fun audioTranscodingShortLabel(mode: AudioTranscodingMode): String = when (mode) {
+    AudioTranscodingMode.OFF -> stringResource(R.string.audio_transcoding_off)
+    AudioTranscodingMode.AC3 -> stringResource(R.string.audio_transcoding_ac3_short)
+    AudioTranscodingMode.EAC3 -> stringResource(R.string.audio_transcoding_eac3_short)
 }
 
 private enum class AudioControlFocusTarget {

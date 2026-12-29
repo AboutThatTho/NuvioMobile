@@ -993,17 +993,15 @@ internal fun PlayerRuntimeController.initializePlayer(
             // optical/HDMI passthrough — decode to PCM and let the BT stack encode SBC/AAC/aptX/LDAC.
             val isBluetoothAudioOutput = currentAudioOutputRoute?.isBluetooth == true ||
                 AudioOutputRouteDetector.isBluetoothMediaOutput(context)
-            // Force-optical must never win over Bluetooth: AC3/DTS AudioTrack to A2DP fails hard.
-            val isForcePassthroughActive = !isBluetoothAudioOutput &&
-                playerSettings.forceOpticalPassthrough &&
-                playerSettings.decoderPriority != 0
-            // Prefer FFmpeg/extension audio decoder on BT so multi-channel TrueHD/DTS always
-            // decode to stereo PCM even when the platform MediaCodec path is flaky.
-            val effectiveDecoderPriority = if (
-                hasTriedAudioPcmFallback ||
-                isForcePassthroughActive ||
-                isBluetoothAudioOutput
-            ) {
+            val audioTranscodingPlan = com.nuvio.tv.core.player.AudioTranscodingPolicy.resolve(
+                settings = playerSettings,
+                isBluetooth = isBluetoothAudioOutput,
+                eac3EncoderAvailable = Eac3TranscodingSupport.available,
+                retryEac3AtFiveOne = retryEac3AtFiveOneForStreamUrl == currentStreamUrl
+            )
+            // Prefer FFmpeg/extension audio decoder on BT/PCM fallback; selective transcoding
+            // routes only chosen codecs to FFmpeg via PlaybackSpeedAwareAudioRenderer deferral.
+            val effectiveDecoderPriority = if (hasTriedAudioPcmFallback || isBluetoothAudioOutput) {
                 DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER
             } else {
                 playerSettings.decoderPriority
@@ -1061,7 +1059,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 audioOutputChannels = effectiveAudioOutputChannels,
                 downmixNormalizationEnabled = !playerSettings.maintainOriginalAudioOnDownmix,
                 downmixLfeLevel = playerSettings.downmixLfeLevel.level,
-                forceOpticalPassthrough = isForcePassthroughActive,
+                audioTranscodingPlan = audioTranscodingPlan,
                 bluetoothForcePcm = isBluetoothAudioOutput,
                 playbackSpeedProvider = { _uiState.value.playbackSpeed },
                 initialForcePcm = hasTriedAudioPcmFallback || isBluetoothAudioOutput,
@@ -1076,7 +1074,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         audioOutputChannels = effectiveAudioOutputChannels,
                         downmixNormalizationEnabled = !playerSettings.maintainOriginalAudioOnDownmix,
                         lfeMixLevel = playerSettings.downmixLfeLevel.level,
-                        forceOpticalPassthrough = isForcePassthroughActive
+                        audioTranscodingPlan = audioTranscodingPlan
                     )
                     applyCenterMixLevel(_uiState.value.centerMixLevelDb)
                     updateAudioControlAvailability()
@@ -1837,6 +1835,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                             return
                         }
 
+                        if (tryEac3FiveOneFallback(error)) return
+
                         if ((error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED ||
                              error.errorCode == PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK) &&
                             !autoSwitchInternalPlayerOnErrorEnabled) {
@@ -1846,16 +1846,12 @@ internal fun PlayerRuntimeController.initializePlayer(
                                 ?.rendererFormat?.sampleMimeType
                             val audioRendererFailed = failingMime == null ||
                                 MimeTypes.isAudio(failingMime)
-                            if (audioRendererFailed) {
-                                if (tryNextAudioFallbackStep(currentPosition)) return
-                            }
+                            if (audioRendererFailed && tryNextAudioFallbackStep(currentPosition)) return
                         }
 
                         // AudioTrack init (5001) / write (5002): try a light PCM rebuild first,
                         // then the heavier safe-audio / disable-audio path below.
-                        if (tryAudioTrackPcmFallback(error)) {
-                            return
-                        }
+                        if (tryAudioTrackPcmFallback(error)) return
 
                         if (error.isAudioTrackFailure()) {
                             if (tryNextAudioFallbackStep(currentPosition)) return

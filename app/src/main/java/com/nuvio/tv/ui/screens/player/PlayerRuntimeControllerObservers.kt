@@ -403,6 +403,15 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             if (settings.nightMode != currentState.nightMode) {
                 applyNightMode(settings.nightMode)
             }
+            if (settings.audioTranscodingMode != currentState.audioTranscodingMode) {
+                _uiState.update {
+                    it.copy(
+                        audioTranscodingMode = settings.audioTranscodingMode,
+                        isEac3TranscodingAvailable = Eac3TranscodingSupport.available
+                    )
+                }
+                updateAudioControlAvailability()
+            }
 
             if (settings.rememberAudioDelayPerDevice && !wasRememberingAudioDelayPerDevice) {
                 applyStoredAudioDelayForCurrentRouteIfEnabled()
