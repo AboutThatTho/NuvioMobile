@@ -143,7 +143,8 @@ class SecondSubtitleAutoTest {
         player.onSecondSubtitleEvent(SecondSubtitleEvent.Select(null))
         player.onSecondSubtitleEvent(SecondSubtitleEvent.Select(subtitles("one").last()))
         settle()
-        coVerify { player.trackPreferenceDataStore.saveSecondSubtitleOff("tt1", false) }
+        val store = player.trackPreferenceDataStore // read outside coVerify, or MockK expects this call too
+        coVerify { store.saveSecondSubtitleOff("tt1", false) }
         load("two")
         assertEquals("two-es", second)
     }
