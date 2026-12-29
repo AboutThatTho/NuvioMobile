@@ -3562,7 +3562,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/mediaextras
 
 - `FullMusicScreen.kt`: FullMusicScreen(), MusicPages
-- `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
+- `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 

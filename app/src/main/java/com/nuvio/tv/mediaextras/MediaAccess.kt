@@ -12,8 +12,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
+import com.nuvio.tv.mobile.MobileMode
+import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.musicVideoRoute
 import com.nuvio.tv.youtube.NuTubeBackground
@@ -36,9 +40,14 @@ internal class MediaAccess(
 internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostController): MediaAccess {
     val context = LocalContext.current.applicationContext
     val music = remember(profile) { MusicSession(context, profile) }
-    DisposableEffect(music) { onDispose { music.close() } }
-    // Music plays on while you browse Nuvio, and pauses when you leave it for another app or standby.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { music.pause() }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(music) {
+        // Another profile's, still playing from before Nuvio was closed.
+        MusicRuntime.current?.takeIf { it.profile != profile }?.close(context)
+        onDispose { if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || !musicPlaysOn()) music.close() }
+    }
+    // Music plays on while you browse Nuvio. Leaving it for another app or standby pauses it on a TV.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!musicPlaysOn()) music.pause() }
     // A nuTube video carried on has its own rules (NuTubeBackground), but Live TV stops that too.
     LaunchedEffect(route, music) {
         val live = route == Screen.LiveTvPlayer.route || route == Screen.LiveTvMultiview.route ||
@@ -64,6 +73,13 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
         )
     }
 }
+
+/**
+ * A phone's music goes on when Nuvio is left or closed, with its player in the notification shade. So does a nuTube
+ * video's background sound, but not a video in the small window, which is left behind.
+ */
+internal fun musicPlaysOn(): Boolean = MobileMode.phoneDevice && !(NuTubeBackground.isCarrying && NuTubeBackground.inWindow) &&
+    InAppMusic.state.value.let { it.isPlaying || it.isBuffering }
 
 internal fun Context.livePlayback() =
     EntryPointAccessors.fromApplication(applicationContext, CalendarEntryPoint::class.java).liveTvPlayback()

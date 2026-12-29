@@ -1374,7 +1374,9 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
                     val handleExitApp: () -> Unit = {
-                        if (!confirmExitEnabled || backPressedOnce) {
+                        // Closing would take the music with it.
+                        if (com.nuvio.tv.mediaextras.musicPlaysOn()) moveTaskToBack(true)
+                        else if (!confirmExitEnabled || backPressedOnce) {
                             finishAffinity()
                             finishAndRemoveTask()
                             // Full exit can close the UI, but the DVR shares this process.

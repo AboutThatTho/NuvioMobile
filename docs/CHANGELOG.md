@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
+- Music: Previous and Next work on Android's own player in the notification shade.
 - Phone: a profile's menu says whose it is, and Cancel on Edit Profile no longer looks like the main button.
 - Ambient Mode: Artwork From lets you pick where the pictures come from: your catalogs, Continue Watching, your watchlist, and the movies and shows trending on TMDB. Pick as many as you like (by dondarrion, #127).
 - Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.

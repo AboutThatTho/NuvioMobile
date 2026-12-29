@@ -80,6 +80,8 @@ object NuTubeBackground {
 
     /** Nuvio is on screen (MainActivity's onStart / onStop): closing the app never starts the audio. */
     @Volatile var appVisible: Boolean = true
+    /** A phone's background sound also takes over once Nuvio has been left ([com.nuvio.tv.mediaextras.musicPlaysOn]). */
+    private fun mayStart(mode: CarryOn) = appVisible || (mode == CarryOn.AUDIO && com.nuvio.tv.mobile.MobileMode.phoneDevice)
 
     private val _videoId = MutableStateFlow<String?>(null)
     /** The nuTube video playing as audio right now, or null. */
@@ -158,7 +160,7 @@ object NuTubeBackground {
         ) { sounding()?.close(); return }
         main.postDelayed({
             // Another video (up next, previous, a related pick) took its place, or the app is closing: nothing to carry on.
-            if (currentRoute?.startsWith("player") == true || !appVisible) { sounding()?.close(); return@postDelayed }
+            if (currentRoute?.startsWith("player") == true || !mayStart(mode)) { sounding()?.close(); return@postDelayed }
             start(app, last, mode)
         }, settle)
     }
@@ -207,7 +209,7 @@ object NuTubeBackground {
 
     /**
      * The background sound loads a moment ahead of [video] and waits there; when the video arrives, it goes and the
-     * video stops. Nuvio left meanwhile: both stay silent, as background sound does then.
+     * video stops. Nuvio left meanwhile on a TV: both stay silent, as background sound does then.
      */
     private suspend fun handOver(context: Context, song: Song, video: PlayerWindow.Session) {
         InAppMusic.playAlongside(true)
@@ -216,7 +218,7 @@ object NuTubeBackground {
             var jumped = android.os.SystemClock.elapsedRealtime()
             InAppMusic.playFrom(context, song, video.positionMs() + lead, start = false)
             kotlinx.coroutines.withTimeoutOrNull(HANDOVER_MS) {
-                while (appVisible && PlayerWindow.session === video && !InAppMusic.isPlayingNow) {
+                while (mayStart(CarryOn.AUDIO) && PlayerWindow.session === video && !InAppMusic.isPlayingNow) {
                     if (!InAppMusic.isReady) {
                         kotlinx.coroutines.delay(HANDOVER_LOOK_MS)
                         continue
@@ -237,7 +239,7 @@ object NuTubeBackground {
                     kotlinx.coroutines.delay(HANDOVER_LOOK_MS)
                 }
             }
-            if (!appVisible) return
+            if (!mayStart(CarryOn.AUDIO)) return
             if (!InAppMusic.isPlayingNow) InAppMusic.toggle()
             kotlinx.coroutines.withTimeoutOrNull(STARTS_MS) { InAppMusic.state.first { it.isPlaying } }
         } finally {
