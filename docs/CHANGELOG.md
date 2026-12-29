@@ -25,6 +25,7 @@ Everything since 1.3.0-beta.3.
 - nuTube on a phone: the Chapters heading on a video's page is written like the other headings.
 - Discover, Liked Songs and albums: the picture or colour at the top fades into the page without a visible line.
 - Rating a title: the Save button looks like a button.
+- A title's comments no longer ask for the same page over and over when it can't load, and a collection can load more titles again after a page fails.
 - Sports: a school you follow in two sports has the league in each row's name, such as "Kentucky (NCAAF)".
 - Phone: messages at the bottom, such as "Guide couldn't update", sit above the TV bar and the page buttons instead of behind them.
 - Music: the cards on Home start right under their row's name.
