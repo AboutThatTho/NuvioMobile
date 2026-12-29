@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
@@ -115,25 +116,34 @@ internal fun RepeatButton(state: MusicPlayerStore.State, quiet: Boolean = false)
     quiet = quiet
 )
 
-/** How far the song is, to seek in, with its times under it. [live]: a radio station, which has neither. [bar]: the remote's way to the seek bar (goes on it). */
+/** How far the song is, to seek in, with its times under it, or at its ends ([beside]). [live]: a radio station, which has neither. [bar]: the remote's way to the seek bar (goes on it). */
 @Composable
-internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, bar: Modifier = Modifier) {
+internal fun NowPlayingProgress(state: MusicPlayerStore.State, live: Boolean, bar: Modifier = Modifier, beside: Boolean = false) {
     if (live) {
         RadioLiveBar()
         Spacer(Modifier.height(4.dp))
         return
     }
     val duration = state.durationMs.coerceAtLeast(1L)
-    NowSeekBar(
+    val time: @Composable (Long) -> Unit = { Text(text = formatMusicTime(it), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = if (beside) MusicType.Small else MusicType.Tiny) }
+    val seekBar: @Composable (Modifier) -> Unit = { shape -> NowSeekBar(
         progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
         onSeekFraction = { fraction -> MusicPlayer.seekTo((fraction * duration).toLong()) },
-        modifier = bar.fillMaxWidth().spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
-    )
+        modifier = shape.then(bar).spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
+    ) }
+    if (beside) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            time(state.positionMs)
+            seekBar(Modifier.weight(1f))
+            time(state.durationMs)
+        }
+        return
+    }
+    seekBar(Modifier.fillMaxWidth())
     Spacer(Modifier.height(4.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        listOf(state.positionMs, state.durationMs).forEach { time ->
-            Text(text = formatMusicTime(time), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = MusicType.Tiny)
-        }
+        time(state.positionMs)
+        time(state.durationMs)
     }
 }
 
@@ -148,7 +158,6 @@ private fun NowSeekBar(
     var focused by remember { mutableStateOf(false) }
     Canvas(
         modifier
-            .fillMaxWidth()
             .height(24.dp)
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { event ->

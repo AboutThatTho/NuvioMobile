@@ -6,8 +6,16 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
-- Library on a TV has a new look: the filters are small drop-downs on one line at the top, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
+- Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
+- Try Another Source for lyrics is now a small button beside the Lyrics, Up Next and Info tabs, and the lyrics fade from one source to the next.
+- The full screen button in Now Playing opens a Clean View: just the cover, the song, its lyrics and the seek bar. OK pauses, Back leaves.
+- Now Playing's Info shows the artist, the album and more releases at once, with nothing cut off.
+- Songs in Up Next and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
+- Closing a menu in Now Playing keeps the highlight on the button that opened it, and Right stops at the end of the buttons instead of jumping up to Info.
+- Library on a TV has a new look: one line at the top has the list's name (press it for your other lists, Cloud and Servers), Filters, Sort and the rest in a "…" menu, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
 - Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
+- Library on a TV: filters in use are named beside the list, and one button clears them all.
+- Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
 - Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
@@ -289,6 +297,9 @@ Everything since 1.3.0-beta.3.
 - Phone remote: open a text box or search on the TV and your phone's keyboard opens by itself, with suggestions, and the words show on the TV as you type. The remote's separate search bar is gone.
 - Phone remote: tap the channel's picture on a nuTube video to see the channel's videos, and add any of them to play after this one or take them off again.
 - Phone remote: the page about what's playing looks cleaner, with a Video | Remote switch and a bigger play button.
+- Phones, and tablets held upright: Settings › Sidebar is now called Menu Bar, with the opening page and syncing at the top. The Apps and Settings rows are gone there: neither did anything on a phone, and Settings is always at the top of More.
+- Phones and tablets: the menu no longer follows the TV's unless you switch on Sync Menu Bar With TV. Your synced pages still come over once, the first time the phone syncs; after that the phone has its own, and changing them never changes the TV.
+- Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 
 ## 1.3.0-beta.3
 

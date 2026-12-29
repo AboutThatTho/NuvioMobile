@@ -82,6 +82,12 @@ internal class NuTubeSearchState {
     val iconFocus = FocusRequester()
     val firstSuggestion = FocusRequester()
 
+    /** Opens the box, ready to type. */
+    fun open() {
+        expanded = true
+        editing = true
+    }
+
     /** Puts the magnifier back, so no text box is left in the header of the next page. */
     fun collapse() {
         suggestionsOpen = false
@@ -109,7 +115,9 @@ internal fun NuTubeSearchBox(
     onSearch: (String) -> Unit,
     @StringRes label: Int = R.string.nutube_search,
     openWidth: Dp = SEARCH_WIDTH,
-    iconModifier: Modifier = Modifier
+    iconModifier: Modifier = Modifier,
+    /** False where the magnifier is elsewhere (a phone's bar): closed, nothing shows. */
+    iconShown: Boolean = true
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -147,17 +155,16 @@ internal fun NuTubeSearchBox(
         state.toIcon = true
     }
     if (!state.shown) {
-        IconChip(
+        if (iconShown) IconChip(
             Icons.Default.Search,
             stringResource(label),
             state.iconFocus,
             downFocusRequester = state.downFocus(suggestions, downFocus),
             modifier = iconModifier
         ) {
-            state.expanded = true
             // Open straight into typing: the field takes focus and the
             // keyboard comes up without an extra OK press.
-            state.editing = true
+            state.open()
         }
     } else {
         com.nuvio.tv.core.tvlink.SuggestOnPhone(suggestions)

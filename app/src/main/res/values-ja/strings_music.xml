@@ -149,7 +149,6 @@
     <string name="music_p2_download_rest">"残りをダウンロード"</string>
     <string name="music_p2_download_this_track">"この曲をダウンロード"</string>
     <string name="music_p2_drive">"ドライブ"</string>
-    <string name="music_p2_exit_canvas">"Canvas を終了"</string>
     <string name="music_p2_featured">"注目"</string>
     <string name="music_p2_finding_the_tv_s_network">"TVのネットワークアドレスを確認中…"</string>
     <string name="music_p2_google_drive_connected">"Google ドライブに接続しました"</string>

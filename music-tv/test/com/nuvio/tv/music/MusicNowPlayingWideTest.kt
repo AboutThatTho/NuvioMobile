@@ -1,5 +1,14 @@
 package com.nuvio.tv.music
 
+import com.music.bitchord.data.model.ShelfItem
+import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.ArtistPage
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.platform.WindowInfo
+import androidx.compose.ui.platform.LocalWindowInfo
+import android.util.LruCache
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -8,7 +17,6 @@ import android.graphics.Shader
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
@@ -32,6 +40,7 @@ import coil3.request.allowHardware
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
@@ -63,7 +72,7 @@ import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import kotlinx.coroutines.flow.flowOf
 
-/** Now Playing on a TV, laid out as on a tablet on its side: the cover and the lyrics side by side, the song and its buttons under both. */
+/** Now Playing on a TV, laid out as on a tablet on its side: the cover with the song and the lyrics side by side, the seek bar and the buttons under both. */
 @OptIn(DelicateCoilApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -78,6 +87,9 @@ class MusicNowPlayingWideTest {
     }
     private val long = "Flower In A Hurricane [From GTAVI: Original Score] (feat. Everyone Who Was There)"
     private var shown by mutableStateOf(true)
+    private var windowFocused by mutableStateOf(true)
+    private val window = object : WindowInfo { override val isWindowFocused get() = windowFocused }
+    private val panels = NowPlayingPanels()
 
     private val art by lazy {
         val file = File.createTempFile("art", ".png")
@@ -99,7 +111,8 @@ class MusicNowPlayingWideTest {
         prepareRadio(ApplicationProvider.getApplicationContext())
         mockkObject(MusicLyricsRepository, YtMusicRepository)
         coEvery { YtMusicRepository.resolveVideo(any()) } answers { song(2) } // Not asked online: a late answer took Music Video away again
-        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
+        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") }),
+            MusicLyricsRepository.Lyrics("NetEase Cloud Music", List(30) { LyricLine(it * 4000L + 500, "Another source has this line as number $it") })), done = true))
     }
 
     @After fun closeMusic() {
@@ -122,8 +135,8 @@ class MusicNowPlayingWideTest {
         play()
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            NuvioTheme { if (shown) MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
-                MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, null, { _, _ -> }, {}, {})
+            NuvioTheme(AppTheme.OCEAN) { if (shown) MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote, LocalWindowInfo provides window) {
+                MusicNowPlayingScreen(panels, {}, {}, null, { _, _ -> }, {}, {})
             } } }
         }
         settle()
@@ -149,7 +162,9 @@ class MusicNowPlayingWideTest {
         screen.picture(compose, "tv player")
         val bar = compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot()
         assertTrue("The seek bar runs under the lyrics too", bar.right > place("Info").right)
-        assertTrue("The song is under the tabs' side of the page", place("Let It Happen 1").top > place("Lyrics").bottom)
+        val name = place("Let It Happen 1")
+        assertTrue("The song is under its cover, beside the lyrics", name.right <= place("Lyrics").left && name.bottom < bar.top)
+        fiveLines()
         light("Like")
         screen.picture(compose, "tv player like")
         compose.assertNothingCutOff { settle() }
@@ -159,7 +174,114 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(3)) { copy(isPlaying = false, error = "This track can't be played right now. Check your connection and try again.") }
         screen.picture(compose, "tv long name")
-        compose.assertNothingCutOff(skip = { "all this noise" in it }) { settle() } // Lines without room are there, but not drawn
+        fiveLines()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    /** All five lines around the one being sung (the sixth) have room between the tabs and the seek bar. */
+    private fun fiveLines() {
+        val top = place("Lyrics").bottom
+        val bottom = compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot().top
+        listOf("It's always around me, all this noise 3", "It's always around me, all this noise 4", "All this running around", "It's always around me, all this noise 6", "It's always around me, all this noise 7").forEach {
+            val line = compose.onNodeWithText(it, substring = true).getUnclippedBoundsInRoot()
+            assertTrue("$it is at $line, between $top and $bottom", line.top >= top - 1.dp && line.bottom <= bottom + 1.dp)
+        }
+    }
+
+    @Test fun `on a TV, another source for the lyrics`() {
+        asTelevision()
+        open(song(1))
+        light("Try Another Source")
+        screen.picture(compose, "tv lyrics source")
+        compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(300)
+        screen.picture(compose, "tv lyrics source changing")
+        settle()
+        compose.onNodeWithText("Another source has this line as number 5").assertExists()
+        compose.onNodeWithText("all this noise 4", substring = true).assertDoesNotExist()
+    }
+
+    @Test fun `the clean view has the cover, the song, its lyrics and the seek bar`() {
+        asTelevision()
+        open(song(3))
+        light("Clean View")
+        screen.picture(compose, "tv clean view button")
+        compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        screen.picture(compose, "tv clean view")
+        compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
+        listOf("Pause", "Like", "Clean View").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        listOf("Lyrics", "Up Next").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
+        compose.onNodeWithText(long).assertExists()
+        compose.onNodeWithText("Justice", substring = true).assertExists()
+        compose.assertNothingCutOff { settle() }
+        panels.lyricsExpanded = false // Back
+        settle()
+        compose.onNodeWithContentDescription("Clean View").assertIsFocused()
+    }
+
+    @Test fun `a menu that closes leaves the highlight on its button`() {
+        asTelevision()
+        open(song(1))
+        compose.onNodeWithContentDescription("Pause").assertIsFocused()
+        light("Music Settings")
+        windowFocused = false
+        settle()
+        windowFocused = true
+        settle()
+        compose.onNodeWithContentDescription("Music Settings").assertIsFocused()
+    }
+
+    /** The artist's page is known already: nothing is asked online. */
+    private fun knowArtist(name: String) {
+        @Suppress("UNCHECKED_CAST")
+        val pages = Class.forName("com.nuvio.tv.music.MusicNowPlayingInfoKt").getDeclaredField("artistPages").apply { isAccessible = true }.get(null) as LruCache<String, ArtistPage>
+        val releases = (1..9).map { ShelfItem(if (it == 2) long else "Release $it", "Album • 20${10 + it}", art, null, "MPRE$it") }
+        pages.put(name, ArtistPage(emptyList(), null, listOf(HomeShelf("Albums", releases)), art, name, "The band formed in Perth in 2007 and has since become the project of one person who writes, records and produces everything alone. ".repeat(4), monthlyListenerCount = "21.4M monthly listeners"))
+    }
+
+    private fun info(name: String) {
+        compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        screen.picture(compose, name)
+        // All of it is there at once.
+        val bar = compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot()
+        val release = compose.onAllNodesWithText("2013", substring = true)[0].getUnclippedBoundsInRoot()
+        assertTrue("A release's year is at $release, above $bar", release.bottom <= bar.top && release.bottom - release.top > 8.dp)
+    }
+
+    @Test fun `on a TV, all of Info at once`() {
+        asTelevision()
+        knowArtist("Tame Impala")
+        open(song(1))
+        info("tv info known")
+        light("Pause")
+        go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "ABOUT THE ARTIST")
+        screen.picture(compose, "tv info artist")
+        go(Key.DirectionRight, "ALBUM")
+        screen.picture(compose, "tv info album")
+        go(Key.DirectionDown, "Release 6")
+        screen.picture(compose, "tv info release")
+        go(Key.DirectionDown, "Seek bar")
+        go(Key.DirectionDown, "Pause")
+        repeat(4) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
+        go(Key.DirectionRight, "Like")
+        repeat(4) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
+        go(Key.DirectionRight, "Music Video")
+        go(Key.DirectionUp, "Seek bar")
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun `on a tablet on its side, Info and the clean view`() {
+        screen.touch()
+        knowArtist("Tame Impala")
+        open(song(1))
+        info("tablet info")
+        compose.assertTapsFit()
+        panels.lyricsExpanded = true
+        settle()
+        screen.picture(compose, "tablet clean view")
     }
 
     @Test fun `on a TV, Up Next`() {
@@ -167,6 +289,9 @@ class MusicNowPlayingWideTest {
         open(song(3))
         compose.onNodeWithText("Up Next").performSemanticsAction(SemanticsActions.OnClick)
         settle()
+        light("Pause")
+        go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "Let It Happen 4")
         screen.picture(compose, "tv up next")
         compose.assertNothingCutOff { settle() }
         compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
@@ -181,15 +306,18 @@ class MusicNowPlayingWideTest {
         screen.picture(compose, "tv radio")
         compose.assertNothingCutOff { settle() }
         light("Pause")
-        go(Key.DirectionUp, "Like")
+        go(Key.DirectionUp, "Info")
         go(Key.DirectionDown, "Pause")
+        repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
+        go(Key.DirectionRight, "Like")
     }
 
     @Test @Config(qualifiers = "w768dp-h432dp-land-television-xhdpi") fun `on a TV with everything drawn large`() {
         asTelevision()
         open(song(3))
         screen.picture(compose, "tv large")
-        compose.assertNothingCutOff(skip = { "all this noise" in it }) { settle() } // Lines without room are there, but not drawn
+        fiveLines()
+        compose.assertNothingCutOff { settle() }
     }
 
     @Test fun `the heart is filled for a song liked on the YouTube account, and takes it out again`() {
@@ -219,17 +347,17 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(1))
         light("Pause")
+        listOf("Previous", "Next", "Shuffle", "Repeat", "Like", "Playlist", "Pin", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
         go(Key.DirectionUp, "Seek bar")
-        go(Key.DirectionUp, "Like")
-        listOf("Playlist", "Pin", "Radio", "Music Video").forEach { go(Key.DirectionRight, it) }
-        go(Key.DirectionDown, "Seek bar")
         go(Key.DirectionDown, "Pause")
-        listOf("Previous", "Next", "Shuffle", "Repeat").forEach { go(Key.DirectionRight, it) }
-        light("Like")
-        go(Key.DirectionUp, "Info")
-        go(Key.DirectionLeft, "Up Next")
-        go(Key.DirectionLeft, "Lyrics")
-        go(Key.DirectionDown, "Like")
+        go(Key.DirectionLeft, "Pause")
+        go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "Lyrics")
+        go(Key.DirectionDown, "Seek bar")
+        go(Key.DirectionUp, "Lyrics")
+        listOf("Up Next", "Info", "Try Another Source").forEach { go(Key.DirectionRight, it) }
+        go(Key.DirectionDown, "Seek bar")
+        go(Key.DirectionUp, "Lyrics")
         go(Key.DirectionLeft, "Tame Impala")
         go(Key.DirectionDown, "Seek bar")
     }

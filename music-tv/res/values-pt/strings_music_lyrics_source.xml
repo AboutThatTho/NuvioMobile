@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">Letra: %1$s</string>
     <string name="music_lyrics_try_another">Tentar outra fonte</string>
     <string name="music_lyrics_captions">Legendas do YouTube</string>
+    <string name="music_clean_view">Vista limpa</string>
 </resources>

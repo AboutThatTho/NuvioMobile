@@ -259,6 +259,15 @@ internal fun MusicSubTab(label: String, selected: Boolean, onClick: () -> Unit, 
 internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner), rest: Color = Color.Transparent): Modifier =
     nuvioRowLook(focused, shape, rest)
 
+/** [musicHighlight] on Now Playing, over the song's colours: frosted white like its tabs, with what is on it in [musicInk]. */
+@Composable
+internal fun Modifier.musicFrosted(focused: Boolean, shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner), rest: Color = Color.Transparent): Modifier =
+    nuvioRowLook(focused, shape, rest, frosted = true)
+
+/** Text on a [musicFrosted] row or card. */
+@Composable
+internal fun musicInk(focused: Boolean): Color = if (focused) NuvioButtonColors.focusedContent else MusicLook.OnImage
+
 /** A panel that is part of a page. */
 @Composable
 internal fun Modifier.musicPanel(corner: Dp = NuvioTheme.radii.xl): Modifier =

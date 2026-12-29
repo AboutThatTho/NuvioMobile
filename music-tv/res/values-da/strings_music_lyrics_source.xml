@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">Sangtekst: %1$s</string>
     <string name="music_lyrics_try_another">Prøv en anden kilde</string>
     <string name="music_lyrics_captions">YouTube-undertekster</string>
+    <string name="music_clean_view">Ren visning</string>
 </resources>

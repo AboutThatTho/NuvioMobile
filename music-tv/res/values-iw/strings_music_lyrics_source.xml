@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">מילים: %1$s</string>
     <string name="music_lyrics_try_another">ניסיון ממקור אחר</string>
     <string name="music_lyrics_captions">כתוביות YouTube</string>
+    <string name="music_clean_view">תצוגה נקייה</string>
 </resources>

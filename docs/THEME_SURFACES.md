@@ -92,7 +92,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 317 in 189 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 319 in 190 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -212,6 +212,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LibraryCloud.kt`
   - `LibraryListDialogs.kt`
   - `LibrarySelectors.kt`
+  - `LibraryTopLine.kt` ×2
 - `ui/screens/party/`
   - `PartyDetails.kt` ×2
 - `ui/screens/player/`
@@ -320,7 +321,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 226 in 59 files.
+`NuvioMenuRow`. 233 in 60 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -371,6 +372,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomePosterOptionsDialog.kt` ×6
   - `HomeQuickSettings.kt` ×6
   - `HomeTvInputs.kt`
+- `ui/screens/library/`
+  - `LibraryTopLine.kt` ×7
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
@@ -408,7 +411,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 34 in 19 files.
+`NuvioTab`, `NuvioTabSurface`. 33 in 20 files.
 
 - `livetv/ondemand/`
   - `OnDemandTopBar.kt`
@@ -426,8 +429,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverStatsPage.kt` ×2
   - `DiscoverTasteScreen.kt` ×2
 - `ui/screens/library/`
-  - `LibraryScreen.kt` ×3
+  - `LibraryScreen.kt`
   - `LibrarySelectors.kt` ×2
+  - `LibraryTopLine.kt`
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`
@@ -702,7 +706,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 183 in 84 files.
+Other values of the theme (`NuvioTheme.skin`). 184 in 84 files.
 
 - `./`
   - `MainActivity.kt`
@@ -804,7 +808,7 @@ Other values of the theme (`NuvioTheme.skin`). 183 in 84 files.
   - `NuTubeChannelPage.kt`
   - `YouTubeChatSettings.kt`
 - `music/`
-  - `MusicControls.kt` ×2
+  - `MusicControls.kt` ×3
   - `MusicSpotifyCard.kt`
 
 ## Not themed, on purpose

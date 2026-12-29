@@ -79,7 +79,6 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.fittedTo
 import com.nuvio.tv.domain.model.LibraryEntry
-import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.rememberCardDeal
 import com.nuvio.tv.ui.screens.collection.CollectionItemPreview
 import com.nuvio.tv.ui.screens.collection.withMissingFrom
@@ -162,7 +161,7 @@ fun LibraryScreen(
     )
     val shownItems = deal.cards
     val gathering = deal.gathering
-    // A TV has the tabs and filters fixed at the top and the highlighted title's details beside the posters.
+    // A TV has one line fixed at the top (LibraryTopLine) and the highlighted title's details beside the posters.
     val withPreview = !com.nuvio.tv.mobile.MobileMode.scaffoldShown && !rememberIsMobileView()
     val visibleItemKeys = remember(shownItems) {
         shownItems.map { "${it.type}:${it.id}" }
@@ -312,69 +311,36 @@ fun LibraryScreen(
                 if (viewMode == LibraryViewMode.Cloud) {
                     CloudRefreshButton(uiState.cloudLibrary.isRefreshing, viewModel::refreshCloudLibrary)
                 }
-                if (withPreview && viewMode == LibraryViewMode.Saved && uiState.listManagement != null && uiState.isSourceAvailable) {
-                    val free = !uiState.pendingOperation && !uiState.isSyncing
-                    NuvioTab(text = stringResource(R.string.library_manage_lists), selected = false, onClick = viewModel::onOpenManageLists, enabled = free)
-                    NuvioTab(text = stringResource(if (uiState.isSyncing) R.string.library_syncing_btn else R.string.library_sync_btn), selected = false, onClick = viewModel::onRefresh, enabled = free)
-                }
                 NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
                 }
             }
         )
     }
-    val filters: @Composable () -> Unit = {
-        LibrarySelectorsRow(
-            listTabs = uiState.listTabs,
-            typeTabs = uiState.availableTypeTabs,
-            sortOptions = uiState.availableSortOptions,
-            genres = uiState.availableGenres,
-            years = uiState.availableYears,
-            selectedListKey = uiState.selectedListKey,
-            selectedTypeTab = uiState.selectedTypeTab,
-            selectedSortOption = uiState.selectedSortOption,
-            selectedGenre = uiState.selectedGenre,
-            selectedYear = uiState.selectedYear,
-            selectedWatchedFilter = uiState.selectedWatchedFilter,
-            primaryFocusRequester = selectorFocusRequester,
-            upFocusRequester = primaryFocusRequester,
-            expandedPicker = expandedPicker,
-            onExpandedChange = { picker, shouldExpand ->
-                expandedPicker = if (shouldExpand) picker else null
-            },
-            onSelectList = { key ->
-                viewModel.onSelectListTab(key)
-                expandedPicker = null
-            },
-            onSelectType = { type ->
-                viewModel.onSelectTypeTab(type)
-                expandedPicker = null
-            },
-            onSelectSort = { sort ->
-                viewModel.onSelectSortOption(sort)
-                expandedPicker = null
-            },
-            onSelectGenre = { key ->
-                viewModel.onSelectGenre(key)
-                expandedPicker = null
-            },
-            onSelectYear = { key ->
-                viewModel.onSelectYear(key)
-                expandedPicker = null
-            },
-            onSelectWatchedFilter = { filter ->
-                viewModel.onSelectWatchedFilter(filter)
-                expandedPicker = null
-            },
-            oneLine = withPreview
-        )
-    }
+    val filters = libraryFilters(
+        state = uiState,
+        onSelectList = { expandedPicker = null; viewModel.onSelectListTab(it) },
+        onSelectType = { expandedPicker = null; viewModel.onSelectTypeTab(it) },
+        onSelectSort = { expandedPicker = null; viewModel.onSelectSortOption(it) },
+        onSelectGenre = { expandedPicker = null; viewModel.onSelectGenre(it) },
+        onSelectYear = { expandedPicker = null; viewModel.onSelectYear(it) },
+        onSelectWatchedFilter = { expandedPicker = null; viewModel.onSelectWatchedFilter(it) }
+    )
 
     Column(Modifier.menuReturn().pageBackground()) {
-    if (withPreview) {
-        Box(Modifier.padding(start = libraryInset, end = libraryInset, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.sm)) { tabs() }
-        // The room for a highlighted tab comes off the page's margin, so the first one lines up.
-        if (viewMode == LibraryViewMode.Saved) Box(Modifier.padding(horizontal = libraryInset - NUVIO_TAB_LIFT_ROOM)) { filters() }
-    }
+    if (withPreview) LibraryTopLine(
+        state = uiState,
+        modes = viewModes,
+        mode = viewMode,
+        filters = filters,
+        titleFocusRequester = primaryFocusRequester,
+        onSelectMode = { selectedViewMode = it; expandedPicker = null },
+        onClearFilters = viewModel::onClearFilters,
+        onManageLists = viewModel::onOpenManageLists,
+        onSync = viewModel::onRefresh,
+        onRefreshCloud = viewModel::refreshCloudLibrary,
+        onDownloads = onOpenDownloads,
+        modifier = Modifier.padding(start = libraryInset - LibraryTitleRoom, end = libraryInset, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.sm)
+    )
     Row(Modifier.weight(1f)) {
     BoxWithConstraints(Modifier.weight(3f)) {
     val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
@@ -415,7 +381,9 @@ fun LibraryScreen(
 
         if (viewMode == LibraryViewMode.Saved) {
             if (!withPreview) item(span = { GridItemSpan(maxLineSpan) }) {
-                filters()
+                LibrarySelectorsRow(filters, selectorFocusRequester, primaryFocusRequester, expandedPicker, onExpandedChange = { picker, shouldExpand ->
+                    expandedPicker = if (shouldExpand) picker else null
+                })
             }
 
             if (!withPreview && uiState.listManagement != null && uiState.isSourceAvailable) {

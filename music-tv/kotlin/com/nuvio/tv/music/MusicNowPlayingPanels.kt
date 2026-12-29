@@ -55,7 +55,8 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 @Composable
 internal fun QueuePanel(
     state: MusicPlayerStore.State,
-    playFocus: FocusRequester
+    /** Where Down goes from the last song. */
+    below: FocusRequester
 ) {
     if (state.upNext.isEmpty()) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
@@ -86,7 +87,7 @@ internal fun QueuePanel(
                 song = item,
                 index = index,
                 onDown = if (index == state.upNext.lastIndex) {
-                    { playFocus.tryRequestFocus() }
+                    { below.tryRequestFocus() }
                 } else {
                     null
                 },
@@ -109,6 +110,7 @@ private fun UpNextRow(
     var menu by remember { mutableStateOf(false) }
     val holdScope = androidx.compose.runtime.rememberCoroutineScope()
     val hold = remember { MusicHold() }
+    val ink = musicInk(focused)
     if (menu) MusicSongMenu(song, onPlay = onClick, onClose = { menu = false })
     Row(
         modifier
@@ -117,7 +119,7 @@ private fun UpNextRow(
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e -> hold.onKey(e, holdScope) { menu = true } }
             .mobileHold { menu = true }
-            .musicHighlight(focused)
+            .musicFrosted(focused)
             .onPreviewKeyEvent { event ->
                 if (event.type == KeyEventType.KeyDown &&
                     event.key == Key.DirectionDown &&
@@ -133,7 +135,7 @@ private fun UpNextRow(
     ) {
         Text(
             text = (index + 1).toString(),
-            color = MusicPalette.textMuted,
+            color = ink.copy(alpha = 0.6f),
             fontSize = MusicType.Small,
             modifier = Modifier.width(18.dp)
         )
@@ -147,7 +149,7 @@ private fun UpNextRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = song.title,
-                color = MusicPalette.text,
+                color = ink,
                 fontSize = MusicType.Body,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
@@ -155,14 +157,14 @@ private fun UpNextRow(
             )
             Text(
                 text = song.artist,
-                color = MusicPalette.textSecondary,
+                color = ink.copy(alpha = 0.78f),
                 fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
         song.durationText?.let {
-            Text(text = it, color = MusicPalette.textMuted, fontSize = MusicType.Small)
+            Text(text = it, color = ink.copy(alpha = 0.6f), fontSize = MusicType.Small)
         }
     }
 }

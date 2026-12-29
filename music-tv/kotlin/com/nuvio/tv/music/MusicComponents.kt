@@ -330,13 +330,16 @@ internal fun MusicCard(
     onHold: (() -> Unit)? = null,
     /** Drawn at the card's size in place of a cover (Liked Songs). */
     picture: (@Composable (Dp) -> Unit)? = null,
+    /** Another cover size than the other pages' (Now Playing's Info, where the ring is [frosted] too). */
+    coverSize: Dp? = null,
+    frosted: Boolean = false,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu, or an album/playlist's (Open, Download all).
     val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
     val artShape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
-    val cover = rememberMusicCoverSize()
+    val cover = coverSize ?: rememberMusicCoverSize()
     Column(
         modifier
             .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
@@ -356,7 +359,7 @@ internal fun MusicCard(
                 .aspectRatio(if (item.isVideo) 16f / 9f else 1f)
                 // Only the picture lifts: a card that grew made the taller square cards in a mixed row count as
                 // "below" it, so Down jumped along the row instead of to the next row.
-                .nuvioTileLook(focused, artShape)
+                .nuvioTileLook(focused, artShape, frosted = frosted)
         ) {
             if (picture != null) Box(Modifier.clip(artShape)) { picture(cover) } else MusicArtwork(
                 url = item.thumbnailUrl,

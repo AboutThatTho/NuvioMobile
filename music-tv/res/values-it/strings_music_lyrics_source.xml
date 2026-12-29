@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">Testo: %1$s</string>
     <string name="music_lyrics_try_another">Prova un\'altra fonte</string>
     <string name="music_lyrics_captions">Sottotitoli di YouTube</string>
+    <string name="music_clean_view">Vista essenziale</string>
 </resources>

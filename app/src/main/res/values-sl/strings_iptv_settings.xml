@@ -750,6 +750,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po menjavi kanala ali pritisku OK</string>
     <string name="iptv_side_menu_menu_features">"Stranska vrstica"</string>
     <string name="phone_same_menu">"Sinhroniziraj stransko vrstico s TV"</string>
+    <string name="phone_menu_bar">"Menijska vrstica"</string>
+    <string name="phone_sync_menu_bar">"Sinhroniziraj menijsko vrstico s TV"</string>
+    <string name="phone_app_bar">"Kontekstna menijska vrstica"</string>
+    <string name="phone_app_bar_sub">"V nuTube in Glasbi vrstica kaže strani te aplikacije. Vse strani Nuvia so pod Več."</string>
     <string name="phone_same_menu_on">"Ta naprava in televizor imata iste strani, vrstni red in začetno stran."</string>
     <string name="phone_last_profile_sub">Preskoči izbiro profila in odpre zadnji profil, uporabljen v tej napravi. Televizor ohrani svojo izbiro.</string>
     <string name="phone_same_menu_off">"Ta naprava ima svoje strani, vrstni red in začetno stran."</string>

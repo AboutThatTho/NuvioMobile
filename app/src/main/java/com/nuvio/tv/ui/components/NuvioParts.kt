@@ -35,6 +35,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.settings.settingsRowsAreSoft
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.util.spokenHeading
@@ -144,19 +145,22 @@ fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
  * How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused]. One row in a list has
  * the highlight at a time; a chosen row says so with [rest]. [edge] is a line round it at rest, for rows drawn as cards.
  * The height and the padding are the caller's. The redesigned pages' rows are `MuiFocusBox(row = true)`.
+ * [frosted]: over a picture, where the highlight is a focused button's white with a faint accent edge; what is on it is
+ * drawn in `NuvioButtonColors.focusedContent` then.
  */
 @Composable
 fun Modifier.nuvioRowLook(
     focused: Boolean,
     shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner),
     rest: Color = Color.Transparent,
-    edge: BorderStroke? = null
+    edge: BorderStroke? = null,
+    frosted: Boolean = false
 ): Modifier {
     // A row filled at rest is a card, with the theme's light edge (skinCard).
     val rim = NuvioTheme.skin.controlRim?.takeIf { rest != Color.Transparent }?.let { BorderStroke(NuvioTheme.spacing.hairline, it) }
     return clip(shape)
-        .background(if (focused) NuvioTheme.colors.FocusBackground else rest)
-        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else edge ?: rim ?: BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+        .background(if (!focused) rest else if (frosted) NuvioButtonColors.focusedContainer.copy(alpha = 0.88f) else NuvioTheme.colors.FocusBackground)
+        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs, if (frosted) 0.5f else 1f) else edge ?: rim ?: BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
 }
 
 /** The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there. */

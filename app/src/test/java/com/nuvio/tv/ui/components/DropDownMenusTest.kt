@@ -60,7 +60,8 @@ import com.nuvio.tv.ui.screens.library.FilterOption
 import com.nuvio.tv.ui.screens.library.LibrarySelectorsRow
 import com.nuvio.tv.ui.screens.library.LibrarySortOption
 import com.nuvio.tv.ui.screens.library.LibraryTypeTab
-import com.nuvio.tv.ui.screens.library.LibraryWatchedFilter
+import com.nuvio.tv.ui.screens.library.LibraryUiState
+import com.nuvio.tv.ui.screens.library.libraryFilters
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
@@ -243,14 +244,15 @@ class DropDownMenusTest {
         show {
             var open by remember { mutableStateOf<String?>(null) }
             Box(Modifier.padding(horizontal = 48.dp, vertical = 90.dp)) {
+                val state = LibraryUiState(
+                    availableTypeTabs = listOf(LibraryTypeTab.All), availableSortOptions = LibrarySortOption.entries,
+                    availableGenres = List(24) { FilterOption("Genre $it", "Genre $it", it) }, availableYears = List(50) { FilterOption("y$it", "${2026 - it}", it) },
+                    selectedTypeTab = LibraryTypeTab.All, selectedSortOption = LibrarySortOption.ADDED_DESC, selectedGenre = "Genre 12",
+                )
                 LibrarySelectorsRow(
-                    listTabs = emptyList(), typeTabs = listOf(LibraryTypeTab.All), sortOptions = LibrarySortOption.entries,
-                    genres = List(24) { FilterOption("Genre $it", "Genre $it", it) }, years = List(50) { FilterOption("y$it", "${2026 - it}", it) },
-                    selectedListKey = null, selectedTypeTab = LibraryTypeTab.All, selectedSortOption = LibrarySortOption.ADDED_DESC,
-                    selectedGenre = "Genre 12", selectedYear = null, selectedWatchedFilter = LibraryWatchedFilter.entries.first(),
+                    libraryFilters(state, {}, {}, {}, {}, {}, {}),
                     primaryFocusRequester = remember { FocusRequester() }, upFocusRequester = remember { FocusRequester() },
                     expandedPicker = open, onExpandedChange = { key, on -> open = key.takeIf { on } },
-                    onSelectList = {}, onSelectType = {}, onSelectSort = {}, onSelectGenre = {}, onSelectYear = {}, onSelectWatchedFilter = {},
                 )
             }
         }

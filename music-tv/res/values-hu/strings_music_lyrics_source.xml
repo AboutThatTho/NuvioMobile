@@ -3,4 +3,5 @@
     <string name="music_lyrics_source">Dalszöveg: %1$s</string>
     <string name="music_lyrics_try_another">Másik forrás kipróbálása</string>
     <string name="music_lyrics_captions">YouTube-feliratok</string>
+    <string name="music_clean_view">Letisztult nézet</string>
 </resources>

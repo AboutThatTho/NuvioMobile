@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -36,6 +37,7 @@ import androidx.tv.material3.Glow
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -78,7 +80,8 @@ internal fun nuvioCardGlow(): Glow = nuvioTileGlow()?.let { Glow(it.copy(alpha =
 /**
  * How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the
  * highlight while [focused]. It goes on the part that is highlighted: the whole card, or only its picture when the title
- * stands under it. The page's own setting for less movement turns [lift] off.
+ * stands under it. The page's own setting for less movement turns [lift] off. [frosted]: over a picture, where the ring
+ * is white with a faint accent edge.
  */
 @Composable
 fun Modifier.nuvioTileLook(
@@ -86,11 +89,13 @@ fun Modifier.nuvioTileLook(
     shape: Shape,
     fill: Color? = null,
     edge: BorderStroke? = null,
-    lift: Boolean = true
+    lift: Boolean = true,
+    frosted: Boolean = false
 ): Modifier {
     val lit = focused && !rememberIsPhoneDevice()
     val grown = animateFloatAsState(if (lit && lift) 1f else 0f, NuvioMotion.focusTween(), label = "tileLift") // theme-check: ok: an animation name, not shown
-    val ring = NuvioTheme.focusRing.brush()
+    val accent = NuvioTheme.focusRing.brush()
+    val ring = if (frosted) SolidColor(NuvioButtonColors.focusedContainer) else accent
     val glow = if (lit) nuvioTileGlow() else null
     val parts = NuvioTheme.skin.parts
     val nuvio = LocalNuvioDensity.current // The ring is as wide on a page laid out at another scale
@@ -105,7 +110,12 @@ fun Modifier.nuvioTileLook(
         .drawWithContent {
             if (glow != null) drawFocusGlow(glow) { by -> outsideOutline(shape, size, layoutDirection, this, by) }
             drawContent()
-            if (lit) drawOutline(shape.createOutline(size, layoutDirection, this), ring, style = Stroke((nuvio ?: this).run { parts.tileRing.toPx() }))
+            if (lit) {
+                val outline = shape.createOutline(size, layoutDirection, this)
+                val width = (nuvio ?: this).run { parts.tileRing.toPx() }
+                if (frosted) drawOutline(outline, accent, alpha = 0.5f, style = Stroke(width * 2))
+                drawOutline(outline, ring, style = Stroke(width))
+            }
         }
         .then(if (fill == null) Modifier.clip(shape) else Modifier.skinCard(shape, fill))
         .then(if (edge != null && !lit) Modifier.border(edge, shape) else Modifier)

@@ -310,6 +310,15 @@ class LibraryViewModel @Inject constructor(
         }
     }
 
+    /** Type, genre, year and watched back to all of them, in one go. */
+    fun onClearFilters() {
+        val allTypes = _uiState.value.availableTypeTabs.firstOrNull { it.key == LibraryTypeTab.ALL_KEY } ?: LibraryTypeTab.All
+        _uiState.update {
+            it.copy(selectedTypeTab = allTypes, selectedGenre = null, selectedYear = null, selectedWatchedFilter = LibraryWatchedFilter.ALL).withVisibleItems()
+        }
+        viewModelScope.launch { libraryPreferences.setLastSelectedType(allTypes.key) }
+    }
+
     fun onSelectSortOption(option: LibrarySortOption) {
         val profileId = profileManager.activeProfileId.value
         selectedSortOverride = profileId to option

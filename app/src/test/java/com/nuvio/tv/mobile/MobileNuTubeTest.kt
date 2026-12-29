@@ -111,6 +111,7 @@ class MobileNuTubeTest {
 
     @After
     fun tearDown() {
+        MobileAppBar.set(context, true)
         NuTubeQueue.items.value.forEach { NuTubeQueue.remove(it.videoId) }
         unmockkAll()
     }
@@ -200,13 +201,26 @@ class MobileNuTubeTest {
     }
 
     @Test
-    fun `the search box opens over the tabs`() {
+    fun `Search in the bar opens the box over the page's name`() {
         show(home())
-        compose.onNodeWithText("Subscriptions").assertIsDisplayed()
+        compose.onNodeWithText("nuTube").assertIsDisplayed()
+        compose.onNodeWithText("Subscriptions").assertDoesNotExist() // In the bar
         viewModel._suggestions.value = listOf("zelda", "a longer search from the other day")
-        compose.onNodeWithContentDescription("Search").performClick()
+        compose.runOnIdle { MobileAppBar.app!!.open(1) }
         settle()
         touch.picture(compose, "searching")
+        compose.onNodeWithText("nuTube").assertDoesNotExist()
+        compose.onNodeWithText("zelda").assertIsDisplayed()
+    }
+
+    @Test
+    fun `with Contextual Menu Bar off the tabs and Search are at the top`() {
+        MobileAppBar.set(context, false)
+        show(home())
+        compose.onNodeWithText("Subscriptions").assertIsDisplayed()
+        assertEquals(null, MobileAppBar.app)
+        compose.onNodeWithContentDescription("Search").performClick()
+        settle()
         compose.onNodeWithText("Subscriptions").assertDoesNotExist()
     }
 

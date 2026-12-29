@@ -750,6 +750,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">切換頻道或按 OK 之後</string>
     <string name="iptv_side_menu_menu_features">"側邊欄"</string>
     <string name="phone_same_menu">"與電視同步側邊欄"</string>
+    <string name="phone_menu_bar">"選單列"</string>
+    <string name="phone_sync_menu_bar">"與電視同步選單列"</string>
+    <string name="phone_app_bar">"情境選單列"</string>
+    <string name="phone_app_bar_sub">"在 nuTube 和音樂中，選單列會顯示該應用程式自己的頁面。Nuvio 的所有頁面都在「更多」中。"</string>
     <string name="phone_same_menu_on">"此裝置與電視使用相同的頁面、順序和啟動頁面。"</string>
     <string name="phone_last_profile_sub">略過選擇個人檔案，直接開啟此裝置上次使用的個人檔案。電視會保留自己的選擇。</string>
     <string name="phone_same_menu_off">"此裝置有自己的頁面、順序和啟動頁面。"</string>

@@ -338,7 +338,8 @@ internal fun settingsSearchCatalogue(
     val phone = com.nuvio.tv.mobile.MobileMode.phoneDevice
     group(SettingsCategory.SIDE_MENU, label = string(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
         row(string(R.string.iptv_settings_open_the_app_on), string(R.string.phone_menu_start_hint) + " When the App Starts, opening page")
-        if (phone) row(string(R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher")
+        if (phone) row(string(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.phone_sync_menu_bar else R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher, Sidebar")
+        if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
     }
     group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_settings_look)) {
         val before = " How the Menu Looks, Sidebar & Navigation"
