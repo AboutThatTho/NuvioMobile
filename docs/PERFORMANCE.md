@@ -15,6 +15,15 @@ Settings › Advanced › Performance Mode: Automatic (default), On or Off. It b
 
 For every device: 2 GB boxes count as small whatever heap Android gives the app (2 picture decodes at once, a smaller guide in memory, a smaller trailer buffer, nuTube previews off unless chosen), only one picture is decoded at a time while an arrow is held or tapped quickly, and Modern Home's shade is painted once. Playback buffers still follow `MemoryBudget`.
 
+## Work in the background
+
+The launcher runs for days, so every timer and every remembered answer counts.
+
+- A loop waits on `BackgroundWork.awaitIdle()` each round: not during a movie, nor behind another app. `LauncherInFront.await()` alone still runs during Nuvio's own movies. Work that only matters to someone looking waits on `LauncherInFront.onScreen` too, which keeps it out of standby.
+- Follow a flow instead of asking every few seconds, and stop when there is nothing to do.
+- A map kept for the life of the app is a `boundedCache`.
+- Settings are read on `settingsThreads` and pictures on their own threads, so work stuck on `Dispatchers.IO` can't hold them up.
+
 ## What ships with the app
 
 | Piece | What it does |

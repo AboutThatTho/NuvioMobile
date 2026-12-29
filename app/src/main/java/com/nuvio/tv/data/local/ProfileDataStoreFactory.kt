@@ -173,7 +173,7 @@ class ProfileDataStoreFactory @Inject constructor(
 
     private fun createAndCache(fileName: String): ScopedDataStore {
         val job = SupervisorJob()
-        val scope = CoroutineScope(Dispatchers.IO + job)
+        val scope = CoroutineScope(com.nuvio.tv.core.util.settingsThreads + job)
         val migrations = if (fileName == "layout_settings" || fileName.startsWith("layout_settings_p")) {
             listOf(discoverLocationMigration)
         } else {

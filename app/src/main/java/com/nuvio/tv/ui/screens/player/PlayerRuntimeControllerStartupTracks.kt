@@ -122,6 +122,7 @@ internal fun PlayerRuntimeController.buildStartupSubtitleConfigurations(startupS
 }
 
 internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
+    writePlaybackReportLine()
     cancelFirstFrameWatchdog()
     cancelStallWatchdog()
     scheduleSourceStartupTimeout()

@@ -1448,7 +1448,6 @@ fun PlayerScreen(
         // Dead-link card: the link that is playing stopped like a placeholder.
         DeadLinkOverlay(
             visible = uiState.deadLinkCardVisible && uiState.error == null,
-            keepsStopping = uiState.deadLinkCardStops,
             onPlayNextBest = { viewModel.onEvent(PlayerEvent.OnDeadLinkPlayNextBest) },
             onKeepWatching = { viewModel.onEvent(PlayerEvent.OnDeadLinkKeepWatching) },
             modifier = Modifier.align(Alignment.BottomEnd)
@@ -2173,16 +2172,16 @@ fun PlayerScreen(
             isCenterMixAvailable = uiState.isCenterMixAvailable,
             nightMode = uiState.nightMode,
             isNightModeAvailable = uiState.isNightModeAvailable,
+            audioTranscodingMode = uiState.audioTranscodingMode,
+            isAudioTranscodingAvailable = uiState.isAudioTranscodingAvailable,
+            isEac3TranscodingAvailable = uiState.isEac3TranscodingAvailable,
             onTrackSelected = { viewModel.onEvent(PlayerEvent.OnSelectAudioTrack(it)) },
             onAudioDelayChange = { viewModel.onEvent(PlayerEvent.OnSetAudioDelayMs(it)) },
             onAmplificationChange = { viewModel.onEvent(PlayerEvent.OnSetAudioAmplificationDb(it)) },
-            onPersistAmplificationChange = {
-                viewModel.onEvent(PlayerEvent.OnSetPersistAudioAmplification(it))
-            },
-            onCenterMixLevelChange = {
-                viewModel.onEvent(PlayerEvent.OnSetCenterMixLevelDb(it))
-            },
+            onPersistAmplificationChange = { viewModel.onEvent(PlayerEvent.OnSetPersistAudioAmplification(it)) },
+            onCenterMixLevelChange = { viewModel.onEvent(PlayerEvent.OnSetCenterMixLevelDb(it)) },
             onNightModeChange = { viewModel.onEvent(PlayerEvent.OnSetNightMode(it)) },
+            onAudioTranscodingModeChange = { viewModel.onEvent(PlayerEvent.OnSetAudioTranscodingMode(it)) },
             onDismiss = { viewModel.onEvent(PlayerEvent.OnDismissTransientOverlay) },
             modifier = Modifier
                 .fillMaxSize()

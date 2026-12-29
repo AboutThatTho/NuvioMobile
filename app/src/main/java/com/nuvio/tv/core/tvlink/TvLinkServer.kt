@@ -3,6 +3,7 @@ package com.nuvio.tv.core.tvlink
 import java.io.Closeable
 import java.io.DataInputStream
 import java.io.DataOutputStream
+import java.io.IOException
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.util.concurrent.ConcurrentHashMap
@@ -80,6 +81,8 @@ internal class TvLinkServer(private val identity: TvLinkIdentity, private val ow
                     TvLinkWire.send(out, TvSays.State(told))
                     withTimeoutOrNull(BEAT_MS) { owner.state.first { it != told } }
                 }
+            } catch (_: IOException) {
+                // The phone left while it was being told something. Uncaught, that closed Nuvio in the middle of a film.
             } finally { runCatching { phone.close() } }
         }
         try {

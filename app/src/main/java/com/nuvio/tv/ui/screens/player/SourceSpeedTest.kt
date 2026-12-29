@@ -10,6 +10,7 @@ import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import com.nuvio.tv.core.player.EarlyAutoPlay
 import com.nuvio.tv.core.player.PlainWebLink
+import com.nuvio.tv.core.player.SourceHealth
 import com.nuvio.tv.domain.model.Stream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -39,23 +40,27 @@ internal object SourceSpeedTest {
     } ?: Result(answers = false, bitsPerSecond = null)
 
     /**
-     * Whether [stream] certainly won't play: its server doesn't answer, refuses, or sends a web page ("file removed").
+     * Whether [stream] plays: gone when its server says so, can't be reached, or sends a web page ("file removed"); not now when it
+     * is slow or refuses, as a busy one does.
      * Only plain web links and ones marked as ready are asked; opening any other could start a debrid download.
      */
-    suspend fun isDead(context: Context, stream: Stream): Boolean {
-        if (!PlainWebLink.isOne(stream) && !(EarlyAutoPlay.isReady(stream) && stream.clientResolve == null)) return false
-        val url = stream.getStreamUrl()?.takeIf { it.startsWith("http", ignoreCase = true) } ?: return false
-        if (Uri.parse(url).host.orEmpty().let { it == "localhost" || it.startsWith("127.") }) return false
+    suspend fun ask(context: Context, stream: Stream): SourceHealth.Answer {
+        if (!PlainWebLink.isOne(stream) && !(EarlyAutoPlay.isReady(stream) && stream.clientResolve == null)) return SourceHealth.Answer.PLAYS
+        val url = stream.getStreamUrl()?.takeIf { it.startsWith("http", ignoreCase = true) } ?: return SourceHealth.Answer.PLAYS
+        if (Uri.parse(url).host.orEmpty().let { it == "localhost" || it.startsWith("127.") }) return SourceHealth.Answer.PLAYS
         val headers = PlayerMediaSourceFactory.sanitizeHeaders(stream.behaviorHints?.proxyHeaders?.request)
         return withTimeoutOrNull(ANSWER_MS) {
             try {
-                runInterruptible(Dispatchers.IO) { !answers(PlayerPlaybackNetworking.createDataSourceFactory(context, headers).createDataSource(), url) }
+                runInterruptible(Dispatchers.IO) {
+                    if (answers(PlayerPlaybackNetworking.createDataSourceFactory(context, headers).createDataSource(), url)) SourceHealth.Answer.PLAYS
+                    else SourceHealth.Answer.GONE
+                }
             } catch (stopped: CancellationException) {
                 throw stopped
-            } catch (_: Exception) {
-                true
+            } catch (failed: Exception) {
+                SourceHealth.answerOf(failed)
             }
-        } ?: true
+        } ?: SourceHealth.Answer.NOT_NOW
     }
 
     internal fun answers(source: DataSource, url: String): Boolean {

@@ -12,6 +12,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BackgroundWorkPlaybackTest {
+    @org.junit.Before fun remoteStill() = BackgroundWork.noteRemoteInput(-60_000L)
+
     @After fun leavePlayer() {
         BackgroundWork.updatePlaybackRoute("")
     }
@@ -54,6 +56,33 @@ class BackgroundWorkPlaybackTest {
         BackgroundWork.updatePlaybackRoute("")
         assertFalse(BackgroundWork.onDemandPlaying.value)
         assertFalse(BackgroundWork.nuvioPlaying.value)
+    }
+
+    @Test fun `work held back by a film goes on one job at a time once it closes`(): Unit = runBlocking {
+        BackgroundWork.updatePlaybackRoute("player/movie")
+        val started = java.util.concurrent.CopyOnWriteArrayList<Long>()
+        val jobs = List(3) {
+            async(start = CoroutineStart.UNDISPATCHED) { BackgroundWork.awaitIdle(); started += System.nanoTime() / 1_000_000L }
+        }
+        assertTrue(started.isEmpty())
+        val closedAt = System.nanoTime() / 1_000_000L
+        BackgroundWork.updatePlaybackRoute("home")
+        withTimeout(10_000) { jobs.forEach { it.await() } }
+        assertTrue("the page comes first", started.first() - closedAt >= 700)
+        started.zipWithNext { one, next -> assertTrue("one at a time", next - one >= 700) }
+    }
+
+    @Test fun `a film opened again keeps the work waiting, and an update you start does not wait`(): Unit = runBlocking {
+        BackgroundWork.updatePlaybackRoute("player/movie")
+        val waiting = async(start = CoroutineStart.UNDISPATCHED) { BackgroundWork.awaitIdle() }
+        BackgroundWork.updatePlaybackRoute("home")
+        kotlinx.coroutines.delay(100)
+        BackgroundWork.updatePlaybackRoute("player/next")
+        kotlinx.coroutines.delay(1_200)
+        assertFalse(waiting.isCompleted)
+        withTimeout(400) { BackgroundWork.awaitTurnAfterPlayer(kotlinx.coroutines.flow.MutableStateFlow(true)) }
+        BackgroundWork.updatePlaybackRoute("home")
+        withTimeout(5_000) { waiting.await() }
     }
 
     @Test fun `an interrupted browsing read unwinds before waiting and retries the complete result`() = runBlocking {

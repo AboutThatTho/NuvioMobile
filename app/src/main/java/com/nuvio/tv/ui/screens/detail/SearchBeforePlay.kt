@@ -182,7 +182,7 @@ class SearchBeforePlayViewModel @Inject constructor(
             val others = withContext(Dispatchers.Default) {
                 LinkSweep.pickOrder(found.flatMap { it.streams }, settings.copy(streamAutoPlayMode = mode), found.map { it.addonName }.toSet())
             }
-            LinkSweep.firstAlive(others) { SourceSpeedTest.isDead(context, it) }
+            LinkSweep.firstAlive(others) { SourceSpeedTest.ask(context, it) }
             // The dead ones rest now, so the selection comes to the working one by itself.
             settle(found, settings, mode, season, episode, early, skips - 1, startMs)
         }

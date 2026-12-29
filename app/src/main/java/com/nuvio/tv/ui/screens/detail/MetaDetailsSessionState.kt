@@ -1,7 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.domain.model.NextToWatch
-import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,7 +14,7 @@ class MetaDetailsSessionState @Inject constructor() {
         val contentType: String
     )
 
-    private val nextToWatchCache = ConcurrentHashMap<CacheKey, NextToWatch>()
+    private val nextToWatchCache = boundedCache<CacheKey, NextToWatch>(300)
 
     fun getNextToWatch(
         profileId: Int,

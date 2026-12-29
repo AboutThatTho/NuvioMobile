@@ -92,7 +92,7 @@ object EarlyAutoPlay {
     private fun isBestPicture(stream: Stream, rules: DebridStreamPreferences?): Boolean {
         val facts = DirectDebridStreamFilter.factsFor(stream, rules ?: QualityRules.DEFAULT)
         return facts.resolution.value >= sharpestAllowed(rules, DeviceMatchScore.maxComfortableLines()) && facts.quality in GOOD &&
-            !QualityRules.isLowQualityGroup(facts.releaseGroup)
+            !QualityRules.isLowQualityGroup(facts.releaseGroup) && SoundSupport.fit(facts) != SoundSupport.Fit.SILENT
     }
 
     /** The device's own limit, or less where the Quality rules leave the sharper pictures out (no 4K, say). */

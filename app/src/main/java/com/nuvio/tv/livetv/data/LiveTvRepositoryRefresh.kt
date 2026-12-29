@@ -47,10 +47,13 @@ internal suspend fun LiveTvRepository.waitForUpdateWindow(automatic: Boolean) {
         BackgroundWork.awaitLiveTune(manualQueued)
         BackgroundWork.awaitRemoteIdle(manualQueued)
     }
-    if (!(BackgroundWork.nuvioPlaying.value || BackgroundWork.liveHold.value) || manualQueued.value) return
-    LIVE_REPORT.add("Update check waiting while a channel is playing full screen or Nuvio's player is open")
-    kotlinx.coroutines.flow.combine(BackgroundWork.nuvioPlaying, BackgroundWork.liveHold, manualQueued) { playing, hold, manual -> (!playing && !hold) || manual }
-        .first { it }
+    while ((BackgroundWork.nuvioPlaying.value || BackgroundWork.liveHold.value) && !manualQueued.value) {
+        val playerOpen = BackgroundWork.nuvioPlaying.value
+        LIVE_REPORT.add("Update check waiting while a channel is playing full screen or Nuvio's player is open")
+        kotlinx.coroutines.flow.combine(BackgroundWork.nuvioPlaying, BackgroundWork.liveHold, manualQueued) { playing, hold, manual -> (!playing && !hold) || manual }
+            .first { it }
+        if (playerOpen) BackgroundWork.awaitTurnAfterPlayer(manualQueued)
+    }
 }
 /**
  * Deletes saved guide and playlist files no source uses any more. A playlist's built-in

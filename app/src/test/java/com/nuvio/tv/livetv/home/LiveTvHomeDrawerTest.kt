@@ -126,7 +126,7 @@ class LiveTvHomeDrawerTest {
             DisposableEffect(Unit) { HomeTopBarFocus.attached = true; onDispose { HomeTopBarFocus.attached = false } }
             Row(
                 Modifier.align(Alignment.TopEnd).focusRequester(HomeTopBarFocus.requester)
-                    .onKeyEvent { it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward() }
+                    .onKeyEvent { it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward(content) }
                     .focusGroup()
             ) { Box(Modifier.size(40.dp).testTag("gear").onFocusChanged { if (it.isFocused) focused = "gear" }.focusable()) }
         }

@@ -2,9 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
 import androidx.media3.common.C
-import androidx.media3.datasource.HttpDataSource
 import com.nuvio.tv.core.player.SourceHealth
-import com.nuvio.tv.core.util.findCause
 import java.io.IOException
 
 /** One failure can be a hiccup; the player asks again at once. The same answer twice is meant. */
@@ -28,7 +26,5 @@ internal fun PlayerRuntimeController.moveOnFromDeadStart(url: String, dataType: 
 internal fun isDeadStart(error: IOException, dataType: Int, isHls: Boolean, failures: Int): Boolean {
     if (failures < FAILURES_TO_MOVE_ON) return false
     if (isHls && dataType != C.DATA_TYPE_MANIFEST) return false
-    val answer = error.findCause<HttpDataSource.InvalidResponseCodeException>()?.responseCode
-    if (answer != null) return SourceHealth.isDeadAnswer(answer)
-    return error.findCause<java.net.UnknownHostException>() != null || error.findCause<java.net.ConnectException>() != null
+    return SourceHealth.answerOf(error) == SourceHealth.Answer.GONE
 }

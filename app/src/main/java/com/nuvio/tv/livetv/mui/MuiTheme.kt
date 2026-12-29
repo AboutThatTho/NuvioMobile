@@ -50,6 +50,7 @@ import com.nuvio.tv.livetv.sports.teamColor
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 import okhttp3.Request
 
 /*
@@ -134,17 +135,23 @@ internal fun Modifier.muiKeySound(): Modifier = this.onPreviewKeyEvent { e ->
 
 // ------------------------------------------------------------------ playing bars
 
+private const val BARS_STEP_MS = 33L
+
 /**
  * Three rounded bars that move while a channel plays. They are driven by the frame clock and a sine
  * wave (not by the animation system), so they keep moving in every Motion setting, after coming back
  * from full screen, and when the system's animation scale is lowered. The clock is only read while
- * drawing, so a frame redraws this tiny canvas and recomposes nothing.
+ * drawing, so a frame redraws this tiny canvas and recomposes nothing. They move about 25 times a second:
+ * at the full frame rate they kept the whole screen drawing for as long as a channel played.
  */
 @Composable
 internal fun MuiPlayingBars(modifier: Modifier = Modifier, color: Color = Mui.Text, size: Dp = 24.dp) {
     var clock by remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) {
-        while (true) withFrameNanos { clock = it }
+        while (true) {
+            withFrameNanos { clock = it }
+            delay(BARS_STEP_MS)
+        }
     }
     Canvas(modifier.size(size)) {
         val t = clock / 1_000_000_000f

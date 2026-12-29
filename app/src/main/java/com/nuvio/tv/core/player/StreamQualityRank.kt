@@ -13,7 +13,7 @@ import com.nuvio.tv.domain.model.Stream
  * Kept: links that pass the "Never" rules and the "Only" rules; if none do, those that pass "Never";
  * if none do, all of them (a pick is always possible). Then, best first:
  * ready on the debrid service (or saying nothing about it) → not a whole season in one file ([WholeSeasonFiles]) → playable on this box → not a low-quality group (when set to push down) → how well it suits this box and
- * connection ([DeviceMatchScore]: picture size it decodes, HDR it shows, bitrate its line keeps up with) →
+ * connection ([DeviceMatchScore]: picture size it decodes, HDR it shows, bitrate its line keeps up with, sound it plays) →
  * resolution → source (Remux, BluRay, WEB…) → trusted release group → HDR / Dolby Vision → audio →
  * channels → codec → bigger file → MKV. Ties keep the incoming (source) order.
  */
@@ -82,6 +82,7 @@ object StreamQualityRank {
     private fun playableHere(facts: DirectDebridStreamFilter.StreamFacts): Boolean {
         if (facts.encode == DebridStreamEncode.AV1 && !PlaybackDeviceSupport.hardwareAv1) return false
         if (DebridStreamVisualTag.DV_ONLY in facts.visualTags && !PlaybackDeviceSupport.dolbyVisionScreen) return false
+        if (SoundSupport.fit(facts) == SoundSupport.Fit.SILENT) return false
         return true
     }
 

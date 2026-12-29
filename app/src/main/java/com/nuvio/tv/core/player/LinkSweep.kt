@@ -28,7 +28,7 @@ internal object LinkSweep {
 
     /** The first of [ordered] that isn't dead, or null when none was found. */
     suspend fun firstAlive(
-        ordered: List<Stream>, now: () -> Long = SystemClock::elapsedRealtime, isDead: suspend (Stream) -> Boolean
+        ordered: List<Stream>, now: () -> Long = SystemClock::elapsedRealtime, ask: suspend (Stream) -> SourceHealth.Answer
     ): Stream? {
         val began = now()
         var left = ordered
@@ -37,7 +37,7 @@ internal object LinkSweep {
         val aliveAt = HashSet<String>()
         while (left.isNotEmpty() && checked < MAX_LINKS && now() - began < BUDGET_MS) {
             val batch = left.take(AT_ONCE)
-            val dead = coroutineScope { batch.map { async { isDead(it).also { dead -> if (dead) SourceHealth.rest(it) } } }.awaitAll() }
+            val dead = coroutineScope { batch.map { async { ask(it).also { answer -> SourceHealth.rest(it, answer) } != SourceHealth.Answer.PLAYS } }.awaitAll() }
             checked += batch.size
             batch.forEachIndexed { i, stream ->
                 if (dead[i]) {
@@ -61,8 +61,8 @@ internal object LinkSweep {
      * [firstAlive], but never waiting longer than [START_AFTER_MS]: then the best one not known to be dead starts while the
      * others are still being checked in [scope]. What that finds is known by the time this one fails.
      */
-    suspend fun aliveOrBest(scope: CoroutineScope, ordered: List<Stream>, isDead: suspend (Stream) -> Boolean): Stream? {
-        val sweep = scope.async { firstAlive(ordered, isDead = isDead) }
+    suspend fun aliveOrBest(scope: CoroutineScope, ordered: List<Stream>, ask: suspend (Stream) -> SourceHealth.Answer): Stream? {
+        val sweep = scope.async { firstAlive(ordered, ask = ask) }
         withTimeoutOrNull(START_AFTER_MS) { sweep.join() }
         return if (sweep.isCompleted) sweep.await() else ordered.firstOrNull { !SourceHealth.isResting(it) }
     }

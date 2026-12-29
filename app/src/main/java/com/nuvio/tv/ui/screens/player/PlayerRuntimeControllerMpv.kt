@@ -5,6 +5,7 @@ import androidx.media3.exoplayer.SeekParameters
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -299,7 +300,30 @@ internal fun PlayerRuntimeController.pauseForLifecycle() {
  * the decoder it only turns a screensaver or a quick app switch into a full player rebuild.
  */
 internal fun PlayerRuntimeController.releaseForBackground() {
-    if (!releaseDecoderOnBackground || isUsingMpvEngine() || pendingBackgroundCrashRecovery) return
+    if (isUsingMpvEngine() || pendingBackgroundCrashRecovery) return
+    if (!releaseDecoderOnBackground) {
+        if (!com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)) releaseInStandby()
+        return
+    }
+    freePlayerUntilReturn()
+}
+
+/**
+ * A film left open when the TV goes to standby gives up its player: overnight its connection and often its decoder die,
+ * and closing it the next day kept the screen waiting for them. It comes back paused at the same place. A screensaver
+ * or another app in front leaves the player as it is.
+ */
+internal fun PlayerRuntimeController.releaseInStandby(
+    screenIsOn: kotlinx.coroutines.flow.Flow<Boolean> = com.nuvio.tv.core.launcher.LauncherInFront.screenIsOn
+) {
+    standbyReleaseJob?.cancel()
+    standbyReleaseJob = scope.launch {
+        screenIsOn.first { !it }
+        if (isInBackground && !isUsingMpvEngine() && !pendingBackgroundCrashRecovery) freePlayerUntilReturn()
+    }
+}
+
+private fun PlayerRuntimeController.freePlayerUntilReturn() {
     val player = _exoPlayer ?: return
     if (currentStreamUrl.isEmpty()) return
     backgroundCrashSavedPositionMs = if (_uiState.value.isLive) 0L else player.currentPosition.coerceAtLeast(0L)
@@ -323,6 +347,7 @@ internal fun isAppBackgroundStop(
 
 internal fun PlayerRuntimeController.resumeForLifecycle() {
     isInBackground = false
+    standbyReleaseJob?.cancel()
 
     // If the codec crashed while in background, the player was released to free
     // resources. Rebuild it now with the saved position so the user comes back

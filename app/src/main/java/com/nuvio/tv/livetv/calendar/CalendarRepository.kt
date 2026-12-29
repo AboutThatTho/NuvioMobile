@@ -210,7 +210,7 @@ class CalendarRepository @Inject constructor(
     /** What a show in the guide is: a TV show to follow, or a movie whose airing goes on the Calendar. */
     data class LiveTitle(val kind: String, val followId: String?, val name: String, val imdb: String?, val poster: String?)
 
-    internal val liveMemo = java.util.concurrent.ConcurrentHashMap<String, Pair<LiveTitle?, Long>>()
+    internal val liveMemo = com.nuvio.tv.livetv.data.boundedCache<String, Pair<LiveTitle?, Long>>(3_000)
 
     internal val infoMemo = HashMap<String, Pair<Long, CalendarShowInfo?>>()
 

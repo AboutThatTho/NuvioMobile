@@ -73,8 +73,6 @@
     <string name="load_before_play_title">再生前に読み込む</string>
     <string name="load_before_play_sub">作品ページを開いている間に、選ばれた動画の最初の数秒を読み込み、再生を押したときに早く始まるようにします。再生しなくても少しデータを使います。モバイルデータでは読み込みません。</string>
     <string name="switch_sources_that_stop_title">"止まりがちなソースを切り替える"</string>
-    <string name="switch_sources_that_stop_sub">"視聴中にソースが止まったり何度も途切れたりすると、Nuvioがほかのソースをテストし、より速いソースで同じ位置から続けます。自分で選んだソースの場合は、先に確認します。"</string>
-    <string name="source_stops_title">"このソースは何度も止まっています"</string>
-    <string name="source_stops_body">"読み込みが追いついていません。別のソースなら、同じ位置からよりスムーズに再生できるかもしれません。"</string>
+    <string name="switch_sources_that_stop_sub">"視聴中にソースが止まったり何度も途切れたりすると、Nuvioがほかのソースをテストし、より速いソースで同じ位置から続けます。"</string>
     <string name="source_stopped_switched">"前のソースが何度も止まったため、別のソースを再生しています。"</string>
 </resources>

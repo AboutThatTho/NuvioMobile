@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.repository.MetaRepository
@@ -26,7 +27,7 @@ class AddonEpisodeListService @Inject constructor(
     private val metaRepository: MetaRepository
 ) {
     private val cacheMutex = Mutex()
-    private val episodesCache = mutableMapOf<String, List<EpisodeMappingEntry>>()
+    private val episodesCache = boundedCache<String, List<EpisodeMappingEntry>>(100)
     // In-flight dedup: prevents multiple concurrent coroutines from fetching
     // the same show's addon episodes simultaneously.
     private val episodesInFlight = mutableMapOf<String, CompletableDeferred<List<EpisodeMappingEntry>>>()

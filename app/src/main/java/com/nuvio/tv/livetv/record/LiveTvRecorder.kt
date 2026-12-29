@@ -155,9 +155,12 @@ class LiveTvRecorder @Inject constructor(
                 runCatching { clearOld() }
             }
         }
-        // Other TVs' recordings on the network folder: now, then every few minutes.
+        // Other TVs' recordings on the network folder: now, then every few minutes while the launcher is in use.
+        // Not during a movie or in standby, where it would keep the folder's drive awake.
         scope.launch {
             while (true) {
+                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+                com.nuvio.tv.core.launcher.LauncherInFront.onScreen.first { it }
                 runCatching { recordingFiles.syncLibrary() }
                 delay(LIBRARY_SYNC_MS)
             }

@@ -386,6 +386,10 @@
     <string name="sharing_f_profile_player_settings_enable_buffer_logs">"Logs de buffer"</string>
     <string name="sharing_f_profile_player_settings_experimental_dv5_to_dv81_enabled">"Converter Dolby Vision 5 para 8.1 (experimental)"</string>
     <string name="sharing_f_profile_player_settings_force_optical_passthrough">"Forçar passthrough óptico"</string>
+    <string name="sharing_f_profile_player_settings_audio_transcoding_ac3_codecs">"Codecs para transcodificação (AC-3)"</string>
+    <string name="sharing_f_profile_player_settings_audio_transcoding_eac3_codecs">"Codecs para transcodificação (E-AC-3)"</string>
+    <string name="sharing_f_profile_player_settings_audio_transcoding_mode">@string/audio_transcoding_title</string>
+    <string name="sharing_f_profile_player_settings_limit_eac3_to_five_one">@string/audio_transcoding_limit_eac3_51</string>
     <string name="sharing_f_profile_player_settings_frame_rate_matching_mode">"Modo de correspondência de taxa de quadros"</string>
     <string name="sharing_f_profile_player_settings_mpv_hardware_decode_mode">"Decodificação por hardware do mpv"</string>
     <string name="sharing_f_profile_player_settings_map_dv7_to_hevc">"Reproduzir Dolby Vision 7 como HEVC"</string>

@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.core.image.PictureRescue
+import com.nuvio.tv.core.image.ownPictureThreads
 import kotlinx.coroutines.launch
 import android.app.Activity
 import android.app.ActivityManager
@@ -81,6 +83,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var onDemandAdultGuard: dagger.Lazy<com.nuvio.tv.livetv.ondemand.OnDemandAdultGuard>
     @Inject lateinit var plexArtworkSigner: dagger.Lazy<PlexArtworkSigner>
     @Inject lateinit var siloArtworkRefresher: dagger.Lazy<SiloArtworkRefresher>
+    @Inject lateinit var playerSettings: dagger.Lazy<com.nuvio.tv.data.local.PlayerSettingsDataStore>
     @Inject lateinit var sharingAuth: dagger.Lazy<com.nuvio.tv.core.auth.AuthManager>
     @Inject lateinit var libraryStatusAutomation: dagger.Lazy<LibraryStatusAutomation>
     @Inject lateinit var homeCatalogPrefetcher: dagger.Lazy<HomeCatalogPrefetcher>
@@ -159,6 +162,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)
         com.nuvio.tv.livetv.sports.SportsLeagueLogos.install(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
+        com.nuvio.tv.core.player.SoundSupport.init(this)
         // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
@@ -173,6 +177,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             com.nuvio.tv.core.webhook.PlaybackHooks.load(this@NuvioApplication)
             sharingAuth.get().authState.collect { com.nuvio.tv.settings.sharing.SharingPolicy.ensureAccount() }
         }
+        appStartupScope.launch { playerSettings.get().playerSettings.collect { com.nuvio.tv.core.player.SoundSupport.follow(it) } }
         registerActivityLifecycleCallbacks(com.nuvio.tv.core.usenet.UsenetAppLifecycle())
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
@@ -195,6 +200,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.data.VpnPlaybackSignal.start()
         // Live TV fork: let go of guide hours and pictures not on screen when memory runs short.
         com.nuvio.tv.livetv.data.MemoryPressure.start(this)
+        // ...and memory use and stuck background work, for the report.
+        com.nuvio.tv.core.diagnostics.AppHealthWatch.start()
         // The DNS setting (Live TV settings), before any Live TV or player request.
         com.nuvio.tv.livetv.data.ForkDns.init(this)
         // The order each show's episodes are listed in, before a page or Continue Watching reads one.
@@ -269,9 +276,16 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         return ImageLoader.Builder(this)
             .apply {
                 // Cache hits still bypass the decoder. Keep only two decodes active on small TVs.
-                if (lowRam) decoderCoroutineContext(kotlinx.coroutines.Dispatchers.Default.limitedParallelism(2))
+                ownPictureThreads(fetches = if (lowRam) 6 else 16, decodes = if (lowRam) 2 else 4)
             }
             .components {
+                add(
+                    PictureRescue(
+                        online = { imageConnectivityChecker(this@NuvioApplication).isOnline() },
+                        letGoOfPictures = { imageLoaderRef().memoryCache?.clear() },
+                        report = com.nuvio.tv.livetv.model.LiveTvLoadReport::add,
+                    )
+                )
                 add(HardwareBitmapSettingInterceptor { imagePerformancePreferences.get().hardwareBitmapsEnabled })
                 add(com.nuvio.tv.core.image.PlaybackDecodeGate())
                 add(CustomPosterFallbackInterceptor())

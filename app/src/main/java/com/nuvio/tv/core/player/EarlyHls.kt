@@ -27,6 +27,8 @@ internal class EarlyHlsBytes(private val room: Long) {
     fun size(): Long = files.values.sumOf { it.size() }
     fun isFull(): Boolean = size() >= room || files.values.any { it.isFull() }
 
+    fun forget(address: String) { files.remove(address) }
+
     /** Where what is read from [address] is kept. */
     fun keep(address: String): EarlyVideoBytes = files.getOrPut(address) { EarlyVideoBytes(room - size()) }
 }
@@ -55,7 +57,10 @@ internal class EarlyHlsReader(private val network: DataSource.Factory, private v
 
     private fun playlist(address: String, parser: HlsPlaylistParser): Any {
         val (body, from) = file(address, 0L, C.LENGTH_UNSET.toLong(), keepBody = true)
-        return parser.parse(from, body.inputStream())
+        val playlist = parser.parse(from, body.inputStream())
+        // A live one is asked for again and again: the player has to get the new one each time.
+        if (playlist is HlsMediaPlaylist && !playlist.hasEndTag) bytes.forget(address)
+        return playlist
     }
 
     /** Only of a video that is all there: a live playlist changes while it plays. */

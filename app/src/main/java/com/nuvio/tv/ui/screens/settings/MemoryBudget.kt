@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.settings
 import android.content.Context
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultLoadControl
 import com.nuvio.tv.data.local.BufferSettings
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper
@@ -149,6 +150,16 @@ object MemoryBudget {
     fun effectiveBufferMb(stored: Int): Int =
         if (stored > 0) stored else defaultBufferSizeMb
 
+
+    /**
+     * The most the player may load ahead where its own limit (about 138 MB) is more than this device's app memory can spare:
+     * a big 4K file filled it, and the app ran out of memory. Null where that limit fits.
+     */
+    fun stockBufferCapBytes(): Int? = stockBufferCapBytes(budgetMb)
+
+    internal fun stockBufferCapBytes(budgetMb: Int): Int? = (budgetMb.toLong() * 1024 * 1024).takeIf {
+        it < DefaultLoadControl.DEFAULT_VIDEO_BUFFER_SIZE + DefaultLoadControl.DEFAULT_AUDIO_BUFFER_SIZE
+    }?.toInt()
 
     fun bufferCount(connectionCount: Int): Int =
         connectionCount + BUFFER_OVERHEAD

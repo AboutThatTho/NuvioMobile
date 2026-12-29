@@ -36,11 +36,15 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.data.pruneReminders
 import com.nuvio.tv.livetv.data.removeReminder
 import com.nuvio.tv.ui.util.spokenHeading
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -72,22 +76,21 @@ fun LiveTvReminderHost(navController: NavController) {
 
     LaunchedEffect(Unit) {
         val prefs = entry.liveTvPreferences()
-        var loaded = false
-        while (true) {
+        // Nothing runs while there are no reminders: this page is there for as long as the launcher is.
+        prefs.userState.map { it.reminders }.distinctUntilChanged().catch { emit(emptyList()) }.collectLatest { reminders ->
+            if (reminders.isEmpty()) return@collectLatest
             // Load channels in the background once there's a reminder, so Watch can tune in.
-            if (!loaded && runCatching { prefs.userState.first().reminders.isNotEmpty() }.getOrDefault(false)) {
-                entry.liveTvRepository().ensureLoaded(updateCheckDelayMs = 20_000)
-                loaded = true
+            entry.liveTvRepository().ensureLoaded(updateCheckDelayMs = 20_000)
+            while (true) {
+                val now = System.currentTimeMillis()
+                runCatching { prefs.pruneReminders(now) }.onFailure { if (it is CancellationException) throw it }
+                if (due == null) {
+                    due = reminders.firstOrNull { r ->
+                        "${r.channelKey}|${r.startMs}" !in shown && now >= r.startMs - 60_000 && now < r.startMs + 10 * 60_000
+                    }?.also { shown += "${it.channelKey}|${it.startMs}" }
+                }
+                delay(10_000)
             }
-            val now = System.currentTimeMillis()
-            runCatching { prefs.pruneReminders(now) }
-            if (due == null) {
-                val reminders = runCatching { prefs.userState.first().reminders }.getOrDefault(emptyList())
-                due = reminders.firstOrNull { r ->
-                    "${r.channelKey}|${r.startMs}" !in shown && now >= r.startMs - 60_000 && now < r.startMs + 10 * 60_000
-                }?.also { shown += "${it.channelKey}|${it.startMs}" }
-            }
-            delay(10_000)
         }
     }
 

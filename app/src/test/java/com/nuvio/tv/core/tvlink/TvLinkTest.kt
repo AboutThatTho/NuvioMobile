@@ -80,6 +80,29 @@ class TvLinkTest {
         assertEquals(1, tv.codes.size)
     }
 
+    @Test fun `a phone that drops off while the TV tells it something does not close Nuvio`() {
+        val before = Thread.getDefaultUncaughtExceptionHandler()
+        val crashes = CopyOnWriteArrayList<Throwable>()
+        Thread.setDefaultUncaughtExceptionHandler { _, error -> crashes += error }
+        try {
+            val tv = Tv()
+            val server = serve(tv)
+            repeat(15) { round ->
+                var line: java.io.Closeable? = null
+                val answer = TvLinkClient.connect(PHONE, InetSocketAddress(InetAddress.getLoopbackAddress(), server.port), "John's Phone", { true }, {}, { line = it })
+                assertTrue(answer is TvLinkAnswer.Connected)
+                val telling = thread { repeat(400) { tv.state.value = TvState("Heat", positionMs = round * 1_000L + it); Thread.sleep(0, 200_000) } }
+                Thread.sleep(10)
+                // Gone at once, as when its Wi-Fi drops or it is closed: no goodbye.
+                (line as java.net.Socket).apply { setSoLinger(true, 0); close() }
+                telling.join()
+                until { tv.gone.size == round + 1 }
+            }
+            Thread.sleep(200)
+            assertEquals(emptyList<Throwable>(), crashes.toList())
+        } finally { Thread.setDefaultUncaughtExceptionHandler(before) }
+    }
+
     @Test fun `a long list of songs goes over whole, from a phone that was let in only`() {
         val tv = Tv()
         val link = (connect(serve(tv)) as TvLinkAnswer.Connected).link

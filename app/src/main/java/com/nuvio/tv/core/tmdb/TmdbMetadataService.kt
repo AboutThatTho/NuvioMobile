@@ -2,6 +2,7 @@ package com.nuvio.tv.core.tmdb
 
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbCollectionPart
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
@@ -43,20 +44,20 @@ class TmdbMetadataService(
     constructor(tmdbApi: TmdbApi) : this(tmdbApi, Dispatchers.IO)
 
     // In-memory caches
-    private val enrichmentCache = ConcurrentHashMap<String, TmdbEnrichment>()
-    internal val episodeCache = ConcurrentHashMap<String, Map<Pair<Int, Int>, TmdbEpisodeEnrichment>>()
+    private val enrichmentCache = boundedCache<String, TmdbEnrichment>(200)
+    internal val episodeCache = boundedCache<String, Map<Pair<Int, Int>, TmdbEpisodeEnrichment>>(40)
     private val enrichmentInFlight = ConcurrentHashMap<String, CompletableDeferred<TmdbEnrichment?>>()
     internal val episodeInFlight = ConcurrentHashMap<String, CompletableDeferred<Map<Pair<Int, Int>, TmdbEpisodeEnrichment>>>()
-    internal val personCache = ConcurrentHashMap<String, PersonDetail>()
-    internal val moreLikeThisCache = ConcurrentHashMap<String, List<MetaPreview>>()
-    internal val entityHeaderCache = ConcurrentHashMap<String, TmdbEntityHeader>()
-    internal val entityRailCache = ConcurrentHashMap<String, List<MetaPreview>>()
-    internal val entityBrowseCache = ConcurrentHashMap<String, TmdbEntityBrowseData>()
+    internal val personCache = boundedCache<String, PersonDetail>(40)
+    internal val moreLikeThisCache = boundedCache<String, List<MetaPreview>>(60)
+    internal val entityHeaderCache = boundedCache<String, TmdbEntityHeader>(60)
+    internal val entityRailCache = boundedCache<String, List<MetaPreview>>(60)
+    internal val entityBrowseCache = boundedCache<String, TmdbEntityBrowseData>(20)
 
     /** The original title from an enrichment that is already in memory; TMDB is not asked. */
     fun cachedOriginalTitle(tmdbId: String, contentType: ContentType): String? {
         val prefix = "$tmdbId:${contentType.name}:"
-        return enrichmentCache.entries.firstOrNull { it.key.startsWith(prefix) }?.value?.originalTitle
+        return synchronized(enrichmentCache) { enrichmentCache.entries.firstOrNull { it.key.startsWith(prefix) }?.value?.originalTitle }
     }
 
     suspend fun fetchEnrichment(
@@ -500,7 +501,7 @@ class TmdbMetadataService(
             }
         }
 
-    internal val collectionCache = ConcurrentHashMap<String, TmdbMovieCollection>()
+    internal val collectionCache = boundedCache<String, TmdbMovieCollection>(40)
 
     internal fun String?.yearPart(): String? {
         val value = this?.trim()?.takeIf { it.length >= 4 }?.take(4) ?: return null

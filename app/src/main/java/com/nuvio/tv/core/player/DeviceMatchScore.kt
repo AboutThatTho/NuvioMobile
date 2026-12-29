@@ -25,7 +25,7 @@ internal object DeviceMatchScore {
     /** The most lines this box plays comfortably: 4K only when its decoders take a 4K picture. */
     fun maxComfortableLines(): Int = if (PlaybackDeviceSupport.decodes4k) 2160 else 1080
 
-    fun score(stream: Stream, facts: StreamFacts): Double {
+    fun score(stream: Stream, facts: StreamFacts, sound: SoundSupport.Fit? = SoundSupport.fit(facts)): Double {
         val maxLines = maxComfortableLines()
         val lines = facts.resolution.value.takeIf { it > 0 }
         var score = 0.0
@@ -115,10 +115,14 @@ internal object DeviceMatchScore {
 
         val audio = facts.audioTags.filter { it != DebridStreamAudioTag.UNKNOWN }
         score += when {
+            // Nuvio would have to decode it: a source whose sound the TV or box takes as it is goes first.
+            sound == SoundSupport.Fit.DECODED || sound == SoundSupport.Fit.SILENT -> 0.0
             audio.any { it == DebridStreamAudioTag.ATMOS || it == DebridStreamAudioTag.DD_PLUS || it == DebridStreamAudioTag.DD } -> 3.0
             audio.isNotEmpty() -> 1.0
             else -> 0.0
         }
+
+        if (sound == SoundSupport.Fit.DIRECT) score += 3.0
 
         // Your first preferred language is best; any other you listed comes next.
         score += when (facts.languageRank) {

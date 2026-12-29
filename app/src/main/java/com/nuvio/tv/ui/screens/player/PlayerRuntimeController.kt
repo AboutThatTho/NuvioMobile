@@ -614,6 +614,7 @@ class PlayerRuntimeController(
     internal var shouldEnforceAutoplayOnFirstReady = true
 
     internal var rebufferCount: Int = 0
+    internal val reportStart = PlaybackReportStart()
     internal var rebufferTotalMs: Long = 0L
     internal var rebufferStartedAtMs: Long = 0L
     /** Back buffer (ms) currently in force, after the first-frame DV7/low-RAM resolution. */
@@ -641,6 +642,7 @@ class PlayerRuntimeController(
     internal var isInBackground: Boolean = false
     internal var releaseDecoderOnBackground: Boolean = false
     internal var pendingBackgroundCrashRecovery: Boolean = false
+    internal var standbyReleaseJob: Job? = null
     internal var backgroundCrashSavedPositionMs: Long = 0L
 
     internal var skipIntervals: List<SkipInterval> = emptyList()
@@ -815,6 +817,8 @@ class PlayerRuntimeController(
     internal var forceDv7ToHevc: Boolean = false
     /** The stream link last rebuilt on a software video decoder (see trySoftwareVideoDecoderFallback). */
     internal var forceSoftwareVideoForStreamUrl: String? = null
+    /** Stream link latched to E-AC-3 5.1 after a 7.1 layout mismatch on the FFmpeg encoder. */
+    internal var retryEac3AtFiveOneForStreamUrl: String? = null
     internal var startupRetryCount: Int = 0
     internal var parsingErrorProbeAttempted: Boolean = false
     /** A Blu-ray found behind the current stream after it failed to parse. */

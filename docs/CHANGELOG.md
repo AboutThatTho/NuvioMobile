@@ -6,9 +6,15 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Home: Down from the info bar at the top right goes back to the page in the Classic and Grid layouts with the hero turned off. The remote used to get stuck up there.
+- Pictures no longer go blank until you restart the app when other work in the app gets stuck: they now load on their own.
+- Pictures that couldn't load because the TV had just woken up, or memory was full, are tried again. Continue Watching no longer gives up on a picture after one bad moment.
+- Nuvio no longer slowly uses more memory the longer it stays open: the details it keeps about movies, shows and people now have a limit.
+- The report you can send us now shows memory use over time, and what the app is stuck on if it gets stuck.
 - Playback speed is remembered. nuTube, Shorts, Music, movies and shows, and Live TV's catch-up and recordings each start at the speed you last picked there.
 - Every player has the same speeds: 0.25x, 0.5x, 0.75x, Normal, 1.25x, 1.5x, 1.75x and 2x. Shorts, catch-up and recordings have a Playback Speed choice for the first time.
 - nuTube: Picture-in-Picture and background audio keep the speed the video was playing at.
+- The report also gets one line for each video you played: how often it stopped to load, how many frames were dropped and how much memory was used. It never holds titles or links.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
 - Discover: Channels says when it can't load, with a Retry button.
@@ -189,6 +195,21 @@ Everything since 1.3.0-beta.3.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
 - nuTube asks YouTube for videos the way SmartTube does, as YouTube's TV app first, and plays the streams that app gets (SABR). If one of them stops working, the video goes on from the same place with ordinary streams.
+- Player: Nuvio no longer closes in the middle of a movie or show when a phone connected as its remote drops off.
+- Player: when a video stops for good while Nuvio is looking for a smoother source, it switches source or shows the error instead of loading forever.
+- Player: on devices with little memory the video buffer stays within what Nuvio can spare, so big files are less likely to make it close.
+- Player: a movie or show left paused when the TV goes to standby no longer holds on to its old connection overnight. It comes back paused at the same place.
+- Leaving a movie or show: the updates that waited while it was open start one at a time, so the page behind it doesn't freeze.
+- Player: live streams from add-ons no longer freeze soon after they start.
+- Player: a source that was only slow or busy is tried again after five minutes instead of two hours.
+- Switch Sources That Keep Stopping no longer asks first for a source you picked yourself. Pick that source again and Nuvio leaves it alone.
+- Auto Stream Selection on Manual always shows the source list, also for something you played before.
+- Player: when Nuvio picks a source, it prefers one whose sound your TV, soundbar or box can play.
+- Movies and shows: Nuvio forgets the subtitle lines of videos you watched earlier, so memory no longer grows with every movie until a restart.
+- Nothing syncs your setup or your ratings while a movie or show plays: that now waits until you're done.
+- Recordings on a network folder: Nuvio no longer checks the folder during a movie or while the TV sleeps, so the drive can rest.
+- Settings are read on their own, so pages and videos still open when other work in the app gets stuck.
+- Reminders, lyrics, trailers and Music take less work and memory in the background, and the little moving bars beside a playing channel redraw less often.
 - Player: a second subtitle you turn off stays off for that movie or show, also on the next episode, with another source and when you open it again.
 - Player: the next episode no longer shows the last episode's second subtitle, and the two subtitles are no longer drawn on top of each other.
 - Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.

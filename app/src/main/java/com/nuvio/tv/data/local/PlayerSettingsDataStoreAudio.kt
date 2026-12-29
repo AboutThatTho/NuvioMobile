@@ -48,9 +48,95 @@ suspend fun PlayerSettingsDataStore.setTunnelingEnabled(enabled: Boolean) {
         prefs[tunnelingEnabledKey] = enabled
     }
 }
+internal fun PlayerSettingsDataStore.isLegacyForceOpticalActive(
+    prefs: androidx.datastore.preferences.core.Preferences
+): Boolean = prefs[audioTranscodingModeKey] == null && prefs[forceOpticalPassthroughKey] == true
+
+internal fun PlayerSettingsDataStore.resolveAudioTranscodingMode(
+    prefs: androidx.datastore.preferences.core.Preferences
+): AudioTranscodingMode = when {
+    prefs[audioTranscodingModeKey] != null ->
+        AudioTranscodingMode.fromStoredValue(prefs[audioTranscodingModeKey])
+    prefs[forceOpticalPassthroughKey] == true -> AudioTranscodingMode.AC3
+    else -> AudioTranscodingMode.OFF
+}
+
+internal fun PlayerSettingsDataStore.resolveAudioTranscodingAc3Codecs(
+    prefs: androidx.datastore.preferences.core.Preferences
+): Set<AudioTranscodeCodec> = prefs[audioTranscodingAc3CodecsKey]
+    ?.mapNotNull(AudioTranscodeCodec::fromStoredValue)
+    ?.toSet()
+    ?: if (isLegacyForceOpticalActive(prefs)) {
+        AudioTranscodeCodec.LEGACY_OPTICAL_AC3_SET
+    } else {
+        AudioTranscodeCodec.DEFAULT_SET
+    }
+
+internal fun PlayerSettingsDataStore.resolveAudioTranscodingEac3Codecs(
+    prefs: androidx.datastore.preferences.core.Preferences
+): Set<AudioTranscodeCodec> = prefs[audioTranscodingEac3CodecsKey]
+    ?.mapNotNull(AudioTranscodeCodec::fromStoredValue)
+    ?.filter { it.allowedForEac3 }
+    ?.toSet()
+    ?: AudioTranscodeCodec.DEFAULT_SET
+
 suspend fun PlayerSettingsDataStore.setForceOpticalPassthrough(enabled: Boolean) {
     store().edit { prefs ->
+        if (isLegacyForceOpticalActive(prefs) && prefs[audioTranscodingAc3CodecsKey] == null) {
+            prefs[audioTranscodingAc3CodecsKey] = AudioTranscodeCodec.LEGACY_OPTICAL_AC3_SET
+                .map { it.settingValue }
+                .toSet()
+        }
         prefs[forceOpticalPassthroughKey] = enabled
+        prefs[audioTranscodingModeKey] = if (enabled) {
+            AudioTranscodingMode.AC3.settingValue
+        } else {
+            AudioTranscodingMode.OFF.settingValue
+        }
+    }
+}
+
+suspend fun PlayerSettingsDataStore.setAudioTranscodingMode(mode: AudioTranscodingMode) {
+    store().edit { prefs ->
+        if (isLegacyForceOpticalActive(prefs) && prefs[audioTranscodingAc3CodecsKey] == null) {
+            prefs[audioTranscodingAc3CodecsKey] = AudioTranscodeCodec.LEGACY_OPTICAL_AC3_SET
+                .map { it.settingValue }
+                .toSet()
+        }
+        prefs[audioTranscodingModeKey] = mode.settingValue
+        prefs[forceOpticalPassthroughKey] = mode == AudioTranscodingMode.AC3
+    }
+}
+
+suspend fun PlayerSettingsDataStore.setAudioTranscodeCodecEnabled(
+    targetMode: AudioTranscodingMode,
+    codec: AudioTranscodeCodec,
+    enabled: Boolean
+) {
+    if (targetMode == AudioTranscodingMode.OFF) return
+    if (targetMode == AudioTranscodingMode.EAC3 && !codec.allowedForEac3) return
+    store().edit { prefs ->
+        val current = if (targetMode == AudioTranscodingMode.EAC3) {
+            resolveAudioTranscodingEac3Codecs(prefs)
+        } else {
+            resolveAudioTranscodingAc3Codecs(prefs)
+        }
+        if (isLegacyForceOpticalActive(prefs)) {
+            prefs[audioTranscodingModeKey] = AudioTranscodingMode.AC3.settingValue
+        }
+        val key = if (targetMode == AudioTranscodingMode.EAC3) {
+            audioTranscodingEac3CodecsKey
+        } else {
+            audioTranscodingAc3CodecsKey
+        }
+        val updated = if (enabled) current + codec else current - codec
+        prefs[key] = updated.map { it.settingValue }.toSet()
+    }
+}
+
+suspend fun PlayerSettingsDataStore.setLimitEac3ToFiveOne(enabled: Boolean) {
+    store().edit { prefs ->
+        prefs[limitEac3ToFiveOneKey] = enabled
     }
 }
 suspend fun PlayerSettingsDataStore.setSkipSilence(enabled: Boolean) {

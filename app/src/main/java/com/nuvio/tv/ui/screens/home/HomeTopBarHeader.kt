@@ -90,9 +90,13 @@ object HomeTopBarFocus {
     /** Where Down from the bar goes when the layout's hero sits under it (set by [downFromHomeTopBar]). */
     internal var below by mutableStateOf<FocusRequester?>(null)
 
-    /** Down from the bar: the Live TV row if it was left open, the full-screen hero, or [below]. */
-    internal fun leaveDownward(): Boolean =
-        LiveTvHomeDrawer.focusIfOpen() || HeroLanding.focusHero() || below?.tryRequestFocus() == true
+    /**
+     * Down from the bar: the Live TV row if it was left open, the full-screen hero, [below], or else the page's own list
+     * ([content]). A plain Down finds nothing there, since the list starts above the bar's bottom edge: Classic and Grid
+     * without a hero left the remote stuck in the bar (Dec 28 report).
+     */
+    internal fun leaveDownward(content: FocusRequester): Boolean =
+        LiveTvHomeDrawer.focusIfOpen() || HeroLanding.focusHero() || below?.tryRequestFocus() == true || content.tryRequestFocus()
 }
 
 /**
@@ -164,6 +168,7 @@ fun HomeTopBarHeader(
         onDispose { HomeTopBarFocus.attached = false }
     }
     val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val content = com.nuvio.tv.LocalContentFocusRequester.current
     var barFocused by remember { mutableStateOf(false) }
     val barAlpha by homeBarAlpha(barFocused)
     com.nuvio.tv.mobile.SidewaysPhoneScale { Row(
@@ -174,7 +179,7 @@ fun HomeTopBarHeader(
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
-                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward()
+                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward(content)
             }
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically
