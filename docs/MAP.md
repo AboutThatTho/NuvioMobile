@@ -531,6 +531,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandImportState.kt`: explains(), OnDemandImportState()
 - `OnDemandRepositoryLookup.kt`: VodTitleIds, tmdbIdFor(), FoundCopies, findCopies(), rememberCopy(), copiesOf(), forgetCopy(), notePlayed(), resumeItem()
 - `OnDemandResume.kt`: OnDemandResume, rememberOnDemandResume()
+- `OnDemandTopBar.kt`: OnDemandTopLineHeight, OnDemandTopBar(), OnDemandUnderTopBar(), KindTab()
 - `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +10
 - `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
 - `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +10
@@ -562,6 +563,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), archiveOffsetMs(), seekArchiveTo(), describe()
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
 - `LiveWatching.kt`: LiveWatching
+- `ReplaySpeed.kt`: applyReplaySpeed()
 - `TsAheadWindow.kt`: TsAheadWindow
 
 ## tv/livetv/record
@@ -982,6 +984,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
+- `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
@@ -1008,9 +1011,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
+- `PlayerRuntimeControllerReportLine.kt`: PlaybackReportStart, markPlayerStart(), writePlaybackReportLine(), playbackReportLine()
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
 - `PlayerRuntimeControllerSmoothCheck.kt`: SmoothCheckState, pickedUpAgain(), startSmoothCheck(), isConnected(), trySwitchAfterBreakdown()
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), sourceBadgeMergeKey(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), +5
+- `PlayerRuntimeControllerSpeed.kt`: loadRememberedSpeed(), rememberSpeed(), normalSpeedForLive()
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
@@ -1078,6 +1083,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IecOutputStallWatch.kt`: IecOutputStallWatch
 - `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
 - `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
+- `IecReceiverFormats.kt`: IecReceiverFormats, IecReceiverReader
 - `IecStallMargin.kt`: IecStallMargin
 - `IecSteadyHeadClock.kt`: IecSteadyHeadClock
 - `IecTrackRelease.kt`: IecTrackRelease
@@ -1560,8 +1566,11 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
 - `MuiTidyCardsTest.kt`: MuiTidyCardsTest
+- `OnDemandEpisodeListTest.kt`: OnDemandEpisodeListTest
+- `OnDemandFailedImportTest.kt`: OnDemandFailedImportTest
 - `OnDemandFingerScrollTest.kt`: OnDemandFingerScrollTest
 - `OnDemandFirstTest.kt`: OnDemandFirstTest
+- `OnDemandGroupNameTest.kt`: OnDemandGroupNameTest
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
 - `OnDemandVisibilityTest.kt`: OnDemandVisibilityTest
 - `VodTitleKeysTest.kt`: VodTitleKeysTest
@@ -1571,6 +1580,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ChannelAheadTest.kt`: ChannelAheadTest
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+- `ReplaySpeedTest.kt`: ReplaySpeedTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/sports
 
@@ -1605,6 +1615,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `PlainErrorTest.kt`: PlainErrorTest
+- `SpeedMenusTest.kt`: SpeedMenusTest
 
 ## app/src/test/java/com/nuvio/tv/mediaextras
 
@@ -1645,6 +1656,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneSettingsPagesTest.kt`: PhoneSettingsPagesTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
+- `PipSidewaysTest.kt`: PipSidewaysTest
 - `PlayOnTvTest.kt`: PlayOnTvTest
 - `RowDragTest.kt`: RowDragTest
 - `SmallRoundButtonsTest.kt`: SmallRoundButtonsTest
@@ -1693,6 +1705,8 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/pages
 
 - `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SearchTabsOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
+- `ManageVodGroupsPanelTest.kt`: ManageVodGroupsPanelTest
+- `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
@@ -1736,6 +1750,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
 - `ContinueWatchingPinTest.kt`: ContinueWatchingPinTest
+- `ExpandPosterTest.kt`: ExpandPosterTest
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
 - `HeroCentredRowTest.kt`: HeroCentredRowTest
 - `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
@@ -1762,12 +1777,16 @@ shared helpers: `docs/HELPERS.md`.
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
+- `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
+- `RememberedSpeedTest.kt`: RememberedSpeedTest
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
+- `SecondSubtitleAutoTest.kt`: SecondSubtitleAutoTest
+- `SecondSubtitlePlacementTest.kt`: SecondSubtitlePlacementTest
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `StandbyReleaseTest.kt`: StandbyReleaseTest
@@ -1781,6 +1800,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
 
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
+- `IecReceiverFormatsTest.kt`: IecReceiverFormatsTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
 
@@ -1791,6 +1811,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
 - `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest
+- `LayoutHeldBackTest.kt`: LayoutHeldBackTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
@@ -3278,7 +3299,6 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandSearch.kt`: OnDemandSearchResults, rememberOnDemandSearchResults(), OnDemandSearchRow()
 - `OnDemandSeeAll.kt`: OnDemandSeeAll()
 - `OnDemandStreams.kt`: OnDemandEntryPoint, shownSourceName(), onDemandRepository(), OnDemandStreams
-- `OnDemandTopBar.kt`: OnDemandTopLineHeight, OnDemandTopBar(), OnDemandUnderTopBar(), KindTab()
 - `OnDemandViewModel.kt`: OnDemandSection, OnDemandUiState, OnDemandTarget, OnDemandViewModel, rethrowCancel(), interleaveByPlaylist()
 - `PlaylistDownloadActions.kt`: PlaylistDownloadPick, PlaylistDownloadActionState, CatalogDownloadActionState, activeDownloadProfile(), rememberMatchedDownloadAction(), rememberPlaylistDownloadAction(), rememberCatalogDownloadAction()
 - `PlaylistDownloadFolderPicker.kt`: PlaylistDownloadFolderPicker()
@@ -3345,7 +3365,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveWatchStats.kt`: watchStatsActivity()
 - `LocalTsPlaylistTracker.kt`: LocalTsPlaylistTracker
 - `LowMemoryLoadControl.kt`: LowMemoryLoadControl
-- `ReplaySpeed.kt`: applyReplaySpeed()
 - `TsSegmenter.kt`: TsSegmenter
 - `XtreamMediaDataSourceFactory.kt`: XtreamMediaDataSourceFactory
 
@@ -3921,7 +3940,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackMatchText.kt`: playbackMatchText(), refinePlaybackText()
 - `PlaybackSpeedAwareAudioRenderer.kt`: PlaybackSpeedAwareAudioRenderer
 - `PlaybackSpeedAwareAudioSink.kt`: PlaybackSpeedAwareAudioSink
-- `PlaybackSpeeds.kt`: PLAYBACK_SPEEDS, playbackSpeedLabel()
 - `PlaybackStateTimingListener.kt`: PlaybackStateTimingListener
 - `PlaybackUrlCredentials.kt`: hasLikelyExpiringPlaybackCredentials()
 - `PlayerAspectScaleUtils.kt`: AspectMode, aspectModeAppliedToExoSurface(), nextAspectMode(), aspectModeLabel(), AspectScale, LibassOverlayMargins, libassOverlayMargins(), transformedChildBoundsInParent(), aspectModeNeedsVideoAspect(), readViewAspectRatio(), +6
@@ -3973,7 +3991,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), untriedSources(), nextSourceFallbackCandidate(), sourceFallbackKey()
-- `PlayerRuntimeControllerSpeed.kt`: loadRememberedSpeed(), rememberSpeed(), normalSpeedForLive()
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
@@ -4103,10 +4120,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
-
-## tv/ui/screens/player/iec
-
-- `IecReceiverFormats.kt`: IecReceiverFormats, IecReceiverReader
 
 ## tv/ui/screens/plugin
 
