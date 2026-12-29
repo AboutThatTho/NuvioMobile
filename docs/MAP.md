@@ -1552,6 +1552,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MuiTidyCardsTest.kt`: MuiTidyCardsTest
 - `OnDemandEpisodeListTest.kt`: OnDemandEpisodeListTest
+- `OnDemandFailedImportTest.kt`: OnDemandFailedImportTest
 - `OnDemandFingerScrollTest.kt`: OnDemandFingerScrollTest
 - `OnDemandFirstTest.kt`: OnDemandFirstTest
 - `OnDemandGroupNameTest.kt`: OnDemandGroupNameTest
