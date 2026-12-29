@@ -57,6 +57,8 @@ class OnDemandFailedImportTest {
     @Volatile private var whole: () -> MockResponse = { list("1", "2", "3", "4") }
     @Volatile private var ofGroup: (String) -> MockResponse = { body("""{"user_info":{"auth":0}}""") }
 
+    @Volatile private var series: () -> MockResponse = { body("[]") }
+
     private fun body(text: String) = MockResponse().setBody(text)
     private fun error() = MockResponse().setResponseCode(500)
     private fun noAnswer() = MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START)
@@ -70,6 +72,7 @@ class OnDemandFailedImportTest {
             override fun dispatch(request: RecordedRequest): MockResponse = when (request.requestUrl?.queryParameter("action")) {
                 "get_vod_categories" -> groups()
                 "get_vod_streams" -> request.requestUrl?.queryParameter("category_id")?.let { ofGroup(it) } ?: whole()
+                "get_series" -> series()
                 else -> body("[]")
             }
         }
@@ -188,8 +191,32 @@ class OnDemandFailedImportTest {
         assertEquals(null, problem)
     }
 
-    private fun usePlaylistLink(entries: String) {
-        playlists.value = listOf(PlaylistSource("p", "Provider", server.url("/get.php?username=u&password=p").toString(), importVod = true, vodInPlaylist = true))
+    private fun assertNoProblem() {
+        assertEquals(null, problem)
+        assertTrue("the next import is in a day", System.currentTimeMillis() - importedAt in 0..60_000)
+    }
+
+    @Test fun `a provider without series that sends no list is no problem`() {
+        series = { body("""{"user_info":{"auth":1}}""") }
+        whole = { list("1", "2", "3", "4", "5") }
+        import()
+        assertEquals(saved + "5", titles())
+        assertEquals(0, db.count("p", VodKind.SERIES))
+        assertNoProblem()
+    }
+
+    @Test fun `saved series stay when the provider sends no list`() {
+        db.replace("p", VodKind.SERIES, listOf("s" to "Shows"), sequenceOf(film("7").copy(kind = VodKind.SERIES, categoryId = "s")))
+        series = { body("""{"user_info":{"auth":1}}""") }
+        import()
+        assertEquals(1, db.count("p", VodKind.SERIES))
+        assertEquals(listOf("Shows"), db.categories(VodKind.SERIES).map { it.name })
+        assertEquals(saved, titles())
+        assertToldAndRetried()
+    }
+
+    private fun usePlaylistLink(entries: String, vodInPlaylist: Boolean = true) {
+        playlists.value = listOf(PlaylistSource("p", "Provider", server.url("/get.php?username=u&password=p").toString(), importVod = true, vodInPlaylist = vodInPlaylist))
         file.parentFile!!.mkdirs()
         file.writeText("#EXTM3U\n$entries")
     }
@@ -202,8 +229,17 @@ class OnDemandFailedImportTest {
         assertNothingChanged()
     }
 
-    @Test fun `playlist titles are still read from the playlist when the provider fails`() {
+    @Test fun `with nothing saved, a playlist link is read when its provider sends no list`() {
         usePlaylistLink(entry)
+        db.replace("p", VodKind.MOVIE, emptyList(), emptySequence())
+        whole = { body("""{"user_info":{"auth":0}}""") }
+        import()
+        assertEquals(listOf("m3u:http://example.test/movie/u/p/9.mp4"), titles())
+        assertNoProblem()
+    }
+
+    @Test fun `playlist titles are still read from the playlist when the provider fails`() = listOf(true, false).forEach { known ->
+        usePlaylistLink(entry, vodInPlaylist = known)
         db.replace("p", VodKind.MOVIE, listOf("Old" to "Old"), sequenceOf(film("1").copy(id = "m3u:old", categoryId = "Old")))
         whole = ::error; ofGroup = { error() }
         import()
