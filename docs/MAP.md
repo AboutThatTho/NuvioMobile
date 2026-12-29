@@ -120,6 +120,10 @@ shared helpers: `docs/HELPERS.md`.
 - `CloudDebridModule.kt`: CloudDebridModule
 - `MusicGeminiModule.kt`: MusicGeminiModule
 
+## tv/core/diagnostics
+
+- `AppHealthWatch.kt`: AppHealthWatch, SharedThreads
+
 ## tv/core/discover
 
 - `DiscoverAiTags.kt`: DISCOVER_AI_TAGS_MAX_AGE_MS, DISCOVER_AI_TAG_BATCH, DISCOVER_AI_TAG_ID, DiscoverAiTagEntry, DiscoverAiTagWaiting, DiscoverAiTagState, discoverTagRoundDue(), discoverTitlesWithTags(), discoverNeedsTags(), discoverTagsFresh(), +4
@@ -181,6 +185,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/image
 
 - `DiscoverMixArt.kt`: DiscoverMixArt
+- `PictureRescue.kt`: PictureRescue, pictureIsMissing()
+- `PictureThreads.kt`: ownPictureThreads()
 - `ScrollAwareDecodeLock.kt`: RemoteScroll, ScrollAwareDecodeLock
 - `SizedArtworkUrl.kt`: sizedHomeArtworkUrl()
 
@@ -335,6 +341,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/util
 
+- `BoundedCache.kt`: boundedCache()
 - `KnownText.kt`: KnownText, knownText()
 - `LanguagePacks.kt`: LanguagePacks, localizedContext()
 - `PlainMessage.kt`: plainMessage(), plainStateMessage(), explainedReason()
@@ -1387,6 +1394,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/image
 
+- `PictureRescueTest.kt`: PictureRescueTest
+- `PictureThreadsTest.kt`: PictureThreadsTest
 - `ScrollAwareDecodeLockTest.kt`: ScrollAwareDecodeLockTest
 
 ## app/src/test/java/com/nuvio/tv/core/launcher
@@ -1459,6 +1468,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/util
 
 - `AppLocaleContextTest.kt`: AppLocaleContextTest
+- `BoundedCacheTest.kt`: BoundedCacheTest
 - `KnownTextTest.kt`: KnownTextTest
 - `LanguagePacksTest.kt`: LanguagePacksTest
 - `PlainMessageTest.kt`: PlainMessageTest
@@ -2332,7 +2342,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/diagnostics
 
-- `AppHealthWatch.kt`: AppHealthWatch, SharedThreads
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
@@ -2342,8 +2351,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CustomPosterFallbackInterceptor.kt`: CustomPosterFallbackInterceptor
 - `HardwareBitmapSettingInterceptor.kt`: HardwareBitmapSettingInterceptor
 - `ImageInvalidationBus.kt`: ImageInvalidationBus
-- `PictureRescue.kt`: PictureRescue, pictureIsMissing()
-- `PictureThreads.kt`: ownPictureThreads()
 - `PlaybackDecodeGate.kt`: PlaybackDecodeGate
 - `PlaybackImageCache.kt`: PlaybackImageCache, PlaybackImageCacheBudget
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
@@ -2631,7 +2638,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppLocaleContext.kt`: withAppLocale(), useAppLocaleForFormats(), languageOnly()
 - `AppLogo.kt`: readAppLogoBytes()
-- `BoundedCache.kt`: boundedCache()
 - `EpisodeReleaseDateParser.kt`: parseEpisodeReleaseLocalDate(), isEpisodeReleaseAired(), parseEpisodeReleaseInstant(), selectEpisodeReleaseValue()
 - `EpochDayMath.kt`: isLeapYear(), daysInMonth(), daysSinceEpoch(), decimalAt(), fractionMillisAt()
 - `Graphemes.kt`: firstGraphemeOrNull()
