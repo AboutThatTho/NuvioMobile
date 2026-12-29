@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Playback speed is remembered. nuTube, Shorts, Music, movies and shows, and Live TV's catch-up and recordings each start at the speed you last picked there.
+- Every player has the same speeds: 0.25x, 0.5x, 0.75x, Normal, 1.25x, 1.5x, 1.75x and 2x. Shorts, catch-up and recordings have a Playback Speed choice for the first time.
+- nuTube: Picture-in-Picture and background audio keep the speed the video was playing at.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
 - Discover: Channels says when it can't load, with a Retry button.

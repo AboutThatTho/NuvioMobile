@@ -25,6 +25,7 @@ import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.player.playbackSpeedLabel
 
 /* The Shorts screen's buttons and its More menu (ShortsPlayer.kt has the screen). */
 
@@ -83,7 +84,9 @@ internal fun ShortsMoreMenu(
     downloaded: Boolean,
     info: YtVideoInfo?,
     channelHidden: Boolean,
+    speed: Float,
     onDownload: (() -> Unit)?,
+    onSpeed: () -> Unit,
     onPlaylists: () -> Unit,
     onDislike: () -> Unit,
     onChannel: (id: String, name: String) -> Unit,
@@ -100,6 +103,7 @@ internal fun ShortsMoreMenu(
             stringResource(if (info?.disliked == true) R.string.nutube_label_undislike else R.string.nutube_label_dislike),
             onClick = onDislike, enabled = info != null,
         )
+        NuvioMenuRow(stringResource(R.string.player_speed_title), onClick = onSpeed, value = playbackSpeedLabel(speed))
         info?.channelId?.let { id ->
             NuvioMenuRow(stringResource(R.string.nutube_open_channel), onClick = { onChannel(id, info.author) })
             if (!channelHidden) NuvioMenuRow(stringResource(R.string.nutube_block_channel), onClick = onHideChannel)

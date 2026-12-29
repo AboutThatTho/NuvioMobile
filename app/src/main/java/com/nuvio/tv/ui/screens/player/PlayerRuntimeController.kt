@@ -415,6 +415,7 @@ class PlayerRuntimeController(
         liveEdgeMs: Long = _playbackTimeline.value.liveEdgeMs
     ) {
         val liveCanGoBack = isLive && isYouTubeLive && duration >= LivePlaybackUiPolicy.GO_BACK_MIN_MS
+        if (isLive && !_uiState.value.isLive) normalSpeedForLive()
         if (_uiState.value.isLive != isLive || _uiState.value.liveCanGoBack != liveCanGoBack) {
             _uiState.update { it.copy(isLive = isLive, liveCanGoBack = liveCanGoBack) }
         }

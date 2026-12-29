@@ -1968,7 +1968,7 @@ fun LiveTvPlayerScreen(
                 else -> null
             }
             GearPanel(
-                startPage = gearStart,
+                startPage = gearStart, speed = if (archive) com.nuvio.tv.livetv.player.ReplaySpeed.speed else null, onPickSpeed = { com.nuvio.tv.livetv.player.ReplaySpeed.pick(viewModel.playback, it) },
                 channelName = if (isVideoPlaying) "" else ch.name,
                 qualityOptions = if (videoQualities.isEmpty()) emptyList() else
                     listOf(context.getString(com.nuvio.tv.R.string.mpb_auto) to (playback.videoHeight == videoQualities.first().height)) +

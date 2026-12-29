@@ -27,6 +27,7 @@ object YouTubeSettings {
     private const val KEY_TAB_ORDER = "tab_order"
     private const val KEY_REMEMBER_TAB = "remember_last_tab"
     private const val KEY_SPEED = "playback_speed"
+    private const val KEY_SHORTS_SPEED = "shorts_playback_speed"
     private const val KEY_VOLUME_OFFSET_DB = "volume_offset_db"
     private const val KEY_SPONSOR_NOTICE = "sponsorblock_notice"
     private const val KEY_SPONSOR_ASK = "sponsorblock_ask"
@@ -219,6 +220,10 @@ object YouTubeSettings {
     /** The playback speed you last picked on a YouTube video, used to start the next one. */
     fun playbackSpeed(context: Context) = prefs(context).getFloat(KEY_SPEED, 1f)
     fun setPlaybackSpeed(context: Context, speed: Float) = prefs(context).edit().putFloat(KEY_SPEED, speed).apply()
+
+    /** The same for Shorts, which keep their own. */
+    fun shortsSpeed(context: Context) = prefs(context).getFloat(KEY_SHORTS_SPEED, 1f)
+    fun setShortsSpeed(context: Context, speed: Float) = prefs(context).edit().putFloat(KEY_SHORTS_SPEED, speed).apply()
 
     /** How much louder or quieter nuTube sounds than the rest of the app, in dB. */
     val volumeOffsetChoices = listOf(0, -3, -6, -9, -12, 3, 6)

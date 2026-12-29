@@ -483,6 +483,8 @@ class LiveTvPlaybackController @Inject constructor(
 
     /** Live paused without the pause buffer (no room, setting off, couldn't record). */
     @Volatile internal var plainPausedLive = false
+    /** The player has the speed of catch-up and recordings ([ReplaySpeed]). */
+    internal var replaySpeedOn = false
     @Volatile internal var noRoomNoticeAt = 0L
 
     /**
