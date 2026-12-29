@@ -27,15 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.runtime.CompositionLocalProvider
-import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
-import com.nuvio.tv.ui.components.NuvioScrollDefaults
-import com.nuvio.tv.ui.components.NuvioSubTab
-import com.nuvio.tv.ui.components.NuvioTabRow
-import com.nuvio.tv.ui.components.rowEdgeFade
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
@@ -89,11 +80,7 @@ internal fun LibraryViewModeRow(
             modes.forEach { mode ->
                 val selected = mode == selectedMode
                 NuvioTab(
-                    text = when (mode) {
-                        LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
-                        LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud)
-                        LibraryViewMode.Servers -> stringResource(R.string.library_source_servers)
-                    },
+                    text = mode.label(),
                     selected = selected,
                     onClick = { onSelected(mode) },
                     modifier = if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier
@@ -113,84 +100,105 @@ internal fun CloudRefreshButton(refreshing: Boolean, onClick: () -> Unit) {
     } else NuvioTab(text = label, selected = false, onClick = onClick, enabled = !refreshing)
 }
 
-@OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-internal fun LibrarySelectorsRow(
-    listTabs: List<LibraryListTab>,
-    typeTabs: List<LibraryTypeTab>,
-    sortOptions: List<LibrarySortOption>,
-    genres: List<FilterOption>,
-    years: List<FilterOption>,
-    selectedListKey: String?,
-    selectedTypeTab: LibraryTypeTab?,
-    selectedSortOption: LibrarySortOption,
-    selectedGenre: String?,
-    selectedYear: String?,
-    selectedWatchedFilter: LibraryWatchedFilter,
-    primaryFocusRequester: FocusRequester,
-    upFocusRequester: FocusRequester,
-    expandedPicker: String?,
-    onExpandedChange: (String, Boolean) -> Unit,
+internal fun LibraryViewMode.label(): String = stringResource(
+    when (this) {
+        LibraryViewMode.Saved -> R.string.library_source_saved
+        LibraryViewMode.Cloud -> R.string.library_source_cloud
+        LibraryViewMode.Servers -> R.string.library_source_servers
+    }
+)
+
+/** One thing to choose about the saved titles: its choices and the one in use. [isOn]: it leaves titles out. */
+internal class LibraryFilter(
+    val key: String,
+    val title: String,
+    val value: String,
+    val selected: String?,
+    val options: List<LibraryOption>,
+    val isOn: Boolean = false,
+    val onSelect: (String) -> Unit
+)
+
+/** Everything to choose about the saved titles; [narrowing] is Type, Genre, Year and Watched, without the ones that have no choices. */
+internal class LibraryFilters(val list: LibraryFilter, val sort: LibraryFilter?, val narrowing: List<LibraryFilter>)
+
+/** Library's filters and sort orders from the page's [state], in words. */
+@Composable
+internal fun libraryFilters(
+    state: LibraryUiState,
     onSelectList: (String) -> Unit,
     onSelectType: (LibraryTypeTab) -> Unit,
     onSelectSort: (LibrarySortOption) -> Unit,
     onSelectGenre: (String?) -> Unit,
     onSelectYear: (String?) -> Unit,
-    onSelectWatchedFilter: (LibraryWatchedFilter) -> Unit,
-    /** A TV's: small tabs on one line, in place of two lines of boxes. */
-    oneLine: Boolean = false
+    onSelectWatchedFilter: (LibraryWatchedFilter) -> Unit
+): LibraryFilters {
+    val all = LibraryOption(stringResource(R.string.library_type_all), "__all__")
+    val type = state.selectedTypeTab
+    val watched = state.selectedWatchedFilter
+    return LibraryFilters(
+        list = LibraryFilter(
+            "list", stringResource(R.string.library_filter_list),
+            state.listTabs.firstOrNull { it.key == state.selectedListKey }?.localizedTitle() ?: stringResource(R.string.action_select),
+            state.selectedListKey, state.listTabs.map { LibraryOption(it.localizedTitle(), it.key) }, onSelect = onSelectList
+        ),
+        sort = if (state.availableSortOptions.isEmpty()) null else LibraryFilter(
+            "sort", stringResource(R.string.library_filter_sort), stringResource(state.selectedSortOption.labelResId), state.selectedSortOption.key,
+            state.availableSortOptions.map { LibraryOption(stringResource(it.labelResId), it.key) }
+        ) { key -> state.availableSortOptions.firstOrNull { it.key == key }?.let(onSelectSort) },
+        narrowing = listOfNotNull(
+            LibraryFilter(
+                "type", stringResource(R.string.library_filter_type), type?.let { localizedTypeLabel(it.key) } ?: all.label, type?.key,
+                state.availableTypeTabs.map {
+                    val label = if (it.key == LibraryTypeTab.ALL_KEY) it.label else {
+                        val countPart = it.label.substringAfterLast("(", "").removeSuffix(")")
+                        val localizedName = localizedTypeLabel(it.key)
+                        if (countPart.isNotBlank()) "$localizedName ($countPart)" else localizedName
+                    }
+                    LibraryOption(label, it.key)
+                },
+                isOn = type != null && type.key != LibraryTypeTab.ALL_KEY
+            ) { key -> state.availableTypeTabs.firstOrNull { it.key == key }?.let(onSelectType) },
+            if (state.availableGenres.isEmpty()) null else LibraryFilter(
+                "genre", stringResource(R.string.library_filter_genre), state.selectedGenre?.let { localizedGenreLabel(it) } ?: all.label, state.selectedGenre ?: all.value,
+                listOf(all) + state.availableGenres.map { LibraryOption("${localizedGenreLabel(it.label)} (${it.count})", it.key) },
+                isOn = state.selectedGenre != null
+            ) { key -> onSelectGenre(key.takeIf { it != all.value }) },
+            if (state.availableYears.isEmpty()) null else LibraryFilter(
+                "year", stringResource(R.string.library_filter_year), state.selectedYear ?: all.label, state.selectedYear ?: all.value,
+                listOf(all) + state.availableYears.map { LibraryOption("${it.label} (${it.count})", it.key) },
+                isOn = state.selectedYear != null
+            ) { key -> onSelectYear(key.takeIf { it != all.value }) },
+            LibraryFilter(
+                "watched", stringResource(R.string.library_filter_watched), stringResource(watched.labelResId), watched.key,
+                LibraryWatchedFilter.entries.map { LibraryOption(stringResource(it.labelResId), it.key) },
+                isOn = watched != LibraryWatchedFilter.ALL
+            ) { key -> LibraryWatchedFilter.entries.firstOrNull { it.key == key }?.let(onSelectWatchedFilter) }
+        )
+    )
+}
+
+/** The filters on a phone or tablet: two lines of boxes, each with its drop-down. A TV has [LibraryTopLine]. */
+@Composable
+internal fun LibrarySelectorsRow(
+    filters: LibraryFilters,
+    primaryFocusRequester: FocusRequester,
+    upFocusRequester: FocusRequester,
+    expandedPicker: String?,
+    onExpandedChange: (String, Boolean) -> Unit
 ) {
-    val selectedListLabel = listTabs.firstOrNull { it.key == selectedListKey }?.localizedTitle()
-        ?: stringResource(R.string.action_select)
-    val selectedTypeLabel = selectedTypeTab?.let {
-        if (it.key == LibraryTypeTab.ALL_KEY) stringResource(R.string.library_type_all) else localizedTypeLabel(it.key)
-    } ?: stringResource(R.string.library_type_all)
-    val selectedSortLabel = stringResource(selectedSortOption.labelResId)
-    val allLabel = stringResource(R.string.library_type_all)
-    val selectedGenreLabel = selectedGenre?.let { localizedGenreLabel(it) } ?: allLabel
-    val selectedYearLabel = selectedYear ?: allLabel
-
-    val all = LibraryOption(allLabel, "__all__")
-    val firstLine = listOfNotNull(
-        LibraryFilter("list", stringResource(R.string.library_filter_list), selectedListLabel, selectedListKey,
-            listTabs.map { LibraryOption(it.localizedTitle(), it.key) }) { onSelectList(it) },
-        LibraryFilter("type", stringResource(R.string.library_filter_type), selectedTypeLabel, selectedTypeTab?.key,
-            typeTabs.map {
-                val label = if (it.key == LibraryTypeTab.ALL_KEY) it.label else {
-                    val countPart = it.label.substringAfterLast("(", "").removeSuffix(")")
-                    val localizedName = localizedTypeLabel(it.key)
-                    if (countPart.isNotBlank()) "$localizedName ($countPart)" else localizedName
-                }
-                LibraryOption(label, it.key)
-            }) { key -> typeTabs.firstOrNull { it.key == key }?.let(onSelectType) },
-        if (sortOptions.isEmpty()) null else LibraryFilter("sort", stringResource(R.string.library_filter_sort), selectedSortLabel, selectedSortOption.key,
-            sortOptions.map { LibraryOption(stringResource(it.labelResId), it.key) }) { key -> sortOptions.firstOrNull { it.key == key }?.let(onSelectSort) }
-    )
-    val secondLine = listOfNotNull(
-        if (genres.isEmpty()) null else LibraryFilter("genre", stringResource(R.string.library_filter_genre), selectedGenreLabel, selectedGenre ?: all.value,
-            listOf(all) + genres.map { LibraryOption("${localizedGenreLabel(it.label)} (${it.count})", it.key) }) { key -> onSelectGenre(key.takeIf { it != all.value }) },
-        if (years.isEmpty()) null else LibraryFilter("year", stringResource(R.string.library_filter_year), selectedYearLabel, selectedYear ?: all.value,
-            listOf(all) + years.map { LibraryOption("${it.label} (${it.count})", it.key) }) { key -> onSelectYear(key.takeIf { it != all.value }) },
-        LibraryFilter("watched", stringResource(R.string.library_filter_watched), stringResource(selectedWatchedFilter.labelResId), selectedWatchedFilter.key,
-            LibraryWatchedFilter.entries.map { LibraryOption(stringResource(it.labelResId), it.key) }) { key ->
-            LibraryWatchedFilter.entries.firstOrNull { it.key == key }?.let(onSelectWatchedFilter)
-        }
-    )
-
-    if (oneLine) {
-        LibraryFilterLine(firstLine + secondLine, primaryFocusRequester, upFocusRequester, expandedPicker, onExpandedChange)
-        return
-    }
+    val (type, rest) = filters.narrowing.partition { it.key == "type" }
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        listOf(firstLine, secondLine).forEachIndexed { line, filters ->
+        listOf(listOf(filters.list) + type + listOfNotNull(filters.sort), rest).forEachIndexed { line, boxes ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
-                filters.forEach { filter ->
+                boxes.forEach { filter ->
                     LibraryDropdownPicker(
                         modifier = Modifier.weight(1f).then(if (filter.key == "list") Modifier.focusRequester(primaryFocusRequester) else Modifier),
                         upFocusRequester = upFocusRequester.takeIf { line == 0 },
@@ -201,53 +209,6 @@ internal fun LibrarySelectorsRow(
                         options = filter.options,
                         onExpandedChange = { onExpandedChange(filter.key, it) },
                         onSelect = { filter.onSelect(it.value) }
-                    )
-                }
-            }
-        }
-    }
-}
-
-private class LibraryFilter(
-    val key: String,
-    val title: String,
-    val value: String,
-    val selected: String?,
-    val options: List<LibraryOption>,
-    val onSelect: (String) -> Unit
-)
-
-/** Library's filters on a TV: one line of small tabs over the posters ("Genre: Drama ▾"), each with its drop-down. */
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun LibraryFilterLine(
-    filters: List<LibraryFilter>,
-    firstFocusRequester: FocusRequester,
-    upFocusRequester: FocusRequester,
-    expandedPicker: String?,
-    onExpandedChange: (String, Boolean) -> Unit
-) {
-    val scroll = rememberScrollState()
-    CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
-        NuvioTabRow(Modifier.fillMaxWidth().rowEdgeFade(scroll).horizontalScroll(scroll).padding(horizontal = NUVIO_TAB_LIFT_ROOM, vertical = NuvioTheme.spacing.xs)) {
-            filters.forEachIndexed { index, filter ->
-                Box {
-                    MenuButton({ onExpandedChange(filter.key, true) }) { place, open ->
-                        NuvioSubTab(
-                            text = stringResource(R.string.library_filter_value, filter.title, filter.value) + " ▾",
-                            selected = false,
-                            onClick = open,
-                            modifier = place
-                                .then(if (index == 0) Modifier.focusRequester(firstFocusRequester) else Modifier)
-                                .focusProperties { up = upFocusRequester }
-                        )
-                    }
-                    if (expandedPicker == filter.key) NuvioChoiceMenu(
-                        title = filter.title,
-                        choices = filter.options.map { NuvioChoice(it, it.label) },
-                        selected = filter.options.firstOrNull { it.value == filter.selected },
-                        onPick = { filter.onSelect(it.value) },
-                        onDismiss = { onExpandedChange(filter.key, false) }
                     )
                 }
             }

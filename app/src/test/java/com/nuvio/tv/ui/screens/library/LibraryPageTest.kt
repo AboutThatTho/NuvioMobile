@@ -164,13 +164,21 @@ class LibraryPageTest {
     private fun inGrid(name: String) = compose.onAllNodes(hasClickAction() and hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty()
     private fun shows(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
 
-    /** Opens [filter]'s drop-down and picks [choice]. */
-    private fun pick(filter: String, choice: String) {
-        compose.onNode(hasClickAction() and hasText(filter)).performSemanticsAction(SemanticsActions.RequestFocus)
-        compose.onNode(hasClickAction() and hasText(filter)).performSemanticsAction(SemanticsActions.OnClick)
+    private fun button(name: String) = compose.onNode(hasClickAction() and (hasText(name) or hasContentDescription(name)))
+    private fun press(name: String) {
+        button(name).performSemanticsAction(SemanticsActions.RequestFocus)
+        button(name).performSemanticsAction(SemanticsActions.OnClick)
+    }
+    private fun back() {
+        compose.runOnUiThread { @Suppress("DEPRECATION") org.robolectric.shadows.ShadowDialog.getLatestDialog().onBackPressed() }
         settle()
+    }
+
+    /** Opens the menus named and picks the last one, whose animation the test then steps through. */
+    private fun pick(vararg path: String) {
+        path.dropLast(1).forEach { press(it); settle() }
         compose.mainClock.autoAdvance = false
-        compose.onNode(hasClickAction() and hasText(choice)).performSemanticsAction(SemanticsActions.OnClick)
+        press(path.last())
     }
 
     @Test fun `the details follow the highlight, with what the library lacks filled in`() {
@@ -188,7 +196,7 @@ class LibraryPageTest {
     @Test fun `a filter gathers the old posters and deals out the new ones`() {
         show()
         highlight("Title 9") // Scrolls the posters up a little
-        pick("Genre: All ▾", "Comedy (12)")
+        pick("Filters", "Genre", "Comedy (12)")
         repeat(3) { compose.mainClock.advanceTimeByFrame() }
         compose.picture("library gather")
         assertTrue("the old posters are still there on their way back", inGrid("Title 2"))
@@ -200,41 +208,78 @@ class LibraryPageTest {
         settle()
         compose.picture("library dealt")
         assertTrue(inGrid("Title 1") && !inGrid("Title 2"))
-        compose.onNode(isFocused() and hasText("Genre: Comedy ▾")).assertExists()
-        val filters = compose.onNode(hasText("Genre: Comedy ▾")).fetchSemanticsNode().boundsInRoot
+        button("Filters (1)").assertIsFocused()
+        compose.onNodeWithText("Comedy").assertExists()
+        val filters = button("Filters (1)").fetchSemanticsNode().boundsInRoot
         assertTrue("the first line of new posters is whole", poster("Title 1").fetchSemanticsNode().let { it.boundsInRoot.top > filters.bottom && it.boundsInRoot.height >= it.size.height })
         compose.assertNothingCutOff { settle() }
     }
 
-    @Test fun `the drop-downs fit`() {
+    @Test fun `every menu fits`() {
         show()
-        for (filter in listOf("List: Favourites ▾", "Sort: Provider Order ▾", "Watched: All ▾")) {
-            compose.onNode(hasClickAction() and hasText(filter)).performSemanticsAction(SemanticsActions.RequestFocus)
+        for (name in listOf("Favourites", "Filters", "Sort", "More Actions")) {
+            button(name).performSemanticsAction(SemanticsActions.RequestFocus)
             settle()
-            compose.picture("library filter " + filter.substringBefore(':'))
-            compose.onNode(hasClickAction() and hasText(filter)).performSemanticsAction(SemanticsActions.OnClick)
+            compose.picture("library button $name")
+            press(name)
             settle()
-            compose.picture("library menu " + filter.substringBefore(':'))
+            compose.picture("library menu $name")
             compose.assertNothingCutOff { settle() }
-            compose.runOnUiThread { org.robolectric.shadows.ShadowDialog.getLatestDialog().onBackPressed() }
-            settle()
+            back()
         }
     }
 
-    @Test fun `Cloud keeps its place under the tabs`() {
+    @Test fun `Back in a filter's choices goes back to the filters, on the one it came from`() {
         show()
-        val tab = compose.onNode(hasClickAction() and hasText("Cloud"))
-        tab.performSemanticsAction(SemanticsActions.RequestFocus)
-        tab.performSemanticsAction(SemanticsActions.OnClick)
+        press("Filters"); settle()
+        press("Year"); settle()
+        compose.picture("library menu Year")
+        compose.onNode(isFocused() and hasText("All")).assertExists()
+        back()
+        compose.onNode(isFocused() and hasText("Year")).assertExists()
+        back()
+        button("Filters").assertIsFocused()
+    }
+
+    @Test fun `filters in use are shown, and cleared with one press`() {
+        show()
+        pick("Filters", "Genre", "Drama (12)"); compose.mainClock.autoAdvance = true; settle()
+        pick("Filters (1)", "Watched", "Unwatched"); compose.mainClock.autoAdvance = true; settle()
+        compose.onNodeWithText("Drama · Unwatched").assertExists()
+        press("Filters (2)"); settle()
+        compose.picture("library menu Filters in use")
+        compose.assertNothingCutOff { settle() }
+        back()
+        button("Clear Filters").performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
+        compose.picture("library filters in use")
+        compose.assertNothingCutOff { settle() }
+        press("Clear Filters")
+        settle()
+        assertTrue(inGrid("Title 1"))
+        button("Filters").assertIsFocused()
+    }
+
+    @Test fun `a list with the longest name leaves the buttons their room`() {
+        fixture.tabs.value = listOf(fixture.tab.copy(title = LONG_NAME))
+        show()
+        pick("Filters", "Genre", "Drama (12)"); compose.mainClock.autoAdvance = true; settle()
+        compose.picture("library long list")
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `Cloud is in the title's menu`() {
+        show()
+        press("Favourites"); settle()
+        press("Cloud"); settle()
         compose.picture("library cloud")
-        tab.assertIsFocused()
+        button("Cloud").assertIsFocused()
         compose.assertNothingCutOff { settle() }
     }
 
     @Test fun `a new order puts the highlight on the first poster`() {
         show()
-        pick("Sort: Provider Order ▾", "Title Z-A")
+        pick("Sort", "Title Z-A")
         compose.mainClock.autoAdvance = true
         settle()
         poster("Title 9").assertIsFocused()
@@ -243,7 +288,7 @@ class LibraryPageTest {
     @Test fun `Performance Mode changes the posters at once`() {
         PerformanceMode.set(PerformanceMode.Setting.ON)
         show()
-        pick("Genre: All ▾", "Comedy (12)")
+        pick("Filters", "Genre", "Comedy (12)")
         repeat(3) { compose.mainClock.advanceTimeByFrame() }
         assertTrue(inGrid("Title 1") && !inGrid("Title 2"))
     }

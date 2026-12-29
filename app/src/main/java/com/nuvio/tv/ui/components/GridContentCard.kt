@@ -361,6 +361,7 @@ fun GridContentCard(
                 focused = isFocused,
                 style = MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
+                fadeEnd = true,
                 modifier = Modifier
                     .clearAndSetSemantics {} // The card above says it
                     .then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
