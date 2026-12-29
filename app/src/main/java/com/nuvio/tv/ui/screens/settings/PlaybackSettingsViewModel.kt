@@ -63,6 +63,7 @@ import com.nuvio.tv.data.local.setBufferTargetSizeMb
 import com.nuvio.tv.data.local.setChapterTitleEnabled
 import com.nuvio.tv.data.local.setDecoderPriority
 import com.nuvio.tv.data.local.setDownmixEnabled
+import com.nuvio.tv.data.local.setShowDownloadButtons
 import com.nuvio.tv.data.local.setDownmixLfeLevel
 import com.nuvio.tv.data.local.setDv5ToDv81Enabled
 import com.nuvio.tv.data.local.setDv7HandlingMode
@@ -825,5 +826,9 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setNuvioPerformanceModeEnabled(enabled: Boolean) {
         playerSettingsDataStore.setNuvioPerformanceModeEnabled(enabled)
+    }
+
+    suspend fun setShowDownloadButtons(enabled: Boolean) {
+        playerSettingsDataStore.setShowDownloadButtons(enabled)
     }
 }

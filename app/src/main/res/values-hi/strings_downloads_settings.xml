@@ -22,4 +22,6 @@
     <string name="dls_backup">बैकअप</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">संगीत › लोकल से डाउनलोड किए गाने अपलोड करें</string>
+    <string name="dls_show_download_buttons">डाउनलोड बटन दिखाएं</string>
+    <string name="dls_show_download_buttons_hint">फ़िल्म और सीरीज़ पेजों और होम मेनू में डाउनलोड विकल्प दिखाएं।</string>
 </resources>

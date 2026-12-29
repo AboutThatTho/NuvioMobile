@@ -22,4 +22,6 @@
     <string name="dls_backup">Copie de rezervă</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Încarcă melodiile descărcate din Muzică › Local</string>
+    <string name="dls_show_download_buttons">Afișează butoanele de descărcare</string>
+    <string name="dls_show_download_buttons_hint">Afișează opțiunile de descărcare pe paginile de filme și seriale și în meniurile ecranului principal.</string>
 </resources>

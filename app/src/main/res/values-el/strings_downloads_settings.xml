@@ -22,4 +22,6 @@
     <string name="dls_backup">Αντίγραφο ασφαλείας</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Μεταφόρτωση ληφθέντων τραγουδιών από Μουσική › Τοπικά</string>
+    <string name="dls_show_download_buttons">Εμφάνιση κουμπιών λήψης</string>
+    <string name="dls_show_download_buttons_hint">Εμφανίζει επιλογές λήψης στις σελίδες ταινιών και σειρών και στα μενού της αρχικής οθόνης.</string>
 </resources>

@@ -22,4 +22,6 @@
     <string name="dls_backup">备份</string>
     <string name="dls_drive">Google 云端硬盘</string>
     <string name="dls_drive_hint">从 音乐 › 本地 上传已下载的歌曲</string>
+    <string name="dls_show_download_buttons">显示下载按钮</string>
+    <string name="dls_show_download_buttons_hint">在电影和剧集页面以及主页菜单中显示下载选项。</string>
 </resources>

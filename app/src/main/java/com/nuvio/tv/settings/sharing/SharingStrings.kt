@@ -536,6 +536,7 @@ internal object SharingStrings {
         "profile:player_settings/player_preference" to R.string.sharing_f_profile_player_settings_player_preference,
         "profile:player_settings/remember_audio_delay_per_device" to R.string.sharing_f_profile_player_settings_remember_audio_delay_per_device,
         "profile:player_settings/resize_mode" to R.string.sharing_f_profile_player_settings_resize_mode,
+        "profile:player_settings/show_download_buttons" to R.string.dls_show_download_buttons,
         "profile:player_settings/show_player_loading_status" to R.string.sharing_f_profile_player_settings_show_player_loading_status,
         "profile:player_settings/skip_intro_enabled" to R.string.sharing_f_profile_player_settings_skip_intro_enabled,
         "profile:player_settings/still_watching_enabled" to R.string.sharing_f_profile_player_settings_still_watching_enabled,

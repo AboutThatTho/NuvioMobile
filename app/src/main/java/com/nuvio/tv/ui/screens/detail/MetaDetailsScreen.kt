@@ -183,6 +183,9 @@ fun MetaDetailsScreen(
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
+    val showDownloadButtons by viewModel.showDownloadButtons.collectAsStateWithLifecycle(
+        initialValue = true
+    )
     val selectedComment = uiState.selectedComment
     var commentOverlayDirection by remember { mutableIntStateOf(0) }
     var restorePlayFocusAfterTrailerBackToken by rememberSaveable { mutableIntStateOf(0) }
@@ -708,7 +711,8 @@ fun MetaDetailsScreen(
                     onEpisodeManualPlayClick = playEpisodeManually,
                     onPlayClick = playTitle,
                     onDownload = onDownload?.takeIf {
-                        meta.apiType.equals("movie", ignoreCase = true) || isSeriesLikeType(meta.apiType)
+                        showDownloadButtons &&
+                            (meta.apiType.equals("movie", ignoreCase = true) || isSeriesLikeType(meta.apiType))
                     }?.let { download -> { video -> download(meta, video) } },
                     onPlayManuallyClick = playTitleManually,
                     onEpisodeStartFromBeginningClick = onEpisodeStartFromBeginningClick@{ video ->

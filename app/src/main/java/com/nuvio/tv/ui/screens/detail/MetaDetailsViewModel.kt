@@ -131,6 +131,9 @@ class MetaDetailsViewModel @Inject constructor(
     val effectiveAutoplayEnabled = playerSettingsDataStore.playerSettings
         .map(StreamAutoPlayPolicy::isEffectivelyEnabled)
         .distinctUntilChanged()
+    val showDownloadButtons = playerSettingsDataStore.playerSettings
+        .map { it.showDownloadButtons }
+        .distinctUntilChanged()
 
     internal var idleTimerJob: Job? = null
     internal var trailerFetchJob: Job? = null

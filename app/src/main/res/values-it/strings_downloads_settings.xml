@@ -22,4 +22,6 @@
     <string name="dls_backup">Backup</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Carica i brani scaricati da Musica › Locale</string>
+    <string name="dls_show_download_buttons">Mostra pulsanti di download</string>
+    <string name="dls_show_download_buttons_hint">Mostra le opzioni di download nelle pagine di film e serie e nei menu della schermata Home.</string>
 </resources>

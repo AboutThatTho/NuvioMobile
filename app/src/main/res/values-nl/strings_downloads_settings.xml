@@ -22,4 +22,6 @@
     <string name="dls_backup">Back-up</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Gedownloade nummers uploaden vanuit Muziek › Lokaal</string>
+    <string name="dls_show_download_buttons">Downloadknoppen tonen</string>
+    <string name="dls_show_download_buttons_hint">Toont downloadopties op film- en seriepagina\'s en in startschermmenu\'s.</string>
 </resources>

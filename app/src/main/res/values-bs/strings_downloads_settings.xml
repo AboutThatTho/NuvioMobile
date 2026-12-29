@@ -22,4 +22,6 @@
     <string name="dls_backup">Sigurnosna kopija</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Otpremi preuzete pjesme iz Muzika › Lokalno</string>
+    <string name="dls_show_download_buttons">Prikaži dugmad za preuzimanje</string>
+    <string name="dls_show_download_buttons_hint">Prikaži opcije za preuzimanje na stranicama filmova i serija i u menijima početnog ekrana.</string>
 </resources>
