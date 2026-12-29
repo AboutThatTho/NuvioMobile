@@ -12,6 +12,8 @@ public interface ServiceManager {
     void invalidateCache();
     void invalidateFormatCache();
     void warmUpCacheIfNeeded();
+    /** Whether the client a lookup starts with has its token and its player scripts: without them its first answer takes seconds. */
+    boolean isWarmedUp();
     void switchNextClient();
     void switchNextClientNow();
     /**

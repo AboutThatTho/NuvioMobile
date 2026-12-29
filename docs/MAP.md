@@ -1302,7 +1302,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +7
-- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUP_LOCK, resolveBlocking(), downloadChoices(), lookupKey(), lookup(), lookupById()
+- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUP_LOCK, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), lookup(), +1
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +20
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2

@@ -104,6 +104,13 @@ class NuTubeSabrTest {
         assertFalse(NuTubeSabr.isOff(nowMs = NuTubeSabr.OFF_MS))
     }
 
+    @Test fun `a video doesn't wait for the TV client to get ready, unless its sound is wanted`() {
+        assertTrue(startsWithoutTv(plain = false, tvSound = false, warmedUp = false))
+        assertFalse(startsWithoutTv(plain = false, tvSound = false, warmedUp = true))
+        assertFalse(startsWithoutTv(plain = false, tvSound = true, warmedUp = false))
+        assertFalse(startsWithoutTv(plain = true, tvSound = false, warmedUp = false))
+    }
+
     @Test fun `its sound tracks are named and ordered as a DASH manifest's`() {
         val surround = format("328", "audio/mp4; codecs=\"ec-3\"", "ja (original)", bitrate = 384_000)
         val info = info(formats = arrayOf(video, format("140", "audio/mp4; codecs=\"mp4a.40.2\"", "es-US (dubbed-auto)"), surround))

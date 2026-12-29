@@ -10,7 +10,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.LOOKUP_BUDGET_MS
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.LOOKUP_TIMEOUT_MS
@@ -94,8 +96,29 @@ internal fun YouTubeViewModel.resolveBlocking(
     cancelled: () -> Boolean = { false }
 ): YtPlayable = synchronized(LOOKUP_LOCK) {
     if (cancelled()) throw kotlinx.coroutines.CancellationException("lookup for $videoId no longer needed")
-    resolveLocked(videoId, title, thumbnail, plain || NuTubeSabr.isOff(), cancelled)
+    val tvSound = YouTubeSettings.audioPreference(context) != YouTubeSettings.AUDIO_AUTO
+    val withoutTv = startsWithoutTv(plain, tvSound, service.isWarmedUp())
+    resolveLocked(videoId, title, thumbnail, plain || withoutTv || NuTubeSabr.isOff(), cancelled).also { if (withoutTv) warmUpLater() }
 }
+
+/**
+ * Whether a lookup that could ask the TV client asks for plain streams instead, as it isn't [warmedUp]: VISIONOS answers those without
+ * a token, so the first video doesn't wait for one. Not when 5.1 or Dolby sound is preferred ([tvSound]): only the TV clients have it.
+ */
+internal fun startsWithoutTv(plain: Boolean, tvSound: Boolean, warmedUp: Boolean): Boolean = !plain && !tvSound && !warmedUp
+
+/** Gets the TV client ready for the next video, once this one has had time to start: BotGuard, which makes the token, needs the main thread. */
+private fun YouTubeViewModel.warmUpLater() {
+    if (tvWarmUp?.isActive == true) return
+    tvWarmUp = viewModelScope.launch(Dispatchers.IO) {
+        delay(WARM_UP_AFTER_MS)
+        runCatching { service.warmUpCacheIfNeeded() }
+        // When the token can't be made, lookups don't start this over at once.
+        delay(WARM_UP_AGAIN_MS)
+    }
+}
+private const val WARM_UP_AFTER_MS = 10_000L
+private const val WARM_UP_AGAIN_MS = 5 * 60_000L
 
 /** The qualities [target] can be downloaded in, best first. */
 internal suspend fun YouTubeViewModel.downloadChoices(target: YtDownloadTarget): List<YtDownloadChoice> = downloadChoices(target.videoId)

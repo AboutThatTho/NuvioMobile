@@ -406,6 +406,8 @@ class YouTubeViewModel @Inject constructor(
     internal val resolved = java.util.concurrent.ConcurrentHashMap<String, YtPlayable>()
     internal var resolvedAudioPrefVersion: Int = YouTubeSettings.audioPreferenceVersion
     internal var prefetchJob: Job? = null
+    /** Getting the TV client ready after a video that didn't wait for it (YouTubeViewModelItems). */
+    @Volatile internal var tvWarmUp: Job? = null
     internal var prefetchLookup: Deferred<Result<YtPlayable>>? = null
     internal var prefetchLookupId: String? = null
     internal val inflight = java.util.concurrent.ConcurrentHashMap<String, Deferred<Result<YtPlayable>>>()

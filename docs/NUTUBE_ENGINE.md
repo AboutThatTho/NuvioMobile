@@ -52,6 +52,9 @@ what it has and the server sends the next piece. `sabr-source/` plays them (Smar
 - The TV client needs a token, made in a hidden web page (seconds), good for 12 hours and kept between runs. `ensureLoaded` has the engine
   make it as nuTube opens (`warmUpCacheIfNeeded`). Anything that ends in `FormatInfoWrapper.resetClient()` (`invalidateCache()`,
   `importAccounts()`) throws it away: don't call those when nothing changed.
+- Until that is done (`ServiceManager.isWarmedUp`) a lookup asks for plain streams, so the first video doesn't wait: `resolveBlocking`,
+  which then has the TV client made ready 10 seconds later, for the next one. With Prefer 5.1 or Dolby sound TV is asked first all the same.
+  The scripts of the TV client and of the others are loaded under one lock, so don't warm up while a video is being looked up.
 - The lookup's log line (`YouTubeVM`) names the client and the HDR formats it gave (`hdr=`).
 
 ## Moving the pin
