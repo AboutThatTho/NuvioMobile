@@ -618,6 +618,7 @@ dependencies {
     implementation(project(":vpn-core"))
     // nuTube (SmartTube engine) and Music
     implementation(project(":mediaservicecore:youtubeapi"))
+    implementation(project(":sabr-source"))
     implementation(project(":mediaservicecore:sharedutils"))
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))

@@ -1,12 +1,18 @@
 package com.nuvio.tv.youtube
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The lookup a page hands to the player it opens. */
+@OptIn(ExperimentalCoroutinesApi::class)
 class NuTubeStartTest {
     private fun playable(url: String) = YtPlayable(url, "Title", null, "abc", emptyMap(), isLive = false)
 
@@ -24,5 +30,14 @@ class NuTubeStartTest {
         })
         NuTubeStart.hand("abc", CompletableDeferred<Result<YtPlayable>>().apply { cancel() })
         assertEquals("again", NuTubeStart.await("abc")?.getOrNull()?.url)
+    }
+
+    @Test fun `a player that closes ends the lookup it waited for`() = runTest {
+        val lookup = CompletableDeferred<Result<YtPlayable>>()
+        NuTubeStart.hand("abc", lookup)
+        val player = launch { NuTubeStart.await("abc") }
+        runCurrent()
+        player.cancelAndJoin()
+        assertTrue(lookup.isCancelled)
     }
 }

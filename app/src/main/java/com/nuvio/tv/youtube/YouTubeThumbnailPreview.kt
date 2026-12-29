@@ -18,6 +18,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import androidx.media3.common.TrackSelectionOverride
@@ -73,7 +74,7 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, 
     val player = remember(video.url) {
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(video.headers)
         ExoPlayer.Builder(context)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(context, http)))
+            .setMediaSourceFactory(NuTubeSabr.inFrontOf(DefaultMediaSourceFactory(DefaultDataSource.Factory(context, http)), http))
             .build().apply {
                 setAudioAttributes(PreviewAudioAttributes, false)
                 volume = 0f
@@ -114,6 +115,9 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, 
                     .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, indices)).build()
             }
             override fun onRenderedFirstFrame() { ready = true }
+            override fun onPlayerError(error: PlaybackException) {
+                if (NuTubeSabr.videoIdOf(video.url) != null) NuTubeSabr.turnOffForAWhile()
+            }
         }
         player.addListener(listener)
         listener.onTracksChanged(player.currentTracks)

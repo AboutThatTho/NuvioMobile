@@ -188,6 +188,7 @@ Everything since 1.3.0-beta.3.
 - German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
+- nuTube asks YouTube for videos the way SmartTube does, as YouTube's TV app first, and plays the streams that app gets (SABR). If one of them stops working, the video goes on from the same place with ordinary streams.
 - Player: a second subtitle you turn off stays off for that movie or show, also on the next episode, with another source and when you open it again.
 - Player: the next episode no longer shows the last episode's second subtitle, and the two subtitles are no longer drawn on top of each other.
 - Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.

@@ -94,7 +94,12 @@ fun YouTubeViewModel.refreshIfStale(maxAgeMs: Long = FEED_MAX_AGE_MS) {
 fun YouTubeViewModel.ensureLoaded() {
     if (feedRequested) return
     feedRequested = true
+    warmUpTv()
     selectTab(_state.value.tab)
+}
+/** The TV client, asked first, needs a token and the player's scripts, seconds of work: done while a video is being picked. */
+internal fun YouTubeViewModel.warmUpTv() {
+    viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { service.warmUpCacheIfNeeded() } }
 }
 fun YouTubeViewModel.refreshNow() {
     val current = _state.value

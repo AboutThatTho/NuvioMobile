@@ -4,6 +4,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.yield
 import java.util.concurrent.ConcurrentHashMap
 
@@ -37,13 +38,14 @@ object NuTubeStart {
      * one and takes its lookup along: that one is asked for again, or the spinner stayed for good.
      */
     suspend fun await(videoId: String): Result<YtPlayable>? {
-        val handed = pending.remove(videoId) ?: return NuTubeStreamRefresh.lookup(videoId)
+        val handed = pending.remove(videoId) ?: return NuTubeStreamRefresh.lookup(videoId, plain = false)
         return try {
             handed.await()
         } catch (e: CancellationException) {
-            currentCoroutineContext().ensureActive() // This player itself is closing
+            if (!currentCoroutineContext().isActive) handed.cancel() // This player itself is closing: nobody waits for it now
+            currentCoroutineContext().ensureActive()
             yield() // The closed player is off the list of who can look it up
-            NuTubeStreamRefresh.lookup(videoId)
+            NuTubeStreamRefresh.lookup(videoId, plain = false)
         }
     }
 }

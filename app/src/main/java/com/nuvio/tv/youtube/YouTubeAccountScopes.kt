@@ -224,6 +224,9 @@ object YouTubeAccountScopes {
 
             val savedBlob = savedBlob(prefs(context), want)
             if (savedBlob.isNullOrEmpty()) return false
+            // Signed out, and the saved copy says so too. Loading it again would count as an account change, which throws
+            // away the TV client's token: the next video then waits seconds for a new one.
+            if (svc.accounts.orEmpty().all { it == null } && svc.exportAccounts() == savedBlob) return false
             Log.i(TAG, "recover $want: restoring saved accounts")
             svc.importAccounts(savedBlob)
             selectFirstIfNoneLocked(svc)

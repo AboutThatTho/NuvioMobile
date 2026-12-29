@@ -40,6 +40,8 @@ import com.nuvio.tv.data.local.TrailerSettingsDataStore
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.data.repository.TraktRelatedService
 import com.nuvio.tv.data.trailer.TrailerService
+import com.nuvio.tv.youtube.NuTubeSabr
+import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.StateFlow
@@ -438,6 +440,15 @@ class PlayerViewModel @Inject constructor(
         } else null
 
         viewModelScope.launch {
+            // Another app can't play a nuTube SABR stream: it gets the video's plain one.
+            val sabrVideoId = NuTubeSabr.videoIdOf(url)
+            val plain = sabrVideoId?.let { NuTubeStreamRefresh.lookup(it, plain = true)?.getOrNull() }
+            if (sabrVideoId != null && plain == null) {
+                android.widget.Toast.makeText(activityContext, activityContext.getString(com.nuvio.tv.R.string.nutube_no_stream),
+                    android.widget.Toast.LENGTH_LONG).show()
+                onResult(false)
+                return@launch
+            }
             val cachedSubtitles = subtitleInputs?.let { inputs ->
                 try {
                     withTimeoutOrNull(10_000L) {
@@ -458,9 +469,9 @@ class PlayerViewModel @Inject constructor(
             val launched = try {
                 externalPlaybackTracker.launchPlayer(
                     metadata = metadata,
-                    url = url,
+                    url = plain?.url ?: url,
                     title = metadata.buildPlayerTitle(),
-                    headers = headers,
+                    headers = plain?.headers ?: headers,
                     resumePositionMs = resumePositionMs,
                     subtitles = cachedSubtitles,
                     nextEpisodeSnapshot = nextEpisodeSnapshot,

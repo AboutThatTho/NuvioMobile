@@ -997,7 +997,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMix.kt`: MixCardStep, mixCardStep(), countMixDown(), isInMix(), recomputeMixNextEpisode(), queuedNext(), takeQueuedNext(), leftQueue(), evaluateMixNextCard(), playMixNext()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
 - `PlayerRuntimeControllerNextEpisodeReady.kt`: NEXT_EPISODE_LEAD_MS, readyNextEpisode(), nextEpisodePick()
-- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeErrorMessage()
+- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeStartPosition(), nuTubeErrorMessage()
 - `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()
@@ -1244,6 +1244,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll()
+- `NuTubeSabr.kt`: NuTubeSabr, SabrErrorPolicy
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
 - `NuTubeSeekPictures.kt`: NuTubeSeekPictures
@@ -1297,12 +1298,13 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeTabHide.kt`: hideTabFromStrip()
 - `YouTubeTabMenu.kt`: YouTubeTabMenu(), youTubeTabCarried()
+- `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
-- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +7
-- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), resolveBlocking(), downloadChoices(), lookup(), lookupById()
+- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), warmUpTv(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), +8
+- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), StreamLookup, +2
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
-- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +18
+- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +20
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
 - `YouTubeVoiceSearch.kt`: YouTubeVoiceSearch, rememberYouTubeVoiceSearch(), listeningGlow()
 
@@ -1762,6 +1764,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
+- `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
@@ -1863,6 +1866,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
 - `NuTubeRefusedLinksTest.kt`: NuTubeRefusedLinksTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
+- `NuTubeSabrTest.kt`: NuTubeSabrTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
@@ -1875,6 +1879,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
+- `YouTubeAccountRecoverTest.kt`: YouTubeAccountRecoverTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
@@ -2166,6 +2171,129 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
+
+## sabr-source
+
+- `build.gradle.kts`: protobufVersion, playerLibraries
+
+## sabr-source/src/main/java/com/nuvio/sabr
+
+- `DefaultSabrChunkSource.java`
+- `GoogleVideoHosts.java`
+- `SabrErrors.java`
+- `SabrMediaPeriod.java`
+- `SabrMediaSource.java`
+- `SabrSampleDeduplicator.java`
+- `ValidatedNetwork.java`
+
+## sabr-source/src/main/java/com/nuvio/sabr/manifest
+
+- `AdaptationSet.java`
+- `Representation.java`
+- `SabrCdnSelector.java`
+- `SabrManifest.java`: SabrManifest
+- `SabrManifestParser.java`
+- `SabrSession.java`
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser
+
+- `SabrProcessor.java`: SabrProcessor
+- `SabrStream.java`: SabrStream
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/adapter
+
+- `SabrFragmentedMp4Adapter.java`
+- `SabrMatroskaAdapter.java`
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/exceptions
+
+- `BrokenPartError.java`: BrokenPartError
+- `BrokenResponseError.java`: BrokenResponseError
+- `MediaSegmentMismatchError.java`: MediaSegmentMismatchError
+- `PoTokenError.java`: PoTokenError
+- `SabrBackoffError.java`: SabrBackoffError
+- `SabrProtocolError.java`: SabrProtocolError
+- `SabrReloadPlayerError.java`: SabrReloadPlayerError
+- `SabrStreamError.java`: SabrStreamError
+- `UnknownPartError.java`: UnknownPartError
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/misc
+
+- `EnabledTrackTypes.java`: EnabledTrackTypes
+- `SabrExtractorInput.java`
+- `Utils.java`: Utils
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/models
+
+- `ConsumedRange.java`: ConsumedRange
+- `FormatSelector.java`: FormatSelector
+- `SabrFormatMetadata.java`
+- `Segment.java`: Segment
+- `SelectedFormat.java`: SelectedFormat
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/parts
+
+- `FormatInitializedSabrPart.java`: FormatInitializedSabrPart
+- `MediaSeekSabrPart.java`: MediaSeekSabrPart
+- `MediaSegmentDataSabrPart.java`: MediaSegmentDataSabrPart
+- `MediaSegmentEndSabrPart.java`: MediaSegmentEndSabrPart
+- `MediaSegmentInitSabrPart.java`: MediaSegmentInitSabrPart
+- `PoTokenStatusSabrPart.java`: PoTokenStatusSabrPart
+- `RefreshPlayerResponseSabrPart.java`: RefreshPlayerResponseSabrPart
+- `SabrPart.java`: SabrPart
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/results
+
+- `ProcessFormatInitializationMetadataResult.java`: ProcessFormatInitializationMetadataResult
+- `ProcessLiveMetadataResult.java`: ProcessLiveMetadataResult
+- `ProcessMediaEndResult.java`: ProcessMediaEndResult
+- `ProcessMediaHeaderResult.java`: ProcessMediaHeaderResult
+- `ProcessMediaResult.java`: ProcessMediaResult
+- `ProcessSabrSeekResult.java`: ProcessSabrSeekResult
+- `ProcessStreamProtectionStatusResult.java`: ProcessStreamProtectionStatusResult
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/ump
+
+- `UMPDecoder.java`: UMPDecoder
+- `UMPInputStream.java`: UMPInputStream
+- `UMPPart.java`: UMPPart
+- `UMPPartId.java`: UMPPartId
+
+## sabr-source/src/test/java/com/nuvio/sabr
+
+- `DefaultSabrChunkSourceEndTest.java`: DefaultSabrChunkSourceEndTest
+- `DefaultSabrChunkSourceTest.java`: DefaultSabrChunkSourceTest
+- `GoogleVideoHostsTest.java`: GoogleVideoHostsTest
+- `SabrSampleDeduplicatorTest.java`: SabrSampleDeduplicatorTest
+- `TestManifests.java`
+
+## sabr-source/src/test/java/com/nuvio/sabr/manifest
+
+- `SabrCdnSelectorTest.java`: SabrCdnSelectorTest
+- `SabrManifestParserTest.java`: SabrManifestParserTest
+- `SabrManifestSessionTest.java`: SabrManifestSessionTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser
+
+- `SabrStreamBrokenResponseTest.java`: SabrStreamBrokenResponseTest
+- `SabrStreamLiveTest.java`: SabrStreamLiveTest
+- `SabrStreamRedirectTest.java`: SabrStreamRedirectTest
+- `SabrStreamSegmentStartTest.java`: SabrStreamSegmentStartTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser/adapter
+
+- `SabrFragmentedMp4AdapterTest.java`: SabrFragmentedMp4AdapterTest
+- `SabrMatroskaAdapterLiveTest.java`: SabrMatroskaAdapterLiveTest
+- `SabrMatroskaAdapterTest.java`: SabrMatroskaAdapterTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser/exceptions
+
+- `SabrProtocolErrorTest.java`: SabrProtocolErrorTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser/misc
+
+- `SabrExtractorInputLiveInitTest.java`: SabrExtractorInputLiveInitTest
+- `SabrExtractorInputTest.java`: SabrExtractorInputTest
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 
@@ -4310,7 +4438,6 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
-- `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 
 ## app/src/main/java/com/nuvio/vpn/android
 
