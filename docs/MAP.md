@@ -1687,6 +1687,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PipSidewaysTest.kt`: PipSidewaysTest
 - `PlayOnTvTest.kt`: PlayOnTvTest
 - `RowDragTest.kt`: RowDragTest
+- `SignInPageTest.kt`: SignInPageTest
 - `SmallRoundButtonsTest.kt`: SmallRoundButtonsTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest

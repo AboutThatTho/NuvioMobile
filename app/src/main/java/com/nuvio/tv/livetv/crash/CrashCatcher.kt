@@ -21,6 +21,7 @@ import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.MovieStartupTrace
+import com.nuvio.tv.core.runtime.BackgroundJobs
 import java.io.File
 import java.lang.ref.WeakReference
 import kotlin.system.exitProcess
@@ -266,17 +267,34 @@ object CrashCatcher {
         return out
     }
 
+    /** Who a network thread is asking, from the name OkHttp gives it meanwhile: a service we know, never an address. */
+    internal fun requestService(threadName: String): String? {
+        if (!threadName.startsWith("OkHttp http")) return null
+        val host = threadName.substringAfter("://", "").substringBefore('/').substringBefore(':')
+        return KNOWN_SERVICES.entries.firstOrNull { host == it.key || host.endsWith("." + it.key) }?.value ?: "another server"
+    }
+
+    private val KNOWN_SERVICES = mapOf(
+        "themoviedb.org" to "TMDB", "tmdb.org" to "TMDB", "trakt.tv" to "Trakt", "simkl.com" to "Simkl",
+        "mdblist.com" to "MDBList", "v3-cinemeta.strem.io" to "Cinemeta", "espn.com" to "ESPN", "thesportsdb.com" to "TheSportsDB",
+        "github.com" to "GitHub", "nuvio.tv" to "Nuvio account", "supabase.co" to "Nuvio account",
+    )
+
     private fun busyReport(app: Context, pct: Double, tick: Long): String {
         // Five seconds of looking: each thread's processor time, and what the app's threads run
         // (sampled 20 times).
         val before = threadTicks()
         val started = SystemClock.elapsedRealtime()
         val ownLines = HashMap<String, HashMap<String, Int>>()
+        val asked = HashMap<String, Int>()
+        val jobs = HashMap<String, Int>()
         val mainThread = Looper.getMainLooper().thread
         repeat(20) {
             try { Thread.sleep(250) } catch (_: InterruptedException) { return@repeat }
             runCatching {
+                BackgroundJobs.running.forEach { jobs[it] = (jobs[it] ?: 0) + 1 }
                 Thread.getAllStackTraces().forEach { (t, stack) ->
+                    requestService(t.name)?.let { asked[it] = (asked[it] ?: 0) + 1 }
                     if (t.state != Thread.State.RUNNABLE) return@forEach
                     val key = if (t === mainThread) "main" else t.name.take(15)
                     val lines = ownLines.getOrPut(key) { HashMap() }
@@ -305,6 +323,14 @@ object CrashCatcher {
             appendLine("Busiest threads (% of one core over 5 s):")
             if (busiest.isEmpty()) appendLine("    (none stood out)")
             busiest.forEach { (name, used, _) -> appendLine("    ${used.toInt()}%  $name") }
+            fun seen(title: String, counts: Map<String, Int>) {
+                if (counts.isEmpty()) return
+                appendLine()
+                appendLine("$title (times seen in 20 looks):")
+                counts.entries.sortedByDescending { it.value }.take(8).forEach { (what, n) -> appendLine("    ${n}x  $what") }
+            }
+            seen("Background jobs", jobs)
+            seen("Requests under way", asked)
             busiest.map { it.first }.distinct().forEach { name ->
                 // Several threads can share a name (the pool threads): their samples go together.
                 val lines = ownLines.entries.filter { it.key == name || (name != "main" && it.key.startsWith(name)) }
