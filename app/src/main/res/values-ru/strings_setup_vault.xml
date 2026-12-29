@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Сохраняет настройки, избранное, плейлисты и входы.</string>
     <string name="setup_vault_needs_nuvio">Сначала войдите в Nuvio. Так находятся ваши сохранённые настройки.</string>
     <string name="setup_vault_join_title">Подтвердить это устройство</string>
-    <string name="setup_vault_join_body">Откройте последнюю версию приложения на устройстве, которое уже синхронизируется, и это подключится само.</string>
-    <string name="setup_vault_wait_title">Ожидание другого устройства</string>
+    <string name="setup_vault_join_body">Откройте последнюю версию Nuvio Launcher на устройстве, которое вы настроили первым, и сохранённые настройки придут сюда сами.</string>
+    <string name="setup_vault_wait_title">Сохранённые настройки пока не открываются</string>
     <string name="setup_vault_use_drive">Взять копию из Google Диска</string>
-    <string name="setup_vault_use_drive_note">Заполнит это устройство сейчас. Когда сохранённые настройки откроются, вы выберете, что оставить.</string>
+    <string name="setup_vault_use_drive_note">Нет доступа к тому устройству? Войдите в Google, чтобы взять старую копию.</string>
     <string name="setup_vault_drive_none">На этом Google Диске нет копии Nuvio.</string>
     <string name="setup_vault_later_note">Это устройство продолжит проверять и присоединится само, как только сможет.</string>
     <string name="setup_vault_compare">Проверьте, что оба устройства показывают это число, и подтвердите на обоих.</string>

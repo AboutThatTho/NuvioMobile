@@ -3,11 +3,8 @@ package com.nuvio.tv.ui.screens.setup
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
@@ -17,11 +14,14 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
-import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.DeviceAction
 import com.nuvio.tv.core.launcher.LocalAdbSetup
+import com.nuvio.tv.core.launcher.PairingCodeNeededException
 import com.nuvio.tv.core.launcher.PhonePairingSession
+import com.nuvio.tv.core.launcher.PhonePairingSession.State
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -45,17 +45,24 @@ import org.robolectric.annotation.GraphicsMode
 class PhoneSetupWelcomeTest {
     @get:Rule val compose = createComposeRule()
 
-    private object NoSetup : LocalAdbSetup {
-        override suspend fun setUp(pairingPort: Int?, pairingCode: String?, connectPort: Int?, onStep: (SetupStep) -> Unit) = Result.success(Unit)
+    /** What the TV's own setup answers. */
+    private var result: Result<Unit> = Result.success(Unit)
+    private var runs = 0
+    private val setup = object : LocalAdbSetup {
+        override suspend fun setUp(pairingPort: Int?, pairingCode: String?, connectPort: Int?, onStep: (SetupStep) -> Unit): Result<Unit> {
+            runs++
+            onStep(SetupStep.CONNECT)
+            return result
+        }
         override suspend fun run(action: DeviceAction, connectPort: Int?) = Result.success("")
     }
 
-    private val session = PhonePairingSession(ApplicationProvider.getApplicationContext<Context>(), NoSetup)
+    private val session = PhonePairingSession(ApplicationProvider.getApplicationContext<Context>(), setup)
     private val calls = mutableListOf<String>()
 
     private fun show() {
         compose.setContent {
-            NuvioTheme { PhoneSetupWelcome(session, false, {}, { emptyList() }, null, {}, { calls += "tv" }, { calls += "skip" }, { calls += "done" }) }
+            NuvioTheme { PhoneSetupWelcome(session, false, { true }, {}, { calls += "tv" }, { calls += "skip" }, { calls += "done" }) }
         }
         compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()
@@ -93,35 +100,59 @@ class PhoneSetupWelcomeTest {
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Check TV Settings")).fetchSemanticsNodes().isNotEmpty() }
     }
 
-    @Test fun `a phone still on the service's page after signing in is called back, until it is`() {
+    @Test fun `once a phone has the page the TV shows the steps, and the code again when asked, until it is scanned`() {
         session.startPhoneServer()
         val url = session.phoneUrl
         assumeNotNull(url)
-        URL("$url/api/status?away=1").readText()
         show()
-        val callBack = hasText("Connected. Go back to the setup page on your phone.")
-        compose.waitUntil(5_000) { compose.onAllNodes(callBack).fetchSemanticsNodes().isNotEmpty() }
-        compose.waitUntil(5_000) { URL("$url/api/status").readText(); compose.onAllNodes(callBack).fetchSemanticsNodes().isEmpty() }
+        compose.onNodeWithText("Scan to Get Started").assertExists()
+        URL(url).readText()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Setting Up Your TV")).fetchSemanticsNodes().isNotEmpty() }
+        result = Result.failure(PairingCodeNeededException())
+        session.submit(null)
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Show the QR Code")).fetchSemanticsNodes().isNotEmpty() }
+        button("Show the QR Code").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Scan to Get Started")).fetchSemanticsNodes().isNotEmpty() }
+        URL(url).readText()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Setting Up Your TV")).fetchSemanticsNodes().isNotEmpty() }
     }
 
-    @Test fun `the longest Fire TV texts leave nothing cut off`() {
-        val failure = "\"Allow debugging?\" wasn't answered on the TV. Try again, tick Always allow, then choose OK. If the TV doesn't ask, turn ADB debugging off and on first."
-        var failed by mutableStateOf(false)
+    @Test fun `a run that fails says why on the TV, and Try Again runs it once more without the phone`() {
+        session.startPhoneServer()
+        val url = session.phoneUrl
+        assumeNotNull(url)
+        result = Result.failure(IllegalStateException("The TV closed the connection."))
+        URL(url).readText()
+        show()
+        session.submit(null)
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Setup Didn't Finish")).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(SetupStep.CONNECT, (session.state.value as PhonePairingSession.State.Failed).step)
+        button("Try Again").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(5_000) { runs == 2 }
+    }
+
+    @Test fun `every moment of the steps leaves nothing cut off, and its buttons work`() {
+        val long = "\"Allow debugging?\" wasn't answered on the TV. Try again, tick Always allow, then choose OK. If the TV doesn't ask, turn ADB debugging off and on first."
+        val moments = listOf(
+            State.Idle to SignInMark.WAITING, State.NeedsCode to SignInMark.WAITING,
+            State.Working(SetupStep.PROMPTS_AHEAD) to SignInMark.WAITING, State.Working(SetupStep.NOTIFICATIONS) to SignInMark.DONE,
+            State.Failed(long, SetupStep.CONNECT) to SignInMark.WAITING, State.Done() to SignInMark.WAITING, State.Done(incomplete = true) to SignInMark.SKIPPED
+        )
+        var now by mutableStateOf(moments.first())
         compose.setContent {
             NuvioTheme {
-                PhoneSetupPage(
-                    phoneUrl = "http://192.168.100.100:8091",
-                    body = stringResource(if (failed) R.string.setup_failed_retry else R.string.setup_scan_body),
-                    status = if (failed) stringResource(R.string.self_setup_failed, failure) else stringResource(R.string.preflight_debug_fire_note),
-                    tone = if (failed) PhoneSetupTone.FAILED else PhoneSetupTone.BUSY,
-                    helpFocus = remember { FocusRequester() }, onSkip = {}, onHelp = {}
-                )
+                SetupProgressPage(now.first, now.second, false, { calls += "retry" }, { calls += "code" }, { calls += "switches" }, { calls += "skip sign-in" }, { calls += "skip" }, { calls += "help" })
             }
         }
-        compose.waitForIdle()
-        compose.assertNothingCutOff { compose.waitForIdle() }
-        failed = true
-        compose.waitForIdle()
-        compose.assertNothingCutOff { compose.waitForIdle() }
+        for (moment in moments) {
+            now = moment
+            compose.waitForIdle()
+            compose.assertNothingCutOff { compose.waitForIdle() }
+        }
+        fun press(text: String) = button(text).performSemanticsAction(SemanticsActions.OnClick)
+        now = moments[4]; compose.waitForIdle(); press("Try Again"); press("Skip Launcher Setup")
+        now = moments[5]; compose.waitForIdle(); press("Show the QR Code"); press("Skip Sign-In")
+        now = moments[0]; compose.waitForIdle(); press("Check TV Settings")
+        assertEquals(listOf("retry", "skip", "code", "skip sign-in", "switches"), calls)
     }
 }

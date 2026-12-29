@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class TvLinkTest {
-    private class Tv(private val says: Boolean = true, private val cannot: Refusal? = null) : TvLinkOwner {
+    private class Tv(private val says: Refusal? = null, private val cannot: Refusal? = null) : TvLinkOwner {
         override val name = "Living Room TV"
         override val state = MutableStateFlow(TvState())
         override var awake = true
@@ -35,8 +35,8 @@ class TvLinkTest {
         val heard = CopyOnWriteArrayList<PhoneSays>()
         val gone = CopyOnWriteArrayList<String>()
         override fun knows(phone: String) = phone in letIn
-        override suspend fun cannotAsk() = cannot
-        override suspend fun ask(phone: String, name: String, code: String): Boolean { codes += "$name $code"; if (says) letIn += phone; return says }
+        override suspend fun cannotAsk(phone: String) = cannot
+        override suspend fun ask(phone: String, name: String, code: String): Refusal? { codes += "$name $code"; if (says == null) letIn += phone; return says }
         override fun connected(phone: String) = Unit
         override fun act(phone: String, message: PhoneSays) { heard += message }
         override fun left(phone: String) { gone += phone }
@@ -166,9 +166,16 @@ class TvLinkTest {
     }
 
     @Test fun `a phone turned down is told so and reaches nothing`() {
-        val tv = Tv(says = false)
+        val tv = Tv(says = Refusal.DENIED)
         assertEquals(Refusal.DENIED, (connect(serve(tv)) as TvLinkAnswer.Refused).why)
         assertTrue(tv.heard.isEmpty())
+    }
+
+    @Test fun `a question that is closed refuses nobody, and the next try asks again`() {
+        val tv = Tv(says = Refusal.NOT_NOW)
+        val server = serve(tv)
+        repeat(3) { assertEquals(Refusal.NOT_NOW, (connect(server) as TvLinkAnswer.Refused).why) }
+        assertEquals(3, tv.codes.size)
     }
 
     @Test fun `with another app in front nobody is asked`() {

@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Diğer Uygulamaları Kontrol Et</string>
     <string name="tv_link_box_code">TV\'de görünen kodu yazın.</string>
     <string name="tv_link_box_wrong">TV\'deki kod bu değil. Yeniden deneyin.</string>
+    <string name="tv_link_dont_allow">İzin Verme</string>
+    <string name="tv_link_not_now">%1$s üzerinde kimse yanıt vermedi. Yeniden sormak için seçin.</string>
 </resources>

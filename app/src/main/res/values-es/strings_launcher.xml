@@ -107,18 +107,10 @@
     <string name="profile_tv_inputs_label">"Entradas de TV"</string>
     <string name="profile_tv_inputs_unavailable">"Este dispositivo no tiene entradas de TV disponibles"</string>
     <string name="self_setup_waiting">"Esperando a tu teléfono"</string>
-    <string name="self_setup_step_connect">"Conectando con la TV…"</string>
     <string name="self_setup_step_tunnel">"En la TV, pulsa Abajo y luego OK para permitir la solicitud de conexión."</string>
     <string name="self_setup_step_allow">"En la TV, marca Permitir siempre y elige Permitir."</string>
-    <string name="self_setup_step_home">"Tomando el control del botón Inicio…"</string>
-    <string name="self_setup_step_notifications">"Permitiendo las notificaciones…"</string>
-    <string name="self_setup_step_checks">"Comprobando qué puede reproducir esta TV y la velocidad de internet…"</string>
     <string name="self_setup_step_signin">"Inicia sesión en Nuvio en el teléfono, o sáltalo allí."</string>
-    <string name="self_setup_step_accounts">"Conecta tus cuentas en el teléfono, o sáltalas allí."</string>
-    <string name="setup_phone_go_back">"Conectado. Vuelve a la página de configuración en el teléfono."</string>
     <string name="self_setup_needs_code">"Introduce el código de vinculación en el teléfono."</string>
-    <string name="self_setup_done">"Listo. Pulsa Inicio para probarlo."</string>
-    <string name="self_setup_failed">"Error en la configuración: %1$s"</string>
     <string name="self_setup_scan_phone">"Escanear con el teléfono"</string>
     <string name="self_setup_unavailable_build">"La configuración con el teléfono no está en esta versión de la app. Usa los botones de arriba o ejecuta los comandos desde un ordenador con ADB."</string>
     <string name="settings_open_home_settings">"Ajustes de Inicio del sistema"</string>
@@ -525,7 +517,6 @@
     <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
 <string name="setup_scan_heading">Escanea para empezar</string>
 <string name="setup_scan_body">Iniciaremos tu sesión en Nuvio y haremos de Nuvio Launcher la pantalla de inicio de tu dispositivo.</string>
-<string name="setup_failed_retry">Pulsa Reintentar en el móvil o elige ? para obtener ayuda.</string>
 <string name="setup_phone_late">¿El móvil no se conecta? Elige ? para obtener ayuda.</string>
 <string name="setup_help_title">¿Necesitas ayuda?</string>
 <string name="setup_help_open">¿No puedes escanear? En la misma red Wi-Fi, abre</string>

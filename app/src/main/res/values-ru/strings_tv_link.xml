@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Управлять другими приложениями</string>
     <string name="tv_link_box_code">Введите код, показанный на телевизоре.</string>
     <string name="tv_link_box_wrong">Это не тот код, что на телевизоре. Попробуйте снова.</string>
+    <string name="tv_link_dont_allow">Не разрешать</string>
+    <string name="tv_link_not_now">На %1$s никто не ответил. Выберите его, чтобы спросить снова.</string>
 </resources>

@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Sprema postavke, favorite, popise i prijave.</string>
     <string name="setup_vault_needs_nuvio">Prvo se prijavi u Nuvio. Tako se pronalaze tvoje spremljene postavke.</string>
     <string name="setup_vault_join_title">Odobri ovaj uređaj</string>
-    <string name="setup_vault_join_body">Otvori najnoviju verziju aplikacije na uređaju koji se već sinkronizira i ovaj će se sam pridružiti.</string>
-    <string name="setup_vault_wait_title">Čeka se tvoj drugi uređaj</string>
+    <string name="setup_vault_join_body">Otvori najnoviji Nuvio Launcher na uređaju koji si prvi postavio i spremljene postavke same će stići ovamo.</string>
+    <string name="setup_vault_wait_title">Tvoje spremljene postavke još se ne mogu otvoriti</string>
     <string name="setup_vault_use_drive">Koristi Google Drive kopiju</string>
-    <string name="setup_vault_use_drive_note">Odmah popunjava ovaj uređaj. Kad se spremljene postavke otvore, biraš što ćeš zadržati.</string>
+    <string name="setup_vault_use_drive_note">Taj ti uređaj nije dostupan? Prijavi se na Google za stariju sigurnosnu kopiju.</string>
     <string name="setup_vault_drive_none">Na ovom Google Driveu nema Nuvio kopije.</string>
     <string name="setup_vault_later_note">Ovaj uređaj nastavlja provjeravati i sam se pridružuje čim može.</string>
     <string name="setup_vault_compare">Provjeri prikazuju li oba uređaja ovaj broj, pa potvrdi na oba.</string>

@@ -105,18 +105,10 @@
     <string name="profile_tv_inputs_label">"电视输入源"</string>
     <string name="profile_tv_inputs_unavailable">"此设备上没有可用的电视输入源"</string>
     <string name="self_setup_waiting">"正在等待你的手机"</string>
-    <string name="self_setup_step_connect">"正在连接电视…"</string>
     <string name="self_setup_step_tunnel">"在电视上按下键，然后按 OK 允许连接请求。"</string>
     <string name="self_setup_step_allow">"在电视上勾选“始终允许”，然后选择“允许”。"</string>
-    <string name="self_setup_step_home">"正在接管主页键…"</string>
-    <string name="self_setup_step_notifications">"正在允许通知…"</string>
-    <string name="self_setup_step_checks">"正在检查此电视能播放的内容和你的网速…"</string>
     <string name="self_setup_step_signin">"在手机上登录 Nuvio，或在那里跳过。"</string>
-    <string name="self_setup_step_accounts">"在手机上连接你的账号，或在那里跳过。"</string>
-    <string name="setup_phone_go_back">"已连接。请回到手机上的设置页面。"</string>
     <string name="self_setup_needs_code">"在手机上输入配对码。"</string>
-    <string name="self_setup_done">"完成。按主页键试试。"</string>
-    <string name="self_setup_failed">"设置失败：%1$s"</string>
     <string name="self_setup_scan_phone">"用手机扫描"</string>
     <string name="self_setup_unavailable_build">"此版本的应用不含手机设置。请使用上方的按钮，或在电脑上通过 ADB 运行命令。"</string>
     <string name="settings_open_home_settings">"系统主屏幕设置"</string>
@@ -519,7 +511,6 @@
     <string name="launcher_settings_ambient_info_none">"两者都隐藏"</string>
 <string name="setup_scan_heading">扫码开始使用</string>
 <string name="setup_scan_body">我们会帮你登录 Nuvio，并将 Nuvio Launcher 设为设备的主屏幕。</string>
-<string name="setup_failed_retry">在手机上按“重试”，或选择 ? 获取帮助。</string>
 <string name="setup_phone_late">手机连不上？选择 ? 获取帮助。</string>
 <string name="setup_help_title">需要帮助？</string>
 <string name="setup_help_open">无法扫码？在同一 Wi-Fi 下打开</string>

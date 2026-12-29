@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">दूसरे ऐप नियंत्रित करें</string>
     <string name="tv_link_box_code">टीवी पर दिख रहा कोड लिखें।</string>
     <string name="tv_link_box_wrong">यह टीवी वाला कोड नहीं है। दोबारा कोशिश करें।</string>
+    <string name="tv_link_dont_allow">अनुमति न दें</string>
+    <string name="tv_link_not_now">%1$s पर किसी ने जवाब नहीं दिया। दोबारा पूछने के लिए इसे चुनें।</string>
 </resources>

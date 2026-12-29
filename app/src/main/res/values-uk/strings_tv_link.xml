@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Керувати іншими застосунками</string>
     <string name="tv_link_box_code">Введіть код, показаний на телевізорі.</string>
     <string name="tv_link_box_wrong">Це не той код, що на телевізорі. Спробуйте знову.</string>
+    <string name="tv_link_dont_allow">Не дозволяти</string>
+    <string name="tv_link_not_now">На %1$s ніхто не відповів. Виберіть його, щоб запитати знову.</string>
 </resources>

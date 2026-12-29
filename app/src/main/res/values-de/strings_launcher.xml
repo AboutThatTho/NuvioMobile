@@ -101,18 +101,10 @@
     <string name="profile_tv_inputs_label">"TV-Eingänge"</string>
     <string name="profile_tv_inputs_unavailable">"Auf diesem Gerät sind keine TV-Eingänge verfügbar"</string>
     <string name="self_setup_waiting">"Warten auf dein Handy"</string>
-    <string name="self_setup_step_connect">"Verbindung zum Fernseher…"</string>
     <string name="self_setup_step_tunnel">"Drücke am Fernseher Runter, dann OK, um die Verbindungsanfrage zu erlauben."</string>
     <string name="self_setup_step_allow">"Kreuze am Fernseher Immer zulassen an und wähle dann Zulassen."</string>
-    <string name="self_setup_step_home">"Home-Taste wird übernommen…"</string>
-    <string name="self_setup_step_notifications">"Benachrichtigungen werden erlaubt…"</string>
-    <string name="self_setup_step_checks">"Es wird geprüft, was dieser Fernseher abspielen kann und wie schnell dein Internet ist…"</string>
     <string name="self_setup_step_signin">"Melde dich auf dem Handy bei Nuvio an oder überspringe es dort."</string>
-    <string name="self_setup_step_accounts">"Verbinde deine Konten auf dem Handy oder überspringe sie dort."</string>
-    <string name="setup_phone_go_back">"Verbunden. Geh auf dem Handy zurück zur Einrichtungsseite."</string>
     <string name="self_setup_needs_code">"Gib den Kopplungscode auf deinem Handy ein."</string>
-    <string name="self_setup_done">"Fertig. Drücke Home, um es auszuprobieren."</string>
-    <string name="self_setup_failed">"Einrichtung fehlgeschlagen: %1$s"</string>
     <string name="self_setup_scan_phone">"Mit dem Handy scannen"</string>
     <string name="self_setup_unavailable_build">"Die Einrichtung per Handy ist in dieser App-Version nicht enthalten. Verwende die Schaltflächen oben oder führe die Befehle an einem Computer mit ADB aus."</string>
     <string name="settings_open_home_settings">"Home-Einstellungen des Systems"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Beides ausblenden"</string>
 <string name="setup_scan_heading">Scannen und loslegen</string>
 <string name="setup_scan_body">Wir melden dich bei Nuvio an und machen Nuvio Launcher zum Startbildschirm deines Geräts.</string>
-<string name="setup_failed_retry">Drücke auf dem Handy auf „Erneut versuchen“ oder wähle ? für Hilfe.</string>
 <string name="setup_phone_late">Handy verbindet sich nicht? Wähle ? für Hilfe.</string>
 <string name="setup_help_title">Brauchst du Hilfe?</string>
 <string name="setup_help_open">Scannen klappt nicht? Öffne im selben WLAN</string>

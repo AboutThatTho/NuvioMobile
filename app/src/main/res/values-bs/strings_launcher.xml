@@ -102,18 +102,10 @@
     <string name="profile_tv_inputs_label">"TV ulazi"</string>
     <string name="profile_tv_inputs_unavailable">"TV ulazi nisu dostupni na ovom uređaju"</string>
     <string name="self_setup_waiting">"Čekamo tvoj telefon"</string>
-    <string name="self_setup_step_connect">"Povezivanje s TV-om…"</string>
     <string name="self_setup_step_tunnel">"Na TV-u pritisni dolje, pa OK da dozvoliš zahtjev za povezivanje."</string>
     <string name="self_setup_step_allow">"Na TV-u označi Uvijek dozvoli, pa odaberi Dozvoli."</string>
-    <string name="self_setup_step_home">"Preuzimanje tipke Početna…"</string>
-    <string name="self_setup_step_notifications">"Dozvoljavanje obavještenja…"</string>
-    <string name="self_setup_step_checks">"Provjera šta ovaj TV može puštati i brzine interneta…"</string>
     <string name="self_setup_step_signin">"Prijavi se u Nuvio na telefonu ili to tamo preskoči."</string>
-    <string name="self_setup_step_accounts">"Poveži svoje račune na telefonu ili ih tamo preskoči."</string>
-    <string name="setup_phone_go_back">"Povezano. Vrati se na stranicu za postavljanje na telefonu."</string>
     <string name="self_setup_needs_code">"Unesi kod za uparivanje na telefonu."</string>
-    <string name="self_setup_done">"Gotovo. Pritisni Početna da isprobaš."</string>
-    <string name="self_setup_failed">"Podešavanje nije uspjelo: %1$s"</string>
     <string name="self_setup_scan_phone">"Skeniraj telefonom"</string>
     <string name="self_setup_unavailable_build">"Podešavanje telefonom nije dio ove verzije aplikacije. Koristi tipke iznad ili pokreni naredbe s računara koji ima ADB."</string>
     <string name="settings_open_home_settings">"Sistemske postavke početnog ekrana"</string>
@@ -525,7 +517,6 @@
     <string name="launcher_settings_ambient_info_none">"Sakrij oboje"</string>
 <string name="setup_scan_heading">Skeniraj za početak</string>
 <string name="setup_scan_body">Prijavit ćemo te na Nuvio i postaviti Nuvio Launcher kao početni ekran uređaja.</string>
-<string name="setup_failed_retry">Pritisni Pokušaj ponovo na telefonu ili izaberi ? za pomoć.</string>
 <string name="setup_phone_late">Telefon se ne povezuje? Izaberi ? za pomoć.</string>
 <string name="setup_help_title">Trebaš pomoć?</string>
 <string name="setup_help_open">Ne možeš skenirati? Na istoj Wi-Fi mreži otvori</string>

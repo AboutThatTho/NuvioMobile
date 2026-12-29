@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">控制其他应用</string>
     <string name="tv_link_box_code">输入电视上显示的代码。</string>
     <string name="tv_link_box_wrong">这不是电视上的代码。请重试。</string>
+    <string name="tv_link_dont_allow">不允许</string>
+    <string name="tv_link_not_now">%1$s 上无人回应。选择它可再次询问。</string>
 </resources>

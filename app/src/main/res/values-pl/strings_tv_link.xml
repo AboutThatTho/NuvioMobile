@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Steruj innymi aplikacjami</string>
     <string name="tv_link_box_code">Wpisz kod widoczny na telewizorze.</string>
     <string name="tv_link_box_wrong">To nie jest kod z telewizora. Spróbuj ponownie.</string>
+    <string name="tv_link_dont_allow">Nie zezwalaj</string>
+    <string name="tv_link_not_now">Nikt nie odpowiedział na %1$s. Wybierz go, aby zapytać ponownie.</string>
 </resources>

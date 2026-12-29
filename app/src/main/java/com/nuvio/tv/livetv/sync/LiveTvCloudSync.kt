@@ -61,7 +61,7 @@ enum class CloudPrompt {
 }
 
 /** The first-run setup's look for a setup this account already saved ([LiveTvCloudSync.lookForSaved]). */
-enum class SavedSetup { LOOKING, FOUND, NONE }
+enum class SavedSetup { LOOKING, FOUND, CANT_OPEN, NONE }
 
 /** This device starting from the Google Drive backup, as its saved setup can't open here yet ([LiveTvCloudSync.startFromDrive]). */
 data class DriveStart(val busy: Boolean = false, val done: Boolean = false, val message: String? = null)
@@ -351,14 +351,29 @@ class LiveTvCloudSync @Inject constructor(
     /**
      * Whoever already syncs doesn't have to say so again on a new device: it joins with the Nuvio sign-in alone. What to
      * do with a setup of its own is then the only question ([CloudPrompt.Choose]). [SavedSetup.NONE]: nothing found, so
-     * the setup asks whether to sync at all.
+     * the setup asks whether to sync at all. [SavedSetup.CANT_OPEN]: there is one, so syncing is on, but this device has to
+     * wait for its key. It keeps trying, and meanwhile starts from the Google Drive backup if Drive is connected already.
      */
     fun lookForSaved() {
+        if (vault != null && _saved.value == SavedSetup.CANT_OPEN) {
+            if (vault.join.value == null && !_driveStart.value.done) connect()
+            return
+        }
         _saved.value = SavedSetup.LOOKING
         scope.launch {
-            val joining = scope.async { vault != null && joinsByItself() && vault.joinByLogin() }
-            val found = withTimeoutOrNull(LOOK_MS) { joining.await() } == true
-            _saved.value = if (found) SavedSetup.FOUND else SavedSetup.NONE
+            val looking = scope.async {
+                if (vault == null || !joinsByItself()) return@async SetupVault.Found.NOTHING
+                vault.findSaved().takeIf { it != SetupVault.Found.UNREACHABLE } ?: run { delay(1_000); vault.findSaved() }
+            }
+            when (withTimeoutOrNull(LOOK_MS) { looking.await() }) {
+                SetupVault.Found.IN -> _saved.value = SavedSetup.FOUND
+                SetupVault.Found.CANT_OPEN -> {
+                    connect()
+                    _saved.value = SavedSetup.CANT_OPEN
+                    if (drive.account.value != null) startFromDrive()
+                }
+                else -> _saved.value = SavedSetup.NONE
+            }
         }
     }
 

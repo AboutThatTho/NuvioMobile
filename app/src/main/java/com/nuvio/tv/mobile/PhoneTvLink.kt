@@ -58,7 +58,7 @@ internal data class PhoneTvState(
     /** When [now] was heard, to count its position on. */
     val heardAt: Long = 0L,
 ) {
-    enum class Problem { DENIED, NOT_OPEN, NO_ANSWER }
+    enum class Problem { DENIED, NOT_NOW, NOT_OPEN, NO_ANSWER }
 
     /** There is a TV, in standby or not. */
     val any: Boolean get() = tvs.isNotEmpty() || tv != null
@@ -242,6 +242,7 @@ internal object PhoneTvLink {
                 if (answer is TvLinkAnswer.NoAnswer && --tries > 0) { delay(1_500L); continue }
                 val problem = when ((answer as? TvLinkAnswer.Refused)?.why) {
                     Refusal.DENIED -> PhoneTvState.Problem.DENIED
+                    Refusal.NOT_NOW -> PhoneTvState.Problem.NOT_NOW
                     Refusal.NOT_OPEN -> PhoneTvState.Problem.NOT_OPEN
                     else -> PhoneTvState.Problem.NO_ANSWER
                 }

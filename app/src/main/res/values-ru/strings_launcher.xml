@@ -106,18 +106,10 @@
     <string name="profile_tv_inputs_label">"ТВ-входы"</string>
     <string name="profile_tv_inputs_unavailable">"ТВ-входы недоступны на этом устройстве"</string>
     <string name="self_setup_waiting">"Ждём ваш телефон"</string>
-    <string name="self_setup_step_connect">"Подключаемся к телевизору…"</string>
     <string name="self_setup_step_tunnel">"На телевизоре нажмите вниз, затем OK, чтобы разрешить подключение."</string>
     <string name="self_setup_step_allow">"На телевизоре отметьте «Всегда разрешать» и выберите «Разрешить»."</string>
-    <string name="self_setup_step_home">"Берём на себя кнопку «Домой»…"</string>
-    <string name="self_setup_step_notifications">"Разрешаем уведомления…"</string>
-    <string name="self_setup_step_checks">"Проверяем, что умеет воспроизводить телевизор, и скорость интернета…"</string>
     <string name="self_setup_step_signin">"Войдите в Nuvio на телефоне или пропустите это там же."</string>
-    <string name="self_setup_step_accounts">"Подключите свои аккаунты на телефоне или пропустите это там же."</string>
-    <string name="setup_phone_go_back">"Подключено. Вернитесь на страницу настройки на телефоне."</string>
     <string name="self_setup_needs_code">"Введите код подключения на телефоне."</string>
-    <string name="self_setup_done">"Готово. Нажмите «Домой», чтобы проверить."</string>
-    <string name="self_setup_failed">"Настройка не удалась: %1$s"</string>
     <string name="self_setup_scan_phone">"Отсканируйте телефоном"</string>
     <string name="self_setup_unavailable_build">"Настройки с телефона нет в этой версии приложения. Используйте кнопки выше или выполните команды с компьютера через ADB."</string>
     <string name="settings_open_home_settings">"Системные настройки главного экрана"</string>
@@ -528,7 +520,6 @@
     <string name="launcher_settings_ambient_info_none">"Скрыть оба"</string>
 <string name="setup_scan_heading">Отсканируйте, чтобы начать</string>
 <string name="setup_scan_body">Мы выполним вход в Nuvio и сделаем Nuvio Launcher главным экраном устройства.</string>
-<string name="setup_failed_retry">Нажмите «Повторить» на телефоне или выберите ? для справки.</string>
 <string name="setup_phone_late">Телефон не подключается? Выберите ? для справки.</string>
 <string name="setup_help_title">Нужна помощь?</string>
 <string name="setup_help_open">Не удаётся отсканировать? В той же сети Wi-Fi откройте</string>

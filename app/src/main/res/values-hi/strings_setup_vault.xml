@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">सेटिंग्स, पसंदीदा, प्लेलिस्ट और लॉगिन सहेजता है।</string>
     <string name="setup_vault_needs_nuvio">पहले Nuvio में साइन इन करें। इसी से आपका सहेजा गया सेटअप मिलता है।</string>
     <string name="setup_vault_join_title">इस डिवाइस को मंज़ूरी दें</string>
-    <string name="setup_vault_join_body">पहले से सिंक हो रहे डिवाइस पर ऐप का नया वर्शन खोलें, यह डिवाइस अपने आप जुड़ जाएगा।</string>
-    <string name="setup_vault_wait_title">आपके दूसरे डिवाइस का इंतज़ार</string>
+    <string name="setup_vault_join_body">जिस डिवाइस को आपने सबसे पहले सेट किया था, उस पर नया Nuvio Launcher खोलें और सहेजा गया सेटअप अपने आप यहाँ आ जाएगा।</string>
+    <string name="setup_vault_wait_title">आपका सहेजा गया सेटअप अभी नहीं खुल रहा</string>
     <string name="setup_vault_use_drive">Google Drive बैकअप इस्तेमाल करें</string>
-    <string name="setup_vault_use_drive_note">अभी इस डिवाइस को भर देता है। सहेजा गया सेटअप खुलने पर आप चुनेंगे कि क्या रखना है।</string>
+    <string name="setup_vault_use_drive_note">वह डिवाइस पास नहीं है? पुराने बैकअप के लिए Google में साइन इन करें।</string>
     <string name="setup_vault_drive_none">इस Google Drive में कोई Nuvio बैकअप नहीं है।</string>
     <string name="setup_vault_later_note">यह डिवाइस जाँच करता रहता है और संभव होते ही अपने आप जुड़ जाता है।</string>
     <string name="setup_vault_compare">जाँचें कि दोनों डिवाइस पर यही नंबर दिख रहा है, फिर दोनों पर पुष्टि करें।</string>

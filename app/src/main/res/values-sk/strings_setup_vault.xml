@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Uloží nastavenia, obľúbené, zoznamy a prihlásenia.</string>
     <string name="setup_vault_needs_nuvio">Najprv sa prihláste do Nuvio. Podľa toho sa nájde vaše uložené nastavenie.</string>
     <string name="setup_vault_join_title">Schváliť toto zariadenie</string>
-    <string name="setup_vault_join_body">Otvorte najnovšiu verziu aplikácie na zariadení, ktoré sa už synchronizuje, a toto sa pripojí samo.</string>
-    <string name="setup_vault_wait_title">Čaká sa na vaše druhé zariadenie</string>
+    <string name="setup_vault_join_body">Otvorte najnovší Nuvio Launcher na zariadení, ktoré ste nastavili ako prvé, a uložené nastavenie sem príde samo.</string>
+    <string name="setup_vault_wait_title">Uložené nastavenie sa zatiaľ nedá otvoriť</string>
     <string name="setup_vault_use_drive">Použiť zálohu z Google Drive</string>
-    <string name="setup_vault_use_drive_note">Hneď naplní toto zariadenie. Keď sa uložené nastavenie otvorí, vyberiete si, čo si nechať.</string>
+    <string name="setup_vault_use_drive_note">Nemáte to zariadenie po ruke? Prihláste sa do Googlu a použite staršiu zálohu.</string>
     <string name="setup_vault_drive_none">Na tomto Google Drive nie je žiadna záloha Nuvia.</string>
     <string name="setup_vault_later_note">Toto zariadenie to ďalej skúša a pripojí sa samo, len čo to pôjde.</string>
     <string name="setup_vault_compare">Skontrolujte, či obe zariadenia ukazujú toto číslo, a potvrďte to na oboch.</string>

@@ -110,18 +110,10 @@
     <string name="profile_tv_inputs_label">"مداخل التلفزيون"</string>
     <string name="profile_tv_inputs_unavailable">"مداخل التلفزيون غير متاحة على هذا الجهاز"</string>
     <string name="self_setup_waiting">"في انتظار هاتفك"</string>
-    <string name="self_setup_step_connect">"جارٍ الاتصال بالتلفزيون…"</string>
     <string name="self_setup_step_tunnel">"على التلفزيون، اضغط أسفل ثم OK للسماح بطلب الاتصال."</string>
     <string name="self_setup_step_allow">"على التلفزيون، حدد السماح دائمًا ثم اختر سماح."</string>
-    <string name="self_setup_step_home">"جارٍ تولّي زر Home…"</string>
-    <string name="self_setup_step_notifications">"جارٍ السماح بالإشعارات…"</string>
-    <string name="self_setup_step_checks">"جارٍ فحص ما يستطيع هذا التلفزيون تشغيله وسرعة الإنترنت لديك…"</string>
     <string name="self_setup_step_signin">"سجّل الدخول إلى Nuvio على هاتفك أو تخطَّ ذلك من هناك."</string>
-    <string name="self_setup_step_accounts">"اربط حساباتك على هاتفك أو تخطَّ ذلك من هناك."</string>
-    <string name="setup_phone_go_back">"تم الاتصال. ارجع إلى صفحة الإعداد على هاتفك."</string>
     <string name="self_setup_needs_code">"أدخل رمز الاقتران على هاتفك."</string>
-    <string name="self_setup_done">"تم. اضغط Home لتجربته."</string>
-    <string name="self_setup_failed">"فشل الإعداد: %1$s"</string>
     <string name="self_setup_scan_phone">"امسح بهاتفك"</string>
     <string name="self_setup_unavailable_build">"الإعداد بالهاتف ليس ضمن هذه النسخة من التطبيق. استخدم الأزرار أعلاه أو نفّذ الأوامر من كمبيوتر عبر ADB."</string>
     <string name="settings_open_home_settings">"إعدادات الشاشة الرئيسية للنظام"</string>
@@ -534,7 +526,6 @@
     <string name="launcher_settings_ambient_info_none">"إخفاء كليهما"</string>
 <string name="setup_scan_heading">امسح الرمز للبدء</string>
 <string name="setup_scan_body">سنسجّل دخولك إلى Nuvio ونجعل Nuvio Launcher الشاشة الرئيسية لجهازك.</string>
-<string name="setup_failed_retry">اضغط على «إعادة المحاولة» في هاتفك، أو اختر ? للمساعدة.</string>
 <string name="setup_phone_late">الهاتف لا يتصل؟ اختر ? للمساعدة.</string>
 <string name="setup_help_title">هل تحتاج إلى مساعدة؟</string>
 <string name="setup_help_open">لا يمكنك المسح؟ على شبكة Wi-Fi نفسها، افتح</string>

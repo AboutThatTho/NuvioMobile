@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Speichert Einstellungen, Favoriten, Playlists und Logins.</string>
     <string name="setup_vault_needs_nuvio">Melde dich zuerst bei Nuvio an. Damit wird deine gespeicherte Einrichtung gefunden.</string>
     <string name="setup_vault_join_title">Dieses Gerät bestätigen</string>
-    <string name="setup_vault_join_body">Öffne die neueste Version der App auf einem Gerät, das schon synchronisiert, dann kommt dieses von selbst dazu.</string>
-    <string name="setup_vault_wait_title">Warten auf dein anderes Gerät</string>
+    <string name="setup_vault_join_body">Öffne den neuesten Nuvio Launcher auf dem Gerät, das du zuerst eingerichtet hast, dann kommt deine Einrichtung von selbst hierher.</string>
+    <string name="setup_vault_wait_title">Deine gespeicherte Einrichtung öffnet sich noch nicht</string>
     <string name="setup_vault_use_drive">Google-Drive-Sicherung verwenden</string>
-    <string name="setup_vault_use_drive_note">Füllt dieses Gerät jetzt. Sobald sich deine gespeicherte Einrichtung öffnet, wählst du, was bleibt.</string>
+    <string name="setup_vault_use_drive_note">Kommst du nicht an das Gerät? Melde dich für eine ältere Sicherung bei Google an.</string>
     <string name="setup_vault_drive_none">In diesem Google Drive ist keine Nuvio-Sicherung.</string>
     <string name="setup_vault_later_note">Dieses Gerät prüft weiter und kommt von selbst dazu, sobald es geht.</string>
     <string name="setup_vault_compare">Prüfe, ob beide Geräte diese Zahl zeigen, und bestätige es auf beiden.</string>

@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Shrani nastavitve, priljubljene, sezname in prijave.</string>
     <string name="setup_vault_needs_nuvio">Najprej se prijavite v Nuvio. Tako se najde vaša shranjena nastavitev.</string>
     <string name="setup_vault_join_title">Odobri to napravo</string>
-    <string name="setup_vault_join_body">Odprite najnovejšo različico aplikacije v napravi, ki se že sinhronizira, in ta se bo pridružila sama.</string>
-    <string name="setup_vault_wait_title">Čakanje na vašo drugo napravo</string>
+    <string name="setup_vault_join_body">Odprite najnovejši Nuvio Launcher v napravi, ki ste jo nastavili prvo, in shranjene nastavitve bodo same prišle sem.</string>
+    <string name="setup_vault_wait_title">Shranjene nastavitve se še ne odprejo</string>
     <string name="setup_vault_use_drive">Uporabi kopijo iz Google Drive</string>
-    <string name="setup_vault_use_drive_note">Takoj napolni to napravo. Ko se shranjena nastavitev odpre, izberete, kaj obdržati.</string>
+    <string name="setup_vault_use_drive_note">Nimate dostopa do te naprave? Prijavite se v Google za starejšo varnostno kopijo.</string>
     <string name="setup_vault_drive_none">V tem Google Drive ni kopije Nuvio.</string>
     <string name="setup_vault_later_note">Ta naprava preverja naprej in se pridruži sama, takoj ko lahko.</string>
     <string name="setup_vault_compare">Preverite, ali obe napravi kažeta to številko, nato potrdite v obeh.</string>

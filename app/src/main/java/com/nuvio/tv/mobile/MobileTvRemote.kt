@@ -378,6 +378,7 @@ private const val CODE_LENGTH = 6
 private fun problemText(problem: PhoneTvState.Problem, tv: String) = stringResource(
     when (problem) {
         PhoneTvState.Problem.DENIED -> R.string.tv_link_denied
+        PhoneTvState.Problem.NOT_NOW -> R.string.tv_link_not_now
         PhoneTvState.Problem.NOT_OPEN -> R.string.tv_link_not_open
         PhoneTvState.Problem.NO_ANSWER -> R.string.tv_link_no_answer
     }, tv

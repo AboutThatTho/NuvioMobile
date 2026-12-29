@@ -99,18 +99,10 @@
     <string name="profile_tv_inputs_label">"Entradas de TV"</string>
     <string name="profile_tv_inputs_unavailable">"Este dispositivo no tiene entradas de TV disponibles"</string>
     <string name="self_setup_waiting">"Esperando a tu teléfono"</string>
-    <string name="self_setup_step_connect">"Conectando con la TV…"</string>
     <string name="self_setup_step_tunnel">"En la TV, presiona Abajo y luego OK para permitir la solicitud de conexión."</string>
     <string name="self_setup_step_allow">"En la TV, marca Permitir siempre y elige Permitir."</string>
-    <string name="self_setup_step_home">"Tomando el control del botón Inicio…"</string>
-    <string name="self_setup_step_notifications">"Permitiendo las notificaciones…"</string>
-    <string name="self_setup_step_checks">"Verificando qué puede reproducir esta TV y la velocidad de internet…"</string>
     <string name="self_setup_step_signin">"Inicia sesión en Nuvio en el teléfono, o omítelo allí."</string>
-    <string name="self_setup_step_accounts">"Conecta tus cuentas en el teléfono, o omítelas allí."</string>
-    <string name="setup_phone_go_back">"Conectado. Vuelve a la página de configuración en el teléfono."</string>
     <string name="self_setup_needs_code">"Ingresa el código de vinculación en el teléfono."</string>
-    <string name="self_setup_done">"Listo. Presiona Inicio para probarlo."</string>
-    <string name="self_setup_failed">"Error en la configuración: %1$s"</string>
     <string name="self_setup_scan_phone">"Escanear con el teléfono"</string>
     <string name="self_setup_unavailable_build">"La configuración con el teléfono no está en esta versión de la app. Usa los botones de arriba o ejecuta los comandos desde una computadora con ADB."</string>
     <string name="settings_open_home_settings">"Configuración de Inicio del sistema"</string>
@@ -436,7 +428,6 @@
     <string name="licenses_attributions_m3home_body">El tema Material se basa en m3-home, copyright (c) 2026 Gathin, licencia MIT, con cambios. Sus títulos usan Roboto Flex, SIL Open Font License 1.1. Sin afiliación ni respaldo de m3-home.</string>
 <string name="setup_scan_heading">Escanea para empezar</string>
 <string name="setup_scan_body">Iniciaremos tu sesión en Nuvio y haremos de Nuvio Launcher la pantalla de inicio de tu dispositivo.</string>
-<string name="setup_failed_retry">Presiona Reintentar en tu teléfono o elige ? para obtener ayuda.</string>
 <string name="setup_phone_late">¿El teléfono no se conecta? Elige ? para obtener ayuda.</string>
 <string name="setup_help_title">¿Necesitas ayuda?</string>
 <string name="setup_help_open">¿No puedes escanear? En la misma red Wi-Fi, abre</string>

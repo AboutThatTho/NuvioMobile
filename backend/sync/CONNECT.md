@@ -70,11 +70,11 @@ npx wrangler@4 d1 migrations list DB --remote --env test
 From the repository's folder. The address starts with `https://` and has no `/` at the end. The second command asks for the value: Brock pastes the same one as `APP_KEYS`.
 
 ```
-gh variable set SETUP_SYNC_TEST_URL --repo Br0ck25/NuvioTVLauncher --body "https://<address>"
-gh secret set SETUP_SYNC_TEST_APP_KEY --repo Br0ck25/NuvioTVLauncher
+gh variable set SETUP_SYNC_URL --repo Br0ck25/NuvioTVLauncher --body "https://<address>"
+gh secret set SETUP_SYNC_APP_KEY --repo Br0ck25/NuvioTVLauncher
 ```
 
-Without `gh`: the repository's Settings → Secrets and variables → Actions. Don't add `SETUP_SYNC_URL` or `SETUP_SYNC_APP_KEY`: those switch real releases from Google Drive to the live server.
+Without `gh`: the repository's Settings → Secrets and variables → Actions. Use the live server's address and key here (README.md): test builds and releases share it, so people find the same saved setup in both.
 
 ## 6. Save the ID and build
 

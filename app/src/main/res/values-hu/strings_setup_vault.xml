@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Menti a beállításokat, kedvenceket, listákat és belépéseket.</string>
     <string name="setup_vault_needs_nuvio">Először jelentkezz be a Nuvióba. Ez alapján találjuk meg a mentett beállításaidat.</string>
     <string name="setup_vault_join_title">Eszköz jóváhagyása</string>
-    <string name="setup_vault_join_body">Nyisd meg az alkalmazás legújabb verzióját egy már szinkronizáló eszközön, és ez magától csatlakozik.</string>
-    <string name="setup_vault_wait_title">Várakozás a másik eszközödre</string>
+    <string name="setup_vault_join_body">Nyisd meg a legújabb Nuvio Launchert azon az eszközön, amelyet először állítottál be, és a mentett beállításaid maguktól ideérnek.</string>
+    <string name="setup_vault_wait_title">A mentett beállításaid még nem nyithatók meg</string>
     <string name="setup_vault_use_drive">Google Drive-mentés használata</string>
-    <string name="setup_vault_use_drive_note">Most feltölti ezt az eszközt. Amint a mentett beállításaid megnyílnak, te választod ki, mi maradjon.</string>
+    <string name="setup_vault_use_drive_note">Nem éred el azt az eszközt? Jelentkezz be a Google-ba egy régebbi mentésért.</string>
     <string name="setup_vault_drive_none">Ebben a Google Drive-ban nincs Nuvio-mentés.</string>
     <string name="setup_vault_later_note">Ez az eszköz tovább próbálkozik, és magától csatlakozik, amint tud.</string>
     <string name="setup_vault_compare">Ellenőrizd, hogy mindkét eszköz ezt a számot mutatja-e, majd erősítsd meg mindkettőn.</string>

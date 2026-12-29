@@ -109,18 +109,10 @@
     <string name="profile_tv_inputs_label">"TV Girişleri"</string>
     <string name="profile_tv_inputs_unavailable">"Bu cihazda TV girişi yok"</string>
     <string name="self_setup_waiting">"Telefonun bekleniyor"</string>
-    <string name="self_setup_step_connect">"TV\'ye bağlanılıyor…"</string>
     <string name="self_setup_step_tunnel">"Bağlantı isteğine izin vermek için TV\'de Aşağı, sonra OK\'e bas."</string>
     <string name="self_setup_step_allow">"TV\'de Her zaman izin ver\'i işaretle, sonra İzin ver\'i seç."</string>
-    <string name="self_setup_step_home">"Home tuşu devralınıyor…"</string>
-    <string name="self_setup_step_notifications">"Bildirimlere izin veriliyor…"</string>
-    <string name="self_setup_step_checks">"Bu TV\'nin neleri oynatabildiği ve internet hızın kontrol ediliyor…"</string>
     <string name="self_setup_step_signin">"Telefonundan Nuvio\'ya giriş yap veya orada atla."</string>
-    <string name="self_setup_step_accounts">"Hesaplarını telefonundan bağla veya orada atla."</string>
-    <string name="setup_phone_go_back">"Bağlandı. Telefonundaki kurulum sayfasına dön."</string>
     <string name="self_setup_needs_code">"Eşleştirme kodunu telefonuna gir."</string>
-    <string name="self_setup_done">"Bitti. Denemek için Home\'a bas."</string>
-    <string name="self_setup_failed">"Kurulum başarısız: %1$s"</string>
     <string name="self_setup_scan_phone">"Telefonunla tara"</string>
     <string name="self_setup_unavailable_build">"Telefonla kurulum, uygulamanın bu sürümünde yok. Yukarıdaki düğmeleri kullan veya komutları ADB\'li bir bilgisayardan çalıştır."</string>
     <string name="settings_open_home_settings">"Sistem Ana Ekran Ayarları"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"İkisini de Gizle"</string>
 <string name="setup_scan_heading">Başlamak için tarayın</string>
 <string name="setup_scan_body">Nuvio oturumunuzu açacağız ve Nuvio Launcher\'ı cihazınızın ana ekranı yapacağız.</string>
-<string name="setup_failed_retry">Telefonunuzda Tekrar Dene\'ye basın veya yardım için ? seçin.</string>
 <string name="setup_phone_late">Telefon bağlanmıyor mu? Yardım için ? seçin.</string>
 <string name="setup_help_title">Yardım mı gerekiyor?</string>
 <string name="setup_help_open">Tarayamıyor musunuz? Aynı Wi-Fi ağında şunu açın</string>

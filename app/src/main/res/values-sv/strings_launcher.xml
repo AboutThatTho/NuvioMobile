@@ -102,18 +102,10 @@
     <string name="profile_tv_inputs_label">"TV-ingångar"</string>
     <string name="profile_tv_inputs_unavailable">"TV-ingångar är inte tillgängliga på enheten"</string>
     <string name="self_setup_waiting">"Väntar på din telefon"</string>
-    <string name="self_setup_step_connect">"Ansluter till TV:n…"</string>
     <string name="self_setup_step_tunnel">"På TV:n trycker du Ner och sedan OK för att tillåta anslutningen."</string>
     <string name="self_setup_step_allow">"På TV:n markerar du Tillåt alltid och väljer sedan Tillåt."</string>
-    <string name="self_setup_step_home">"Tar över Home-knappen…"</string>
-    <string name="self_setup_step_notifications">"Tillåter aviseringar…"</string>
-    <string name="self_setup_step_checks">"Kontrollerar vad TV:n kan spela och hur snabbt ditt internet är…"</string>
     <string name="self_setup_step_signin">"Logga in på Nuvio i telefonen, eller hoppa över det där."</string>
-    <string name="self_setup_step_accounts">"Anslut dina konton i telefonen, eller hoppa över dem där."</string>
-    <string name="setup_phone_go_back">"Ansluten. Gå tillbaka till installationssidan på telefonen."</string>
     <string name="self_setup_needs_code">"Ange parkopplingskoden i telefonen."</string>
-    <string name="self_setup_done">"Klart. Tryck på Home och prova."</string>
-    <string name="self_setup_failed">"Det gick inte att ställa in: %1$s"</string>
     <string name="self_setup_scan_phone">"Skanna med telefonen"</string>
     <string name="self_setup_unavailable_build">"Inställning via telefon ingår inte i den här versionen av appen. Använd knapparna ovan eller kör kommandona från en dator med ADB."</string>
     <string name="settings_open_home_settings">"Systemets inställningar för startskärm"</string>
@@ -522,7 +514,6 @@
     <string name="launcher_settings_ambient_info_none">"Dölj båda"</string>
 <string name="setup_scan_heading">Skanna för att komma igång</string>
 <string name="setup_scan_body">Vi loggar in dig på Nuvio och gör Nuvio Launcher till enhetens startskärm.</string>
-<string name="setup_failed_retry">Tryck på Försök igen på mobilen eller välj ? för hjälp.</string>
 <string name="setup_phone_late">Ansluter inte mobilen? Välj ? för hjälp.</string>
 <string name="setup_help_title">Behöver du hjälp?</string>
 <string name="setup_help_open">Går det inte att skanna? Öppna på samma wifi</string>

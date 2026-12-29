@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">他のアプリを操作</string>
     <string name="tv_link_box_code">テレビに表示されているコードを入力してください。</string>
     <string name="tv_link_box_wrong">テレビのコードと違います。もう一度お試しください。</string>
+    <string name="tv_link_dont_allow">許可しない</string>
+    <string name="tv_link_not_now">%1$s で応答がありませんでした。選ぶともう一度確認します。</string>
 </resources>

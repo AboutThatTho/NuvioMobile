@@ -103,18 +103,10 @@
     <string name="profile_tv_inputs_label">"Entradas da TV"</string>
     <string name="profile_tv_inputs_unavailable">"Entradas da TV indisponíveis neste dispositivo"</string>
     <string name="self_setup_waiting">"À espera do seu telemóvel"</string>
-    <string name="self_setup_step_connect">"A ligar à TV…"</string>
     <string name="self_setup_step_tunnel">"Na TV, prima Baixo e depois OK para permitir o pedido de ligação."</string>
     <string name="self_setup_step_allow">"Na TV, marque Permitir sempre e escolha Permitir."</string>
-    <string name="self_setup_step_home">"A assumir o botão Início…"</string>
-    <string name="self_setup_step_notifications">"A permitir as notificações…"</string>
-    <string name="self_setup_step_checks">"A verificar o que esta TV reproduz e a velocidade da sua internet…"</string>
     <string name="self_setup_step_signin">"Inicie sessão no Nuvio no telemóvel ou ignore esse passo lá."</string>
-    <string name="self_setup_step_accounts">"Ligue as suas contas no telemóvel ou ignore-as lá."</string>
-    <string name="setup_phone_go_back">"Ligado. Volte à página de configuração no telemóvel."</string>
     <string name="self_setup_needs_code">"Introduza o código de emparelhamento no telemóvel."</string>
-    <string name="self_setup_done">"Concluído. Prima Início para experimentar."</string>
-    <string name="self_setup_failed">"A configuração falhou: %1$s"</string>
     <string name="self_setup_scan_phone">"Ler com o telemóvel"</string>
     <string name="self_setup_unavailable_build">"A configuração pelo telemóvel não faz parte desta versão da app. Use os botões acima ou execute os comandos num computador com ADB."</string>
     <string name="settings_open_home_settings">"Definições de Início do sistema"</string>
@@ -525,7 +517,6 @@
     <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
 <string name="setup_scan_heading">Digitalize para começar</string>
 <string name="setup_scan_body">Vamos iniciar a sua sessão no Nuvio e tornar o Nuvio Launcher o ecrã principal do dispositivo.</string>
-<string name="setup_failed_retry">Prima Tentar novamente no telemóvel ou escolha ? para obter ajuda.</string>
 <string name="setup_phone_late">O telemóvel não liga? Escolha ? para obter ajuda.</string>
 <string name="setup_help_title">Precisa de ajuda?</string>
 <string name="setup_help_open">Não consegue digitalizar? Na mesma rede Wi-Fi, abra</string>

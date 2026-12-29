@@ -48,6 +48,8 @@ Lcom/nuvio/tv/ui/screens/home/*ModernAppsRow*;
 HSPLcom/nuvio/tv/ui/screens/home/*ModernAppsRow*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*AppsRowBackdrop*;
 HSPLcom/nuvio/tv/ui/screens/home/*AppsRowBackdrop*;->**(**)**
+Lcom/nuvio/tv/ui/screens/home/*AppsRowHeroAnchor*;
+HSPLcom/nuvio/tv/ui/screens/home/*AppsRowHeroAnchor*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*HomeTopBar*;
 HSPLcom/nuvio/tv/ui/screens/home/*HomeTopBar*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*LauncherHomeOverlays*;

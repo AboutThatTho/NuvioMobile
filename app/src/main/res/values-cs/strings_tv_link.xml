@@ -32,4 +32,6 @@
     <string name="tv_link_box_start">Ovládat jiné aplikace</string>
     <string name="tv_link_box_code">Zadejte kód zobrazený na TV.</string>
     <string name="tv_link_box_wrong">To není kód z TV. Zkuste to znovu.</string>
+    <string name="tv_link_dont_allow">Nepovolit</string>
+    <string name="tv_link_not_now">Na %1$s nikdo neodpověděl. Vyberte ji a zeptejte se znovu.</string>
 </resources>

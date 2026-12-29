@@ -108,18 +108,10 @@
     <string name="profile_tv_inputs_label">"כניסות הטלוויזיה"</string>
     <string name="profile_tv_inputs_unavailable">"אין כניסות טלוויזיה במכשיר הזה"</string>
     <string name="self_setup_waiting">"ממתינים לטלפון שלכם"</string>
-    <string name="self_setup_step_connect">"מתחברים לטלוויזיה…"</string>
     <string name="self_setup_step_tunnel">"בטלוויזיה, לחצו למטה ואז OK כדי לאשר את בקשת החיבור."</string>
     <string name="self_setup_step_allow">"בטלוויזיה, סמנו \"אפשר תמיד\" ואז בחרו \"אישור\"."</string>
-    <string name="self_setup_step_home">"לוקחים פיקוד על לחצן Home…"</string>
-    <string name="self_setup_step_notifications">"מאפשרים התראות…"</string>
-    <string name="self_setup_step_checks">"בודקים מה הטלוויזיה יכולה לנגן ומה מהירות האינטרנט…"</string>
     <string name="self_setup_step_signin">"התחברו ל-Nuvio בטלפון, או דלגו על זה שם."</string>
-    <string name="self_setup_step_accounts">"חברו את החשבונות שלכם בטלפון, או דלגו עליהם שם."</string>
-    <string name="setup_phone_go_back">"מחובר. חזרו לדף ההגדרה בטלפון."</string>
     <string name="self_setup_needs_code">"הזינו את קוד הצימוד בטלפון."</string>
-    <string name="self_setup_done">"סיימנו. לחצו Home כדי לנסות."</string>
-    <string name="self_setup_failed">"ההגדרה נכשלה: %1$s"</string>
     <string name="self_setup_scan_phone">"סרקו עם הטלפון"</string>
     <string name="self_setup_unavailable_build">"הגדרה בטלפון לא כלולה בגרסה הזו של האפליקציה. השתמשו בלחצנים למעלה או הריצו את הפקודות ממחשב עם ADB."</string>
     <string name="settings_open_home_settings">"הגדרות מסך הבית של המערכת"</string>
@@ -528,7 +520,6 @@
     <string name="launcher_settings_ambient_info_none">"הסתרת שניהם"</string>
 <string name="setup_scan_heading">סרקו כדי להתחיל</string>
 <string name="setup_scan_body">נחבר אתכם ל-Nuvio ונהפוך את Nuvio Launcher למסך הבית של המכשיר.</string>
-<string name="setup_failed_retry">לחצו על ניסיון נוסף בטלפון, או בחרו ? לעזרה.</string>
 <string name="setup_phone_late">הטלפון לא מתחבר? בחרו ? לעזרה.</string>
 <string name="setup_help_title">צריכים עזרה?</string>
 <string name="setup_help_open">לא מצליחים לסרוק? באותה רשת Wi-Fi, פתחו</string>

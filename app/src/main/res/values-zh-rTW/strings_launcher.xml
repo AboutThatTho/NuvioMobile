@@ -105,18 +105,10 @@
     <string name="profile_tv_inputs_label">"電視輸入"</string>
     <string name="profile_tv_inputs_unavailable">"此裝置上沒有可用的電視輸入"</string>
     <string name="self_setup_waiting">"正在等待你的手機"</string>
-    <string name="self_setup_step_connect">"正在連線至電視…"</string>
     <string name="self_setup_step_tunnel">"在電視上按下鍵，然後按 OK 允許連線要求。"</string>
     <string name="self_setup_step_allow">"在電視上勾選「一律允許」，然後選擇「允許」。"</string>
-    <string name="self_setup_step_home">"正在接管主畫面鍵…"</string>
-    <string name="self_setup_step_notifications">"正在允許通知…"</string>
-    <string name="self_setup_step_checks">"正在檢查此電視能播放的內容和你的網路速度…"</string>
     <string name="self_setup_step_signin">"在手機上登入 Nuvio，或在那裡略過。"</string>
-    <string name="self_setup_step_accounts">"在手機上連結你的帳號，或在那裡略過。"</string>
-    <string name="setup_phone_go_back">"已連線。請回到手機上的設定頁面。"</string>
     <string name="self_setup_needs_code">"在手機上輸入配對碼。"</string>
-    <string name="self_setup_done">"完成。按主畫面鍵試試看。"</string>
-    <string name="self_setup_failed">"設定失敗：%1$s"</string>
     <string name="self_setup_scan_phone">"用手機掃描"</string>
     <string name="self_setup_unavailable_build">"此版本的應用程式不含手機設定。請使用上方的按鈕，或在電腦上透過 ADB 執行指令。"</string>
     <string name="settings_open_home_settings">"系統主畫面設定"</string>
@@ -519,7 +511,6 @@
     <string name="launcher_settings_ambient_info_none">"兩者都隱藏"</string>
 <string name="setup_scan_heading">掃描即可開始</string>
 <string name="setup_scan_body">我們會協助你登入 Nuvio，並將 Nuvio Launcher 設為裝置的主畫面。</string>
-<string name="setup_failed_retry">在手機上按「重試」，或選擇 ? 取得協助。</string>
 <string name="setup_phone_late">手機無法連線？選擇 ? 取得協助。</string>
 <string name="setup_help_title">需要協助嗎？</string>
 <string name="setup_help_open">無法掃描？在同一個 Wi-Fi 下開啟</string>

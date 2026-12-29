@@ -49,8 +49,6 @@ import com.nuvio.tv.ui.components.promoGlowBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
-internal enum class PhoneSetupTone { BUSY, DONE, FAILED }
-
 /**
  * How the setup's first screen looks, in the style of the launcher's promo art: logo and slogan on the left, the QR code
  * with its one [status] line and the two buttons under it on the right. What it does is [PhoneSetupWelcome]'s.
@@ -60,7 +58,6 @@ internal fun PhoneSetupPage(
     phoneUrl: String?,
     body: String,
     status: String,
-    tone: PhoneSetupTone,
     helpFocus: FocusRequester,
     onSkip: () -> Unit,
     onHelp: () -> Unit
@@ -77,16 +74,25 @@ internal fun PhoneSetupPage(
         }
         Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // Long texts make the QR code smaller, never the buttons.
-            ScanCard(phoneUrl, body, status, tone, Modifier.weight(1f, fill = false))
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
-                    Text(stringResource(R.string.setup_skip_launcher), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                }
-                val help = stringResource(R.string.setup_help_title)
-                OutlinedIconButton(onClick = onHelp, modifier = Modifier.focusRequester(helpFocus).semantics { contentDescription = help }) {
-                    Text("?", style = MaterialTheme.typography.titleLarge)
-                }
-            }
+            ScanCard(phoneUrl, body, status, Modifier.weight(1f, fill = false))
+            SetupSkipAndHelp(stringResource(R.string.setup_skip_launcher), helpFocus, onSkip, onHelp)
+        }
+    }
+}
+
+/** The setup's last two buttons: leaving something for later, and the "?". */
+@Composable
+internal fun SetupSkipAndHelp(skip: String, helpFocus: FocusRequester?, onSkip: () -> Unit, onHelp: () -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
+            Text(skip, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        }
+        val help = stringResource(R.string.setup_help_title)
+        OutlinedIconButton(
+            onClick = onHelp,
+            modifier = (if (helpFocus != null) Modifier.focusRequester(helpFocus) else Modifier).semantics { contentDescription = help }
+        ) {
+            Text("?", style = MaterialTheme.typography.titleLarge)
         }
     }
 }
@@ -105,7 +111,7 @@ internal fun Modifier.promoCard(): Modifier =
     fillMaxWidth().background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(horizontal = 24.dp, vertical = 20.dp)
 
 @Composable
-private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: PhoneSetupTone, modifier: Modifier) {
+private fun ScanCard(phoneUrl: String?, body: String, status: String, modifier: Modifier) {
     Column(
         modifier.promoCard(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -130,12 +136,7 @@ private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: Phon
             Spacer(Modifier.height(12.dp))
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val dot = when (tone) {
-                PhoneSetupTone.BUSY -> NuvioTheme.colors.FocusRing
-                PhoneSetupTone.DONE -> NuvioTheme.colors.Success
-                PhoneSetupTone.FAILED -> NuvioTheme.colors.Error
-            }
-            Box(Modifier.size(8.dp).background(dot, CircleShape))
+            Box(Modifier.size(8.dp).background(NuvioTheme.colors.FocusRing, CircleShape))
             Text(status, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.weight(1f, fill = false))
         }
     }

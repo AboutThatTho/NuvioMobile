@@ -98,18 +98,10 @@
     <string name="profile_tv_inputs_label">"Entradas da TV"</string>
     <string name="profile_tv_inputs_unavailable">"Entradas da TV indisponíveis neste dispositivo"</string>
     <string name="self_setup_waiting">"Aguardando seu celular"</string>
-    <string name="self_setup_step_connect">"Conectando à TV…"</string>
     <string name="self_setup_step_tunnel">"Na TV, pressione Baixo e depois OK para permitir a solicitação de conexão."</string>
     <string name="self_setup_step_allow">"Na TV, marque Sempre permitir e escolha Permitir."</string>
-    <string name="self_setup_step_home">"Assumindo o botão Home…"</string>
-    <string name="self_setup_step_notifications">"Permitindo notificações…"</string>
-    <string name="self_setup_step_checks">"Verificando o que esta TV reproduz e a velocidade da sua internet…"</string>
     <string name="self_setup_step_signin">"Entre no Nuvio pelo celular ou pule essa etapa por lá."</string>
-    <string name="self_setup_step_accounts">"Conecte suas contas pelo celular ou pule essa etapa por lá."</string>
-    <string name="setup_phone_go_back">"Conectado. Volte à página de configuração no celular."</string>
     <string name="self_setup_needs_code">"Digite o código de pareamento no celular."</string>
-    <string name="self_setup_done">"Pronto. Pressione Home para testar."</string>
-    <string name="self_setup_failed">"A configuração falhou: %1$s"</string>
     <string name="self_setup_scan_phone">"Escaneie com o celular"</string>
     <string name="self_setup_unavailable_build">"A configuração pelo celular não faz parte desta versão do app. Use os botões acima ou execute os comandos em um computador com ADB."</string>
     <string name="settings_open_home_settings">"Configurações de Home do sistema"</string>
@@ -525,7 +517,6 @@
     <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
 <string name="setup_scan_heading">Escaneie para começar</string>
 <string name="setup_scan_body">Vamos conectar você ao Nuvio e fazer do Nuvio Launcher a tela inicial do seu dispositivo.</string>
-<string name="setup_failed_retry">Pressione Tentar novamente no celular ou escolha ? para obter ajuda.</string>
 <string name="setup_phone_late">O celular não conecta? Escolha ? para obter ajuda.</string>
 <string name="setup_help_title">Precisa de ajuda?</string>
 <string name="setup_help_open">Não consegue escanear? Na mesma rede Wi-Fi, abra</string>
