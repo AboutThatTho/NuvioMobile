@@ -10,6 +10,8 @@ import com.nuvio.tv.ui.navigation.Screen
  */
 internal fun NavController.leaveProviderTitle(contentId: String?): Boolean {
     if (contentId == null || VodHomeIds.uidOf(contentId) == null) return false
+    // The player can say more than once that it ended: only the first time is there a player to leave.
+    if (currentBackStackEntry?.destination?.route != Screen.Player.route) return true
     val overSources = previousBackStackEntry?.destination?.route == Screen.Stream.route
     if (!overSources || !popBackStack(Screen.Stream.route, inclusive = true)) popBackStack()
     return true

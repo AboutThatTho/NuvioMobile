@@ -1511,4 +1511,24 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Rule broken, with the measurement: a title page with "Tried meta addons" and the movie's internal id, under the rating question
 - Expected: back to where the movie was opened
 - Cause: the player always opened the title's page; OnDemandAfterPlay.kt
-- Test: none; to be looked at
+- Test: OnDemandAfterPlayTest
+
+### UI-131 The side menu cut off the first button while it was highlighted
+- Status: fixed
+- Severity: low
+- Seen on: TV
+- Page and steps: On Demand with the redesign and the side menu showing, highlight on Playlist
+- Rule broken, with the measurement: the pages with the redesign are drawn smaller, so their start margin was narrower than other pages' and the button's edge went under the menu
+- Expected: the whole highlighted button, as on every other page
+- Cause: MuiTopLine.kt, `muiStartMargin`
+- Test: MuiStartMarginTest
+
+### UI-132 A failed On Demand update tells only half
+- Status: open (new wording, James decides)
+- Severity: low
+- Seen on: TV
+- Page and steps: Settings > On Demand > Update Movies & Series Now, while the provider answers with an error or the login has expired
+- Rule broken, with the measurement: movies and series both failed, only series are named; an expired login says "Something went wrong."
+- Expected: both named, and the login named as the cause. The saved titles stay, as they should
+- Cause: OnDemandRepository.kt, `lastProblem` holds one text per provider
+- Test: none
