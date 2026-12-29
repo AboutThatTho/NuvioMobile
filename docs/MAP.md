@@ -1596,6 +1596,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuidePhoneGroupSwipeTest.kt`: GuidePhoneGroupSwipeTest
 - `HomeCardSizeTest.kt`: HomeCardSizeTest
 - `PlainErrorTest.kt`: PlainErrorTest
+- `SpeedMenusTest.kt`: SpeedMenusTest
 
 ## app/src/test/java/com/nuvio/tv/mediaextras
 
