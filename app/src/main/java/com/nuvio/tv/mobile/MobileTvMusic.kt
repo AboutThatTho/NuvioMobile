@@ -62,8 +62,8 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
                 }
             }
         }
-        NuvioActionButton(
-            stringResource(R.string.tv_link_add_songs), onOpenMusic, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm).height(48.dp), lift = false // theme-check: ok: a finger-sized, full-width button
+        NuvioActionButton( // theme-check: ok: a finger-sized, full-width button
+            stringResource(R.string.tv_link_add_songs), onOpenMusic, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm).height(48.dp), lift = false
         )
     }
 }
