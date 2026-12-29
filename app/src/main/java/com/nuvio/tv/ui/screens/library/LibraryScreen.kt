@@ -78,6 +78,11 @@ import com.nuvio.tv.ui.util.restoreGridFocus
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.domain.model.LibraryEntry
+import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
+import com.nuvio.tv.ui.components.rememberCardDeal
+import com.nuvio.tv.ui.screens.collection.CollectionItemPreview
+import com.nuvio.tv.ui.screens.collection.withMissingFrom
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
 
@@ -148,8 +153,19 @@ fun LibraryScreen(
     }
     // Only read this in effects and focus callbacks, never on every grid recomposition.
     var lastFocusedPosterKey by rememberSaveable { mutableStateOf<String?>(null) }
-    val visibleItemKeys = remember(uiState.visibleItems) {
-        uiState.visibleItems.map { "${it.type}:${it.id}" }
+    // Changing the list, the order or a filter deals the posters out again; anything else shows at once.
+    val deal = rememberCardDeal(
+        items = uiState.visibleItems,
+        arrangement = listOf(uiState.selectedListKey, uiState.selectedTypeTab?.key, uiState.selectedSortOption, uiState.selectedGenre, uiState.selectedYear, uiState.selectedWatchedFilter)
+            .takeUnless { uiState.isLoading },
+        grid = gridState
+    )
+    val shownItems = deal.cards
+    val gathering = deal.gathering
+    // A TV has the tabs and filters fixed at the top and the highlighted title's details beside the posters.
+    val withPreview = !com.nuvio.tv.mobile.MobileMode.scaffoldShown && !rememberIsMobileView()
+    val visibleItemKeys = remember(shownItems) {
+        shownItems.map { "${it.type}:${it.id}" }
     }
     val visibleItemIndexByKey = remember(visibleItemKeys) {
         visibleItemKeys.withIndex().associate { (index, key) -> key to index }
@@ -233,8 +249,8 @@ fun LibraryScreen(
         }
     }
 
-    LaunchedEffect(uiState.sortSelectionVersion, firstVisiblePosterKey) {
-        if (uiState.sortSelectionVersion <= 0L) return@LaunchedEffect
+    LaunchedEffect(uiState.sortSelectionVersion, firstVisiblePosterKey, gathering) {
+        if (uiState.sortSelectionVersion <= 0L || gathering) return@LaunchedEffect
         val targetKey = firstVisiblePosterKey ?: return@LaunchedEffect
         runCatching { gridState.scrollToItem(0) }
         val targetRequester = posterFocusRequesters.getOrPut(targetKey) { FocusRequester() }
@@ -279,7 +295,88 @@ fun LibraryScreen(
 
     val globalLandscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
 
-    BoxWithConstraints(Modifier.menuReturn()) {
+    val tabs: @Composable () -> Unit = {
+        LibraryViewModeRow(
+            modifier = Modifier.besideMenuPill(NuvioTheme.spacing.xl),
+            modes = viewModes,
+            selectedMode = viewMode,
+            primaryFocusRequester = primaryFocusRequester,
+            onSelected = { mode ->
+                selectedViewMode = mode
+                expandedPicker = null
+            },
+            // Refresh belongs to the cloud view only, pinned right in line with the tabs.
+            // Downloads beside it (a way in when On Demand is off the menu).
+            trailing = {
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                if (viewMode == LibraryViewMode.Cloud) {
+                    CloudRefreshButton(uiState.cloudLibrary.isRefreshing, viewModel::refreshCloudLibrary)
+                }
+                if (withPreview && viewMode == LibraryViewMode.Saved && uiState.listManagement != null && uiState.isSourceAvailable) {
+                    val free = !uiState.pendingOperation && !uiState.isSyncing
+                    NuvioTab(text = stringResource(R.string.library_manage_lists), selected = false, onClick = viewModel::onOpenManageLists, enabled = free)
+                    NuvioTab(text = stringResource(if (uiState.isSyncing) R.string.library_syncing_btn else R.string.library_sync_btn), selected = false, onClick = viewModel::onRefresh, enabled = free)
+                }
+                NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
+                }
+            }
+        )
+    }
+    val filters: @Composable () -> Unit = {
+        LibrarySelectorsRow(
+            listTabs = uiState.listTabs,
+            typeTabs = uiState.availableTypeTabs,
+            sortOptions = uiState.availableSortOptions,
+            genres = uiState.availableGenres,
+            years = uiState.availableYears,
+            selectedListKey = uiState.selectedListKey,
+            selectedTypeTab = uiState.selectedTypeTab,
+            selectedSortOption = uiState.selectedSortOption,
+            selectedGenre = uiState.selectedGenre,
+            selectedYear = uiState.selectedYear,
+            selectedWatchedFilter = uiState.selectedWatchedFilter,
+            primaryFocusRequester = selectorFocusRequester,
+            upFocusRequester = primaryFocusRequester,
+            expandedPicker = expandedPicker,
+            onExpandedChange = { picker, shouldExpand ->
+                expandedPicker = if (shouldExpand) picker else null
+            },
+            onSelectList = { key ->
+                viewModel.onSelectListTab(key)
+                expandedPicker = null
+            },
+            onSelectType = { type ->
+                viewModel.onSelectTypeTab(type)
+                expandedPicker = null
+            },
+            onSelectSort = { sort ->
+                viewModel.onSelectSortOption(sort)
+                expandedPicker = null
+            },
+            onSelectGenre = { key ->
+                viewModel.onSelectGenre(key)
+                expandedPicker = null
+            },
+            onSelectYear = { key ->
+                viewModel.onSelectYear(key)
+                expandedPicker = null
+            },
+            onSelectWatchedFilter = { filter ->
+                viewModel.onSelectWatchedFilter(filter)
+                expandedPicker = null
+            },
+            oneLine = withPreview
+        )
+    }
+
+    Column(Modifier.menuReturn().pageBackground()) {
+    if (withPreview) {
+        Box(Modifier.padding(start = libraryInset, end = libraryInset, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.sm)) { tabs() }
+        // The room for a highlighted tab comes off the page's margin, so the first one lines up.
+        if (viewMode == LibraryViewMode.Saved) Box(Modifier.padding(horizontal = libraryInset - NUVIO_TAB_LIFT_ROOM)) { filters() }
+    }
+    Row(Modifier.weight(1f)) {
+    BoxWithConstraints(Modifier.weight(3f)) {
     val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
     LazyVerticalGrid(
         columns = (if (globalLandscape) gridCardStyle.landscapeWidth else gridCardStyle.width).let { card ->
@@ -290,7 +387,6 @@ fun LibraryScreen(
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
-            .pageBackground()
             .restoreGridFocus {
                 val key = lastFocusedPosterKey?.takeIf { it in visibleItemIndexByKey } ?: firstVisibleCardKey
                 key?.let { posterFocusRequesters[it] }
@@ -306,82 +402,23 @@ fun LibraryScreen(
                 }
                 false
             },
-        contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
+        contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), top = if (withPreview) NuvioTheme.spacing.md else NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
         horizontalArrangement = com.nuvio.tv.mobile.phonePosterGaps(NuvioTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         // Fork: no page title, as on the other pages (the tabs below say where you are).
+        if (!withPreview) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            LibraryViewModeRow(
-                modifier = Modifier.besideMenuPill(NuvioTheme.spacing.xl),
-                modes = viewModes,
-                selectedMode = viewMode,
-                primaryFocusRequester = primaryFocusRequester,
-                onSelected = { mode ->
-                    selectedViewMode = mode
-                    expandedPicker = null
-                },
-                // Refresh belongs to the cloud view only, pinned right in line with the tabs.
-                // Downloads beside it (a way in when On Demand is off the menu).
-                trailing = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    if (viewMode == LibraryViewMode.Cloud) {
-                        CloudRefreshButton(uiState.cloudLibrary.isRefreshing, viewModel::refreshCloudLibrary)
-                    }
-                    NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
-                    }
-                }
-            )
+            tabs()
+        }
         }
 
         if (viewMode == LibraryViewMode.Saved) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                LibrarySelectorsRow(
-                    listTabs = uiState.listTabs,
-                    typeTabs = uiState.availableTypeTabs,
-                    sortOptions = uiState.availableSortOptions,
-                    genres = uiState.availableGenres,
-                    years = uiState.availableYears,
-                    selectedListKey = uiState.selectedListKey,
-                    selectedTypeTab = uiState.selectedTypeTab,
-                    selectedSortOption = uiState.selectedSortOption,
-                    selectedGenre = uiState.selectedGenre,
-                    selectedYear = uiState.selectedYear,
-                    selectedWatchedFilter = uiState.selectedWatchedFilter,
-                    primaryFocusRequester = selectorFocusRequester,
-                    upFocusRequester = primaryFocusRequester,
-                    expandedPicker = expandedPicker,
-                    onExpandedChange = { picker, shouldExpand ->
-                        expandedPicker = if (shouldExpand) picker else null
-                    },
-                    onSelectList = { key ->
-                        viewModel.onSelectListTab(key)
-                        expandedPicker = null
-                    },
-                    onSelectType = { type ->
-                        viewModel.onSelectTypeTab(type)
-                        expandedPicker = null
-                    },
-                    onSelectSort = { sort ->
-                        viewModel.onSelectSortOption(sort)
-                        expandedPicker = null
-                    },
-                    onSelectGenre = { key ->
-                        viewModel.onSelectGenre(key)
-                        expandedPicker = null
-                    },
-                    onSelectYear = { key ->
-                        viewModel.onSelectYear(key)
-                        expandedPicker = null
-                    },
-                    onSelectWatchedFilter = { filter ->
-                        viewModel.onSelectWatchedFilter(filter)
-                        expandedPicker = null
-                    }
-                )
+            if (!withPreview) item(span = { GridItemSpan(maxLineSpan) }) {
+                filters()
             }
 
-            if (uiState.listManagement != null && uiState.isSourceAvailable) {
+            if (!withPreview && uiState.listManagement != null && uiState.isSourceAvailable) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     LibraryActionsRow(
                         pending = uiState.pendingOperation,
@@ -393,7 +430,7 @@ fun LibraryScreen(
                 }
             }
 
-            if (uiState.visibleItems.isEmpty()) {
+            if (shownItems.isEmpty() && !gathering) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     val title = when {
                         uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_trakt_not_auth_title)
@@ -417,7 +454,7 @@ fun LibraryScreen(
                 }
             }
 
-            items(uiState.visibleItems, key = { "${it.type}:${it.id}" }) { item ->
+            items(shownItems, key = { "${it.type}:${it.id}" }, contentType = { "poster" }) { item ->
                 val focusKey = "${item.type}:${item.id}"
                 val isSeries = item.type.equals("series", ignoreCase = true) || item.type.equals("tv", ignoreCase = true)
                 val previewForLongPress = remember(item) {
@@ -425,6 +462,7 @@ fun LibraryScreen(
                 }
                 GridContentCard(
                     item = previewForLongPress,
+                    modifier = with(deal) { Modifier.dealt(focusKey) },
                     posterCardStyle = gridCardStyle,
                     isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
                     isInLibrary = false,
@@ -567,6 +605,15 @@ fun LibraryScreen(
         item(span = { GridItemSpan(maxLineSpan) }) { Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm)) }
     }
     }
+    if (withPreview && viewMode == LibraryViewMode.Saved && shownItems.isNotEmpty()) LibraryPreview(
+        items = shownItems,
+        focusedIndex = { lastFocusedPosterKey?.let { visibleItemIndexByKey[it] } ?: 0 },
+        viewModel = viewModel,
+        showRating = uiState.showImdbRatings,
+        modifier = Modifier.weight(1f).padding(top = NuvioTheme.spacing.md, end = libraryInset, bottom = NuvioTheme.spacing.xl)
+    )
+    }
+    }
 
     if (uiState.showManageDialog && uiState.listManagement != null) {
         ManageListsDialog(
@@ -673,4 +720,16 @@ fun LibraryScreen(
             onNavigateToDetail(id, type, addonBaseUrl.takeIf { it.isNotBlank() })
         }
     )
+}
+
+/** The highlighted title's details beside the posters. It reads the highlight by itself, so a step doesn't draw the page again. */
+@Composable
+private fun LibraryPreview(items: List<LibraryEntry>, focusedIndex: () -> Int, viewModel: LibraryViewModel, showRating: Boolean, modifier: Modifier) {
+    val entry = items.getOrNull(focusedIndex())
+    val meta by viewModel.focusedMeta.collectAsState()
+    val item = remember(entry, meta) {
+        val own = entry?.toMetaPreview()
+        meta?.takeIf { it.id == own?.id }?.let { own?.withMissingFrom(it) } ?: own
+    }
+    CollectionItemPreview(item, showRating, modifier)
 }
