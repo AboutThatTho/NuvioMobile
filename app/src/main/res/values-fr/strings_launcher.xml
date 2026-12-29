@@ -115,6 +115,7 @@
     <string name="self_setup_step_checks">"Vérification de ce que cette TV peut lire et de votre débit internet…"</string>
     <string name="self_setup_step_signin">"Connectez-vous à Nuvio sur votre téléphone, ou passez cette étape."</string>
     <string name="self_setup_step_accounts">"Connectez vos comptes sur votre téléphone, ou passez cette étape."</string>
+    <string name="setup_phone_go_back">"Connecté. Revenez à la page de configuration sur votre téléphone."</string>
     <string name="self_setup_needs_code">"Saisissez le code d\'association sur votre téléphone."</string>
     <string name="self_setup_done">"C\'est fait. Appuyez sur Accueil pour essayer."</string>
     <string name="self_setup_failed">"Échec de la configuration : %1$s"</string>
@@ -126,8 +127,6 @@
     <string name="setup_flow_step_of">"Étape %1$d sur %2$d"</string>
     <string name="setup_flow_title">"Faites de Nuvio votre écran d\'accueil"</string>
     <string name="setup_flow_welcome_body">"Quelques étapes rapides pour que le bouton Accueil ouvre Nuvio et que les notifications de votre TV s\'affichent."</string>
-    <string name="setup_compile_title">"Préparation en cours…"</string>
-    <string name="setup_compile_body">"Cela ne devrait prendre qu\'une minute."</string>
     <string name="preflight_item_dev">"Options pour les développeurs"</string>
     <string name="preflight_place_fire">"Paramètres → Ma Fire TV"</string>
     <string name="preflight_place_google">"Paramètres → Système"</string>
@@ -164,18 +163,6 @@
     <string name="setup_step_done">"Cette étape est déjà faite."</string>
     <string name="setup_computer_title">"Configurer depuis un ordinateur"</string>
     <string name="setup_computer_intro">"Sur un ordinateur du même Wi-Fi avec ADB installé, connectez-vous à cette TV, puis lancez la commande ci-dessous."</string>
-    <string name="setup_finish_title">"Derniers préparatifs"</string>
-    <string name="setup_finish_body">Nuvio peut s\'optimiser pour cette TV et rester fluide dès le début.</string>
-    <string name="setup_finish_optimize">"Optimiser maintenant"</string>
-<string name="setup_finish_optimize_note">Prend environ une minute.</string>
-    <string name="setup_finish_skip_hint">Cela se fait tout seul en veille.</string>
-    <string name="setup_finish_working">"Optimisation… environ une minute"</string>
-    <string name="setup_suggest_title">"Réglages suggérés pour cette TV"</string>
-    <string name="setup_suggest_body">"Nuvio a vérifié ce que cette TV peut lire. Ces changements devraient rendre la lecture plus fluide."</string>
-    <string name="setup_suggest_apply">"Appliquer les suggestions"</string>
-<string name="setup_suggest_apply_note">Annulez-les dans Paramètres → Lecture.</string>
-    <string name="setup_suggest_keep">"Garder mes réglages"</string>
-<string name="setup_suggest_keep_note">La lecture reste comme elle est.</string>
     <string name="launcher_tool_check_home">"Vérifier le bouton Accueil"</string>
     <string name="launcher_tool_check_home_desc">"Affiche le launcher qui s\'ouvre quand vous appuyez sur Accueil."</string>
     <string name="launcher_tool_restore">"Revenir au launcher d\'origine de la TV"</string>
@@ -405,8 +392,6 @@
         <item quantity="other">"%1$d heures"</item>
     </plurals>
     <string name="launcher_settings_row_orientation_portrait">"Portrait"</string>
-    <string name="setup_compile_why">Pourquoi vois-je ceci ?</string>
-    <string name="setup_compile_why_body">Après une nouvelle installation ou une mise à jour, les applications non installées via le Google Play Store ont besoin d\'une étape d\'« optimisation ». Nuvio Launcher la reporte jusqu\'à la première mise en veille de votre appareil, pour que vous puissiez commencer tout de suite après l\'installation.\n\nL\'optimisation permet à l\'application de fonctionner plus efficacement, de façon plus fluide et plus fiable. Cela n\'arrive qu\'une fois après chaque mise à jour.</string>
     <string name="preflight_checking">Vérification : %1$s…</string>
     <string name="preflight_is_on">%1$s est activé</string>
     <string name="preflight_is_off">%1$s n\'est pas encore activé</string>
@@ -435,6 +420,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Place la première rangée au milieu de l'écran tant que le carrousel est affiché, seulement si elle tient en entier : une rangée qui a plus de cartes que la place disponible reste à gauche. Elle revient à gauche quand vous descendez dessus."</string>
     <string name="performance_mode">Mode performance</string>
     <string name="performance_mode_desc">Allège Nuvio sur les boîtiers lents : sans flou, affiches qui s\'agrandissent, bandes-annonces à l\'accueil ni visuels animés, arrière-plans plus petits, et mises à jour différées pendant la navigation. Vos réglages reviennent quand il est désactivé.</string>
+    <string name="layout_turned_off_by_performance_mode">Désactivé par le Mode performance. Activez-le ici pour l’utiliser quand même.</string>
     <string name="performance_mode_automatic">Automatique</string>
     <string name="performance_mode_automatic_desc">Activé sur les boîtiers avec 2 Go de mémoire ou moins, ou quand l\'accueil saccade sans cesse.</string>
     <string name="performance_mode_automatic_on">Automatique (activé)</string>

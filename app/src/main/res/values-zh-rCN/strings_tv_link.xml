@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">请在手机上打开 Nuvio，然后重试。</string>
     <string name="tv_link_party_open">允许客人添加歌曲</string>
     <string name="tv_link_party_ask">先批准歌曲</string>
+    <string name="tv_link_switch">切换电视</string>
+    <string name="tv_link_not_listed">没看到您的电视？请在电视上打开 Nuvio Launcher。</string>
+    <string name="tv_link_asleep">%1$s 处于待机状态。按任意按钮唤醒。</string>
+    <string name="tv_link_box_start">控制其他应用</string>
+    <string name="tv_link_box_code">输入电视上显示的代码。</string>
+    <string name="tv_link_box_wrong">这不是电视上的代码。请重试。</string>
+    <string name="tv_link_dont_allow">不允许</string>
+    <string name="tv_link_not_now">%1$s 上无人回应。选择它可再次询问。</string>
 </resources>

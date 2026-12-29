@@ -113,6 +113,7 @@
     <string name="self_setup_step_checks">"Έλεγχος τι μπορεί να παίξει η τηλεόραση και της ταχύτητας internet…"</string>
     <string name="self_setup_step_signin">"Συνδεθείτε στο Nuvio από το κινητό ή παραλείψτε το εκεί."</string>
     <string name="self_setup_step_accounts">"Συνδέστε τους λογαριασμούς σας από το κινητό ή παραλείψτε τους εκεί."</string>
+    <string name="setup_phone_go_back">"Συνδέθηκε. Επιστρέψτε στη σελίδα ρύθμισης στο κινητό σας."</string>
     <string name="self_setup_needs_code">"Πληκτρολογήστε τον κωδικό σύζευξης στο κινητό."</string>
     <string name="self_setup_done">"Έτοιμο. Πατήστε Home για να το δοκιμάσετε."</string>
     <string name="self_setup_failed">"Η ρύθμιση απέτυχε: %1$s"</string>
@@ -124,8 +125,6 @@
     <string name="setup_flow_step_of">"Βήμα %1$d από %2$d"</string>
     <string name="setup_flow_title">"Κάντε το Nuvio αρχική οθόνη"</string>
     <string name="setup_flow_welcome_body">"Με λίγα γρήγορα βήματα το κουμπί Home ανοίγει το Nuvio και εμφανίζονται οι ειδοποιήσεις της τηλεόρασης."</string>
-    <string name="setup_compile_title">"Τα ετοιμάζουμε όλα για εσάς…"</string>
-    <string name="setup_compile_body">"Θα χρειαστεί μόνο ένα λεπτό."</string>
     <string name="preflight_item_dev">"Επιλογές για προγραμματιστές"</string>
     <string name="preflight_place_fire">"Ρυθμίσεις → My Fire TV"</string>
     <string name="preflight_place_google">"Ρυθμίσεις → Σύστημα"</string>
@@ -162,18 +161,6 @@
     <string name="setup_step_done">"Αυτό το βήμα έχει ήδη γίνει."</string>
     <string name="setup_computer_title">"Ρύθμιση από υπολογιστή"</string>
     <string name="setup_computer_intro">"Σε υπολογιστή στο ίδιο Wi-Fi με εγκατεστημένο το ADB, συνδεθείτε με αυτή την τηλεόραση και εκτελέστε την παρακάτω εντολή."</string>
-    <string name="setup_finish_title">"Ετοιμάζουμε τα πάντα"</string>
-    <string name="setup_finish_body">Το Nuvio μπορεί να βελτιστοποιηθεί για αυτή την τηλεόραση, ώστε να τρέχει ομαλά από την αρχή.</string>
-    <string name="setup_finish_optimize">"Βελτιστοποίηση τώρα"</string>
-<string name="setup_finish_optimize_note">Διαρκεί περίπου ένα λεπτό.</string>
-    <string name="setup_finish_skip_hint">Γίνεται μόνο του στην αναμονή.</string>
-    <string name="setup_finish_working">"Βελτιστοποίηση… διαρκεί περίπου ένα λεπτό"</string>
-    <string name="setup_suggest_title">"Προτεινόμενες ρυθμίσεις για αυτή την τηλεόραση"</string>
-    <string name="setup_suggest_body">"Το Nuvio έλεγξε τι μπορεί να παίξει αυτή η τηλεόραση. Οι αλλαγές θα κάνουν την αναπαραγωγή πιο ομαλή."</string>
-    <string name="setup_suggest_apply">"Εφαρμογή προτάσεων"</string>
-<string name="setup_suggest_apply_note">Αναιρέστε τις στις Ρυθμίσεις → Αναπαραγωγή.</string>
-    <string name="setup_suggest_keep">"Διατήρηση των ρυθμίσεών μου"</string>
-<string name="setup_suggest_keep_note">Η αναπαραγωγή μένει όπως είναι τώρα.</string>
     <string name="launcher_tool_check_home">"Έλεγχος του κουμπιού Home"</string>
     <string name="launcher_tool_check_home_desc">"Δείχνει ποιος εκκινητής ανοίγει όταν πατάτε Home."</string>
     <string name="launcher_tool_restore">"Επιστροφή στον εκκινητή της τηλεόρασης"</string>
@@ -402,8 +389,6 @@
         <item quantity="other">"%1$d ώρες"</item>
     </plurals>
     <string name="button_mapper_previous">"Προηγούμενο"</string>
-    <string name="setup_compile_why">Γιατί το βλέπω αυτό;</string>
-    <string name="setup_compile_why_body">Μετά από νέα εγκατάσταση ή ενημέρωση, οι εφαρμογές εκτός Google Play Store χρειάζονται ένα βήμα «βελτιστοποίησης». Το Nuvio Launcher το αναβάλλει έως την πρώτη φορά που θα βάλετε τη συσκευή σε αναμονή, ώστε να ξεκινήσετε αμέσως μετά την εγκατάσταση.\n\nΗ βελτιστοποίηση κάνει την εφαρμογή πιο αποδοτική, ομαλή και αξιόπιστη. Γίνεται μόνο μία φορά μετά από κάθε ενημέρωση.</string>
     <string name="preflight_checking">Έλεγχος: %1$s…</string>
     <string name="preflight_is_on">%1$s: ενεργό</string>
     <string name="preflight_is_off">%1$s: όχι ενεργό ακόμη</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Τοποθετεί την πρώτη σειρά στη μέση της οθόνης όσο εμφανίζεται το καρουζέλ, μόνο όταν χωράει ολόκληρη: μια σειρά με περισσότερες κάρτες από όσες χωρούν μένει αριστερά. Επιστρέφει αριστερά όταν κατεβείτε σε αυτήν."</string>
     <string name="performance_mode">Λειτουργία απόδοσης</string>
     <string name="performance_mode_desc">Ελαφραίνει το Nuvio σε πιο αργές συσκευές: χωρίς θόλωμα, επεκτεινόμενες αφίσες, τρέιλερ στην Αρχική ή κινούμενα γραφικά, μικρότερα φόντα, και οι ενημερώσεις περιμένουν ενώ περιηγείστε. Οι ρυθμίσεις σας επανέρχονται όταν απενεργοποιηθεί.</string>
+    <string name="layout_turned_off_by_performance_mode">Απενεργοποιήθηκε από τη Λειτουργία απόδοσης. Ενεργοποιήστε το εδώ για να το χρησιμοποιήσετε ούτως ή άλλως.</string>
     <string name="performance_mode_automatic">Αυτόματα</string>
     <string name="performance_mode_automatic_desc">Ενεργή σε συσκευές με 2 GB μνήμης ή λιγότερη, ή όταν η Αρχική κολλάει συνεχώς.</string>
     <string name="performance_mode_automatic_on">Αυτόματα (ενεργή)</string>

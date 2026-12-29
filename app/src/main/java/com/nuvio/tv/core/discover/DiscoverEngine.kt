@@ -5,7 +5,6 @@ import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tmdb.TmdbService
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.DiscoverStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
@@ -13,7 +12,6 @@ import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbDetailsResponse
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.data.remote.api.TmdbRecommendationResult
-import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.DISCOVER_MIN_SEEDS
 import com.nuvio.tv.domain.model.DISCOVER_POOL_VERSION
 import com.nuvio.tv.domain.model.DiscoverBecause
@@ -85,11 +83,6 @@ internal fun discoverLimitSignature(history: String, limitCode: String): String 
 internal fun discoverLimitChanged(pool: DiscoverPool?, limitCode: String): Boolean =
     pool != null && pool.historySignature.substringAfterLast(LIMIT_MARK, "") != limitCode
 
-/** Background rebuilds are skipped while neither Home nor the Discover page ([discoverOn]) shows Discover picks. */
-internal fun discoverPicksShown(settings: DiscoverSettings, discoverOn: Boolean): Boolean = with(settings) {
-    discoverOn || pickedRow || genreRows || becauseRow || gemsRow || tilesRow || mixesRow
-}
-
 /** One lane for every Discover rebuild, so its many TMDB calls cannot fill the shared IO threads. */
 internal val discoverBackground = Dispatchers.IO.limitedParallelism(8)
 
@@ -109,8 +102,7 @@ class DiscoverEngine @Inject constructor(
     private val picksBuilder: DiscoverPicksBuilder,
     private val moodCheck: dagger.Lazy<DiscoverMoodCheck>,
     private val ratingLimits: dagger.Lazy<com.nuvio.tv.core.ratinglimit.RatingLimitGate>,
-    private val aiTags: dagger.Lazy<DiscoverAiTags>,
-    private val layout: dagger.Lazy<LayoutPreferenceDataStore>
+    private val aiTags: dagger.Lazy<DiscoverAiTags>
 ) {
     private val adapter = Moshi.Builder().build().adapter(DiscoverPool::class.java)
     private val recapList = DiscoverAnimeRecapList(context, tmdbApi)
@@ -125,12 +117,12 @@ class DiscoverEngine @Inject constructor(
     private fun file(profileId: Int) = File(context.filesDir, "discover/pool_$profileId.json")
 
     /** Reads the active profile's saved picks without the rebuild check, so Home's first load can show them. */
-    suspend fun loadSaved() = withContext(Dispatchers.IO) { showSaved(null, currentOnly = true) }
+    suspend fun loadSaved() = withContext(Dispatchers.IO) { if (store.on.first()) showSaved(null, currentOnly = true) }
 
     /** Swaps in each picked profile's saved picks at once, ahead of the first rebuild check. */
     suspend fun followSaved() {
         profileManager.activeProfileId.collect { profileId ->
-            withContext(Dispatchers.IO) { showSaved(profileId, currentOnly = true) }
+            withContext(Dispatchers.IO) { if (store.on.first()) showSaved(profileId, currentOnly = true) else forget(null) }
         }
     }
 
@@ -154,8 +146,10 @@ class DiscoverEngine @Inject constructor(
     /** Shows the active profile's picks on every switch and keeps them no older than a day while the app stays open. */
     suspend fun followProfiles(checkEveryMs: Long = CHECK_EVERY_MS) {
         profileManager.activeProfileId.collectLatest { profileId ->
-            refreshLock.withLock { withContext(Dispatchers.IO) { showSaved(profileId) } }
+            refreshLock.withLock { withContext(Dispatchers.IO) { if (store.on.first()) showSaved(profileId) } }
             coroutineScope {
+                // Switched off: lets go of the picks. Switched on again: catches up at once.
+                launch { store.on.drop(1).collectLatest { on -> if (on) refreshInBackground() else forget(null) } }
                 launch {
                     store.profile.map { profile -> profile.ratings.values.sumOf { it.ratedAt } }.distinctUntilChanged().drop(1).collectLatest {
                         delay(RATING_SETTLE_MS)
@@ -168,19 +162,18 @@ class DiscoverEngine @Inject constructor(
                 }
                 while (true) {
                     refreshInBackground()
-                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                    moodCheck.get().runIfDue()
-                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                    aiTags.get().runIfDue()
+                    if (store.on.first()) {
+                        com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover moods", com.nuvio.tv.core.runtime.JobNeed.LATER) { moodCheck.get().runIfDue() }
+                        com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover tags", com.nuvio.tv.core.runtime.JobNeed.LATER) { aiTags.get().runIfDue() }
+                    }
                     delay(checkEveryMs)
                 }
             }
         }
     }
 
-    private suspend fun refreshInBackground() {
-        com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-        if (discoverPicksShown(store.current().settings, layout.get().discoverLocation.first() != DiscoverLocation.OFF)) refreshIfDue()
+    private suspend fun refreshInBackground() = com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover picks", com.nuvio.tv.core.runtime.JobNeed.SOON) {
+        if (store.on.first()) refreshIfDue()
     }
 
     /** Drops what is held for a removed profile, or for every profile when [profileId] is null. */

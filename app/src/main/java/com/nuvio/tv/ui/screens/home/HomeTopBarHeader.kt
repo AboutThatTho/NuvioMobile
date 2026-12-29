@@ -105,13 +105,27 @@ object HomeTopBarFocus {
  */
 object HomeTopBarScroll {
     internal var contentScrolled by mutableStateOf(false)
+    /** The page that reported last: another one leaving after it (Home fading out under On Demand) changes nothing. */
+    internal var reporter: Any? = null
+}
+
+/** How much a bar over a Home layout shows: nothing while the page is scrolled from its top, unless it has the focus. */
+@Composable
+internal fun homeBarAlpha(focused: Boolean): androidx.compose.runtime.State<Float> =
+    androidx.compose.animation.core.animateFloatAsState(if (HomeTopBarScroll.contentScrolled && !focused) 0f else 1f, label = "topBarAlpha")
+
+/** Draws a bar over a Home layout with its [homeBarAlpha]. By [touch], a bar that is gone is out of a finger's reach too. */
+internal fun Modifier.homeBarLeaves(touch: Boolean, alpha: () -> Float): Modifier = graphicsLayer {
+    this.alpha = alpha()
+    if (touch && alpha() == 0f) translationY = -2f * (size.height + 28.dp.toPx())
 }
 
 /** Called by a Home layout whose content scrolls under the top bar. */
 @Composable
 fun ReportHomeContentScrolled(scrolled: Boolean) {
-    androidx.compose.runtime.SideEffect { HomeTopBarScroll.contentScrolled = scrolled }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HomeTopBarScroll.contentScrolled = false } }
+    val page = remember { Any() }
+    androidx.compose.runtime.SideEffect { HomeTopBarScroll.reporter = page; HomeTopBarScroll.contentScrolled = scrolled }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (HomeTopBarScroll.reporter === page) HomeTopBarScroll.contentScrolled = false } }
 }
 
 /**
@@ -156,17 +170,12 @@ fun HomeTopBarHeader(
     val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val content = com.nuvio.tv.LocalContentFocusRequester.current
     var barFocused by remember { mutableStateOf(false) }
-    val barAlpha by androidx.compose.animation.core.animateFloatAsState(
-        if (HomeTopBarScroll.contentScrolled && !barFocused) 0f else 1f, label = "topBarAlpha"
-    )
+    val barAlpha by homeBarAlpha(barFocused)
     com.nuvio.tv.mobile.SidewaysPhoneScale { Row(
         modifier = modifier
             .padding(end = com.nuvio.tv.mobile.homeTopBarEnd(com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END)), top = com.nuvio.tv.mobile.homeTopBarTop(28.dp)) // Phone edge
             .topBarShade(NuvioTheme.skin.overlayInk) { barAlpha }
-            .graphicsLayer {
-                alpha = barAlpha
-                if (touch && barAlpha == 0f) translationY = -2f * (size.height + 28.dp.toPx()) // Out of a finger's reach too
-            }
+            .homeBarLeaves(touch) { barAlpha }
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)

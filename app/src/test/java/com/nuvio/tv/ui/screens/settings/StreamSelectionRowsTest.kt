@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
@@ -59,6 +60,7 @@ class StreamSelectionRowsTest {
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
+        Snapshot.sendApplyNotifications() // After another page's test in the same run, nothing else tells Compose a press changed something
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 

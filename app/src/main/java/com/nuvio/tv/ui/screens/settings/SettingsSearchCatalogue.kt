@@ -9,6 +9,8 @@ internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
     phone: Boolean = false,
+    /** Off: Settings > Discover shows ratings only. */
+    discoverOn: Boolean = true,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -257,7 +259,7 @@ internal fun settingsSearchCatalogue(
         row("Anime-Skip", string(R.string.settings_animeskip_subtitle))
         row(R.string.webhook_title, R.string.webhook_summary)
     }
-    group(SettingsCategory.DISCOVER) {
+    if (discoverOn) group(SettingsCategory.DISCOVER) {
         row(R.string.discover_your_taste, R.string.discover_your_taste_sub)
         row(R.string.discover_picks_quick_title, R.string.discover_picks_quick_row_sub)
         row(R.string.discover_country_setting, R.string.discover_country_setting_sub)
@@ -269,6 +271,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.discover_row_mixes, R.string.discover_row_mixes_sub)
         row(R.string.discover_leave_out, R.string.discover_leave_out_sub)
         row(R.string.discover_leave_out_languages, R.string.discover_leave_out_languages_sub)
+    }
+    group(SettingsCategory.DISCOVER) {
         row(R.string.discover_ratings_enabled, R.string.discover_ratings_enabled_sub)
     }
     group(SettingsCategory.VPN) {
@@ -409,7 +413,13 @@ internal fun settingsSearchCatalogue(
             row(R.string.audio_enable_downmix_title, R.string.audio_enable_downmix_subtitle)
             row(R.string.audio_number_of_channels)
             if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.audio_tunneled, R.string.audio_tunneled_sub)
-            row(R.string.audio_force_optical_passthrough, R.string.audio_force_optical_passthrough_sub)
+            row(R.string.audio_transcoding_title, R.string.audio_transcoding_sub)
+            row(R.string.audio_transcoding_codec_truehd, R.string.audio_transcoding_codec_truehd_sub)
+            row(R.string.audio_transcoding_codec_dts, R.string.audio_transcoding_codec_dts_sub)
+            row(R.string.audio_transcoding_codec_dts_hd, R.string.audio_transcoding_codec_dts_hd_sub)
+            row(R.string.audio_transcoding_codec_eac3, R.string.audio_transcoding_codec_eac3_sub)
+            row(R.string.audio_transcoding_codec_other, R.string.audio_transcoding_codec_other_sub)
+            row(R.string.audio_transcoding_limit_eac3_51, R.string.audio_transcoding_limit_eac3_51_sub)
         }
         playback(PlaybackSection.SUBTITLES) {
             row(R.string.sub_preferred_lang)

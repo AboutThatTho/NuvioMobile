@@ -36,6 +36,9 @@ internal class PlaybackSpeedAwareAudioRenderer(
         if (!MimeTypes.isAudio(format.sampleMimeType)) {
             return RendererCapabilities.create(C.FORMAT_UNSUPPORTED_TYPE)
         }
+        if (playbackSpeedAwareAudioSink.shouldDeferToTranscodeRenderer(format)) {
+            return RendererCapabilities.create(C.FORMAT_UNSUPPORTED_SUBTYPE)
+        }
         val formatHasDrm = format.cryptoType != C.CRYPTO_TYPE_NONE
         val supportsFormatDrm = supportsFormatDrm(format)
         val forcePcm = playbackSpeedAwareAudioSink.shouldForcePcmForFormat(format)

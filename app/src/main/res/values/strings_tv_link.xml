@@ -27,4 +27,13 @@
     <string name="tv_link_open_on_phone">Open Nuvio on your phone, then try again.</string>
     <string name="tv_link_party_open">Let Guests Add Songs</string>
     <string name="tv_link_party_ask">Approve Songs First</string>
+    <string name="tv_link_switch">Switch TV</string>
+    <string name="tv_link_not_listed">Don\'t see your TV? Open Nuvio Launcher on it.</string>
+    <string name="tv_link_asleep">%1$s is in standby. Press any button to wake it.</string>
+    <!-- The remote for the TV's other apps, with the code the TV itself shows (PhoneBoxLink.kt): tv_link_box_*. -->
+    <string name="tv_link_box_start">Control Other Apps</string>
+    <string name="tv_link_box_code">Type the code shown on the TV.</string>
+    <string name="tv_link_box_wrong">That isn\'t the code on the TV. Try again.</string>
+    <string name="tv_link_dont_allow">Don\'t Allow</string>
+    <string name="tv_link_not_now">Nobody answered on %1$s. Choose it to ask again.</string>
 </resources>

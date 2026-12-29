@@ -45,6 +45,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
@@ -281,7 +282,10 @@ internal fun LayoutSidebarSection(
         if (!touch && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_modern_sidebar_blur),
-                subtitle = stringResource(R.string.layout_modern_sidebar_blur_sub),
+                subtitle = stringResource(
+                    if (PerformanceMode.Effect.MENU_BLUR in uiState.heldBack) R.string.layout_turned_off_by_performance_mode
+                    else R.string.layout_modern_sidebar_blur_sub
+                ),
                 checked = uiState.modernSidebarBlurEnabled,
                 onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarBlurEnabled(!uiState.modernSidebarBlurEnabled)) }
             )

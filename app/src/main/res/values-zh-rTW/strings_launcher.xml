@@ -113,6 +113,7 @@
     <string name="self_setup_step_checks">"正在檢查此電視能播放的內容和你的網路速度…"</string>
     <string name="self_setup_step_signin">"在手機上登入 Nuvio，或在那裡略過。"</string>
     <string name="self_setup_step_accounts">"在手機上連結你的帳號，或在那裡略過。"</string>
+    <string name="setup_phone_go_back">"已連線。請回到手機上的設定頁面。"</string>
     <string name="self_setup_needs_code">"在手機上輸入配對碼。"</string>
     <string name="self_setup_done">"完成。按主畫面鍵試試看。"</string>
     <string name="self_setup_failed">"設定失敗：%1$s"</string>
@@ -124,8 +125,6 @@
     <string name="setup_flow_step_of">"第 %1$d 步，共 %2$d 步"</string>
     <string name="setup_flow_title">"將 Nuvio 設為你的主畫面"</string>
     <string name="setup_flow_welcome_body">"只需幾個簡單步驟，主畫面鍵就能開啟 Nuvio，並顯示電視的通知。"</string>
-    <string name="setup_compile_title">"正在為你做準備…"</string>
-    <string name="setup_compile_body">"大約只需一分鐘。"</string>
     <string name="preflight_item_dev">"開發人員選項"</string>
     <string name="preflight_place_fire">"設定 → 我的 Fire TV"</string>
     <string name="preflight_place_google">"設定 → 系統"</string>
@@ -162,18 +161,6 @@
     <string name="setup_step_done">"此步驟已完成。"</string>
     <string name="setup_computer_title">"用電腦設定"</string>
     <string name="setup_computer_intro">"在同一 Wi-Fi 下已安裝 ADB 的電腦上，連線至此電視，然後執行下面的指令。"</string>
-    <string name="setup_finish_title">"正在準備一切"</string>
-    <string name="setup_finish_body">Nuvio 可以針對此電視最佳化，從一開始就順暢運作。</string>
-    <string name="setup_finish_optimize">"立即最佳化"</string>
-<string name="setup_finish_optimize_note">大約需要一分鐘。</string>
-    <string name="setup_finish_skip_hint">待機時會自動完成。</string>
-    <string name="setup_finish_working">"正在最佳化…大約需要一分鐘"</string>
-    <string name="setup_suggest_title">"為此電視建議的設定"</string>
-    <string name="setup_suggest_body">"Nuvio 檢查了此電視能播放的內容。這些變更應能讓播放更順暢。"</string>
-    <string name="setup_suggest_apply">"套用建議"</string>
-<string name="setup_suggest_apply_note">可在設定 → 播放中復原。</string>
-    <string name="setup_suggest_keep">"保留我的設定"</string>
-<string name="setup_suggest_keep_note">播放維持現在的樣子。</string>
     <string name="launcher_tool_check_home">"檢查主畫面鍵"</string>
     <string name="launcher_tool_check_home_desc">"顯示按主畫面鍵時會開啟哪個啟動器。"</string>
     <string name="launcher_tool_restore">"恢復電視內建的啟動器"</string>
@@ -399,8 +386,6 @@
         <item quantity="other">"%1$d 小時"</item>
     </plurals>
     <string name="button_mapper_previous">"上一個"</string>
-    <string name="setup_compile_why">為什麼會看到這個？</string>
-    <string name="setup_compile_why_body">全新安裝或更新後，非由 Google Play 商店安裝的應用程式需要進行一次「最佳化」。Nuvio Launcher 會延後到你第一次讓裝置待機時執行，讓你安裝後即可直接使用。\n\n最佳化可讓應用程式執行得更有效率、更流暢、更穩定。每次更新後只進行一次。</string>
     <string name="preflight_checking">正在檢查%1$s…</string>
     <string name="preflight_is_on">%1$s已啟用</string>
     <string name="preflight_is_off">%1$s尚未啟用</string>
@@ -429,6 +414,7 @@
     <string name="layout_hero_landing_centred_row_sub">"顯示輪播時，把第一列放在螢幕中間，僅在整列放得下時生效：卡片多於螢幕空間的列仍靠左。向下移到該列時，它會滑回左側。"</string>
     <string name="performance_mode">效能模式</string>
     <string name="performance_mode_desc">讓 Nuvio 在較慢的裝置上更輕快：關閉模糊、海報展開、首頁預告片和動態畫面，背景圖較小，瀏覽時暫緩更新。關閉後恢復你的設定。</string>
+    <string name="layout_turned_off_by_performance_mode">已被效能模式關閉。在此開啟即可照常使用。</string>
     <string name="performance_mode_automatic">自動</string>
     <string name="performance_mode_automatic_desc">在記憶體 2 GB 以下的裝置上，或首頁持續卡頓時開啟。</string>
     <string name="performance_mode_automatic_on">自動（開）</string>

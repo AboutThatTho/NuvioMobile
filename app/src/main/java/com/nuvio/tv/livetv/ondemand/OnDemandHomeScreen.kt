@@ -3,7 +3,6 @@ package com.nuvio.tv.livetv.ondemand
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.components.NuvioChoice
-import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
@@ -14,16 +13,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import com.nuvio.tv.domain.model.stableKey
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -58,7 +52,6 @@ import com.nuvio.tv.ui.screens.home.ClassicHomeContent
 import com.nuvio.tv.ui.screens.home.GridHomeContent
 import com.nuvio.tv.ui.screens.home.GridItem
 import com.nuvio.tv.domain.model.HomeLayout
-import com.nuvio.tv.livetv.ui.spokenSwitch
 import com.nuvio.tv.ui.screens.home.HomeRow
 import com.nuvio.tv.ui.screens.home.HomeScreenFocusState
 import com.nuvio.tv.ui.screens.home.HomeUiState
@@ -105,7 +98,6 @@ fun OnDemandHomeScreen(
 
     var showManage by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
-    val gear = com.nuvio.tv.ui.components.rememberSettingsButton { showSettings = true }
     val importStatus by viewModel.status.collectAsStateWithLifecycle()
     // The card last highlighted, for the Menu button's "Fix Match".
     var lastFocusedCard by remember { mutableStateOf<String?>(null) }
@@ -469,7 +461,10 @@ fun OnDemandHomeScreen(
                 } else false
             }
     ) {
-        when {
+        // An upright phone has the buttons in a line of their own, above the page. The page keeps its place in the
+        // code either way, so turning the phone doesn't start it again.
+        val topBar = seeAllUid == null && !inFolder && !modernTidy
+        OnDemandUnderTopBar(topBar) { when {
             // The redesigned page has a narrower margin of its own than Home's layouts, which the page is moved aside for.
             modernTidy -> PageBesideMenu(com.nuvio.tv.LocalForkPageInset.current.let { it - insetForMargin(it, HOME_MARGIN) }) { com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
                 Column(
@@ -610,6 +605,7 @@ fun OnDemandHomeScreen(
                     onItemFocus = onItemFocus,
                     catalogSeeAllLabel = stringResource(R.string.iptv_od_see_all),
                     stickyTitle = if (inFolder) folderId?.let { viewModel.tidyFolderName(it) } ?: homeHeader else homeHeader,
+                    headingWhenScrolled = topBar && com.nuvio.tv.mobile.rememberSidewaysPhone(),
                     onSaveGridFocusState = { vi, vo, key ->
                       if (inFolder) {
                         folderGridFocusState = folderGridFocusState.copy(verticalScrollIndex = vi, verticalScrollOffset = vo, focusedItemKey = key, hasSavedFocus = true)
@@ -668,41 +664,34 @@ fun OnDemandHomeScreen(
                     onRowsShown = rowsShown
                 )
             } } }
-        }
+        } }
 
-        // Top right: Nuvio's search and Manage VOD Groups (not over See all or a folder's page).
-        if (seeAllUid == null && !inFolder && !modernTidy) Row(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 24.dp, end = 32.dp)
-                // Down from these buttons: into the titles. In the Grid layout there's nothing
-                // directly below them for Down to find, so it went nowhere (you had to go out to
-                // the menu and back); then it goes to where the page's highlight was.
-                .onPreviewKeyEvent { e ->
-                    if (e.type != KeyEventType.KeyDown || e.key != Key.DirectionDown) return@onPreviewKeyEvent false
-                    if (topFocusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Down)) true
-                    else { runCatching { topContentFocus.requestFocus() }; true }
-                },
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        // Not over See all or a folder's page.
+        if (topBar) {
             // Which playlist the page shows: only when two or more have movies or series.
             val choices by viewModel.playlistChoices.collectAsStateWithLifecycle()
             val picked by viewModel.pickedPlaylist.collectAsStateWithLifecycle()
-            if (choices.count { !it.hidden } > 1) {
-                PlaylistPicker(choices, picked, onPick = { viewModel.pickPlaylist(it) })
-                Spacer(Modifier.size(6.dp))
-            }
-            TidySwitch(on = tidyOn, modifier = Modifier.focusRequester(toolbarFocus)) { viewModel.setTidy(!tidyOn) }
-            Spacer(Modifier.size(6.dp))
-            if (hasMovies && hasSeries && !tidyOn) {
-                KindTab(stringResource(R.string.iptv_od_movies), selected = shownKind == VodKind.MOVIE) { switchTo(VodKind.MOVIE) }
-                KindTab(stringResource(R.string.iptv_od_series), selected = shownKind == VodKind.SERIES) { switchTo(VodKind.SERIES) }
-                Spacer(Modifier.size(6.dp))
-            }
-            KindTab(stringResource(R.string.iptv_od_downloads), selected = false, modifier = Modifier.focusRequester(downloadsFocus), onClick = openDownloads)
-            TopButton(Icons.Default.Search, stringResource(R.string.nav_search), Modifier.focusRequester(searchFocus), onClick = openSearch)
-            TopButton(Icons.Default.Settings, stringResource(R.string.mui_od_settings), gear.modifier, onClick = gear.onClick)
+            OnDemandTopBar(
+                playlist = if (choices.count { !it.hidden } > 1) ({ PlaylistPicker(choices, picked, onPick = { viewModel.pickPlaylist(it) }) }) else null,
+                kind = shownKind.takeIf { hasMovies && hasSeries && !tidyOn },
+                onKind = { switchTo(it) },
+                tidyOn = tidyOn,
+                onTidy = { viewModel.setTidy(!tidyOn) },
+                onDownloads = openDownloads,
+                onSearch = openSearch,
+                onSettings = { showSettings = true },
+                toolbarFocus = toolbarFocus, downloadsFocus = downloadsFocus, searchFocus = searchFocus,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    // Down from these buttons: into the titles. In the Grid layout there's nothing
+                    // directly below them for Down to find, so it went nowhere (you had to go out to
+                    // the menu and back); then it goes to where the page's highlight was.
+                    .onPreviewKeyEvent { e ->
+                        if (e.type != KeyEventType.KeyDown || e.key != Key.DirectionDown) return@onPreviewKeyEvent false
+                        if (topFocusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Down)) true
+                        else { runCatching { topContentFocus.requestFocus() }; true }
+                    }
+            )
         }
     }
 
@@ -806,10 +795,6 @@ internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: ()
     )
 }
 
-@Composable
-private fun TopButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    NuvioRoundButton(icon, label, onClick, modifier)
-
 /** The playlist button at the top of the page and its list, dropping down from it. */
 @Composable
 internal fun PlaylistPicker(
@@ -840,18 +825,6 @@ class OnDemandTrailers(
 /** The Movies / Series choice, remembered while the app runs. */
 object OnDemandHomeTab {
     @Volatile var last: VodKind = VodKind.MOVIE
-}
-
-/** "Tidy View" with a small on/off switch: Trending rows and Genres / Directors instead of the groups. */
-@Composable
-private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = com.nuvio.tv.ui.components.NuvioActionButton(
-    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { com.nuvio.tv.ui.components.NuvioSwitch(on, ink = androidx.tv.material3.LocalContentColor.current) }
-)
-
-/** Movies, Series or Downloads: Nuvio's tab (ui/components/NuvioTabs.kt). */
-@Composable
-internal fun KindTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick, modifier = modifier)
 }
 
 @dagger.hilt.EntryPoint

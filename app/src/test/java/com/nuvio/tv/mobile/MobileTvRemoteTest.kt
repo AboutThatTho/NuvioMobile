@@ -294,6 +294,91 @@ class MobileTvRemoteTest {
         compose.onNodeWithText("4821").assertIsDisplayed()
     }
 
+    private val shield = NearbyTv("c", "Nvidia Shield", "", 1, awake = false)
+
+    private fun switch(name: String) {
+        try {
+            show("switch-$name", PhoneTvState(listOf(bedroom, living, shield), living, connected = true), sheet = true)
+            compose.onNodeWithText(text(R.string.tv_link_switch)).assertIsDisplayed().performClick()
+            settle()
+            touch.picture(compose, "tv-switch-$name-list")
+            listOf("Bedroom", "Nvidia Shield", text(R.string.tv_link_not_listed)).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+            compose.onNodeWithText(living.name).performClick() // The one it is on: nothing changes
+            settle()
+            compose.onNodeWithText(text(R.string.tv_link_switch)).assertIsDisplayed()
+        } finally { PhoneTvPages.close() }
+    }
+
+    @Test fun `switching to another TV`() = switch("phone")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `switching in German on a small phone`() = switch("german")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `switching in Tamil on a small phone`() = switch("tamil")
+
+    @Test fun `with one TV there is nothing to switch to`() {
+        show("one", PhoneTvState(listOf(living), living, connected = true), sheet = true)
+        compose.onNodeWithText(text(R.string.tv_link_switch)).assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "bg-w360dp-h640dp-port-xhdpi") fun `a TV in standby says how to wake it`() {
+        show("asleep", PhoneTvState(listOf(shield), shield, connected = true, now = TvState(awake = false, inFront = false)), sheet = true)
+        compose.onNodeWithText(text(R.string.tv_link_asleep, "Nvidia Shield")).assertIsDisplayed()
+    }
+
+    private fun otherApp(name: String, control: BoxControl, says: Int) {
+        PhoneBoxLink.pretend(control)
+        try {
+            show("box-$name", PhoneTvState(listOf(living), living, connected = true, now = TvState(inFront = false)), sheet = true)
+            compose.onNodeWithText(text(says)).assertIsDisplayed()
+        } finally { PhoneBoxLink.pretend(BoxControl.NONE) }
+    }
+
+    @Test fun `another app is open and can be controlled`() = otherApp("offered", BoxControl.OFFERED, R.string.tv_link_box_start)
+    @Test @Config(qualifiers = "ru-w360dp-h640dp-port-xhdpi") fun `the offer in Russian on a small phone`() = otherApp("offered-russian", BoxControl.OFFERED, R.string.tv_link_box_start)
+    @Test fun `another app on a TV without a remote of its own`() = otherApp("none", BoxControl.NONE, R.string.tv_link_other_app)
+    @Test fun `typing the TV's code`() = otherApp("code", BoxControl.CODE, R.string.tv_link_box_code)
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `a wrong code in Tamil`() = otherApp("wrong", BoxControl.WRONG_CODE, R.string.tv_link_box_wrong)
+
+    @Test fun `controlling another app looks like the remote always does`() {
+        PhoneBoxLink.pretend(BoxControl.READY)
+        try {
+            remote("box-ready", TvState(inFront = false))
+            compose.onNodeWithText(text(R.string.tv_link_other_app)).assertDoesNotExist()
+        } finally { PhoneBoxLink.pretend(BoxControl.NONE) }
+    }
+
+    @Test fun `a TV in standby takes no room, and waits in More`() {
+        PhoneTvLink.pretend(PhoneTvState(listOf(shield)))
+        try {
+            compose.mainClock.autoAdvance = false
+            compose.setContent {
+                NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                    Column(Modifier.align(Alignment.BottomCenter)) { MobileOnTvBar("home", introduced = false) }
+                    MobileMoreSheet(listOf(DrawerItem("discover", text(R.string.nav_discover), icon = Icons.Default.Home)), DrawerItem("settings", text(R.string.nav_settings), icon = Icons.Default.Home), null, null, {}, {})
+                } }
+            }
+            settle()
+            compose.onNodeWithText(text(R.string.tv_link_connect_to, shield.name)).assertDoesNotExist()
+            compose.onNodeWithText(text(R.string.tv_link_play_on_tv)).assertIsDisplayed()
+            touch.picture(compose, "tv-asleep-more")
+            PhoneTvLink.pretend(PhoneTvState(listOf(shield.copy(awake = true))))
+            settle()
+            compose.onNodeWithText(text(R.string.tv_link_play_on_tv)).assertDoesNotExist()
+            compose.onNodeWithText(text(R.string.tv_link_connect_to, shield.name)).assertExists()
+            // Connected, it went to standby; music may play on.
+            PhoneTvLink.pretend(PhoneTvState(listOf(shield), shield, connected = true, now = TvState(awake = false)))
+            settle()
+            compose.onNodeWithText(text(R.string.tv_link_connected_to, shield.name)).assertDoesNotExist()
+            PhoneTvLink.pretend(PhoneTvState(listOf(shield), shield, connected = true, now = TvState("Song", kind = TvState.Kind.MUSIC, playing = true, awake = false)))
+            settle()
+            compose.onNodeWithText("Song").assertExists()
+        } finally { PhoneTvLink.pretend(PhoneTvState()) }
+    }
+
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `nobody answered, and the TV is there to try again`() {
+        show("not-now", PhoneTvState(listOf(living), living, problem = PhoneTvState.Problem.NOT_NOW), sheet = true)
+        compose.onNodeWithText(text(R.string.tv_link_not_now, "Living Room TV")).assertIsDisplayed()
+        compose.onNodeWithText("Living Room TV").assertIsDisplayed()
+    }
+
     @Test fun `turned down`() {
         show("denied", PhoneTvState(listOf(living), living, problem = PhoneTvState.Problem.DENIED), sheet = true)
         compose.onNodeWithText(text(R.string.tv_link_denied, "Living Room TV")).assertIsDisplayed()

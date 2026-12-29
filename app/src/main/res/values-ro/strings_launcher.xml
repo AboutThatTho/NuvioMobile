@@ -112,6 +112,7 @@
     <string name="self_setup_step_checks">"Se verifică ce poate reda acest TV și viteza internetului…"</string>
     <string name="self_setup_step_signin">"Conectează-te la Nuvio pe telefon sau omite pasul de acolo."</string>
     <string name="self_setup_step_accounts">"Conectează-ți conturile pe telefon sau omite pasul de acolo."</string>
+    <string name="setup_phone_go_back">"Conectat. Revino la pagina de configurare de pe telefon."</string>
     <string name="self_setup_needs_code">"Introdu codul de asociere pe telefon."</string>
     <string name="self_setup_done">"Gata. Apasă Home ca să încerci."</string>
     <string name="self_setup_failed">"Configurarea nu a reușit: %1$s"</string>
@@ -123,8 +124,6 @@
     <string name="setup_flow_step_of">"Pasul %1$d din %2$d"</string>
     <string name="setup_flow_title">"Fă din Nuvio ecranul principal"</string>
     <string name="setup_flow_welcome_body">"Câțiva pași rapizi și butonul Home deschide Nuvio, iar notificările TV-ului apar pe ecran."</string>
-    <string name="setup_compile_title">"Pregătim totul pentru tine…"</string>
-    <string name="setup_compile_body">"Ar trebui să dureze doar un minut."</string>
     <string name="preflight_item_dev">"Opțiuni pentru dezvoltatori"</string>
     <string name="preflight_place_fire">"Setări → Fire TV-ul meu"</string>
     <string name="preflight_place_google">"Setări → Sistem"</string>
@@ -161,18 +160,6 @@
     <string name="setup_step_done">"Acest pas este deja făcut."</string>
     <string name="setup_computer_title">"Configurează de pe un calculator"</string>
     <string name="setup_computer_intro">"Pe un calculator cu ADB instalat, de pe același Wi-Fi, conectează-te la acest TV, apoi rulează comanda de mai jos."</string>
-    <string name="setup_finish_title">"Se pregătește totul"</string>
-    <string name="setup_finish_body">Nuvio se poate optimiza pentru acest TV, ca să meargă fluid de la început.</string>
-    <string name="setup_finish_optimize">"Optimizează acum"</string>
-<string name="setup_finish_optimize_note">Durează cam un minut.</string>
-    <string name="setup_finish_skip_hint">Se întâmplă de la sine în standby.</string>
-    <string name="setup_finish_working">"Se optimizează… Durează cam un minut"</string>
-    <string name="setup_suggest_title">"Setări sugerate pentru acest TV"</string>
-    <string name="setup_suggest_body">"Nuvio a verificat ce poate reda acest TV. Schimbările ar trebui să facă redarea mai fluidă."</string>
-    <string name="setup_suggest_apply">"Aplică sugestiile"</string>
-<string name="setup_suggest_apply_note">Le poți anula în Setări → Redare.</string>
-    <string name="setup_suggest_keep">"Păstrează setările mele"</string>
-<string name="setup_suggest_keep_note">Redarea rămâne așa cum este acum.</string>
     <string name="launcher_tool_check_home">"Verifică butonul Home"</string>
     <string name="launcher_tool_check_home_desc">"Arată ce lansator se deschide când apeși Home."</string>
     <string name="launcher_tool_restore">"Revino la lansatorul TV-ului"</string>
@@ -405,8 +392,6 @@
     </plurals>
     <string name="launcher_home_sports_final">"Final"</string>
     <string name="button_mapper_previous">"Anterior"</string>
-    <string name="setup_compile_why">De ce văd asta?</string>
-    <string name="setup_compile_why_body">După o instalare nouă sau o actualizare, aplicațiile care nu vin din Google Play Store au nevoie de o etapă de „optimizare”. Nuvio Launcher o amână până la prima trecere a dispozitivului în standby, ca să poți începe imediat după instalare.\n\nOptimizarea face aplicația să ruleze mai eficient, mai fluid și mai fiabil. Se întâmplă o singură dată după fiecare actualizare.</string>
     <string name="preflight_checking">Se verifică %1$s…</string>
     <string name="preflight_is_on">%1$s este activat</string>
     <string name="preflight_is_off">%1$s nu este încă activat</string>
@@ -435,6 +420,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Pune primul rând în mijlocul ecranului cât timp se vede caruselul, doar când încape tot: un rând cu mai multe carduri decât încap rămâne în stânga. Revine la stânga când cobori la el."</string>
     <string name="performance_mode">Mod performanță</string>
     <string name="performance_mode_desc">Face Nuvio mai ușor pe dispozitive lente: fără estompare, afișe care se extind, trailere pe ecranul principal sau imagini animate, fundaluri mai mici, iar actualizările așteaptă cât navighezi. Setările tale revin când e oprit.</string>
+    <string name="layout_turned_off_by_performance_mode">Dezactivat de Mod performanță. Activați aici pentru a folosi oricum.</string>
     <string name="performance_mode_automatic">Automat</string>
     <string name="performance_mode_automatic_desc">Pornit pe dispozitive cu 2 GB de memorie sau mai puțin ori când ecranul principal se sacadează des.</string>
     <string name="performance_mode_automatic_on">Automat (pornit)</string>

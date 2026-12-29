@@ -2,6 +2,7 @@ package com.nuvio.tv.core.discover.ask
 
 import android.content.Context
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.core.poster.CustomPosterScreen
 import com.nuvio.tv.core.discover.DiscoverArtwork
 import com.nuvio.tv.core.network.NetworkResult
@@ -26,7 +27,6 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
@@ -57,7 +57,7 @@ interface AskTransport {
 /** Its own client: no logging interceptor, and no redirects, so a key header never follows one. */
 @Singleton
 class OkHttpAskTransport @Inject constructor() : AskTransport {
-    private val client = OkHttpClient.Builder()
+    private val client = SharedHttp.builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .callTimeout(30, TimeUnit.SECONDS)
         .followRedirects(false)

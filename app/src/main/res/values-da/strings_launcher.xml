@@ -110,6 +110,7 @@
     <string name="self_setup_step_checks">"Tjekker, hvad dette tv kan afspille, og din internethastighed…"</string>
     <string name="self_setup_step_signin">"Log ind på Nuvio på din telefon, eller spring det over der."</string>
     <string name="self_setup_step_accounts">"Tilslut dine konti på din telefon, eller spring dem over der."</string>
+    <string name="setup_phone_go_back">"Forbundet. Gå tilbage til opsætningssiden på din telefon."</string>
     <string name="self_setup_needs_code">"Indtast parringskoden på din telefon."</string>
     <string name="self_setup_done">"Færdig. Tryk på Hjem for at prøve."</string>
     <string name="self_setup_failed">"Opsætningen mislykkedes: %1$s"</string>
@@ -121,8 +122,6 @@
     <string name="setup_flow_step_of">"Trin %1$d af %2$d"</string>
     <string name="setup_flow_title">"Gør Nuvio til din startskærm"</string>
     <string name="setup_flow_welcome_body">"Et par hurtige trin får Hjem-knappen til at åbne Nuvio og viser tv\'ets notifikationer."</string>
-    <string name="setup_compile_title">"Gør alt klar til dig…"</string>
-    <string name="setup_compile_body">"Det burde kun tage et minut."</string>
     <string name="preflight_item_dev">"Udviklerindstillinger"</string>
     <string name="preflight_place_fire">"Indstillinger → Mit Fire TV"</string>
     <string name="preflight_place_google">"Indstillinger → System"</string>
@@ -159,18 +158,6 @@
     <string name="setup_step_done">"Dette trin er allerede udført."</string>
     <string name="setup_computer_title">"Sæt op fra en computer"</string>
     <string name="setup_computer_intro">"Opret forbindelse til dette tv fra en computer på samme Wi-Fi med ADB installeret, og kør kommandoen nedenfor."</string>
-    <string name="setup_finish_title">"Gør alting klar"</string>
-    <string name="setup_finish_body">Nuvio kan optimere sig selv til dette tv, så det kører jævnt fra starten.</string>
-    <string name="setup_finish_optimize">"Optimer nu"</string>
-<string name="setup_finish_optimize_note">Tager omkring et minut.</string>
-    <string name="setup_finish_skip_hint">Det sker af sig selv på standby.</string>
-    <string name="setup_finish_working">"Optimerer… Det tager ca. et minut"</string>
-    <string name="setup_suggest_title">"Foreslåede indstillinger til dette tv"</string>
-    <string name="setup_suggest_body">"Nuvio har tjekket, hvad dette tv kan afspille. Ændringerne burde gøre afspilningen mere jævn."</string>
-    <string name="setup_suggest_apply">"Anvend forslag"</string>
-<string name="setup_suggest_apply_note">Du kan fortryde dem under Indstillinger → Afspilning.</string>
-    <string name="setup_suggest_keep">"Behold mine indstillinger"</string>
-<string name="setup_suggest_keep_note">Afspilningen forbliver, som den er nu.</string>
     <string name="launcher_tool_check_home">"Tjek Hjem-knappen"</string>
     <string name="launcher_tool_check_home_desc">"Viser, hvilken launcher der åbnes, når du trykker på Hjem."</string>
     <string name="launcher_tool_restore">"Gå tilbage til tv\'ets egen launcher"</string>
@@ -402,8 +389,6 @@
     </plurals>
     <string name="button_mapper_previous">"Forrige"</string>
     <string name="button_mapper_stop">"Stop"</string>
-    <string name="setup_compile_why">Hvorfor ser jeg dette?</string>
-    <string name="setup_compile_why_body">Efter en ny installation eller opdatering skal apps, der ikke er installeret fra Google Play, have et “optimeringstrin”. Nuvio Launcher udskyder det, til du første gang sætter din enhed på standby, så du kan komme i gang lige efter installationen.\n\nOptimeringen får appen til at køre mere effektivt, jævnt og stabilt. Det sker kun én gang efter hver opdatering.</string>
     <string name="preflight_checking">Tjekker %1$s…</string>
     <string name="preflight_is_on">%1$s er slået til</string>
     <string name="preflight_is_off">%1$s er ikke slået til endnu</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Placerer første række midt på skærmen, mens karrusellen vises, men kun når hele rækken kan være der: En række med flere kort, end der er plads til, bliver til venstre. Den glider tilbage til venstre, når du går ned til den."</string>
     <string name="performance_mode">Ydelsestilstand</string>
     <string name="performance_mode_desc">Gør Nuvio lettere på langsomme bokse: ingen sløring, udvidende plakater, trailere på startskærmen eller bevægelige billeder, mindre baggrunde, og opdateringer venter, mens du browser. Dine egne indstillinger kommer tilbage, når den er slået fra.</string>
+    <string name="layout_turned_off_by_performance_mode">Slået fra af Ydelsestilstand. Slå det til her for at bruge det alligevel.</string>
     <string name="performance_mode_automatic">Automatisk</string>
     <string name="performance_mode_automatic_desc">Slået til på bokse med 2 GB hukommelse eller mindre, eller når startskærmen bliver ved med at hakke.</string>
     <string name="performance_mode_automatic_on">Automatisk (til)</string>

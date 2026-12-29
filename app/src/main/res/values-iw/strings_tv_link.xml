@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">פתחו את Nuvio בטלפון ונסו שוב.</string>
     <string name="tv_link_party_open">אורחים יכולים להוסיף שירים</string>
     <string name="tv_link_party_ask">אישור שירים מראש</string>
+    <string name="tv_link_switch">החלפת טלוויזיה</string>
+    <string name="tv_link_not_listed">לא רואים את הטלוויזיה שלכם? פתחו בה את Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s במצב המתנה. לחצו על לחצן כלשהו כדי להעיר אותה.</string>
+    <string name="tv_link_box_start">שליטה באפליקציות אחרות</string>
+    <string name="tv_link_box_code">הקלידו את הקוד שמופיע בטלוויזיה.</string>
+    <string name="tv_link_box_wrong">זה לא הקוד שבטלוויזיה. נסו שוב.</string>
+    <string name="tv_link_dont_allow">לא לאשר</string>
+    <string name="tv_link_not_now">אף אחד לא ענה ב-%1$s. בחרו בה כדי לשאול שוב.</string>
 </resources>

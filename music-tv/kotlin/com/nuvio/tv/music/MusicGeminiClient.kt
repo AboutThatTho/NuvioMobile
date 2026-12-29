@@ -1,9 +1,9 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.core.network.SharedHttp
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
@@ -25,7 +25,7 @@ internal object MusicGeminiClient {
     private const val HOST = "https://generativelanguage.googleapis.com"
     private val JSON = "application/json".toMediaType()
 
-    private val http = OkHttpClient.Builder()
+    private val http = SharedHttp.builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(35, TimeUnit.SECONDS)
         .callTimeout(45, TimeUnit.SECONDS)

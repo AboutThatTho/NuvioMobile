@@ -34,7 +34,13 @@ internal object AreaLinks {
         val now = nav.currentDestination?.route
         if (route !in pages || now == route || now in players || LiveTvFullscreen.active.value) return
         if (route == Screen.Search.route) LiveTvSearchBridge.origin.value = LiveTvSearchBridge.HOME
+        openMenuPageOnly(nav, route)
+    }
+
+    /** The menu's page as it was left, without a video that was left open on it (Home pressed while it played). */
+    private fun openMenuPageOnly(nav: NavHostController, route: String) {
         nav.openMenuPage(route)
+        closeVideo(nav)
     }
 
     suspend fun open(context: Context, nav: NavHostController, link: AreaLink) {
@@ -68,7 +74,7 @@ internal object AreaLinks {
         when (link.area) {
             Area.MUSIC -> {
                 MusicLaunch.search.value = link.query
-                nav.openMenuPage(Screen.Music.route)
+                openMenuPageOnly(nav, Screen.Music.route)
             }
             Area.NUTUBE -> nuTube(nav, NuTubeLinks.Link.Search(link.query))
             Area.MAIN, Area.LIVE_TV -> {
@@ -82,20 +88,20 @@ internal object AreaLinks {
 
     private fun nuTube(nav: NavHostController, link: NuTubeLinks.Link) {
         NuTubeLinks.pending.value = link
-        nav.openMenuPage(Screen.YouTube.route)
+        openMenuPageOnly(nav, Screen.YouTube.route)
     }
 
     /** Plays [songs] in Music, with Now Playing on screen. */
     @OptIn(UnstableApi::class)
     suspend fun playSongs(context: Context, nav: NavHostController, songs: List<Song>, start: Int) {
         closePlayers(nav)
-        nav.openMenuPage(Screen.Music.route)
+        openMenuPageOnly(nav, Screen.Music.route)
         if (MusicLinks.playSongs(context, songs, start)) MusicLaunch.openNowPlaying()
     }
 
     @OptIn(UnstableApi::class)
     private suspend fun music(context: Context, nav: NavHostController, link: AreaLink) {
-        nav.openMenuPage(Screen.Music.route)
+        openMenuPageOnly(nav, Screen.Music.route)
         val (words, playing) = when (link) {
             is AreaLink.MusicPlaylist -> link.id to MusicLinks.playPlaylist(context, link.id)
             is AreaLink.MusicSong -> link.id to MusicLinks.playSong(context, link.id)

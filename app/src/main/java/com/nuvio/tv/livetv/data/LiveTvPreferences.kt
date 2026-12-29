@@ -295,6 +295,7 @@ class LiveTvPreferences @Inject internal constructor(
         val rewindAlways = booleanPreferencesKey("rewind_always")
         val channelsAhead = intPreferencesKey("channels_ahead")
         val captionsByDefault = booleanPreferencesKey("captions_by_default")
+        val replaySpeedPercent = intPreferencesKey("replay_speed_percent")
         val subtitleSizePercent = intPreferencesKey("subtitle_size_percent")
         val subtitleVerticalOffsetPercent = intPreferencesKey("subtitle_vertical_offset_percent")
         val clockMode = stringPreferencesKey("clock_mode")

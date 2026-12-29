@@ -320,6 +320,10 @@ data class PlayerSettings(
     val downmixLfeLevel: DownmixLfeLevel = DownmixLfeLevel.OFF,
     val tunnelingEnabled: Boolean = false,
     val forceOpticalPassthrough: Boolean = false,
+    val audioTranscodingMode: AudioTranscodingMode = AudioTranscodingMode.OFF,
+    val audioTranscodingAc3Codecs: Set<AudioTranscodeCodec> = AudioTranscodeCodec.DEFAULT_SET,
+    val audioTranscodingEac3Codecs: Set<AudioTranscodeCodec> = AudioTranscodeCodec.DEFAULT_SET,
+    val limitEac3ToFiveOne: Boolean = false,
     val skipSilence: Boolean = false,
     val nightMode: NightMode = NightMode.OFF,
     val audioAmplificationDb: Int = 0,
@@ -428,6 +432,14 @@ data class PlayerSettings(
     /** Prefer FFmpeg/extension audio decoder (EXTENSION_RENDERER_MODE_PREFER). */
     val isPreferAppDecoder: Boolean
         get() = decoderPriority == 2
+
+    /** Selected input codecs for the currently chosen audio transcoding target. */
+    val activeAudioTranscodingCodecs: Set<AudioTranscodeCodec>
+        get() = when (audioTranscodingMode) {
+            AudioTranscodingMode.OFF -> emptySet()
+            AudioTranscodingMode.AC3 -> audioTranscodingAc3Codecs
+            AudioTranscodingMode.EAC3 -> audioTranscodingEac3Codecs
+        }
 
     /**
      * Falling back to the next matching source applies only while auto source selection picks the
@@ -658,5 +670,43 @@ enum class Dv7HandlingMode {
             OFF.name -> OFF
             else -> AUTO
         }
+    }
+}
+
+/** Target output format for selective real-time FFmpeg audio transcoding. */
+enum class AudioTranscodingMode(val settingValue: String) {
+    OFF("off"),
+    AC3("ac3"),
+    EAC3("eac3");
+
+    companion object {
+        fun fromStoredValue(value: String?): AudioTranscodingMode = when (value?.lowercase()) {
+            AC3.settingValue, "ac-3" -> AC3
+            EAC3.settingValue, "e-ac-3" -> EAC3
+            else -> OFF
+        }
+    }
+}
+
+/** Selectable input audio codec families eligible for real-time transcoding. */
+enum class AudioTranscodeCodec(
+    val settingValue: String,
+    val allowedForEac3: Boolean = true
+) {
+    TRUEHD("truehd"),
+    DTS("dts"),
+    DTS_HD("dts_hd"),
+    EAC3("eac3", allowedForEac3 = false),
+    OTHER_MULTICHANNEL("other_multichannel");
+
+    companion object {
+        /** New users enabling transcoding default to Dolby TrueHD (including TrueHD Atmos) only. */
+        val DEFAULT_SET: Set<AudioTranscodeCodec> = setOf(TRUEHD)
+
+        /** Migrated legacy Force AC-3 users keep all multichannel codecs enabled for Optical/SPDIF. */
+        val LEGACY_OPTICAL_AC3_SET: Set<AudioTranscodeCodec> = entries.toSet()
+
+        fun fromStoredValue(value: String?): AudioTranscodeCodec? =
+            entries.firstOrNull { it.settingValue.equals(value, ignoreCase = true) }
     }
 }

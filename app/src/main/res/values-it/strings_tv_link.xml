@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Apri Nuvio sul telefono, poi riprova.</string>
     <string name="tv_link_party_open">Consenti agli ospiti di aggiungere brani</string>
     <string name="tv_link_party_ask">Approva prima i brani</string>
+    <string name="tv_link_switch">Cambia TV</string>
+    <string name="tv_link_not_listed">Non vedi la tua TV? Aprici Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s è in standby. Premi un tasto qualsiasi per riattivarla.</string>
+    <string name="tv_link_box_start">Controlla altre app</string>
+    <string name="tv_link_box_code">Scrivi il codice mostrato sulla TV.</string>
+    <string name="tv_link_box_wrong">Non è il codice mostrato sulla TV. Riprova.</string>
+    <string name="tv_link_dont_allow">Non consentire</string>
+    <string name="tv_link_not_now">Nessuno ha risposto su %1$s. Sceglila per chiedere di nuovo.</string>
 </resources>

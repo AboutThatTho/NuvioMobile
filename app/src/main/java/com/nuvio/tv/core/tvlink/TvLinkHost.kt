@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.os.PowerManager
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -16,6 +17,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.deeplink.AreaLink.Area
 import com.nuvio.tv.core.launcher.AndroidButtonActionPlatformBridge
 import com.nuvio.tv.core.launcher.ButtonAction
+import com.nuvio.tv.core.launcher.LauncherInFront
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.core.player.WatchQueue
@@ -41,6 +43,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -77,7 +80,9 @@ internal object TvLinkHost : TvLinkOwner {
     private const val PREFS = "phone_tv_link"
 
     /** A phone waiting for an answer on the TV. */
-    class Asking(val name: String, val code: String) { internal val answer = CompletableDeferred<Boolean>() }
+    class Asking(val phone: String, val name: String, val code: String) { internal val answer = CompletableDeferred<Answer>() }
+    /** [NOT_NOW]: the question was closed, which refuses nobody. */
+    enum class Answer { ALLOW, DONT_ALLOW, NOT_NOW }
     /** What a phone asked to play, until the app's pages take it ([TvLinkEffect]). Old ones are dropped. */
     class Wanted(val what: PlayOnTvRequest, private val at: Long = SystemClock.elapsedRealtime()) {
         fun isFresh() = SystemClock.elapsedRealtime() - at < 60_000L
@@ -98,11 +103,12 @@ internal object TvLinkHost : TvLinkOwner {
     private var advert: NsdManager.RegistrationListener? = null
     private var watching: Job? = null
     private val searches by lazy { TvSearches(context, scope) }
-    /** After a no, nobody is asked for a while: a neighbour's phone can't keep putting the question up. */
-    private var quietUntil = 0L
+    /** The phone last told Don't Allow, and when it may be asked about again: at once the first time, in case that was a slip; after that not for a while, so a neighbour's phone can't keep putting the question up. */
+    private var denied: Pair<String, Long>? = null
 
     override lateinit var name: String
     override val state = MutableStateFlow(TvState())
+    override val awake: Boolean get() = context.getSystemService(PowerManager::class.java)?.isInteractive != false
 
     fun start(appContext: Context) {
         if (::context.isInitialized) return
@@ -119,14 +125,22 @@ internal object TvLinkHost : TvLinkOwner {
         }
     }
 
-    /** Tells phones on the network that this TV is here, again on each network it joins. */
+    /** Tells phones on the network that this TV is here, again on each network it joins, and for as long as it isn't in standby. */
     private fun advertise(port: Int, key: String) {
         val nsd = context.getSystemService(NsdManager::class.java) ?: return
-        fun register() {
+        fun register(tries: Int = 5) {
             advert?.let { runCatching { nsd.unregisterService(it) } }
+            advert = null
+            if (!LauncherInFront.screenIsOn.value) return
             val listener = object : NsdManager.RegistrationListener {
                 override fun onServiceRegistered(info: NsdServiceInfo) = Unit
-                override fun onRegistrationFailed(info: NsdServiceInfo, code: Int) = Unit
+                override fun onRegistrationFailed(info: NsdServiceInfo, code: Int) {
+                    val failed = this
+                    scope.launch {
+                        delay(5_000L)
+                        if (advert === failed && tries > 0) { advert = null; register(tries - 1) }
+                    }
+                }
                 override fun onServiceUnregistered(info: NsdServiceInfo) = Unit
                 override fun onUnregistrationFailed(info: NsdServiceInfo, code: Int) = Unit
             }
@@ -144,29 +158,39 @@ internal object TvLinkHost : TvLinkOwner {
                 override fun onAvailable(network: Network) { scope.launch { register() } }
             })
         }.onFailure { register() }
+        scope.launch { LauncherInFront.screenIsOn.drop(1).collect { register() } }
     }
 
     override fun knows(phone: String) = known.name(phone) != null
 
-    override suspend fun cannotAsk(): Refusal? = withContext(Dispatchers.Main) {
+    override suspend fun cannotAsk(phone: String): Refusal? = withContext(Dispatchers.Main) {
+        // The same phone tries again: its question from before has nobody waiting for it any more.
+        asking.value?.takeIf { it.phone == phone }?.let { old ->
+            old.answer.complete(Answer.NOT_NOW)
+            asking.compareAndSet(old, null)
+        }
         when {
             asking.value != null -> Refusal.BUSY
-            SystemClock.elapsedRealtime() < quietUntil -> Refusal.DENIED
+            denied.let { it?.first == phone && SystemClock.elapsedRealtime() < it.second } -> Refusal.DENIED
             !inFront() -> Refusal.NOT_OPEN
             else -> null
         }
     }
 
-    override suspend fun ask(phone: String, name: String, code: String): Boolean {
-        val question = Asking(name, code)
-        if (!asking.compareAndSet(null, question)) return false
-        val yes = try { withTimeoutOrNull(TvLinkClient.ASK_MS) { question.answer.await() } } finally { asking.compareAndSet(question, null) }
-        if (yes == true) known.remember(phone, name)
-        if (yes == false) quietUntil = SystemClock.elapsedRealtime() + 60_000L
-        return yes == true
+    override suspend fun ask(phone: String, name: String, code: String): Refusal? {
+        val question = Asking(phone, name, code)
+        if (!asking.compareAndSet(null, question)) return Refusal.BUSY
+        val answer = try { withTimeoutOrNull(TvLinkClient.ASK_MS) { question.answer.await() } } finally { asking.compareAndSet(question, null) }
+        return withContext(Dispatchers.Main) {
+            when (answer) {
+                Answer.ALLOW -> { denied = null; known.remember(phone, name); null }
+                Answer.DONT_ALLOW -> { denied = phone to (if (denied?.first == phone) SystemClock.elapsedRealtime() + 60_000L else 0L); Refusal.DENIED }
+                Answer.NOT_NOW, null -> Refusal.NOT_NOW
+            }
+        }
     }
 
-    fun answer(yes: Boolean) { asking.value?.answer?.complete(yes) }
+    fun answer(answer: Answer) { asking.value?.answer?.complete(answer) }
 
     private val phones = mutableListOf<String>()
     private var given: GivenVideo? = null
@@ -216,6 +240,10 @@ internal object TvLinkHost : TvLinkOwner {
     override fun act(phone: String, message: PhoneSays) {
         scope.launch {
             if (phones.remove(phone)) phones += phone // The one used last
+            if (!awake && (message is PhoneSays.Play || message is PhoneSays.Key)) {
+                wake()
+                if (message is PhoneSays.Key) return@launch // As on the TV's own remote, the first press only wakes it
+            }
             when (message) {
                 is PhoneSays.Key -> return@launch keys.press(phone, message.key, message.phase)
                 is PhoneSays.Play -> if (message.what.kind != PlayOnTvRequest.Kind.NUTUBE || message.what.movedAtMs >= 0L || !inFront() || playlist?.play(message.what.id) != true) {
@@ -277,10 +305,17 @@ internal object TvLinkHost : TvLinkOwner {
     private fun tell() {
         val now = look()
         val area = area(now)
-        state.value = now.copy(given = given, search = TvSearch(area, searches.of(area)), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        state.value = now.copy(awake = awake, given = given, search = TvSearch(area, searches.of(area)), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null
+
+    @Suppress("DEPRECATION") // The new way needs a page on screen, and there is none in standby
+    private fun wake() {
+        runCatching {
+            context.getSystemService(PowerManager::class.java).newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "nuvio:phone").acquire(1_000L)
+        }
+    }
 
     private fun bringUp() {
         runCatching {
@@ -328,7 +363,7 @@ internal object TvLinkHost : TvLinkOwner {
     /** The game that is on a channel. None with Hide Scores on: the page about it is all scores. */
     private fun gameOn(channel: String): OnTvGame? {
         val settings = EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java).sportsRepository().settings.value
-        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.showInSidebar && !settings.hideScores && it.away != null && it.home != null } ?: return null
+        val game = SportsLive.cardByChannel.value[channel]?.takeIf { settings.inUse && !settings.hideScores && it.away != null && it.home != null } ?: return null
         return OnTvGame(SportsEventCodec.encode(listOf(game)), settings.scoreDelaySeconds * 1_000L)
     }
 

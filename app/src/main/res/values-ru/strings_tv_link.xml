@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Откройте Nuvio на телефоне и повторите попытку.</string>
     <string name="tv_link_party_open">Гости могут добавлять песни</string>
     <string name="tv_link_party_ask">Сначала одобрять песни</string>
+    <string name="tv_link_switch">Сменить телевизор</string>
+    <string name="tv_link_not_listed">Не видите свой телевизор? Откройте на нём Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s в режиме ожидания. Нажмите любую кнопку, чтобы включить.</string>
+    <string name="tv_link_box_start">Управлять другими приложениями</string>
+    <string name="tv_link_box_code">Введите код, показанный на телевизоре.</string>
+    <string name="tv_link_box_wrong">Это не тот код, что на телевизоре. Попробуйте снова.</string>
+    <string name="tv_link_dont_allow">Не разрешать</string>
+    <string name="tv_link_not_now">На %1$s никто не ответил. Выберите его, чтобы спросить снова.</string>
 </resources>

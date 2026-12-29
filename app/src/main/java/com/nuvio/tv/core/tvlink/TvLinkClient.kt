@@ -62,12 +62,7 @@ internal class TvLinkClient private constructor(
             onSocket(plain)
             var kept = false
             try {
-                plain.connect(address, CONNECT_MS)
-                val socket = identity.ssl().socketFactory.createSocket(plain, address.hostString, address.port, true) as SSLSocket
-                socket.enabledProtocols = socket.supportedProtocols.filter { it == "TLSv1.3" || it == "TLSv1.2" }.toTypedArray()
-                socket.soTimeout = ANSWER_MS
-                socket.tcpNoDelay = true
-                socket.startHandshake()
+                val socket = secure(plain, identity, address)
                 val tv = TvLinkIdentity.peerOf(socket.session)
                 if (!expected(tv)) return TvLinkAnswer.NoAnswer
                 val input = DataInputStream(socket.inputStream.buffered())
@@ -88,6 +83,27 @@ internal class TvLinkClient private constructor(
                 return TvLinkAnswer.NoAnswer
             } finally {
                 if (!kept) runCatching { plain.close() }
+            }
+        }
+
+        /** Whether the TV at [address] is awake, or null when it isn't there. Asks nobody and connects to nothing. Blocks. */
+        fun look(identity: TvLinkIdentity, address: InetSocketAddress, expected: (String) -> Boolean): Boolean? = Socket().use { plain ->
+            runCatching {
+                val socket = secure(plain, identity, address)
+                if (!expected(TvLinkIdentity.peerOf(socket.session))) return null
+                TvLinkWire.send(DataOutputStream(socket.outputStream.buffered()), PhoneSays.Look)
+                // An older version hangs up on the question: it is there, and says nothing about standby.
+                runCatching { TvLinkWire.fromTv(DataInputStream(socket.inputStream.buffered())) as? TvSays.Here }.getOrNull()?.awake ?: true
+            }.getOrNull()
+        }
+
+        private fun secure(plain: Socket, identity: TvLinkIdentity, address: InetSocketAddress): SSLSocket {
+            plain.connect(address, CONNECT_MS)
+            return (identity.ssl().socketFactory.createSocket(plain, address.hostString, address.port, true) as SSLSocket).apply {
+                enabledProtocols = supportedProtocols.filter { it == "TLSv1.3" || it == "TLSv1.2" }.toTypedArray()
+                soTimeout = ANSWER_MS
+                tcpNoDelay = true
+                startHandshake()
             }
         }
     }

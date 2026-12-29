@@ -228,6 +228,8 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
     val thumbnail = newest?.thumbnail ?: banner ?: return
     val alpha by animateFloatAsState(if (shown) 1f else 0f, tween(220), label = "channelBackdrop") // theme-check: ok: an animation's debug name, never shown
     val page = NuvioTheme.colors.Background
+    // A phone held sideways has the words over more of the banner, often over the channel's own name in it.
+    val low = com.nuvio.tv.mobile.rememberSidewaysPhone()
     Box(Modifier.fillMaxWidth().height(height).behindStatusBar().graphicsLayer { this.alpha = alpha; compositingStrategy = CompositingStrategy.Offscreen }.fadeIntoPage(Brush.verticalGradient(0.5f to Color.Transparent, 1f to page))) {
         AsyncImage(
             // The biggest still YouTube keeps; older videos may not have it, then the card's own picture.
@@ -240,7 +242,8 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
         Box(
             Modifier.fillMaxSize().then(
                 // The banner runs on under the text, darker there.
-                if (banner != null) Modifier.startScrim(0f to page.copy(alpha = 0.92f), 0.4f to page.copy(alpha = 0.8f), 0.62f to page.copy(alpha = 0.6f), 0.85f to page.copy(alpha = 0.1f), 1f to Color.Transparent)
+                if (banner != null && low) Modifier.startScrim(0f to page, 0.35f to page, 0.6f to page.copy(alpha = 0.85f), 0.9f to page.copy(alpha = 0.15f), 1f to Color.Transparent)
+                else if (banner != null) Modifier.startScrim(0f to page.copy(alpha = 0.92f), 0.4f to page.copy(alpha = 0.8f), 0.62f to page.copy(alpha = 0.6f), 0.85f to page.copy(alpha = 0.1f), 1f to Color.Transparent)
                 else Modifier.startScrim(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
             )
         )

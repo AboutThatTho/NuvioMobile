@@ -113,6 +113,7 @@
     <string name="self_setup_step_checks">"இந்த டிவி எதை இயக்கும், இணைய வேகம் என்ன எனச் சரிபார்க்கிறது…"</string>
     <string name="self_setup_step_signin">"மொபைலில் Nuvio-இல் உள்நுழையவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
     <string name="self_setup_step_accounts">"மொபைலில் உங்கள் கணக்குகளை இணைக்கவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
+    <string name="setup_phone_go_back">"இணைக்கப்பட்டது. உங்கள் மொபைலில் அமைவுப் பக்கத்திற்குத் திரும்பவும்."</string>
     <string name="self_setup_needs_code">"இணைப்புக் குறியீட்டை மொபைலில் உள்ளிடவும்."</string>
     <string name="self_setup_done">"முடிந்தது. முயல முகப்பு பொத்தானை அழுத்தவும்."</string>
     <string name="self_setup_failed">"அமைக்க முடியவில்லை: %1$s"</string>
@@ -124,8 +125,6 @@
     <string name="setup_flow_step_of">"படி %1$d / %2$d"</string>
     <string name="setup_flow_title">"Nuvio-ஐ உங்கள் முகப்புத் திரையாக்கவும்"</string>
     <string name="setup_flow_welcome_body">"சில எளிய படிகளில் முகப்பு பொத்தான் Nuvio-ஐத் திறக்கும், டிவி அறிவிப்புகளும் தெரியும்."</string>
-    <string name="setup_compile_title">"உங்களுக்காக எல்லாம் தயாராகிறது…"</string>
-    <string name="setup_compile_body">"இதற்கு ஒரு நிமிடமே ஆகும்."</string>
     <string name="preflight_item_dev">"டெவலப்பர் விருப்பங்கள்"</string>
     <string name="preflight_place_fire">"அமைப்புகள் → எனது Fire TV"</string>
     <string name="preflight_place_google">"அமைப்புகள் → சிஸ்டம்"</string>
@@ -162,18 +161,6 @@
     <string name="setup_step_done">"இந்தப் படி ஏற்கெனவே முடிந்தது."</string>
     <string name="setup_computer_title">"கணினியிலிருந்து அமை"</string>
     <string name="setup_computer_intro">"அதே Wi-Fi-இல் ADB நிறுவிய கணினியிலிருந்து இந்த டிவியுடன் இணைத்து, கீழுள்ள கட்டளையை இயக்கவும்."</string>
-    <string name="setup_finish_title">"எல்லாம் தயாராகிறது"</string>
-    <string name="setup_finish_body">Nuvio இந்த டிவிக்கு ஏற்பத் தன்னை மேம்படுத்தி, தொடக்கத்திலிருந்தே சீராக இயங்கும்.</string>
-    <string name="setup_finish_optimize">"இப்போது மேம்படுத்து"</string>
-<string name="setup_finish_optimize_note">சுமார் ஒரு நிமிடம் ஆகும்.</string>
-    <string name="setup_finish_skip_hint">காத்திருப்பு நிலையில் தானாகவே நடக்கும்.</string>
-    <string name="setup_finish_working">"மேம்படுத்துகிறது… சுமார் ஒரு நிமிடம் ஆகும்"</string>
-    <string name="setup_suggest_title">"இந்த டிவிக்குப் பரிந்துரைக்கும் அமைப்புகள்"</string>
-    <string name="setup_suggest_body">"இந்த டிவி எதை இயக்கும் என்பதை Nuvio சரிபார்த்தது. இந்த மாற்றங்கள் இயக்கத்தைச் சீராக்கும்."</string>
-    <string name="setup_suggest_apply">"பரிந்துரைகளை ஏற்கவும்"</string>
-<string name="setup_suggest_apply_note">அமைப்புகள் → பிளேபேக்கில் இவற்றை மீட்டெடுக்கலாம்.</string>
-    <string name="setup_suggest_keep">"என் அமைப்புகளை வைத்திரு"</string>
-<string name="setup_suggest_keep_note">இயக்கம் இப்போதுள்ளபடியே இருக்கும்.</string>
     <string name="launcher_tool_check_home">"முகப்பு பொத்தானைச் சரிபார்"</string>
     <string name="launcher_tool_check_home_desc">"முகப்பு அழுத்தும்போது எந்த லாஞ்சர் திறக்கும் என்பதைக் காட்டும்."</string>
     <string name="launcher_tool_restore">"டிவியின் சொந்த லாஞ்சருக்குத் திரும்பு"</string>
@@ -402,8 +389,6 @@
     <string name="button_mapper_restore_default">"இயல்பை மீட்டெடு"</string>
     <string name="button_mapper_previous">"முந்தையது"</string>
     <string name="button_mapper_global_status_active_value">"செயலில்"</string>
-    <string name="setup_compile_why">இதை ஏன் பார்க்கிறேன்?</string>
-    <string name="setup_compile_why_body">புதிய நிறுவல் அல்லது புதுப்பிப்புக்குப் பிறகு, Google Play Store மூலம் நிறுவாத செயலிகளுக்கு ஒரு \'மேம்படுத்தல்\' படி தேவை. சாதனம் முதன்முறை காத்திருப்புக்குச் செல்லும் வரை Nuvio Launcher இதைத் தள்ளிவைக்கிறது, அதனால் நிறுவியவுடன் பயன்படுத்தலாம்.\n\nமேம்படுத்தல் செயலியைத் திறமையாகவும் சீராகவும் நம்பகமாகவும் இயங்கச் செய்கிறது. ஒவ்வொரு புதுப்பிப்புக்கும் பிறகு ஒருமுறை மட்டும் நடக்கும்.</string>
     <string name="preflight_checking">%1$s சரிபார்க்கப்படுகிறது…</string>
     <string name="preflight_is_on">%1$s இயக்கத்தில்</string>
     <string name="preflight_is_off">%1$s இன்னும் இயக்கத்தில் இல்லை</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"கரோசல் தெரியும்போது முதல் வரிசையைத் திரையின் நடுவில் வைக்கும், முழு வரிசையும் பொருந்தினால் மட்டும்: இடத்தைவிட அதிக கார்டுகள் உள்ள வரிசை இடப்புறமே இருக்கும். அதற்குக் கீழே செல்லும்போது மீண்டும் இடப்புறம் நகரும்."</string>
     <string name="performance_mode">செயல்திறன் பயன்முறை</string>
     <string name="performance_mode_desc">மெதுவான சாதனங்களில் Nuvio-ஐ இலகுவாக்கும்: மங்கல், விரியும் போஸ்டர்கள், முகப்பு ட்ரெய்லர்கள், நகரும் படங்கள் இல்லை; சிறிய பின்னணிகள்; உலாவும்போது புதுப்பிப்புகள் காத்திருக்கும். முடக்கினால் உங்கள் அமைப்புகள் திரும்பும்.</string>
+    <string name="layout_turned_off_by_performance_mode">செயல்திறன் பயன்முறை இதை நிறுத்தி வைத்துள்ளது. இருந்தும் பயன்படுத்த இங்கே இயக்கவும்.</string>
     <string name="performance_mode_automatic">தானியங்கு</string>
     <string name="performance_mode_automatic_desc">2 GB அல்லது குறைவான நினைவகச் சாதனங்களில், அல்லது முகப்பு அடிக்கடி திணறும்போது இயங்கும்.</string>
     <string name="performance_mode_automatic_on">தானியங்கு (இயக்கம்)</string>

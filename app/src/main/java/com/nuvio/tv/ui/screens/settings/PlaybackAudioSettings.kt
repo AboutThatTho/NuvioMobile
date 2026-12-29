@@ -7,11 +7,14 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.AVAILABLE_SUBTITLE_LANGUAGES
 import com.nuvio.tv.data.local.AudioLanguageOption
 import com.nuvio.tv.data.local.AudioOutputChannels
+import com.nuvio.tv.data.local.AudioTranscodeCodec
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.DownmixLfeLevel
 import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.displayName
+import com.nuvio.tv.ui.screens.player.Eac3TranscodingSupport
 
 @Composable
 internal fun PlaybackAudioSection(
@@ -113,13 +116,49 @@ internal fun PlaybackAudioSection(
         onToggle = { onUpdate { setTunnelingEnabled(!settings.effectiveTunnelingEnabled) } },
         enabled = enabled && settings.isTunnelingCompatible
     )
-    SettingsToggleRow(
-        title = stringResource(R.string.audio_force_optical_passthrough),
-        subtitle = stringResource(R.string.audio_force_optical_passthrough_sub),
-        checked = settings.forceOpticalPassthrough && settings.decoderPriority != 0,
-        onToggle = { onUpdate { setForceOpticalPassthrough(!settings.forceOpticalPassthrough) } },
-        enabled = enabled && settings.decoderPriority != 0
+    val transcodingEnabled = enabled && settings.decoderPriority != 0
+    val effectiveTranscodingMode = if (settings.decoderPriority == 0) {
+        AudioTranscodingMode.OFF
+    } else {
+        settings.audioTranscodingMode
+    }
+    SettingsActionRow(
+        title = stringResource(R.string.audio_transcoding_title),
+        subtitle = stringResource(R.string.audio_transcoding_sub),
+        value = audioTranscodingModeLabel(effectiveTranscodingMode),
+        enabled = transcodingEnabled,
+        onClick = { onOpenDialog(PlaybackDialog.AUDIO_TRANSCODING_MODE) }
     )
+    if (effectiveTranscodingMode != AudioTranscodingMode.OFF) {
+        val selectedCodecs = settings.activeAudioTranscodingCodecs
+        AudioTranscodeCodec.entries
+            .filter { codec ->
+                effectiveTranscodingMode != AudioTranscodingMode.EAC3 || codec.allowedForEac3
+            }
+            .forEach { codec ->
+                val isChecked = codec in selectedCodecs
+                SettingsToggleRow(
+                    title = audioTranscodeCodecTitle(codec),
+                    subtitle = audioTranscodeCodecSubtitle(codec),
+                    checked = isChecked,
+                    onToggle = {
+                        onUpdate {
+                            setAudioTranscodeCodecEnabled(effectiveTranscodingMode, codec, !isChecked)
+                        }
+                    },
+                    enabled = transcodingEnabled
+                )
+            }
+        if (effectiveTranscodingMode == AudioTranscodingMode.EAC3) {
+            SettingsToggleRow(
+                title = stringResource(R.string.audio_transcoding_limit_eac3_51),
+                subtitle = stringResource(R.string.audio_transcoding_limit_eac3_51_sub),
+                checked = settings.limitEac3ToFiveOne,
+                onToggle = { onUpdate { setLimitEac3ToFiveOne(!settings.limitEac3ToFiveOne) } },
+                enabled = transcodingEnabled
+            )
+        }
+    }
 }
 
 @Composable
@@ -157,6 +196,31 @@ private fun nightModeLabel(mode: NightMode): String = when (mode) {
     NightMode.LIGHT -> stringResource(R.string.audio_night_mode_light)
     NightMode.MEDIUM -> stringResource(R.string.audio_night_mode_medium)
     NightMode.STRONG -> stringResource(R.string.audio_night_mode_strong)
+}
+
+@Composable
+private fun audioTranscodingModeLabel(mode: AudioTranscodingMode): String = when (mode) {
+    AudioTranscodingMode.OFF -> stringResource(R.string.audio_transcoding_off)
+    AudioTranscodingMode.AC3 -> stringResource(R.string.audio_transcoding_ac3)
+    AudioTranscodingMode.EAC3 -> stringResource(R.string.audio_transcoding_eac3)
+}
+
+@Composable
+private fun audioTranscodeCodecTitle(codec: AudioTranscodeCodec): String = when (codec) {
+    AudioTranscodeCodec.TRUEHD -> stringResource(R.string.audio_transcoding_codec_truehd)
+    AudioTranscodeCodec.DTS -> stringResource(R.string.audio_transcoding_codec_dts)
+    AudioTranscodeCodec.DTS_HD -> stringResource(R.string.audio_transcoding_codec_dts_hd)
+    AudioTranscodeCodec.EAC3 -> stringResource(R.string.audio_transcoding_codec_eac3)
+    AudioTranscodeCodec.OTHER_MULTICHANNEL -> stringResource(R.string.audio_transcoding_codec_other)
+}
+
+@Composable
+private fun audioTranscodeCodecSubtitle(codec: AudioTranscodeCodec): String = when (codec) {
+    AudioTranscodeCodec.TRUEHD -> stringResource(R.string.audio_transcoding_codec_truehd_sub)
+    AudioTranscodeCodec.DTS -> stringResource(R.string.audio_transcoding_codec_dts_sub)
+    AudioTranscodeCodec.DTS_HD -> stringResource(R.string.audio_transcoding_codec_dts_hd_sub)
+    AudioTranscodeCodec.EAC3 -> stringResource(R.string.audio_transcoding_codec_eac3_sub)
+    AudioTranscodeCodec.OTHER_MULTICHANNEL -> stringResource(R.string.audio_transcoding_codec_other_sub)
 }
 
 @Composable
@@ -216,6 +280,15 @@ internal fun AudioSettingsDialogs(
             },
             onDismiss = onDismiss
         )
+        PlaybackDialog.AUDIO_TRANSCODING_MODE -> AudioTranscodingModeDialog(
+            selectedMode = settings.audioTranscodingMode,
+            eac3Available = Eac3TranscodingSupport.available,
+            onModeSelected = { mode ->
+                onUpdate { setAudioTranscodingMode(mode) }
+                onDismiss()
+            },
+            onDismiss = onDismiss
+        )
         PlaybackDialog.DECODER_PRIORITY -> DecoderPriorityDialog(
             selectedPriority = settings.decoderPriority,
             onPrioritySelected = { priority ->
@@ -242,6 +315,50 @@ private fun AudioOutputChannelsDialog(
         onOptionSelected = onChannelsSelected,
         onDismiss = onDismiss,
         maxHeight = 420.dp
+    )
+}
+
+@Composable
+private fun AudioTranscodingModeDialog(
+    selectedMode: AudioTranscodingMode,
+    eac3Available: Boolean,
+    onModeSelected: (AudioTranscodingMode) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val options = buildList {
+        add(
+            SettingsPickerOption(
+                AudioTranscodingMode.OFF,
+                stringResource(R.string.audio_transcoding_off),
+                stringResource(R.string.audio_transcoding_off_desc)
+            )
+        )
+        add(
+            SettingsPickerOption(
+                AudioTranscodingMode.AC3,
+                stringResource(R.string.audio_transcoding_ac3),
+                stringResource(R.string.audio_transcoding_ac3_desc)
+            )
+        )
+        if (eac3Available) {
+            add(
+                SettingsPickerOption(
+                    AudioTranscodingMode.EAC3,
+                    stringResource(R.string.audio_transcoding_eac3),
+                    stringResource(R.string.audio_transcoding_eac3_desc)
+                )
+            )
+        }
+    }
+
+    SettingsSingleChoiceDialog(
+        title = stringResource(R.string.audio_transcoding_title),
+        subtitle = stringResource(R.string.audio_transcoding_dialog_desc),
+        options = options,
+        selectedValue = selectedMode,
+        onOptionSelected = onModeSelected,
+        onDismiss = onDismiss,
+        maxHeight = 340.dp
     )
 }
 

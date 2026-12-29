@@ -280,7 +280,7 @@ fun LiveTvPlayerScreen(
     // Watching a game (one we're sure this channel shows, live): a Games list joins the Channel
     // Row's lists, last, with that league's games on now. It's only there while the game is.
     val liveGameHere = com.nuvio.tv.livetv.sports.rememberLiveGameOn(current?.key)
-        ?.takeIf { playback.catchupTitle == null && sportsSettings.showInSidebar }
+        ?.takeIf { playback.catchupTitle == null && sportsSettings.inUse }
     val gamesTabTitle = liveGameHere?.let { g -> com.nuvio.tv.livetv.sports.SportsCatalog.league(g.leagueId)?.name ?: playerText(R.string.iptv_multiview_title_games) }
 
     // ---- the Channel Row under the full bar: its lists (switched on and still there), the one
@@ -673,7 +673,7 @@ fun LiveTvPlayerScreen(
     }
     // Sports: the live game on this channel, if it can be pinned to the corner.
     val pinGame = com.nuvio.tv.livetv.sports.rememberPinnableGame(current?.key).takeIf { playback.catchupTitle == null }
-    val sportsEligible = current != null && playback.catchupTitle == null && !playingRecording && sportsSettings.showInSidebar
+    val sportsEligible = current != null && playback.catchupTitle == null && !playingRecording && sportsSettings.inUse
     fun openSportsGames() {
         okHoldJob?.cancel()
         longPressFired = false
@@ -732,7 +732,7 @@ fun LiveTvPlayerScreen(
     }
     // Keep a Sports pick quiet while its channel card is loading, including after a backup switch.
     val liveKey = playback.channelKey?.takeIf {
-        playback.catchupTitle == null && !playingRecording && !isVideoPlaying && sportsSettings.showInSidebar
+        playback.catchupTitle == null && !playingRecording && !isVideoPlaying && sportsSettings.inUse
         }
     // The live card can disappear just before the final score arrives. Keep its identity
     // for this tune only, until a new game is identified or the viewer changes channel.
@@ -1968,7 +1968,7 @@ fun LiveTvPlayerScreen(
                 else -> null
             }
             GearPanel(
-                startPage = gearStart,
+                startPage = gearStart, speed = if (archive) settings.replaySpeedPercent / 100f else null, onPickSpeed = { viewModel.updateSettings { s -> s.copy(replaySpeedPercent = (it * 100).toInt()) } },
                 channelName = if (isVideoPlaying) "" else ch.name,
                 qualityOptions = if (videoQualities.isEmpty()) emptyList() else
                     listOf(context.getString(com.nuvio.tv.R.string.mpb_auto) to (playback.videoHeight == videoQualities.first().height)) +

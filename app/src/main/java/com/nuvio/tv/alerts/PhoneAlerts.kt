@@ -247,7 +247,7 @@ object PhoneAlerts {
         if (live.isEmpty()) return@withLock
         val sources = AlertSources(app)
         val sports = sources.sportsSettings()
-        if (sports.hideScores || !sports.showInSidebar) return@withLock
+        if (sports.hideScores || !sports.inUse) return@withLock
         val follows = sources.follows()
         val alerts = ArrayList<PlannedAlert>()
         val looked = HashMap<String, WatchedGame>()

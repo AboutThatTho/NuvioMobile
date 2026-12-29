@@ -41,9 +41,10 @@ object LanguagePacks {
             if (available.isNotEmpty()) {
                 for (i in 0 until locales.size()) {
                     val pack = packNames(locales[i].language).firstOrNull { it in available } ?: continue
-                    if (!attached.getOrPut(resources.assets) { HashSet() }.add(pack)) continue
+                    if (attached[resources.assets]?.contains(pack) == true) continue
                     runCatching { add(context, resources, pack) }.onFailure { Log.w(TAG, "can't add $pack", it) }
-                    // Adding a loader can give the Resources a new AssetManager.
+                    // Adding a loader gives the Resources a new AssetManager. Only that one has the pack: the old one can
+                    // come back in the next context for this language, which stayed English when it was marked too.
                     attached.getOrPut(resources.assets) { HashSet() }.add(pack)
                 }
             }

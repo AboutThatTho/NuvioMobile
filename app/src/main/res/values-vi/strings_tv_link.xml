@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Mở Nuvio trên điện thoại rồi thử lại.</string>
     <string name="tv_link_party_open">Cho phép khách thêm bài hát</string>
     <string name="tv_link_party_ask">Duyệt bài hát trước</string>
+    <string name="tv_link_switch">Đổi TV</string>
+    <string name="tv_link_not_listed">Không thấy TV của bạn? Hãy mở Nuvio Launcher trên TV đó.</string>
+    <string name="tv_link_asleep">%1$s đang ở chế độ chờ. Nhấn nút bất kỳ để bật.</string>
+    <string name="tv_link_box_start">Điều khiển ứng dụng khác</string>
+    <string name="tv_link_box_code">Nhập mã hiển thị trên TV.</string>
+    <string name="tv_link_box_wrong">Đó không phải mã trên TV. Hãy thử lại.</string>
+    <string name="tv_link_dont_allow">Không cho phép</string>
+    <string name="tv_link_not_now">Không ai trả lời trên %1$s. Chọn lại để hỏi lần nữa.</string>
 </resources>

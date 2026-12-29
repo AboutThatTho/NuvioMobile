@@ -71,7 +71,12 @@ import com.nuvio.tv.data.local.setDv7ToDv81PreserveMappingEnabled
 import com.nuvio.tv.data.local.setExoChaptersEnabled
 import com.nuvio.tv.data.local.setExternalPlayerForwardSubtitles
 import com.nuvio.tv.data.local.setExternalPlayerSendSkipSegments
+import com.nuvio.tv.data.local.AudioTranscodeCodec
+import com.nuvio.tv.data.local.AudioTranscodingMode
+import com.nuvio.tv.data.local.setAudioTranscodeCodecEnabled
+import com.nuvio.tv.data.local.setAudioTranscodingMode
 import com.nuvio.tv.data.local.setForceOpticalPassthrough
+import com.nuvio.tv.data.local.setLimitEac3ToFiveOne
 import com.nuvio.tv.data.local.setFrameRateMatchingMode
 import com.nuvio.tv.data.local.setInternalPlayerEngine
 import com.nuvio.tv.data.local.setLibassRenderMode
@@ -269,6 +274,22 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setForceOpticalPassthrough(enabled: Boolean) {
         playerSettingsDataStore.setForceOpticalPassthrough(enabled)
+    }
+
+    suspend fun setAudioTranscodingMode(mode: AudioTranscodingMode) {
+        playerSettingsDataStore.setAudioTranscodingMode(mode)
+    }
+
+    suspend fun setAudioTranscodeCodecEnabled(
+        targetMode: AudioTranscodingMode,
+        codec: AudioTranscodeCodec,
+        enabled: Boolean
+    ) {
+        playerSettingsDataStore.setAudioTranscodeCodecEnabled(targetMode, codec, enabled)
+    }
+
+    suspend fun setLimitEac3ToFiveOne(enabled: Boolean) {
+        playerSettingsDataStore.setLimitEac3ToFiveOne(enabled)
     }
 
     suspend fun setSkipSilence(enabled: Boolean) {

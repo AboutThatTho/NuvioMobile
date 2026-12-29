@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Подредба на лентата за възпроизвеждане"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Добавяне на група от плейлиста"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Бързи канали"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Какво има в приложението, редът в страничното меню и страницата, с която се отваря. Изключена страница е изключена навсякъде."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Какво има в приложението, редът в страничното меню и страницата, с която се отваря."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK включва или изключва страница. Стрелките я местят нагоре или надолу в менюто."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Изкл.: „Настройки“ изчезва от страничното меню. Зъбното колело горе в Начало пак ги отваря."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тънката линия между страниците на Nuvio и страниците на Live TV. Изкл.: страниците са малко по-близо една до друга."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">Показва се в менюто самостоятелно, след като предаванията ви (история на гледане, Библиотека или камбанка) имат предстоящи епизоди</string>
     <string name="iptv_settings_always_in_the_menu">Винаги в менюто</string>
     <string name="iptv_settings_live_tv_subtitle">Програмата, Записите, редът Live TV в Начало и каналите в Търсене</string>
-    <string name="iptv_settings_sports_subtitle">Страницата Спорт, напомнянията за мачове и резултатите в лентата с информация</string>
     <string name="iptv_settings_on_demand_subtitle_off">Изкл.: няма страница On Demand, няма On Demand в Търсене или в списъка с потоци</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">Не е в менюто. Филмите и сериалите на доставчика ви пак се показват в Търсене и в списъка с потоци</string>
     <string name="iptv_settings_on_demand_subtitle">Филмите и сериалите на доставчика ви: страницата, в Търсене и в списъка с потоци</string>

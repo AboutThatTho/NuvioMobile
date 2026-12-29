@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Ayarları, favorileri, listeleri ve girişleri kaydeder.</string>
     <string name="setup_vault_needs_nuvio">Önce Nuvio’da oturum aç. Kayıtlı kurulumun böyle bulunur.</string>
     <string name="setup_vault_join_title">Bu cihazı onayla</string>
-    <string name="setup_vault_join_body">Zaten eşitlenen bir cihazda uygulamanın son sürümünü aç, bu cihaz kendiliğinden katılır.</string>
-    <string name="setup_vault_wait_title">Diğer cihazın bekleniyor</string>
+    <string name="setup_vault_join_body">İlk kurduğun cihazda en son Nuvio Launcher\'ı aç, kayıtlı kurulumun buraya kendiliğinden gelir.</string>
+    <string name="setup_vault_wait_title">Kayıtlı Kurulumun Henüz Açılamıyor</string>
     <string name="setup_vault_use_drive">Google Drive yedeğini kullan</string>
-    <string name="setup_vault_use_drive_note">Bu cihazı şimdi doldurur. Kayıtlı kurulumun açılınca neyi tutacağını seçersin.</string>
+    <string name="setup_vault_use_drive_note">O cihaza ulaşamıyor musun? Daha eski bir yedek için Google\'da oturum aç.</string>
     <string name="setup_vault_drive_none">Bu Google Drive\'da Nuvio yedeği yok.</string>
     <string name="setup_vault_later_note">Bu cihaz kontrol etmeyi sürdürür ve mümkün olunca kendiliğinden katılır.</string>
     <string name="setup_vault_compare">İki cihazda da bu numaranın göründüğünü kontrol et, sonra ikisinde de onayla.</string>

@@ -14,6 +14,8 @@ import com.nuvio.tv.data.repository.LibraryRepositoryImpl
 import com.nuvio.tv.data.repository.WatchProgressRepositoryImpl
 import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.LibrarySourceMode
+import com.nuvio.tv.core.runtime.BackgroundJobs
+import com.nuvio.tv.core.runtime.JobNeed
 import com.nuvio.tv.livetv.data.BackgroundWork
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -238,43 +240,47 @@ class StartupSyncService @Inject constructor(
 
         foregroundPanelPullJob = scope.launch {
             delay(FOREGROUND_ACTIVITY_PULL_DELAY_MS)
-            val currentState = authManager.authState.value as? AuthState.FullAccount ?: return@launch
-            // The full startup pull already covers these surfaces.
-            if (pullKey(currentState.userId) != key || startupPullJob?.isActive == true) return@launch
-            val profileId = profileManager.activeProfileId.value
-            Log.d(TAG, "Foreground panel sync started profile=$profileId")
-            val succeeded = coroutineScope {
-                val addons = async { pullRealtimeAddons(profileId) }
-                val profileSettings = async {
-                    profileSettingsSyncService.pullCurrentProfileFromRemote()
-                        .onSuccess { applied ->
-                            Log.d(TAG, "Foreground profile settings pull completed profile=$profileId applied=$applied")
-                        }
-                        .onFailure { error ->
-                            Log.e(TAG, "Foreground profile settings pull failed profile=$profileId", error)
-                        }
-                        .isSuccess
-                }
-                val homeCatalogs = async {
-                    homeCatalogSettingsSyncService.pullFromRemote()
-                        .onSuccess { applied ->
-                            Log.d(TAG, "Foreground home catalog pull completed profile=$profileId applied=$applied")
-                        }
-                        .onFailure { error ->
-                            Log.e(TAG, "Foreground home catalog pull failed profile=$profileId", error)
-                        }
-                        .isSuccess
-                }
-                addons.await() && profileSettings.await() && homeCatalogs.await()
-            }
-            if (succeeded) {
-                foregroundPanelPullFreshness = SurfacePullFreshness(
-                    key = key,
-                    pulledAtMs = SystemClock.elapsedRealtime()
-                )
-            }
-            Log.d(TAG, "Foreground panel sync completed profile=$profileId succeeded=$succeeded")
+            BackgroundJobs.run("Account settings", JobNeed.SOON) { pullForegroundPanel(key) }
         }
+    }
+
+    private suspend fun pullForegroundPanel(key: String) {
+        val currentState = authManager.authState.value as? AuthState.FullAccount ?: return
+        // The full startup pull already covers these surfaces.
+        if (pullKey(currentState.userId) != key || startupPullJob?.isActive == true) return
+        val profileId = profileManager.activeProfileId.value
+        Log.d(TAG, "Foreground panel sync started profile=$profileId")
+        val succeeded = coroutineScope {
+            val addons = async { pullRealtimeAddons(profileId) }
+            val profileSettings = async {
+                profileSettingsSyncService.pullCurrentProfileFromRemote()
+                    .onSuccess { applied ->
+                        Log.d(TAG, "Foreground profile settings pull completed profile=$profileId applied=$applied")
+                    }
+                    .onFailure { error ->
+                        Log.e(TAG, "Foreground profile settings pull failed profile=$profileId", error)
+                    }
+                    .isSuccess
+            }
+            val homeCatalogs = async {
+                homeCatalogSettingsSyncService.pullFromRemote()
+                    .onSuccess { applied ->
+                        Log.d(TAG, "Foreground home catalog pull completed profile=$profileId applied=$applied")
+                    }
+                    .onFailure { error ->
+                        Log.e(TAG, "Foreground home catalog pull failed profile=$profileId", error)
+                    }
+                    .isSuccess
+            }
+            addons.await() && profileSettings.await() && homeCatalogs.await()
+        }
+        if (succeeded) {
+            foregroundPanelPullFreshness = SurfacePullFreshness(
+                key = key,
+                pulledAtMs = SystemClock.elapsedRealtime()
+            )
+        }
+        Log.d(TAG, "Foreground panel sync completed profile=$profileId succeeded=$succeeded")
     }
 
     private val _manualAddonRefreshes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -406,10 +412,12 @@ class StartupSyncService @Inject constructor(
             if (pullKey(currentState.userId) != key || startupPullJob?.isActive == true) return@launch
             val profileId = profileManager.activeProfileId.value
             Log.d(TAG, "Activity sync started profile=$profileId reason=$reason")
-            val succeeded = coroutineScope {
-                val watchState = async { pullPeriodicWatchState() }
-                val library = async { pullPeriodicLibrary() }
-                watchState.await() && library.await()
+            val succeeded = BackgroundJobs.run("Continue Watching and Library", JobNeed.NOW) {
+                coroutineScope {
+                    val watchState = async { pullPeriodicWatchState() }
+                    val library = async { pullPeriodicLibrary() }
+                    watchState.await() && library.await()
+                }
             }
             if (succeeded) {
                 activityPullFreshness = SurfacePullFreshness(

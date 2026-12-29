@@ -48,10 +48,7 @@ internal fun MobileLinkSignIn(uiState: AccountUiState, onStart: () -> Unit, onRe
             SignInPage.open(context, url)
         }
     }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        SignInPage.returned(context)
-        onReturn()
-    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { onReturn() }
     DisposableEffect(Unit) { onDispose { SignInPage.returned(context) } }
     LaunchedEffect(uiState.qrLoginExpiresAtMillis) {
         val at = uiState.qrLoginExpiresAtMillis ?: return@LaunchedEffect

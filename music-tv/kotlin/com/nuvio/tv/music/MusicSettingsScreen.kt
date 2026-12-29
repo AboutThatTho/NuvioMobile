@@ -30,6 +30,8 @@ import com.nuvio.tv.livetv.mui.MuiReturnFocusOnClose
 import com.nuvio.tv.ui.components.MenuBar
 import com.nuvio.tv.ui.components.NuvioMenuDropDown
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.player.PLAYBACK_SPEEDS
+import com.nuvio.tv.ui.screens.player.playbackSpeedLabel
 import com.nuvio.tv.ui.screens.settings.AllSettingsRow
 import com.nuvio.tv.core.media.SleepTimer
 import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
@@ -192,12 +194,11 @@ internal fun MusicSettingsBody(
             )
         }
 
-        val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
         if (!quick || equalizerAvailable) group(stringResource(R.string.music_mx_h_sound)) {
             if (!quick) choice(
                 stringResource(R.string.music_settings_playback_speed), stringResource(R.string.music_settings_detail_lyrics_speed),
-                speeds.map(::speedLabel), speeds.indexOf(playbackSpeed).coerceAtLeast(0),
-                { player()?.setPlaybackSpeed(speeds[it]) ?: settings.setPlaybackSpeed(speeds[it]) }
+                PLAYBACK_SPEEDS.map { playbackSpeedLabel(it) }, PLAYBACK_SPEEDS.indexOf(playbackSpeed).coerceAtLeast(0),
+                { player()?.setPlaybackSpeed(PLAYBACK_SPEEDS[it]) ?: settings.setPlaybackSpeed(PLAYBACK_SPEEDS[it]) }
             )
             choice(
                 stringResource(R.string.music_settings_equalizer),
@@ -231,6 +232,3 @@ internal fun MusicSettingsBody(
         }
     }
 }
-
-private fun speedLabel(speed: Float): String =
-    if (speed % 1f == 0f) "${speed.toInt()}x" else "${speed}x"

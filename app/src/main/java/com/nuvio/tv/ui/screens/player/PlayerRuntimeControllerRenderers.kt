@@ -27,6 +27,7 @@ import androidx.media3.exoplayer.upstream.BandwidthMeter
 import com.nuvio.tv.core.player.DolbyVisionCodecFallback
 import com.nuvio.tv.core.player.MovieStartupTrace
 import com.nuvio.tv.ui.screens.player.iec.IecPassthroughAudioSink
+import com.nuvio.tv.ui.screens.player.iec.IecReceiverReader
 
 internal class SubtitleOffsetRenderersFactory(
     context: Context,
@@ -45,7 +46,7 @@ internal class SubtitleOffsetRenderersFactory(
     private val audioOutputChannels: com.nuvio.tv.data.local.AudioOutputChannels,
     private val downmixNormalizationEnabled: Boolean,
     private val downmixLfeLevel: Float,
-    private val forceOpticalPassthrough: Boolean,
+    private val audioTranscodingPlan: com.nuvio.tv.core.player.AudioTranscodingPlan,
     private val bluetoothForcePcm: Boolean = false,
     private val playbackSpeedProvider: () -> Float,
     private val initialForcePcm: Boolean = false,
@@ -112,16 +113,17 @@ internal class SubtitleOffsetRenderersFactory(
         enableFloatOutput: Boolean,
         enableAudioTrackPlaybackParams: Boolean
     ): AudioSink {
-        // Bluetooth: pin Media3-equivalent DEFAULT (PCM-only) so TV HDMI profiles / force-optical
+        // Bluetooth: pin Media3-equivalent DEFAULT (PCM-only) so TV HDMI profiles / transcoding
         // cannot advertise AC3/DTS passthrough while audio is routed to A2DP.
-        // Non-BT optical: pin expanded capabilities. Otherwise keep live Builder(context).
+        // AC-3 transcoding: ensure AC-3 capability for Optical/SPDIF routes without EDID.
+        // E-AC-3 transcoding / off: keep live Builder(context) for accurate 6ch/8ch capabilities.
         val builder = when {
             bluetoothForcePcm -> {
                 DefaultAudioSink.Builder()
                     .setAudioCapabilities(AudioOutputRouteDetector.bluetoothPcmOnlyCapabilities())
                     .setAudioTrackBufferSizeProvider(BluetoothAudioTrackBufferSizing.createProvider())
             }
-            forceOpticalPassthrough -> {
+            audioTranscodingPlan.forceAc3Capabilities -> {
                 @Suppress("DEPRECATION")
                 DefaultAudioSink.Builder()
                     .setAudioCapabilities(buildStableAudioCapabilities(context, true))
@@ -134,12 +136,14 @@ internal class SubtitleOffsetRenderersFactory(
         val baseAudioSink = builder.build()
         // Arc-style HBR output: TrueHD is packed as Dolby MAT (or IEC 61937 MAT bursts),
         // and DTS-HD is packaged into IEC 61937 bursts on a compatible HDMI route.
-        // The inner sink retains DefaultAudioSink as its safe decode/PCM fallback.
+        // Selective transcoding rejects only chosen codecs in PlaybackSpeedAwareAudioSink so
+        // unselected codecs keep native IEC/passthrough support.
         var speedAwareSink: PlaybackSpeedAwareAudioSink? = null
         val iecAudioSink = IecPassthroughAudioSink(
             sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
-            hbrIecEnabled = !bluetoothForcePcm && !forceOpticalPassthrough,
+            hbrIecEnabled = !bluetoothForcePcm,
             outputRouteKey = { AudioOutputRouteDetector.detect(context)?.key },
+            receiverTakes = IecReceiverReader(context)::takes,
             onIecBecameReady = {
                 android.os.Handler(android.os.Looper.getMainLooper()).post {
                     speedAwareSink?.notifyAudioProcessingRequirementChanged()
@@ -153,6 +157,7 @@ internal class SubtitleOffsetRenderersFactory(
             forcePcmForBluetooth = bluetoothForcePcm
         )
         speedAwareSink = playbackSpeedAwareAudioSink
+        playbackSpeedAwareAudioSink.setAudioTranscodingPlan(audioTranscodingPlan)
         playbackSpeedAwareAudioSink.setInitialPlaybackSpeed(playbackSpeedProvider())
         onPlaybackSpeedAwareAudioSinkCreated(playbackSpeedAwareAudioSink)
         return playbackSpeedAwareAudioSink
@@ -238,7 +243,7 @@ internal class SubtitleOffsetRenderersFactory(
                 audioOutputChannels = audioOutputChannels,
                 downmixNormalizationEnabled = downmixNormalizationEnabled,
                 lfeMixLevel = downmixLfeLevel,
-                forceOpticalPassthrough = forceOpticalPassthrough
+                audioTranscodingPlan = audioTranscodingPlan
             )
         }
         onFfmpegAudioRendererChanged(ffmpegRenderers.firstOrNull())
@@ -249,9 +254,9 @@ internal fun FfmpegAudioRenderer.applyDownmixSettings(
     audioOutputChannels: com.nuvio.tv.data.local.AudioOutputChannels,
     downmixNormalizationEnabled: Boolean,
     lfeMixLevel: Float,
-    forceOpticalPassthrough: Boolean
+    audioTranscodingPlan: com.nuvio.tv.core.player.AudioTranscodingPlan
 ) {
-    setForceOpticalPassthrough(forceOpticalPassthrough)
+    Eac3TranscodingSupport.applyPlan(this, audioTranscodingPlan)
     if (downmixEnabled) {
         setAudioOutputChannels(
             audioOutputChannels.ffmpegLayoutName,
@@ -444,7 +449,7 @@ internal fun DefaultRenderersFactory.applyMapDv7ToHevcIfSupported(enabled: Boole
     }.getOrElse { this }
 }
 
-private fun buildStableAudioCapabilities(context: Context, forceOpticalPassthrough: Boolean = false): AudioCapabilities {
+private fun buildStableAudioCapabilities(context: Context, forceAc3Capability: Boolean = false): AudioCapabilities {
     val detected = AudioCapabilities.getCapabilities(context, AudioAttributes.DEFAULT, null)
     val supportedEncodings = mutableListOf<Int>()
     val knownEncodings = intArrayOf(
@@ -459,22 +464,11 @@ private fun buildStableAudioCapabilities(context: Context, forceOpticalPassthrou
     if ((detected.supportsEncoding(C.ENCODING_DTS_HD) || detected.supportsEncoding(C.ENCODING_DTS_UHD_P2)) && C.ENCODING_DTS !in supportedEncodings) {
         supportedEncodings += C.ENCODING_DTS
     }
-    if (forceOpticalPassthrough) {
-        val forced = intArrayOf(
-            C.ENCODING_AC3,
-            C.ENCODING_E_AC3,
-            C.ENCODING_E_AC3_JOC,
-            C.ENCODING_DTS,
-            C.ENCODING_DTS_HD
-        )
-        for (encoding in forced) {
-            if (encoding !in supportedEncodings) {
-                supportedEncodings += encoding
-            }
-        }
+    if (forceAc3Capability && C.ENCODING_AC3 !in supportedEncodings) {
+        supportedEncodings += C.ENCODING_AC3
     }
-    val maxChannelCount = if (forceOpticalPassthrough) {
-        maxOf(detected.maxChannelCount, 8)
+    val maxChannelCount = if (forceAc3Capability) {
+        maxOf(detected.maxChannelCount, 6)
     } else {
         detected.maxChannelCount
     }

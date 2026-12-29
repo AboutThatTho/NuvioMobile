@@ -1,6 +1,7 @@
 package com.nuvio.tv.mobile
 
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
@@ -44,8 +47,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -57,6 +63,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -77,9 +86,13 @@ import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioOverlayButton
 import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.nuvioFieldLook
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.textBoxKeys
+import com.nuvio.tv.ui.util.tryRequestFocus
+import java.util.Locale
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -93,6 +106,9 @@ internal object PhoneTvPages {
     var searching by mutableStateOf(false)
     /** The page shows [TvPartyPage] over what plays. */
     var party by mutableStateOf(false)
+
+    /** The page shows the TVs to choose from while one is connected. */
+    var picking by mutableStateOf(false)
 
     /** The page the phone was on when Connect was pressed: the TV opens it too. */
     private var page: String? = null
@@ -115,6 +131,7 @@ internal object PhoneTvPages {
     fun connected() {
         page?.let { PhoneTvLink.send(PhoneSays.Page(it)) }
         page = null
+        picking = false
     }
 
     fun close() {
@@ -122,14 +139,23 @@ internal object PhoneTvPages {
         isOpen = false
         searching = false
         party = false
+        picking = false
+        PhoneBoxLink.cancel()
         // Closed before the TV said yes: the phone stops waiting.
         PhoneTvLink.state.value.let { if (it.tv != null && !it.connected && (it.code != null || it.problem != null)) PhoneTvLink.disconnect() }
     }
 }
 
-/** Whether there is a TV to play on, or one in use. */
+/** Whether there is a TV to play on, or one in use. Not one in standby. */
 @Composable
-internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.let { it.tvs.isNotEmpty() || it.tv != null }
+internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.anyAwake
+
+/** In More while the only TVs are in standby, so [MobileOnTvBar] doesn't show: the way to connect all the same. */
+@Composable
+internal fun MobileSleepingTvRow(close: (then: () -> Unit) -> Unit) {
+    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    if (state.any && !state.anyAwake) MobileSheetRow(stringResource(R.string.tv_link_play_on_tv), onClick = { close { PhoneTvPages.open() } }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
+}
 
 @Composable
 internal fun rememberTvConnected(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.connected
@@ -149,7 +175,8 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
     VideoMovesEffect(state, nav)
     LaunchedEffect(state.connected) { if (state.connected) PhoneTvPages.connected() }
-    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (PhoneTvPages.searching || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
+    val typesCode = PhoneBoxLink.control.collectAsStateWithLifecycle().value.let { it == BoxControl.CODE || it == BoxControl.WRONG_CODE }
+    if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (typesCode || PhoneTvPages.searching || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
         TvPages(state, onOpenMusic = { close(onOpenMusic) }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
     }
     // The TV went away while something else was open here.
@@ -165,7 +192,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
 /** The TV button in Home's top bar, on a phone or tablet held sideways: there is no bottom bar for [MobileOnTvBar]. */
 @Composable
 internal fun HomeTopBarTvButton() {
-    if (!rememberIsPhoneDevice() || !rememberTvNearby()) return
+    if (!rememberIsPhoneDevice() || !PhoneTvLink.state.collectAsStateWithLifecycle().value.any) return
     NuvioOverlayButton({ PhoneTvPages.open() }) { TvIcon(rememberTvConnected()) }
 }
 
@@ -178,7 +205,7 @@ private fun TvIcon(on: Boolean) =
 internal fun rememberNewTv(): NearbyTv? {
     val isNew by PhoneTvLink.isNew.collectAsStateWithLifecycle()
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    return state.tvs.firstOrNull()?.takeIf { isNew && state.tv == null }
+    return state.tvs.firstOrNull { it.awake }?.takeIf { isNew && state.tv == null }
 }
 
 /** Shown once on Home, the first time the phone finds a TV: what it can do with it. */
@@ -256,12 +283,17 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
     val tv = state.tv
     when {
         state.connected && tv != null -> {
-            val remote = @Composable { named: Boolean -> TvRemote(tv.name.takeIf { named }, state, PhoneTvLink::send) { close(PhoneTvLink::disconnect) } }
+            val remote = @Composable { named: Boolean -> TvRemote(tv.name.takeIf { named }, state, PhoneTvLink::send) }
+            val control by PhoneBoxLink.control.collectAsStateWithLifecycle()
             // After a search the remote is what is needed, to choose a result.
             var searched by remember { mutableStateOf(false) }
             val search = state.now.search
             val party = state.now.party
-            if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
+            if (PhoneTvPages.picking) {
+                BackHandler { PhoneTvPages.picking = false }
+                TvList(state.tvs, current = tv) { if (it.id == tv.id) PhoneTvPages.picking = false else PhoneTvLink.connect(it) }
+            } else if (control == BoxControl.CODE || control == BoxControl.WRONG_CODE) TvCodePage(tv.name, wrong = control == BoxControl.WRONG_CODE)
+            else if (PhoneTvPages.searching && search != null) TvSearchPage(search, PhoneTvLink::send) { PhoneTvPages.searching = false; searched = true }
             else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
             else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = searched, onOpenPerson = onOpenPerson) { remote(false) }
         }
@@ -272,22 +304,61 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
                 Line(stringResource(R.string.tv_link_choose_allow))
                 Text(code, Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.md), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center)
             }
+            state.tvs.filter { it.id != tv.id }.forEach { TvRow(it) }
         }
         else -> {
-            Heading(stringResource(R.string.tv_link_play_on_tv))
-            if (state.problem != null && tv != null) Line(problemText(state.problem, tv.name))
             // The one that didn't work stays to be tried again, also when it is no longer seen.
-            (state.tvs + listOfNotNull(tv)).distinctBy { it.id }.forEach { one ->
-                MobileSheetRow(one.name, onClick = { PhoneTvLink.connect(one) }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
-            }
+            TvList((state.tvs + listOfNotNull(tv)).distinctBy { it.id }, problem = if (state.problem != null && tv != null) problemText(state.problem, tv.name) else null)
         }
     }
 }
 
 @Composable
+private fun TvList(tvs: List<NearbyTv>, current: NearbyTv? = null, problem: String? = null, onPick: (NearbyTv) -> Unit = { PhoneTvLink.connect(it) }) {
+    Heading(stringResource(R.string.tv_link_play_on_tv))
+    problem?.let { Line(it) }
+    tvs.forEach { TvRow(it, selected = it.id == current?.id, onPick) }
+    Line(stringResource(R.string.tv_link_not_listed))
+}
+
+@Composable
+private fun TvRow(tv: NearbyTv, selected: Boolean = false, onPick: (NearbyTv) -> Unit = { PhoneTvLink.connect(it) }) =
+    MobileSheetRow(tv.name, selected, onClick = { onPick(tv) }) { Icon(Icons.Default.Tv, null, tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary) }
+
+/** Once per TV: typing the code it shows lets the phone press buttons in every app there ([PhoneBoxLink]). */
+@Composable
+private fun TvCodePage(name: String, wrong: Boolean) {
+    var typed by remember { mutableStateOf("") }
+    val field = remember { FocusRequester() }
+    LaunchedEffect(Unit) { field.tryRequestFocus() }
+    BackHandler(onBack = PhoneBoxLink::cancel)
+    Heading(name)
+    Line(stringResource(if (wrong) R.string.tv_link_box_wrong else R.string.tv_link_box_code))
+    BasicTextField(
+        typed,
+        { text ->
+            typed = text.uppercase(Locale.ROOT).filter { it in "0123456789ABCDEF" }.take(CODE_LENGTH)
+            if (typed.length == CODE_LENGTH) {
+                PhoneBoxLink.code(typed)
+                typed = "" // For another try; the right one closes this page
+            }
+        },
+        singleLine = true, textStyle = MaterialTheme.typography.headlineMedium.copy(color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center), cursorBrush = SolidColor(NuvioTheme.colors.Secondary),
+        keyboardOptions = KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, KeyboardType.Password, ImeAction.Done),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md).focusRequester(field).textBoxKeys(),
+        decorationBox = { text ->
+            Box(Modifier.nuvioFieldLook(false).fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm), Alignment.Center) { text() }
+        }
+    )
+}
+
+private const val CODE_LENGTH = 6
+
+@Composable
 private fun problemText(problem: PhoneTvState.Problem, tv: String) = stringResource(
     when (problem) {
         PhoneTvState.Problem.DENIED -> R.string.tv_link_denied
+        PhoneTvState.Problem.NOT_NOW -> R.string.tv_link_not_now
         PhoneTvState.Problem.NOT_OPEN -> R.string.tv_link_not_open
         PhoneTvState.Problem.NO_ANSWER -> R.string.tv_link_no_answer
     }, tv
@@ -307,20 +378,24 @@ private fun Line(text: String, maxLines: Int = 4) = Text(
 
 /** The remote: the TV's own buttons, held as long as they are held here, and pause and skip for what plays. [name]: none where the page has it already. */
 @Composable
-private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Unit, onDisconnect: () -> Unit) {
+private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Unit) {
     val now = state.now
+    val control by PhoneBoxLink.control.collectAsStateWithLifecycle()
+    val otherApp = now.awake && !now.inFront && control != BoxControl.READY
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         name?.let { Heading(it) }
         now.search?.let { TvSearchButton(it) { PhoneTvPages.searching = true } }
         Line(
             when {
-                !now.inFront -> stringResource(R.string.tv_link_other_app)
+                !now.awake -> stringResource(R.string.tv_link_asleep, state.tv?.name.orEmpty())
+                otherApp -> stringResource(R.string.tv_link_other_app)
                 now.detail.isNotEmpty() && now.title.isNotEmpty() -> "${now.detail}  •  ${now.title}"
                 else -> now.title
-            }, maxLines = if (now.inFront) 2 else 4
+            }, maxLines = if (now.awake && !otherApp) 2 else 4
         )
+        if (otherApp && control != BoxControl.NONE) NuvioActionButton(stringResource(if (control == BoxControl.ASKING) R.string.music_mx_connecting else R.string.tv_link_box_start), PhoneBoxLink::start)
         TvSeekBar(state, send, Modifier.padding(horizontal = NuvioTheme.spacing.xl))
-        fun press(key: TvKey) = { phase: KeyPhase -> send(PhoneSays.Key(key, phase)) }
+        fun press(key: TvKey) = { phase: KeyPhase -> if (!PhoneBoxLink.press(key, phase)) send(PhoneSays.Key(key, phase)) }
         Box(Modifier.padding(vertical = NuvioTheme.spacing.md).size(232.dp).background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f), CircleShape)) {
             HeldButton(Icons.Default.KeyboardArrowUp, stringResource(R.string.tv_link_up), Modifier.align(Alignment.TopCenter), press(TvKey.UP))
             HeldButton(Icons.Default.KeyboardArrowDown, stringResource(R.string.tv_link_down), Modifier.align(Alignment.BottomCenter), press(TvKey.DOWN))
@@ -341,7 +416,9 @@ private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Un
             HeldButton(Icons.Default.Home, stringResource(R.string.nav_home), onPress = press(TvKey.HOME))
         }
         if (now.queue.isNotEmpty()) TvQueue(now.queue, send)
-        MobileSheetRow(stringResource(R.string.music_mx_disconnect), onClick = onDisconnect) { Icon(Icons.Default.Close, null, tint = NuvioTheme.colors.TextSecondary) }
+        if (state.tvs.any { it.id != state.tv?.id }) MobileSheetRow(stringResource(R.string.tv_link_switch), onClick = { PhoneTvPages.picking = true }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
+        // The page stays, with the TVs to connect to.
+        MobileSheetRow(stringResource(R.string.music_mx_disconnect), onClick = PhoneTvLink::disconnect) { Icon(Icons.Default.Close, null, tint = NuvioTheme.colors.TextSecondary) }
     }
 }
 

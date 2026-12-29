@@ -8,6 +8,7 @@ import androidx.media3.exoplayer.SeekParameters
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.BitrateAwareLoadControl
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.repository.SkipInterval
 import kotlinx.coroutines.delay
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.data.local.resetAssSubtitleAppearance
 import com.nuvio.tv.data.local.resetSubtitleAppearance
 import com.nuvio.tv.data.local.setAudioAmplificationDb
+import com.nuvio.tv.data.local.setAudioTranscodingMode
 import com.nuvio.tv.data.local.setCenterMixLevelDb
 import com.nuvio.tv.data.local.setNightMode
 import com.nuvio.tv.data.local.setPersistAudioAmplification
@@ -793,6 +795,18 @@ fun PlayerRuntimeController.onEvent(
                 playerSettingsDataStore.setNightMode(event.mode)
             }
         }
+        is PlayerEvent.OnSetAudioTranscodingMode -> {
+            val updatedSettings = currentPlayerSettingsForReport.copy(
+                audioTranscodingMode = event.mode,
+                forceOpticalPassthrough = event.mode == AudioTranscodingMode.AC3
+            )
+            currentPlayerSettingsForReport = updatedSettings
+            _uiState.update { it.copy(audioTranscodingMode = event.mode) }
+            applyAudioTranscodingModeInPlace(updatedSettings)
+            scope.launch {
+                playerSettingsDataStore.setAudioTranscodingMode(event.mode)
+            }
+        }
         is PlayerEvent.OnSetCenterMixLevelDb -> {
             val clampedDb = event.db.coerceIn(CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB)
             applyCenterMixLevel(clampedDb)
@@ -825,6 +839,7 @@ fun PlayerRuntimeController.onEvent(
                 message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
             )
             disableSubtitlesByUser()
+            rememberSecondSubtitleOff(true)
             stopSecondAddonSubtitle()
             _uiState.update {
                 it.copy(
@@ -876,13 +891,7 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleDelayOverlay = false
                 )
             }
-            contentId?.takeIf { it.isNotBlank() }?.let { id ->
-                scope.launch { trackPreferenceDataStore.savePlaybackSpeed(id, event.speed) }
-            }
-            // The next YouTube video starts at the speed you last picked.
-            if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
-                com.nuvio.tv.youtube.YouTubeSettings.setPlaybackSpeed(context, event.speed)
-            }
+            scope.launch { rememberSpeed(event.speed) }
             publishPartyPlayback(rate = event.speed)
         }
         PlayerEvent.OnToggleControls -> {

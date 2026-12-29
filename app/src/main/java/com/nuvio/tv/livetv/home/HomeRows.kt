@@ -4,6 +4,7 @@ package com.nuvio.tv.livetv.home
 
 import androidx.compose.runtime.Immutable
 import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.livetv.data.staysOnHome
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.ondemand.OnDemandRepository
 import com.nuvio.tv.livetv.ondemand.VodKind
@@ -204,12 +205,11 @@ class HomeLiveRows @Inject constructor(
         .distinctUntilChanged()
 
     /**
-     * The rows as Home needs them: while Live TV is hidden from the side menu, only Downloaded
-     * and Recordings (what you've saved stays reachable; the rest goes, like the tucked-away
-     * Live TV row).
+     * The rows as Home needs them. Each was added by hand, so a page taken off the menu leaves its
+     * rows alone; only Live TV and On Demand switched off take theirs (saved, and back with the page).
      */
     val shownRows: Flow<List<HomeLiveRow>> = combine(rows, prefs.settings) { r, s ->
-        if (s.showInSidebar) r else r.filter { it.isSavedRow }
+        r.filter { it.staysOnHome(s) }
     }.distinctUntilChanged()
 
     // Resolve current provider labels, including rows added by an older client that saved a

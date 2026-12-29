@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">अपने फ़ोन पर Nuvio खोलें, फिर दोबारा कोशिश करें।</string>
     <string name="tv_link_party_open">मेहमानों को गाने जोड़ने दें</string>
     <string name="tv_link_party_ask">पहले गाने मंज़ूर करें</string>
+    <string name="tv_link_switch">टीवी बदलें</string>
+    <string name="tv_link_not_listed">आपका टीवी नहीं दिख रहा? उस पर Nuvio Launcher खोलें।</string>
+    <string name="tv_link_asleep">%1$s स्टैंडबाय में है। चालू करने के लिए कोई भी बटन दबाएँ।</string>
+    <string name="tv_link_box_start">दूसरे ऐप नियंत्रित करें</string>
+    <string name="tv_link_box_code">टीवी पर दिख रहा कोड लिखें।</string>
+    <string name="tv_link_box_wrong">यह टीवी वाला कोड नहीं है। दोबारा कोशिश करें।</string>
+    <string name="tv_link_dont_allow">अनुमति न दें</string>
+    <string name="tv_link_not_now">%1$s पर किसी ने जवाब नहीं दिया। दोबारा पूछने के लिए इसे चुनें।</string>
 </resources>

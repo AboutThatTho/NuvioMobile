@@ -110,6 +110,7 @@
     <string name="self_setup_step_checks">"Tikrinama, ką šis TV gali leisti ir koks jūsų interneto greitis…"</string>
     <string name="self_setup_step_signin">"Prisijunkite prie Nuvio telefone arba praleiskite tai ten."</string>
     <string name="self_setup_step_accounts">"Susiekite savo paskyras telefone arba praleiskite tai ten."</string>
+    <string name="setup_phone_go_back">"Prijungta. Grįžkite į sąrankos puslapį telefone."</string>
     <string name="self_setup_needs_code">"Įveskite susiejimo kodą telefone."</string>
     <string name="self_setup_done">"Atlikta. Paspauskite pradžios mygtuką ir išbandykite."</string>
     <string name="self_setup_failed">"Nustatyti nepavyko: %1$s"</string>
@@ -121,8 +122,6 @@
     <string name="setup_flow_step_of">"%1$d veiksmas iš %2$d"</string>
     <string name="setup_flow_title">"Padarykite Nuvio savo pradžios ekranu"</string>
     <string name="setup_flow_welcome_body">"Atlikus kelis greitus veiksmus pradžios mygtukas atidarys Nuvio ir matysite TV pranešimus."</string>
-    <string name="setup_compile_title">"Viską jums ruošiame…"</string>
-    <string name="setup_compile_body">"Tai užtruks tik minutę."</string>
     <string name="preflight_item_dev">"Kūrėjo parinktys"</string>
     <string name="preflight_place_fire">"Nustatymai → Mano Fire TV"</string>
     <string name="preflight_place_google">"Nustatymai → Sistema"</string>
@@ -159,18 +158,6 @@
     <string name="setup_step_done">"Šis veiksmas jau atliktas."</string>
     <string name="setup_computer_title">"Nustatyti iš kompiuterio"</string>
     <string name="setup_computer_intro">"Kompiuteryje, kuris yra tame pačiame Wi-Fi tinkle ir turi ADB, prisijunkite prie šio TV, tada įvykdykite toliau pateiktą komandą."</string>
-    <string name="setup_finish_title">"Viskas ruošiama"</string>
-    <string name="setup_finish_body">Nuvio gali prisitaikyti prie šio TV ir nuo pat pradžių veikti sklandžiai.</string>
-    <string name="setup_finish_optimize">"Optimizuoti dabar"</string>
-<string name="setup_finish_optimize_note">Trunka apie minutę.</string>
-    <string name="setup_finish_skip_hint">Įvyks savaime budėjimo režimu.</string>
-    <string name="setup_finish_working">"Optimizuojama… tai trunka apie minutę"</string>
-    <string name="setup_suggest_title">"Siūlomi nustatymai šiam TV"</string>
-    <string name="setup_suggest_body">"Nuvio patikrino, ką šis TV gali leisti. Su šiais pakeitimais atkūrimas turėtų būti sklandesnis."</string>
-    <string name="setup_suggest_apply">"Taikyti pasiūlymus"</string>
-<string name="setup_suggest_apply_note">Atšaukti galite Nustatymai → Atkūrimas.</string>
-    <string name="setup_suggest_keep">"Palikti mano nustatymus"</string>
-<string name="setup_suggest_keep_note">Atkūrimas liks toks, koks yra.</string>
     <string name="launcher_tool_check_home">"Patikrinti pradžios mygtuką"</string>
     <string name="launcher_tool_check_home_desc">"Parodo, kuris paleidiklis atsidaro paspaudus pradžios mygtuką."</string>
     <string name="launcher_tool_restore">"Grįžti prie TV paleidiklio"</string>
@@ -408,8 +395,6 @@
         <item quantity="other">"%1$d valandų"</item>
     </plurals>
     <string name="button_mapper_previous">"Ankstesnis"</string>
-    <string name="setup_compile_why">Kodėl tai matau?</string>
-    <string name="setup_compile_why_body">Po naujo diegimo ar atnaujinimo programoms ne iš „Google Play“ reikia „optimizavimo“ žingsnio. „Nuvio Launcher“ jį atideda iki pirmo įrenginio užmigdymo, kad galėtumėte iškart pradėti.\n\nOptimizavimas leidžia programai veikti efektyviau, sklandžiau ir patikimiau. Tai įvyksta tik kartą po kiekvieno atnaujinimo.</string>
     <string name="preflight_checking">Tikrinama: %1$s…</string>
     <string name="preflight_is_on">%1$s įjungta</string>
     <string name="preflight_is_off">%1$s dar neįjungta</string>
@@ -438,6 +423,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Kol rodoma karuselė, pirmą eilutę laiko ekrano viduryje, tik jei telpa visa: eilutė, kurioje kortelių daugiau, nei telpa, lieka kairėje. Nusileidus į ją, ji grįžta į kairę."</string>
     <string name="performance_mode">Našumo režimas</string>
     <string name="performance_mode_desc">Palengvina „Nuvio“ lėtesniuose įrenginiuose: nėra suliejimo, didėjančių plakatų, anonsų pradžios ekrane ar judančių vaizdų, mažesni fonai, o atnaujinimai laukia, kol naršote. Išjungus grįžta jūsų nustatymai.</string>
+    <string name="layout_turned_off_by_performance_mode">Išjungta dėl našumo režimo. Įjunkite čia, jei vis tiek norite naudoti.</string>
     <string name="performance_mode_automatic">Automatinis</string>
     <string name="performance_mode_automatic_desc">Įjungtas įrenginiuose su 2 GB ar mažiau atminties arba kai pradžios ekranas nuolat stringa.</string>
     <string name="performance_mode_automatic_on">Automatinis (įjungtas)</string>

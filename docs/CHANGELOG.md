@@ -6,14 +6,41 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Setup from your phone: if your saved setup can't open on this TV yet, you can start from your Google Drive backup on the phone you scanned with. One tap copies the code and opens Google, with nothing to scan or type on the TV.
+- Setup has fewer screens: scanning the QR code opens straight on the sign-in, and Home opens as soon as the TV's switches are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
+- Setup from your phone: after you connect YouTube, the phone goes straight back to the setup page. Nuvio's own site can't be closed for you, so once you're signed in there, the TV tells you to go back.
+- Phones and tablets: signing in to Trakt, Simkl, MDBList, debrid services, Google Drive, Plex or Silo brings you back to Nuvio as soon as it's approved, and signing in to Nuvio does so a little sooner.
+- Plex on a phone: approving the code in the browser no longer ends with a new code to approve.
 - Home: Down from the info bar at the top right goes back to the page in the Classic and Grid layouts with the hero turned off. The remote used to get stuck up there.
 - Pictures no longer go blank until you restart the app when other work in the app gets stuck: they now load on their own.
 - Pictures that couldn't load because the TV had just woken up, or memory was full, are tried again. Continue Watching no longer gives up on a picture after one bad moment.
 - Nuvio no longer slowly uses more memory the longer it stays open: the details it keeps about movies, shows and people now have a limit.
 - The report you can send us now shows memory use over time, and what the app is stuck on if it gets stuck.
+- Playback speed is remembered. nuTube, Shorts, Music, movies and shows, and Live TV's catch-up and recordings each start at the speed you last picked there.
+- Every player has the same speeds: 0.25x, 0.5x, 0.75x, Normal, 1.25x, 1.5x, 1.75x and 2x. Shorts, catch-up and recordings have a Playback Speed choice for the first time.
+- nuTube: Picture-in-Picture and background audio keep the speed the video was playing at.
 - The report also gets one line for each video you played: how often it stopped to load, how many frames were dropped and how much memory was used. It never holds titles or links.
+- Background jobs (Setup Sync, ratings, Discover, the Calendar, On Demand catalogs and others) take turns, the most needed first, instead of all starting together. One that gets stuck no longer holds up the rest, and the report names it.
+- Account changes from the web or another device, and a few small checks, now wait until your movie or episode ends.
+- Scraper add-ons that hang no longer stop pictures, settings and the rest of the app from loading, and the search for sources no longer waits for them.
+- If memory has filled up a lot, Nuvio starts afresh by itself while the TV is in standby. Never with a video open, music playing, a download going, or a recording running or about to start.
+- Less memory and fewer connections: most of the app now shares one set of internet connections, and a slow service no longer holds up the others.
+- Less background work: Setup Sync looks for changes from your other devices every 30 minutes instead of 15, recordings on a network folder are checked every 15 minutes instead of 3, and app updates once a day instead of twice. Coming back to Nuvio or opening Recordings still checks, and your own changes are still sent right away.
+- A page you switch off in Settings > Sidebar stops the background work that nothing else uses: On Demand stops downloading catalogs, Live TV stops updating, Discover stops its checks. Everything is kept and comes back with the page, and recordings and reminders you already set still run.
+- Switching off the Sports page no longer switches off scores and the game card in Live TV, game reminders, score alerts, or your teams in the Calendar. They have their own switches in Settings > Sports.
+- Rows you added to Home from Sports, nuTube or Music stay there when you take the page off the menu.
+- Settings stays in the menu while Home is hidden too, so there is always a way back to it.
+- Hide Non-English Titles: checking a big On Demand catalog in the background now goes a few titles at a time with rests in between, instead of keeping the box busy the whole time. Titles on screen are still checked first.
+- Trakt: matching Continue Watching to your add-ons' episode numbers no longer loads up to eight shows at once.
+- The report on a busy box now names the background job running and which known services the app was talking to. It never holds addresses, titles or add-on names.
+- On Demand: new movies and episodes show up once a day even if Nuvio is never restarted. It used to check only when the app started.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
+- Discover: Channels says when it can't load, with a Retry button.
+- Home: Discover's rows take the new language as soon as you change it, and no longer end in "- Discover".
+- Phone held sideways: the small video window no longer covers a title page's buttons, and a nuTube channel's banner is darker behind its name.
+- nuTube on a phone: comments fade out under the buttons above them.
+- Material theme: the tab you are on stands out more.
 - Phone: a profile's menu says whose it is, and Cancel on Edit Profile no longer looks like the main button.
 - Ambient Mode: Artwork From lets you pick where the pictures come from: your catalogs, Continue Watching, your watchlist, and the movies and shows trending on TMDB. Pick as many as you like (by dondarrion, #127).
 - Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.
@@ -21,6 +48,7 @@ Everything since 1.3.0-beta.3.
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
 - Player: Dolby Atmos is recognised from the sound itself in MKV files, Blu-ray files and MPV, also when the track's name doesn't say so (#141).
 - Player: DTS-HD tracks say which kind they are, such as DTS-HD MA or DTS:X.
+- Player: movies with Dolby TrueHD or DTS-HD sound no longer play silently on a TV or soundbar that can't decode them; the app decodes the sound itself. A lossless track the device can't play is no longer picked either.
 - Phone: a menu that opens near the side of the screen no longer touches the edge, such as Rate on Discover.
 - nuTube on a phone: the Chapters heading on a video's page is written like the other headings.
 - Discover, Liked Songs and albums: the picture or colour at the top fades into the page without a visible line.
@@ -34,7 +62,7 @@ Everything since 1.3.0-beta.3.
 - While Music plays on the TV, the phone shows the song and its queue: play or remove a song, or tap Add Songs and pick more while the TV plays on.
 - Run a Music party from your phone: while it is connected to the TV, open Party, press Start Party and let friends scan the code or send them the link. You choose who can add songs, approve requests and see who added what. The party plays on the TV, so the separate Party page on phones is gone.
 - The phone's remote has a seek bar: drag it to any point in the video or song on the TV.
-- Music: a song's menu has Play Next and Add to Queue while another song plays.
+- Music: a song's menu has Play Next and Add to Queue. With nothing playing, Add to Queue starts the queue with that song.
 - With your phone connected to the TV, adding a nuTube video or a song to the queue on the phone adds it to the TV's queue.
 - Move a video from your phone to the TV: swipe a full-screen video up, or press the TV button in the player. It slides up on the TV and goes on where you were. Movies, shows and nuTube.
 - Move a video from the TV to your phone: with your phone connected, the TV's player has a Watch on Phone button. The phone goes on where the TV was, and the TV closes the video.
@@ -46,6 +74,10 @@ Everything since 1.3.0-beta.3.
 - Setup Sync: a new device that can't open your saved setup yet can start from your Google Drive backup, so it isn't empty while your other device is out of reach.
 - Setup Sync: a device waiting for your saved setup keeps checking by itself, also after a restart. Once it opens, you choose to use it, combine it with what is there, or leave it.
 - Setup Sync: the recovery code is gone. Start Over moved from the pop-up to Settings, where it shows while a device is waiting.
+- Setup: a device whose Nuvio account already has a saved setup is never asked to turn sync on. It joins by itself.
+- Setup Sync: test builds now use the same saved setup as the released app. Before, they had one of their own and replaced the released app's key in your Nuvio account, which kept new devices from opening the saved setup.
+- Setup Sync: a Music speed under 0.5x no longer stops sync on devices that still have 1.3.0-beta.3.
+- Setup: when your saved setup can't open yet, the page says what to do and why Google Drive is offered, without a pop-up over it. A device already connected to Google Drive starts from its backup by itself.
 - Setup Sync: Music's Liked Songs and the playlists you make in Nuvio are now the same on all your devices, for each profile. Songs from your own files and servers stay on the device that has them.
 - Setup Sync: sign in to Spotify on one device and your other devices are signed in too, so your Spotify playlists show on all of them. Disconnect signs all of them out.
 - nuTube on a phone: Stream Info fits an upright screen. It starts right under the video, and nothing is squeezed or cut off.
@@ -76,7 +108,7 @@ Everything since 1.3.0-beta.3.
 - List channels: while Torbox downloads a title, the channel plays the next one that is ready, and the title follows after it (#131).
 - List channels follow Preferred Audio Language: dubbed and dual-audio sources come before subtitled-only ones. They also follow your Quality rules (#133).
 - List channels: a show's next episode plays from the same release as the last one when it can (#133).
-- List channels show the same programme at about the same point on every TV that uses Setup Sync with the same account (#133). A change on one TV can take up to 15 minutes to reach the others.
+- List channels show the same programme at about the same point on every TV that uses Setup Sync with the same account (#133). A change on one TV can take up to 30 minutes to reach the others.
 - Live TV > Playback has Fast Channel Changes (off, 1 or 2): while you go up or down, the next channels are opened ahead on streams your plan has spare, so the next change is quicker.
 - Live TV: changing channels closes the old stream before the next one opens, so a plan with one stream no longer shows "Stream limit reached" for that.
 - Live TV guide: holding OK on a show has only what is about that show, and Record opens one choice: this show, the series, or new episodes only.
@@ -201,6 +233,27 @@ Everything since 1.3.0-beta.3.
 - Recordings on a network folder: Nuvio no longer checks the folder during a movie or while the TV sleeps, so the drive can rest.
 - Settings are read on their own, so pages and videos still open when other work in the app gets stuck.
 - Reminders, lyrics, trailers and Music take less work and memory in the background, and the little moving bars beside a playing channel redraw less often.
+- Player: a second subtitle you turn off stays off for that movie or show, also on the next episode, with another source and when you open it again.
+- Player: the next episode no longer shows the last episode's second subtitle, and the two subtitles are no longer drawn on top of each other.
+- Settings › Layout: Expand Focused Poster to Backdrop works on boxes where Performance Mode had quietly turned it off. It now shows as off there and says why, and turning it on opens posters again.
+- Settings › Layout: Autoplay Trailer and the side menu's blur also say when Performance Mode has turned them off, and turning one on there makes it work.
+- Sources in Spanish: the A la carta tab lists your provider's copies again and stands where you set it. It was empty and always last.
+- On Demand: a new episode of a daily show is offered as soon as your provider has it. Before, it could be missing until you restarted the app.
+- On Demand: shows whose provider sends the episodes in another form are offered too. They had no episodes before.
+- On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
+- Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
+- On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
+- Discover: a new Personalized Discover switch in Settings › Sidebar › Discover. Off, Discover is base Nuvio's page again: browse your add-ons by type, catalog and genre. Our picks, moods, channels and their Home rows go, your ratings stay, and you can still rate.
+- Discover set to Off now also clears its rows from Home and stops making picks in the background. Rating movies and shows, and your trackers, go on as before.
+- With more than one TV, the phone now finds them all more reliably. Switch TV in the remote moves you to another one, and Disconnect shows the TVs you can connect to instead.
+- The Connect bar on the phone goes away while the TV is in standby. You can still connect from More, and the first button you press wakes the TV.
+- The phone's remote now works in other apps on the TV too, like Spotify. Press Control Other Apps once and type the code the TV shows. Google TV and Android TV only, not Fire TV.
+- Connecting a phone while a video plays on the TV: the question now shows on top of the video, without dimming it or taking over the player.
+- Closing that question, or not answering it, no longer counts as a no. Try again on the phone and the TV asks again.
+- Back leaves a video in one press. A video asked for more than once, from the phone or the TV, could open several players on top of each other: Back then went through old positions, and the app could freeze.
+- A video you ask for from the phone always plays, also when another one was left open on the TV before you pressed Home.
+- Only one player is alive at a time: a video left open under another page gives up its decoder and connection once something else plays.
+- The crash report no longer misses crashes with memory full, a crash hidden by a quick restart, or a long freeze that went away by itself.
 
 ## 1.3.0-beta.3
 

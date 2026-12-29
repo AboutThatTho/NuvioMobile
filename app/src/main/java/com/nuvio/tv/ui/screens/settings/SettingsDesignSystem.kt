@@ -884,7 +884,9 @@ internal fun <T> SettingsSingleChoiceDialog(
     onDismiss: () -> Unit,
     subtitle: String? = null,
     width: Dp = NuvioMenuWidth,
-    maxHeight: Dp = 320.dp
+    maxHeight: Dp = 320.dp,
+    /** Under the choices: a switch that goes with them. */
+    below: (@Composable () -> Unit)? = null
 ) {
     val focusRequester = remember { FocusRequester() }
     val focusedIndex = options.indexOfFirst { it.value == selectedValue }
@@ -974,6 +976,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                 }
             }
         }
+        below?.invoke()
     }
 }
 

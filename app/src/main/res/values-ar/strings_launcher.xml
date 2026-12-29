@@ -118,6 +118,7 @@
     <string name="self_setup_step_checks">"جارٍ فحص ما يستطيع هذا التلفزيون تشغيله وسرعة الإنترنت لديك…"</string>
     <string name="self_setup_step_signin">"سجّل الدخول إلى Nuvio على هاتفك أو تخطَّ ذلك من هناك."</string>
     <string name="self_setup_step_accounts">"اربط حساباتك على هاتفك أو تخطَّ ذلك من هناك."</string>
+    <string name="setup_phone_go_back">"تم الاتصال. ارجع إلى صفحة الإعداد على هاتفك."</string>
     <string name="self_setup_needs_code">"أدخل رمز الاقتران على هاتفك."</string>
     <string name="self_setup_done">"تم. اضغط Home لتجربته."</string>
     <string name="self_setup_failed">"فشل الإعداد: %1$s"</string>
@@ -129,8 +130,6 @@
     <string name="setup_flow_step_of">"الخطوة %1$d من %2$d"</string>
     <string name="setup_flow_title">"اجعل Nuvio شاشتك الرئيسية"</string>
     <string name="setup_flow_welcome_body">"بضع خطوات سريعة تجعل زر Home يفتح Nuvio وتعرض إشعارات تلفزيونك."</string>
-    <string name="setup_compile_title">"جارٍ تجهيز كل شيء لك…"</string>
-    <string name="setup_compile_body">"لن يستغرق هذا سوى دقيقة."</string>
     <string name="preflight_item_dev">"خيارات المطوّرين"</string>
     <string name="preflight_place_fire">"الإعدادات ← My Fire TV"</string>
     <string name="preflight_place_google">"الإعدادات ← النظام"</string>
@@ -167,18 +166,6 @@
     <string name="setup_step_done">"اكتملت هذه الخطوة بالفعل."</string>
     <string name="setup_computer_title">"الإعداد من كمبيوتر"</string>
     <string name="setup_computer_intro">"على كمبيوتر متصل بشبكة Wi-Fi نفسها ومثبّت عليه ADB، اتصل بهذا التلفزيون ثم نفّذ الأمر أدناه."</string>
-    <string name="setup_finish_title">"جارٍ تجهيز كل شيء"</string>
-    <string name="setup_finish_body">يمكن لـ Nuvio تحسين نفسه لهذا التلفزيون ليعمل بسلاسة من البداية.</string>
-    <string name="setup_finish_optimize">"التحسين الآن"</string>
-<string name="setup_finish_optimize_note">يستغرق نحو دقيقة.</string>
-    <string name="setup_finish_skip_hint">يحدث تلقائيًا في وضع الاستعداد.</string>
-    <string name="setup_finish_working">"جارٍ التحسين… يستغرق نحو دقيقة"</string>
-    <string name="setup_suggest_title">"إعدادات مقترحة لهذا التلفزيون"</string>
-    <string name="setup_suggest_body">"فحص Nuvio ما يستطيع هذا التلفزيون تشغيله. من المفترض أن تجعل هذه التغييرات التشغيل أكثر سلاسة."</string>
-    <string name="setup_suggest_apply">"تطبيق الاقتراحات"</string>
-<string name="setup_suggest_apply_note">يمكنك التراجع عنها في الإعدادات ← التشغيل.</string>
-    <string name="setup_suggest_keep">"الاحتفاظ بإعداداتي"</string>
-<string name="setup_suggest_keep_note">يبقى التشغيل كما هو الآن.</string>
     <string name="launcher_tool_check_home">"فحص زر Home"</string>
     <string name="launcher_tool_check_home_desc">"يعرض اللانشر الذي يُفتح عند الضغط على Home."</string>
     <string name="launcher_tool_restore">"العودة إلى لانشر التلفزيون الأصلي"</string>
@@ -414,8 +401,6 @@
         <item quantity="many">"%1$d ساعة"</item>
         <item quantity="other">"%1$d ساعة"</item>
     </plurals>
-    <string name="setup_compile_why">لماذا أرى هذا؟</string>
-    <string name="setup_compile_why_body">بعد تثبيت جديد أو تحديث، تحتاج التطبيقات غير المثبتة من Google Play Store إلى خطوة «تحسين». يؤجلها Nuvio Launcher حتى أول مرة تضع فيها جهازك في وضع الاستعداد، لتبدأ مباشرة بعد التثبيت.\n\nيجعل التحسين التطبيق أكثر كفاءة وسلاسة وموثوقية. يحدث هذا مرة واحدة بعد كل تحديث.</string>
     <string name="preflight_checking">جارٍ التحقق من %1$s…</string>
     <string name="preflight_is_on">%1$s مفعّل</string>
     <string name="preflight_is_off">%1$s غير مفعّل بعد</string>
@@ -444,6 +429,7 @@
     <string name="layout_hero_landing_centred_row_sub">"يضع الصف الأول في وسط الشاشة أثناء ظهور العرض الدوّار، فقط عندما يتسع الصف كله: الصف الذي فيه بطاقات أكثر مما تتسع له الشاشة يبقى في مكانه. ويعود إلى البداية عندما تنزل إليه."</string>
     <string name="performance_mode">وضع الأداء</string>
     <string name="performance_mode_desc">يجعل Nuvio أخف على الأجهزة الأبطأ: دون تمويه أو ملصقات متوسعة أو إعلانات تشويقية في الرئيسية أو صور متحركة، وخلفيات أصغر، وتنتظر التحديثات أثناء تصفحك. تعود إعداداتك عند إيقافه.</string>
+    <string name="layout_turned_off_by_performance_mode">أوقفه وضع الأداء. شغّله هنا لاستخدامه رغم ذلك.</string>
     <string name="performance_mode_automatic">تلقائي</string>
     <string name="performance_mode_automatic_desc">يعمل على الأجهزة ذات ذاكرة 2 جيجابايت أو أقل، أو عند تقطّع الرئيسية باستمرار.</string>
     <string name="performance_mode_automatic_on">تلقائي (مفعّل)</string>

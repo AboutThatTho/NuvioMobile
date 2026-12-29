@@ -56,11 +56,11 @@ class SetupVaultServerTest {
     private var asked = 0
     private var downloads = 0
     private fun device(
-        name: String, person: String?, storage: Context = Storage("$name $person"), app: String = "test-app", nuvio: AccountKey = Accounts(works = false)
+        name: String, person: String?, storage: Context = Storage("$name $person"), app: String = "test-app", nuvio: AccountKey = Accounts(works = false), testBuild: Boolean = false
     ): SetupVault {
         val login = MutableStateFlow(if (person == null) AuthState.SignedOut else AuthState.FullAccount(person, "$person@mail.test"))
         val http = OkHttpClient.Builder().addInterceptor { asked++; if (it.request().run { method == "GET" && url.encodedPath.endsWith("/shared") }) downloads++; it.proceed(it.request()) }.build()
-        return SetupVault(storage, address!!.toHttpUrl(), http, login, { person?.let { URL("$address/login/$it").readText() } }, Plain, nuvio, app, pollMs = 50)
+        return SetupVault(storage, address!!.toHttpUrl(), http, login, { person?.let { URL("$address/login/$it").readText() } }, Plain, nuvio, app, pollMs = 50, testBuild = testBuild)
     }
 
     private fun until(what: String, check: () -> Boolean) = runBlocking {
@@ -211,6 +211,77 @@ class SetupVaultServerTest {
         assertEquals("years of work", quiet.value())
         val stored = URL("$address/stored").readText()
         assertFalse("our server never gets the key", stored.contains(nuvio.keys.getValue(ann).key.url64()))
+    }
+
+    @Test fun `looking for a saved setup tells one that can't open from none`() {
+        val ann = person()
+        val nuvio = Accounts()
+        fun look(vault: SetupVault) = runBlocking { vault.findSaved() }
+        assertEquals(SetupVault.Found.NOTHING, look(device("tv", ann, nuvio = nuvio)))
+        val tv = device("tv", ann, nuvio = nuvio).on()
+        tv.save(null, "on the TV")
+        tv.value() // Leaves the key
+        val key = nuvio.keys.getValue(ann)
+        val phone = device("phone", ann, nuvio = nuvio)
+        nuvio.keys[ann] = SetupKey(SetupLock.random(32), 1)
+        assertEquals("another setup's key", SetupVault.Found.CANT_OPEN, look(phone))
+        assertTrue(runBlocking { phone.waits.first() })
+        nuvio.keys.clear()
+        assertEquals("no key", SetupVault.Found.CANT_OPEN, look(phone))
+        nuvio.keys[ann] = key
+        assertEquals(SetupVault.Found.IN, look(phone))
+        assertEquals("on the TV", phone.value())
+    }
+
+    @Test fun `setting up again and again still finds the saved setup`() {
+        val ann = person()
+        val tv = device("tv", ann, nuvio = Accounts()).on()
+        tv.save(null, "on the TV")
+        repeat(5) { assertEquals(SetupVault.Found.CANT_OPEN, runBlocking { device("phone $it", ann, nuvio = Accounts()).findSaved() }) }
+        val last = device("last", ann, nuvio = Accounts()).also { it.beginSignIn() }
+        until("waiting, without an error") { last.join.value != null }
+        assertNull(last.state.value.message)
+        last.cancelSignIn()
+    }
+
+    @Test fun `the key beta 3 left is used, also when it isn't the first one tried`() {
+        val ann = person()
+        val nuvio = Accounts()
+        device("tv", ann, nuvio = nuvio).on().apply { save(null, "on the TV") }.value()
+        val left = nuvio.keys.getValue(ann)
+        val both = object : AccountKey {
+            override suspend fun read(owner: String) = SetupKey(SetupLock.random(32), 1)
+            override suspend fun older(owner: String) = left
+            override suspend fun write(owner: String, key: SetupKey?) = Unit
+        }
+        assertEquals("on the TV", device("phone", ann, nuvio = both).also { assertTrue(runBlocking { it.joinByLogin() }) }.value())
+    }
+
+    @Test fun `a test build from before it shared the released app's setups joins them by itself`() {
+        val ann = person()
+        val nuvio = Accounts()
+        val storage = Storage("test $ann")
+        val old = person()
+        device("test", ann, storage, nuvio = Accounts()).on().save(null, "on another server")
+        val prefs = storage.getSharedPreferences("setup_sync_vault", Context.MODE_PRIVATE)
+        val seat = JSONObject(Plain.unlock(prefs.getString("seat", null)!!))
+        // As if that place was on another server: named, or not noted yet, as test builds did.
+        for (server in listOf("other.test", null)) {
+            val who = person()
+            prefs.edit().clear().putString("seat", Plain.lock(JSONObject(seat.toString()).put("owner", who).put("server", server).toString())).commit()
+            device("tv", who, nuvio = nuvio).on().apply { save(null, "the real one") }.value()
+            val updated = device("test", who, storage, nuvio = nuvio, testBuild = true)
+            assertNull(updated.account.value)
+            assertTrue(runBlocking { updated.waits.first() && updated.joinIfWaiting() })
+            assertEquals("the real one", updated.value())
+            assertEquals("the real one", device("test", who, storage, nuvio = nuvio, testBuild = true).value())
+        }
+        // Nothing saved on this server: nothing to wait for.
+        prefs.edit().clear().putString("seat", Plain.lock(JSONObject(seat.toString()).put("owner", old).put("server", "other.test").toString())).commit()
+        nuvio.keys[old] = SetupKey(SetupLock.random(32), 1) // What that test build left
+        val alone = device("test", old, storage, nuvio = nuvio, testBuild = true)
+        assertFalse(runBlocking { alone.joinIfWaiting() })
+        assertFalse(runBlocking { alone.waits.first() })
     }
 
     @Test fun `a device that waits gets in once one that syncs is updated`() {

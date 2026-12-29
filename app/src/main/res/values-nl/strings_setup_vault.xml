@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Bewaart instellingen, favorieten, afspeellijsten en logins.</string>
     <string name="setup_vault_needs_nuvio">Log eerst in bij Nuvio. Zo worden je opgeslagen instellingen gevonden.</string>
     <string name="setup_vault_join_title">Dit apparaat goedkeuren</string>
-    <string name="setup_vault_join_body">Open de nieuwste versie van de app op een apparaat dat al synchroniseert, dan komt dit er vanzelf bij.</string>
-    <string name="setup_vault_wait_title">Wachten op je andere apparaat</string>
+    <string name="setup_vault_join_body">Open de nieuwste Nuvio Launcher op het apparaat dat je als eerste hebt ingesteld, dan komen je instellingen vanzelf hierheen.</string>
+    <string name="setup_vault_wait_title">Je opgeslagen instellingen gaan nog niet open</string>
     <string name="setup_vault_use_drive">Google Drive-back-up gebruiken</string>
-    <string name="setup_vault_use_drive_note">Vult dit apparaat nu. Zodra je opgeslagen instellingen opengaan, kies je wat je houdt.</string>
+    <string name="setup_vault_use_drive_note">Kun je niet bij dat apparaat? Log in bij Google voor een oudere back-up.</string>
     <string name="setup_vault_drive_none">Er staat geen Nuvio-back-up in deze Google Drive.</string>
     <string name="setup_vault_later_note">Dit apparaat blijft kijken en doet vanzelf mee zodra het kan.</string>
     <string name="setup_vault_compare">Controleer of beide apparaten dit nummer tonen en bevestig op allebei.</string>

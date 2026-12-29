@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Lưu cài đặt, mục yêu thích, danh sách phát và đăng nhập.</string>
     <string name="setup_vault_needs_nuvio">Hãy đăng nhập Nuvio trước. Nhờ đó thiết lập đã lưu của bạn được tìm thấy.</string>
     <string name="setup_vault_join_title">Phê duyệt thiết bị này</string>
-    <string name="setup_vault_join_body">Mở phiên bản mới nhất của ứng dụng trên thiết bị đã đồng bộ, thiết bị này sẽ tự tham gia.</string>
-    <string name="setup_vault_wait_title">Đang chờ thiết bị khác của bạn</string>
+    <string name="setup_vault_join_body">Mở Nuvio Launcher mới nhất trên thiết bị bạn thiết lập đầu tiên, thiết lập đã lưu sẽ tự về đây.</string>
+    <string name="setup_vault_wait_title">Chưa mở được thiết lập đã lưu của bạn</string>
     <string name="setup_vault_use_drive">Dùng bản sao lưu Google Drive</string>
-    <string name="setup_vault_use_drive_note">Đưa thiết lập vào thiết bị này ngay. Khi thiết lập đã lưu mở được, bạn chọn giữ lại gì.</string>
+    <string name="setup_vault_use_drive_note">Không dùng được thiết bị đó? Đăng nhập Google để lấy bản sao lưu cũ hơn.</string>
     <string name="setup_vault_drive_none">Không có bản sao lưu Nuvio trong Google Drive này.</string>
     <string name="setup_vault_later_note">Thiết bị này tiếp tục kiểm tra và tự tham gia ngay khi có thể.</string>
     <string name="setup_vault_compare">Kiểm tra xem cả hai thiết bị có hiện số này không, rồi xác nhận trên cả hai.</string>

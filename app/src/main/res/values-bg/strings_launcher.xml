@@ -111,6 +111,7 @@
     <string name="self_setup_step_checks">"Проверка какво може да пуска този телевизор и колко бърз е интернетът ви…"</string>
     <string name="self_setup_step_signin">"Влезте в Nuvio от телефона си или го пропуснете там."</string>
     <string name="self_setup_step_accounts">"Свържете акаунтите си от телефона или ги пропуснете там."</string>
+    <string name="setup_phone_go_back">"Свързано. Върнете се на страницата за настройка на телефона си."</string>
     <string name="self_setup_needs_code">"Въведете кода за сдвояване на телефона си."</string>
     <string name="self_setup_done">"Готово. Натиснете „Начало“, за да опитате."</string>
     <string name="self_setup_failed">"Настройването не успя: %1$s"</string>
@@ -122,8 +123,6 @@
     <string name="setup_flow_step_of">"Стъпка %1$d от %2$d"</string>
     <string name="setup_flow_title">"Направете Nuvio свой начален екран"</string>
     <string name="setup_flow_welcome_body">"С няколко бързи стъпки бутонът „Начало“ ще отваря Nuvio и ще виждате известията на телевизора."</string>
-    <string name="setup_compile_title">"Подготвяме всичко за вас…"</string>
-    <string name="setup_compile_body">"Това ще отнеме само минута."</string>
     <string name="preflight_item_dev">"Опции за програмисти"</string>
     <string name="preflight_place_fire">"Настройки → Моят Fire TV"</string>
     <string name="preflight_place_google">"Настройки → Система"</string>
@@ -160,18 +159,6 @@
     <string name="setup_step_done">"Тази стъпка вече е изпълнена."</string>
     <string name="setup_computer_title">"Настройване от компютър"</string>
     <string name="setup_computer_intro">"На компютър в същата Wi-Fi мрежа с инсталиран ADB се свържете с този телевизор и изпълнете командата по-долу."</string>
-    <string name="setup_finish_title">"Подготвяме всичко"</string>
-    <string name="setup_finish_body">Nuvio може да се оптимизира за този телевизор и да работи плавно от самото начало.</string>
-    <string name="setup_finish_optimize">"Оптимизиране сега"</string>
-<string name="setup_finish_optimize_note">Отнема около минута.</string>
-    <string name="setup_finish_skip_hint">Става само, докато телевизорът е в режим на готовност.</string>
-    <string name="setup_finish_working">"Оптимизиране… отнема около минута"</string>
-    <string name="setup_suggest_title">"Предложени настройки за този телевизор"</string>
-    <string name="setup_suggest_body">"Nuvio провери какво може да пуска този телевизор. Промените би трябвало да направят възпроизвеждането по-плавно."</string>
-    <string name="setup_suggest_apply">"Прилагане на предложенията"</string>
-<string name="setup_suggest_apply_note">Можете да ги отмените от Настройки → Възпроизвеждане.</string>
-    <string name="setup_suggest_keep">"Запазване на моите настройки"</string>
-<string name="setup_suggest_keep_note">Възпроизвеждането остава, както е сега.</string>
     <string name="launcher_tool_check_home">"Проверка на бутона „Начало“"</string>
     <string name="launcher_tool_check_home_desc">"Показва кой стартер се отваря, когато натиснете „Начало“."</string>
     <string name="launcher_tool_restore">"Връщане към стартера на телевизора"</string>
@@ -402,8 +389,6 @@
         <item quantity="other">"%1$d часа"</item>
     </plurals>
     <string name="button_mapper_previous">"Предишен"</string>
-    <string name="setup_compile_why">Защо виждам това?</string>
-    <string name="setup_compile_why_body">След ново инсталиране или актуализация приложенията извън Google Play Store се нуждаят от стъпка „оптимизация“. Nuvio Launcher я отлага до първото приспиване на устройството, за да започнете веднага след инсталирането.\n\nОптимизацията прави приложението по-бързо, плавно и надеждно. Това става само веднъж след всяка актуализация.</string>
     <string name="preflight_checking">Проверка на %1$s…</string>
     <string name="preflight_is_on">%1$s е включено</string>
     <string name="preflight_is_off">%1$s още не е включено</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Поставя първия ред в средата на екрана, докато се вижда въртележката, само когато се побира целият: ред с повече карти, отколкото се побират, остава вляво. Връща се вляво, когато слезете до него."</string>
     <string name="performance_mode">Режим на производителност</string>
     <string name="performance_mode_desc">Олекотява Nuvio на по-бавни устройства: без замъгляване, разширяващи се плакати, трейлъри на началния екран и движещи се изображения, по-малки фонове, а актуализациите изчакват, докато разглеждате. Настройките ви се връщат при изключване.</string>
+    <string name="layout_turned_off_by_performance_mode">Изключено от „Режим на производителност“. Включете го тук, за да го използвате въпреки това.</string>
     <string name="performance_mode_automatic">Автоматично</string>
     <string name="performance_mode_automatic_desc">Включен на устройства с 2 GB памет или по-малко или когато началният екран постоянно накъсва.</string>
     <string name="performance_mode_automatic_on">Автоматично (вкл.)</string>

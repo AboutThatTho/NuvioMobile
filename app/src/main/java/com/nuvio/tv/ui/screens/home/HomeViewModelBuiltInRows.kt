@@ -44,6 +44,21 @@ internal fun HomeViewModel.observeBuiltInRowChangesPipeline() {
     }
 }
 
+/**
+ * A reload asks for a row further down only when it is an empty place. One that is there already kept its old name, and
+ * its cards their old words, after the app's language changed: those are read again.
+ */
+internal fun HomeViewModel.reloadRenamedRows(lazy: List<Pair<Addon, CatalogDescriptor>>, generation: Long) {
+    lazy.forEach { (addon, catalog) ->
+        val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
+        val shown = readCatalogRow(key) ?: return@forEach
+        if (shown.catalogName == catalog.name || !lazyLoadRequestedKeys.add(key)) return@forEach
+        synchronized(catalogStateLock) { pendingLazyCatalogs.remove(key) }
+        pendingCatalogLoads += 1
+        loadCatalogPipeline(addon, catalog, generation)
+    }
+}
+
 private fun HomeViewModel.enabledHomeCatalogs(addon: Addon): List<CatalogDescriptor> = addon.catalogs.filter { catalog ->
     catalog.shouldShowOnHome() && !isCatalogDisabled(
         addonBaseUrl = addon.baseUrl,

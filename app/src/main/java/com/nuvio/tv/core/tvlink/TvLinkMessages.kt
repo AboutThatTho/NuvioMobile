@@ -24,6 +24,8 @@ import kotlinx.serialization.json.Json
 internal sealed interface PhoneSays {
     /** The first message. [commit]: a hash of the phone's secret number, which it shows after the TV's ([TvLinkCode]). */
     @Serializable @SerialName("hello") data class Hello(val name: String, val commit: String) : PhoneSays
+    /** Instead of [Hello]: only asks whether this TV is here and awake ([TvSays.Here]). */
+    @Serializable @SerialName("look") data object Look : PhoneSays
     @Serializable @SerialName("reveal") data class Reveal(val number: String) : PhoneSays
     @Serializable @SerialName("key") data class Key(val key: TvKey, val phase: KeyPhase) : PhoneSays
     @Serializable @SerialName("play") data class Play(val what: PlayOnTvRequest) : PhoneSays
@@ -60,14 +62,15 @@ internal sealed interface PhoneSays {
 internal sealed interface TvSays {
     /** The person at the TV is being asked; both show the same code. */
     @Serializable @SerialName("ask") data class Ask(val number: String) : TvSays
+    @Serializable @SerialName("here") data class Here(val awake: Boolean) : TvSays
     @Serializable @SerialName("welcome") data class Welcome(val name: String) : TvSays
     @Serializable @SerialName("refused") data class Refused(val why: Refusal) : TvSays
     @Serializable @SerialName("state") data class State(val state: TvState) : TvSays
 }
 
-/** [NOT_OPEN]: another app is in front, so nobody could be asked. [BUSY]: another phone is being asked about. */
+/** [DENIED]: the person chose Don't Allow. [NOT_NOW]: they closed the question or didn't answer it. [NOT_OPEN]: another app is in front, so nobody could be asked. [BUSY]: another phone is being asked about. */
 @Serializable
-internal enum class Refusal { DENIED, NOT_OPEN, BUSY }
+internal enum class Refusal { DENIED, NOT_NOW, NOT_OPEN, BUSY }
 
 @Serializable
 internal enum class TvKey { UP, DOWN, LEFT, RIGHT, SELECT, BACK, HOME }
@@ -187,6 +190,8 @@ internal data class TvState(
     val canSkip: Boolean = false,
     /** Nuvio is on the TV's screen; over another app the arrows can't reach it. */
     val inFront: Boolean = true,
+    /** False in standby. */
+    val awake: Boolean = true,
     /** The TV's queue of films and shows, without their pictures. */
     val queue: List<QueuedTitle> = emptyList(),
     /** [PhoneSays.Seek] works on it. */

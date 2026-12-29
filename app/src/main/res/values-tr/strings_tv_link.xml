@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Telefonunuzda Nuvio\'yu açın ve tekrar deneyin.</string>
     <string name="tv_link_party_open">Konuklar Şarkı Ekleyebilsin</string>
     <string name="tv_link_party_ask">Önce Şarkıları Onayla</string>
+    <string name="tv_link_switch">TV Değiştir</string>
+    <string name="tv_link_not_listed">TV\'nizi görmüyor musunuz? TV\'de Nuvio Launcher\'ı açın.</string>
+    <string name="tv_link_asleep">%1$s bekleme modunda. Uyandırmak için herhangi bir düğmeye basın.</string>
+    <string name="tv_link_box_start">Diğer Uygulamaları Kontrol Et</string>
+    <string name="tv_link_box_code">TV\'de görünen kodu yazın.</string>
+    <string name="tv_link_box_wrong">TV\'deki kod bu değil. Yeniden deneyin.</string>
+    <string name="tv_link_dont_allow">İzin Verme</string>
+    <string name="tv_link_not_now">%1$s üzerinde kimse yanıt vermedi. Yeniden sormak için seçin.</string>
 </resources>

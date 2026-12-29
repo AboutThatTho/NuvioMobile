@@ -30,8 +30,13 @@ internal fun OnDemandDatabase.fingerprint(it: VodItem): Long {
  * import used to delete and write back the whole catalog (100,000+ titles), even when only a
  * few had changed. The first import of a catalog writes with the search indexes off and builds
  * them once at the end, which is much quicker than keeping them up to date title by title.
+ *
+ * [complete] is asked once [items] has been read: when the provider's list failed or broke off, nothing is
+ * removed, and with no titles at all nothing changes. No [categories] with titles keeps the saved ones.
  */
-fun OnDemandDatabase.replace(playlistId: String, kind: VodKind, categories: List<Pair<String, String>>, items: Sequence<VodItem>): Int {
+fun OnDemandDatabase.replace(
+    playlistId: String, kind: VodKind, categories: List<Pair<String, String>>, items: Sequence<VodItem>, complete: () -> Boolean = { true }
+): Int {
     val db = writableDatabase
     val existing = HashMap<String, ImportedItem>()
     db.rawQuery("SELECT id, h FROM items WHERE pl = ? AND kind = ?", arrayOf(playlistId, kind.key)).use { c ->
@@ -49,13 +54,8 @@ fun OnDemandDatabase.replace(playlistId: String, kind: VodKind, categories: List
             db.execSQL("DROP INDEX IF EXISTS items_tmdb")
             db.execSQL("DROP INDEX IF EXISTS items_added")
         }
-        db.delete("categories", "pl = ? AND kind = ?", arrayOf(playlistId, kind.key))
-        categories.forEachIndexed { i, (id, name) ->
-            db.insertWithOnConflict("categories", null, ContentValues().apply {
-                put("pl", playlistId); put("kind", kind.key); put("id", id); put("name", name); put("position", i)
-            }, SQLiteDatabase.CONFLICT_REPLACE)
-        }
-        val adultCats = categories.filter { (_, name) -> com.nuvio.tv.livetv.parental.ParentalControls.isAdult(name) }.mapTo(HashSet()) { it.first }
+        val named = categories.ifEmpty { categoryNames(playlistId, kind).toList() }
+        val adultCats = named.filter { (_, name) -> com.nuvio.tv.livetv.parental.ParentalControls.isAdult(name) }.mapTo(HashSet()) { it.first }
         val stmt = db.compileStatement(
             "INSERT OR REPLACE INTO items (pl, kind, id, name, norm, icon, cat, ext, tmdb, year, rating, added, genre, h, stalker_ref, stalker_variant, provider_plot, provider_duration, ad) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
         )
@@ -94,8 +94,15 @@ fun OnDemandDatabase.replace(playlistId: String, kind: VodKind, categories: List
             else previous.fingerprint = h // identical duplicates are written once; changed ones keep the last value
             written++
         }
+        val whole = complete()
+        if (whole && (categories.isNotEmpty() || count == 0)) db.delete("categories", "pl = ? AND kind = ?", arrayOf(playlistId, kind.key))
+        if (whole || count > 0) categories.forEachIndexed { i, (id, name) ->
+            db.insertWithOnConflict("categories", null, ContentValues().apply {
+                put("pl", playlistId); put("kind", kind.key); put("id", id); put("name", name); put("position", i)
+            }, SQLiteDatabase.CONFLICT_REPLACE)
+        }
         // Titles the provider no longer lists.
-        if (unseen > 0) {
+        if (whole && unseen > 0) {
             db.compileStatement("DELETE FROM items WHERE pl = ? AND kind = ? AND id = ?").use { del ->
                 existing.forEach { (id, state) ->
                     if (!state.seen) {

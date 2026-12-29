@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.float
+import kotlinx.serialization.json.floatOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -59,10 +60,22 @@ internal object MediaSharing {
     fun preferences(context: Context, owner: String, key: String, profile: Int): SharedPreferences =
         store(context, owner, slot(owner, key, profile, SharingPolicy.current))
 
+    private const val SLOWEST_SENT = 0.5f
+    private fun speed(field: SharingField, value: JsonElement?) =
+        if (field.owner == MUSIC && field.key == "playback_speed") value?.jsonObject?.get("v")?.jsonPrimitive?.floatOrNull else null
+
+    /** [value] as sync sends it: 1.3.0-beta.3 stops syncing altogether when it reads a Music speed under 0.5x. */
+    fun sent(field: SharingField, value: JsonElement?): JsonElement? =
+        if ((speed(field, value) ?: 1f) < SLOWEST_SENT) SharingValue.encode(SLOWEST_SENT) else value
+
+    /** Whether [incoming] is only how [sent] shows this device's slower Music speed, [here]. */
+    fun isOwnSlower(field: SharingField, incoming: JsonElement?, here: JsonElement?): Boolean =
+        speed(field, incoming) == SLOWEST_SENT && (speed(field, here) ?: 1f) < SLOWEST_SENT
+
     fun validate(field: SharingField, value: JsonElement) {
-        if (field.key == "playback_speed") {
+        if (field.key == "playback_speed" || field.key == "last_playback_speed") {
             val speed = value.jsonObject.getValue("v").jsonPrimitive.float
-            require(speed in (if (field.owner == MUSIC) 0.5f..2f else 0.25f..2f)) { "Invalid playback speed" }
+            require(speed in 0.25f..2f) { "Invalid playback speed" }
         }
     }
 }

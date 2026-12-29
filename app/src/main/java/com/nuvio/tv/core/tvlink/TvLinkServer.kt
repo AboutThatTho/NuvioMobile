@@ -24,11 +24,13 @@ import kotlinx.coroutines.withTimeoutOrNull
 internal interface TvLinkOwner {
     val name: String
     val state: StateFlow<TvState>
+    /** False in standby. */
+    val awake: Boolean
     fun knows(phone: String): Boolean
-    /** Why nobody can be asked about a new phone now, or null. */
-    suspend fun cannotAsk(): Refusal?
-    /** Asks the person at the TV, and remembers a yes. */
-    suspend fun ask(phone: String, name: String, code: String): Boolean
+    /** Why nobody can be asked about this new phone now, or null. */
+    suspend fun cannotAsk(phone: String): Refusal?
+    /** Asks the person at the TV, and remembers a yes, which is null. */
+    suspend fun ask(phone: String, name: String, code: String): Refusal?
     fun connected(phone: String)
     fun act(phone: String, message: PhoneSays)
     fun left(phone: String)
@@ -70,7 +72,9 @@ internal class TvLinkServer(private val identity: TvLinkIdentity, private val ow
         val key = TvLinkIdentity.peerOf(phone.session)
         val input = DataInputStream(phone.inputStream.buffered())
         val out = DataOutputStream(phone.outputStream.buffered())
-        val hello = TvLinkWire.fromPhone(input) as? PhoneSays.Hello ?: return
+        val first = TvLinkWire.fromPhone(input)
+        if (first == PhoneSays.Look) return TvLinkWire.send(out, TvSays.Here(owner.awake))
+        val hello = first as? PhoneSays.Hello ?: return
         if (!owner.knows(key) && !letIn(key, hello, input, out)) return
         TvLinkWire.send(out, TvSays.Welcome(owner.name))
         owner.connected(key)
@@ -95,15 +99,15 @@ internal class TvLinkServer(private val identity: TvLinkIdentity, private val ow
     }
 
     private suspend fun letIn(key: String, hello: PhoneSays.Hello, input: DataInputStream, out: DataOutputStream): Boolean {
-        owner.cannotAsk()?.let { TvLinkWire.send(out, TvSays.Refused(it)); return false }
+        owner.cannotAsk(key)?.let { TvLinkWire.send(out, TvSays.Refused(it)); return false }
         val number = TvLinkCode.number()
         TvLinkWire.send(out, TvSays.Ask(number))
         val theirs = (runInterruptible { TvLinkWire.fromPhone(input) } as? PhoneSays.Reveal)?.number ?: return false
         if (TvLinkCode.commit(theirs) != hello.commit) return false
         val name = hello.name.filterNot(Char::isISOControl).trim().take(60)
-        val yes = owner.ask(key, name, TvLinkCode.code(key, identity.fingerprint, theirs, number))
-        if (!yes) TvLinkWire.send(out, TvSays.Refused(Refusal.DENIED))
-        return yes
+        val refusal = owner.ask(key, name, TvLinkCode.code(key, identity.fingerprint, theirs, number)) ?: return true
+        TvLinkWire.send(out, TvSays.Refused(refusal))
+        return false
     }
 
     override fun close() {

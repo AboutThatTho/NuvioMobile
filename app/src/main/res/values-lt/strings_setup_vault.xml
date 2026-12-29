@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Išsaugo nustatymus, mėgstamus, grojaraščius ir prisijungimus.</string>
     <string name="setup_vault_needs_nuvio">Pirmiausia prisijunkite prie „Nuvio“. Taip randami jūsų išsaugoti nustatymai.</string>
     <string name="setup_vault_join_title">Patvirtinti šį įrenginį</string>
-    <string name="setup_vault_join_body">Atidarykite naujausią programos versiją įrenginyje, kuris jau sinchronizuojamas, ir šis prisijungs pats.</string>
-    <string name="setup_vault_wait_title">Laukiama kito jūsų įrenginio</string>
+    <string name="setup_vault_join_body">Atidarykite naujausią „Nuvio Launcher“ įrenginyje, kurį nustatėte pirmą, ir išsaugoti nustatymai čia atkeliaus patys.</string>
+    <string name="setup_vault_wait_title">Išsaugoti nustatymai dar neatsidaro</string>
     <string name="setup_vault_use_drive">Naudoti „Google Drive“ kopiją</string>
-    <string name="setup_vault_use_drive_note">Dabar užpildo šį įrenginį. Kai atsidarys išsaugoti nustatymai, pasirinksite, ką palikti.</string>
+    <string name="setup_vault_use_drive_note">Neturite to įrenginio? Prisijunkite prie „Google“ ir naudokite senesnę kopiją.</string>
     <string name="setup_vault_drive_none">Šiame „Google Drive“ nėra „Nuvio“ kopijos.</string>
     <string name="setup_vault_later_note">Šis įrenginys tikrina toliau ir prisijungs pats, kai tik galės.</string>
     <string name="setup_vault_compare">Patikrinkite, ar abu įrenginiai rodo šį skaičių, ir patvirtinkite abiejuose.</string>

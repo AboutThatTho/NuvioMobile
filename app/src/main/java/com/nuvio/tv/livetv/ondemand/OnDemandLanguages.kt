@@ -2,6 +2,8 @@ package com.nuvio.tv.livetv.ondemand
 
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.runtime.BackgroundJobs
+import com.nuvio.tv.core.runtime.JobNeed
 import com.nuvio.tv.data.remote.api.TmdbApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -10,6 +12,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -36,6 +39,7 @@ class OnDemandLanguages @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val gate = Semaphore(AT_ONCE)
+    private val sweepGate = Semaphore(SWEEP_AT_ONCE)
     @Volatile private var sweepJob: Job? = null
 
     private fun retryBefore() = System.currentTimeMillis() - RETRY_MS
@@ -63,7 +67,9 @@ class OnDemandLanguages @Inject constructor(
     }
 
     /**
-     * Works through every title not checked yet, a batch at a time, while nothing is playing.
+     * Works through every title not checked yet, [SAVE_EVERY] at a time, each in its turn among the background jobs and
+     * with a rest in between: a big catalog has tens of thousands, and asking for them flat out kept a box busy for
+     * the better part of an hour. Titles on screen don't wait for this ([check]).
      * [onMarked] is called once at the end when any title was set aside, so lists can reload.
      */
     fun startSweep(enabled: () -> Boolean, onMarked: () -> Unit) {
@@ -78,17 +84,21 @@ class OnDemandLanguages @Inject constructor(
                     if (batch.isEmpty()) break
                     for (part in batch.chunked(SAVE_EVERY)) {
                         if (!enabled()) break
-                        com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                        val found = coroutineScope {
-                            part.map { item -> async { lookup(item)?.let { OnDemandDatabase.languageKey(item) to it } } }.awaitAll()
-                        }.filterNotNull().toMap()
+                        val found = BackgroundJobs.run("On Demand languages", JobNeed.LATER) {
+                            coroutineScope {
+                                part.map { item ->
+                                    async { sweepGate.withPermit { lookup(item) }?.let { OnDemandDatabase.languageKey(item) to it } }
+                                }.awaitAll()
+                            }.filterNotNull().toMap()
+                        }
                         // Titles TMDB couldn't answer for at all (no connection) are left for next time;
                         // a title it doesn't know is saved as "" and asked again in a month.
                         if (found.isEmpty()) return@launch
                         marked += runCatching { db.saveLanguages(found) }.getOrDefault(0)
+                        delay(REST_MS)
                     }
                     // The first batch holds the titles set aside on a guess: lists reload right
-                    // away, so an English one among them is back in about a minute.
+                    // away, so an English one among them is back in a few minutes.
                     if (firstBatch && marked > 0) { onMarked(); marked = 0 }
                     firstBatch = false
                 }
@@ -237,6 +247,9 @@ class OnDemandLanguages @Inject constructor(
         private const val TAG = "OnDemandLang"
         private val KEY = BuildConfig.TMDB_API_KEY
         private const val AT_ONCE = 6
+        /** The background check asks for fewer, so it never fills the line to TMDB. */
+        internal const val SWEEP_AT_ONCE = 2
+        private const val REST_MS = 3_000L
         /** How long a stream list waits for a title's other names. */
         private const val NAMES_WAIT_MS = 5_000L
         private const val BATCH = 600

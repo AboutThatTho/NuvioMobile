@@ -114,6 +114,7 @@
     <string name="self_setup_step_checks">"Kontrola toho, co tato TV přehraje, a rychlosti internetu…"</string>
     <string name="self_setup_step_signin">"Přihlaste se k Nuvio v telefonu, nebo to tam přeskočte."</string>
     <string name="self_setup_step_accounts">"Připojte své účty v telefonu, nebo je tam přeskočte."</string>
+    <string name="setup_phone_go_back">"Připojeno. Vraťte se na stránku nastavení v telefonu."</string>
     <string name="self_setup_needs_code">"Zadejte párovací kód v telefonu."</string>
     <string name="self_setup_done">"Hotovo. Vyzkoušejte tlačítko Domů."</string>
     <string name="self_setup_failed">"Nastavení selhalo: %1$s"</string>
@@ -125,8 +126,6 @@
     <string name="setup_flow_step_of">"Krok %1$d z %2$d"</string>
     <string name="setup_flow_title">"Nastavte Nuvio jako domovskou obrazovku"</string>
     <string name="setup_flow_welcome_body">"Po pár rychlých krocích bude tlačítko Domů otevírat Nuvio a ukážou se oznámení vaší TV."</string>
-    <string name="setup_compile_title">"Vše se pro vás připravuje…"</string>
-    <string name="setup_compile_body">"Mělo by to trvat jen minutu."</string>
     <string name="preflight_item_dev">"Možnosti pro vývojáře"</string>
     <string name="preflight_place_fire">"Nastavení → Můj Fire TV"</string>
     <string name="preflight_place_google">"Nastavení → Systém"</string>
@@ -163,18 +162,6 @@
     <string name="setup_step_done">"Tento krok už je hotový."</string>
     <string name="setup_computer_title">"Nastavit z počítače"</string>
     <string name="setup_computer_intro">"Na počítači na stejné Wi-Fi s nainstalovaným ADB se připojte k této TV a spusťte příkaz níže."</string>
-    <string name="setup_finish_title">"Vše se připravuje"</string>
-    <string name="setup_finish_body">Nuvio se může pro tuto TV optimalizovat, aby běželo plynule hned od začátku.</string>
-    <string name="setup_finish_optimize">"Optimalizovat teď"</string>
-<string name="setup_finish_optimize_note">Trvá asi minutu.</string>
-    <string name="setup_finish_skip_hint">Proběhne samo v pohotovostním režimu.</string>
-    <string name="setup_finish_working">"Optimalizace… trvá asi minutu"</string>
-    <string name="setup_suggest_title">"Doporučená nastavení pro tuto TV"</string>
-    <string name="setup_suggest_body">"Nuvio zkontrolovalo, co tato TV přehraje. Tyto změny by měly přehrávání zplynulit."</string>
-    <string name="setup_suggest_apply">"Použít doporučení"</string>
-<string name="setup_suggest_apply_note">Vrátit je můžete v Nastavení → Přehrávání.</string>
-    <string name="setup_suggest_keep">"Nechat moje nastavení"</string>
-<string name="setup_suggest_keep_note">Přehrávání zůstane, jak je teď.</string>
     <string name="launcher_tool_check_home">"Zkontrolovat tlačítko Domů"</string>
     <string name="launcher_tool_check_home_desc">"Ukáže, který launcher se otevře po stisku Domů."</string>
     <string name="launcher_tool_restore">"Vrátit se k vlastnímu launcheru TV"</string>
@@ -408,8 +395,6 @@
         <item quantity="other">"%1$d hodin"</item>
     </plurals>
     <string name="button_mapper_previous">"Předchozí"</string>
-    <string name="setup_compile_why">Proč to vidím?</string>
-    <string name="setup_compile_why_body">Po nové instalaci nebo aktualizaci potřebují aplikace mimo Google Play krok „optimalizace“. Nuvio Launcher ho odkládá až do prvního uspání zařízení, abyste mohli začít hned po instalaci.\n\nOptimalizace zajistí efektivnější, plynulejší a spolehlivější chod. Proběhne jen jednou po každé aktualizaci.</string>
     <string name="preflight_checking">Kontrola: %1$s…</string>
     <string name="preflight_is_on">%1$s je zapnuto</string>
     <string name="preflight_is_off">%1$s ještě není zapnuto</string>
@@ -438,6 +423,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Umístí první řádek doprostřed obrazovky, když je zobrazen karusel, jen když se vejde celý: řádek s více kartami, než se vejde, zůstane vlevo. Když na něj sjedete, vrátí se doleva."</string>
     <string name="performance_mode">Režim výkonu</string>
     <string name="performance_mode_desc">Odlehčí Nuvio na pomalejších zařízeních: bez rozostření, rozšiřujících se plakátů, trailerů na domovské obrazovce a pohyblivé grafiky, menší pozadí a aktualizace počkají, než přestanete procházet. Po vypnutí se vrátí vaše nastavení.</string>
+    <string name="layout_turned_off_by_performance_mode">Vypnuto Režimem výkonu. Zapněte to zde, chcete-li to přesto používat.</string>
     <string name="performance_mode_automatic">Automaticky</string>
     <string name="performance_mode_automatic_desc">Zapnuto na zařízeních s 2 GB paměti či méně, nebo když se domovská obrazovka opakovaně seká.</string>
     <string name="performance_mode_automatic_on">Automaticky (zapnuto)</string>

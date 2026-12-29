@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">スマホで Nuvio を開いて、もう一度お試しください。</string>
     <string name="tv_link_party_open">ゲストによる曲の追加を許可</string>
     <string name="tv_link_party_ask">追加前に曲を承認</string>
+    <string name="tv_link_switch">テレビを切り替え</string>
+    <string name="tv_link_not_listed">テレビが見つかりませんか？ そのテレビで Nuvio Launcher を開いてください。</string>
+    <string name="tv_link_asleep">%1$s はスタンバイ中です。いずれかのボタンを押すと起動します。</string>
+    <string name="tv_link_box_start">他のアプリを操作</string>
+    <string name="tv_link_box_code">テレビに表示されているコードを入力してください。</string>
+    <string name="tv_link_box_wrong">テレビのコードと違います。もう一度お試しください。</string>
+    <string name="tv_link_dont_allow">許可しない</string>
+    <string name="tv_link_not_now">%1$s で応答がありませんでした。選ぶともう一度確認します。</string>
 </resources>

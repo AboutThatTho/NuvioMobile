@@ -107,6 +107,7 @@
     <string name="self_setup_step_checks">"Sjekker hva denne TV-en kan spille av, og internetthastigheten din…"</string>
     <string name="self_setup_step_signin">"Logg på Nuvio på telefonen, eller hopp over det der."</string>
     <string name="self_setup_step_accounts">"Koble til kontoene dine på telefonen, eller hopp over det der."</string>
+    <string name="setup_phone_go_back">"Tilkoblet. Gå tilbake til oppsettsiden på telefonen."</string>
     <string name="self_setup_needs_code">"Skriv inn sammenkoblingskoden på telefonen."</string>
     <string name="self_setup_done">"Ferdig. Trykk Hjem for å prøve."</string>
     <string name="self_setup_failed">"Oppsettet mislyktes: %1$s"</string>
@@ -118,8 +119,6 @@
     <string name="setup_flow_step_of">"Trinn %1$d av %2$d"</string>
     <string name="setup_flow_title">"Gjør Nuvio til startskjermen din"</string>
     <string name="setup_flow_welcome_body">"Noen raske trinn får Hjem-knappen til å åpne Nuvio og viser TV-ens varsler."</string>
-    <string name="setup_compile_title">"Gjør alt klart for deg…"</string>
-    <string name="setup_compile_body">"Dette skal bare ta et minutt."</string>
     <string name="preflight_item_dev">"Utvikleralternativer"</string>
     <string name="preflight_place_fire">"Innstillinger → Min Fire TV"</string>
     <string name="preflight_place_google">"Innstillinger → System"</string>
@@ -156,18 +155,6 @@
     <string name="setup_step_done">"Dette trinnet er allerede gjort."</string>
     <string name="setup_computer_title">"Sett opp fra en datamaskin"</string>
     <string name="setup_computer_intro">"Koble til denne TV-en fra en datamaskin på samme Wi-Fi med ADB installert, og kjør kommandoen nedenfor."</string>
-    <string name="setup_finish_title">"Gjør alt klart"</string>
-    <string name="setup_finish_body">Nuvio kan optimalisere seg for denne TV-en, så alt går jevnt fra starten.</string>
-    <string name="setup_finish_optimize">"Optimaliser nå"</string>
-<string name="setup_finish_optimize_note">Tar omtrent ett minutt.</string>
-    <string name="setup_finish_skip_hint">Det skjer av seg selv i hvilemodus.</string>
-    <string name="setup_finish_working">"Optimaliserer… Dette tar omtrent et minutt"</string>
-    <string name="setup_suggest_title">"Foreslåtte innstillinger for denne TV-en"</string>
-    <string name="setup_suggest_body">"Nuvio sjekket hva denne TV-en kan spille av. Disse endringene bør gjøre avspillingen jevnere."</string>
-    <string name="setup_suggest_apply">"Bruk forslagene"</string>
-<string name="setup_suggest_apply_note">Du kan angre dem i Innstillinger → Avspilling.</string>
-    <string name="setup_suggest_keep">"Behold innstillingene mine"</string>
-<string name="setup_suggest_keep_note">Avspillingen blir som den er nå.</string>
     <string name="launcher_tool_check_home">"Sjekk Hjem-knappen"</string>
     <string name="launcher_tool_check_home_desc">"Viser hvilken launcher som åpnes når du trykker Hjem."</string>
     <string name="launcher_tool_restore">"Gå tilbake til TV-ens egen launcher"</string>
@@ -402,8 +389,6 @@
     <string name="button_mapper_restore_default">"Gjenopprett standard"</string>
     <string name="button_mapper_previous">"Forrige"</string>
     <string name="button_mapper_global_status_active_value">"Aktiv"</string>
-    <string name="setup_compile_why">Hvorfor ser jeg dette?</string>
-    <string name="setup_compile_why_body">Etter en ny installasjon eller oppdatering trenger apper som ikke er installert fra Google Play, et «optimaliseringstrinn». Nuvio Launcher utsetter det til første gang du setter enheten i hvilemodus, slik at du kan komme i gang rett etter installasjonen.\n\nOptimaliseringen gjør at appen kjører mer effektivt, jevnere og mer stabilt. Det skjer bare én gang etter hver oppdatering.</string>
     <string name="preflight_checking">Sjekker %1$s…</string>
     <string name="preflight_is_on">%1$s er på</string>
     <string name="preflight_is_off">%1$s er ikke på ennå</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Plasserer første rad midt på skjermen mens karusellen vises, bare når hele raden får plass: En rad med flere kort enn det er plass til, blir stående til venstre. Den glir tilbake til venstre når du går ned til den."</string>
     <string name="performance_mode">Ytelsesmodus</string>
     <string name="performance_mode_desc">Gjør Nuvio lettere på tregere bokser: ingen uskarphet, utvidende plakater, trailere på startskjermen eller bevegelige bilder, mindre bakgrunner, og oppdateringer venter mens du blar. Dine egne innstillinger kommer tilbake når den er av.</string>
+    <string name="layout_turned_off_by_performance_mode">Slått av av Ytelsesmodus. Slå det på her for å bruke det likevel.</string>
     <string name="performance_mode_automatic">Automatisk</string>
     <string name="performance_mode_automatic_desc">På for bokser med 2 GB minne eller mindre, eller når startskjermen stadig hakker.</string>
     <string name="performance_mode_automatic_on">Automatisk (på)</string>

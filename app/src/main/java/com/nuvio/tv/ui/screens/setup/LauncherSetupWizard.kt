@@ -33,6 +33,10 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.nuvio.tv.core.launcher.LauncherIdleCompile
+import com.nuvio.tv.livetv.sync.SavedSetup
+import com.nuvio.tv.ui.screens.settings.TvSetupViewModel
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.DeviceCommands
 import com.nuvio.tv.core.launcher.HomeKeeper
@@ -82,11 +86,11 @@ object LauncherSetupWizardPrefs {
 
     private const val KEY_SUGGESTIONS = "suggestions_offered"
 
-    /** The end-of-setup playback suggestions were shown once (they stay in Settings → Playback after that). */
-    fun suggestionsOffered(context: Context): Boolean =
+    /** The playback settings that fit this TV were set once, or shown by an earlier version (Settings → Playback has them, with Undo). */
+    fun suggestionsApplied(context: Context): Boolean =
         runCatching { context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY_SUGGESTIONS, false) }.getOrDefault(false)
 
-    fun markSuggestionsOffered(context: Context) {
+    fun markSuggestionsApplied(context: Context) {
         runCatching { context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_SUGGESTIONS, true).apply() }
     }
 
@@ -118,8 +122,8 @@ object LauncherSetupWizardPrefs {
 
 private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 
-/** Where first run is: the first screen, Nuvio sign-in (TV route), Setup Sync, the TV's steps, then the playback suggestions. */
-private enum class Stage { WELCOME, SIGN_IN, SYNC, STEPS, SUGGESTIONS, FINISH }
+/** Where first run is: the first screen, Nuvio sign-in (TV route), Setup Sync, then the TV's steps. */
+private enum class Stage { WELCOME, SIGN_IN, SYNC, STEPS }
 
 /**
  * First run: makes this app the TV's Home screen. Nuvio sign-in comes first ([needsSignIn]; [onSignInFinished] starts
@@ -143,8 +147,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
             )
         mutableStateOf(if (underWay) Stage.STEPS else Stage.WELCOME)
     }
-    // Back from the suggestions (or the finish screen) goes to the screen before them (the phone's QR code, or the TV's steps).
-    var beforeSuggestions by remember { mutableStateOf(Stage.STEPS) }
+    val tvSetup: TvSetupViewModel = hiltViewModel()
     // Setup Sync starts with the setup, not with Home after it: signing in here brings the saved setup over right away.
     val sync = rememberCloudSync()
     LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
@@ -153,9 +156,9 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     // Whether to sync, once that is known: answered, or on by itself because this account already had a saved setup.
     var syncAnswer by remember { mutableStateOf<Boolean?>(null) }
     // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).
-    fun phoneAccounts() = if (fromSettings) emptyList() else PhoneAccount.entries.filter {
-        it != PhoneAccount.SYNC || (isSignedIn() && sync?.needsAsking() == true)
-    }
+    fun phoneAccounts() = if (fromSettings) emptyList() else listOfNotNull(
+        PhoneAccount.SYNC.takeIf { isSignedIn() && sync?.needsAsking() == true }, PhoneAccount.YOUTUBE
+    )
     /** Setup Sync still needs the person: to say whether they want it, or because a yes got stuck (a question, being let in, no connection). */
     fun syncNeedsPage(sync: LiveTvCloudSync): Boolean {
         val state = sync.state.value
@@ -180,13 +183,14 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
         LauncherSetupWizardPrefs.markStarted(context)
         stage = if (needsSignIn) Stage.SIGN_IN else Stage.STEPS
     }
-    // The last screen offers to optimize the app, where the setup gave the access it needs.
-    fun goToFinish() {
-        if (canOptimizeNow(context)) stage = Stage.FINISH else onFinished()
-    }
+    /** The rest needs nobody: settings that fit this TV, once, and the speed-up compile at the next standby. */
     fun finishSteps() {
-        beforeSuggestions = if (stage == Stage.SYNC) beforeSync else stage
-        if (LauncherSetupWizardPrefs.suggestionsOffered(context)) goToFinish() else stage = Stage.SUGGESTIONS
+        // A saved setup already has what the person chose, and a change here would go to their other devices.
+        val restored = sync != null && (sync.saved.value == SavedSetup.FOUND || sync.saved.value == SavedSetup.CANT_OPEN || sync.connection.value.connected && sync.saved.value != SavedSetup.NONE)
+        if (!restored && !LauncherSetupWizardPrefs.suggestionsApplied(context)) tvSetup.applyInSetup()
+        LauncherSetupWizardPrefs.markSuggestionsApplied(context)
+        if (AccessibilityWatchdog.canWriteSecureSettings(context)) LauncherIdleCompile.request(context)
+        onFinished()
     }
     BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
     val logoPlace = remember { SetupLogoPlace() }
@@ -227,14 +231,6 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
                 )
                 Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { on -> syncAnswer = on; afterSync() }) }
                 Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
-                Stage.SUGGESTIONS -> SetupSuggestions(
-                    onBack = { stage = beforeSuggestions },
-                    onDone = {
-                        LauncherSetupWizardPrefs.markSuggestionsOffered(context)
-                        goToFinish()
-                    }
-                )
-                Stage.FINISH -> SetupFinish(onBack = { stage = beforeSuggestions }, onDone = onFinished)
             }
         }
     }

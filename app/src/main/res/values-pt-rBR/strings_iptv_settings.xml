@@ -118,7 +118,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Layout da barra de reprodução"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Adicionar um grupo da playlist"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Canais rápidos"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"O que há no app, a ordem no menu lateral e a página em que ele abre. Uma página desativada fica desativada em tudo."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"O que há no app, a ordem no menu lateral e a página em que ele abre."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK ativa ou desativa uma página. As setas movem no menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Desativado: Configurações sai do menu lateral. A engrenagem no topo do Início ainda abre."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"A linha fina entre as páginas do Nuvio e as de TV ao vivo. Desativada: as páginas ficam um pouco mais juntas."</string>
@@ -864,7 +864,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Aparece no menu sozinho quando seus programas (histórico, Biblioteca ou um sino) tiverem episódios a caminho"</string>
     <string name="iptv_settings_always_in_the_menu">"Sempre no menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"O guia, Gravações, a fileira de Live TV na Tela inicial e canais na Busca"</string>
-    <string name="iptv_settings_sports_subtitle">"A página de Esportes, lembretes de jogos e placares na barra de informações"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Desligado: sem página de On Demand, sem On Demand na Busca ou na lista de streams"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Não está no menu. Os filmes e séries do seu provedor continuam aparecendo na Busca e na lista de streams"</string>
     <string name="iptv_settings_on_demand_subtitle">"Os filmes e séries do seu provedor: a página, na Busca e na lista de streams"</string>

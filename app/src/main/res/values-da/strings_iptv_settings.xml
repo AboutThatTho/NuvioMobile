@@ -813,7 +813,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Afspilningslinjens layout"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Tilføj en playlistegruppe"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Hurtigkanaler"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Hvad der er i appen, rækkefølgen i sidemenuen og den side, den åbner på. En side, der er slået fra, er væk overalt."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Hvad der er i appen, rækkefølgen i sidemenuen og den side, den åbner på."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK slår en side til eller fra. Pilene flytter den op eller ned i menuen."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Fra: Indstillinger forsvinder fra sidemenuen. Tandhjulet øverst på Hjem åbner dem stadig."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Den tynde linje mellem Nuvios sider og Live TV-siderne. Fra: siderne sidder lidt tættere."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Vises i menuen af sig selv, når dine programmer (sehistorik, bibliotek eller en klokke) har afsnit på vej"</string>
     <string name="iptv_settings_always_in_the_menu">"Altid i menuen"</string>
     <string name="iptv_settings_live_tv_subtitle">"Guiden, Optagelser, Live TV-rækken på Hjem og kanaler i Søg"</string>
-    <string name="iptv_settings_sports_subtitle">"Sportsiden, kamppåmindelser og resultater på infobjælken"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Fra: ingen On Demand-side, ingen On Demand i Søg eller i streamlisten"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Ikke i menuen. Din udbyders film og serier vises stadig i Søg og i streamlisten"</string>
     <string name="iptv_settings_on_demand_subtitle">"Din udbyders film og serier: siden, i Søg og i streamlisten"</string>

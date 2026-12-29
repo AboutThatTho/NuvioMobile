@@ -116,6 +116,7 @@
     <string name="self_setup_step_checks">"בודקים מה הטלוויזיה יכולה לנגן ומה מהירות האינטרנט…"</string>
     <string name="self_setup_step_signin">"התחברו ל-Nuvio בטלפון, או דלגו על זה שם."</string>
     <string name="self_setup_step_accounts">"חברו את החשבונות שלכם בטלפון, או דלגו עליהם שם."</string>
+    <string name="setup_phone_go_back">"מחובר. חזרו לדף ההגדרה בטלפון."</string>
     <string name="self_setup_needs_code">"הזינו את קוד הצימוד בטלפון."</string>
     <string name="self_setup_done">"סיימנו. לחצו Home כדי לנסות."</string>
     <string name="self_setup_failed">"ההגדרה נכשלה: %1$s"</string>
@@ -127,8 +128,6 @@
     <string name="setup_flow_step_of">"שלב %1$d מתוך %2$d"</string>
     <string name="setup_flow_title">"הפכו את Nuvio למסך הבית"</string>
     <string name="setup_flow_welcome_body">"כמה צעדים מהירים ולחצן Home יפתח את Nuvio ותראו את התראות הטלוויזיה."</string>
-    <string name="setup_compile_title">"מכינים לכם הכול…"</string>
-    <string name="setup_compile_body">"זה אמור לקחת רק דקה."</string>
     <string name="preflight_item_dev">"אפשרויות למפתחים"</string>
     <string name="preflight_place_fire">"הגדרות ← My Fire TV"</string>
     <string name="preflight_place_google">"הגדרות ← מערכת"</string>
@@ -165,18 +164,6 @@
     <string name="setup_step_done">"השלב הזה כבר הושלם."</string>
     <string name="setup_computer_title">"הגדרה ממחשב"</string>
     <string name="setup_computer_intro">"במחשב עם ADB באותה רשת Wi-Fi, התחברו לטלוויזיה הזו והריצו את הפקודה שלמטה."</string>
-    <string name="setup_finish_title">"מכינים הכול"</string>
-    <string name="setup_finish_body">Nuvio יכול למטב את עצמו לטלוויזיה הזו, כדי לפעול חלק מההתחלה.</string>
-    <string name="setup_finish_optimize">"מיטוב עכשיו"</string>
-<string name="setup_finish_optimize_note">לוקח בערך דקה.</string>
-    <string name="setup_finish_skip_hint">זה קורה לבד במצב המתנה.</string>
-    <string name="setup_finish_working">"מבצעים מיטוב… זה לוקח בערך דקה"</string>
-    <string name="setup_suggest_title">"הגדרות מומלצות לטלוויזיה הזו"</string>
-    <string name="setup_suggest_body">"Nuvio בדק מה הטלוויזיה הזו יכולה לנגן. השינויים האלה אמורים להפוך את הניגון לחלק יותר."</string>
-    <string name="setup_suggest_apply">"החלת ההמלצות"</string>
-<string name="setup_suggest_apply_note">אפשר לבטל אותם בהגדרות ← הפעלה.</string>
-    <string name="setup_suggest_keep">"להשאיר את ההגדרות שלי"</string>
-<string name="setup_suggest_keep_note">הניגון נשאר כמו שהוא עכשיו.</string>
     <string name="launcher_tool_check_home">"בדיקת לחצן Home"</string>
     <string name="launcher_tool_check_home_desc">"מראה איזה מסך פתיחה נפתח כשלוחצים Home."</string>
     <string name="launcher_tool_restore">"חזרה למסך הפתיחה של הטלוויזיה"</string>
@@ -408,8 +395,6 @@
         <item quantity="other">"%1$d שעות"</item>
     </plurals>
     <string name="button_mapper_previous">"הקודם"</string>
-    <string name="setup_compile_why">למה אני רואה את זה?</string>
-    <string name="setup_compile_why_body">אחרי התקנה חדשה או עדכון, אפליקציות שלא הותקנו מ-Google Play Store צריכות שלב ״אופטימיזציה״. Nuvio Launcher דוחה אותו עד לפעם הראשונה שבה המכשיר עובר להמתנה, כדי שאפשר יהיה להתחיל מיד אחרי ההתקנה.\n\nהאופטימיזציה גורמת לאפליקציה לפעול ביעילות, בצורה חלקה ואמינה יותר. היא מתבצעת פעם אחת אחרי כל עדכון.</string>
     <string name="preflight_checking">בודק %1$s…</string>
     <string name="preflight_is_on">%1$s פועל</string>
     <string name="preflight_is_off">%1$s עדיין לא פועל</string>
@@ -438,6 +423,7 @@
     <string name="layout_hero_landing_centred_row_sub">"ממקם את השורה הראשונה באמצע המסך בזמן שהקרוסלה מוצגת, רק כשהשורה כולה נכנסת: שורה עם יותר כרטיסים מהמקום במסך נשארת בצד. היא חוזרת לצד כשיורדים אליה."</string>
     <string name="performance_mode">מצב ביצועים</string>
     <string name="performance_mode_desc">מקל על Nuvio במכשירים איטיים: בלי טשטוש, פוסטרים מתרחבים, טריילרים בבית או אמנות נעה, רקעים קטנים יותר, ועדכונים ממתינים בזמן הגלישה. ההגדרות שלכם חוזרות כשמכבים.</string>
+    <string name="layout_turned_off_by_performance_mode">כבוי בגלל מצב ביצועים. הפעילו כאן כדי להשתמש בכל זאת.</string>
     <string name="performance_mode_automatic">אוטומטי</string>
     <string name="performance_mode_automatic_desc">פועל במכשירים עם זיכרון של 2GB ומטה, או כשמסך הבית ממשיך להיתקע.</string>
     <string name="performance_mode_automatic_on">אוטומטי (פועל)</string>

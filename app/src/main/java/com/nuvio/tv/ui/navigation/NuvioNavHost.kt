@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.launcher.openPlayer
 import com.nuvio.tv.ui.theme.SettingsTheme
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.WithPageCards
@@ -78,6 +79,7 @@ import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import androidx.compose.ui.input.key.type
 import com.nuvio.tv.launcher.PipWindowHost
+import com.nuvio.tv.launcher.TvLinkQuestionHost
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -149,6 +151,7 @@ fun NuvioNavHost(
                 DiscoverAskOverlay(navController)
                 NuTubePageCopy() // A phone's page while a video goes to that window
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
+                TvLinkQuestionHost(navController) // A new phone asks to play here, over any video too
             }
         }
     }
@@ -443,7 +446,7 @@ private fun PlaybackNavHost(
                     positionMs = progress.position,
                     durationMs = progress.duration,
                     startFromBeginning = startFromBeginning,
-                    onOpen = { navController.navigate(youtubeStartRoute(videoId, progress.name, progress.poster)) }
+                    onOpen = { navController.openPlayer(youtubeStartRoute(videoId, progress.name, progress.poster)) }
                 )
                 return true
             }
@@ -501,7 +504,7 @@ private fun PlaybackNavHost(
                     )
                 },
                 onPlay = { url, title, type, poster, contentId, contentName, season, episode, episodeName ->
-                    navController.navigate(
+                    navController.openPlayer(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = title,
@@ -541,7 +544,7 @@ private fun PlaybackNavHost(
                         youtubePlayVm.playById(
                             videoId = videoId, title = title, thumbnail = thumbnail,
                             positionMs = 0L, durationMs = 0L, startFromBeginning = false,
-                            onOpen = { navController.navigate(youtubeStartRoute(videoId, title, thumbnail)) }
+                            onOpen = { navController.openPlayer(youtubeStartRoute(videoId, title, thumbnail)) }
                         )
                     },
                     openNuTube = { navController.navigate(Screen.YouTube.route) { launchSingleTop = true } },
@@ -669,7 +672,7 @@ private fun PlaybackNavHost(
             SearchScreen(
                 viewModel = searchViewModel,
                 onAskDiscover = { question -> navController.navigate(Screen.DiscoverAskQuestion.createRoute(question)) },
-                onPlayNuTube = { item -> navController.navigate(youtubeStartRoute(item)) },
+                onPlayNuTube = { item -> navController.openPlayer(youtubeStartRoute(item)) },
                 onOpenNuTube = { item ->
                     com.nuvio.tv.youtube.NuTubeLinks.linkTo(item)?.let {
                         com.nuvio.tv.youtube.NuTubeLinks.pending.value = it
@@ -685,7 +688,7 @@ private fun PlaybackNavHost(
                     )
                 },
                 onPlayOnDemand = { url, title, type, poster, contentId, contentName, season, episode, episodeName ->
-                    navController.navigate(
+                    navController.openPlayer(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = title,
@@ -762,7 +765,7 @@ private fun PlaybackNavHost(
                 },
                 onCloudPlaybackResolved = { info ->
                     val filename = info.filename ?: info.file.name
-                    navController.navigate(
+                    navController.openPlayer(
                         Screen.Player.createRoute(
                             streamUrl = info.url,
                             title = filename,
@@ -925,8 +928,8 @@ private fun PlaybackNavHost(
             // Browse and search, played in Nuvio's own player.
             WithPageCards(Screen.YouTube.route) {
                 com.nuvio.tv.youtube.YouTubeScreen(
-                    onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
-                    onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) },
+                    onPlay = { item -> navController.openPlayer(youtubeStartRoute(item)) },
+                    onPlayId = { id, title, picture -> navController.openPlayer(youtubeStartRoute(id, title, picture)) },
                     onDownloads = { navController.navigate(Screen.PlaylistDownloads.route) }
                 )
             }
@@ -1106,7 +1109,7 @@ private fun PlaybackNavHost(
                     )
                 },
                 onPlay = { url, title, type, poster, contentId, contentName, season, episode, episodeName ->
-                    navController.navigate(
+                    navController.openPlayer(
                         Screen.Player.createRoute(
                             streamUrl = url,
                             title = title,

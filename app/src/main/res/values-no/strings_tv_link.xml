@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Åpne Nuvio på telefonen, og prøv igjen.</string>
     <string name="tv_link_party_open">La gjester legge til sanger</string>
     <string name="tv_link_party_ask">Godkjenn sanger først</string>
+    <string name="tv_link_switch">Bytt TV</string>
+    <string name="tv_link_not_listed">Ser du ikke TV-en din? Åpne Nuvio Launcher på den.</string>
+    <string name="tv_link_asleep">%1$s er i hvilemodus. Trykk på en knapp for å vekke den.</string>
+    <string name="tv_link_box_start">Styr andre apper</string>
+    <string name="tv_link_box_code">Skriv inn koden som vises på TV-en.</string>
+    <string name="tv_link_box_wrong">Det er ikke koden på TV-en. Prøv igjen.</string>
+    <string name="tv_link_dont_allow">Ikke tillat</string>
+    <string name="tv_link_not_now">Ingen svarte på %1$s. Velg den for å spørre igjen.</string>
 </resources>

@@ -77,6 +77,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
 import com.nuvio.tv.livetv.model.PanelRowList
 import com.nuvio.tv.livetv.model.PanelRowLists
+import com.nuvio.tv.ui.screens.player.PLAYBACK_SPEEDS
+import com.nuvio.tv.ui.screens.player.playbackSpeedLabel
 import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -164,6 +166,9 @@ internal fun GearPanel(
     /** A video's picture qualities (label, picked) and picking one; empty: no Quality page. */
     qualityOptions: List<Pair<String, Boolean>> = emptyList(),
     onPickQuality: (Int) -> Unit = {},
+    /** The speed of the catch-up or recording playing; null on a live channel: no Speed page. */
+    speed: Float? = null,
+    onPickSpeed: (Float) -> Unit = {},
 ) {
     val modern = ModernLook.on
     var customizing by remember { mutableStateOf(false) }
@@ -171,7 +176,7 @@ internal fun GearPanel(
     // "audio", "subs", "sleep" or "info" while one of those pages is open.
     // Hide channel asks first in the Modern look (board 57).
     var confirmHide by remember { mutableStateOf(false) }
-    var page by remember { mutableStateOf(startPage.takeIf { it in setOf("audio", "subs", "sleep", "info", "zoom", "quality") } ?: "") }
+    var page by remember { mutableStateOf(startPage.takeIf { it in setOf("audio", "subs", "sleep", "info", "zoom", "quality", "speed") } ?: "") }
     val first = remember { FocusRequester() }
     BackHandler {
         when {
@@ -249,9 +254,11 @@ internal fun GearPanel(
                 val title = if (modern) when (page) {
                     "audio" -> stringResource(R.string.mpb_audio); "subs" -> stringResource(R.string.mpb_subtitles)
                     "sleep" -> stringResource(R.string.mpb_sleep_timer); "record" -> stringResource(R.string.mpb_record)
+                    "speed" -> stringResource(R.string.player_speed_title)
                     "recordTime" -> stringResource(R.string.mpb_record_until); "quality" -> stringResource(R.string.mpb_quality); "zoom" -> stringResource(R.string.iptv_gear_manual_zoom)
                     else -> stringResource(R.string.mpb_stream_info)
                 } else when (page) {
+                    "speed" -> stringResource(R.string.player_speed_title)
                     "audio" -> stringResource(R.string.audio_dialog_title); "subs" -> stringResource(R.string.subtitle_dialog_title); "sleep" -> stringResource(R.string.iptv_gear_sleep_timer)
                     "record" -> stringResource(R.string.iptv_gear_record); "recordTime" -> stringResource(R.string.iptv_gear_record_until); "quality" -> stringResource(R.string.mpb_quality); "zoom" -> stringResource(R.string.iptv_gear_manual_zoom); else -> stringResource(R.string.cd_stream_info)
                 }
@@ -349,6 +356,7 @@ internal fun GearPanel(
                             val at = qualityOptions.indexOfFirst { it.second }.coerceAtLeast(0)
                             qualityOptions.forEachIndexed { i, (label, on) -> choice(label, on, i == at) { onPickQuality(i) } }
                         }
+                        "speed" -> PLAYBACK_SPEEDS.forEach { choice(playbackSpeedLabel(it), it == speed, it == speed) { onPickSpeed(it) } }
                         "sleep" -> {
                             choice(stringResource(R.string.iptv_gx_off), false, true) { onPickSleep(null) }
                             listOf(15, 30, 45, 60, 90, 120).forEach { m ->
@@ -458,6 +466,7 @@ internal fun GearPanel(
                     recording = recording, isFavorite = isFavorite, captionsOn = captionsOn, audioLabel = audioLabel,
                     sizeLabel = sizeLabel, sleepLabel = sleepLabel, timeAction = timeAction, bell = bell, bellOnBar = bellOnBar,
                     hasQuality = qualityOptions.isNotEmpty(),
+                    speedLabel = speed?.let { playbackSpeedLabel(it) },
                     quickSettings = quickSettings, background = background,
                     onRecord = onRecord, onStartRecording = onStartRecording,
                     onPage = { page = it }, onSizing = { sizing = true }, onCustomize = { customizing = true },
@@ -496,6 +505,7 @@ internal fun GearPanel(
                     onMultiview?.let { add(Triple(stringResource(R.string.iptv_gear_add_multiview), null, it)) }
                     add(Triple(stringResource(R.string.iptv_gear_screen_size), sizeLabel, { sizing = true }))
                     onManualZoom?.let { add(Triple(stringResource(R.string.iptv_gear_manual_zoom), null, { page = "zoom" })) }
+                    speed?.let { add(Triple(stringResource(R.string.player_speed_title), playbackSpeedLabel(it), { page = "speed" })) }
                     add(Triple(stringResource(R.string.iptv_gear_sleep_timer), sleepLabel, { page = "sleep" }))
                     add(Triple(stringResource(R.string.iptv_gear_previous_channel), null, onPrevious))
                     add(Triple(stringResource(R.string.iptv_gear_stream_info), null, { page = "info" }))

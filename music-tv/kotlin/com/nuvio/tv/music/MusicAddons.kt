@@ -12,6 +12,7 @@ import android.util.Base64
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.sources.TrackMatcher
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.livetv.ui.PlainErrorKind
 import com.nuvio.tv.livetv.ui.plainErrorKind
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +25,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
@@ -358,7 +358,7 @@ internal class MusicAddonClient(
         private const val MANIFEST_RETRY_MS = 60 * 1000L
         private const val QUALITY_KEY = "quality"
 
-        private val HTTP = OkHttpClient.Builder()
+        private val HTTP = SharedHttp.builder()
             .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .callTimeout(25, TimeUnit.SECONDS)

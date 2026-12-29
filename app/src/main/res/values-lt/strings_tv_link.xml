@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Atidarykite „Nuvio“ telefone ir bandykite dar kartą.</string>
     <string name="tv_link_party_open">Leisti svečiams pridėti dainų</string>
     <string name="tv_link_party_ask">Pirmiausia patvirtinti dainas</string>
+    <string name="tv_link_switch">Keisti televizorių</string>
+    <string name="tv_link_not_listed">Nematote savo televizoriaus? Atidarykite jame „Nuvio Launcher“.</string>
+    <string name="tv_link_asleep">%1$s veikia budėjimo režimu. Paspauskite bet kurį mygtuką, kad pažadintumėte.</string>
+    <string name="tv_link_box_start">Valdyti kitas programas</string>
+    <string name="tv_link_box_code">Įveskite televizoriuje rodomą kodą.</string>
+    <string name="tv_link_box_wrong">Tai ne televizoriuje rodomas kodas. Bandykite dar kartą.</string>
+    <string name="tv_link_dont_allow">Neleisti</string>
+    <string name="tv_link_not_now">Niekas neatsakė įrenginyje %1$s. Pasirinkite jį, kad paklaustumėte dar kartą.</string>
 </resources>

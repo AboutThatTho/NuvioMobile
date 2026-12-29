@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Αποθηκεύει ρυθμίσεις, αγαπημένα, λίστες και συνδέσεις.</string>
     <string name="setup_vault_needs_nuvio">Συνδεθείτε πρώτα στο Nuvio. Έτσι βρίσκεται η αποθηκευμένη ρύθμισή σας.</string>
     <string name="setup_vault_join_title">Έγκριση αυτής της συσκευής</string>
-    <string name="setup_vault_join_body">Ανοίξτε την πιο πρόσφατη έκδοση της εφαρμογής σε συσκευή που ήδη συγχρονίζεται και αυτή θα συνδεθεί μόνη της.</string>
-    <string name="setup_vault_wait_title">Αναμονή για την άλλη συσκευή σας</string>
+    <string name="setup_vault_join_body">Ανοίξτε το πιο πρόσφατο Nuvio Launcher στη συσκευή που ρυθμίσατε πρώτη και η αποθηκευμένη ρύθμιση θα έρθει εδώ μόνη της.</string>
+    <string name="setup_vault_wait_title">Η αποθηκευμένη ρύθμισή σας δεν ανοίγει ακόμα</string>
     <string name="setup_vault_use_drive">Χρήση αντιγράφου του Google Drive</string>
-    <string name="setup_vault_use_drive_note">Γεμίζει αυτή τη συσκευή τώρα. Μόλις ανοίξει η αποθηκευμένη ρύθμισή σας, επιλέγετε τι θα κρατήσετε.</string>
+    <string name="setup_vault_use_drive_note">Δεν έχετε αυτή τη συσκευή; Συνδεθείτε στην Google για ένα παλιότερο αντίγραφο.</string>
     <string name="setup_vault_drive_none">Δεν υπάρχει αντίγραφο του Nuvio σε αυτό το Google Drive.</string>
     <string name="setup_vault_later_note">Αυτή η συσκευή συνεχίζει να ελέγχει και συνδέεται μόνη της μόλις μπορέσει.</string>
     <string name="setup_vault_compare">Ελέγξτε ότι και οι δύο συσκευές δείχνουν αυτόν τον αριθμό και επιβεβαιώστε και στις δύο.</string>

@@ -27,16 +27,17 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class TvLinkTest {
-    private class Tv(private val says: Boolean = true, private val cannot: Refusal? = null) : TvLinkOwner {
+    private class Tv(private val says: Refusal? = null, private val cannot: Refusal? = null) : TvLinkOwner {
         override val name = "Living Room TV"
         override val state = MutableStateFlow(TvState())
+        override var awake = true
         val letIn = CopyOnWriteArrayList<String>()
         val codes = CopyOnWriteArrayList<String>()
         val heard = CopyOnWriteArrayList<PhoneSays>()
         val gone = CopyOnWriteArrayList<String>()
         override fun knows(phone: String) = phone in letIn
-        override suspend fun cannotAsk() = cannot
-        override suspend fun ask(phone: String, name: String, code: String): Boolean { codes += "$name $code"; if (says) letIn += phone; return says }
+        override suspend fun cannotAsk(phone: String) = cannot
+        override suspend fun ask(phone: String, name: String, code: String): Refusal? { codes += "$name $code"; if (says == null) letIn += phone; return says }
         override fun connected(phone: String) = Unit
         override fun act(phone: String, message: PhoneSays) { heard += message }
         override fun left(phone: String) { gone += phone }
@@ -132,10 +133,50 @@ class TvLinkTest {
         link.close()
     }
 
+    @Test fun `a phone can see whether a TV is here and awake without anyone being asked`() {
+        val tv = Tv()
+        val server = serve(tv)
+        val address = InetSocketAddress(InetAddress.getLoopbackAddress(), server.port)
+        assertEquals(true, TvLinkClient.look(PHONE, address) { it == TV.fingerprint })
+        tv.awake = false
+        assertEquals(false, TvLinkClient.look(PHONE, address) { it == TV.fingerprint })
+        assertNull("Another TV in its place", TvLinkClient.look(PHONE, address) { it == PHONE.fingerprint })
+        assertTrue(tv.codes.isEmpty() && tv.heard.isEmpty() && tv.gone.isEmpty())
+        server.close()
+        assertNull(TvLinkClient.look(PHONE, address) { true })
+    }
+
+    @Test fun `an older TV, which hangs up when looked at, counts as awake`() {
+        val old = TV.ssl().serverSocketFactory.createServerSocket(0) as javax.net.ssl.SSLServerSocket
+        old.needClientAuth = true
+        thread { runCatching { old.accept().use { TvLinkWire.fromPhone(DataInputStream(it.inputStream)) } } }
+        assertEquals(true, old.use { TvLinkClient.look(PHONE, InetSocketAddress(InetAddress.getLoopbackAddress(), it.localPort)) { true } })
+    }
+
+    @Test fun `two phones are on one TV, and then one of them on another`() {
+        val (first, second) = listOf(Tv(), Tv())
+        val (one, two) = listOf(serve(first), serve(second))
+        val left = (connect(one) as TvLinkAnswer.Connected).link
+        val other = (TvLinkClient.connect(TABLET, InetSocketAddress(InetAddress.getLoopbackAddress(), one.port), "Tablet", { true }, {}) as TvLinkAnswer.Connected).link
+        left.close()
+        until { first.gone == listOf(PHONE.fingerprint) }
+        val now = (connect(two) as TvLinkAnswer.Connected).link
+        now.send(PhoneSays.Pause(true)); other.send(PhoneSays.Pause(false))
+        until { second.heard.toList() == listOf(PhoneSays.Pause(true)) && first.heard.toList() == listOf(PhoneSays.Pause(false)) }
+        now.close(); other.close()
+    }
+
     @Test fun `a phone turned down is told so and reaches nothing`() {
-        val tv = Tv(says = false)
+        val tv = Tv(says = Refusal.DENIED)
         assertEquals(Refusal.DENIED, (connect(serve(tv)) as TvLinkAnswer.Refused).why)
         assertTrue(tv.heard.isEmpty())
+    }
+
+    @Test fun `a question that is closed refuses nobody, and the next try asks again`() {
+        val tv = Tv(says = Refusal.NOT_NOW)
+        val server = serve(tv)
+        repeat(3) { assertEquals(Refusal.NOT_NOW, (connect(server) as TvLinkAnswer.Refused).why) }
+        assertEquals(3, tv.codes.size)
     }
 
     @Test fun `with another app in front nobody is asked`() {
@@ -190,6 +231,7 @@ class TvLinkTest {
     private companion object {
         val TV by lazy { identity("tv") }
         val PHONE by lazy { identity("phone") }
+        val TABLET by lazy { identity("tablet") }
 
         /** Android's key store isn't there in a test: Java's own tool makes the key. */
         fun identity(name: String): TvLinkIdentity {

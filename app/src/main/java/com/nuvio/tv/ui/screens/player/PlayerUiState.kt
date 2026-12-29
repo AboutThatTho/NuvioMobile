@@ -4,6 +4,7 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.nuvio.tv.core.streams.CompiledStreamBadgeFilter
 import com.nuvio.tv.core.streams.StreamBadgePlacement
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.FrameRateMatchingMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.LibassRenderType
@@ -123,6 +124,9 @@ data class PlayerUiState(
     val isCenterMixAvailable: Boolean = false,
     val nightMode: NightMode = NightMode.OFF,
     val isNightModeAvailable: Boolean = false,
+    val audioTranscodingMode: AudioTranscodingMode = AudioTranscodingMode.OFF,
+    val isAudioTranscodingAvailable: Boolean = false,
+    val isEac3TranscodingAvailable: Boolean = false,
     val showAudioOverlay: Boolean = false,
     val showQualityOverlay: Boolean = false,
     val showYouTubePanel: Boolean = false,
@@ -420,6 +424,7 @@ sealed class PlayerEvent {
     data class OnSetPersistAudioAmplification(val enabled: Boolean) : PlayerEvent()
     data class OnSetCenterMixLevelDb(val db: Int) : PlayerEvent()
     data class OnSetNightMode(val mode: NightMode) : PlayerEvent()
+    data class OnSetAudioTranscodingMode(val mode: AudioTranscodingMode) : PlayerEvent()
     data class OnSelectSubtitleTrack(val index: Int) : PlayerEvent()
     data object OnDisableSubtitles : PlayerEvent()
     data object OnToggleSubtitles : PlayerEvent()
@@ -530,8 +535,6 @@ enum class FrameRateSource {
     TRACK,
     PROBE
 }
-
-val PLAYBACK_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 
 data class StreamInfoData(
     // Stream source

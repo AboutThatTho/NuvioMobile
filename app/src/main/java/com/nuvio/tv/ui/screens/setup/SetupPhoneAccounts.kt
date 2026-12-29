@@ -19,6 +19,7 @@ import com.nuvio.tv.livetv.sync.CloudChoice
 import com.nuvio.tv.livetv.sync.CloudPrompt
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.SavedSetup
+import com.nuvio.tv.livetv.sync.SetupVault
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -55,7 +56,7 @@ internal fun SetupPhoneAccounts(
         when (account) {
             PhoneAccount.SYNC -> if (sync != null) SyncOffer(sync) { on -> onSync(on); position++ }
             PhoneAccount.YOUTUBE -> YouTubeOffer { position++ }
-            null -> Unit
+            PhoneAccount.DRIVE, null -> Unit
         }
     }
 }
@@ -87,11 +88,19 @@ internal fun SavedSetupOffer(sync: LiveTvCloudSync, connected: Boolean, onNext: 
     val saved by sync.saved.collectAsStateWithLifecycle()
     val state by sync.state.collectAsStateWithLifecycle()
     var yes by remember { mutableStateOf(false) }
+    // There is a saved setup, but it can't open here yet: the phone that did the scan can start this TV from a backup.
+    val vault = sync.vault
+    val join = vault?.join?.collectAsStateWithLifecycle()?.value
+    var fromDrive by remember { mutableStateOf(false) }
+    val next by rememberUpdatedState(onNext)
+    val cantOpen = join != null || saved == SavedSetup.CANT_OPEN
+    // A build without Google Drive has nothing to offer here: the TV's own page says what to do.
+    LaunchedEffect(cantOpen) { if (cantOpen) { if (sync.driveConnection.value.available) fromDrive = true else next(true) } }
+    if (vault != null && fromDrive) return DriveBackupOffer(sync, vault, onNext)
     if (yes || (!connected && saved == SavedSetup.NONE)) return AccountOffer(
         account = PhoneAccount.SYNC, connected = yes, link = null, code = null, message = null, locked = true,
         onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext, codeFirst = false
     )
-    val next by rememberUpdatedState(onNext)
     val found = state.prompt == CloudPrompt.Choose
     LaunchedEffect(found, connected, state.checked) {
         PhoneAccountBridge.step.value = PhoneAccountStep(PhoneAccount.SYNC, locked = true, looking = !found, found = found)
@@ -105,6 +114,45 @@ internal fun SavedSetupOffer(sync: LiveTvCloudSync, connected: Boolean, onNext: 
             next(true)
         }
     }
+}
+
+/**
+ * The saved setup can't open here yet: starts this TV from the Google Drive backup, signed in to on the phone like the
+ * other accounts, or leaves it for later ([onNext] false both times, so nothing about it comes up on the TV again).
+ * [onNext] true when the setup opened meanwhile, or when another device answers and the numbers have to be compared on the TV.
+ */
+@Composable
+private fun DriveBackupOffer(sync: LiveTvCloudSync, vault: SetupVault, onNext: (Boolean) -> Unit) {
+    val drive by sync.driveConnection.collectAsStateWithLifecycle()
+    val backup by sync.driveStart.collectAsStateWithLifecycle()
+    val connection by sync.connection.collectAsStateWithLifecycle()
+    val join by vault.join.collectAsStateWithLifecycle()
+    val next by rememberUpdatedState(onNext)
+    var started by remember { mutableStateOf(false) }
+    var settled by remember { mutableStateOf(false) }
+    fun settle(on: Boolean) {
+        if (settled) return
+        settled = true
+        if (!sync.driveStart.value.busy) sync.cancelDriveStart()
+        sync.driveStartSeen()
+        next(on)
+    }
+    fun start() { started = true; sync.startFromDrive() }
+    LaunchedEffect(Unit) {
+        // The code first, so that one tap can open Google's page. Signed in already, there is nothing to open: it waits for the yes.
+        if (!sync.driveConnection.value.connected) start()
+        PhoneAccountBridge.answers.collect { answer ->
+            if (answer.account != PhoneAccount.DRIVE || settled) return@collect
+            if (answer.yes) start() else { vault.cancelSignIn(); settle(false) }
+        }
+    }
+    LaunchedEffect(drive, backup, started) {
+        PhoneAccountBridge.step.value = PhoneAccountStep(
+            PhoneAccount.DRIVE, started, drive.signIn?.qrUrl, drive.signIn?.userCode, backup.message ?: drive.message, looking = backup.busy
+        )
+    }
+    val opened = connection.connected || join?.digits != null
+    LaunchedEffect(backup.done, opened) { if (backup.done) settle(false) else if (opened) settle(true) }
 }
 
 /** nuTube and Music share this sign-in (YouTubeAccountScopes). Moves on once it's approved: the TV reads the account meanwhile. */

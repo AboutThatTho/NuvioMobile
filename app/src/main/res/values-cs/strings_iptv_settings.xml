@@ -819,7 +819,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  Rozložení přehrávací lišty"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  Přidat skupinu playlistu"</string>
     <string name="iptv_gear_quick_channels_back">"‹  Rychlé kanály"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Co v aplikaci je, pořadí v boční nabídce a stránka, na které se otevře. Vypnutá stránka je vypnutá všude."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Co v aplikaci je, pořadí v boční nabídce a stránka, na které se otevře."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK stránku zapne nebo vypne. Šipky ji posunou v nabídce nahoru nebo dolů."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Vypnuto: Nastavení zmizí z boční nabídky. Ozubené kolo nahoře na domovské stránce ho dál otevírá."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tenká čára mezi stránkami Nuvio a stránkami Live TV. Vypnuto: stránky jsou o něco blíž u sebe."</string>
@@ -903,7 +903,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"Zobrazí se v nabídce samo, jakmile budou mít vaše pořady (historie sledování, Knihovna nebo zvonek) nadcházející epizody"</string>
     <string name="iptv_settings_always_in_the_menu">"Vždy v nabídce"</string>
     <string name="iptv_settings_live_tv_subtitle">"Průvodce, Nahrávky, řádek Live TV na Domovské obrazovce a kanály ve Vyhledávání"</string>
-    <string name="iptv_settings_sports_subtitle">"Stránka Sport, připomenutí zápasů a skóre na informační liště"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"Vypnuto: žádná stránka On Demand, žádné On Demand ve Vyhledávání ani v seznamu streamů"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"Není v nabídce. Filmy a seriály vašeho poskytovatele se stále zobrazují ve Vyhledávání a v seznamu streamů"</string>
     <string name="iptv_settings_on_demand_subtitle">"Filmy a seriály vašeho poskytovatele: stránka, ve Vyhledávání a v seznamu streamů"</string>

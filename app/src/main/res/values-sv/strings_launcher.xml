@@ -110,6 +110,7 @@
     <string name="self_setup_step_checks">"Kontrollerar vad TV:n kan spela och hur snabbt ditt internet är…"</string>
     <string name="self_setup_step_signin">"Logga in på Nuvio i telefonen, eller hoppa över det där."</string>
     <string name="self_setup_step_accounts">"Anslut dina konton i telefonen, eller hoppa över dem där."</string>
+    <string name="setup_phone_go_back">"Ansluten. Gå tillbaka till installationssidan på telefonen."</string>
     <string name="self_setup_needs_code">"Ange parkopplingskoden i telefonen."</string>
     <string name="self_setup_done">"Klart. Tryck på Home och prova."</string>
     <string name="self_setup_failed">"Det gick inte att ställa in: %1$s"</string>
@@ -121,8 +122,6 @@
     <string name="setup_flow_step_of">"Steg %1$d av %2$d"</string>
     <string name="setup_flow_title">"Gör Nuvio till din startskärm"</string>
     <string name="setup_flow_welcome_body">"Några snabba steg så öppnar Home-knappen Nuvio och du ser TV:ns aviseringar."</string>
-    <string name="setup_compile_title">"Gör allt klart för dig…"</string>
-    <string name="setup_compile_body">"Det tar bara en minut."</string>
     <string name="preflight_item_dev">"Utvecklaralternativ"</string>
     <string name="preflight_place_fire">"Inställningar → Min Fire TV"</string>
     <string name="preflight_place_google">"Inställningar → System"</string>
@@ -159,18 +158,6 @@
     <string name="setup_step_done">"Det här steget är redan klart."</string>
     <string name="setup_computer_title">"Ställ in från en dator"</string>
     <string name="setup_computer_intro">"På en dator med ADB på samma Wi-Fi ansluter du till TV:n och kör sedan kommandot nedan."</string>
-    <string name="setup_finish_title">"Gör allt klart"</string>
-    <string name="setup_finish_body">Nuvio kan optimera sig för den här TV:n, så att allt flyter från början.</string>
-    <string name="setup_finish_optimize">"Optimera nu"</string>
-<string name="setup_finish_optimize_note">Tar ungefär en minut.</string>
-    <string name="setup_finish_skip_hint">Det sker av sig självt i viloläge.</string>
-    <string name="setup_finish_working">"Optimerar… Det tar ungefär en minut"</string>
-    <string name="setup_suggest_title">"Föreslagna inställningar för TV:n"</string>
-    <string name="setup_suggest_body">"Nuvio har kontrollerat vad TV:n kan spela. Ändringarna bör ge jämnare uppspelning."</string>
-    <string name="setup_suggest_apply">"Använd förslagen"</string>
-<string name="setup_suggest_apply_note">Du kan ångra dem i Inställningar → Uppspelning.</string>
-    <string name="setup_suggest_keep">"Behåll mina inställningar"</string>
-<string name="setup_suggest_keep_note">Uppspelningen förblir som den är nu.</string>
     <string name="launcher_tool_check_home">"Testa Home-knappen"</string>
     <string name="launcher_tool_check_home_desc">"Visar vilken startapp som öppnas när du trycker på Home."</string>
     <string name="launcher_tool_restore">"Gå tillbaka till TV:ns egen startapp"</string>
@@ -402,8 +389,6 @@
     </plurals>
     <string name="launcher_settings_background_custom">"Anpassad"</string>
     <string name="button_mapper_previous">"Föregående"</string>
-    <string name="setup_compile_why">Varför ser jag det här?</string>
-    <string name="setup_compile_why_body">Efter en ny installation eller uppdatering behöver appar som inte kommer från Google Play ett ”optimeringssteg”. Nuvio Launcher skjuter upp det tills du första gången försätter enheten i viloläge, så att du kan börja direkt efter installationen.\n\nOptimeringen gör att appen körs effektivare, jämnare och stabilare. Det sker bara en gång efter varje uppdatering.</string>
     <string name="preflight_checking">Kontrollerar %1$s…</string>
     <string name="preflight_is_on">%1$s är på</string>
     <string name="preflight_is_off">%1$s är inte på än</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Placerar första raden mitt på skärmen medan karusellen visas, bara när hela raden får plats: en rad med fler kort än skärmen rymmer stannar till vänster. Den glider tillbaka åt vänster när du går ner till den."</string>
     <string name="performance_mode">Prestandaläge</string>
     <string name="performance_mode_desc">Gör Nuvio lättare på långsamma boxar: ingen oskärpa, expanderande affischer, trailrar på startskärmen eller rörliga bilder, mindre bakgrunder, och uppdateringar väntar medan du bläddrar. Dina egna inställningar kommer tillbaka när det stängs av.</string>
+    <string name="layout_turned_off_by_performance_mode">Avstängt av Prestandaläge. Slå på det här för att använda det ändå.</string>
     <string name="performance_mode_automatic">Automatiskt</string>
     <string name="performance_mode_automatic_desc">På för boxar med 2 GB minne eller mindre, eller när startskärmen hela tiden hackar.</string>
     <string name="performance_mode_automatic_on">Automatiskt (på)</string>

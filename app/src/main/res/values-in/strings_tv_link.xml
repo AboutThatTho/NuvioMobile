@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Buka Nuvio di ponselmu, lalu coba lagi.</string>
     <string name="tv_link_party_open">Izinkan Tamu Menambahkan Lagu</string>
     <string name="tv_link_party_ask">Setujui Lagu Terlebih Dahulu</string>
+    <string name="tv_link_switch">Ganti TV</string>
+    <string name="tv_link_not_listed">TV Anda tidak terlihat? Buka Nuvio Launcher di TV itu.</string>
+    <string name="tv_link_asleep">%1$s dalam keadaan siaga. Tekan tombol apa saja untuk membangunkannya.</string>
+    <string name="tv_link_box_start">Kontrol Aplikasi Lain</string>
+    <string name="tv_link_box_code">Ketik kode yang tampil di TV.</string>
+    <string name="tv_link_box_wrong">Itu bukan kode di TV. Coba lagi.</string>
+    <string name="tv_link_dont_allow">Jangan Izinkan</string>
+    <string name="tv_link_not_now">Tidak ada yang menjawab di %1$s. Pilih untuk bertanya lagi.</string>
 </resources>

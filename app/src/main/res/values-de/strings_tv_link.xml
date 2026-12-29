@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Öffne Nuvio auf deinem Handy und versuche es erneut.</string>
     <string name="tv_link_party_open">Gäste dürfen Songs hinzufügen</string>
     <string name="tv_link_party_ask">Songs zuerst freigeben</string>
+    <string name="tv_link_switch">TV wechseln</string>
+    <string name="tv_link_not_listed">Dein TV fehlt? Öffne Nuvio Launcher darauf.</string>
+    <string name="tv_link_asleep">%1$s ist im Standby. Drücke eine beliebige Taste, um es aufzuwecken.</string>
+    <string name="tv_link_box_start">Andere Apps steuern</string>
+    <string name="tv_link_box_code">Gib den Code ein, der auf dem TV steht.</string>
+    <string name="tv_link_box_wrong">Das ist nicht der Code auf dem TV. Versuche es noch einmal.</string>
+    <string name="tv_link_dont_allow">Nicht zulassen</string>
+    <string name="tv_link_not_now">Auf %1$s hat niemand geantwortet. Wähle es aus, um erneut zu fragen.</string>
 </resources>

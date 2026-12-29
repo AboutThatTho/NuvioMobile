@@ -109,6 +109,7 @@
     <string name="self_setup_step_checks">"Es wird geprüft, was dieser Fernseher abspielen kann und wie schnell dein Internet ist…"</string>
     <string name="self_setup_step_signin">"Melde dich auf dem Handy bei Nuvio an oder überspringe es dort."</string>
     <string name="self_setup_step_accounts">"Verbinde deine Konten auf dem Handy oder überspringe sie dort."</string>
+    <string name="setup_phone_go_back">"Verbunden. Geh auf dem Handy zurück zur Einrichtungsseite."</string>
     <string name="self_setup_needs_code">"Gib den Kopplungscode auf deinem Handy ein."</string>
     <string name="self_setup_done">"Fertig. Drücke Home, um es auszuprobieren."</string>
     <string name="self_setup_failed">"Einrichtung fehlgeschlagen: %1$s"</string>
@@ -120,8 +121,6 @@
     <string name="setup_flow_step_of">"Schritt %1$d von %2$d"</string>
     <string name="setup_flow_title">"Mach Nuvio zu deinem Startbildschirm"</string>
     <string name="setup_flow_welcome_body">"Nach ein paar schnellen Schritten öffnet die Home-Taste Nuvio und zeigt die Benachrichtigungen deines Fernsehers."</string>
-    <string name="setup_compile_title">"Alles wird für dich eingerichtet…"</string>
-    <string name="setup_compile_body">"Das sollte nur eine Minute dauern."</string>
     <string name="preflight_item_dev">"Entwickleroptionen"</string>
     <string name="preflight_place_fire">"Einstellungen → Mein Fire TV"</string>
     <string name="preflight_place_google">"Einstellungen → System"</string>
@@ -158,18 +157,6 @@
     <string name="setup_step_done">"Dieser Schritt ist schon erledigt."</string>
     <string name="setup_computer_title">"Am Computer einrichten"</string>
     <string name="setup_computer_intro">"Verbinde dich an einem Computer im selben WLAN mit installiertem ADB mit diesem Fernseher und führe dann den Befehl unten aus."</string>
-    <string name="setup_finish_title">"Alles wird vorbereitet"</string>
-    <string name="setup_finish_body">Nuvio kann sich für diesen Fernseher optimieren und läuft dann von Anfang an flüssig.</string>
-    <string name="setup_finish_optimize">"Jetzt optimieren"</string>
-<string name="setup_finish_optimize_note">Dauert etwa eine Minute.</string>
-    <string name="setup_finish_skip_hint">Es passiert von selbst im Standby.</string>
-    <string name="setup_finish_working">"Wird optimiert… dauert etwa eine Minute"</string>
-    <string name="setup_suggest_title">"Empfohlene Einstellungen für diesen Fernseher"</string>
-    <string name="setup_suggest_body">"Nuvio hat geprüft, was dieser Fernseher abspielen kann. Diese Änderungen sollten die Wiedergabe flüssiger machen."</string>
-    <string name="setup_suggest_apply">"Vorschläge übernehmen"</string>
-<string name="setup_suggest_apply_note">Rückgängig unter Einstellungen → Wiedergabe.</string>
-    <string name="setup_suggest_keep">"Meine Einstellungen behalten"</string>
-<string name="setup_suggest_keep_note">Die Wiedergabe bleibt, wie sie jetzt ist.</string>
     <string name="launcher_tool_check_home">"Home-Taste prüfen"</string>
     <string name="launcher_tool_check_home_desc">"Zeigt, welcher Launcher sich beim Drücken von Home öffnet."</string>
     <string name="launcher_tool_restore">"Zurück zum eigenen Launcher des Fernsehers"</string>
@@ -402,8 +389,6 @@
     <string name="button_mapper_restore_default">"Standard"</string>
     <string name="button_mapper_previous">"Zurück"</string>
     <string name="button_mapper_global_status_active_value">"Aktiv"</string>
-    <string name="setup_compile_why">Warum sehe ich das?</string>
-    <string name="setup_compile_why_body">Nach einer Neuinstallation oder einem Update brauchen Apps, die nicht aus dem Google Play Store stammen, einen „Optimierungsschritt“. Nuvio Launcher verschiebt ihn, bis du dein Streaminggerät zum ersten Mal in den Standby versetzt, damit du direkt nach der Installation loslegen kannst.\n\nDurch die Optimierung läuft die App effizienter, flüssiger und zuverlässiger. Das passiert nur einmal nach jedem Update.</string>
     <string name="preflight_checking">%1$s wird geprüft…</string>
     <string name="preflight_is_on">%1$s ist aktiviert</string>
     <string name="preflight_is_off">%1$s ist noch nicht aktiviert</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Setzt die erste Reihe in die Mitte des Bildschirms, solange das Karussell zu sehen ist, aber nur, wenn die ganze Reihe passt: Eine Reihe mit mehr Karten, als Platz haben, bleibt links. Sie rückt nach links, sobald du zu ihr hinuntergehst."</string>
     <string name="performance_mode">Leistungsmodus</string>
     <string name="performance_mode_desc">Macht Nuvio auf langsameren Geräten leichter: keine Unschärfe, keine sich vergrößernden Poster, Trailer auf der Startseite oder bewegten Bilder, kleinere Hintergründe, und Updates warten, während du stöberst. Deine Einstellungen kehren zurück, wenn er aus ist.</string>
+    <string name="layout_turned_off_by_performance_mode">Vom Leistungsmodus ausgeschaltet. Schalte es hier ein, um es trotzdem zu nutzen.</string>
     <string name="performance_mode_automatic">Automatisch</string>
     <string name="performance_mode_automatic_desc">An bei Geräten mit höchstens 2 GB Arbeitsspeicher oder wenn die Startseite dauerhaft ruckelt.</string>
     <string name="performance_mode_automatic_on">Automatisch (An)</string>

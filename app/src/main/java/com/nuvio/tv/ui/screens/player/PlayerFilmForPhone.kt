@@ -68,7 +68,7 @@ internal fun PlayerViewModel.chooseFromPhone(audio: Boolean, id: String) {
     val ui = uiState.value
     when {
         audio -> id.toIntOrNull()?.let { onEvent(PlayerEvent.OnSelectAudioTrack(it)) }
-        id == OFF -> { controller.disableSubtitlesByUser(); controller.stopSecondAddonSubtitle() }
+        id == OFF -> { controller.disableSubtitlesByUser(); controller.rememberSecondSubtitleOff(true); controller.stopSecondAddonSubtitle() }
         id.startsWith(INTERNAL) -> id.removePrefix(INTERNAL).toIntOrNull()?.let(controller::selectInternalSubtitleByUser)
         else -> ui.addonSubtitles.firstOrNull { addonSubtitleOptionId(it) == id }?.let(controller::selectAddonSubtitleByUser)
     }

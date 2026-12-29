@@ -464,6 +464,10 @@
     <string name="sharing_f_profile_player_settings_allow_large_target_buffer">Allow Larger Buffer</string>
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Volume Boost (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Audio Output Channels</string>
+    <string name="sharing_f_profile_player_settings_audio_transcoding_ac3_codecs">Audio Transcoding Codecs (AC-3)</string>
+    <string name="sharing_f_profile_player_settings_audio_transcoding_eac3_codecs">Audio Transcoding Codecs (E-AC-3)</string>
+    <string name="sharing_f_profile_player_settings_audio_transcoding_mode">@string/audio_transcoding_title</string>
+    <string name="sharing_f_profile_player_settings_limit_eac3_to_five_one">@string/audio_transcoding_limit_eac3_51</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Rewind Buffer (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_budget_managed">Let the App Size the Buffer</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Buffer Engine</string>
@@ -513,6 +517,7 @@
     <string name="sharing_f_live_audio_passthrough">@string/iptv_settings_audio_passthrough</string>
     <string name="sharing_f_live_auto_reconnect">@string/iptv_settings_reconnect_automatically</string>
     <string name="sharing_f_live_buffer_size">@string/iptv_settings_buffer_size</string>
+    <string name="sharing_f_live_replay_speed_percent">Catch-Up and Recordings Speed (percent)</string>
     <string name="sharing_f_live_captions_by_default">@string/iptv_settings_captions_on_by_default</string>
     <string name="sharing_f_live_channel_captions">Captions Per Channel</string>
     <string name="sharing_f_live_frame_rate_mode">Frame Rate Mode</string>

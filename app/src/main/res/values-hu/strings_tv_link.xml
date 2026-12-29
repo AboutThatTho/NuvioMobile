@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Nyisd meg a Nuviót a telefonodon, majd próbáld újra.</string>
     <string name="tv_link_party_open">A vendégek hozzáadhatnak dalokat</string>
     <string name="tv_link_party_ask">Dalok előzetes jóváhagyása</string>
+    <string name="tv_link_switch">Váltás másik TV-re</string>
+    <string name="tv_link_not_listed">Nem látod a TV-det? Nyisd meg rajta a Nuvio Launchert.</string>
+    <string name="tv_link_asleep">%1$s készenlétben van. Bármelyik gombbal felébresztheted.</string>
+    <string name="tv_link_box_start">Más alkalmazások vezérlése</string>
+    <string name="tv_link_box_code">Írd be a TV-n látható kódot.</string>
+    <string name="tv_link_box_wrong">Nem ez a kód látható a TV-n. Próbáld újra.</string>
+    <string name="tv_link_dont_allow">Tiltás</string>
+    <string name="tv_link_not_now">Senki sem válaszolt itt: %1$s. Válaszd ki, hogy újra megkérdezze.</string>
 </resources>

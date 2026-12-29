@@ -246,6 +246,7 @@ class SimklSettingsViewModel @Inject constructor(
                     break
                 }
             }
+            com.nuvio.tv.mobile.SignInPage.comeBack(context)
         }
     }
 

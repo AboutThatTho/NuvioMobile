@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Ouvrez Nuvio sur votre téléphone, puis réessayez.</string>
     <string name="tv_link_party_open">Autoriser les invités à ajouter des titres</string>
     <string name="tv_link_party_ask">Approuver les titres d\'abord</string>
+    <string name="tv_link_switch">Changer de TV</string>
+    <string name="tv_link_not_listed">Vous ne voyez pas votre TV ? Ouvrez-y Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s est en veille. Appuyez sur un bouton pour l\'allumer.</string>
+    <string name="tv_link_box_start">Contrôler les autres applications</string>
+    <string name="tv_link_box_code">Saisissez le code affiché sur la TV.</string>
+    <string name="tv_link_box_wrong">Ce n\'est pas le code affiché sur la TV. Réessayez.</string>
+    <string name="tv_link_dont_allow">Ne pas autoriser</string>
+    <string name="tv_link_not_now">Personne n\'a répondu sur %1$s. Choisissez-la pour redemander.</string>
 </resources>

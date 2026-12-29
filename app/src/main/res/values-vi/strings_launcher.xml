@@ -114,6 +114,7 @@
     <string name="self_setup_step_checks">"Đang kiểm tra khả năng phát của TV và tốc độ internet…"</string>
     <string name="self_setup_step_signin">"Đăng nhập Nuvio trên điện thoại hoặc bỏ qua bước đó tại đấy."</string>
     <string name="self_setup_step_accounts">"Kết nối các tài khoản của bạn trên điện thoại hoặc bỏ qua tại đấy."</string>
+    <string name="setup_phone_go_back">"Đã kết nối. Quay lại trang thiết lập trên điện thoại."</string>
     <string name="self_setup_needs_code">"Nhập mã ghép nối trên điện thoại."</string>
     <string name="self_setup_done">"Xong. Nhấn Home để thử."</string>
     <string name="self_setup_failed">"Thiết lập không thành công: %1$s"</string>
@@ -125,8 +126,6 @@
     <string name="setup_flow_step_of">"Bước %1$d trên %2$d"</string>
     <string name="setup_flow_title">"Dùng Nuvio làm màn hình chính"</string>
     <string name="setup_flow_welcome_body">"Chỉ vài bước nhanh để nút Home mở Nuvio và hiện thông báo của TV."</string>
-    <string name="setup_compile_title">"Đang chuẩn bị mọi thứ cho bạn…"</string>
-    <string name="setup_compile_body">"Chỉ mất khoảng một phút."</string>
     <string name="preflight_item_dev">"Tùy chọn nhà phát triển"</string>
     <string name="preflight_place_fire">"Cài đặt → My Fire TV"</string>
     <string name="preflight_place_google">"Cài đặt → Hệ thống"</string>
@@ -163,18 +162,6 @@
     <string name="setup_step_done">"Bước này đã xong."</string>
     <string name="setup_computer_title">"Thiết lập từ máy tính"</string>
     <string name="setup_computer_intro">"Trên máy tính cùng mạng Wi-Fi và đã cài ADB, kết nối với TV này rồi chạy lệnh bên dưới."</string>
-    <string name="setup_finish_title">"Đang chuẩn bị mọi thứ"</string>
-    <string name="setup_finish_body">Nuvio có thể tự tối ưu cho TV này để chạy mượt ngay từ đầu.</string>
-    <string name="setup_finish_optimize">"Tối ưu ngay"</string>
-<string name="setup_finish_optimize_note">Mất khoảng một phút.</string>
-    <string name="setup_finish_skip_hint">Tự thực hiện khi TV ở chế độ chờ.</string>
-    <string name="setup_finish_working">"Đang tối ưu… Mất khoảng một phút"</string>
-    <string name="setup_suggest_title">"Cài đặt đề xuất cho TV này"</string>
-    <string name="setup_suggest_body">"Nuvio đã kiểm tra khả năng phát của TV này. Những thay đổi này sẽ giúp phát mượt hơn."</string>
-    <string name="setup_suggest_apply">"Áp dụng đề xuất"</string>
-<string name="setup_suggest_apply_note">Bạn có thể hoàn tác trong Cài đặt → Phát lại.</string>
-    <string name="setup_suggest_keep">"Giữ cài đặt của tôi"</string>
-<string name="setup_suggest_keep_note">Việc phát vẫn giữ như hiện tại.</string>
     <string name="launcher_tool_check_home">"Kiểm tra nút Home"</string>
     <string name="launcher_tool_check_home_desc">"Cho biết trình khởi chạy nào mở khi bạn nhấn Home."</string>
     <string name="launcher_tool_restore">"Quay về trình khởi chạy của TV"</string>
@@ -399,8 +386,6 @@
         <item quantity="other">"%1$d giờ"</item>
     </plurals>
     <string name="button_mapper_previous">"Trước"</string>
-    <string name="setup_compile_why">Vì sao tôi thấy mục này?</string>
-    <string name="setup_compile_why_body">Sau khi cài mới hoặc cập nhật, ứng dụng không cài từ Google Play Store cần một bước “tối ưu hóa”. Nuvio Launcher hoãn bước này đến lần đầu bạn đưa thiết bị vào chế độ chờ, để bạn dùng được ngay sau khi cài.\n\nTối ưu hóa giúp ứng dụng chạy hiệu quả, mượt và ổn định hơn. Việc này chỉ diễn ra một lần sau mỗi bản cập nhật.</string>
     <string name="preflight_checking">Đang kiểm tra %1$s…</string>
     <string name="preflight_is_on">%1$s đã bật</string>
     <string name="preflight_is_off">%1$s chưa bật</string>
@@ -429,6 +414,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Đặt hàng đầu tiên ở giữa màn hình khi băng chuyền đang hiện, chỉ khi cả hàng vừa màn hình: hàng có nhiều thẻ hơn chỗ trống vẫn nằm bên trái. Hàng trượt về bên trái khi bạn đi xuống đó."</string>
     <string name="performance_mode">Chế độ hiệu năng</string>
     <string name="performance_mode_desc">Giúp Nuvio nhẹ hơn trên thiết bị chậm: không làm mờ, không phóng to áp phích, không phát trailer trên Trang chủ hay hình động, nền nhỏ hơn và cập nhật đợi khi bạn đang duyệt. Cài đặt của bạn trở lại khi tắt.</string>
+    <string name="layout_turned_off_by_performance_mode">Bị tắt bởi Chế độ hiệu năng. Bật tại đây để vẫn sử dụng.</string>
     <string name="performance_mode_automatic">Tự động</string>
     <string name="performance_mode_automatic_desc">Bật cho thiết bị có bộ nhớ từ 2 GB trở xuống, hoặc khi Trang chủ liên tục bị giật.</string>
     <string name="performance_mode_automatic_on">Tự động (Bật)</string>

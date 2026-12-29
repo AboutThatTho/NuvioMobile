@@ -50,10 +50,7 @@ internal fun MobileSignIn(title: String, site: String, link: String?, code: Stri
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        if (opened != null) { // Not when the page is first shown
-            SignInPage.returned(context)
-            onReturn()
-        }
+        if (opened != null) onReturn() // Not when the page is first shown
     }
     DisposableEffect(Unit) { onDispose { SignInPage.returned(context) } }
     Column(

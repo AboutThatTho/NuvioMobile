@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">افتح Nuvio على هاتفك ثم حاول مرة أخرى.</string>
     <string name="tv_link_party_open">السماح للضيوف بإضافة أغانٍ</string>
     <string name="tv_link_party_ask">الموافقة على الأغاني أولاً</string>
+    <string name="tv_link_switch">تبديل التلفاز</string>
+    <string name="tv_link_not_listed">لا ترى تلفازك؟ افتح Nuvio Launcher عليه.</string>
+    <string name="tv_link_asleep">%1$s في وضع الاستعداد. اضغط أي زر لتشغيله.</string>
+    <string name="tv_link_box_start">التحكم في التطبيقات الأخرى</string>
+    <string name="tv_link_box_code">اكتب الرمز الظاهر على التلفاز.</string>
+    <string name="tv_link_box_wrong">هذا ليس الرمز الظاهر على التلفاز. حاول مرة أخرى.</string>
+    <string name="tv_link_dont_allow">عدم السماح</string>
+    <string name="tv_link_not_now">لم يُجب أحد على %1$s. اختره للسؤال مرة أخرى.</string>
 </resources>

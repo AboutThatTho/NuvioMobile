@@ -330,6 +330,9 @@ object SideMenuPages {
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
+    /** Whether the menu shows Settings: also when taken off it, while Home and its gear can't be reached. */
+    fun settingsInMenu(hidden: Set<String>, homeHidden: Boolean): Boolean = SETTINGS !in hidden || homeHidden
+
     val DEFAULT_ORDER = listOf(
         HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
     )

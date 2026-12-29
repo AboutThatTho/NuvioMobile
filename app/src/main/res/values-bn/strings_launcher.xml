@@ -112,6 +112,7 @@
     <string name="self_setup_step_checks">"এই টিভি কী চালাতে পারে ও ইন্টারনেটের গতি দেখা হচ্ছে…"</string>
     <string name="self_setup_step_signin">"ফোনে Nuvio-তে সাইন ইন করুন, অথবা সেখানেই এড়িয়ে যান।"</string>
     <string name="self_setup_step_accounts">"ফোনে আপনার অ্যাকাউন্টগুলো সংযুক্ত করুন, অথবা সেখানেই এড়িয়ে যান।"</string>
+    <string name="setup_phone_go_back">"সংযুক্ত হয়েছে। আপনার ফোনে সেটআপ পেজে ফিরে যান।"</string>
     <string name="self_setup_needs_code">"ফোনে পেয়ারিং কোড দিন।"</string>
     <string name="self_setup_done">"হয়ে গেছে। পরীক্ষা করতে হোম চাপুন।"</string>
     <string name="self_setup_failed">"সেটআপ ব্যর্থ: %1$s"</string>
@@ -123,8 +124,6 @@
     <string name="setup_flow_step_of">"ধাপ %1$d / %2$d"</string>
     <string name="setup_flow_title">"Nuvio-কে আপনার হোম স্ক্রিন বানান"</string>
     <string name="setup_flow_welcome_body">"কয়েকটি ছোট ধাপেই হোম বোতাম Nuvio খুলবে এবং টিভির নোটিফিকেশন দেখাবে।"</string>
-    <string name="setup_compile_title">"আপনার জন্য সব তৈরি হচ্ছে…"</string>
-    <string name="setup_compile_body">"এতে মাত্র এক মিনিট লাগার কথা।"</string>
     <string name="preflight_item_dev">"ডেভেলপার অপশন"</string>
     <string name="preflight_place_fire">"সেটিংস → আমার Fire TV"</string>
     <string name="preflight_place_google">"সেটিংস → সিস্টেম"</string>
@@ -161,18 +160,6 @@
     <string name="setup_step_done">"এই ধাপ আগেই শেষ হয়েছে।"</string>
     <string name="setup_computer_title">"কম্পিউটার থেকে সেট আপ করুন"</string>
     <string name="setup_computer_intro">"একই Wi-Fi-এ ADB ইনস্টল করা কম্পিউটার থেকে এই টিভিতে সংযোগ করুন, তারপর নিচের কমান্ড চালান।"</string>
-    <string name="setup_finish_title">"সব তৈরি হচ্ছে"</string>
-    <string name="setup_finish_body">Nuvio এই টিভির জন্য নিজেকে অপ্টিমাইজ করতে পারে, যাতে শুরু থেকেই মসৃণ চলে।</string>
-    <string name="setup_finish_optimize">"এখন অপ্টিমাইজ করুন"</string>
-<string name="setup_finish_optimize_note">প্রায় এক মিনিট লাগে।</string>
-    <string name="setup_finish_skip_hint">স্ট্যান্ডবাইয়ে এটি নিজে থেকেই হয়।</string>
-    <string name="setup_finish_working">"অপ্টিমাইজ হচ্ছে… প্রায় এক মিনিট লাগবে"</string>
-    <string name="setup_suggest_title">"এই টিভির জন্য প্রস্তাবিত সেটিংস"</string>
-    <string name="setup_suggest_body">"এই টিভি কী চালাতে পারে তা Nuvio দেখেছে। এই পরিবর্তনে প্লেব্যাক আরও মসৃণ হওয়ার কথা।"</string>
-    <string name="setup_suggest_apply">"প্রস্তাব প্রয়োগ করুন"</string>
-<string name="setup_suggest_apply_note">সেটিংস → প্লেব্যাক থেকে এগুলো ফেরানো যায়।</string>
-    <string name="setup_suggest_keep">"আমার সেটিংস রাখুন"</string>
-<string name="setup_suggest_keep_note">প্লেব্যাক এখনকার মতোই থাকবে।</string>
     <string name="launcher_tool_check_home">"হোম বোতাম পরীক্ষা করুন"</string>
     <string name="launcher_tool_check_home_desc">"হোম চাপলে কোন লঞ্চার খোলে তা দেখায়।"</string>
     <string name="launcher_tool_restore">"টিভির নিজের লঞ্চারে ফিরুন"</string>
@@ -402,8 +389,6 @@
         <item quantity="other">"%1$d ঘণ্টা"</item>
     </plurals>
     <string name="button_mapper_previous">"আগের"</string>
-    <string name="setup_compile_why">আমি এটা কেন দেখছি?</string>
-    <string name="setup_compile_why_body">নতুন ইনস্টল বা আপডেটের পর, Google Play Store থেকে ইনস্টল না করা অ্যাপের একটি \'অপটিমাইজেশন\' ধাপ দরকার। Nuvio Launcher প্রথমবার ডিভাইস স্ট্যান্ডবাইতে যাওয়া পর্যন্ত এটি পিছিয়ে রাখে, তাই ইনস্টলের পরপরই ব্যবহার শুরু করা যায়।\n\nঅপটিমাইজেশন অ্যাপকে আরও দক্ষ, মসৃণ ও নির্ভরযোগ্য করে। প্রতিটি আপডেটের পর এটি একবারই হয়।</string>
     <string name="preflight_checking">%1$s পরীক্ষা করা হচ্ছে…</string>
     <string name="preflight_is_on">%1$s চালু আছে</string>
     <string name="preflight_is_off">%1$s এখনো চালু নয়</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"ক্যারোসেল দেখানোর সময় প্রথম সারিটি পর্দার মাঝখানে রাখে, শুধু পুরো সারি আঁটলে: জায়গার চেয়ে বেশি কার্ডের সারি বাঁ দিকেই থাকে। নিচে নামলে এটি আবার বাঁ দিকে সরে যায়।"</string>
     <string name="performance_mode">পারফরম্যান্স মোড</string>
     <string name="performance_mode_desc">ধীর ডিভাইসে Nuvio হালকা করে: ঝাপসা ভাব, বড় হওয়া পোস্টার, হোমে ট্রেলার বা চলমান শিল্পকর্ম বন্ধ, ছোট ব্যাকড্রপ, আর ব্রাউজ করার সময় আপডেট অপেক্ষা করে। বন্ধ করলে আপনার সেটিংস ফিরে আসে।</string>
+    <string name="layout_turned_off_by_performance_mode">পারফরম্যান্স মোড এটি বন্ধ রেখেছে। তবুও ব্যবহার করতে এখানে চালু করুন।</string>
     <string name="performance_mode_automatic">অটো</string>
     <string name="performance_mode_automatic_desc">২ জিবি বা কম মেমরির ডিভাইসে, বা হোম বারবার আটকালে চালু হয়।</string>
     <string name="performance_mode_automatic_on">অটো (চালু)</string>

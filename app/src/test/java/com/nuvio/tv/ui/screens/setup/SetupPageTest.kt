@@ -80,8 +80,6 @@ class SetupPageTest {
             Triple(R.string.setup_override_title, R.string.setup_override_blocked, null),
             Triple(R.string.setup_notifications_title, R.string.setup_notifications_body, null),
             Triple(R.string.setup_notifications_title, R.string.setup_notifications_unavailable, null),
-            Triple(R.string.setup_suggest_title, R.string.setup_suggest_body, null),
-            Triple(R.string.setup_finish_title, R.string.setup_finish_body, null),
             Triple(R.string.iptv_setup_sync_saved_title, R.string.iptv_setup_sync_saved_body, null),
             Triple(R.string.setup_sync_title, R.string.setup_vault_about, null),
             Triple(R.string.setup_sync_not_done, R.string.setup_sync_not_done_body, null)

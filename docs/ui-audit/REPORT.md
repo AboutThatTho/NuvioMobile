@@ -5,13 +5,13 @@ Branch `ui-audit`, from `1.3.0-brock` at `fee79d576c`. Every finding is in `FIND
 
 ## Findings
 
-103 findings:
+108 findings:
 
-- **100 fixed.** Each says in `FINDINGS.md` how that was seen: in the app, in a test's picture, or in the code only.
+- **105 fixed.** Each says in `FINDINGS.md` how that was seen: in the app, in a test's picture, or in the code only.
 - **1 blocked** (UI-036: an actor's tap works in a test, but the page it opens needs a TMDB key).
 - **2 not a bug** (UI-013, UI-060).
 
-Full suite on the final code: 8,987 tests, 0 failures. All script checks pass.
+Full suite on the final code: 8,996 tests, 0 failures. All script checks pass.
 
 ## After the audit
 
@@ -22,6 +22,7 @@ Full suite on the final code: 8,987 tests, 0 failures. All script checks pass.
 
 - Then the pages nobody had looked at were opened, which gave UI-075 to UI-103. The worst: the name box in Edit Profile was a thin line on a phone
   held sideways, Create Profile had no upright page, and Settings' search closed at once on a phone held sideways.
+- UI-104 to UI-108 come from the small things that were left alone at first.
 
 ## What changed
 
@@ -67,10 +68,7 @@ Only a real device can show: how the remote feels, reaching with one hand, TVs t
 ## Small things left alone
 
 - "Groups Today" in the guide is 40 dp tall.
-- The player: Subtitles and Audio open at the left, Sources and Episodes at the right. The small window lies over the buttons on a phone held sideways.
-- Names of some Home rows ("Picked for You - Discover", "TRENDING MOVIES") come in English in every language.
+- The player: Subtitles and Audio open at the left, Sources and Episodes at the right.
+- Names of rows from an add-on ("TRENDING MOVIES") come in the add-on's language.
 - A dark club logo on a dark picture (Penn State).
-- Material: the chosen tab stands out little.
-- Discover's Channels says nothing when there is no internet.
-- Comments beside a sideways video on a phone are cut hard under their buttons; a channel's name can lie over its banner there.
 - One channel (interlaced sport) has wrong colours on the phone emulator, also after a cold boot. Other channels are right. To try on a real phone.

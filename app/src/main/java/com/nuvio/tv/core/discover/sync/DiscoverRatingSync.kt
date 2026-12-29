@@ -50,8 +50,7 @@ class DiscoverRatingSync @Inject constructor(
             .collectLatest { work ->
                 var failures = 0
                 while (work) {
-                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                    val wait = runCatching { drain(profileId) }.getOrElse { error ->
+                    val wait = runCatching { com.nuvio.tv.core.runtime.BackgroundJobs.run("Sending ratings", com.nuvio.tv.core.runtime.JobNeed.LATER) { drain(profileId) } }.getOrElse { error ->
                         if (error is CancellationException) throw error
                         Log.w(TAG, "send failed: ${error.javaClass.simpleName}")
                         RETRY_MS
@@ -149,11 +148,9 @@ class DiscoverRatingSync @Inject constructor(
                     }
                 }
                 while (true) {
-                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                    val now = System.currentTimeMillis()
                     polled.forEach { client ->
-                        if (client.connected() && now - store.lastPulled(profileId, client.providerId.storageId) >= PULL_EVERY_MS) {
-                            pull(client, profileId)
+                        if (client.connected() && System.currentTimeMillis() - store.lastPulled(profileId, client.providerId.storageId) >= PULL_EVERY_MS) {
+                            com.nuvio.tv.core.runtime.BackgroundJobs.run("Ratings from trackers", com.nuvio.tv.core.runtime.JobNeed.LATER) { pull(client, profileId) }
                         }
                     }
                     delay(POLL_CHECK_MS)

@@ -247,7 +247,7 @@ to change a line, change the KDoc.
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
-  - `skinTabFill()`: Fill of the tab you are on.
+  - `skinTabFill()`: Fill of the tab you are on: the side menu's for the page you are on, where the theme has one (Material).
   - `skinTabInk()`: Text and icon of the tab you are on.
   - `skinTabBorder()`: Edge of a tab at rest: the accent's round the one you are on where the theme outlines it.
   - `NuvioTabDefaults`
@@ -265,6 +265,7 @@ to change a line, change the KDoc.
   - `openLink()`: Opens [link] in this device's browser, with [copy] (a sign-in code) ready to paste; says so when it can't, as on a TV without a browser.
   - `OpenLinkButton()`: Beside every QR code, on a TV, tablet or phone: the same page opened here, without a second device to scan it with.
   - `openLinkLabel()`
+  - `googleCodeLink()`: Google's page for approving a device's [code].
   - `shownLink()`: An address as people read it: no "https://", and none of the code that follows a "?".
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
@@ -705,6 +706,8 @@ to change a line, change the KDoc.
   - `realtimeUrl()`
 - `SafeApiCall.kt`
   - `safeApiCall()`
+- `SharedHttp.kt`
+  - `SharedHttp`: The one client every ordinary request is built from: features share its connections, threads and security set-up instead of each keeping their own, and keep...
 - `SourceNetworkRecovery.kt`
   - `SourceNetworkRecovery`: App-scoped recovery signal for metadata; ordinary VPN traffic polls are deliberately ignored.
   - `SourceNetworkRecoveryState`: Keep initial/duplicate callbacks and unverified Android VPN interfaces from triggering retries.

@@ -137,6 +137,8 @@ fun GridHomeContent(
      * playlist" there) instead of the name of the group scrolled to.
      */
     stickyTitle: String? = null,
+    /** The heading waits until the page is scrolled: the page's own buttons are there before that. */
+    headingWhenScrolled: Boolean = false,
     /** The first and last catalog on screen, when the page is scrolled by finger (see [ReportRowsShown]). */
     onRowsShown: ((first: String, last: String) -> Unit)? = null
 ) {
@@ -279,12 +281,12 @@ fun GridHomeContent(
     val topPadding = if (hasHero) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underMenuPill(NuvioTheme.spacing.xl)
 
     // Determine if hero is scrolled past
-    val isScrolledPastHeroState = remember(hasHero, gridState) {
+    val isScrolledPastHeroState = remember(hasHero, gridState, headingWhenScrolled) {
         derivedStateOf {
             if (hasHero) {
                 gridState.firstVisibleItemIndex > 0
             } else {
-                true
+                !headingWhenScrolled || gridState.firstVisibleItemIndex > 0 || gridState.firstVisibleItemScrollOffset > 0
             }
         }
     }
@@ -1074,7 +1076,7 @@ private fun gridSectionName(name: String, type: String, addonId: String, typeSuf
         "series" -> stringResource(R.string.type_series)
         else -> type.replaceFirstChar { it.uppercase() }
     }
-    return if (typeSuffix && label.isNotBlank() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(addonId)) "$shown - $label" else shown
+    return if (typeSuffix && label.isNotBlank() && !com.nuvio.tv.core.catalog.BuiltInCatalogs.namesItself(addonId)) "$shown - $label" else shown
 }
 
 @Composable

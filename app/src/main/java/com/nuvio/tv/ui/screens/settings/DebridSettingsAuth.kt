@@ -114,6 +114,7 @@ internal fun DebridDeviceAuthDialog(
         }
     }
 
+    val context = LocalContext.current
     LaunchedEffect(session?.deviceCode, restartNonce, isConnected) {
         if (isConnected) return@LaunchedEffect
         val activeSession = session ?: return@LaunchedEffect
@@ -131,6 +132,7 @@ internal fun DebridDeviceAuthDialog(
                 }
             }
             isPolling = false
+            if (result != DebridDeviceAuthorizationTokenResult.Pending) com.nuvio.tv.mobile.SignInPage.comeBack(context)
             when (result) {
                 is DebridDeviceAuthorizationTokenResult.Authorized -> {
                     onConnected(result.accessToken)

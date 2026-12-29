@@ -659,6 +659,22 @@ class DiscoverPagesTest {
     }
 
     @Test
+    fun `channels without internet say so and Retry gives way to Play`() {
+        val whole = readyTab(DiscoverReadyTab.DECADES)
+        ready.value = whole.copy(tiles = whole.tiles.map { it.copy(names = emptyList(), art = null) })
+        every { readyModel.retry() } answers { ready.value = whole }
+        every { readyModel.focusTab(any()) } answers {} // As it does for the tab that is on already
+        show(onMixes = true)
+        compose.onNodeWithText("Couldn't load Channels").assertIsDisplayed()
+        press(Key.DirectionUp); settle(); press(Key.DirectionUp); settle()
+        compose.onNodeWithText("Retry").assertIsFocused()
+        tablet.picture(compose, "tv-channels-offline")
+        press(Key.DirectionCenter); settle(10)
+        compose.onNodeWithText("Couldn't load Channels").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Play").assertIsFocused()
+    }
+
+    @Test
     fun `nothing on the picks page is cut off or covered when it is highlighted`() {
         show()
         tablet.picture(compose, "tv-picks")

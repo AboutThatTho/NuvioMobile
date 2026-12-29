@@ -9,6 +9,7 @@ package com.nuvio.tv.music
 import android.content.Context
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.durationMillis
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,7 +17,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.net.URLEncoder
@@ -77,7 +77,7 @@ class MusicNavidromeStore internal constructor(private val library: MusicRuntime
     private val API_VERSION = "1.16.1"
     private val CLIENT = "Nuvio"
 
-    private val client = OkHttpClient.Builder()
+    private val client = SharedHttp.builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(45, TimeUnit.SECONDS)
         .build()

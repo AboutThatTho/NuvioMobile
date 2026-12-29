@@ -770,6 +770,7 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     pendingAddonSubtitleTrackId = null
     pendingAudioSelectionAfterSubtitleRefresh = null
     attachedAddonSubtitleKeys = emptySet()
+    stopSecondAddonSubtitle() // the player is kept, so the last episode's lines would go on over this one
 
     applySelectedStreamState(
         stream = stream,

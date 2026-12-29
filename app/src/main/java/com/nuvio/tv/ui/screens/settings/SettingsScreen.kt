@@ -321,8 +321,9 @@ fun SettingsScreen(
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
     val context = LocalContext.current
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, context::getString) }
+    val discoverOn = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)

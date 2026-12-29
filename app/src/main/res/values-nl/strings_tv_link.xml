@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Open Nuvio op je telefoon en probeer het opnieuw.</string>
     <string name="tv_link_party_open">Gasten nummers laten toevoegen</string>
     <string name="tv_link_party_ask">Nummers eerst goedkeuren</string>
+    <string name="tv_link_switch">Andere tv kiezen</string>
+    <string name="tv_link_not_listed">Zie je je tv niet? Open er Nuvio Launcher op.</string>
+    <string name="tv_link_asleep">%1$s staat op stand-by. Druk op een knop om hem te wekken.</string>
+    <string name="tv_link_box_start">Andere apps bedienen</string>
+    <string name="tv_link_box_code">Typ de code die op de tv staat.</string>
+    <string name="tv_link_box_wrong">Dat is niet de code op de tv. Probeer het opnieuw.</string>
+    <string name="tv_link_dont_allow">Niet toestaan</string>
+    <string name="tv_link_not_now">Niemand antwoordde op %1$s. Kies hem om het opnieuw te vragen.</string>
 </resources>

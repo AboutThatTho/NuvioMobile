@@ -9,14 +9,16 @@ import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.mobile.PhoneTvLink
 import com.nuvio.tv.mobile.PlayOnTv
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.youtube.NuTubeSheetRow
 
 /**
- * Play Next and Add to Queue in a song's menu, or Remove from Queue while it waits there. Only while something else is on
- * to come after. On a phone connected to a TV the queue is the TV's.
+ * Play Next and Add to Queue in a song's menu, or Remove from Queue while it waits there. With nothing on, Add to Queue
+ * starts the queue with it. Neither shows during radio, which never ends, nor over a video or channel on a connected TV.
+ * On a phone connected to a TV the queue is the TV's.
  */
 @Composable
 internal fun MusicQueueRows(song: Song, onDone: () -> Unit) {
@@ -25,15 +27,16 @@ internal fun MusicQueueRows(song: Song, onDone: () -> Unit) {
     val tv by PhoneTvLink.state.collectAsState()
     val on = if (tv.connected) tv.now.song else here.song?.takeUnless(RadioStation::isRadio)?.videoId.orEmpty()
     val sent = if (tv.connected) PlayOnTv.songForTv(song) else song
-    if (on.isEmpty() || on == song.videoId || RadioStation.isRadio(song) || sent == null) return
+    val nothingOn = if (tv.connected) tv.now.kind == TvState.Kind.NOTHING else here.song == null
+    if ((on.isEmpty() && !nothingOn) || on == song.videoId || RadioStation.isRadio(song) || sent == null) return
     val added = stringResource(R.string.nutube_queue_added)
     fun put(next: Boolean) {
-        if (!PhoneTvLink.send(PhoneSays.QueueSong(sent.toStored(), next))) { if (next) MusicPlayer.enqueueNext(song) else MusicPlayer.enqueue(song) }
+        if (!PhoneTvLink.send(PhoneSays.QueueSong(sent.toStored(), next))) InAppMusic.queueFromMenu(context, song, next)
         Toast.makeText(context, added, Toast.LENGTH_SHORT).show()
         onDone()
     }
     val waits = if (tv.connected) tv.now.songs.any { it.id == song.videoId } else here.upNext.any { it.videoId == song.videoId }
-    NuTubeSheetRow(stringResource(R.string.nutube_queue_next), onClick = { put(next = true) })
+    if (!nothingOn) NuTubeSheetRow(stringResource(R.string.nutube_queue_next), onClick = { put(next = true) })
     if (waits) NuTubeSheetRow(stringResource(R.string.nutube_queue_remove), onClick = {
         if (!PhoneTvLink.send(PhoneSays.PickSong(song.videoId, 0, remove = true))) MusicPlayer.removeUpcoming(song.videoId)
         onDone()

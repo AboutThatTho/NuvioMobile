@@ -114,6 +114,7 @@
     <string name="self_setup_step_checks">"Verifica di ciò che questa TV può riprodurre e della velocità di internet…"</string>
     <string name="self_setup_step_signin">"Accedi a Nuvio sul telefono, oppure salta il passaggio lì."</string>
     <string name="self_setup_step_accounts">"Collega i tuoi account sul telefono, oppure saltali lì."</string>
+    <string name="setup_phone_go_back">"Connesso. Torna alla pagina di configurazione sul telefono."</string>
     <string name="self_setup_needs_code">"Inserisci il codice di associazione sul telefono."</string>
     <string name="self_setup_done">"Fatto. Premi Home per provarlo."</string>
     <string name="self_setup_failed">"Configurazione non riuscita: %1$s"</string>
@@ -125,8 +126,6 @@
     <string name="setup_flow_step_of">"Passaggio %1$d di %2$d"</string>
     <string name="setup_flow_title">"Rendi Nuvio la tua schermata Home"</string>
     <string name="setup_flow_welcome_body">"Con pochi rapidi passaggi il tasto Home apre Nuvio e mostra le notifiche della TV."</string>
-    <string name="setup_compile_title">"Stiamo preparando tutto…"</string>
-    <string name="setup_compile_body">"Dovrebbe bastare un minuto."</string>
     <string name="preflight_item_dev">"Opzioni sviluppatore"</string>
     <string name="preflight_place_fire">"Impostazioni → La mia Fire TV"</string>
     <string name="preflight_place_google">"Impostazioni → Sistema"</string>
@@ -163,18 +162,6 @@
     <string name="setup_step_done">"Questo passaggio è già fatto."</string>
     <string name="setup_computer_title">"Configura da un computer"</string>
     <string name="setup_computer_intro">"Su un computer nello stesso Wi-Fi con ADB installato, collegati a questa TV, poi esegui il comando qui sotto."</string>
-    <string name="setup_finish_title">"Prepariamo tutto"</string>
-    <string name="setup_finish_body">Nuvio può ottimizzarsi per questa TV, così è fluido fin dall\'inizio.</string>
-    <string name="setup_finish_optimize">"Ottimizza ora"</string>
-<string name="setup_finish_optimize_note">Richiede circa un minuto.</string>
-    <string name="setup_finish_skip_hint">Avviene da sola in standby.</string>
-    <string name="setup_finish_working">"Ottimizzazione… circa un minuto"</string>
-    <string name="setup_suggest_title">"Impostazioni consigliate per questa TV"</string>
-    <string name="setup_suggest_body">"Nuvio ha controllato cosa può riprodurre questa TV. Queste modifiche dovrebbero rendere la riproduzione più fluida."</string>
-    <string name="setup_suggest_apply">"Applica i suggerimenti"</string>
-<string name="setup_suggest_apply_note">Puoi annullarle in Impostazioni → Riproduzione.</string>
-    <string name="setup_suggest_keep">"Mantieni le mie impostazioni"</string>
-<string name="setup_suggest_keep_note">La riproduzione resta com\'è ora.</string>
     <string name="launcher_tool_check_home">"Controlla il tasto Home"</string>
     <string name="launcher_tool_check_home_desc">"Mostra quale launcher si apre quando premi Home."</string>
     <string name="launcher_tool_restore">"Torna al launcher originale della TV"</string>
@@ -405,8 +392,6 @@
     </plurals>
     <string name="launcher_settings_off">"Off"</string>
     <string name="button_mapper_previous">"Precedente"</string>
-    <string name="setup_compile_why">Perché vedo questo?</string>
-    <string name="setup_compile_why_body">Dopo una nuova installazione o un aggiornamento, le app non installate dal Google Play Store richiedono un passaggio di “ottimizzazione”. Nuvio Launcher lo rimanda alla prima volta che metti il dispositivo in standby, così puoi iniziare subito dopo l\'installazione.\n\nL\'ottimizzazione fa funzionare l\'app in modo più efficiente, fluido e affidabile. Succede una sola volta dopo ogni aggiornamento.</string>
     <string name="preflight_checking">Controllo di %1$s…</string>
     <string name="preflight_is_on">%1$s è attivo</string>
     <string name="preflight_is_off">%1$s non è ancora attivo</string>
@@ -435,6 +420,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Mette la prima riga al centro dello schermo mentre è visibile il carosello, solo se ci sta tutta: una riga con più schede dello spazio disponibile resta a sinistra. Torna a sinistra quando scendi su di essa."</string>
     <string name="performance_mode">Modalità prestazioni</string>
     <string name="performance_mode_desc">Alleggerisce Nuvio sui dispositivi lenti: niente sfocatura, locandine che si espandono, trailer in Home o immagini animate, sfondi più piccoli e aggiornamenti in attesa mentre navighi. Le tue impostazioni tornano quando è disattivata.</string>
+    <string name="layout_turned_off_by_performance_mode">Disattivato dalla Modalità prestazioni. Attivalo qui per usarlo comunque.</string>
     <string name="performance_mode_automatic">Automatica</string>
     <string name="performance_mode_automatic_desc">Attiva sui dispositivi con 2 GB di memoria o meno, o quando la Home continua a scattare.</string>
     <string name="performance_mode_automatic_on">Automatica (attiva)</string>

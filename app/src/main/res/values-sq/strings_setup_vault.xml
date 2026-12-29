@@ -7,10 +7,10 @@
     <string name="setup_sync_on_note">Ruan cilësimet, të preferuarat, listat dhe hyrjet.</string>
     <string name="setup_vault_needs_nuvio">Hyr së pari në Nuvio. Kështu gjendet konfigurimi yt i ruajtur.</string>
     <string name="setup_vault_join_title">Mirato këtë pajisje</string>
-    <string name="setup_vault_join_body">Hap versionin më të ri të aplikacionit në një pajisje që sinkronizohet tashmë dhe kjo bashkohet vetë.</string>
-    <string name="setup_vault_wait_title">Në pritje të pajisjes tjetër</string>
+    <string name="setup_vault_join_body">Hap Nuvio Launcher-in më të ri në pajisjen që konfigurove e para dhe konfigurimi i ruajtur vjen këtu vetë.</string>
+    <string name="setup_vault_wait_title">Konfigurimi i ruajtur nuk hapet ende</string>
     <string name="setup_vault_use_drive">Përdor kopjen nga Google Drive</string>
-    <string name="setup_vault_use_drive_note">E plotëson këtë pajisje tani. Kur të hapet konfigurimi i ruajtur, zgjedh çfarë të mbash.</string>
+    <string name="setup_vault_use_drive_note">Nuk e ke atë pajisje? Hyr në Google për një kopje rezervë më të vjetër.</string>
     <string name="setup_vault_drive_none">Nuk ka kopje të Nuvio në këtë Google Drive.</string>
     <string name="setup_vault_later_note">Kjo pajisje vazhdon të kontrollojë dhe bashkohet vetë sapo të mundet.</string>
     <string name="setup_vault_compare">Kontrollo që të dyja pajisjet tregojnë këtë numër, pastaj konfirmo në të dyja.</string>

@@ -9,7 +9,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
+import androidx.navigation.NavOptionsBuilder
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.music.InAppMusic
@@ -114,7 +116,7 @@ fun LauncherNavEffects(navController: NavHostController) {
             // A phone's window has grown to the video's place: its player opens under it at once, over the same page.
             if (com.nuvio.tv.youtube.NuTubeHandoff.growing == req.videoId) {
                 val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
-                navController.navigate(com.nuvio.tv.ui.navigation.youtubeStartRoute(req.videoId, song?.title?.takeIf { it.isNotBlank() } ?: "nuTube", song?.thumbnailUrl))
+                navController.openPlayer(com.nuvio.tv.ui.navigation.youtubeStartRoute(req.videoId, song?.title?.takeIf { it.isNotBlank() } ?: "nuTube", song?.thumbnailUrl))
                 return@collect
             }
             // From the side menu: the nuTube page first, so Back from the video goes there.
@@ -128,7 +130,7 @@ fun LauncherNavEffects(navController: NavHostController) {
                 return@collect
             }
             val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
-            navController.navigate(
+            navController.openPlayer(
                 Screen.Player.createRoute(
                     streamUrl = url,
                     title = song?.title?.takeIf { it.isNotBlank() } ?: "nuTube",
@@ -158,4 +160,13 @@ internal fun NavHostController.openMenuPage(route: String) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+/**
+ * Opens the player's [route], in place of a player already open: a video asked for twice, or one opened over another,
+ * otherwise left the first underneath, with its own decoder and connection, for Back to return to.
+ */
+internal fun NavController.openPlayer(route: String, options: NavOptionsBuilder.() -> Unit = {}) = navigate(route) {
+    if (currentDestination?.route == Screen.Player.route) popUpTo(Screen.Player.route) { inclusive = true }
+    options()
 }

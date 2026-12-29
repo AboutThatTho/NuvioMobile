@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"„Atrasti“ perkeliama į Paiešką. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
     <string name="sidebar_page_hide_calendar">"Grįžta savaime, kai laukia naujos jūsų serialų serijos. Visiškai išjungti: Nustatymai › Šoninė juosta"</string>
     <string name="sidebar_page_hide_live_tv">"Taip pat išjungia Live TV eilutę Pagrindiniame ir kanalus Paieškoje. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
-    <string name="sidebar_page_hide_sports">"Taip pat išjungia rungtynių priminimus ir rezultatus. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_sports_stays_on">"Sekamos komandos, rungtynių priminimai ir rezultatai tiesioginėje TV lieka įjungti."</string>
     <string name="sidebar_page_hide_on_demand">"Filmai ir serialai vis tiek rodomi Paieškoje. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
     <string name="sidebar_page_hide_recordings">"Įrašai lieka Live TV. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
     <string name="sidebar_page_hide_downloads">"Atsisiuntimai lieka On Demand ir Bibliotekoje. Grąžinti galima: Nustatymai › Šoninė juosta"</string>

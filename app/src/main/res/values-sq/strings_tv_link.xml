@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Hapni Nuvio në telefon dhe provoni përsëri.</string>
     <string name="tv_link_party_open">Lejo mysafirët të shtojnë këngë</string>
     <string name="tv_link_party_ask">Mirato këngët më parë</string>
+    <string name="tv_link_switch">Ndrysho TV-në</string>
+    <string name="tv_link_not_listed">Nuk e shihni TV-në tuaj? Hapni Nuvio Launcher në të.</string>
+    <string name="tv_link_asleep">%1$s është në gatishmëri. Shtypni çdo buton për ta zgjuar.</string>
+    <string name="tv_link_box_start">Kontrollo aplikacione të tjera</string>
+    <string name="tv_link_box_code">Shkruani kodin që shfaqet në TV.</string>
+    <string name="tv_link_box_wrong">Ky nuk është kodi në TV. Provoni përsëri.</string>
+    <string name="tv_link_dont_allow">Mos lejo</string>
+    <string name="tv_link_not_now">Askush nuk u përgjigj në %1$s. Zgjidheni për të pyetur përsëri.</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
+import com.nuvio.tv.ui.components.googleCodeLink
 import android.content.Context
 import androidx.annotation.StringRes
 import com.nuvio.tv.livetv.lists.ListChannelSharing
@@ -135,7 +136,7 @@ class LiveTvDriveSync @Inject constructor(
                 return@launch
             }
             val url = codes.optString("verification_url").ifBlank { "https://www.google.com/device" }
-            val qrUrl = codes.optString("verification_uri_complete").ifBlank { url }
+            val qrUrl = codes.optString("verification_uri_complete").ifBlank { googleCodeLink(userCode) }
             val expiresAt = System.currentTimeMillis() + codes.optLong("expires_in", 1800) * 1000
             var interval = codes.optLong("interval", 5).coerceAtLeast(5)
             _state.value = _state.value.copy(busy = false, signIn = SignInPrompt(userCode, url, qrUrl, expiresAt))
@@ -153,6 +154,7 @@ class LiveTvDriveSync @Inject constructor(
                         )
                     )
                 }.getOrNull() ?: continue
+                if (token.optString("error") !in setOf("authorization_pending", "slow_down")) com.nuvio.tv.mobile.SignInPage.comeBack(context)
                 when (token.optString("error")) {
                     "" -> {
                         store.edit().putString(KEY_MODE, mode).apply()

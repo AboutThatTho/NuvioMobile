@@ -277,6 +277,8 @@ class YouTubeViewModel @Inject constructor(
     internal var bellCheckedAt = 0L
     internal var currentGroup: MediaGroup? = null
     internal var loadJob: Job? = null
+    /** Looks up a video opened from outside the page ([openLink]). */
+    internal var linkJob: Job? = null
     /** Loads the page being shown again, for its Try again; null after going back to an earlier page. */
     internal var reloadPage: (() -> Unit)? = null
     /** When the feed last finished loading, used to refresh after the app has been away. */

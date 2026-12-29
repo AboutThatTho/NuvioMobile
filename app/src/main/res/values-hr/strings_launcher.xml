@@ -112,6 +112,7 @@
     <string name="self_setup_step_checks">"Provjeravam što ovaj TV može reproducirati i brzinu interneta…"</string>
     <string name="self_setup_step_signin">"Prijavi se u Nuvio na mobitelu ili to ondje preskoči."</string>
     <string name="self_setup_step_accounts">"Poveži svoje račune na mobitelu ili ih ondje preskoči."</string>
+    <string name="setup_phone_go_back">"Povezano. Vrati se na stranicu za postavljanje na mobitelu."</string>
     <string name="self_setup_needs_code">"Unesi kod za uparivanje na mobitelu."</string>
     <string name="self_setup_done">"Gotovo. Pritisni Home i isprobaj."</string>
     <string name="self_setup_failed">"Postavljanje nije uspjelo: %1$s"</string>
@@ -123,8 +124,6 @@
     <string name="setup_flow_step_of">"Korak %1$d od %2$d"</string>
     <string name="setup_flow_title">"Neka Nuvio bude tvoj početni zaslon"</string>
     <string name="setup_flow_welcome_body">"Nekoliko brzih koraka i tipka Home otvara Nuvio te prikazuje obavijesti TV-a."</string>
-    <string name="setup_compile_title">"Sve pripremamo za tebe…"</string>
-    <string name="setup_compile_body">"Ovo traje samo minutu."</string>
     <string name="preflight_item_dev">"Opcije za razvojne programere"</string>
     <string name="preflight_place_fire">"Postavke → Moj Fire TV"</string>
     <string name="preflight_place_google">"Postavke → Sustav"</string>
@@ -161,18 +160,6 @@
     <string name="setup_step_done">"Ovaj je korak već gotov."</string>
     <string name="setup_computer_title">"Postavi s računala"</string>
     <string name="setup_computer_intro">"Na računalu s ADB-om na istom Wi-Fiju poveži se s ovim TV-om, pa pokreni naredbu u nastavku."</string>
-    <string name="setup_finish_title">"Sve se priprema"</string>
-    <string name="setup_finish_body">Nuvio se može optimizirati za ovaj TV, pa radi glatko od samog početka.</string>
-    <string name="setup_finish_optimize">"Optimiziraj sada"</string>
-<string name="setup_finish_optimize_note">Traje oko minutu.</string>
-    <string name="setup_finish_skip_hint">Dogodit će se samo u mirovanju.</string>
-    <string name="setup_finish_working">"Optimiziram… traje oko minutu"</string>
-    <string name="setup_suggest_title">"Predložene postavke za ovaj TV"</string>
-    <string name="setup_suggest_body">"Nuvio je provjerio što ovaj TV može reproducirati. Ove bi promjene trebale izgladiti reprodukciju."</string>
-    <string name="setup_suggest_apply">"Primijeni prijedloge"</string>
-<string name="setup_suggest_apply_note">Možeš ih poništiti u Postavke → Reprodukcija.</string>
-    <string name="setup_suggest_keep">"Zadrži moje postavke"</string>
-<string name="setup_suggest_keep_note">Reprodukcija ostaje kakva je sada.</string>
     <string name="launcher_tool_check_home">"Provjeri tipku Home"</string>
     <string name="launcher_tool_check_home_desc">"Pokazuje koji se pokretač otvara kad pritisneš Home."</string>
     <string name="launcher_tool_restore">"Vrati se na pokretač TV-a"</string>
@@ -405,8 +392,6 @@
     </plurals>
     <string name="button_mapper_previous">"Prethodno"</string>
     <string name="launcher_settings_background_custom">"Prilagođeno"</string>
-    <string name="setup_compile_why">Zašto ovo vidim?</string>
-    <string name="setup_compile_why_body">Nakon nove instalacije ili ažuriranja aplikacije koje nisu iz trgovine Google Play trebaju korak „optimizacije”. Nuvio Launcher odgađa ga do prvog stavljanja uređaja u mirovanje, kako bi odmah nakon instalacije mogao početi.\n\nOptimizacija omogućuje učinkovitiji, glađi i pouzdaniji rad. Događa se samo jednom nakon svakog ažuriranja.</string>
     <string name="preflight_checking">Provjera: %1$s…</string>
     <string name="preflight_is_on">%1$s je uključeno</string>
     <string name="preflight_is_off">%1$s još nije uključeno</string>
@@ -435,6 +420,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Stavlja prvi redak na sredinu zaslona dok je vrtuljak prikazan, samo kad cijeli redak stane: redak s više kartica nego što stane ostaje lijevo. Vraća se ulijevo kad siđeš do njega."</string>
     <string name="performance_mode">Način performansi</string>
     <string name="performance_mode_desc">Olakšava Nuvio na sporijim uređajima: bez zamućenja, širenja plakata, najava na početnom zaslonu i pomičnih slika, manje pozadine, a ažuriranja čekaju dok pregledavaš. Tvoje se postavke vraćaju kad je isključen.</string>
+    <string name="layout_turned_off_by_performance_mode">Isključio ga je Način performansi. Uključite ga ovdje da biste ga ipak koristili.</string>
     <string name="performance_mode_automatic">Automatski</string>
     <string name="performance_mode_automatic_desc">Uključen na uređajima s 2 GB memorije ili manje ili kad početni zaslon stalno zapinje.</string>
     <string name="performance_mode_automatic_on">Automatski (uključeno)</string>

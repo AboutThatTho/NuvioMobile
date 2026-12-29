@@ -223,6 +223,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.rewindAlways] = s.rewindAlways
     p[Keys.channelsAhead] = s.channelsAhead
     p[Keys.captionsByDefault] = s.captionsByDefault
+    p[Keys.replaySpeedPercent] = s.replaySpeedPercent
     val subtitleAppearance = s.subtitleAppearance.clamped()
     p[Keys.subtitleSizePercent] = subtitleAppearance.sizePercent
     p[Keys.subtitleVerticalOffsetPercent] = subtitleAppearance.verticalOffsetPercent

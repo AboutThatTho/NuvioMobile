@@ -2,6 +2,9 @@ package com.nuvio.tv.livetv.data
 
 import android.os.SystemClock
 import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.core.runtime.BackgroundJobs
+import com.nuvio.tv.core.runtime.JobNeed
+import com.nuvio.tv.core.runtime.JobTurns
 import com.nuvio.tv.livetv.home.LiveTvHomeFocus
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -43,6 +46,7 @@ object BackgroundWork {
     private const val MAX_REMOTE_HOLD_MS = 500L
     private const val AFTER_PLAYER_GAP_MS = 750L
     private const val AFTER_PLAYER_MAX_MS = 5_000L
+    private const val HEAVY_LIMIT_MS = 20 * 60_000L
 
     fun noteRemoteInput(at: Long) {
         lastRemoteInputAt = at
@@ -266,7 +270,7 @@ object BackgroundWork {
     val guideBuilding = MutableStateFlow(false)
 
     /** One heavy job at a time: the next one waits for the one under way, instead of both running together. */
-    private val oneAtATime = kotlinx.coroutines.sync.Mutex()
+    private val oneAtATime = JobTurns(ready = {}, overdue = BackgroundJobs::reportOverdue)
 
     suspend fun <T> heavy(block: suspend () -> T): T {
         heavyJobs.update { it + 1 }
@@ -274,7 +278,7 @@ object BackgroundWork {
             // At start-up the guide and Sports' channel search both started within moments of
             // each other (often with the scores update too), and together they kept a slower box
             // busy for minutes. One after the other they take the same work, but never pile up.
-            return oneAtATime.withLock { block() }
+            return oneAtATime.run("Guide or Sports channel search", JobNeed.SOON, HEAVY_LIMIT_MS, block)
         } finally { heavyJobs.update { (it - 1).coerceAtLeast(0) } }
     }
 

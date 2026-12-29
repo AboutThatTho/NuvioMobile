@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Otevřete Nuvio v telefonu a zkuste to znovu.</string>
     <string name="tv_link_party_open">Povolit hostům přidávat skladby</string>
     <string name="tv_link_party_ask">Skladby nejprve schválit</string>
+    <string name="tv_link_switch">Přepnout TV</string>
+    <string name="tv_link_not_listed">Nevidíte svou TV? Otevřete na ní Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s je v pohotovostním režimu. Probudíte ji libovolným tlačítkem.</string>
+    <string name="tv_link_box_start">Ovládat jiné aplikace</string>
+    <string name="tv_link_box_code">Zadejte kód zobrazený na TV.</string>
+    <string name="tv_link_box_wrong">To není kód z TV. Zkuste to znovu.</string>
+    <string name="tv_link_dont_allow">Nepovolit</string>
+    <string name="tv_link_not_now">Na %1$s nikdo neodpověděl. Vyberte ji a zeptejte se znovu.</string>
 </resources>

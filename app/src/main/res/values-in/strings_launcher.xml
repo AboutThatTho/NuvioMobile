@@ -111,6 +111,7 @@
     <string name="self_setup_step_checks">"Memeriksa yang bisa diputar TV ini dan kecepatan internet Anda…"</string>
     <string name="self_setup_step_signin">"Masuk ke Nuvio di ponsel, atau lewati di sana."</string>
     <string name="self_setup_step_accounts">"Hubungkan akun Anda di ponsel, atau lewati di sana."</string>
+    <string name="setup_phone_go_back">"Terhubung. Kembali ke halaman penyiapan di ponsel."</string>
     <string name="self_setup_needs_code">"Masukkan kode penyandingan di ponsel."</string>
     <string name="self_setup_done">"Selesai. Tekan Beranda untuk mencobanya."</string>
     <string name="self_setup_failed">"Penyiapan gagal: %1$s"</string>
@@ -122,8 +123,6 @@
     <string name="setup_flow_step_of">"Langkah %1$d dari %2$d"</string>
     <string name="setup_flow_title">"Jadikan Nuvio Layar Utama Anda"</string>
     <string name="setup_flow_welcome_body">"Beberapa langkah cepat membuat tombol Beranda membuka Nuvio dan menampilkan notifikasi TV Anda."</string>
-    <string name="setup_compile_title">"Menyiapkan semuanya untuk Anda…"</string>
-    <string name="setup_compile_body">"Ini hanya perlu sekitar satu menit."</string>
     <string name="preflight_item_dev">"Opsi Pengembang"</string>
     <string name="preflight_place_fire">"Pengaturan → Fire TV Saya"</string>
     <string name="preflight_place_google">"Pengaturan → Sistem"</string>
@@ -160,18 +159,6 @@
     <string name="setup_step_done">"Langkah ini sudah selesai."</string>
     <string name="setup_computer_title">"Siapkan dari Komputer"</string>
     <string name="setup_computer_intro">"Di komputer pada Wi-Fi yang sama dengan ADB terpasang, hubungkan ke TV ini, lalu jalankan perintah di bawah."</string>
-    <string name="setup_finish_title">"Menyiapkan Semuanya"</string>
-    <string name="setup_finish_body">Nuvio dapat mengoptimalkan diri untuk TV ini agar lancar sejak awal.</string>
-    <string name="setup_finish_optimize">"Optimalkan Sekarang"</string>
-<string name="setup_finish_optimize_note">Perlu sekitar satu menit.</string>
-    <string name="setup_finish_skip_hint">Berjalan sendiri saat TV siaga.</string>
-    <string name="setup_finish_working">"Mengoptimalkan… Perlu Sekitar Satu Menit"</string>
-    <string name="setup_suggest_title">"Pengaturan yang Disarankan untuk TV Ini"</string>
-    <string name="setup_suggest_body">"Nuvio telah memeriksa yang bisa diputar TV ini. Perubahan ini seharusnya membuat pemutaran lebih lancar."</string>
-    <string name="setup_suggest_apply">"Terapkan Saran"</string>
-<string name="setup_suggest_apply_note">Batalkan di Pengaturan → Pemutaran.</string>
-    <string name="setup_suggest_keep">"Pertahankan Pengaturan Saya"</string>
-<string name="setup_suggest_keep_note">Pemutaran tetap seperti sekarang.</string>
     <string name="launcher_tool_check_home">"Periksa Tombol Beranda"</string>
     <string name="launcher_tool_check_home_desc">"Menunjukkan launcher yang terbuka saat Anda menekan Beranda."</string>
     <string name="launcher_tool_restore">"Kembali ke Launcher Bawaan TV"</string>
@@ -399,8 +386,6 @@
     </plurals>
     <string name="button_mapper_previous">"Sebelumnya"</string>
     <string name="button_mapper_refresh">"Segarkan"</string>
-    <string name="setup_compile_why">Mengapa Saya Melihat Ini?</string>
-    <string name="setup_compile_why_body">Setelah instalasi atau pembaruan baru, aplikasi yang tidak dipasang lewat Google Play Store perlu langkah “optimasi”. Nuvio Launcher menundanya sampai pertama kali Anda menaruh perangkat ke mode siaga, sehingga bisa langsung dipakai setelah dipasang.\n\nOptimasi membuat aplikasi berjalan lebih efisien, mulus, dan andal. Ini hanya terjadi sekali setelah setiap pembaruan.</string>
     <string name="preflight_checking">Memeriksa %1$s…</string>
     <string name="preflight_is_on">%1$s aktif</string>
     <string name="preflight_is_off">%1$s belum aktif</string>
@@ -429,6 +414,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Menempatkan baris pertama di tengah layar saat korsel tampil, hanya jika seluruh baris muat: baris dengan kartu lebih banyak dari ruang layar tetap di kiri. Baris bergeser kembali ke kiri saat Anda turun ke sana."</string>
     <string name="performance_mode">Mode Performa</string>
     <string name="performance_mode_desc">Membuat Nuvio lebih ringan di perangkat lambat: tanpa blur, poster yang melebar, trailer di Beranda atau gambar bergerak, latar lebih kecil, dan pembaruan menunggu selagi Anda menjelajah. Pengaturan Anda kembali saat dimatikan.</string>
+    <string name="layout_turned_off_by_performance_mode">Dinonaktifkan oleh Mode Performa. Aktifkan di sini untuk tetap menggunakannya.</string>
     <string name="performance_mode_automatic">Otomatis</string>
     <string name="performance_mode_automatic_desc">Aktif untuk perangkat bermemori 2 GB atau kurang, atau saat Beranda terus tersendat.</string>
     <string name="performance_mode_automatic_on">Otomatis (Aktif)</string>

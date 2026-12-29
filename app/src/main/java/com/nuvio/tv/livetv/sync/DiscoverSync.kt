@@ -286,12 +286,13 @@ internal enum class DiscoverList(val wire: String, val features: List<String>) {
     companion object {
         private val BOOLEANS = mapOf(
             "discover" to listOf(
+                "personalized",
                 "ratings_enabled", "ask_after_film", "picked_row", "genre_rows", "because_row", "gems_row", "tiles_row_chosen",
                 "mixes_row", "send_to_trackers", "use_tracker_ratings", "country_shelf"
             ),
             "discover_mixes" to listOf("pick_sources")
         )
-        private val TEXTS = listOf("saved_slices", "taste_row", "shelf_country")
+        private val TEXTS = listOf("saved_slices", "taste_row", "shelf_country", "classic_catalog")
         private val SETS = listOf("leave_out_genres", "leave_out_languages")
 
         private fun prefixed(prefs: Preferences, prefix: String, usable: (String, String) -> Boolean): Map<String, String> =

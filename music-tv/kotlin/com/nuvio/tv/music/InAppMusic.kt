@@ -1,9 +1,11 @@
 package com.nuvio.tv.music
 
 import android.content.Context
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.youtube.AccountScope
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import com.nuvio.tv.core.tvlink.OnTvParty
@@ -47,6 +50,11 @@ internal object InAppMusic {
     val isReady: Boolean get() = player?.isReady == true
 
     val isPlayingNow: Boolean get() = player?.isPlayingNow == true
+
+    /** The speed songs play at. */
+    val speed: Float get() = MusicRuntime.current?.musicSettings?.playbackSpeed?.value ?: 1f
+
+    fun setSpeed(speed: Float) { player?.setPlaybackSpeed(speed) }
 
     /** The open Music for the profile in use, opened first when it isn't. Its saved files are read off the main thread. */
     suspend fun open(context: Context, profile: Int = YouTubeAccountScopes.activeProfile): MusicRuntime =
@@ -83,11 +91,21 @@ internal object InAppMusic {
         player.playQueue(songs, start)
     }
 
-    /** Adds [song] to the queue, right after the one on when [next]; with nothing on it plays. */
+    /** Adds [song] to the queue, right after the one on when [next]; with nothing on, or only a station that was stopped, it plays. */
     suspend fun queue(context: Context, song: Song, next: Boolean) {
         val player = open(context).musicPlayer
         player.init(context)
-        if (next) player.enqueueNext(song) else player.enqueue(song)
+        when {
+            RadioStation.isRadio(player.state.value.song) && !player.isPlayingNow -> player.playQueue(listOf(song))
+            next -> player.enqueueNext(song)
+            else -> player.enqueue(song)
+        }
+    }
+
+    /** [queue] from a menu, which is gone before Music has opened. */
+    fun queueFromMenu(context: Context, song: Song, next: Boolean) {
+        val app = context.applicationContext
+        scope.launch { runCatching { queue(app, song, next) }.onFailure { Log.w("InAppMusic", "couldn't queue", it) } }
     }
 
     /** The song [id] at [at] in what comes next: plays it now, or with [remove] takes it off. */

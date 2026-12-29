@@ -117,6 +117,7 @@
     <string name="self_setup_step_checks">"Bu TV\'nin neleri oynatabildiği ve internet hızın kontrol ediliyor…"</string>
     <string name="self_setup_step_signin">"Telefonundan Nuvio\'ya giriş yap veya orada atla."</string>
     <string name="self_setup_step_accounts">"Hesaplarını telefonundan bağla veya orada atla."</string>
+    <string name="setup_phone_go_back">"Bağlandı. Telefonundaki kurulum sayfasına dön."</string>
     <string name="self_setup_needs_code">"Eşleştirme kodunu telefonuna gir."</string>
     <string name="self_setup_done">"Bitti. Denemek için Home\'a bas."</string>
     <string name="self_setup_failed">"Kurulum başarısız: %1$s"</string>
@@ -128,8 +129,6 @@
     <string name="setup_flow_step_of">"Adım %1$d / %2$d"</string>
     <string name="setup_flow_title">"Nuvio\'yu Ana Ekranın Yap"</string>
     <string name="setup_flow_welcome_body">"Birkaç hızlı adımla Home tuşu Nuvio\'yu açar ve TV\'nin bildirimleri görünür."</string>
-    <string name="setup_compile_title">"Senin için hazırlanıyor…"</string>
-    <string name="setup_compile_body">"Bu yalnızca bir dakika sürer."</string>
     <string name="preflight_item_dev">"Geliştirici Seçenekleri"</string>
     <string name="preflight_place_fire">"Ayarlar → Fire TV\'m"</string>
     <string name="preflight_place_google">"Ayarlar → Sistem"</string>
@@ -166,18 +165,6 @@
     <string name="setup_step_done">"Bu adım zaten tamam."</string>
     <string name="setup_computer_title">"Bilgisayardan Kur"</string>
     <string name="setup_computer_intro">"Aynı Wi-Fi\'da, ADB yüklü bir bilgisayarda bu TV\'ye bağlan, sonra aşağıdaki komutu çalıştır."</string>
-    <string name="setup_finish_title">"Her Şey Hazırlanıyor"</string>
-    <string name="setup_finish_body">Nuvio kendini bu TV için iyileştirip baştan itibaren akıcı çalışabilir.</string>
-    <string name="setup_finish_optimize">"Şimdi İyileştir"</string>
-<string name="setup_finish_optimize_note">Yaklaşık bir dakika sürer.</string>
-    <string name="setup_finish_skip_hint">Bekleme modunda kendiliğinden olur.</string>
-    <string name="setup_finish_working">"İyileştiriliyor… Yaklaşık Bir Dakika Sürer"</string>
-    <string name="setup_suggest_title">"Bu TV için Önerilen Ayarlar"</string>
-    <string name="setup_suggest_body">"Nuvio bu TV\'nin neleri oynatabildiğini kontrol etti. Bu değişiklikler oynatmayı daha akıcı yapmalı."</string>
-    <string name="setup_suggest_apply">"Önerileri Uygula"</string>
-<string name="setup_suggest_apply_note">Ayarlar → Oynatma bölümünden geri alabilirsin.</string>
-    <string name="setup_suggest_keep">"Ayarlarımı Koru"</string>
-<string name="setup_suggest_keep_note">Oynatma şimdiki gibi kalır.</string>
     <string name="launcher_tool_check_home">"Home Tuşunu Kontrol Et"</string>
     <string name="launcher_tool_check_home_desc">"Home\'a bastığında hangi launcher\'ın açıldığını gösterir."</string>
     <string name="launcher_tool_restore">"TV\'nin Kendi Launcher\'ına Dön"</string>
@@ -402,8 +389,6 @@
         <item quantity="one">"%1$d saat"</item>
         <item quantity="other">"%1$d saat"</item>
     </plurals>
-    <string name="setup_compile_why">Bunu neden görüyorum?</string>
-    <string name="setup_compile_why_body">Yeni kurulum veya güncellemeden sonra Google Play Store dışından yüklenen uygulamalar bir “iyileştirme” adımı gerektirir. Nuvio Launcher bu adımı cihazınızı ilk kez bekleme moduna alana kadar erteler, böylece kurulumdan hemen sonra kullanmaya başlayabilirsiniz.\n\nİyileştirme, uygulamanın daha verimli, akıcı ve güvenilir çalışmasını sağlar. Her güncellemeden sonra yalnızca bir kez olur.</string>
     <string name="preflight_checking">%1$s kontrol ediliyor…</string>
     <string name="preflight_is_on">%1$s açık</string>
     <string name="preflight_is_off">%1$s henüz açık değil</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Karusel görünürken ilk satırı ekranın ortasına koyar, yalnızca satırın tamamı sığıyorsa: ekrana sığandan fazla kartı olan satır solda kalır. Satıra indiğinde yeniden sola kayar."</string>
     <string name="performance_mode">Performans modu</string>
     <string name="performance_mode_desc">Yavaş cihazlarda Nuvio\'yu hafifletir: bulanıklık, genişleyen posterler, Ana Sayfa\'da fragmanlar ve hareketli görseller yok, arka planlar küçük, siz gezinirken güncellemeler bekler. Kapatınca ayarlarınız geri gelir.</string>
+    <string name="layout_turned_off_by_performance_mode">Performans modu bunu kapattı. Yine de kullanmak için buradan açın.</string>
     <string name="performance_mode_automatic">Otomatik</string>
     <string name="performance_mode_automatic_desc">2 GB veya daha az belleği olan cihazlarda ya da Ana Sayfa sürekli takıldığında açık.</string>
     <string name="performance_mode_automatic_on">Otomatik (açık)</string>

@@ -817,7 +817,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  播放栏布局"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  添加播放列表分组"</string>
     <string name="iptv_gear_quick_channels_back">"‹  快捷频道"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"应用中包含的内容、它们在侧边菜单中的顺序，以及打开时的页面。关闭的页面在所有位置都会关闭。"</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"应用中包含的内容、它们在侧边菜单中的顺序，以及打开时的页面。"</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"按 OK 打开或关闭页面。方向箭头可在菜单中上移或下移。"</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"关：“设置”从侧边菜单中移除。首页顶部的齿轮仍可打开它。"</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio 页面与 Live TV 页面之间的细线。关：页面之间更紧凑。"</string>
@@ -900,7 +900,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">一旦你的节目（观看记录、资料库或提醒）有新剧集即将播出，它就会单独出现在菜单中</string>
     <string name="iptv_settings_always_in_the_menu">始终在菜单中</string>
     <string name="iptv_settings_live_tv_subtitle">节目单、录制、首页上的 Live TV 行，以及搜索中的频道</string>
-    <string name="iptv_settings_sports_subtitle">体育页面、比赛提醒和信息条上的比分</string>
     <string name="iptv_settings_on_demand_subtitle_off">关闭：没有 On Demand 页面，搜索或信号源列表中也没有 On Demand</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">不在菜单中。你的提供方的电影和剧集仍会显示在搜索和信号源列表中</string>
     <string name="iptv_settings_on_demand_subtitle">你的提供方的电影和剧集：页面、搜索和信号源列表中都有</string>

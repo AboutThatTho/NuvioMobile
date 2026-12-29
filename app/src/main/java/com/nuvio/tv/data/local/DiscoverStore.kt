@@ -9,6 +9,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.discover.sync.ImportChange
 import com.nuvio.tv.core.discover.sync.OutAction
 import com.nuvio.tv.domain.model.DiscoverAskTarget
+import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.DiscoverProfile
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
@@ -22,11 +23,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -40,8 +43,11 @@ private const val OUT_FIELD = '\u001F'
 @Singleton
 class DiscoverStore @Inject constructor(
     private val factory: ProfileDataStoreFactory,
-    private val profileManager: ProfileManager
+    private val profileManager: ProfileManager,
+    layout: LayoutPreferenceDataStore
 ) {
+    private val personalized = booleanPreferencesKey("personalized") // sync-check: ok: DiscoverSync carries it, to devices and backups
+    private val classicCatalog = stringPreferencesKey("classic_catalog") // sync-check: ok: DiscoverSync carries it, to devices and backups
     private val ratingsEnabled = booleanPreferencesKey("ratings_enabled")
     private val askAfterFilm = booleanPreferencesKey("ask_after_film")
     private val pickedRow = booleanPreferencesKey("picked_row")
@@ -68,6 +74,18 @@ class DiscoverStore @Inject constructor(
     val profile: Flow<DiscoverProfile> = profileManager.activeProfileId.flatMapLatest { id ->
         factory.get(id, FEATURE).data.map { readProfile(id, it) }
     }.distinctUntilChanged().flowOn(Dispatchers.Default)
+
+    /** [on] as last seen, for a page that is drawn before it can be read. */
+    @Volatile var onNow = true
+        private set
+
+    @Volatile var personalizedNow = true
+        private set
+
+    /** Whether Discover makes picks for this profile: the page is on and personalized. Off, nothing of it runs or shows on Home. */
+    val on: Flow<Boolean> = combine(profile.map { it.settings.personalized }.distinctUntilChanged().onEach { personalizedNow = it }, layout.discoverLocation) { personalized, place ->
+        personalized && place != DiscoverLocation.OFF
+    }.distinctUntilChanged().onEach { onNow = it }
 
     fun offerAsk(target: DiscoverAskTarget) {
         _pendingAsk.value = target
@@ -218,6 +236,8 @@ class DiscoverStore @Inject constructor(
     suspend fun update(profileId: Int, transform: (DiscoverSettings) -> DiscoverSettings) {
         factory.get(profileId, FEATURE).edit {
             val next = transform(readSettings(it))
+            it[personalized] = next.personalized
+            it[classicCatalog] = next.classicCatalog
             it[ratingsEnabled] = next.ratingsEnabled
             it[askAfterFilm] = next.askAfterFilm
             it[pickedRow] = next.pickedRow
@@ -242,6 +262,8 @@ class DiscoverStore @Inject constructor(
     suspend fun profileOf(profileId: Int): DiscoverProfile = readProfile(profileId, factory.get(profileId, FEATURE).data.first())
 
     internal fun readSettings(p: Preferences) = DiscoverSettings(
+        personalized = p[personalized] ?: true,
+        classicCatalog = p[classicCatalog].orEmpty(),
         ratingsEnabled = p[ratingsEnabled] ?: true,
         askAfterFilm = p[askAfterFilm] ?: true,
         pickedRow = p[pickedRow] ?: true,

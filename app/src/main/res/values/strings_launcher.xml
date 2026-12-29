@@ -141,6 +141,7 @@
 <string name="self_setup_step_checks">Checking what this TV can play and your internet speed…</string>
 <string name="self_setup_step_signin">Sign in to Nuvio on your phone, or skip it there.</string>
 <string name="self_setup_step_accounts">Connect your accounts on your phone, or skip them there.</string>
+<string name="setup_phone_go_back">Connected. Go back to the setup page on your phone.</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
     
@@ -186,10 +187,6 @@
 <string name="setup_flow_title">Make Nuvio Your Home Screen</string>
     
 <string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications.</string>
-<string name="setup_compile_title">Getting things set up for you…</string>
-<string name="setup_compile_body">This should only take a minute.</string>
-<string name="setup_compile_why">Why Am I Seeing This?</string>
-<string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Nuvio Launcher postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
 <string name="preflight_item_dev">Developer Options</string>
 <string name="preflight_place_fire">Settings → My Fire TV</string>
 <string name="preflight_place_google">Settings → System</string>
@@ -269,18 +266,6 @@
 <string name="setup_step_done">This step is already done.</string>
 <string name="setup_computer_title">Set Up from a Computer</string>
 <string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
-<string name="setup_finish_title">Getting Everything Ready</string>
-<string name="setup_finish_body">Nuvio can optimize itself for this TV, so it runs smoothly from the start.</string>
-<string name="setup_finish_optimize">Optimize Now</string>
-<string name="setup_finish_optimize_note">Takes about a minute.</string>
-<string name="setup_finish_skip_hint">It happens by itself in standby.</string>
-<string name="setup_finish_working">Optimizing… This Takes About a Minute</string>
-<string name="setup_suggest_title">Suggested Settings for This TV</string>
-<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother.</string>
-<string name="setup_suggest_apply">Apply Suggestions</string>
-<string name="setup_suggest_apply_note">You can undo them in Settings → Playback.</string>
-<string name="setup_suggest_keep">Keep My Settings</string>
-<string name="setup_suggest_keep_note">Playback stays as it is now.</string>
 <string name="launcher_tool_check_home">Check the Home Button</string>
 <string name="launcher_tool_check_home_desc">Shows which launcher opens when you press Home.</string>
 <string name="launcher_tool_restore">Go Back to the TV\'s Own Launcher</string>
@@ -604,6 +589,7 @@
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>
     <string name="performance_mode">Performance Mode</string>
     <string name="performance_mode_desc">Makes Nuvio lighter on slower boxes: no blur, expanding posters, trailers on Home or moving artwork, smaller backdrops, and updates wait while you browse. Your own settings come back when it is off.</string>
+    <string name="layout_turned_off_by_performance_mode">Turned off by Performance Mode. Turn it on here to use it anyway.</string>
     <string name="performance_mode_automatic">Automatic</string>
     <string name="performance_mode_automatic_desc">On for boxes with 2 GB of memory or less, or when Home keeps stuttering.</string>
     <string name="performance_mode_automatic_on">Automatic (On)</string>

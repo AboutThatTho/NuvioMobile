@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">உங்கள் மொபைலில் Nuvio-ஐத் திறந்து, மீண்டும் முயலவும்.</string>
     <string name="tv_link_party_open">விருந்தினர்கள் பாடல்களைச் சேர்க்கலாம்</string>
     <string name="tv_link_party_ask">முதலில் பாடல்களை அனுமதி</string>
+    <string name="tv_link_switch">டிவியை மாற்று</string>
+    <string name="tv_link_not_listed">உங்கள் டிவி தெரியவில்லையா? அதில் Nuvio Launcher-ஐத் திறக்கவும்.</string>
+    <string name="tv_link_asleep">%1$s காத்திருப்பில் உள்ளது. எழுப்ப ஏதேனும் ஒரு பொத்தானை அழுத்தவும்.</string>
+    <string name="tv_link_box_start">பிற செயலிகளைக் கட்டுப்படுத்து</string>
+    <string name="tv_link_box_code">டிவியில் தெரியும் குறியீட்டை உள்ளிடவும்.</string>
+    <string name="tv_link_box_wrong">இது டிவியில் உள்ள குறியீடு அல்ல. மீண்டும் முயலுங்கள்.</string>
+    <string name="tv_link_dont_allow">அனுமதிக்க வேண்டாம்</string>
+    <string name="tv_link_not_now">%1$s-இல் யாரும் பதிலளிக்கவில்லை. மீண்டும் கேட்க அதைத் தேர்ந்தெடுக்கவும்.</string>
 </resources>

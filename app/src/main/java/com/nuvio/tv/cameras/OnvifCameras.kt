@@ -2,10 +2,10 @@ package com.nuvio.tv.cameras
 
 import android.util.Base64
 import android.util.Log
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.net.DatagramPacket
@@ -34,7 +34,7 @@ internal object OnvifCameras {
     private const val TAG = "OnvifCameras"
     private const val SEARCH_MS = 3_000
     private val client by lazy {
-        OkHttpClient.Builder().connectTimeout(4, TimeUnit.SECONDS).readTimeout(6, TimeUnit.SECONDS).build()
+        SharedHttp.builder().connectTimeout(4, TimeUnit.SECONDS).readTimeout(6, TimeUnit.SECONDS).build()
     }
 
     /** Asks the network which cameras are there; takes about 3 seconds. */

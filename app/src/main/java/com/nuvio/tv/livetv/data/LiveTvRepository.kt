@@ -160,6 +160,8 @@ class LiveTvRepository @Inject constructor(
     val status: StateFlow<LiveTvStatus> = _status.asStateFlow()
 
     private var initialized = false
+    /** Whether any recording is set (told by the recording scheduler). */
+    @Volatile internal var recordingsSet: () -> Boolean = { false }
     /** The start-up update check has run (later checks may start). */
     @Volatile private var firstCheckDone = false
 
@@ -214,6 +216,7 @@ class LiveTvRepository @Inject constructor(
             firstCheckDone = true
             // The box waking from standby: check straight away (the timer doesn't run while it sleeps).
             registerWakeCheck()
+            scope.launch { followPageSwitch() }
             // Then keep checking while the app stays open. TV boxes keep the app running for
             // days (Home only sends it to the background), and the check used to happen only
             // when the app started: the guide ran out after a day or two and never refreshed
@@ -221,6 +224,7 @@ class LiveTvRepository @Inject constructor(
             while (true) {
                 delay(STALE_CHECK_MS)
                 com.nuvio.tv.core.launcher.LauncherInFront.await() // Checks on return instead
+                if (!inUse()) continue
                 runCatching { refreshStale() }.onFailure { Log.w(TAG, "Update check failed", it) }
             }
         }
@@ -233,7 +237,7 @@ class LiveTvRepository @Inject constructor(
         if (wakeReceiver != null) return
         val receiver = object : android.content.BroadcastReceiver() {
             override fun onReceive(c: Context?, intent: android.content.Intent?) {
-                refreshIfStale()
+                scope.launch { if (inUse()) refreshIfStale() }
             }
         }
         runCatching {
@@ -499,8 +503,7 @@ class LiveTvRepository @Inject constructor(
         compactJob?.cancel()
         compactJob = scope.launch {
             delay(30_000)
-            BackgroundWork.awaitIdle()
-            mutex.withLock { withContext(Dispatchers.IO) { guideDb.compact() } }
+            com.nuvio.tv.core.runtime.BackgroundJobs.run("Tidying the guide", com.nuvio.tv.core.runtime.JobNeed.LATER) { mutex.withLock { withContext(Dispatchers.IO) { guideDb.compact() } } }
         }
     }
 

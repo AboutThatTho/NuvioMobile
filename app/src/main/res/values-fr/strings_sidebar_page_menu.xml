@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Découvrir passe dans Recherche. À rétablir dans Paramètres › Barre latérale"</string>
     <string name="sidebar_page_hide_calendar">"Revient tout seul quand vos séries ont des épisodes à venir. Désactivez-le complètement dans Paramètres › Barre latérale"</string>
     <string name="sidebar_page_hide_live_tv">"Désactive aussi la rangée TV en direct de l\'accueil et les chaînes dans Recherche. À rétablir dans Paramètres › Barre latérale"</string>
-    <string name="sidebar_page_hide_sports">"Désactive aussi les rappels de matchs et les scores. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_sports_stays_on">"Les équipes suivies, les rappels de matchs et les scores dans la TV en direct restent actifs."</string>
     <string name="sidebar_page_hide_on_demand">"Les films et séries restent dans Recherche. À rétablir dans Paramètres › Barre latérale"</string>
     <string name="sidebar_page_hide_recordings">"Enregistrements reste dans TV en direct. À rétablir dans Paramètres › Barre latérale"</string>
     <string name="sidebar_page_hide_downloads">"Téléchargements reste dans À la demande et Bibliothèque. À rétablir dans Paramètres › Barre latérale"</string>

@@ -113,6 +113,7 @@
     <string name="self_setup_step_checks">"Annak ellenőrzése, mit tud lejátszani a TV, és milyen gyors a neted…"</string>
     <string name="self_setup_step_signin">"Jelentkezz be a Nuvióba a telefonodon, vagy ott hagyd ki."</string>
     <string name="self_setup_step_accounts">"Csatlakoztasd a fiókjaidat a telefonodon, vagy ott hagyd ki."</string>
+    <string name="setup_phone_go_back">"Csatlakoztatva. Térj vissza a beállítási oldalra a telefonodon."</string>
     <string name="self_setup_needs_code">"Írd be a párosítási kódot a telefonodon."</string>
     <string name="self_setup_done">"Kész. Nyomd meg a Home gombot, és próbáld ki."</string>
     <string name="self_setup_failed">"A beállítás nem sikerült: %1$s"</string>
@@ -124,8 +125,6 @@
     <string name="setup_flow_step_of">"%1$d. lépés / %2$d"</string>
     <string name="setup_flow_title">"Legyen a Nuvio a kezdőképernyőd"</string>
     <string name="setup_flow_welcome_body">"Néhány gyors lépés, és a Home gomb a Nuviót nyitja meg, a TV értesítései pedig megjelennek."</string>
-    <string name="setup_compile_title">"Mindent előkészítünk neked…"</string>
-    <string name="setup_compile_body">"Ez csak egy percig tart."</string>
     <string name="preflight_item_dev">"Fejlesztői beállítások"</string>
     <string name="preflight_place_fire">"Beállítások → Fire TV"</string>
     <string name="preflight_place_google">"Beállítások → Rendszer"</string>
@@ -162,18 +161,6 @@
     <string name="setup_step_done">"Ez a lépés már kész."</string>
     <string name="setup_computer_title">"Beállítás számítógépről"</string>
     <string name="setup_computer_intro">"Ugyanazon a Wi-Fi-n lévő, ADB-vel ellátott számítógépről csatlakozz ehhez a TV-hez, majd futtasd a lenti parancsot."</string>
-    <string name="setup_finish_title">"Minden előkészítése"</string>
-    <string name="setup_finish_body">A Nuvio optimalizálhatja magát ehhez a TV-hez, hogy az elejétől gördülékeny legyen.</string>
-    <string name="setup_finish_optimize">"Optimalizálás most"</string>
-<string name="setup_finish_optimize_note">Nagyjából egy perc.</string>
-    <string name="setup_finish_skip_hint">Készenlétben magától megtörténik.</string>
-    <string name="setup_finish_working">"Optimalizálás… Ez kb. egy perc"</string>
-    <string name="setup_suggest_title">"Javasolt beállítások ehhez a TV-hez"</string>
-    <string name="setup_suggest_body">"A Nuvio megnézte, mit tud lejátszani ez a TV. Ezekkel gördülékenyebb lehet a lejátszás."</string>
-    <string name="setup_suggest_apply">"Javaslatok alkalmazása"</string>
-<string name="setup_suggest_apply_note">Visszavonhatod: Beállítások → Lejátszás.</string>
-    <string name="setup_suggest_keep">"Maradjanak a beállításaim"</string>
-<string name="setup_suggest_keep_note">A lejátszás marad, ahogy most van.</string>
     <string name="launcher_tool_check_home">"A Home gomb ellenőrzése"</string>
     <string name="launcher_tool_check_home_desc">"Megmutatja, melyik indító nyílik meg a Home gombra."</string>
     <string name="launcher_tool_restore">"Vissza a TV saját indítójához"</string>
@@ -402,8 +389,6 @@
         <item quantity="other">"%1$d óra"</item>
     </plurals>
     <string name="button_mapper_previous">"Előző"</string>
-    <string name="setup_compile_why">Miért látom ezt?</string>
-    <string name="setup_compile_why_body">Új telepítés vagy frissítés után a nem a Google Play Áruházból telepített alkalmazásoknak egy „optimalizálási” lépés kell. A Nuvio Launcher ezt az eszköz első készenlétbe kapcsolásáig halasztja, hogy a telepítés után rögtön elkezdhesd.\n\nAz optimalizálás hatékonyabbá, simábbá és megbízhatóbbá teszi az alkalmazást. Minden frissítés után csak egyszer történik meg.</string>
     <string name="preflight_checking">%1$s ellenőrzése…</string>
     <string name="preflight_is_on">%1$s bekapcsolva</string>
     <string name="preflight_is_off">%1$s még nincs bekapcsolva</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Az első sort a képernyő közepére teszi, amíg a körhinta látszik, de csak ha az egész sor elfér: ha több kártya van benne, mint amennyi elfér, balra marad. Visszacsúszik balra, amikor lelépsz rá."</string>
     <string name="performance_mode">Teljesítmény mód</string>
     <string name="performance_mode_desc">Könnyebbé teszi a Nuviót a lassabb eszközökön: nincs elmosás, táguló plakát, előzetes a kezdőlapon vagy mozgó kép, kisebbek a hátterek, a frissítések pedig megvárják, amíg böngészel. Kikapcsolva visszaállnak a saját beállításaid.</string>
+    <string name="layout_turned_off_by_performance_mode">A Teljesítmény mód kikapcsolta. Kapcsold be itt, ha mégis használni szeretnéd.</string>
     <string name="performance_mode_automatic">Automatikus</string>
     <string name="performance_mode_automatic_desc">Bekapcsol 2 GB vagy kevesebb memóriájú eszközökön, vagy ha a kezdőlap folyton akadozik.</string>
     <string name="performance_mode_automatic_on">Automatikus (be)</string>

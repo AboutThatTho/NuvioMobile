@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Ανοίξτε το Nuvio στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
     <string name="tv_link_party_open">Οι καλεσμένοι προσθέτουν τραγούδια</string>
     <string name="tv_link_party_ask">Έγκριση τραγουδιών πρώτα</string>
+    <string name="tv_link_switch">Αλλαγή τηλεόρασης</string>
+    <string name="tv_link_not_listed">Δεν βλέπετε την τηλεόρασή σας; Ανοίξτε το Nuvio Launcher σε αυτήν.</string>
+    <string name="tv_link_asleep">Η συσκευή %1$s είναι σε αναμονή. Πατήστε οποιοδήποτε κουμπί για να ξυπνήσει.</string>
+    <string name="tv_link_box_start">Έλεγχος άλλων εφαρμογών</string>
+    <string name="tv_link_box_code">Πληκτρολογήστε τον κωδικό που εμφανίζεται στην τηλεόραση.</string>
+    <string name="tv_link_box_wrong">Δεν είναι αυτός ο κωδικός της τηλεόρασης. Δοκιμάστε ξανά.</string>
+    <string name="tv_link_dont_allow">Να μην επιτραπεί</string>
+    <string name="tv_link_not_now">Κανείς δεν απάντησε στο %1$s. Επιλέξτε το για να ρωτήσετε ξανά.</string>
 </resources>

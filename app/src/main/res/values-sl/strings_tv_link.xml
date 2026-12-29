@@ -26,4 +26,12 @@
     <string name="tv_link_open_on_phone">Odprite Nuvio na telefonu in poskusite znova.</string>
     <string name="tv_link_party_open">Gostje lahko dodajajo skladbe</string>
     <string name="tv_link_party_ask">Najprej odobri skladbe</string>
+    <string name="tv_link_switch">Zamenjaj televizor</string>
+    <string name="tv_link_not_listed">Ne vidite svojega televizorja? Na njem odprite Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s je v stanju pripravljenosti. Pritisnite poljuben gumb, da ga zbudite.</string>
+    <string name="tv_link_box_start">Upravljaj druge aplikacije</string>
+    <string name="tv_link_box_code">Vnesite kodo, prikazano na televizorju.</string>
+    <string name="tv_link_box_wrong">To ni koda na televizorju. Poskusite znova.</string>
+    <string name="tv_link_dont_allow">Ne dovoli</string>
+    <string name="tv_link_not_now">Na %1$s ni nihče odgovoril. Izberite ga, da vprašate znova.</string>
 </resources>

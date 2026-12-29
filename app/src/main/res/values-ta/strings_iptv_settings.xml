@@ -815,7 +815,7 @@
     <string name="iptv_gear_play_bar_layout_back">"‹  இயக்கப் பட்டி தளவமைப்பு"</string>
     <string name="iptv_gear_add_a_playlist_group_back">"‹  பிளேலிஸ்ட் குழுவைச் சேர்"</string>
     <string name="iptv_gear_quick_channels_back">"‹  விரைவு சேனல்கள்"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"ஆப்பில் என்ன உள்ளது, பக்க மெனுவில் அதன் வரிசை, ஆப் திறக்கும் பக்கம். முடக்கிய பக்கம் எங்கும் தெரியாது."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"ஆப்பில் என்ன உள்ளது, பக்க மெனுவில் அதன் வரிசை, ஆப் திறக்கும் பக்கம்."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK பக்கத்தை இயக்கும் அல்லது முடக்கும். அம்புகள் அதை மெனுவில் மேலே அல்லது கீழே நகர்த்தும்."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"முடக்கம்: அமைப்புகள் பக்க மெனுவிலிருந்து நீங்கும். முகப்பின் மேலுள்ள கியர் அதைத் திறக்கும்."</string>
     <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio பக்கங்களுக்கும் Live TV பக்கங்களுக்கும் இடையிலான மெல்லிய கோடு. முடக்கம்: பக்கங்கள் சற்று நெருக்கமாக இருக்கும்."</string>
@@ -898,7 +898,6 @@
     <string name="iptv_settings_calendar_subtitle_automatic">"உங்கள் நிகழ்ச்சிகளுக்கு (பார்த்த வரலாறு, நூலகம் அல்லது மணி) அத்தியாயங்கள் வரும்போது மெனுவில் தானே தோன்றும்"</string>
     <string name="iptv_settings_always_in_the_menu">"எப்போதும் மெனுவில்"</string>
     <string name="iptv_settings_live_tv_subtitle">"வழிகாட்டி, பதிவுகள், முகப்பில் Live TV வரிசை மற்றும் தேடலில் உள்ள சேனல்கள்"</string>
-    <string name="iptv_settings_sports_subtitle">"விளையாட்டுப் பக்கம், விளையாட்டு நினைவூட்டல்கள் மற்றும் தகவல் பட்டையில் உள்ள மதிப்பெண்கள்"</string>
     <string name="iptv_settings_on_demand_subtitle_off">"முடக்கம்: On Demand பக்கம் இல்லை, தேடலிலோ ஸ்ட்ரீம் பட்டியலிலோ On Demand இல்லை"</string>
     <string name="iptv_settings_on_demand_subtitle_no_menu">"மெனுவில் இல்லை. உங்கள் வழங்குநரின் திரைப்படங்கள் மற்றும் தொடர்கள் தேடலிலும் ஸ்ட்ரீம் பட்டியலிலும் இன்னும் தோன்றும்"</string>
     <string name="iptv_settings_on_demand_subtitle">"உங்கள் வழங்குநரின் திரைப்படங்கள் மற்றும் தொடர்கள்: பக்கம், தேடலில் மற்றும் ஸ்ட்ரீம் பட்டியலில்"</string>

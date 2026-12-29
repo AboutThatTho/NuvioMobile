@@ -117,6 +117,7 @@
     <string name="self_setup_step_checks">"Controleren wat deze tv kan afspelen en hoe snel je internet is…"</string>
     <string name="self_setup_step_signin">"Meld je op je telefoon aan bij Nuvio, of sla het daar over."</string>
     <string name="self_setup_step_accounts">"Koppel je accounts op je telefoon, of sla ze daar over."</string>
+    <string name="setup_phone_go_back">"Verbonden. Ga op je telefoon terug naar de instelpagina."</string>
     <string name="self_setup_needs_code">"Voer de koppelingscode in op je telefoon."</string>
     <string name="self_setup_done">"Klaar. Druk op Home om het te proberen."</string>
     <string name="self_setup_failed">"Instellen mislukt: %1$s"</string>
@@ -128,8 +129,6 @@
     <string name="setup_flow_step_of">"Stap %1$d van %2$d"</string>
     <string name="setup_flow_title">"Maak van Nuvio je startscherm"</string>
     <string name="setup_flow_welcome_body">"Met een paar snelle stappen opent de Home-knop Nuvio en zie je de meldingen van je tv."</string>
-    <string name="setup_compile_title">"Alles wordt voor je klaargezet…"</string>
-    <string name="setup_compile_body">"Dit duurt ongeveer een minuut."</string>
     <string name="preflight_item_dev">"Ontwikkelaarsopties"</string>
     <string name="preflight_place_fire">"Instellingen → Mijn Fire TV"</string>
     <string name="preflight_place_google">"Instellingen → Systeem"</string>
@@ -166,18 +165,6 @@
     <string name="setup_step_done">"Deze stap is al gedaan."</string>
     <string name="setup_computer_title">"Instellen vanaf een computer"</string>
     <string name="setup_computer_intro">"Verbind op een computer op dezelfde wifi met ADB geïnstalleerd met deze tv en voer dan de opdracht hieronder uit."</string>
-    <string name="setup_finish_title">"Alles wordt klaargemaakt"</string>
-    <string name="setup_finish_body">Nuvio kan zich voor deze tv optimaliseren, zodat het vanaf het begin soepel werkt.</string>
-    <string name="setup_finish_optimize">"Nu optimaliseren"</string>
-<string name="setup_finish_optimize_note">Duurt ongeveer een minuut.</string>
-    <string name="setup_finish_skip_hint">Het gebeurt vanzelf in stand-by.</string>
-    <string name="setup_finish_working">"Optimaliseren… duurt ongeveer een minuut"</string>
-    <string name="setup_suggest_title">"Aanbevolen instellingen voor deze tv"</string>
-    <string name="setup_suggest_body">"Nuvio heeft gecontroleerd wat deze tv kan afspelen. Deze wijzigingen zouden het afspelen soepeler moeten maken."</string>
-    <string name="setup_suggest_apply">"Suggesties toepassen"</string>
-<string name="setup_suggest_apply_note">Maak ze ongedaan in Instellingen → Afspelen.</string>
-    <string name="setup_suggest_keep">"Mijn instellingen houden"</string>
-<string name="setup_suggest_keep_note">Afspelen blijft zoals het nu is.</string>
     <string name="launcher_tool_check_home">"Home-knop controleren"</string>
     <string name="launcher_tool_check_home_desc">"Toont welke launcher opent als je op Home drukt."</string>
     <string name="launcher_tool_restore">"Terug naar de eigen launcher van de tv"</string>
@@ -402,8 +389,6 @@
         <item quantity="other">"%1$d uur"</item>
     </plurals>
     <string name="launcher_home_sports_live">"Live"</string>
-    <string name="setup_compile_why">Waarom zie ik dit?</string>
-    <string name="setup_compile_why_body">Na een nieuwe installatie of update hebben apps die niet via de Google Play Store zijn geïnstalleerd een ‘optimalisatiestap’ nodig. Nuvio Launcher stelt die uit tot je je streamingapparaat voor het eerst in stand-by zet, zodat je na het installeren direct aan de slag kunt.\n\nDoor optimalisatie werkt de app efficiënter, soepeler en betrouwbaarder. Dit gebeurt maar één keer na elke update.</string>
     <string name="preflight_checking">%1$s controleren…</string>
     <string name="preflight_is_on">%1$s is ingeschakeld</string>
     <string name="preflight_is_off">%1$s is nog niet ingeschakeld</string>
@@ -432,6 +417,7 @@
     <string name="layout_hero_landing_centred_row_sub">"Zet de eerste rij in het midden van het scherm zolang de carrousel te zien is, alleen als de hele rij past: een rij met meer kaarten dan er ruimte is, blijft links. Hij schuift terug naar links als je ernaartoe gaat."</string>
     <string name="performance_mode">Prestatiemodus</string>
     <string name="performance_mode_desc">Maakt Nuvio lichter op tragere kastjes: geen vervaging, uitvouwende posters, trailers op het startscherm of bewegende beelden, kleinere achtergronden, en updates wachten terwijl je bladert. Je eigen instellingen komen terug als hij uit staat.</string>
+    <string name="layout_turned_off_by_performance_mode">Uitgezet door Prestatiemodus. Zet het hier aan om het toch te gebruiken.</string>
     <string name="performance_mode_automatic">Automatisch</string>
     <string name="performance_mode_automatic_desc">Aan op kastjes met 2 GB geheugen of minder, of als het startscherm blijft haperen.</string>
     <string name="performance_mode_automatic_on">Automatisch (aan)</string>

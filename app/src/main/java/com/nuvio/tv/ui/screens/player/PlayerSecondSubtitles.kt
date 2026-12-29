@@ -91,6 +91,8 @@ internal fun PlayerRuntimeController.selectSecondAddonSubtitle(subtitle: Subtitl
             secondTimedCues = cues
             Log.i(PlayerRuntimeController.TAG, "Second subtitle ready id=${subtitle.id} cues=${cues.size}")
             attachSecondSubtitleViewFromMain()
+            // The main line often changes after this one: move clear of it at once, not when this line next changes.
+            launch { subtitleCueTracker.state.collect { relayoutSecondSubtitle() } }
             while (isActive && isCurrent()) {
                 renderSecondCuesAtCurrentPosition()
                 delay(SECOND_RENDER_INTERVAL_MS)
@@ -165,11 +167,10 @@ internal fun PlayerRuntimeController.renderSecondCuesAtCurrentPosition() {
     val merged = PlayerSubtitleUtils.mergeOverlappingCues(filtered)
     val key = activeSecondSubtitleKey ?: return
     val generation = activeSecondGeneration.takeIf { it != 0L } ?: return
-    val mainTexts = currentMainSubtitleTexts()
     secondMainHandler.post {
         if (activeSecondSubtitleKey != key || activeSecondGeneration != generation) return@post
         attachSecondSubtitleView(exoSubtitleViewRef?.get())
-        secondSubtitleViewRef?.get()?.let { view -> showSecondSubtitle(view, merged, mainTexts) }
+        secondSubtitleViewRef?.get()?.let { view -> showSecondSubtitle(view, merged) }
     }
 }
 
@@ -213,8 +214,7 @@ internal fun PlayerRuntimeController.attachSecondSubtitleView(main: SubtitleView
 /** Draws [cues] on the second line with its own style, placed above the main line or at the top. Main thread. */
 internal fun PlayerRuntimeController.showSecondSubtitle(
     view: SubtitleView,
-    cues: List<Cue>,
-    mainTexts: List<CharSequence>
+    cues: List<Cue>
 ) {
     val ui = _uiState.value
     val setting = ui.secondSubtitleStyle
@@ -224,7 +224,7 @@ internal fun PlayerRuntimeController.showSecondSubtitle(
         view.applySecondLineStyle(style)
         lastSecondLayout = Long.MIN_VALUE
     }
-    secondShownMainTexts = mainTexts
+    secondShownMainTexts = currentMainSubtitleTexts()
     placeSecondLine(view)
     val placed = if (setting.position == SecondSubtitlePosition.TOP) {
         cues.map {
@@ -239,7 +239,7 @@ internal fun PlayerRuntimeController.showSecondSubtitle(
     view.setCues(placed)
 }
 
-/** Re-places the second line (after a main style change or a resize). Main thread. */
+/** Re-places the second line (after the main line's text or style changes, or a resize). Main thread. */
 internal fun PlayerRuntimeController.relayoutSecondSubtitle() {
     if (Looper.myLooper() != Looper.getMainLooper()) return
     val view = secondSubtitleViewRef?.get() ?: return
@@ -271,6 +271,8 @@ private fun PlayerRuntimeController.placeSecondLine(view: SubtitleView) {
         EXO_SUBTITLE_BASE_SP_CONST * style.size / 100f,
         metrics
     )
+    // A main line that ends first leaves this one where it is: it doesn't drop halfway through being read.
+    currentMainSubtitleTexts().takeIf { it.isNotEmpty() }?.let { secondShownMainTexts = it }
     // Measured only when the main line's text, size or the width changes, not on every tick.
     val mainText = secondShownMainTexts.joinToString("\n")
     val measureKey = Triple(mainText, mainSizePx, view.width)
@@ -363,7 +365,10 @@ sealed class SecondSubtitleEvent : PlayerEvent() {
 internal fun PlayerRuntimeController.onSecondSubtitleEvent(event: SecondSubtitleEvent) {
     when (event) {
         // Dual subtitles: the second track runs on its own ticker (Exo only).
-        is SecondSubtitleEvent.Select -> selectSecondAddonSubtitle(event.subtitle)
+        is SecondSubtitleEvent.Select -> {
+            rememberSecondSubtitleOff(event.subtitle == null)
+            selectSecondAddonSubtitle(event.subtitle)
+        }
         is SecondSubtitleEvent.SetStyle -> {
             val next = event.change(_uiState.value.secondSubtitleStyle)
             _uiState.update { it.copy(secondSubtitleStyle = next) }
