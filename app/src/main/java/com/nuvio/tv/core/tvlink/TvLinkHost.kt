@@ -22,6 +22,8 @@ import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
+import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
+import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.sports.SportsEventCodec
 import com.nuvio.tv.livetv.sports.SportsLive
@@ -60,6 +62,10 @@ internal interface WatchedOnTv {
     fun request(): PlayOnTvRequest?
     /** Closes the player: it plays on another screen now. */
     fun leave()
+    /** What a watch party would watch; null for what can't be watched together. */
+    fun partyMedia(): PartyMedia? = null
+    /** Paused or gone back for this screen only, while the party went on. */
+    fun behindParty(): Boolean = false
 }
 
 /** The playlist a nuTube video on the TV is from ([com.nuvio.tv.youtube.TvLinkPlaylistHook]). */
@@ -100,6 +106,7 @@ internal object TvLinkHost : TvLinkOwner {
     private var advert: NsdManager.RegistrationListener? = null
     private var watching: Job? = null
     private val typing = TvTyping()
+    private var watchParty: TvWatchParty? = null
     /** The phone last told Don't Allow, and when it may be asked about again: at once the first time, in case that was a slip; after that not for a while, so a neighbour's phone can't keep putting the question up. */
     private var denied: Pair<String, Long>? = null
 
@@ -111,6 +118,7 @@ internal object TvLinkHost : TvLinkOwner {
         if (::context.isInitialized) return
         context = appContext.applicationContext
         name = deviceName(context)
+        watchParty = TvWatchParty(EntryPointAccessors.fromApplication(context, LauncherHostEntryPoint::class.java).partyRepository())
         scope.launch {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             server = withContext(Dispatchers.IO) {
@@ -227,6 +235,7 @@ internal object TvLinkHost : TvLinkOwner {
                         delay(if (box == null) 400L else 200L)
                     }
                 }
+                launch { watchParty?.changes?.collect { tell() } } // A message shouldn't wait for the next second
                 while (isActive) { tell(); delay(1_000) }
             }
         }
@@ -257,6 +266,9 @@ internal object TvLinkHost : TvLinkOwner {
                 // Only while Nuvio is in front: connecting doesn't take the screen from another app.
                 is PhoneSays.Page -> if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = message.route))
                 is PhoneSays.Party -> party(message)
+                is PhoneSays.WatchParty -> if (watchParty?.change(message, player) == true) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PARTY))
+                is PhoneSays.Say -> watchParty?.say(message)
+                is PhoneSays.React -> { watchParty?.react(message.emoji); return@launch }
                 is PhoneSays.Took -> if (given?.number == message.number) {
                     given = null
                     player?.leave()
@@ -296,7 +308,7 @@ internal object TvLinkHost : TvLinkOwner {
     }
 
     private fun tell() {
-        state.value = look().copy(awake = awake, given = given, typing = typing.look(), party = InAppMusic.party(), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
+        state.value = look().copy(awake = awake, given = given, typing = typing.look(), party = InAppMusic.party(), watchParty = watchParty?.look(player), queue = WatchQueue.items.value.map { it.copy(poster = null, backdrop = null, logo = null) })
     }
 
     private fun inFront() = TvKeyPresses.focusedWindow() != null

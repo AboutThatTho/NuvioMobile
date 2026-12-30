@@ -49,6 +49,8 @@ internal fun TvLinkPlayerHook(viewModel: PlayerViewModel, args: Bundle? = null, 
             override fun setPaused(paused: Boolean) = viewModel.setRemotePaused(paused)
             override fun skip(forward: Boolean) = viewModel.onEvent(if (forward) PlayerEvent.OnSeekForward else PlayerEvent.OnSeekBackward)
             override fun seekTo(positionMs: Long) = viewModel.onEvent(PlayerEvent.OnSeekTo(positionMs))
+            override fun partyMedia() = viewModel.controller.currentPartyMedia().takeIf { viewModel.canUseParty && !viewModel.playbackTimeline.value.isLive && !viewModel.isYouTubePlayback() }
+            override fun behindParty() = viewModel.uiState.value.partyBehind
             override fun request() = args?.let(viewModel::moveRequest)
             override fun leave() {
                 if (viewModel.isYouTubePlayback()) NuTubeBackground.movedAway()

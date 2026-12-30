@@ -270,6 +270,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherNotificationListenerService.kt`: LauncherNotificationItem, LauncherNotificationListenerService
 
+## tv/core/party
+
+- `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
+
 ## tv/core/performance
 
 - `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
@@ -368,9 +372,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, PARTY, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, QueuePlace, WaitingVideo, WaitingSong, OnTvPlaylist, +15
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, WatchPartyChange, QueuePlace, WaitingVideo, WaitingSong, +19
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
 - `TvTyping.kt`: TvTyping, SuggestOnPhone()
+- `TvWatchParty.kt`: TvWatchParty
 
 ## tv/core/util
 
@@ -1627,6 +1632,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SharedHttpTest.kt`: SharedHttpTest
 
+## app/src/test/java/com/nuvio/tv/core/party
+
+- `PartyChatTest.kt`: PartyChatTest
+
 ## app/src/test/java/com/nuvio/tv/core/performance
 
 - `PerformanceModeTest.kt`: PerformanceModeTest
@@ -1684,6 +1693,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TvLinkTest.kt`: TvLinkTest
 - `TvTypingTest.kt`: TvTypingTest
+- `TvWatchPartyTest.kt`: TvWatchPartyTest
 
 ## app/src/test/java/com/nuvio/tv/core/util
 
@@ -2959,7 +2969,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PartyApi.kt`: PartyIdentity, PartyApi
 - `PartyChannel.kt`: PartyChannel
 - `PartyClock.kt`: PartyClock
-- `PartyModels.kt`: PartySource, PartyMedia, PartyStream, isShareableStreamUrl(), partyMediaKey(), PartyPlayback, PartyMember, PartyPreview, PartyMemberStatus, PartyPresence, +10
+- `PartyModels.kt`: PartySource, PartyMedia, PartyStream, isShareableStreamUrl(), partyMediaKey(), PartyPlayback, PartyMember, PartyPreview, PartyMemberStatus, PartyPresence, +14
 - `PartyRepository.kt`: PartyRepository, normalizePartyCode(), isValidPartyCode(), formatPartyCode(), PARTY_CODE_LENGTH, PARTY_CODE_ALPHABET
 - `PartySourceMatch.kt`: matches()
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync

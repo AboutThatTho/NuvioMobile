@@ -6,6 +6,7 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
 import androidx.compose.runtime.Immutable
+import com.nuvio.tv.core.party.PartyError
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
@@ -55,6 +56,12 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("page") data class Page(val route: String) : PhoneSays
     /** Something about the party in Music. [id]: the song asked for, of [OnTvParty.requests]. */
     @Serializable @SerialName("party") data class Party(val change: PartyChange, val id: String = "") : PhoneSays
+    /** Something about the watch party ([TvState.watchParty]). [code]: the party to join. */
+    @Serializable @SerialName("watch_party") data class WatchParty(val change: WatchPartyChange, val code: String = "") : PhoneSays
+    /** [words] for the watch party's chat, or [again]: the key of a message that didn't go through. */
+    @Serializable @SerialName("say") data class Say(val words: String, val again: Boolean = false) : PhoneSays
+    /** An emoji that floats up on every screen of the watch party. */
+    @Serializable @SerialName("react") data class React(val emoji: String) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -82,6 +89,10 @@ internal enum class KeyPhase { DOWN, REPEAT, UP, CANCEL }
 
 @Serializable
 internal enum class PartyChange { START, END, LOCK, UNLOCK, ASK_FIRST, ASK_NOT, ACCEPT, DECLINE }
+
+/** [WATCH]: opens what the party watches. */
+@Serializable
+internal enum class WatchPartyChange { START, JOIN, WATCH, LEAVE, END, ONLY_HOST, EVERYONE }
 
 @Serializable
 internal enum class QueuePlace { NEXT, LAST, OUT }
@@ -132,8 +143,8 @@ internal data class PlayOnTvRequest(
     /** The video was playing on the other screen, up to here; -1 for one that starts anew. */
     val movedAtMs: Long = -1L,
 ) {
-    /** [PAGE]: the menu's page [id]. */
-    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, PAGE }
+    /** [PAGE]: the menu's page [id]. [PARTY]: what the watch party this TV is in watches. */
+    @Serializable enum class Kind { TITLE, CHANNEL, NUTUBE, SONGS, QUEUED, PAGE, PARTY }
 }
 
 /** A video the TV hands to the phone with the key [to]. [number]: a new one each time. */
@@ -184,6 +195,30 @@ internal data class OnTvParty(
 @Immutable
 internal data class PartyRequest(val id: String, val title: String, val artist: String, val guest: String = "", val picture: String? = null)
 
+/**
+ * The watch party of the TV. [canStart]: what plays can be watched together. [blocked]: why there are no parties here. [problem]: why the last
+ * start or join didn't work. [watching]: the TV has the party's title open. [waiting]: messages kept back so as not to spoil what is still to come.
+ */
+@Serializable
+@Immutable
+internal data class OnTvWatchParty(
+    val canStart: Boolean = false, val busy: Boolean = false, val blocked: PartyError? = null, val problem: PartyError? = null, val running: Boolean = false, val code: String = "", val link: String = "",
+    val title: String = "", val watching: Boolean = false, val connected: Boolean = false, val host: Boolean = false, val hostOnly: Boolean = false, val mostPeople: Int = 0,
+    val people: List<OnTvPartyPerson> = emptyList(), val messages: List<OnTvPartyMessage> = emptyList(), val waiting: Int = 0,
+)
+
+/** [status]: a name of PartyMemberStatus; null for someone offline. */
+@Serializable
+@Immutable
+internal data class OnTvPartyPerson(val id: String, val name: String, val picture: String? = null, val color: String? = null, val status: String? = null, val host: Boolean = false, val you: Boolean = false)
+
+/** [from]: the person's id; a [guest] writes from the web page of that person's TV. */
+@Serializable
+@Immutable
+internal data class OnTvPartyMessage(
+    val key: String, val name: String, val words: String, val at: Long = 0L, val from: String = "", val mine: Boolean = false, val guest: Boolean = false, val sent: Boolean = true, val failed: Boolean = false,
+)
+
 /** What the TV is doing, for the phone's bar and remote. */
 @Serializable
 internal data class TvState(
@@ -222,6 +257,8 @@ internal data class TvState(
     val typing: OnTvField? = null,
     /** Null from a TV whose party can't be run from a phone. */
     val party: OnTvParty? = null,
+    /** Null from a TV whose watch party can't be run from a phone. */
+    val watchParty: OnTvWatchParty? = null,
 ) {
     @Serializable enum class Kind { NOTHING, VIDEO, LIVE, MUSIC }
 }

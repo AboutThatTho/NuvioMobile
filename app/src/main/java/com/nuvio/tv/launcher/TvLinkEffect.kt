@@ -14,12 +14,15 @@ import androidx.navigation.NavHostController
 import com.nuvio.tv.core.deeplink.AreaLink
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.core.tvlink.MovedVideo
+import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
 import com.nuvio.tv.core.tvlink.PARTY
 import com.nuvio.tv.core.tvlink.PlayOnTvRequest
 import com.nuvio.tv.core.tvlink.TvLinkHost
 import com.nuvio.tv.music.MusicLaunch
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.openPartyMedia
 import com.nuvio.tv.ui.navigation.playQueued
+import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 
@@ -55,6 +58,11 @@ internal suspend fun openAsked(context: android.content.Context, nav: NavHostCon
         PlayOnTvRequest.Kind.PAGE -> {
             AreaLinks.openPage(nav, what.id)
             if (what.type == PARTY && nav.currentDestination?.route == Screen.Music.route) MusicLaunch.party.value = true
+        }
+        PlayOnTvRequest.Kind.PARTY -> EntryPointAccessors.fromApplication(context, LauncherHostEntryPoint::class.java).partyRepository().state.value.party?.let {
+            AreaLinks.closeVideo(nav)
+            nav.popBackStack(Screen.Stream.route, inclusive = true)
+            nav.openPartyMedia(it.media)
         }
         PlayOnTvRequest.Kind.NUTUBE -> AreaLinks.open(context, nav, AreaLink.NuTubeVideo(what.id))
         PlayOnTvRequest.Kind.TITLE -> {

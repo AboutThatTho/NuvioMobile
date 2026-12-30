@@ -64,6 +64,8 @@ class PartyRepository @Inject constructor(
     private val mutex = Mutex()
     private val clock = PartyClock()
 
+    val chat = PartyChat(scope, ::nowMs)
+
     private val _state = MutableStateFlow(PartyUiState())
     val state: StateFlow<PartyUiState> = _state.asStateFlow()
 
@@ -246,6 +248,36 @@ class PartyRepository @Inject constructor(
         }
     }
 
+    /** An emoji from this device's member, or a [guest] of it, for everyone's screen. It isn't kept. */
+    fun react(emoji: String, guest: String? = null) {
+        scope.launch {
+            val party = _state.value.party ?: return@launch
+            val reaction = PartyReactionPayload(party.memberId, emoji, guest?.let(PartyGuest::cleanName))
+            if (!showReaction(party, reaction)) return@launch
+            runCatching { channel?.send("reaction", PartyApi.json.encodeToJsonElement(PartyReactionPayload.serializer(), reaction).jsonObject) }
+        }
+    }
+
+    private fun showReaction(party: ActiveParty, reaction: PartyReactionPayload): Boolean {
+        val member = party.member(reaction.memberId) ?: return false
+        if (reaction.emoji !in PartyChat.REACTIONS) return false
+        chat.react(PartyReaction(reaction.emoji, reaction.guest?.let(PartyGuest::cleanName) ?: member.displayName))
+        return true
+    }
+
+    private fun roomOf(party: ActiveParty) = object : PartyChatRoom {
+        override val partyId = party.id
+        override val memberId = party.memberId
+        override val name = party.member(party.memberId)?.displayName.orEmpty()
+        override suspend fun send(body: String, clientId: String) = api.sendMessage(partyId, deviceId(), body, clientId)
+        override suspend fun list(after: Long?) = api.listMessages(partyId, deviceId(), after)
+        override fun momentAt(at: Long): Pair<Long, String>? {
+            val media = _state.value.party?.media ?: return null
+            val playback = _playback.value ?: return null
+            return PartySync.expectedPositionMs(playback, at) to media.key
+        }
+    }
+
     private suspend fun start(request: suspend (PartyIdentity) -> PartySnapshot): PartyError? {
         if (!_available.value) return PartyError.Unavailable
         if (authManager.authState.value !is AuthState.FullAccount) return PartyError.SignInRequired
@@ -300,6 +332,7 @@ class PartyRepository @Inject constructor(
                 )
             }.onFailure { Log.w(TAG, "Watch party channel failed", it) }
         }
+        chat.start(roomOf(party))
         session.launch { heartbeatLoop() }
         session.launch { refineClock() }
         session.launch { coordinatorLoop() }
@@ -314,6 +347,7 @@ class PartyRepository @Inject constructor(
         presenceJob = null
         channel?.close()
         channel = null
+        chat.stop()
         localPresence = null
         _playback.value = null
         _sharedStream.value = null
@@ -344,6 +378,7 @@ class PartyRepository @Inject constructor(
         _playback.value?.let { current -> runCatching { channel?.send("state", encodePlayback(current)) } }
         if (party.isHost && party.sharing) _sharedStream.value?.let { sendStream(it) }
         requestState(party)
+        chat.refresh()
     }
 
     private suspend fun onMessage(event: String, payload: JsonObject) {
@@ -374,6 +409,8 @@ class PartyRepository @Inject constructor(
                 if (payload.string("reason") == "disabled") _available.value = false
                 finish(PartyEvent.Ended)
             }
+            "chat" -> decode(payload, PartyChatPayload.serializer())?.let(chat::receive)
+            "reaction" -> decode(payload, PartyReactionPayload.serializer())?.let { showReaction(party, it) }
             "media" -> {
                 val media = payload["media"]?.let { decode(it, PartyMedia.serializer()) } ?: return
                 val playback = payload["playback"]?.takeIf { it !is JsonNull }?.let { decode(it, PartyPlayback.serializer()) }
