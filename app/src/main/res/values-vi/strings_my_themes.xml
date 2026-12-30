@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Chọn tệp</string>
     <string name="my_themes_web_wrong">Đó không phải là tệp giao diện.</string>
     <string name="my_themes_web_make">Tự tạo giao diện</string>
-    <string name="my_themes_web_make_about">TV thay đổi khi bạn nhấn Thêm. Nhấn lại với cùng tên để tiếp tục chỉnh sửa.</string>
+    <string name="my_themes_web_make_about">TV hiển thị từng thay đổi ngay khi bạn thực hiện. Nhấn Thêm để giữ chủ đề. Nhấn lại với cùng tên để tiếp tục chỉnh sửa.</string>
     <string name="my_themes_web_start">Bắt đầu từ</string>
     <string name="my_themes_web_name">Tên giao diện</string>
     <string name="my_themes_web_maker">Người tạo</string>

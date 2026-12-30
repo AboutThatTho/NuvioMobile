@@ -29,8 +29,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
-/** The code to scan, or why there is none, and the theme sent last. */
-data class ThemeUpload(val code: Bitmap? = null, val address: String? = null, val problem: String? = null, val added: MyTheme? = null)
+/** The code to scan, or why there is none, the theme added last, and the one being made since ([trying]): shown on the page, kept nowhere. */
+data class ThemeUpload(
+    val code: Bitmap? = null, val address: String? = null, val problem: String? = null, val added: MyTheme? = null, val trying: MyTheme? = null
+)
 
 /** Your Themes: the profile's added themes, and the page they are sent from. */
 @HiltViewModel
@@ -55,7 +57,7 @@ class MyThemesViewModel @Inject constructor(
         close()
         val words = context.withAppLocale()
         val ip = DeviceIpAddress.get(context) ?: return show(ThemeUpload(problem = words.getString(R.string.error_network_required)))
-        val started = ThemeUploadServer.start(context, ::added, { logo }, ::palette)
+        val started = ThemeUploadServer.start(context, ::added, ::tried, { logo }, ::palette)
             ?: return show(ThemeUpload(problem = words.getString(R.string.error_server_ports_unavailable)))
         server = started
         val address = "http://$ip:${started.listeningPort}"
@@ -78,9 +80,11 @@ class MyThemesViewModel @Inject constructor(
     /** Added and put on. The page stays open, so whoever is making a theme sees each change on the TV. The server waits for the answer. */
     private fun added(theme: UserTheme): Boolean {
         val mine = runBlocking { store.addTheme(theme)?.also { store.setLauncherSkin(it) } } ?: return false
-        shown.update { it?.copy(added = mine) }
+        shown.update { it?.copy(added = mine, trying = null) }
         return true
     }
+
+    private fun tried(theme: UserTheme) = shown.update { it?.copy(trying = MyTheme("", theme)) }
 
     override fun onCleared() = close()
 }

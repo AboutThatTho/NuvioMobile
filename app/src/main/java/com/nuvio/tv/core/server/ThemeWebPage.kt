@@ -15,7 +15,7 @@ import com.nuvio.tv.ui.theme.UserTheme
 import java.util.Locale
 import org.json.JSONObject
 
-/** The page a phone or computer opens to add a theme file, or to make a theme: pick its colours and corners, and the TV shows it. */
+/** The page a phone or computer opens to add a theme file, or to make a theme: pick its colours and corners, and the TV shows each change. */
 internal object ThemeWebPage {
 
     /** What can be picked: its name in the page's script, and its label. */
@@ -253,6 +253,19 @@ function look() {
   s.setProperty('--accent-text', ink(el('c-accent').value));
   document.querySelector('.lit').classList.toggle('glow', el('glow').checked);
   el('title').textContent = el('name').value.trim() || YOURS;
+  changed = true;
+  if (!showing) showing = tell();
+}
+// The TV shows the theme as it is made: one try at a time, always the newest. A lost one doesn't matter, the next follows.
+let changed = false, showing = null;
+const post = (path, body) => fetch(path, { method: 'POST', headers: { 'X-Nuvio-Theme': '1' }, body });
+async function tell() {
+  while (changed) {
+    changed = false;
+    try { await post('/api/try', made()); } catch (e) { }
+    await new Promise(r => setTimeout(r, 80));
+  }
+  showing = null;
 }
 function start() {
   const shapes = from().file.shapes;
@@ -298,7 +311,9 @@ function made() {
 async function send(body) {
   show(${script(R.string.web_subtitle_font_uploading)}, false);
   try {
-    const answer = await fetch('/api/theme', { method: 'POST', headers: { 'X-Nuvio-Theme': '1' }, body });
+    changed = false;
+    await showing; // Or a late try would cover what is added now
+    const answer = await post('/api/theme', body);
     const got = await answer.json();
     if (answer.ok) show(${script(R.string.my_themes_added)}.replace('%1${'$'}s', () => got.name), false);
     else show(got.error === 'full' ? ${script(R.string.my_themes_full)} : ${script(R.string.my_themes_web_wrong)}, true);

@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Выбрать файл</string>
     <string name="my_themes_web_wrong">Это не файл темы.</string>
     <string name="my_themes_web_make">Создайте свою</string>
-    <string name="my_themes_web_make_about">Телевизор меняется, когда вы нажимаете «Добавить». Нажмите ещё раз с тем же названием, чтобы изменить тему дальше.</string>
+    <string name="my_themes_web_make_about">Телевизор показывает каждое изменение сразу. Нажмите «Добавить», чтобы сохранить тему. Нажмите ещё раз с тем же названием, чтобы изменить тему дальше.</string>
     <string name="my_themes_web_start">Начать с</string>
     <string name="my_themes_web_name">Название темы</string>
     <string name="my_themes_web_maker">Автор</string>

@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">اختيار ملف</string>
     <string name="my_themes_web_wrong">هذا ليس ملف ثيم.</string>
     <string name="my_themes_web_make">اصنع ثيمك</string>
-    <string name="my_themes_web_make_about">يتغير التلفزيون عندما تضغط إضافة. اضغط مرة أخرى بالاسم نفسه لتغييره أكثر.</string>
+    <string name="my_themes_web_make_about">يعرض التلفزيون كل تغيير فور إجرائه. اضغط إضافة للاحتفاظ بالثيم. اضغط مرة أخرى بالاسم نفسه لتغييره أكثر.</string>
     <string name="my_themes_web_start">البدء من</string>
     <string name="my_themes_web_name">اسم الثيم</string>
     <string name="my_themes_web_maker">من صنع</string>

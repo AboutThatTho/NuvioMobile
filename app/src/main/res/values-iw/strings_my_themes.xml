@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">בחירת קובץ</string>
     <string name="my_themes_web_wrong">זה לא קובץ של ערכת נושא.</string>
     <string name="my_themes_web_make">יצירת ערכה משלך</string>
-    <string name="my_themes_web_make_about">הטלוויזיה משתנה בלחיצה על הוספה. לחיצה נוספת עם אותו שם תשנה אותה שוב.</string>
+    <string name="my_themes_web_make_about">הטלוויזיה מציגה כל שינוי ברגע שהוא נעשה. לחיצה על הוספה תשמור את ערכת הנושא. לחיצה נוספת עם אותו שם תשנה אותה שוב.</string>
     <string name="my_themes_web_start">להתחיל מ</string>
     <string name="my_themes_web_name">שם ערכת הנושא</string>
     <string name="my_themes_web_maker">נוצר על ידי</string>

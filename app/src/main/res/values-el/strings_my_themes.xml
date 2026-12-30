@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Επιλογή αρχείου</string>
     <string name="my_themes_web_wrong">Αυτό δεν είναι αρχείο θέματος.</string>
     <string name="my_themes_web_make">Φτιάξτε το δικό σας</string>
-    <string name="my_themes_web_make_about">Η τηλεόρασή σας αλλάζει όταν πατάτε Προσθήκη. Πατήστε ξανά με το ίδιο όνομα για να το αλλάξετε κι άλλο.</string>
+    <string name="my_themes_web_make_about">Η τηλεόρασή σας δείχνει κάθε αλλαγή αμέσως. Πατήστε Προσθήκη για να κρατήσετε το θέμα. Πατήστε ξανά με το ίδιο όνομα για να το αλλάξετε κι άλλο.</string>
     <string name="my_themes_web_start">Ξεκινήστε από</string>
     <string name="my_themes_web_name">Όνομα θέματος</string>
     <string name="my_themes_web_maker">Δημιουργός</string>
