@@ -331,7 +331,7 @@ Everything since 1.3.0-beta.3.
 - Now Playing in Music: Add Songs under the queue shows songs like the one that plays, with a search over them, in the same place. OK adds a song, OK again takes it out.
 - Now Playing in Music: a song without lyrics opens on its queue, and Clean View is greyed out.
 - Now Playing in Music: the play button no longer flickers between play and pause while you move along the seek bar.
-- Now Playing in Music: the Radio button, which plays songs like this one, is now called Similar.
+- Now Playing in Music: the Radio button, which plays songs like this one, is now called Mix.
 - Now Playing in Music: the settings close around the settings button, without the other buttons beside them.
 - Library on a TV: the list's name at the top is smaller, and an empty Downloads page looks and reads like an empty Library.
 - Live TV: the Favorites group's star has the same color as the other groups' icons.

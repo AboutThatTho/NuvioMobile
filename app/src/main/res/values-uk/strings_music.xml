@@ -186,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Під’єднайте USB з аудіофайлами та натисніть «Сканувати»."</string>
     <string name="music_p2_preparing">"Підготовка…"</string>
     <string name="music_p2_previous">"Попередній"</string>
-    <string name="music_p2_similar">Схоже</string>
+    <string name="music_p2_mix">Мікс</string>
     <string name="music_p2_refresh_youtube_music">"Оновити YouTube Music"</string>
     <string name="music_p2_refreshing">"Оновлення..."</string>
     <string name="music_p2_repeat_all">"Повторювати все"</string>

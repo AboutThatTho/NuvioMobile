@@ -7,6 +7,9 @@
 package com.nuvio.tv.music
 
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
@@ -807,20 +810,24 @@ internal fun MusicTextField(
     val phone = rememberIsPhoneDevice()
     LaunchedEffect(editing) { if (editing && phone) keyboard?.show() }
 
+    // On Now Playing it is glass like the buttons there, and its label is only spoken.
+    val glass = LocalGlassButtons.current
+    val ink = if (glass) musicInk(focused) else MusicPalette.text
+
     Column(modifier) {
-        Text(
+        if (!glass) Text(
             text = label,
             color = MusicPalette.textMuted,
             fontSize = MusicType.Tiny,
             letterSpacing = MusicType.LabelSpacing,
             fontWeight = FontWeight.Bold
         )
-        Spacer(Modifier.height(5.dp))
+        if (!glass) Spacer(Modifier.height(5.dp))
         Box(
             Modifier
                 .fillMaxWidth()
                 .nuvioFieldLook(focused)
-                .padding(horizontal = 12.dp, vertical = 11.dp)
+                .padding(horizontal = if (glass) 16.dp else 12.dp, vertical = 11.dp)
         ) {
             BasicTextField(
                 value = value,
@@ -828,11 +835,11 @@ internal fun MusicTextField(
                 singleLine = true,
                 readOnly = !editing,
                 textStyle = TextStyle(
-                    color = MusicPalette.text,
+                    color = ink,
                     fontSize = fontSize,
                     fontFamily = MusicSans
                 ),
-                cursorBrush = SolidColor(MusicPalette.accent),
+                cursorBrush = SolidColor(if (glass) ink else MusicPalette.accent),
                 visualTransformation = if (password) {
                     PasswordVisualTransformation()
                 } else {
@@ -846,6 +853,7 @@ internal fun MusicTextField(
                 }),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .then(if (glass) Modifier.semantics { contentDescription = label } else Modifier)
                     .onFocusChanged {
                         focused = it.isFocused
                         if (!it.isFocused) {
@@ -899,8 +907,8 @@ internal fun MusicTextField(
                     if (value.isEmpty()) {
                         Text(
                             text = placeholder,
-                            color = MusicPalette.textMuted,
-                            fontSize = MusicType.Small
+                            color = if (glass) ink.copy(alpha = 0.7f) else MusicPalette.textMuted,
+                            fontSize = if (glass) fontSize else MusicType.Small
                         )
                     }
                     inner()
