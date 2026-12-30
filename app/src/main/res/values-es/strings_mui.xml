@@ -87,6 +87,9 @@
     <string name="mui_leagues">Ligas</string>
     <string name="mui_follow_more">Seguir más</string>
     <string name="mui_sports_card_design">Diseño de las tarjetas de partido</string>
+    <string name="mui_sports_card_fade">Desvanecido</string>
+    <string name="mui_sports_card_stacked">Apilada</string>
+    <string name="mui_sports_card_tiles">Mosaico</string>
     <string name="mui_sports_card_design_hint">El aspecto de las tarjetas de partidos en la página de Deportes</string>
     <string name="mui_sports_card_gradient">Degradado</string>
     <string name="mui_sports_card_split">Dividido</string>

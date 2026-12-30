@@ -39,6 +39,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.CardStyle
+import com.nuvio.tv.livetv.mui.labelRes
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.sports.ChannelRegions
 import com.nuvio.tv.livetv.sports.League
@@ -195,16 +197,13 @@ fun SportsSettingsContent(
                             onClick = { dialog = "scoreDelay" }
                         )
                     }
-                    val designs = listOf(
-                        "gradient" to stringResource(R.string.mui_sports_card_gradient),
-                        "split" to stringResource(R.string.mui_sports_card_split)
-                    )
+                    val design = CardStyle.of(s.cardDesign)
                     SettingsActionRow(
                         title = stringResource(R.string.mui_sports_card_design),
                         subtitle = stringResource(R.string.mui_sports_card_design_hint),
-                        value = designs.firstOrNull { it.first == s.cardDesign }?.second ?: stringResource(R.string.mui_sports_card_gradient),
+                        value = stringResource(design.labelRes),
                         leadingIcon = Icons.Default.Tune,
-                        onClick = { update { it.copy(cardDesign = designs[(designs.indexOfFirst { d -> d.first == it.cardDesign } + 1).mod(designs.size)].first) } }
+                        onClick = { update { it.copy(cardDesign = CardStyle.offered[(CardStyle.offered.indexOf(CardStyle.of(it.cardDesign)) + 1) % CardStyle.offered.size].id) } }
                     )
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_score_on_the_info_bar),

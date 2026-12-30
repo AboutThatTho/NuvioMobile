@@ -81,6 +81,9 @@
     <string name="mui_leagues">联赛</string>
     <string name="mui_follow_more">关注更多</string>
     <string name="mui_sports_card_design">比赛卡片样式</string>
+    <string name="mui_sports_card_fade">渐隐</string>
+    <string name="mui_sports_card_stacked">堆叠</string>
+    <string name="mui_sports_card_tiles">方块</string>
     <string name="mui_sports_card_design_hint">体育页面上比赛卡片的外观</string>
     <string name="mui_sports_card_gradient">渐变</string>
     <string name="mui_sports_card_split">分屏</string>

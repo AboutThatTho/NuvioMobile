@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligi</string>
     <string name="mui_follow_more">Urmărește mai multe</string>
     <string name="mui_sports_card_design">Designul cardurilor de meci</string>
+    <string name="mui_sports_card_fade">Estompare</string>
+    <string name="mui_sports_card_stacked">Suprapus</string>
+    <string name="mui_sports_card_tiles">Dale</string>
     <string name="mui_sports_card_design_hint">Aspectul cardurilor de meci de pe pagina Sport</string>
     <string name="mui_sports_card_gradient">Degrade</string>
     <string name="mui_sports_card_split">Împărțit</string>

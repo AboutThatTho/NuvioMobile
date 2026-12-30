@@ -81,6 +81,9 @@
     <string name="mui_leagues">லீகுகள்</string>
     <string name="mui_follow_more">மேலும் பின்தொடர்</string>
     <string name="mui_sports_card_design">போட்டி அட்டை வடிவமைப்பு</string>
+    <string name="mui_sports_card_fade">மங்கல்</string>
+    <string name="mui_sports_card_stacked">அடுக்கியது</string>
+    <string name="mui_sports_card_tiles">ஓடுகள்</string>
     <string name="mui_sports_card_design_hint">விளையாட்டுப் பக்கத்தில் போட்டி அட்டைகளின் தோற்றம்</string>
     <string name="mui_sports_card_gradient">சாய்வு நிறம்</string>
     <string name="mui_sports_card_split">பிரிக்கப்பட்டது</string>

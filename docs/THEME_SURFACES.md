@@ -322,7 +322,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 237 in 60 files.
+`NuvioMenuRow`. 237 in 61 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -333,7 +333,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
-  - `MuiSearch.kt` ×4
+  - `MuiReorder.kt`
+  - `MuiSearch.kt` ×3
 - `livetv/ondemand/`
   - `PlaylistDownloadsScreen.kt` ×4
 - `livetv/record/`
@@ -711,7 +712,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 184 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 187 in 84 files.
 
 - `./`
   - `MainActivity.kt`
@@ -785,7 +786,8 @@ Other values of the theme (`NuvioTheme.skin`). 184 in 83 files.
 - `ui/screens/plugin/`
   - `PluginRepos.kt` ×2
 - `ui/screens/search/`
-  - `SearchInputField.kt` ×8
+  - `SearchInputField.kt` ×7
+  - `SearchRecent.kt` ×4
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `CustomThemeEditor.kt` ×2

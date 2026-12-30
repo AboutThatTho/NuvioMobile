@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligen</string>
     <string name="mui_follow_more">Mehr folgen</string>
     <string name="mui_sports_card_design">Design der Spielkarten</string>
+    <string name="mui_sports_card_fade">Überblendung</string>
+    <string name="mui_sports_card_stacked">Gestapelt</string>
+    <string name="mui_sports_card_tiles">Kacheln</string>
     <string name="mui_sports_card_design_hint">Aussehen der Spielkarten auf der Sportseite</string>
     <string name="mui_sports_card_gradient">Farbverlauf</string>
     <string name="mui_sports_card_split">Geteilt</string>

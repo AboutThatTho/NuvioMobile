@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligat</string>
     <string name="mui_follow_more">Ndiq më shumë</string>
     <string name="mui_sports_card_design">Dizajni i kartave të ndeshjeve</string>
+    <string name="mui_sports_card_fade">Zbehje</string>
+    <string name="mui_sports_card_stacked">Njëra mbi tjetrën</string>
+    <string name="mui_sports_card_tiles">Pllaka</string>
     <string name="mui_sports_card_design_hint">Si duken kartat e ndeshjeve në faqen e Sportit</string>
     <string name="mui_sports_card_gradient">Gradient</string>
     <string name="mui_sports_card_split">E ndarë</string>

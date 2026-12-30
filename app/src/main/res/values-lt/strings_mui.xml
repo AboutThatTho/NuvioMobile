@@ -81,6 +81,9 @@
     <string name="mui_leagues">Lygos</string>
     <string name="mui_follow_more">Stebėti daugiau</string>
     <string name="mui_sports_card_design">Rungtynių kortelių dizainas</string>
+    <string name="mui_sports_card_fade">Išblukimas</string>
+    <string name="mui_sports_card_stacked">Viena po kita</string>
+    <string name="mui_sports_card_tiles">Plytelės</string>
     <string name="mui_sports_card_design_hint">Rungtynių kortelių išvaizda Sporto puslapyje</string>
     <string name="mui_sports_card_gradient">Gradientas</string>
     <string name="mui_sports_card_split">Padalytas</string>

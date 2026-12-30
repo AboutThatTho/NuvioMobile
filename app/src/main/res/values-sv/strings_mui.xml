@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligor</string>
     <string name="mui_follow_more">Följ fler</string>
     <string name="mui_sports_card_design">Design på matchkort</string>
+    <string name="mui_sports_card_fade">Toning</string>
+    <string name="mui_sports_card_stacked">Staplad</string>
+    <string name="mui_sports_card_tiles">Rutor</string>
     <string name="mui_sports_card_design_hint">Utseendet på matchkorten på sportsidan</string>
     <string name="mui_sports_card_gradient">Toning</string>
     <string name="mui_sports_card_split">Delad</string>

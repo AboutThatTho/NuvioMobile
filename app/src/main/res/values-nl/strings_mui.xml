@@ -81,6 +81,9 @@
     <string name="mui_leagues">Competities</string>
     <string name="mui_follow_more">Meer volgen</string>
     <string name="mui_sports_card_design">Ontwerp van wedstrijdkaarten</string>
+    <string name="mui_sports_card_fade">Vervagen</string>
+    <string name="mui_sports_card_stacked">Gestapeld</string>
+    <string name="mui_sports_card_tiles">Tegels</string>
     <string name="mui_sports_card_design_hint">Het uiterlijk van de wedstrijdkaarten op de sportpagina</string>
     <string name="mui_sports_card_gradient">Verloop</string>
     <string name="mui_sports_card_split">Gesplitst</string>

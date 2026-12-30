@@ -540,9 +540,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/mui
 
+- `BlockMove.kt`: BlockMove
 - `CategoryOrder.kt`: CategoryOrder
 - `GuideFocusTargets.kt`: GuideFocusTargets
 - `GuideTitlePace.kt`: GuideTitlePace
+- `MuiCardFace.kt`: hasFace, labelRes, FaceFacts, faceFacts(), CrestSpot, FaceFrame, faceTurned(), MuiCardFace(), FaceCrests()
 - `MuiCardSize.kt`: rememberMuiWideCardSize(), rememberMuiPosterSize(), muiFactor(), MuiPartScale()
 - `MuiCrestEdge.kt`: drawCrest(), CrestEdge()
 - `MuiFullScreenExit.kt`: MuiFullScreenExit
@@ -554,6 +556,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiOwnBackups.kt`: MuiOwnBackups()
 - `MuiPageBackground.kt`: muiScreenBackground()
 - `MuiPreviewInfo.kt`: PreviewInfo()
+- `MuiReorder.kt`: ReorderRow, MuiReorderPanel()
 - `MuiShowMenu.kt`: ShowRecording, showRecording(), toggleShowRecording(), isReminded(), isNamed(), recordItems(), MuiRecordMenu(), MuiGuideShowMenu()
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
@@ -1716,15 +1719,18 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/mui
 
+- `BlockMoveTest.kt`: BlockMoveTest
 - `CategoryOrderTest.kt`: CategoryOrderTest
 - `GuideFocusTargetsTest.kt`: GuideFocusTargetsTest
 - `GuideHoldLeftTest.kt`: GuideHoldLeftTest
 - `GuideSelectionAfterUpdateTest.kt`: GuideSelectionAfterUpdateTest
 - `GuideSideMenuTest.kt`: GuideSideMenuTest
 - `GuideTodayTest.kt`: GuideTodayTest
+- `MuiCardFaceTest.kt`: MuiCardFaceTest
 - `MuiFullScreenExitTest.kt`: MuiFullScreenExitTest
 - `MuiGamePageScrollTest.kt`: MuiGamePageScrollTest
 - `MuiLiveTagTest.kt`: MuiLiveTagTest
+- `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
 - `MuiSportsLatestCopyTest.kt`: MuiSportsLatestCopyTest
@@ -1939,8 +1945,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/pages
 
-- `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
+- `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SearchTabsOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
 - `ManageVodGroupsPanelTest.kt`: ManageVodGroupsPanelTest
+- `MuiReorderPanelTest.kt`: MuiReorderPanelTest
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
 - `RecentSearchesTest.kt`: RecentSearchesTest
@@ -3640,7 +3647,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `GuideTimeline.kt`: guideSlot(), LIVE_LOOKBACK, guideLiveSlot(), GuideTimeline, guideJumpTime()
 - `MuiBackups.kt`: MuiBackupFlyout(), MuiBackupHeading(), MuiBackupRow()
-- `MuiCardMath.kt`: CardStyle, CardCfg, CardLook, Stop, Layer, CardArt, Lch, rgbToLab(), rgbToLch(), lchArgb(), +3
+- `MuiCardMath.kt`: CardStyle, CardCfg, CardLook, Stop, Layer, CardArt, Lch, rgbToLab(), rgbToLch(), lchArgb(), +5
 - `MuiCardStyles.kt`: CardStyles, matchPalette(), MatchCardArt()
 - `MuiCategoryOptions.kt`: MuiCategoryOptions(), MuiChecklist()
 - `MuiChannelExtras.kt`: archiveDay(), MuiArchiveSheet(), MuiCopyOne(), MuiCopySeveral(), MuiChannelVisibility()
@@ -3665,8 +3672,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording(), recordingStartMs()
-- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchFilter(), MuiSearchSettingsPanel(), after()
-- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), latestCopy(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), +28
+- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel(), after()
+- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), latestCopy(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), +29
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), shortScore(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12
 - `MuiTitleHero.kt`: MuiTitleHero()

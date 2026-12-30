@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligy</string>
     <string name="mui_follow_more">Sledovat další</string>
     <string name="mui_sports_card_design">Design karet zápasů</string>
+    <string name="mui_sports_card_fade">Prolínání</string>
+    <string name="mui_sports_card_stacked">Pod sebou</string>
+    <string name="mui_sports_card_tiles">Dlaždice</string>
     <string name="mui_sports_card_design_hint">Vzhled karet zápasů na stránce Sport</string>
     <string name="mui_sports_card_gradient">Přechod</string>
     <string name="mui_sports_card_split">Rozdělené</string>

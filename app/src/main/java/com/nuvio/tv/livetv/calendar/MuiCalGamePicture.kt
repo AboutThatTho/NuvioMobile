@@ -61,7 +61,7 @@ internal fun MuiCalGameArt(e: CalendarEntry, mark: Dp) {
     val official = officialLeagueColor(league)
     val c1 = if (players) official else rememberTeamPaint(left)
     val c2 = if (players) companion(official) else rememberTeamPaint(right)
-    val style = CardStyles.current
+    val style = CardStyles.background
     val look = CardLook.cfg(style)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth

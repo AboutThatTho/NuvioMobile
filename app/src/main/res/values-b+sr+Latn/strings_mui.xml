@@ -81,6 +81,9 @@
     <string name="mui_leagues">Lige</string>
     <string name="mui_follow_more">Prati još</string>
     <string name="mui_sports_card_design">Dizajn kartica utakmica</string>
+    <string name="mui_sports_card_fade">Pretapanje</string>
+    <string name="mui_sports_card_stacked">Naslagano</string>
+    <string name="mui_sports_card_tiles">Pločice</string>
     <string name="mui_sports_card_design_hint">Izgled kartica utakmica na stranici Sport</string>
     <string name="mui_sports_card_gradient">Prelaz boja</string>
     <string name="mui_sports_card_split">Podeljeno</string>

@@ -12,6 +12,7 @@ import com.nuvio.tv.ui.components.fadeSide
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.livetv.sports.displayStatus
 import com.nuvio.tv.livetv.sports.findChannelsNow
 import com.nuvio.tv.livetv.sports.focusLeague
 import com.nuvio.tv.livetv.sports.leagueSettled
@@ -1795,13 +1796,15 @@ internal fun MuiMatchCard(
     // The start time sits on the card (top left, where LIVE goes while the game is on); under the card only the day
     // (games on another day) and a short channel tag with how many more of your channels show it.
     val midnightFight = ev.hasTime && sport == Sport.FIGHTING && isMidnight(ev.startMs)
-    val badge = finishedCardScore(ev.state, sides, hideScores)
+    val style = CardStyles.current
+    // Fade, Stacked and Tiles have the score on the card itself: the corner says how the game ended.
+    val facts = if (crests && style.hasFace) remember(ev, hideScores) { faceFacts(ev, sides, hideScores) } else null
+    val badge = (if (facts?.scores != null && ev.state == GameState.POST) displayStatus(LocalContext.current, ev) else finishedCardScore(ev.state, sides, hideScores))
         ?: if (ev.state != GameState.LIVE && !midnightFight) startLabel(LocalContext.current, ev, use24h) else null
     val day = remember(ev.startMs, midnightFight, dates) { dates.label(ev.startMs, midnightFight) }
     val tag = remember(channelName) { channelName?.let { shortChannelName(it) } }
     // The design picked in Sports settings. Gradient (the default) is the original card; the others draw their own
     // background and place the crests by their own values (MuiCardMath.kt). Games without two crests keep the gradient.
-    val style = CardStyles.current
     val look = CardLook.cfg(style)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         // Measure the caption and badges first. Only the artwork gives up space.
@@ -1823,7 +1826,11 @@ internal fun MuiMatchCard(
                 val cardImage = art?.cardImage
                 var imageOk by remember(cardImage) { mutableStateOf(true) }
                 val showImage = cardImage != null && imageOk
-                if (crests && !showImage) {
+                val face = if (facts == null || showImage) null else remember(constraints.maxWidth, constraints.maxHeight, style, facts) {
+                    FaceFrame(style, constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), facts.scores != null)
+                }
+                if (face != null && facts != null) MuiCardFace(face, facts, c1, c2)
+                else if (crests && !showImage) {
                     // Shadows, ghost masks and colour analysis can wait. The teams cannot.
                     MatchCardArt(style, c1, c2, if (fullArt) sides[0].team else null,
                         if (fullArt) sides[1].team else null, Modifier.fillMaxSize())
@@ -1853,6 +1860,7 @@ internal fun MuiMatchCard(
                 if (reminded) Icon(Icons.Filled.NotificationsActive, null, tint = Color.White, modifier = Modifier.align(Alignment.TopEnd).padding(ch * 0.07f).size(ch * 0.14f))
                 if (league != null && imagesReady) GameLeagueBadge(league, rowArtwork.badges, ch, fullArt, if (ch > cw) 0.29f else 0.17f) // A tall card (Home): under the time, not beside it
                 if (showImage || (crests && !imagesReady)) Unit
+                else if (face != null && facts != null) FaceCrests(face, facts, sides, look.crest.toFloat(), fullArt, rowArtwork.logos)
                 else if (crests) {
                     // Both crests: centres at 25% and 75% of the width, 54% down, 52% of the height (over the darker half).
                     // The design's own placement: centres at 50% -/+ (crest spread x 50%) of the width (24% and 76%), 55.5% down.
@@ -1863,7 +1871,9 @@ internal fun MuiMatchCard(
                         Box(Modifier.align(Alignment.TopStart).offset(x = cw * (0.5f - spread) - crest / 2f, y = ch * 0.555f - crest / 2f)) { MuiTeamLogo(sides[0].team, crest, halo = true, haloAlpha = shade) }
                         Box(Modifier.align(Alignment.TopStart).offset(x = cw * (0.5f + spread) - crest / 2f, y = ch * 0.555f - crest / 2f)) { MuiTeamLogo(sides[1].team, crest, halo = true, haloAlpha = shade) }
                     } else {
-                        MovingCrests(rowArtwork.logos, sides[0].team, sides[1].team, crest, spread, Modifier.matchParentSize())
+                        MovingCrests(rowArtwork.logos, sides[0].team, sides[1].team, crest, Modifier.matchParentSize()) { side ->
+                            androidx.compose.ui.geometry.Offset(size.width * (if (side == 0) 0.5f - spread else 0.5f + spread), size.height * 0.555f) to crest.toPx()
+                        }
                     }
                 } else {
                     Column(Modifier.fillMaxSize().padding(horizontal = 14.dp).padding(top = 28.dp), verticalArrangement = Arrangement.Center) {
@@ -2140,17 +2150,18 @@ private fun movingCrest(window: SportsCrestWindow<android.graphics.Bitmap>, team
     }
 }
 
+/** The two crests on a card whose row is still moving: only the pictures at hand, loaded at [crest]. [place]: each one's centre and size. */
 @Composable
-private fun MovingCrests(window: SportsCrestWindow<android.graphics.Bitmap>, left: TeamInfo, right: TeamInfo, crest: Dp, spread: Float, modifier: Modifier) {
+internal fun MovingCrests(
+    window: SportsCrestWindow<android.graphics.Bitmap>, left: TeamInfo, right: TeamInfo, crest: Dp, modifier: Modifier,
+    place: androidx.compose.ui.graphics.drawscope.DrawScope.(Int) -> Pair<androidx.compose.ui.geometry.Offset, Float>,
+) {
     val px = with(LocalDensity.current) { crest.roundToPx() }
-    val first = movingCrest(window, left, px)
-    val second = movingCrest(window, right, px)
+    val images = listOf(movingCrest(window, left, px), movingCrest(window, right, px))
     Spacer(modifier.drawBehind {
-        fun crest(image: androidx.compose.ui.graphics.ImageBitmap?, center: Float) {
-            if (image != null) drawCrest(image, androidx.compose.ui.geometry.Offset(size.width * center, size.height * 0.555f), px.toFloat())
+        images.forEachIndexed { side, image ->
+            image.value?.let { val (centre, size) = place(side); drawCrest(it, centre, size) }
         }
-        crest(first.value, 0.5f - spread)
-        crest(second.value, 0.5f + spread)
     })
 }
 

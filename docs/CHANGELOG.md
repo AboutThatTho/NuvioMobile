@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Sports: three more looks under Match Card Design, with the score on the card: Fade, Stacked and Tiles. Gradient stays the default.
 - Live TV: Reorder Channels and Reorder Groups, in the menu you get by holding OK, move several at once: hold OK to tick them, OK to pick them up, Up and Down to carry them, Back to save.
 - Player: VC-1 video (an older format) plays on the Xiaomi TV Box S (2nd Gen).
 - Trailers: trailers from your add-ons also play inside collection folders, and pressing buttons while a trailer plays stutters less.

@@ -81,6 +81,9 @@
     <string name="mui_leagues">লিগ</string>
     <string name="mui_follow_more">আরও ফলো করুন</string>
     <string name="mui_sports_card_design">ম্যাচ কার্ডের ডিজাইন</string>
+    <string name="mui_sports_card_fade">মিলিয়ে যাওয়া</string>
+    <string name="mui_sports_card_stacked">স্তূপীকৃত</string>
+    <string name="mui_sports_card_tiles">টাইল</string>
     <string name="mui_sports_card_design_hint">খেলার পাতায় ম্যাচ কার্ডের চেহারা</string>
     <string name="mui_sports_card_gradient">গ্রেডিয়েন্ট</string>
     <string name="mui_sports_card_split">বিভক্ত</string>

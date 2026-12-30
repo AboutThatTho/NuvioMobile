@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligas</string>
     <string name="mui_follow_more">Seguir mais</string>
     <string name="mui_sports_card_design">Design dos cartões de jogo</string>
+    <string name="mui_sports_card_fade">Esmaecer</string>
+    <string name="mui_sports_card_stacked">Empilhado</string>
+    <string name="mui_sports_card_tiles">Blocos</string>
     <string name="mui_sports_card_design_hint">O visual dos cartões de jogo na página de Esportes</string>
     <string name="mui_sports_card_gradient">Gradiente</string>
     <string name="mui_sports_card_split">Dividido</string>

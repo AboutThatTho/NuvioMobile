@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligák</string>
     <string name="mui_follow_more">Továbbiak követése</string>
     <string name="mui_sports_card_design">Meccskártyák stílusa</string>
+    <string name="mui_sports_card_fade">Áttűnés</string>
+    <string name="mui_sports_card_stacked">Egymás alatt</string>
+    <string name="mui_sports_card_tiles">Csempék</string>
     <string name="mui_sports_card_design_hint">A meccskártyák megjelenése a Sport oldalon</string>
     <string name="mui_sports_card_gradient">Átmenetes</string>
     <string name="mui_sports_card_split">Osztott</string>

@@ -81,6 +81,9 @@
     <string name="mui_leagues">ליגות</string>
     <string name="mui_follow_more">מעקב אחר עוד</string>
     <string name="mui_sports_card_design">עיצוב כרטיסי משחק</string>
+    <string name="mui_sports_card_fade">דהייה</string>
+    <string name="mui_sports_card_stacked">זה מעל זה</string>
+    <string name="mui_sports_card_tiles">אריחים</string>
     <string name="mui_sports_card_design_hint">מראה כרטיסי המשחק בעמוד הספורט</string>
     <string name="mui_sports_card_gradient">מעבר צבעים</string>
     <string name="mui_sports_card_split">מפוצל</string>

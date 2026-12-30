@@ -96,6 +96,9 @@
     <string name="mui_leagues">Leagues</string>
     <string name="mui_follow_more">Follow more</string>
     <string name="mui_sports_card_design">Match Card Design</string>
+    <string name="mui_sports_card_fade">Fade</string>
+    <string name="mui_sports_card_stacked">Stacked</string>
+    <string name="mui_sports_card_tiles">Tiles</string>
     <string name="mui_sports_card_design_hint">The look of the game cards on the Sports page</string>
     <string name="mui_sports_card_gradient">Gradient</string>
     <string name="mui_sports_card_split">Split</string>

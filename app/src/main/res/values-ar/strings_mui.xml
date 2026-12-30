@@ -84,6 +84,9 @@
     <string name="mui_sports_card_design_hint">شكل بطاقات المباريات في صفحة الرياضة</string>
     <string name="mui_sports_card_gradient">تدرج</string>
     <string name="mui_sports_card_split">مقسوم</string>
+    <string name="mui_sports_card_fade">تلاشٍ</string>
+    <string name="mui_sports_card_stacked">متراصّ</string>
+    <string name="mui_sports_card_tiles">مربّعات</string>
     <string name="mui_sports_artwork_key_title">مفتاح API لـ TheSportsDB</string>
     <string name="mui_sports_artwork_key_hint_input">مفتاحك (اتركه فارغًا للافتراضي)</string>
     <string name="mui_save">حفظ</string>
