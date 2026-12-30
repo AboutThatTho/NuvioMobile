@@ -505,7 +505,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryGuideRanges.kt`: ensureRange(), ensureBrowseRange(), releaseOffScreenGuide(), releasePlaybackGuide(), unassignedChannels(), providerGuideCoverage(), ensureFullRange(), warmGuideWhileWatching(), nearbyGuideKeys(), readGuideAhead(), +14
 - `LiveTvRepositoryGuideRead.kt`: ensureEpgDetails(), liveGuideKeys(), mappedGuideKeys(), pinnedGuideWindows(), retainGuideRanges(), publishGuideBase(), guideClock(), priorityKeys(), browsingRange(), browsingNowNext(), +16
 - `LiveTvRepositoryProviders.kt`: ensureCurrentStalker(), decodeStalkerEntry(), downloadStalker(), downloadStalkerGuide(), downloadXtream(), readXtreamCategories(), xtreamExtension(), downloadAddonGuide(), addonListMoved(), downloadAddonList(), +13
-- `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), guideWindowStamp(), laterDaysDue(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), +11
+- `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), guideWindowStamp(), laterDaysDue(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), +13
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
 - `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
 - `XtreamLoginProblem.kt`: xtreamLoginProblem()
@@ -751,6 +751,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
+- `MobileEscapeKey.kt`: escapeIsBack()
 - `MobileFilmUpright.kt`: MobileFilmControls(), MobileFilmPage(), SmallPictureRoom(), needsWholeScreen()
 - `MobileFolderPage.kt`: MobileFolderPage()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
@@ -1858,6 +1859,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileBarStyleTest.kt`: MobileBarStyleTest
 - `MobileBottomBarTest.kt`: MobileBottomBarTest
 - `MobileDetailHeroTest.kt`: MobileDetailHeroTest
+- `MobileEscapeKeyTest.kt`: MobileEscapeKeyTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHoldTest.kt`: MobileHoldTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
@@ -3557,10 +3559,12 @@ shared helpers: `docs/HELPERS.md`.
 - `ForkDnsLookup.kt`: ForkDnsLookup
 - `ForkHttp.kt`: ForkHttp
 - `ForkService.kt`: ForkService
+- `GuideAhead.kt`: GuideAhead
 - `GuideChannelSignature.kt`: guideChannelSignature()
 - `GuideContentChanges.kt`: guideContentChanges(), storedGuideRevisions()
 - `GuideListingCoverage.kt`: isExplicitGuidePlaceholder(), GuideListingCoverage
 - `GuideNowNext.kt`: GuideNowNext
+- `GuideOverlap.kt`: GuideOverlap
 - `GuideRangeCache.kt`: GuideRangeCache, mergeGuideShows(), updateGuideShows()
 - `GuideRefreshQueue.kt`: GuideRefreshRequest, GuideRefreshQueue
 - `GuideUploads.kt`: GuideUploads
@@ -3583,13 +3587,15 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaylistLinks.kt`: PlaylistLinks
 - `ProgrammeIdentityPool.kt`: ProgrammeIdentityPool
 - `RenamedChannels.kt`: RenamedChannels
+- `RepeatedText.kt`: RepeatedText
 - `SavedChannelIndex.kt`: SavedChannelIndex, CHANNELS_CACHE_VERSION, readSavedChannel(), writeSavedChannel()
 - `SqliteCompact.kt`: SqliteCompact
 - `StalkerGuideRequests.kt`: StalkerGuideRequests
 - `TitleMatchFixes.kt`: TitleMatchFixes
 - `VpnPlaybackSignal.kt`: VpnPlaybackSignal
 - `VpnReportLines.kt`: VpnReportLines
-- `XmltvParser.kt`: XmltvChannel, XmltvResult, XmltvParser
+- `XmltvParser.kt`: XmltvChannel, XmltvResult, GuideReadCount, XmltvParser
+- `XmltvQuickReader.kt`: XmltvQuickReader
 - `XtreamHostRouting.kt`: XtreamEndpoints, isXtreamConnectionFailure(), XtreamHostRouting
 - `XtreamLineup.kt`: XtreamLineup
 - `ZoneFinder.kt`: ZoneFinder

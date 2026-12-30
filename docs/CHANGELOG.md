@@ -49,6 +49,7 @@ Everything since 1.3.0-beta.3.
 - Live TV: matching the TV guide to a big playlist takes less memory, so Nuvio is less likely to close on small devices.
 - TV Guide: an update no longer empties the guide or shows old and new listings on top of each other: the new listings are in before the old ones go, and the show you're on, its info and any open menu follow along.
 - TV Guide: a guide update carries on when you leave the app, reads only the channels that are missing, and no longer reads the same file again when it has nothing new.
+- TV Guide: updates are faster. Guides are read with much less work, and devices with memory to spare read the next guide while storing the current one, but only while nothing plays.
 - TV Guide: a guide file that has lost most of its channels, or can't be read, no longer replaces the listings you have. Nuvio uses your next best guide instead.
 - TV Guide: shows without an end time, and channels a guide file lists late, no longer go missing.
 - TV Guide: time shifts are right again: with playlists that share a guide, with offsets written like "+05:30", for shows near the edge of the hours kept, and where the clock is a quarter hour off.
