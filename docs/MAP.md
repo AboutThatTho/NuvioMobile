@@ -571,9 +571,9 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackPane.kt`: continueFromPane()
 - `LiveTvPlaybackQuality.kt`: audioTracks(), videoTracks(), isVideoQualityAuto(), pickVideoQuality(), videoQualityOptions(), switchVideoQuality()
 - `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
-- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), markStarting(), clearStarting(), isUnrecognizedFormat(), redact(), +9
+- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), markStarting(), clearStarting(), isUnrecognizedFormat(), redact(), +10
 - `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
-- `LiveTvPlaybackStall.kt`: startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
+- `LiveTvPlaybackStall.kt`: startStallWatch(), playedSteadily(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
 - `LiveTvPlaybackTracks.kt`: seekBy(), seekToMs(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), +9
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), archiveOffsetMs(), seekArchiveTo(), describe()
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
@@ -1652,6 +1652,7 @@ shared helpers: `docs/HELPERS.md`.
 - `KeyPlacesTest.kt`: KeyPlacesTest
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `LauncherSettingsSyncTest.kt`: LauncherSettingsSyncTest
+- `MusicBetweenDevicesTest.kt`: MusicBetweenDevicesTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
 - `SetupLockTest.kt`: SetupLockTest
@@ -2199,6 +2200,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
+- `MusicLibraryGroups.kt`: isLibraryPage(), MusicGroup, yourSongs(), byArtist(), byAlbum(), libraryPage()
 - `MusicLibrarySync.kt`: MusicLibrarySync, inOrder()
 - `MusicLikes.kt`: rememberLiked(), MusicLikes
 - `MusicLinks.kt`: MusicLinks, searchMusic()
@@ -2272,6 +2274,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
+- `MusicLibraryGroupsTest.kt`: MusicLibraryGroupsTest
 - `MusicLibrarySyncTest.kt`: MusicLibrarySyncTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest

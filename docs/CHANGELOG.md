@@ -8,6 +8,9 @@ Everything since 1.3.0-beta.3.
 
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.
 - Music looks for new likes and playlists on Spotify when you open Library, if it last looked more than 5 minutes ago.
+- Live TV: when a provider closes the connection of a channel that was playing fine (some do it every minute), Nuvio opens it again at once, without the "Reconnecting" message. A channel that keeps dropping soon after it starts moves on to a backup channel.
+- Live TV: background work (updates, Setup Sync, Discover and others) waits while a channel plays full screen, as it does for movies, so slower boxes stutter less. On a channel left on for hours it gets a few minutes now and then.
+- Live TV: matching the TV guide to a big playlist takes less memory, so Nuvio is less likely to close on small devices.
 - Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
