@@ -429,6 +429,15 @@ fun MetaDetailsScreen(
                     animationSpec = tween(durationMillis = 800),
                     label = "loadingBackdropFade"
                 )
+                val loadingGradientAlpha by animateFloatAsState(
+                    targetValue = if (
+                        (uiState.isTrailerPlaying && loadingTrailerRendering) ||
+                        entryEpisodeFocus != null || returnFocusEpisode != null
+                    ) 0f else 1f,
+                    animationSpec = tween(durationMillis = 800),
+                    label = "loadingGradientFade"
+                )
+                val hasLoadingBackdrop = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
                 if (playOnLoad && !playOnLoadReturnContentRevealed) {
                     PlaybackHandoffBackdrop(backdropUrl = heroBackdropUrl)
                 } else {
@@ -469,6 +478,12 @@ fun MetaDetailsScreen(
                                 .background(NuvioTheme.colors.Background)
                         )
                     }
+                    // The page's own shade, there from the start: it used to come only with the page, a visible jump.
+                    if (hasLoadingBackdrop && !com.nuvio.tv.mobile.rememberIsMobileView()) {
+                        val pageWidth = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.roundToPx() }
+                        val loadingLeftGradient = rememberLeftGradient(pageWidth)
+                        Box(Modifier.fillMaxSize().drawLeftGradient(loadingLeftGradient) { loadingGradientAlpha })
+                    }
                     if (showLoadingSkeleton && !(uiState.isTrailerPlaying && loadingTrailerRendering)) {
                         val skeletonAlpha = remember { Animatable(0f) }
                         LaunchedEffect(Unit) {
@@ -481,7 +496,7 @@ fun MetaDetailsScreen(
                             }
                         ) {
                             MetaDetailsSkeleton(
-                                backdropAware = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
+                                backdropAware = hasLoadingBackdrop
                             )
                         }
                     }

@@ -259,6 +259,13 @@ private fun PlaybackNavHost(
             !controller.isPinned(HOME_HERO_TRAILER_OWNER)
     }
 
+    val upright by androidx.compose.runtime.rememberUpdatedState(com.nuvio.tv.mobile.rememberIsMobileView()) // Its title page covers only the top at first
+    /** A page that fades in over the one before, which stays put under it: fading both let the background show between them. */
+    fun coversPreviousScreen(route: String): Boolean {
+        return ((route.startsWith("detail/") && !upright) || route.startsWith("folder_detail/")) &&
+            backgroundTrailerController?.activeRequest == null
+    }
+
     fun isStreamToPlayer(from: String, to: String): Boolean {
         return from.startsWith("stream/") && to.startsWith("player/")
     }
@@ -294,7 +301,7 @@ private fun PlaybackNavHost(
                 NuTubePlayerTransition.exit
             } else if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 ExitTransition.None
-            } else if (isLeavingFramedHeroTrailer()) {
+            } else if (isLeavingFramedHeroTrailer() || coversPreviousScreen(to)) {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium), targetAlpha = 1f)
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
@@ -310,6 +317,8 @@ private fun PlaybackNavHost(
                 NuTubePlayerTransition.enter
             } else if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 EnterTransition.None
+            } else if (coversPreviousScreen(from)) {
+                fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium), initialAlpha = 1f)
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }

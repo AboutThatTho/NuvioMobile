@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Title pages and folders open more smoothly: the page before stays until the new one is there, without a dark flash or a jump in the shading.
 - Parental controls: restoring a backup and turning off the adult lock ask for the PIN first, and the PIN is hidden while you type it.
 - Google Drive backup: a copy of this device's setup is always saved before the first restore, and the restore stops if that copy can't be saved. Automatic backups are kept inside the app, the newest three.
 - The pages your phone opens from a QR code (add-ons, plugins, posters, badges, subtitle fonts, themes) now have a code in their address, so only someone who can see the TV can open them.

@@ -323,6 +323,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/server
 
+- `PhonePageServer.kt`: PhonePageServer
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
 
@@ -917,7 +918,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
 - `DetailPageParts.kt`: DetailPeople, rememberDetailPeople(), rememberVisibleEpisodeRatings(), moreLikeThisLabel(), rememberPeopleTabItems(), rememberSeasonPosterStyle(), EntryEpisodeEffect(), SeasonOptions(), TitleRatingDialog()
-- `DetailPictures.kt`: DetailPictures, rememberDetailPictures()
+- `DetailPictures.kt`: DetailPictures, rememberDetailPictures(), rememberLeftGradient(), drawLeftGradient()
 - `DetailRate.kt`: DetailRate, rememberDetailRate(), orKept()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
@@ -1559,6 +1560,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
+- `PhonePageServerTest.kt`: PhonePageServerTest
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
 
 ## app/src/test/java/com/nuvio/tv/core/streams
@@ -1791,6 +1793,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
+- `AutoBackupTest.kt`: AutoBackupTest
 - `DiscoverSyncTest.kt`: DiscoverSyncTest
 - `DriveSetupFileTest.kt`: DriveSetupFileTest
 - `KeyPlacesTest.kt`: KeyPlacesTest
