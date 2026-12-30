@@ -3,6 +3,7 @@ package com.nuvio.tv.music
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.LocalNuvioDensity
+import com.nuvio.tv.ui.components.NUVIO_ROUND_ICON
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.background
@@ -27,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -174,7 +176,12 @@ internal fun MusicRoundButton(
         }),
         selected = active, named = named,
         content = if (picture == null) null else {
-            { AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) }
+            {
+                // The icon until the picture is there, so the button is never blank.
+                var loaded by remember(picture) { mutableStateOf(false) }
+                if (!loaded) Icon(icon, contentDescription = null, modifier = Modifier.size(NUVIO_ROUND_ICON))
+                AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
+            }
         }
     )
 }
@@ -208,7 +215,7 @@ internal fun NowPlayingChip(
         border = ButtonDefaults.border(border = skinControlBorder(CircleShape)),
         contentPadding = PaddingValues(start = 6.dp, end = if (coverOnly) 6.dp else NuvioTheme.spacing.md)
     ) {
-        MusicArtwork(url = playback.song?.thumbnailUrl, modifier = Modifier.size(28.dp), cornerRadius = 14.dp, iconSize = 13.dp, artworkPx = 180, name = playback.song?.title)
+        MusicArtwork(url = playback.song?.thumbnailUrl, modifier = Modifier.size(28.dp), cornerRadius = 14.dp, iconSize = 13.dp, artworkPx = 180, name = playback.song?.title, noteWhileLoading = true)
         if (coverOnly) return@Button
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
         Column(Modifier.weight(1f, fill = false)) {

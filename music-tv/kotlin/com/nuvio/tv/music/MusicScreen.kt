@@ -662,6 +662,8 @@ fun MusicScreen(
                         newCover = state.explore.releases.firstNotNullOfOrNull { it.items.firstOrNull()?.thumbnailUrl },
                         curation = state.home.curation,
                         loading = state.home.curationLoading,
+                        failed = state.home.curationFailed,
+                        onRetry = viewModel::retryDiscover,
                         onOpenMix = { mix -> viewModel.openMix(mix, KnownText.of(context, mix.name)) },
                         onOpenRelease = { release ->
                             viewModel.openDetail(

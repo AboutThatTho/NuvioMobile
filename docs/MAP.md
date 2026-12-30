@@ -190,7 +190,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverMixArt.kt`: DiscoverMixArt
 - `PictureRescue.kt`: PictureRescue, pictureIsMissing()
-- `PictureThreads.kt`: ownPictureThreads()
+- `PictureThreads.kt`: ownPictureThreads(), pictureQueue()
 - `ScrollAwareDecodeLock.kt`: RemoteScroll, ScrollAwareDecodeLock
 - `SizedArtworkUrl.kt`: sizedHomeArtworkUrl()
 
@@ -1425,6 +1425,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/image
 
+- `PictureQueueTest.kt`: PictureQueueTest
 - `PictureRescueTest.kt`: PictureRescueTest
 - `PictureThreadsTest.kt`: PictureThreadsTest
 - `ScrollAwareDecodeLockTest.kt`: ScrollAwareDecodeLockTest
@@ -2233,6 +2234,7 @@ shared helpers: `docs/HELPERS.md`.
 ## music-tv/test/com/nuvio/tv/music
 
 - `LyricGapsTest.kt`: LyricGapsTest
+- `MusicCuratorAnswerTest.kt`: MusicCuratorAnswerTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest

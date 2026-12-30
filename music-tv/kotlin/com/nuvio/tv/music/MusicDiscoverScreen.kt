@@ -25,6 +25,9 @@ import com.nuvio.tv.ui.components.listTopFade
 internal fun MusicDiscoverScreen(
     curation: MusicCuration,
     loading: Boolean,
+    /** YouTube Music didn't answer. */
+    failed: Boolean,
+    onRetry: () -> Unit,
     onOpenMix: (MusicCuratedMix) -> Unit,
     onOpenRelease: (MusicRelease) -> Unit,
     onOpenArtist: (MusicRelatedArtist) -> Unit,
@@ -64,11 +67,15 @@ internal fun MusicDiscoverScreen(
         }
         if (tiles.size == 1 && curation.releaseRadar.isEmpty() && curation.fansAlsoLike.isEmpty()) item(key = "learning") {
             val room = Modifier.fillMaxWidth().height(240.dp)
-            if (loading) MusicLoading(room) else MusicEmptyState(
-                title = stringResource(R.string.music_discover_learning),
-                message = stringResource(R.string.music_discover_subtitle),
-                modifier = room
-            )
+            when {
+                loading -> MusicLoading(room)
+                failed -> MusicErrorState(stringResource(R.string.music_error_load), onRetry, room)
+                else -> MusicEmptyState(
+                    title = stringResource(R.string.music_discover_learning),
+                    message = stringResource(R.string.music_discover_subtitle),
+                    modifier = room
+                )
+            }
         }
         if (curation.releaseRadar.isNotEmpty()) item(key = "release-radar") {
             MusicShelfRow(
