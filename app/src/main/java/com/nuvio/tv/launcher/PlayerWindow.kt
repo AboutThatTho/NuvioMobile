@@ -28,6 +28,7 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.player.TvLinkPlayerHook
+import com.nuvio.tv.youtube.NuTubeBackground
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -49,16 +50,18 @@ internal object PlayerWindow {
         private set
 
     /** [picture]: it is in the window; otherwise only its sound goes on. */
-    class Session(val player: PlayerViewModel, val picture: Boolean, private val nav: NavHostController, private val destination: Int) {
+    class Session(val player: PlayerViewModel, val picture: Boolean, private val nav: NavHostController, private val destination: Int) : NuTubeBackground.StillSounding {
+        override val on: Boolean get() = session === this
+
         fun togglePause() = player.onEvent(PlayerEvent.OnPlayPause)
 
         /** How far it is, 0 to 1. */
         fun progress(): Float? = player.playbackTimeline.value.let { if (it.isLive || it.duration <= 0L) null else (it.currentPosition.toFloat() / it.duration).coerceIn(0f, 1f) }
 
         /** Where it is right now; the timeline only follows about twice a second. */
-        fun positionMs(): Long = (player.exoPlayer?.currentPosition ?: player.playbackTimeline.value.currentPosition).coerceAtLeast(0L)
+        override fun positionMs(): Long = (player.exoPlayer?.currentPosition ?: player.playbackTimeline.value.currentPosition).coerceAtLeast(0L)
 
-        fun sounds(): Boolean = player.exoPlayer?.isPlaying == true
+        override fun sounds(): Boolean = player.exoPlayer?.isPlaying == true
 
         /** Back into the player's own page. */
         fun expand() {
@@ -68,7 +71,7 @@ internal object PlayerWindow {
         }
 
         /** Stops it, and lets go of the page. */
-        fun close() {
+        override fun close() {
             if (session !== this) return
             session = null
             player.stopAndRelease()

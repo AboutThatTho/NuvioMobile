@@ -37,6 +37,10 @@ object MobileMode {
     @Volatile
     var phoneDevice: Boolean = false
 
+    /** The screen is off (the phone was locked, or left alone), rather than another app being in front. */
+    fun screenIsOff(context: Context): Boolean =
+        context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false
+
     /** The player is up and playing on a phone: leaving the app (home button) shrinks it to a picture-in-picture window instead of pausing. */
     @Volatile
     var pipReady: Boolean = false

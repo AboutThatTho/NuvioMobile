@@ -62,6 +62,10 @@ Everything since 1.3.0-beta.3.
 - On Demand: new movies and episodes show up once a day even if Nuvio is never restarted. It used to check only when the app started.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
+- Music on a phone: the player on the lock screen and in the notification shade also has Shuffle and Like.
+- Music on a locked phone: the next song loads and plays even when the phone has nothing else to do.
+- nuTube on a phone: turning the screen off no longer stops a video. Its sound plays on with a player on the lock screen, and the picture is back at the same place when you unlock.
+- nuTube on a phone: a video playing as background audio goes on to your queue, playlist or Autoplay's next video, and the lock screen player has Previous and Next.
 - Discover: Channels says when it can't load, with a Retry button.
 - Home: Discover's rows take the new language as soon as you change it, and no longer end in "- Discover".
 - Phone held sideways: the small video window no longer covers a title page's buttons, and a nuTube channel's banner is darker behind its name.

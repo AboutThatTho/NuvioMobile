@@ -10,6 +10,8 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.net.Uri
+import android.os.Bundle
+import android.os.PowerManager
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.annotation.StringRes
@@ -30,7 +32,10 @@ import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import androidx.media3.session.MediaController
 import androidx.media3.session.MediaSession
+import androidx.media3.session.SessionCommand
+import androidx.media3.session.SessionResult
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.durationMillis
@@ -39,6 +44,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.mediaextras.livePlayback
+import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.radio.RadioReconnect
@@ -225,13 +231,44 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
 
         player = exoPlayer
-        session = MediaSession.Builder(app, MusicSessionPlayer(exoPlayer, { !NuTubeBackground.owns(_state.value.song) }, { next() }, { previous() }))
+        session = MediaSession.Builder(app, MusicSessionPlayer(exoPlayer, { LockScreenButtons.of(_state.value, library) }, { next() }, { previous() }))
             .setId("music-" + library.profile)
             .setCallback(mediaSessionCallback)
             .build()
+        followLockScreen(app)
         MusicEqualizer.attach(audioSessionId)
         MusicEqualizer.apply(MusicSettings.equalizerPreset.value)
         ensureTicker()
+    }
+
+    private var lockScreen: ListenableFuture<MediaController>? = null
+    private var lockScreenJob: Job? = null
+
+    /** A phone's lock screen player gets Shuffle and Like, as they change. */
+    private fun followLockScreen(app: Context) {
+        val shown = session ?: return
+        if (!MobileMode.phoneDevice) return
+        lockScreen = connectLockScreen(app, shown)
+        lockScreenJob = scope.launch { LockScreenButtons.follow(library).collect { shown.setMediaButtonPreferences(it.forSession(app)) } }
+    }
+
+    /** Like on the lock screen: the heart of Now Playing. */
+    fun toggleLike() {
+        val song = _state.value.song ?: return
+        val app = appContext ?: return
+        if (RadioStation.isRadio(song)) RadioSongLike.toggleOnAir(app, song) else MusicLikes.toggle(song)
+    }
+
+    private var loadingLock: PowerManager.WakeLock? = null
+
+    /** Keeps a locked phone awake while a song loads: with nothing sounding it fell asleep before the next one played. */
+    private fun stayAwake(on: Boolean) {
+        if (!on) { loadingLock?.takeIf { it.isHeld }?.release(); return }
+        if (!MobileMode.phoneDevice) return
+        val lock = loadingLock ?: appContext?.getSystemService(PowerManager::class.java)
+            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "nuvio:music-loading")
+            ?.apply { setReferenceCounted(false) }?.also { loadingLock = it } ?: return
+        lock.acquire(LOADING_AWAKE_MS)
     }
 
     /** Plays [songs] from [startIndex]. The list becomes the up-next queue. On a phone connected to a TV, the TV plays them. */
@@ -279,6 +316,25 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         playCurrent()
     }
 
+    /**
+     * [song] is about to play ([playFrom]), once its links are there: it shows as loading, and the service starts at once,
+     * which Android only allows for a moment after a phone is locked.
+     */
+    fun expect(song: Song) {
+        if (player == null) appContext?.let { init(it) }
+        pause()
+        runCatching { player?.stop() }
+        stayAwake(true)
+        originalQueue = listOf(song)
+        _state.update {
+            it.copy(
+                song = song, queue = listOf(song), index = 0, isBuffering = true, positionMs = 0L, durationMs = song.durationMillis(),
+                error = null, videoAvailable = false, videoLoading = false, videoSong = null
+            )
+        }
+        appContext?.let { MusicPlaybackService.start(it) }
+    }
+
     val isReady: Boolean get() = player?.playbackState == Player.STATE_READY
 
     private val soundKind = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
@@ -316,6 +372,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         prefetchJob?.cancel()
         fadeJob?.cancel()
         fadeOutStarted = false
+        stayAwake(false)
         player?.volume = 1f
         player?.pause()
         _state.update { it.copy(isBuffering = false, isPlaying = false) }
@@ -330,6 +387,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun next(auto: Boolean = false) {
         val current = _state.value
         if (current.queue.isEmpty()) return
+        if (auto) stayAwake(true)
+        if (!auto && NuTubeBackground.owns(current.song) && NuTubeBackground.next()) return
         // A nuTube video carried on as audio ends like the video would: no repeat, no radio after it.
         if (auto && NuTubeBackground.owns(current.song)) {
             player?.pause()
@@ -394,6 +453,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
         val current = _state.value
         if (current.queue.isEmpty()) return
+        if (NuTubeBackground.owns(current.song) && NuTubeBackground.previous()) return
         if (current.index > 0) {
             _state.update { it.copy(index = it.index - 1) }
             playCurrent()
@@ -705,6 +765,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         videoJob?.cancel()
         fadeJob?.cancel()
         fadeOutStarted = false
+        stayAwake(false)
         player?.volume = 1f
         player?.stop()
         player?.clearMediaItems()
@@ -723,6 +784,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         fadeJob?.cancel()
         tickerJob = null
         MusicEqualizer.release()
+        stayAwake(false)
+        lockScreenJob?.cancel()
+        lockScreen?.let(MediaController::releaseFuture)
+        lockScreen = null
         runCatching { session?.release() }
         session = null
         runCatching { player?.release() }
@@ -756,6 +821,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         // Stop the previous track straight away; otherwise it keeps playing while the new
         // stream is looked up, which reads as the wrong song being selected.
         runCatching { p.stop() }
+        stayAwake(true)
         applySpeed(picked)
         resolutionJob = scope.launch {
             _state.update {
@@ -1053,7 +1119,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _state.update { it.copy(isPlaying = isPlaying) }
-            if (isPlaying) RadioReconnect.playing(_state.value.song)
+            if (isPlaying) {
+                stayAwake(false)
+                RadioReconnect.playing(_state.value.song)
+            }
         }
 
         /** A radio stream names the song on air: show it under the station's name. */
@@ -1170,6 +1239,24 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * Hardware and Bluetooth Next/Previous keys go to our queue, as [MusicSessionPlayer] sends Android's own buttons there.
      */
     private val mediaSessionCallback = object : MediaSession.Callback {
+        override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo): MediaSession.ConnectionResult {
+            if (!session.isMediaNotificationController(controller)) return super.onConnect(session, controller)
+            val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS.buildUpon()
+                .add(SessionCommand(LockScreenButtons.SHUFFLE, Bundle.EMPTY)).add(SessionCommand(LockScreenButtons.LIKE, Bundle.EMPTY)).build()
+            return MediaSession.ConnectionResult.AcceptedResultBuilder(session).setAvailableSessionCommands(commands).build()
+        }
+
+        override fun onCustomCommand(
+            session: MediaSession, controller: MediaSession.ControllerInfo, customCommand: SessionCommand, args: Bundle
+        ): ListenableFuture<SessionResult> {
+            when (customCommand.customAction) {
+                LockScreenButtons.SHUFFLE -> setShuffle(!_state.value.shuffle)
+                LockScreenButtons.LIKE -> toggleLike()
+                else -> return super.onCustomCommand(session, controller, customCommand, args)
+            }
+            return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+        }
+
         // "Play …" from an assistant or an automation: found and queued by us, so nothing is handed to the player here.
         override fun onAddMediaItems(
             session: MediaSession,
@@ -1278,6 +1365,9 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
 /** New links for one song: each lookup skips the clients YouTube refused before, so another try asks for another kind. */
 private const val REFRESH_TRIES = 3
+
+/** The longest a song may keep a locked phone awake without sounding. */
+private const val LOADING_AWAKE_MS = 60_000L
 
 /** After so many Spotify songs in a row without a YouTube Music one, play stops. */
 private const val NOT_FOUND_TRIES = 5

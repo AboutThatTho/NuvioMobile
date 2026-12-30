@@ -504,13 +504,14 @@ fun PlayerScreen(
                         )
                     ) {
                         viewModel.stopScrobbleForBackground()
-                        viewModel.releaseForBackground()
+                        if (!com.nuvio.tv.youtube.NuTubeScreenOff.goOn(context, viewModel)) viewModel.releaseForBackground()
                     }
                 }
                 Lifecycle.Event.ON_RESUME -> {
                     // Re-create the MediaSession so media controls work in foreground.
                     // Don't auto-resume playback — let the user press play.
                     viewModel.resumeForLifecycle()
+                    com.nuvio.tv.youtube.NuTubeScreenOff.back(context, viewModel)
                 }
                 else -> {}
             }
