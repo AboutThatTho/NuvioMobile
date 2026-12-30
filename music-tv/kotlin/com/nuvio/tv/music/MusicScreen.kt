@@ -6,6 +6,10 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.material.icons.filled.ExpandMore
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.material.icons.filled.MusicNote
 import com.nuvio.tv.mobile.AppMark
 import com.nuvio.tv.mobile.AppBarLook
@@ -437,6 +441,7 @@ fun MusicScreen(
 
     val likedSongs = remember(liked) { liked.map { it.toSong() } }
     // Drawn by the page whose buttons it closes round: the top bar's, or Now Playing's.
+    val upright = rememberIsMobileView()
     val quickSettings: @Composable (MenuBar) -> Unit = { bar ->
         MusicSettingsScreen(
             bar = bar,
@@ -448,7 +453,14 @@ fun MusicScreen(
                 showWebDav = false
                 showNavidrome = false
                 showEmby = false
-            }
+            },
+            first = if (upright) { {
+                MusicPartyAndAccount(
+                    party.running, account.accountName,
+                    onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true },
+                    onOpenAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
+                )
+            } } else null
         )
     }
 
@@ -1062,7 +1074,18 @@ internal fun MusicTopNavigation(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
-            ) else
+            ) else if (upright) {
+                // The page's name opens the others: five tabs beside the buttons were mostly out of sight.
+                var choosing by remember { mutableStateOf(false) }
+                MenuButton({ choosing = true }) { place, open ->
+                    MusicButton(stringResource(selectedTab.titleRes), open, place.focusRequester(initialFocus), icon = Icons.Default.ExpandMore)
+                }
+                if (choosing) NuvioChoiceMenu(
+                    stringResource(R.string.music_nav_label), MusicTopTabs.map { (tab, label) -> NuvioChoice(tab, stringResource(label)) }, selectedTab,
+                    onPick = { choosing = false; search.collapse(); onTabSelected(it) }, onDismiss = { choosing = false }
+                )
+                Spacer(Modifier.weight(1f))
+            } else
             // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
             NuvioTabRow(Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
                 MusicTopTabs.forEach { (tab, label) ->
@@ -1085,13 +1108,10 @@ internal fun MusicTopNavigation(
     // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
     val buttons: @Composable (Boolean) -> Unit = { copy ->
         fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
-        // Party stays lit while a party is running. A phone connected to a TV runs the TV's, where the music plays, unless its own is on.
-        val tvParty = rememberTvParty()
-        MusicRoundButton(
-            Icons.Default.Groups, stringResource(R.string.music_sidebar_party), if (tvParty == null || partyRunning) onOpenParty else PhoneTvPages::openParty,
-            to(barButtons.party), active = partyRunning || tvParty?.running == true
-        )
-        MusicRoundButton(
+        // Party stays lit while a party is running. Upright it shows only then: Party and the account are in the gear's menu (MusicPartyAndAccount).
+        val (partyOn, openParty) = rememberPartyButton(partyRunning, onOpenParty)
+        if (!upright || partyOn) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), openParty, to(barButtons.party), active = partyOn)
+        if (!upright) MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, to(barButtons.account), picture = accountAvatar
         )
@@ -1142,6 +1162,13 @@ internal fun MusicTopNavigation(
     }
 }
 
+
+/** Whether a party is on, and what its button opens. A phone connected to a TV runs the TV's, where the music plays, unless its own is on. */
+@Composable
+internal fun rememberPartyButton(partyRunning: Boolean, onOpenParty: () -> Unit): Pair<Boolean, () -> Unit> {
+    val tvParty = rememberTvParty()
+    return (partyRunning || tvParty?.running == true) to (if (tvParty == null || partyRunning) onOpenParty else PhoneTvPages::openParty)
+}
 
 /** The top bar's round buttons, so closing the window one opened can go back to it. */
 internal class MusicBarButtons {

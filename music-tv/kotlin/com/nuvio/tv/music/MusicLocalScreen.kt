@@ -7,6 +7,11 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.livetv.mui.MuiMenu
+import com.nuvio.tv.livetv.mui.MuiItem
+import com.nuvio.tv.ui.components.MenuButton
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.runtime.mutableStateOf
 import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -96,6 +101,40 @@ internal fun MusicLocalScreen(
     val chooseFiles = rememberMusicFilePicker { songs -> onPlay(songs, 0) }
     val scanFocus = remember { FocusRequester() }
 
+    val upright = rememberIsMobileView()
+    val shareLabel = stringResource(if (share.running) R.string.music_p2_stop else R.string.music_p2_share)
+    val canShare = share.running || (hasPermission && tracks.isNotEmpty())
+    val shareSongs = {
+        if (share.running) MusicShareServerManager.stop()
+        else if (hasPermission) MusicShareServerManager.start(context)
+        else permissionLauncher.launch(LocalMusicRepository.requiredPermission())
+    }
+    val driveLabel = stringResource(
+        when {
+            drive.busy -> R.string.music_p2_working
+            drive.signIn != null -> R.string.music_p2_cancel
+            drive.connected -> R.string.music_p2_upload
+            else -> R.string.music_p2_drive
+        }
+    )
+    val useDrive = {
+        when {
+            drive.signIn != null -> MusicDriveUploader.cancelSignIn()
+            drive.connected -> if (tracks.isNotEmpty()) MusicDriveUploader.uploadAll(context)
+            else -> MusicDriveUploader.connect(context)
+        }
+    }
+    // An upright phone keeps these two in More, so its buttons stay on one line.
+    var choosing by remember { mutableStateOf(false) }
+    if (choosing) MuiMenu(
+        title = stringResource(R.string.music_p2_local_music),
+        items = listOfNotNull(
+            MuiItem(shareLabel) { choosing = false; shareSongs() }.takeIf { canShare },
+            MuiItem(driveLabel) { choosing = false; useDrive() }.takeIf { !drive.busy },
+        ),
+        onClose = { choosing = false },
+    )
+
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
@@ -127,39 +166,12 @@ internal fun MusicLocalScreen(
                             }
                         }
                     )
-                    MusicButton(
-                        icon = if (share.running) Icons.Default.Close else Icons.Default.Share,
-                        label = if (share.running) stringResource(R.string.music_p2_stop) else stringResource(R.string.music_p2_share),
-                        enabled = share.running || (hasPermission && tracks.isNotEmpty()),
-                        onClick = {
-                            if (share.running) {
-                                MusicShareServerManager.stop()
-                            } else if (hasPermission) {
-                                MusicShareServerManager.start(context)
-                            } else {
-                                permissionLauncher.launch(LocalMusicRepository.requiredPermission())
-                            }
-                        }
-                    )
-                    MusicButton(
-                        icon = Icons.Default.CloudUpload,
-                        label = when {
-                            drive.busy -> stringResource(R.string.music_p2_working)
-                            drive.signIn != null -> stringResource(R.string.music_p2_cancel)
-                            drive.connected -> stringResource(R.string.music_p2_upload)
-                            else -> stringResource(R.string.music_p2_drive)
-                        },
-                        enabled = !drive.busy,
-                        onClick = {
-                            when {
-                                drive.signIn != null -> MusicDriveUploader.cancelSignIn()
-                                drive.connected -> {
-                                    if (tracks.isNotEmpty()) MusicDriveUploader.uploadAll(context)
-                                }
-                                else -> MusicDriveUploader.connect(context)
-                            }
-                        }
-                    )
+                    if (upright) {
+                        if (canShare || !drive.busy) MenuButton({ choosing = true }) { place, open -> MusicRoundButton(Icons.Default.MoreVert, stringResource(R.string.mobile_more), open, place) }
+                    } else {
+                        MusicButton(shareLabel, shareSongs, icon = if (share.running) Icons.Default.Close else Icons.Default.Share, enabled = canShare)
+                        MusicButton(driveLabel, useDrive, icon = Icons.Default.CloudUpload, enabled = !drive.busy)
+                    }
                 }
             )
         }
