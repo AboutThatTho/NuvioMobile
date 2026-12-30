@@ -92,7 +92,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 320 in 191 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 322 in 193 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -104,6 +104,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CalendarLiveMenu.kt` ×4
   - `CalendarScreen.kt` ×2
 - `livetv/home/`
+  - `HomePreviewControls.kt`
   - `HomeRowDialogs.kt` ×2
 - `livetv/mui/`
   - `MuiCategoryOptions.kt` ×5
@@ -287,6 +288,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `UsenetStatsCard.kt`
   - `VpnPhoneDialog.kt`
   - `VpnSettingsContent.kt` ×2
+  - `WeTrakrTracking.kt`
   - `YouTubeSettingsContent.kt`
 - `ui/screens/setup/`
   - `HomeProblemDialog.kt` ×2
@@ -322,7 +324,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 233 in 60 files.
+`NuvioMenuRow`. 236 in 61 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -331,6 +333,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SidebarPageMenu.kt` ×2
 - `livetv/calendar/`
   - `CalendarLiveMenu.kt`
+- `livetv/home/`
+  - `HomePreviewControls.kt` ×3
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
   - `MuiSearch.kt` ×3
