@@ -2414,7 +2414,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioMenus.kt`: RadioStationMenu(), RadioCollectionsMenu(), RadioCollectionMenu(), RadioCollectionNameDialog()
 - `RadioNotesBackdrop.kt`: RadioNotesBackdrop
 - `RadioNowPlayingBackdrop.kt`: RadioNowPlayingBackdrop()
-- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo(), RadioLiveBar(), rememberRadioLiked(), radioLiked()
+- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo(), RadioCards(), RadioLiveBar(), rememberRadioLiked(), radioLiked()
 - `RadioOnAirArt.kt`: RadioOnAirArt
 - `RadioPlayback.kt`: RadioPlayback
 - `RadioReconnect.kt`: RadioReconnect

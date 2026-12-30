@@ -37,7 +37,7 @@ data class RadioStation(
 
     fun toSong(): Song = Song(
         videoId = ID_PREFIX + id,
-        title = name,
+        title = name.replace(FORMAT, ""),
         artist = subtitle,
         thumbnailUrl = logoUrl,
         localUri = streamUrl
@@ -59,6 +59,9 @@ data class RadioStation(
 
     companion object {
         const val ID_PREFIX = "radio:"
+
+        /** The stream's format at the end of a station's name ("(MP3)", "[AAC+ 64k]"): lists need it to tell two streams apart, the player doesn't. */
+        private val FORMAT = Regex("""(?<=\S)\s*[(\[]\s*(mp3|aac\+?|he-?aac|ogg|opus|flac)(\s*[-,]?\s*\d+\s*k(bps|b/s)?)?\s*[)\]]\s*$""", RegexOption.IGNORE_CASE)
 
         /** True for a station playing in Music's player (it has no duration, no seek and no scrobbles). */
         fun isRadio(song: Song?): Boolean = song?.videoId?.startsWith(ID_PREFIX) == true

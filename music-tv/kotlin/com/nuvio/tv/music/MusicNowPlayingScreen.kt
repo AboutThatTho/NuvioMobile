@@ -97,6 +97,7 @@ import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.radio.RadioCards
 import com.nuvio.tv.radio.RadioNowPlayingBackdrop
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
@@ -154,6 +155,7 @@ internal fun MusicNowPlayingScreen(
     val tabFocus = remember { FocusRequester() }
     val sourceFocus = remember { FocusRequester() }
     val panelFocus = remember { FocusRequester() }
+    val stationFocus = remember { FocusRequester() }
     val cleanFocus = remember { FocusRequester() }
     val cleanButton = remember { FocusRequester() }
     val canOpenArtist = station == null && song?.artist?.isNotBlank() == true
@@ -177,7 +179,6 @@ internal fun MusicNowPlayingScreen(
     val (tint, onArt) = rememberArtTint(song?.thumbnailUrl)
     val colors = tint?.let { lerp(it, MusicPalette.background, 0.6f) to it } ?: musicAuroraColors()
     var nowTab by remember { mutableStateOf(NowPlayingTab.LYRICS) }
-    val tabs = if (station != null) listOf(NowPlayingTab.INFO) else NowPlayingTab.entries
 
     DisposableEffect(Unit) {
         MusicPlayer.setFastProgress(true)
@@ -189,7 +190,7 @@ internal fun MusicNowPlayingScreen(
         // The next song's lyrics take the way to another source away: the remote goes back to Play.
         val leaveSource = onLyricsSource
         if (onPhone) panels.lyricsExpanded = false
-        nowTab = tabs.first()
+        nowTab = NowPlayingTab.LYRICS
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
         if (leaveSource) focusSoon(playFocus)
@@ -293,7 +294,8 @@ internal fun MusicNowPlayingScreen(
             )
             Spacer(Modifier.height(4.dp))
             val opens = canOpenArtist && !clean
-            NowPlayingLink(
+            // A station's cards say what is on.
+            if (station == null) NowPlayingLink(
                 song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
                 // A link has room round it for its highlight; its name still starts right under the title's.
                 Modifier.offset(x = if (opens) -LINK_ROOM else 0.dp),
@@ -318,7 +320,6 @@ internal fun MusicNowPlayingScreen(
         MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
             Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
         }
-        station?.let { MusicStationButtons(it) }
     }
     val playButtons: @Composable () -> Unit = {
         if (station == null) {
@@ -407,7 +408,7 @@ internal fun MusicNowPlayingScreen(
                 name = name,
                 details = { width ->
                     // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
-                    val up = { sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
+                    val up = { stationFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
                         NowPlayingProgress(
                             state, live = station != null, beside = true,
@@ -427,7 +428,7 @@ internal fun MusicNowPlayingScreen(
                             )
                             MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
                             MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
-                            songButtons()
+                            if (station == null) songButtons()
                             if (!sizes.scrolls) playButtons()
                         }
                         // A phone on its side has no room for them all in one row.
@@ -437,14 +438,18 @@ internal fun MusicNowPlayingScreen(
                     }
                 },
                 panel = { shape ->
-                    Column(shape) {
+                    if (station != null) RadioCards(
+                        station, stationFocus, playFocus, songButtons, { MusicStationButtons(station) },
+                        // On a sideways phone they come right under Pause and its name.
+                        shape.padding(top = if (sizes.scrolls) 12.dp else 0.dp).focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) playFocus.tryRequestFocus() } }.focusGroup()
+                    ) else Column(shape) {
                         Row(
-                            Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS || station != null) Modifier.remoteStep(Key.DirectionDown) { sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
+                            Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS) Modifier.remoteStep(Key.DirectionDown) { sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
                             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
                         ) {
                             MusicNuvioSize { GlassButtons {
                                 NuvioTabRow {
-                                    tabs.forEach { tab ->
+                                    NowPlayingTab.entries.forEach { tab ->
                                         NuvioTab(
                                             stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab },
                                             modifier = if (nowTab == tab) Modifier.focusRequester(tabFocus) else Modifier
@@ -486,7 +491,7 @@ internal fun MusicNowPlayingScreen(
                                     }
                                 )
                                 NowPlayingTab.QUEUE -> QueuePanel(state, below = seekFocus)
-                                NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(
+                                NowPlayingTab.INFO -> NowInfoPanel(
                                     song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
                                 )
                             }
