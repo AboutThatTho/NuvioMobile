@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.mobile.escapeIsBack
 import com.nuvio.tv.mobile.hiddenWhileTurning
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
@@ -1839,7 +1840,7 @@ open class MainActivity : ComponentActivity() {
             return true
         }
         if (launcher.onMappedKeyEvent(event)) return true
-        return super.dispatchKeyEvent(event).also { com.nuvio.tv.core.launcher.NavigationSounds.onKeyDispatched(this, event, it) }
+        return escapeIsBack(event, super.dispatchKeyEvent(event)).also { com.nuvio.tv.core.launcher.NavigationSounds.onKeyDispatched(this, event, it) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

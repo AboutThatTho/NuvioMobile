@@ -50,6 +50,7 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.screens.home.HeroLanding
 import com.nuvio.tv.ui.screens.home.HomeTopBarFocus
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -133,7 +134,7 @@ internal fun BoxScope.HomePreviewControls(preview: HomePreview, onLeave: () -> U
                     // On the way up, or the menu's first row would get this same press.
                     Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> { if (!down) menu = true; true }
                     Key.DirectionDown, Key.DirectionLeft -> { if (down) leave(); true }
-                    Key.DirectionUp -> { if (down && HomeTopBarFocus.attached) HomeTopBarFocus.requester.tryRequestFocus(); true }
+                    Key.DirectionUp -> { if (down && !HeroLanding.focusHero() && HomeTopBarFocus.attached) HomeTopBarFocus.requester.tryRequestFocus(); true }
                     else -> false
                 }
             }
