@@ -146,7 +146,7 @@ class WeTrakrApiClient(
 
     suspend fun account(scope: WeTrakrAuthScope): WeTrakrUser {
         val root = authorized(scope, "GET", "/account/settings").json() as? JsonObject
-            ?: throw WeTrakrApiException(200, message = "Missing WeTrakr account")
+            ?: throw WeTrakrApiException(200, message = "Missing WeTrakr account") // theme-check: ok: for the log, never shown
         val info = root["info"].weTrakrObject()
         val user = root["user"].weTrakrObject()
         return WeTrakrUser(
@@ -321,7 +321,7 @@ class WeTrakrApiClient(
         when (response.status) {
             in 200..299 -> {
                 val tokens = parseTokens(response.json() as? JsonObject)
-                    ?: throw WeTrakrApiException(response.status, message = "Invalid WeTrakr token response")
+                    ?: throw WeTrakrApiException(response.status, message = "Invalid WeTrakr token response") // theme-check: ok: for the log, never shown
                 store.updateTokens(tokens, scope, refreshToken)
                 tokens.accessToken
             }
