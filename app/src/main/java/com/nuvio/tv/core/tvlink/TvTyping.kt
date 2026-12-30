@@ -28,16 +28,17 @@ internal class TvTyping(private val window: () -> View? = TvKeyPresses::focusedW
     private var isOpen = false
     /** The TV's own keyboard went away for the phone's, so its going doesn't end the typing. */
     private var fromPhone = false
-    /** The phone's search or done: the same box is over with until the TV's keyboard opens for it again, which this lets go away first. */
-    private var doneAt = 0L
+    /** The TV's keyboard has been seen up for this box. Some TVs never tell, so one that wasn't seen says nothing. */
+    private var seen = false
+    /** Done on the phone, or the TV's keyboard was put away: the same box is over with until it is opened again. */
+    private var over = false
+    private var okThen = 0
+    /** After the phone's done the TV's keyboard gets until then to go away. */
+    private var goneBy = 0L
 
-    /** The text box being typed in, or null. Highlighted alone isn't enough: the TV's keyboard has to have opened for it. */
+    /** The text box being typed in, or null. */
     fun look(): OnTvField? {
         val found = window()?.findFocus()?.takeIf { it.onCheckIsTextEditor() } ?: return ended()
-        val shown = keyboard(found)
-        if (doneAt > 0L && found === view && words() != null && (shown == null || SystemClock.elapsedRealtime() - doneAt < GOES_AWAY_MS)) return null
-        doneAt = 0L
-        if (shown == false && !(isOpen && fromPhone)) return ended()
         // Another box: the connection to the last one no longer answers.
         val words = (if (found === view) words() else null) ?: run {
             val info = EditorInfo()
@@ -45,8 +46,17 @@ internal class TvTyping(private val window: () -> View? = TvKeyPresses::focusedW
             view = found
             about = info
             isOpen = false
+            seen = false
+            over = false
             words() ?: return ended()
         }
+        when (keyboard(found)) {
+            true -> if (!over || SystemClock.elapsedRealtime() >= goneBy) { seen = true; over = false }
+            false -> if (seen && !(isOpen && fromPhone)) finish(goneBy = 0L)
+            null -> Unit
+        }
+        if (over && okPresses != okThen) over = false
+        if (over) return null
         if (!isOpen) {
             isOpen = true
             fromPhone = false
@@ -76,8 +86,15 @@ internal class TvTyping(private val window: () -> View? = TvKeyPresses::focusedW
         if (!message.done) return
         val action = (about.imeOptions and EditorInfo.IME_MASK_ACTION).takeIf { it > EditorInfo.IME_ACTION_NONE } ?: EditorInfo.IME_ACTION_DONE
         view?.postDelayed({ box.performEditorAction(action) }, TAKES_IN_MS) // The page has to see the last letters first
+        finish(goneBy = SystemClock.elapsedRealtime() + GOES_AWAY_MS)
+    }
+
+    private fun finish(goneBy: Long) {
         isOpen = false
-        doneAt = SystemClock.elapsedRealtime()
+        seen = false
+        over = true
+        okThen = okPresses
+        this.goneBy = goneBy
     }
 
     private fun words(): String? = box?.getExtractedText(ExtractedTextRequest(), 0)?.text?.toString()
@@ -106,6 +123,10 @@ internal class TvTyping(private val window: () -> View? = TvKeyPresses::focusedW
 
         /** Whether the TV's keyboard is up; null before Android 11, which doesn't say. */
         private fun keyboardShown(view: View): Boolean? = if (Build.VERSION.SDK_INT < 30) null else ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+
+        /** How often OK was pressed on a text box, which opens it again ([com.nuvio.tv.ui.util.textBoxKeys]). */
+        private var okPresses = 0
+        fun openedAgain() { okPresses++ }
 
         /** From the search page that is open: what it suggests for the words so far, its recent searches before any. */
         var suggestions: (() -> List<String>)? = null
