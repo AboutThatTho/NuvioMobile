@@ -19,7 +19,7 @@ import org.junit.Assert.fail
  * Meant to change it? Delete the picture and run the test: it saves the new one and fails once. Look at it before committing it.
  */
 fun ComposeContentTestRule.assertLooksAsSaved(name: String) {
-    val now = halfSize()
+    var now = halfSize()
     val file = "${name.lowercase().replace(' ', '-')}.png"
     val saved = File("src/test/resources/page-pictures", file)
     if (!saved.exists()) {
@@ -28,7 +28,15 @@ fun ComposeContentTestRule.assertLooksAsSaved(name: String) {
     }
     val before = BitmapFactory.decodeFile(saved.path)
     val new = File("build/page-pictures", file)
-    val changed = if (before.width != now.width || before.height != now.height) Int.MAX_VALUE else changedDots(before, now)
+    var changed = changedDots(before, now)
+    // Icons are read in the background: on a busy machine one wasn't there yet. A real change is still there after the wait.
+    var waits = 0
+    while (changed > MOST_CHANGED && waits++ < MOST_WAITS) {
+        Thread.sleep(100)
+        waitForIdle()
+        now = halfSize()
+        changed = changedDots(before, now)
+    }
     if (changed > MOST_CHANGED) save(now, new)
     assertTrue("$file: $changed dots changed. Compare ${saved.path} with ${new.path}", changed <= MOST_CHANGED)
 }
@@ -49,6 +57,7 @@ private fun ComposeContentTestRule.halfSize(): Bitmap {
 }
 
 private fun changedDots(before: Bitmap, now: Bitmap): Int {
+    if (before.width != now.width || before.height != now.height) return Int.MAX_VALUE
     val a = IntArray(before.width * before.height)
     val b = IntArray(a.size)
     before.getPixels(a, 0, before.width, 0, 0, before.width, before.height)
@@ -63,3 +72,4 @@ private fun save(picture: Bitmap, to: File) {
 
 private const val CLEARLY = 12 // Less than this in a colour is not a change anyone sees
 private const val MOST_CHANGED = 60
+private const val MOST_WAITS = 20

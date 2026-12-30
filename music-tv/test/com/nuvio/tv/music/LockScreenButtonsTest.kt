@@ -9,6 +9,7 @@ import androidx.media3.session.legacy.MediaSessionCompat
 import androidx.media3.session.legacy.PlaybackStateCompat
 import androidx.test.core.app.ApplicationProvider
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.livetv.ondemand.vodDownloads
 import com.nuvio.tv.mediaextras.livePlayback
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.youtube.AccountScope
@@ -51,6 +52,9 @@ class LockScreenButtonsTest {
         every { MusicSecurePreferencesStore.create(any(), any()) } answers { context.getSharedPreferences(secondArg(), Context.MODE_PRIVATE) }
         mockkStatic("com.nuvio.tv.mediaextras.MediaAccessKt")
         every { any<Context>().livePlayback() } returns mockk(relaxed = true)
+        // The player asks for the app's downloads in the background: with none here, that failed inside whichever test ran next.
+        mockkStatic("com.nuvio.tv.livetv.ondemand.VodDownloadsKt")
+        every { vodDownloads(any()) } returns mockk(relaxed = true) { every { entries(any()) } returns MutableStateFlow(emptyList()) }
         every { NuTubeBackground.videoId } returns videoId
         every { NuTubeBackground.upcoming } returns upcoming
         every { NuTubeBackground.owns(any()) } answers { firstArg<Song?>()?.videoId.let { it != null && it == videoId.value } }
