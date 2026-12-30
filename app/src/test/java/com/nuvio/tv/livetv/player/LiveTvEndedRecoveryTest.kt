@@ -130,6 +130,49 @@ class LiveTvEndedRecoveryTest {
         }
     }
 
+    @Test fun `a channel that played well is opened again at once, without a message`() = runTest {
+        val channel = channel("closes-every-minute")
+        seed(channel)
+        mockkStatic(SystemClock::class) {
+            playSteadily(from = 1_000L, to = 33_000L)
+            ended()
+            runCurrent()
+
+            assertNull(controller.state.value.error)
+            assertTrue(controller.state.value.isBuffering)
+            assertEquals(0, controller.state.value.reconnectAttempt)
+            assertEquals(listOf(SourceRequest(channel.url, channel.headers, live = true)), requests)
+
+            // Closed again straight away: the usual wait and message.
+            every { player.playbackState } returns Player.STATE_ENDED
+            ended()
+            runCurrent()
+            assertEquals("Stream ended", controller.state.value.error)
+            assertEquals(1, controller.state.value.reconnectAttempt)
+            assertEquals(1, requests.size)
+        }
+    }
+
+    @Test fun `a channel that keeps ending soon after it starts moves on to a backup`() = runTest {
+        val channel = channel("keeps-ending")
+        seed(channel)
+        val backupRequests = mutableListOf<String>()
+        controller.onLiveFailure = { key, _ -> backupRequests += key; true }
+        mockkStatic(SystemClock::class) {
+            every { SystemClock.elapsedRealtime() } returns 1_000L
+            ended()
+            advanceTimeBy(2_000)
+            runCurrent()
+            playSteadily(from = 3_000L, to = 13_000L)
+            controller.playerListener().onPlaybackStateChanged(Player.STATE_READY)
+            assertEquals(1, controller.state.value.reconnectAttempt)
+            assertTrue(backupRequests.isEmpty())
+
+            ended()
+            assertEquals(listOf(channel.key), backupRequests)
+        }
+    }
+
     @Test fun `live HLS with unknown duration reopens after clean EOF`() = runTest {
         val channel = channel("hls", extension = "m3u8")
         seed(channel, durationMs = C.TIME_UNSET)
@@ -362,6 +405,17 @@ class LiveTvEndedRecoveryTest {
     private fun checkStallAt(nowMs: Long) {
         every { SystemClock.elapsedRealtime() } returns nowMs
         controller.javaClass.declaredKotlinMethod("checkStall").apply { isAccessible = true }.invoke(controller)
+    }
+
+    /** The picture moves at every check from [from] to [to]. */
+    private fun playSteadily(from: Long, to: Long) {
+        every { player.playWhenReady } returns true
+        every { player.isPlaying } returns true
+        every { player.playbackState } returns Player.STATE_READY
+        for (at in from..to step 2_000L) {
+            every { player.currentPosition } returns at
+            checkStallAt(at)
+        }
     }
 
     private fun channel(id: String, extension: String = "ts") = LiveChannel(
