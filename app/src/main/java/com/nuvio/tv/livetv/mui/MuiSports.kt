@@ -1803,6 +1803,7 @@ internal fun MuiMatchCard(
         ?: if (ev.state != GameState.LIVE && !midnightFight) startLabel(LocalContext.current, ev, use24h) else null
     val day = remember(ev.startMs, midnightFight, dates) { dates.label(ev.startMs, midnightFight) }
     val tag = remember(channelName) { channelName?.let { shortChannelName(it) } }
+    val spread = rememberSpread(ev, hideScores)
     // The design picked in Sports settings. Gradient (the default) is the original card; the others draw their own
     // background and place the crests by their own values (MuiCardMath.kt). Games without two crests keep the gradient.
     val look = CardLook.cfg(style)
@@ -1892,6 +1893,7 @@ internal fun MuiMatchCard(
         MuiText(caption, size = 16, strong = true, modifier = Modifier.padding(top = 8.dp), maxLines = 1)
         Row(Modifier.padding(top = 4.dp).height(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (day != null) MuiText(day, size = 13, color = Mui.Dim, maxLines = 1)
+            if (spread != null) MuiText(spread.short, size = 13, color = spread.color, maxLines = 1)
             if (tag != null) MuiText(tag, size = 12, weight = FontWeight.SemiBold, color = Mui.Text, maxLines = 1,
                 modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(5.dp)).background(Mui.Raised).padding(horizontal = 6.dp, vertical = 1.dp))
             if (tag != null && moreChannels > 0) MuiText("+$moreChannels", size = 13, color = Mui.Dim, maxLines = 1)

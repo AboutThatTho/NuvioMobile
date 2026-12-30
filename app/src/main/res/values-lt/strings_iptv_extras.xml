@@ -1458,4 +1458,6 @@
     <string name="iptv_sports_hint_autoplay">Tiesioginės rungtynės  ·  OK – žiūrėti per visą ekraną  ·  Palaikykite OK – rungtynių informacija</string>
     <string name="iptv_sports_hint_autoplay_rows">Tiesioginės rungtynės  ·  OK – žiūrėti per visą ekraną  ·  Palaikykite OK – rungtynių informacija  ·  ◀ ▶ per eilutę</string>
     <string name="iptv_sports_hub_live_autoplay">OK – žiūrėti per visą ekraną  ·  Palaikykite OK – rungtynių informacija</string>
+    <string name="iptv_sports_spread">Taškų fora</string>
+    <string name="iptv_sports_spread_hint">Prie rungtynių rodo favoritą ir lažybų liniją, pvz., KC -3.5. Per rungtynes ir po jų ✓ reiškia, kad favoritas įveikia forą, o ✗ – kad ne. Linijos gaunamos iš ESPN, kuri jų neturi kai kurioms lygoms ir rungtynėms, iki kurių daugiau nei kelios dienos</string>
 </resources>

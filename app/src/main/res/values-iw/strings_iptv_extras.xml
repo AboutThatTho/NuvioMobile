@@ -1457,4 +1457,6 @@
     <string name="iptv_sports_hint_autoplay">משחקים בשידור חי: OK לצפייה במסך מלא  ·  החזיקו OK לפרטי המשחק</string>
     <string name="iptv_sports_hint_autoplay_rows">משחקים בשידור חי: OK לצפייה במסך מלא  ·  החזיקו OK לפרטי המשחק  ·  ◀ ▶ לאורך שורה</string>
     <string name="iptv_sports_hub_live_autoplay">OK לצפייה במסך מלא  ·  החזיקו OK לפרטי המשחק</string>
+    <string name="iptv_sports_spread">הפרש נקודות</string>
+    <string name="iptv_sports_spread_hint">מציג במשחקים את הפייבוריטית ואת קו ההימורים, למשל KC -3.5. במהלך המשחק ואחריו, ✓ פירושו שהפייבוריטית מכסה את ההפרש ו-✗ שלא. הקווים מגיעים מ-ESPN, שאין לה אותם בחלק מהליגות ובמשחקים שרחוקים יותר מכמה ימים</string>
 </resources>

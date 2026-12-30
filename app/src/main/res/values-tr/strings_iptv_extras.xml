@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Canlı maçlar: Tam ekran izlemek için OK  ·  Maç bilgisi için OK\'u basılı tutun</string>
     <string name="iptv_sports_hint_autoplay_rows">Canlı maçlar: Tam ekran izlemek için OK  ·  Maç bilgisi için OK\'u basılı tutun  ·  ◀ ▶ satırda gezin</string>
     <string name="iptv_sports_hub_live_autoplay">Tam ekran izlemek için OK  ·  Maç bilgisi için OK\'u basılı tutun</string>
+    <string name="iptv_sports_spread">Puan handikabı</string>
+    <string name="iptv_sports_spread_hint">Maçlarda favoriyi ve bahis çizgisini gösterir, örneğin KC -3.5. Maç sırasında ve sonrasında ✓ favorinin handikabı geçtiğini, ✗ geçemediğini gösterir. Çizgiler ESPN’den gelir; bazı ligler ve birkaç günden uzak maçlar için yoktur</string>
 </resources>

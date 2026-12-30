@@ -1458,4 +1458,6 @@
     <string name="iptv_sports_hint_autoplay">Матчи в прямом эфире  ·  OK — смотреть на весь экран  ·  Удерживайте OK — информация о матче</string>
     <string name="iptv_sports_hint_autoplay_rows">Матчи в прямом эфире  ·  OK — смотреть на весь экран  ·  Удерживайте OK — информация о матче  ·  ◀ ▶ по строке</string>
     <string name="iptv_sports_hub_live_autoplay">OK — смотреть на весь экран  ·  Удерживайте OK — информация о матче</string>
+    <string name="iptv_sports_spread">Фора по очкам</string>
+    <string name="iptv_sports_spread_hint">Показывает фаворита и букмекерскую фору матчей, например KC -3.5. Во время матча и после него ✓ означает, что фаворит проходит фору, а ✗ — что не проходит. Данные берутся с ESPN, где их нет для некоторых лиг и для матчей дальше нескольких дней</string>
 </resources>

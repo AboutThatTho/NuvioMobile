@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">लाइव मैच: फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें</string>
     <string name="iptv_sports_hint_autoplay_rows">लाइव मैच: फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें  ·  ◀ ▶ पंक्ति में घूमें</string>
     <string name="iptv_sports_hub_live_autoplay">फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें</string>
+    <string name="iptv_sports_spread">पॉइंट स्प्रेड</string>
+    <string name="iptv_sports_spread_hint">मैचों पर पसंदीदा टीम और सट्टे की लाइन दिखाता है, जैसे KC -3.5. मैच के दौरान और बाद में ✓ का मतलब है कि पसंदीदा टीम स्प्रेड कवर कर रही है और ✗ का मतलब है कि नहीं. लाइनें ESPN से आती हैं, जिसके पास कुछ लीग और कुछ दिनों से ज़्यादा दूर के मैचों के लिए ये नहीं होतीं</string>
 </resources>

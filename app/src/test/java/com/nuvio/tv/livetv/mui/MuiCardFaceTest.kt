@@ -16,6 +16,7 @@ import com.nuvio.tv.livetv.sports.GameState
 import com.nuvio.tv.livetv.sports.Side
 import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.sports.SportsLookPrefs
+import com.nuvio.tv.livetv.sports.SportsSpreads
 import com.nuvio.tv.livetv.sports.SportsWatchGame
 import com.nuvio.tv.livetv.sports.TeamInfo
 import com.nuvio.tv.ui.components.picture
@@ -41,7 +42,7 @@ class MuiCardFaceTest {
 
     private val now = 1_800_000_000_000L
 
-    @After fun reset() { SportsLookPrefs.cardDesign = "gradient" }
+    @After fun reset() { SportsLookPrefs.cardDesign = "gradient"; SportsLookPrefs.showSpread = false }
 
     private fun side(name: String, color: Long, score: String, won: Boolean) =
         Side(TeamInfo("football/nfl", name, name, name, name.take(3).uppercase(), null, color, null, null), score, null, won, false)
@@ -86,4 +87,13 @@ class MuiCardFaceTest {
     @Test fun `every design on a wide card`() = draw("wide", 210.dp, 118.dp)
 
     @Test fun `every design on a tall card`() = draw("tall", 126.dp, 189.dp)
+
+    @Test fun `the point spread is under the card, and says who covers`() {
+        val games = listOf(game(GameState.PRE), game(GameState.LIVE), game(GameState.POST))
+        SportsSpreads.learn(games.associate { it.id to SportsSpreads.Line(3.5, it.startMs) })
+        SportsLookPrefs.showSpread = true
+        assertEquals("BUC -3.5", spreadText(games[1], SportsSpreads.lines.value.getValue(games[1].id), hideScores = true)?.short)
+        assertEquals("BUC -3.5 ✓", spreadText(games[1], SportsSpreads.lines.value.getValue(games[1].id), hideScores = false)?.short)
+        draw("spread", 126.dp, 189.dp)
+    }
 }

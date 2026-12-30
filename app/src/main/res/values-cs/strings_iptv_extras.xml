@@ -1458,4 +1458,6 @@
     <string name="iptv_sports_hint_autoplay">Živé zápasy: OK pro sledování na celé obrazovce  ·  Podržte OK pro informace o zápase</string>
     <string name="iptv_sports_hint_autoplay_rows">Živé zápasy: OK pro sledování na celé obrazovce  ·  Podržte OK pro informace o zápase  ·  ◀ ▶ přes řádek</string>
     <string name="iptv_sports_hub_live_autoplay">OK pro sledování na celé obrazovce  ·  Podržte OK pro informace o zápase</string>
+    <string name="iptv_sports_spread">Bodový handicap</string>
+    <string name="iptv_sports_spread_hint">Zobrazuje u zápasů favorita a sázkovou linii, například KC -3.5. Během zápasu a po něm ✓ znamená, že favorit handicap plní, a ✗, že ne. Linie pocházejí z ESPN, která je nemá pro některé ligy a pro zápasy vzdálené více než pár dní</string>
 </resources>

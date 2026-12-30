@@ -561,6 +561,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
 - `MuiSportsTables.kt`: uprightTableWidth(), MuiTables()
+- `MuiSpreads.kt`: SpreadText, spreadText(), rememberSpreadLine(), rememberSpread(), spreadRows()
 - `MuiTopLine.kt`: MuiTopLine(), muiStartMargin()
 
 ## tv/livetv/ondemand
@@ -671,6 +672,9 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), focused, focusLeague(), leagueSettled(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), +15
 - `SportsSchools.kt`: SportsSchools
 - `SportsScripts.kt`: SportsScripts
+- `SportsSpreadLookup.kt`: SportsSpreadLookup
+- `SportsSpreadStore.kt`: SportsSpreadStore
+- `SportsSpreads.kt`: SportsSpreads
 - `SportsStrings.kt`: SportsStrings, sportsText()
 - `SportsSwitches.kt`: SportsSwitches
 - `SportsType.kt`: SportsType
@@ -1805,6 +1809,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsOtherAlphabetsTest.kt`: SportsOtherAlphabetsTest
 - `SportsSchoolNamesTest.kt`: SportsSchoolNamesTest
 - `SportsSharedFilesTest.kt`: SportsSharedFilesTest
+- `SportsSpreadLookupTest.kt`: SportsSpreadLookupTest
+- `SportsSpreadsTest.kt`: SportsSpreadsTest
 - `SportsSwitchesTest.kt`: SportsSwitchesTest
 - `SportsTableMovesTest.kt`: SportsTableMovesTest
 

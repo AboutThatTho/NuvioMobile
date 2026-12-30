@@ -206,6 +206,12 @@ fun SportsSettingsContent(
                         onClick = { update { it.copy(cardDesign = CardStyle.offered[(CardStyle.offered.indexOf(CardStyle.of(it.cardDesign)) + 1) % CardStyle.offered.size].id) } }
                     )
                     SettingsToggleRow(
+                        stringResource(R.string.iptv_sports_spread),
+                        stringResource(R.string.iptv_sports_spread_hint),
+                        s.showSpread,
+                        { update { it.copy(showSpread = !it.showSpread) } }
+                    )
+                    SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_score_on_the_info_bar),
                         stringResource(R.string.sportsui_sx_t_shows_the_live_score_on_live_tv_s_info),
                         s.scoreOnInfoBar,

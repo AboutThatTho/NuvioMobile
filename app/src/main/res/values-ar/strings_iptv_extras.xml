@@ -1460,4 +1460,6 @@
     <string name="iptv_sports_hint_autoplay">المباريات المباشرة: OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة</string>
     <string name="iptv_sports_hint_autoplay_rows">المباريات المباشرة: OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة  ·  ◀ ▶ للتنقل في الصف</string>
     <string name="iptv_sports_hub_live_autoplay">OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة</string>
+    <string name="iptv_sports_spread">فارق النقاط</string>
+    <string name="iptv_sports_spread_hint">يعرض الفريق المرشح وخط الرهان للمباريات، مثل KC -3.5. أثناء المباراة وبعدها، تعني ✓ أن المرشح يغطي الفارق و✗ أنه لا يغطيه. تأتي الخطوط من ESPN، ولا تتوفر لبعض الدوريات وللمباريات التي تبعد أكثر من بضعة أيام</string>
 </resources>

@@ -290,6 +290,8 @@ internal fun settingsSearchCatalogue(
         row("Arrange My Sports", "The order of your teams' and leagues' rows on My Sports")
         row("Your Region", "All Events shows your region's leagues, plus anything you follow")
         row("Hide Scores", "For when you're watching on catch-up or later. Games show who's playing and when, but not the score")
+        row("Match Card Design", "The look of the game cards on the Sports page")
+        row("Point Spread", "Shows the favorite and the betting line on games, like KC -3.5")
         row("Score on the Info Bar", "Shows the live score on Live TV's info bar while you watch a game")
         row("Pinned Scoreboards", "Pin up to 3 live games (from the info bar or a game's page) and their scores stay in the top-left corner while you watch. Off: the pin button is hidden")
         row("Score Pop-ups While Watching", "When the game you're watching full screen scores, a card shows the new score and where the team now sits in the live table. OK on it opens the game panel")

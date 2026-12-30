@@ -412,7 +412,7 @@ internal fun MuiGamePage(
                 Column {
                     MuiText(if (two) matchTitle(sides, sport) else ev.title, size = 26, strong = true, maxLines = 2)
                     val places = if (two && !hideScores) tablePlaces(st, sides) else null
-                    val detail = if (two) listOfNotNull(x?.venue, places?.let { stringResource(R.string.msp_in_the_table, it.first, it.second) }).joinToString(" · ")
+                    val detail = if (two) listOfNotNull(rememberSpread(ev, hideScores)?.words(ctx, ev.state == GameState.POST), x?.venue, places?.let { stringResource(R.string.msp_in_the_table, it.first, it.second) }).joinToString(" · ")
                         else listOfNotNull(league?.name, ev.subtitle, cornerStatus(ctx, ev, use24h, hideScores)).joinToString(" · ")
                     if (detail.isNotEmpty()) MuiText(detail, size = 17, color = Mui.Dim, modifier = Modifier.padding(top = 4.dp))
                     if (!two && !ev.about.isNullOrBlank()) MuiText(ev.about, size = 16, color = Mui.Dim, maxLines = 4, modifier = Modifier.padding(top = 6.dp))

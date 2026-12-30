@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Élő meccsek  ·  OK: nézés teljes képernyőn  ·  OK nyomva tartása: meccsinfó</string>
     <string name="iptv_sports_hint_autoplay_rows">Élő meccsek  ·  OK: nézés teljes képernyőn  ·  OK nyomva tartása: meccsinfó  ·  ◀ ▶ soron végig</string>
     <string name="iptv_sports_hub_live_autoplay">OK: nézés teljes képernyőn  ·  OK nyomva tartása: meccsinfó</string>
+    <string name="iptv_sports_spread">Ponthendikep</string>
+    <string name="iptv_sports_spread_hint">A meccseknél mutatja az esélyest és a fogadási vonalat, például KC -3.5. A meccs alatt és után a ✓ azt jelenti, hogy az esélyes teljesíti a hendikepet, a ✗ azt, hogy nem. A vonalak az ESPN-től jönnek, ahol egyes ligákhoz és a néhány napnál távolabbi meccsekhez nincs adat</string>
 </resources>

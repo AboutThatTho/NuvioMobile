@@ -63,4 +63,16 @@
     <string name="msp_on_channel" formatted="true">On %1$s</string>
     <string name="msp_league_table" formatted="true">%1$s table</string>
     <string name="msp_your_teams_live_today">Live &amp; Today</string>
+    <string name="msp_spread">Spread</string>
+    <string name="msp_spread_opened">Opening Spread</string>
+    <string name="msp_spread_result">Against the Spread</string>
+    <string name="msp_spread_covering" formatted="true">%1$s covering</string>
+    <string name="msp_spread_not_covering" formatted="true">%1$s not covering</string>
+    <string name="msp_spread_covered" formatted="true">%1$s covered</string>
+    <string name="msp_spread_not_covered" formatted="true">%1$s didn\'t cover</string>
+    <string name="msp_spread_push" formatted="true">%1$s push</string>
+    <string name="msp_spread_covering_by" formatted="true">%1$s covering by %2$s</string>
+    <string name="msp_spread_covered_by" formatted="true">%1$s covered by %2$s</string>
+    <string name="msp_spread_push_now">Even with the spread</string>
+    <string name="msp_spread_push_final">Push</string>
 </resources>

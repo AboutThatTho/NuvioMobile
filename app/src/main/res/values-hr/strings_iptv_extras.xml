@@ -1457,4 +1457,6 @@
     <string name="iptv_sports_hint_autoplay">Utakmice uživo: OK za gledanje preko cijelog zaslona  ·  Držite OK za informacije o utakmici</string>
     <string name="iptv_sports_hint_autoplay_rows">Utakmice uživo: OK za gledanje preko cijelog zaslona  ·  Držite OK za informacije o utakmici  ·  ◀ ▶ kroz redak</string>
     <string name="iptv_sports_hub_live_autoplay">OK za gledanje preko cijelog zaslona  ·  Držite OK za informacije o utakmici</string>
+    <string name="iptv_sports_spread">Hendikep u poenima</string>
+    <string name="iptv_sports_spread_hint">Uz utakmice prikazuje favorita i kladioničarsku liniju, na primjer KC -3.5. Tijekom i nakon utakmice ✓ znači da favorit pokriva hendikep, a ✗ da ga ne pokriva. Linije dolaze s ESPN-a, koji ih nema za neke lige i za utakmice udaljene više od nekoliko dana</string>
 </resources>

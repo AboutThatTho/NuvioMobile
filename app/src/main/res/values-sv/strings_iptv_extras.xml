@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Livematcher: OK för att titta i helskärm  ·  Håll OK för matchinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Livematcher: OK för att titta i helskärm  ·  Håll OK för matchinfo  ·  ◀ ▶ genom en rad</string>
     <string name="iptv_sports_hub_live_autoplay">OK för att titta i helskärm  ·  Håll OK för matchinfo</string>
+    <string name="iptv_sports_spread">Poänghandikapp</string>
+    <string name="iptv_sports_spread_hint">Visar favoriten och spellinjen på matcher, till exempel KC -3.5. Under och efter en match betyder ✓ att favoriten täcker handikappet och ✗ att den inte gör det. Linjerna kommer från ESPN, som saknar dem för vissa ligor och för matcher mer än några dagar bort</string>
 </resources>

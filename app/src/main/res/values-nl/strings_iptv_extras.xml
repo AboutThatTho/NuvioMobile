@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Live wedstrijden: OK om op volledig scherm te kijken  ·  Houd OK ingedrukt voor wedstrijdinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Live wedstrijden: OK om op volledig scherm te kijken  ·  Houd OK ingedrukt voor wedstrijdinfo  ·  ◀ ▶ door een rij</string>
     <string name="iptv_sports_hub_live_autoplay">OK om op volledig scherm te kijken  ·  Houd OK ingedrukt voor wedstrijdinfo</string>
+    <string name="iptv_sports_spread">Puntenhandicap</string>
+    <string name="iptv_sports_spread_hint">Toont de favoriet en de weddenschapslijn bij wedstrijden, zoals KC -3.5. Tijdens en na een wedstrijd betekent ✓ dat de favoriet de handicap haalt en ✗ dat dat niet zo is. De lijnen komen van ESPN, dat ze niet heeft voor sommige competities en voor wedstrijden die meer dan een paar dagen weg zijn</string>
 </resources>

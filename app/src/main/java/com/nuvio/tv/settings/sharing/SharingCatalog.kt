@@ -583,6 +583,8 @@ internal object SharingCatalog {
         SharingField("live","sports","Remind me before (minutes)",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("remindMinutes"),true,null,null,false),
         SharingField("live","sports","Remind me about my teams",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("remindMyTeams"),true,null,null,false),
         SharingField("live","sports","Score delay (seconds)",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("scoreDelaySeconds"),true,null,null,false),
+        SharingField("live","sports","Match card design",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("cardDesign"),true,null,null,false),
+        SharingField("live","sports","Point spread",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("showSpread"),true,null,null,false),
         SharingField("live","sports","Score on the info bar",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("scoreOnInfoBar"),true,null,null,false),
         SharingField("live","sports","Game card on the info panel",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("cornerCard"),true,null,null,false),
         SharingField("live","sports","Scoring alerts",SharingCategory.SPORTS,"Sports preferences",true,false,null,listOf("scoringAlerts"),true,null,null,false),

@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Tekme v živo: OK za ogled čez cel zaslon  ·  Pridržite OK za podatke o tekmi</string>
     <string name="iptv_sports_hint_autoplay_rows">Tekme v živo: OK za ogled čez cel zaslon  ·  Pridržite OK za podatke o tekmi  ·  ◀ ▶ po vrstici</string>
     <string name="iptv_sports_hub_live_autoplay">OK za ogled čez cel zaslon  ·  Pridržite OK za podatke o tekmi</string>
+    <string name="iptv_sports_spread">Točkovni hendikep</string>
+    <string name="iptv_sports_spread_hint">Pri tekmah pokaže favorita in stavno linijo, na primer KC -3.5. Med tekmo in po njej ✓ pomeni, da favorit pokriva hendikep, ✗ pa, da ga ne. Linije so iz ESPN-a, ki jih nima za nekatere lige in za tekme, oddaljene več kot nekaj dni</string>
 </resources>

@@ -1455,4 +1455,6 @@
     <string name="iptv_sports_hint_autoplay">Trận đấu trực tiếp: OK để xem toàn màn hình  ·  Giữ OK để xem thông tin trận</string>
     <string name="iptv_sports_hint_autoplay_rows">Trận đấu trực tiếp: OK để xem toàn màn hình  ·  Giữ OK để xem thông tin trận  ·  ◀ ▶ di chuyển trong hàng</string>
     <string name="iptv_sports_hub_live_autoplay">OK để xem toàn màn hình  ·  Giữ OK để xem thông tin trận</string>
+    <string name="iptv_sports_spread">Kèo chấp điểm</string>
+    <string name="iptv_sports_spread_hint">Hiện đội cửa trên và mức chấp của trận đấu, ví dụ KC -3.5. Trong và sau trận, ✓ nghĩa là đội cửa trên đang thắng kèo, ✗ là không. Mức chấp lấy từ ESPN, nơi không có cho một số giải và các trận còn cách hơn vài ngày</string>
 </resources>

@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">লাইভ খেলা: পূর্ণ স্ক্রিনে দেখতে OK  ·  খেলার তথ্যের জন্য OK চেপে ধরে রাখুন</string>
     <string name="iptv_sports_hint_autoplay_rows">লাইভ খেলা: পূর্ণ স্ক্রিনে দেখতে OK  ·  খেলার তথ্যের জন্য OK চেপে ধরে রাখুন  ·  ◀ ▶ সারি ধরে</string>
     <string name="iptv_sports_hub_live_autoplay">পূর্ণ স্ক্রিনে দেখতে OK  ·  খেলার তথ্যের জন্য OK চেপে ধরে রাখুন</string>
+    <string name="iptv_sports_spread">পয়েন্ট স্প্রেড</string>
+    <string name="iptv_sports_spread_hint">ম্যাচে ফেভারিট দল ও বাজির লাইন দেখায়, যেমন KC -3.5। ম্যাচ চলাকালে ও পরে ✓ মানে ফেভারিট স্প্রেড কভার করছে আর ✗ মানে করছে না। লাইনগুলো ESPN থেকে আসে, কিছু লিগ ও কয়েক দিনের বেশি দূরের ম্যাচের জন্য এগুলো থাকে না</string>
 </resources>

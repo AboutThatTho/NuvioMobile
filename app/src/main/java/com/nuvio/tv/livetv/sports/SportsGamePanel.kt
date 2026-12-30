@@ -246,6 +246,7 @@ internal fun LiveGamePanel(
                     game = game, sport = sport, hideScores = settings.hideScores,
                     tabLabels = tabs.map { it.label }, tabIndex = tabIndex, zone = zone, keys = Modifier.mobileTapWithin().then(keys),
                     channelName = channelName, onTab = { zone = 0; moveTab(it - tabIndex) }, onFullPage = onOpenGamePage,
+                    spread = com.nuvio.tv.livetv.mui.rememberSpread(game, settings.hideScores),
                     body = {
                         GameTabBody(shown, loading = details.extras == null, list)
                     }

@@ -233,6 +233,13 @@ class SportsRepository @Inject constructor(
         TeamColors.paintAll(listed)
     }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
+    /** The games' betting lines (Point Spread). */
+    private val spreadStore = SportsSpreadStore(scope, File(sportsDir, "spreads.json")) { game ->
+        val league = SportsCatalog.league(game.leagueId)
+        val id = game.espnId
+        if (league == null || id == null) null else feeds.gameOdds(league, id)?.let { SportsSpreads.readOdds(it, game) }
+    }
+
     /** The artwork key typed in Sports settings reaches the poster lookups (see [SportsPosters]). */
     init {
         SportsPosters.setUserKey(settings.value.tsdbKey)
@@ -240,6 +247,9 @@ class SportsRepository @Inject constructor(
         // The match card design and the logo provider reach the drawing code the same way.
         SportsLookPrefs.cardDesign = settings.value.cardDesign
         SportsLookPrefs.logoProvider = settings.value.logoProvider
+        SportsLookPrefs.showSpread = settings.value.showSpread
+        scope.launch { settings.map { it.showSpread }.distinctUntilChanged().collect { SportsLookPrefs.showSpread = it } }
+        scope.launch(Dispatchers.IO) { spreadStore.run() }
         scope.launch { settings.map { it.cardDesign }.distinctUntilChanged().collect { SportsLookPrefs.cardDesign = it } }
         scope.launch {
             settings.map { it.logoProvider }.distinctUntilChanged().collect {

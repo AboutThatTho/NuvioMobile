@@ -1456,4 +1456,6 @@
     <string name="iptv_sports_hint_autoplay">Live-kampe: OK for at se i fuld skærm  ·  Hold OK nede for kampinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Live-kampe: OK for at se i fuld skærm  ·  Hold OK nede for kampinfo  ·  ◀ ▶ gennem en række</string>
     <string name="iptv_sports_hub_live_autoplay">OK for at se i fuld skærm  ·  Hold OK nede for kampinfo</string>
+    <string name="iptv_sports_spread">Pointhandicap</string>
+    <string name="iptv_sports_spread_hint">Viser favoritten og spillelinjen på kampe, f.eks. KC -3.5. Under og efter en kamp betyder ✓, at favoritten dækker handicappet, og ✗, at den ikke gør. Linjerne kommer fra ESPN, som ikke har dem for nogle ligaer og for kampe mere end et par dage væk</string>
 </resources>

@@ -401,6 +401,8 @@ data class SportsSettings(
     val videoWindow: Boolean = true,
     /** The look of the match cards: "gradient" (the default), "split", "ghost" or "studio". */
     val cardDesign: String = "gradient",
+    /** The betting line on game cards and game pages ("KC -3.5", see [SportsSpreads]). */
+    val showSpread: Boolean = false,
     /** Which logo source is tried first: "auto", "tsdb", "footballlogos", "sdv" or "espn". The others stay fallbacks. */
     val logoProvider: String = "auto",
     /** Leagues taken off the Sports page. */
@@ -461,6 +463,7 @@ data class SportsSettings(
         .put("includeHiddenGroups", includeHiddenGroups)
         .put("videoWindow", videoWindow)
         .put("cardDesign", cardDesign)
+        .put("showSpread", showSpread)
         .put("logoProvider", logoProvider)
         .put("hiddenLeagues", JSONArray(hiddenLeagues.toList()))
         .put("leagueOrder", JSONArray(leagueOrder))
@@ -505,6 +508,7 @@ data class SportsSettings(
                     onlyOnMyChannels = o.optBoolean("onlyMyChannels", d.onlyOnMyChannels),
                     includeHiddenGroups = o.optBoolean("includeHiddenGroups", d.includeHiddenGroups),
                     videoWindow = o.optBoolean("videoWindow", d.videoWindow),
+                    showSpread = o.optBoolean("showSpread", d.showSpread),
                     cardDesign = o.optString("cardDesign", d.cardDesign).ifBlank { d.cardDesign },
                     logoProvider = o.optString("logoProvider", d.logoProvider).ifBlank { d.logoProvider },
                     hiddenLeagues = o.optJSONArray("hiddenLeagues").strings().toSet(),

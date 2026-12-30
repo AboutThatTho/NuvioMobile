@@ -62,6 +62,7 @@ internal fun LazyListScope.infoTab(ev: SportsEvent, x: GameExtras?, use24h: Bool
                 x.attendance?.let { add(stringResource(R.string.msp_attendance) to String.format(Locale.getDefault(), "%,d", it)) }
                 x.tempF?.let { f -> add(stringResource(R.string.msp_weather) to listOfNotNull(x.conditions, if (us) "$f°F" else "${Math.round((f - 32) / 1.8)}°C").joinToString(" · ")) }
             }
+            rememberSpreadLine(ev)?.let { addAll(spreadRows(ctx, ev, it, settings.hideScores)) }
             if (ev.broadcasts.isNotEmpty()) add(stringResource(R.string.msp_on_tv) to ev.broadcasts.joinToString(" · "))
             ev.subtitle?.takeIf { it.isNotBlank() }?.let { add(stringResource(R.string.msp_round) to it) }
         }

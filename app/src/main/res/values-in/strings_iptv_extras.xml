@@ -1455,4 +1455,6 @@
     <string name="iptv_sports_hint_autoplay">Pertandingan langsung: OK untuk menonton layar penuh  ·  Tahan OK untuk info pertandingan</string>
     <string name="iptv_sports_hint_autoplay_rows">Pertandingan langsung: OK untuk menonton layar penuh  ·  Tahan OK untuk info pertandingan  ·  ◀ ▶ menyusuri baris</string>
     <string name="iptv_sports_hub_live_autoplay">OK untuk menonton layar penuh  ·  Tahan OK untuk info pertandingan</string>
+    <string name="iptv_sports_spread">Selisih poin</string>
+    <string name="iptv_sports_spread_hint">Menampilkan tim favorit dan garis taruhan pada pertandingan, seperti KC -3.5. Selama dan setelah pertandingan, ✓ berarti favorit menutup selisih dan ✗ berarti tidak. Garis berasal dari ESPN, yang tidak memilikinya untuk beberapa liga dan untuk pertandingan lebih dari beberapa hari lagi</string>
 </resources>

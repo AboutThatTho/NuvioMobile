@@ -1458,4 +1458,6 @@
     <string name="iptv_sports_hint_autoplay">Mecze na żywo  ·  OK – oglądaj na pełnym ekranie  ·  Przytrzymaj OK – informacje o meczu</string>
     <string name="iptv_sports_hint_autoplay_rows">Mecze na żywo  ·  OK – oglądaj na pełnym ekranie  ·  Przytrzymaj OK – informacje o meczu  ·  ◀ ▶ po wierszu</string>
     <string name="iptv_sports_hub_live_autoplay">OK – oglądaj na pełnym ekranie  ·  Przytrzymaj OK – informacje o meczu</string>
+    <string name="iptv_sports_spread">Handicap punktowy</string>
+    <string name="iptv_sports_spread_hint">Pokazuje faworyta i linię bukmacherską meczów, np. KC -3.5. W trakcie meczu i po nim ✓ oznacza, że faworyt pokrywa handicap, a ✗, że nie. Linie pochodzą z ESPN, które nie ma ich dla niektórych lig i meczów odległych o więcej niż kilka dni</string>
 </resources>
