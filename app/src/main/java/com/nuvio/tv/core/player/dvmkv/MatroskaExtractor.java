@@ -3424,7 +3424,7 @@ public class MatroskaExtractor implements Extractor {
         case CODEC_ID_DTS_EXPRESS:
           mimeType = MimeTypes.AUDIO_DTS; // temporary
           waitingForAudioAnalysis = true;
-          audioAnalysisRemainingSamples = 1;
+          audioAnalysisRemainingSamples = 8;
           break;
         case CODEC_ID_DTS_LOSSLESS:
           mimeType = MimeTypes.AUDIO_DTS_HD;

@@ -18,7 +18,7 @@ import java.util.Arrays;
  *       from plain E-AC-3.
  *   <li>{@code A_TRUEHD}: attaches {@link DolbyAtmosMetadata} when a major sync signals Atmos
  *       (keeping {@code audio/truehd} for passthrough).
- *   <li>{@code A_DTS} / {@code A_DTS_EXPRESS} / {@code A_DTS_LOSSLESS}: distinguishes core DTS,
+ *   <li>{@code A_DTS} / {@code A_DTS/EXPRESS} / {@code A_DTS/LOSSLESS}: distinguishes core DTS,
  *       DTS-HD (MA / HRA / Express), and DTS:X.
  * </ul>
  */
@@ -44,8 +44,8 @@ final class MatroskaEarlyAudioAnalyzer {
   static final String CODEC_ID_E_AC3 = "A_EAC3";
   static final String CODEC_ID_TRUEHD = "A_TRUEHD";
   static final String CODEC_ID_DTS = "A_DTS";
-  static final String CODEC_ID_DTS_EXPRESS = "A_DTS_EXPRESS";
-  static final String CODEC_ID_DTS_LOSSLESS = "A_DTS_LOSSLESS";
+  static final String CODEC_ID_DTS_EXPRESS = "A_DTS/EXPRESS";
+  static final String CODEC_ID_DTS_LOSSLESS = "A_DTS/LOSSLESS";
 
   static final class RefinementResult {
     final Format format;
@@ -136,8 +136,12 @@ final class MatroskaEarlyAudioAnalyzer {
               : Arrays.copyOfRange(combined, sampleOffset, sampleOffset + sampleLength);
       Format updated = format;
       if (!CODEC_ID_DTS_LOSSLESS.equals(codecId)) {
-        String mimeType = DtsUtil.getDtsAudioMimeType(frameBytes);
-        if (mimeType != null && !mimeType.equals(updated.sampleMimeType)) {
+        String mimeType = DtsUtil.sniffDtsAudioMimeType(frameBytes);
+        if (mimeType == null) {
+          // An empty or cut frame says nothing about the track: look at the next one.
+          return new RefinementResult(format, /* resolved= */ false);
+        }
+        if (!mimeType.equals(updated.sampleMimeType)) {
           updated = updated.buildUpon().setSampleMimeType(mimeType).build();
         }
       }
