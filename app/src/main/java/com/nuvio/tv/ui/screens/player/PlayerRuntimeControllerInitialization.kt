@@ -885,7 +885,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 }
             }.apply {
                 setParameters(buildUponParameters().setAllowInvalidateSelectionsOnRendererCapabilitiesChange(true))
-                if (youtubeVod) setParameters(buildUponParameters().apply { NuTubeQualityChoice.startWith(context, this) })
+                if (youtubeVod) setParameters(buildUponParameters().also { NuTubeQualityChoice.startWith(this@initializePlayer.context, it) })
                 if (tunnelingActive && !safeAudioModeEnabled) {
                     setParameters(buildUponParameters().setTunnelingEnabled(true))
                 } else if (safeAudioModeEnabled) {

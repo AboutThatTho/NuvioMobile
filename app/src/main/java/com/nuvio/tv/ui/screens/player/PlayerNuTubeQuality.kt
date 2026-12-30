@@ -34,7 +34,7 @@ internal object NuTubeQualityChoice {
 
     /** The chosen height, or 0 for Auto. */
     fun height(context: Context): Int {
-        val old = context.getSharedPreferences(OLD_PREFS, Context.MODE_PRIVATE)
+        val old = context.getSharedPreferences(OLD_PREFS, Context.MODE_PRIVATE) // sync-check: ok: read once; what a device can play is its own
         if (old.contains(OLD_HEIGHT)) {
             // What played until now goes on playing
             old.getInt(OLD_HEIGHT, 0).takeIf { it > 0 }?.let { save(context, it) }
