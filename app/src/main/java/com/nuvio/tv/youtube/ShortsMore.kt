@@ -31,7 +31,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import coil3.compose.AsyncImage
@@ -50,8 +49,11 @@ import com.nuvio.tv.ui.screens.player.playbackSpeedLabel
 
 /* The Shorts screen's buttons and its More menu (ShortsPlayer.kt has the screen). */
 
-/** The least room the row of buttons gets at the bottom of an upright phone. */
+/** The room the row of buttons gets at the bottom of an upright phone, however tall it is: the title and channel stand right over it. */
 internal val SHORTS_BUTTONS_ROOM = 88.dp
+
+/** How far up an upright phone's progress line is: a little over the buttons, clear of the channel's name. */
+internal val SHORTS_PROGRESS_UP = 80.dp
 
 @Composable
 internal fun ShortsSubscribe(about: YtVideoInfo?, spot: ShortsSpot, onPress: (ShortsSpot) -> Unit) {
@@ -163,12 +165,6 @@ internal fun ShortsProgress(progress: () -> Float, modifier: Modifier) =
     Box(modifier.fillMaxWidth().height(3.dp).background(NuTubeColors.OnImage.copy(alpha = 0.25f))) {
         Box(Modifier.fillMaxHeight().fillMaxWidth(progress()).background(NuTubeColors.OnImage))
     }
-
-/** How far up an upright phone's progress line is: a little over the buttons, which are in the middle of their [room]. */
-internal fun shortsProgressUp(room: Dp): Dp = minOf(room, room / 2 + PROGRESS_OVER_BUTTONS)
-
-/** Half a button, and the space between it and the line. */
-private val PROGRESS_OVER_BUTTONS = 36.dp
 
 /** A Shorts button over the video: the shared button, drawn only, as the page moves the highlight. Its name unless [iconOnly]. */
 @Composable

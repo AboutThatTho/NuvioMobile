@@ -556,8 +556,6 @@ internal fun ShortsPlayer(
 
             // Title, channel, Subscribe and the buttons, beside the Short (lower half, like YouTube).
             val about = info.info
-            // Upright the buttons are one row under the Short, or over the bottom of one that fills the screen.
-            val buttonsRoom = maxOf(if (fromTop) maxHeight - frameHeight else 0.dp, SHORTS_BUTTONS_ROOM)
             // The details slide in the way the Short came: from below for Down, from above for Up.
             val slide = Modifier.graphicsLayer {
                 val shift = enter.value * 60.dp.toPx()
@@ -568,7 +566,7 @@ internal fun ShortsPlayer(
             Column(
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = infoStart, bottom = if (upright) buttonsRoom + 8.dp else maxHeight * 0.08f)
+                    .padding(start = infoStart, bottom = if (upright) SHORTS_BUTTONS_ROOM + 8.dp else maxHeight * 0.08f)
                     .width(infoWidth)
                     .then(slide),
                 verticalArrangement = Arrangement.spacedBy(if (upright) 14.dp else 18.dp)
@@ -593,7 +591,7 @@ internal fun ShortsPlayer(
                 }
             }
             if (upright) Row(
-                Modifier.align(Alignment.BottomStart).fillMaxWidth().height(buttonsRoom).then(slide)
+                Modifier.align(Alignment.BottomStart).fillMaxWidth().height(SHORTS_BUTTONS_ROOM).then(slide)
                     .horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
             ) {
@@ -602,7 +600,7 @@ internal fun ShortsPlayer(
             }
 
             // An upright phone has it just over the buttons, clear of the channel's name.
-            if (upright) ShortsProgress({ progress }, Modifier.align(Alignment.BottomStart).padding(bottom = shortsProgressUp(buttonsRoom)))
+            if (upright) ShortsProgress({ progress }, Modifier.align(Alignment.BottomStart).padding(bottom = SHORTS_PROGRESS_UP))
 
             // The remote's one spot while no panel is open.
             Box(
