@@ -86,7 +86,9 @@ import kotlinx.coroutines.delay
  */
 object HomeTopBarFocus {
     internal val requester = FocusRequester()
-    internal var attached by mutableStateOf(false)
+    /** Bars on screen. Counted: when Home is swapped for a new Home (after the first setup), the old bar leaves after the new one came. */
+    internal var bars by androidx.compose.runtime.mutableIntStateOf(0)
+    internal val attached: Boolean get() = bars > 0
     /** Where Down from the bar goes when the layout's hero sits under it (set by [downFromHomeTopBar]). */
     internal var below by mutableStateOf<FocusRequester?>(null)
 
@@ -164,8 +166,8 @@ fun HomeTopBarHeader(
     val openTvInputs = rememberTvInputsOpener(tvInputs)
 
     androidx.compose.runtime.DisposableEffect(Unit) {
-        HomeTopBarFocus.attached = true
-        onDispose { HomeTopBarFocus.attached = false }
+        HomeTopBarFocus.bars++
+        onDispose { HomeTopBarFocus.bars-- }
     }
     val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val content = com.nuvio.tv.LocalContentFocusRequester.current

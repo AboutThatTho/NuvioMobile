@@ -66,7 +66,7 @@ class LiveTvHomeDrawerTest {
 
     @After
     fun tearDown() {
-        HomeTopBarFocus.attached = false
+        HomeTopBarFocus.bars = 0
         HeroLanding.attached = false
         LiveTvHomeDrawer.updateBannerShown = false
         LiveTvHomeDrawer.close()
@@ -123,7 +123,7 @@ class LiveTvHomeDrawerTest {
                 DisposableEffect(Unit) { HeroLanding.attached = true; onDispose { HeroLanding.attached = false } }
                 Card("landing", Modifier.focusRequester(HeroLanding.requester))
             }
-            DisposableEffect(Unit) { HomeTopBarFocus.attached = true; onDispose { HomeTopBarFocus.attached = false } }
+            DisposableEffect(Unit) { HomeTopBarFocus.bars++; onDispose { HomeTopBarFocus.bars-- } }
             Row(
                 Modifier.align(Alignment.TopEnd).focusRequester(HomeTopBarFocus.requester)
                     .onKeyEvent { it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward(content) }
