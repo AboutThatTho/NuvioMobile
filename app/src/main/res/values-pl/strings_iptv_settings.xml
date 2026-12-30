@@ -1025,4 +1025,11 @@
     <string name="iptv_settings_sports_only_help">Ukryj te kanały w TV na żywo. Centrum sportu nadal może je znaleźć i odtworzyć.</string>
     <string name="iptv_settings_use_https">Użyj HTTPS</string>
     <string name="iptv_settings_use_https_sub">Włącz, jeśli adres Twojego dostawcy zaczyna się od https://</string>
+    <string name="phone_bar_style">"Pasek nawigacji"</string>
+    <string name="phone_bar_adaptive">"Adaptacyjny"</string>
+    <string name="phone_bar_expanded">"Zawsze rozwinięty"</string>
+    <string name="phone_bar_compact">"Zawsze kompaktowy"</string>
+    <string name="phone_bar_classic">"Klasyczny"</string>
+    <string name="phone_bar_try">"Dotknij paska, aby go wypróbować."</string>
+    <string name="phone_bar_try_adaptive">"Dotknij paska, aby go wypróbować. Przewiń podgląd, aby sprawdzić adaptacyjny rozmiar."</string>
 </resources>

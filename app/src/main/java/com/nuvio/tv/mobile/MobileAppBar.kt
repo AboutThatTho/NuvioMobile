@@ -49,7 +49,15 @@ internal object MobileAppBar {
 
     fun set(context: Context, on: Boolean) { store(context).edit().putBoolean("on", on).apply(); changes++ }
 
-    /** After Setup Sync wrote the setting. */
+    /** How the bar looks (Settings › Menu Bar › "Navigation Bar"). */
+    fun style(context: Context): BarStyle {
+        changes
+        return BarStyle.of(store(context).getString("style", null))
+    }
+
+    fun setStyle(context: Context, style: BarStyle) { store(context).edit().putString("style", style.key).apply(); changes++ }
+
+    /** After Setup Sync wrote the settings. */
     fun reload() { changes++ }
 }
 

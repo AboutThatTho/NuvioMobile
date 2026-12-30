@@ -1021,4 +1021,11 @@
     <string name="iptv_settings_sports_only_help">Sakrij ove kanale iz TV-a uživo. Sportski centar i dalje ih može pronaći i reproducirati.</string>
     <string name="iptv_settings_use_https">Koristi HTTPS</string>
     <string name="iptv_settings_use_https_sub">Uključi ako adresa tvog provajdera počinje sa https://</string>
+    <string name="phone_bar_style">"Navigaciona traka"</string>
+    <string name="phone_bar_adaptive">"Prilagodljivo"</string>
+    <string name="phone_bar_expanded">"Uvek prošireno"</string>
+    <string name="phone_bar_compact">"Uvek kompaktno"</string>
+    <string name="phone_bar_classic">"Klasično"</string>
+    <string name="phone_bar_try">"Dodirnite traku da je isprobate."</string>
+    <string name="phone_bar_try_adaptive">"Dodirnite traku da je isprobate. Pomerajte pregled da vidite kako se veličina prilagođava."</string>
 </resources>

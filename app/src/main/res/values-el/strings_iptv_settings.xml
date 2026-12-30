@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">Απόκρυψη αυτών των καναλιών από τη ζωντανή τηλεόραση. Το αθλητικό κέντρο μπορεί ακόμη να τα βρει και να τα παίξει.</string>
     <string name="iptv_settings_use_https">Χρήση HTTPS</string>
     <string name="iptv_settings_use_https_sub">Ενεργοποιήστε το αν η διεύθυνση του παρόχου σας αρχίζει με https://</string>
+    <string name="phone_bar_style">"Γραμμή πλοήγησης"</string>
+    <string name="phone_bar_adaptive">"Προσαρμοστική"</string>
+    <string name="phone_bar_expanded">"Πάντα εκτεταμένη"</string>
+    <string name="phone_bar_compact">"Πάντα συμπαγής"</string>
+    <string name="phone_bar_classic">"Κλασική"</string>
+    <string name="phone_bar_try">"Πατήστε τη γραμμή για να τη δοκιμάσετε."</string>
+    <string name="phone_bar_try_adaptive">"Πατήστε τη γραμμή για να τη δοκιμάσετε. Κάντε κύλιση στην προεπισκόπηση για να δοκιμάσετε το προσαρμοστικό μέγεθος."</string>
 </resources>

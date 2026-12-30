@@ -1024,4 +1024,11 @@
     <string name="iptv_settings_sports_only_help">Oculta estos canales de la TV en directo. El centro deportivo puede seguir encontrándolos y reproduciéndolos.</string>
     <string name="iptv_settings_use_https">Usar HTTPS</string>
     <string name="iptv_settings_use_https_sub">Actívalo si la dirección de tu proveedor empieza por https://</string>
+    <string name="phone_bar_style">"Barra de navegación"</string>
+    <string name="phone_bar_adaptive">"Adaptable"</string>
+    <string name="phone_bar_expanded">"Siempre expandida"</string>
+    <string name="phone_bar_compact">"Siempre compacta"</string>
+    <string name="phone_bar_classic">"Clásica"</string>
+    <string name="phone_bar_try">"Toca la barra para probarla."</string>
+    <string name="phone_bar_try_adaptive">"Toca la barra para probarla. Desplaza la vista previa para probar el tamaño adaptativo."</string>
 </resources>

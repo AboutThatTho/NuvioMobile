@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">A csatornák elrejtése az élő TV-ből. A Sportközpont továbbra is megtalálja és lejátssza őket.</string>
     <string name="iptv_settings_use_https">HTTPS használata</string>
     <string name="iptv_settings_use_https_sub">Kapcsold be, ha a szolgáltatód címe https:// kezdetű</string>
+    <string name="phone_bar_style">"Navigációs sáv"</string>
+    <string name="phone_bar_adaptive">"Automatikus"</string>
+    <string name="phone_bar_expanded">"Mindig teljes méretű"</string>
+    <string name="phone_bar_compact">"Mindig kompakt"</string>
+    <string name="phone_bar_classic">"Klasszikus"</string>
+    <string name="phone_bar_try">"Koppints a sávra, és próbáld ki."</string>
+    <string name="phone_bar_try_adaptive">"Koppints a sávra, és próbáld ki. Görgesd az előnézetet, hogy lásd az automatikus méretezést."</string>
 </resources>

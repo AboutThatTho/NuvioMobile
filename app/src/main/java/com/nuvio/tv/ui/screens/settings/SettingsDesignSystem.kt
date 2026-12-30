@@ -574,6 +574,7 @@ internal fun SettingsGroupCard(
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // There the names start where the rows' own do
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN, SettingsUiStyle.HORIZON -> Column(
             modifier = modifier
@@ -587,7 +588,7 @@ internal fun SettingsGroupCard(
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.2.sp,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(start = if (phone) NuvioTheme.spacing.sm + ROW_TEXT_START else NuvioTheme.spacing.lg)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
@@ -595,7 +596,7 @@ internal fun SettingsGroupCard(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.padding(start = if (phone) NuvioTheme.spacing.sm + ROW_TEXT_START else NuvioTheme.spacing.lg)
                 )
             }
             Column(
@@ -626,20 +627,24 @@ internal fun SettingsGroupCard(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.spokenHeading()
+                    modifier = Modifier.spokenHeading().padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextSecondary
+                    color = NuvioTheme.colors.TextSecondary,
+                    modifier = Modifier.padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )
             }
             content()
         }
     }
 }
+
+/** Where a row's text starts inside it. */
+private val ROW_TEXT_START = 18.dp
 
 /** Room for the longest descriptions, which run longer still in other languages; three lines cut some off. */
 private const val SETTINGS_SUBTITLE_LINES = 8

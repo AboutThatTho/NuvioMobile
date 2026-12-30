@@ -943,4 +943,11 @@
     <string name="iptv_settings_modern_card_gradient">"Brilho com as cores dos times nos cartões de jogos"</string>
     <string name="iptv_settings_modern_card_gradient_summary">"Cada cartão de jogo brilha nas cores dos dois times. Desative para cartões planos."</string>
     <string name="iptv_settings_modern_interface_summary">"Um visual grafite plano para o guia de TV e a Central de Esportes: tons neutros de cinza, cartões mais arredondados e sem fundo colorido. A cor do seu tema continua destacando o item selecionado."</string>
+    <string name="phone_bar_style">"Barra de navegação"</string>
+    <string name="phone_bar_adaptive">"Adaptativo"</string>
+    <string name="phone_bar_expanded">"Sempre expandido"</string>
+    <string name="phone_bar_compact">"Sempre compacto"</string>
+    <string name="phone_bar_classic">"Clássico"</string>
+    <string name="phone_bar_try">"Toque na barra para testar."</string>
+    <string name="phone_bar_try_adaptive">"Toque na barra para testar. Role a prévia para experimentar o dimensionamento adaptativo."</string>
 </resources>

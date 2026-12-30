@@ -1022,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">Skryť tieto kanály zo živej TV. Športové centrum ich stále nájde a prehrá.</string>
     <string name="iptv_settings_use_https">Použiť HTTPS</string>
     <string name="iptv_settings_use_https_sub">Zapnite, ak sa adresa vášho poskytovateľa začína na https://</string>
+    <string name="phone_bar_style">"Navigačný panel"</string>
+    <string name="phone_bar_adaptive">"Adaptívny"</string>
+    <string name="phone_bar_expanded">"Vždy rozbalený"</string>
+    <string name="phone_bar_compact">"Vždy kompaktný"</string>
+    <string name="phone_bar_classic">"Klasický"</string>
+    <string name="phone_bar_try">"Ťuknutím na lištu si ju vyskúšate."</string>
+    <string name="phone_bar_try_adaptive">"Ťuknutím na lištu si ju vyskúšate. Posúvaním náhľadu si vyskúšate adaptívnu veľkosť."</string>
 </resources>

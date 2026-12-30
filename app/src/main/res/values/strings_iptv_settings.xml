@@ -1026,4 +1026,11 @@
     <string name="iptv_settings_sports_only_help">Hide these channels from Live TV. Sports Hub can still find and play them.</string>
     <string name="iptv_settings_use_https">Use HTTPS</string>
     <string name="iptv_settings_use_https_sub">Turn on if your provider\'s address starts with https://</string>
+    <string name="phone_bar_style">"Navigation Bar"</string>
+    <string name="phone_bar_adaptive">"Adaptive"</string>
+    <string name="phone_bar_expanded">"Always Expanded"</string>
+    <string name="phone_bar_compact">"Always Compact"</string>
+    <string name="phone_bar_classic">"Classic"</string>
+    <string name="phone_bar_try">"Tap the bar to try it."</string>
+    <string name="phone_bar_try_adaptive">"Tap the bar to try it. Scroll the preview to try adaptive sizing."</string>
 </resources>

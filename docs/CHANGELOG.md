@@ -6,6 +6,21 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.
+- Phones: Back stands beside a page's title instead of on a line of its own above it, so more of the page fits.
+- Phones: a collection's page slides up over its picture as you scroll.
+- Phones: the search box takes taps again after you turn the phone.
+- Phones: Back on Home now leaves the app open in the background, as the Home button does, so coming back from the recent apps no longer shows the start-up screen. With Full Exit on Close on, it still closes.
+- Phones: Music's pages no longer show two Back buttons.
+- Phones: All Settings in Search opens Settings, not the Live TV settings, and the rows in Search's settings keep one height.
+- Phones: the Queue on Home no longer has an arrow to an empty page, and every row on Home stands as close to its title as Continue Watching.
+- Phones: picking channels for nuTube notifications works while you're signed in, and says so when the list can't be loaded.
+- Phones: skipping in a small video shows the seek bar at the bottom of the picture, with the time above it.
+- Phones: a collection's tabs have a line of their own that fades at the edges, and its posters use the whole width.
+- Phones: Who's Watching keeps the profiles close to the title.
+- Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
+- Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
+- Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
 - Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
 - Try Another Source for lyrics is now a small button beside the Lyrics, Up Next and Info tabs, and the lyrics fade from one source to the next.
 - The full screen button in Now Playing opens a Clean View: just the cover, the song, its lyrics and the seek bar. OK pauses, Back leaves.

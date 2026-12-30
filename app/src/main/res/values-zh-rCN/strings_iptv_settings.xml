@@ -1022,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">在电视直播中隐藏这些频道。体育中心仍可找到并播放它们。</string>
     <string name="iptv_settings_use_https">使用 HTTPS</string>
     <string name="iptv_settings_use_https_sub">如果服务商的地址以 https:// 开头，请开启</string>
+    <string name="phone_bar_style">"导航栏"</string>
+    <string name="phone_bar_adaptive">"自适应"</string>
+    <string name="phone_bar_expanded">"始终展开"</string>
+    <string name="phone_bar_compact">"始终紧凑"</string>
+    <string name="phone_bar_classic">"经典"</string>
+    <string name="phone_bar_try">"点击导航栏即可试用。"</string>
+    <string name="phone_bar_try_adaptive">"点击导航栏即可试用。滚动预览可体验自适应尺寸。"</string>
 </resources>

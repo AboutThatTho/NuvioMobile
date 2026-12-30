@@ -1022,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">Slėpti šiuos kanalus tiesioginėje TV. Sporto centras vis tiek gali juos rasti ir paleisti.</string>
     <string name="iptv_settings_use_https">Naudoti HTTPS</string>
     <string name="iptv_settings_use_https_sub">Įjunkite, jei jūsų tiekėjo adresas prasideda https://</string>
+    <string name="phone_bar_style">"Naršymo juosta"</string>
+    <string name="phone_bar_adaptive">"Prisitaikanti"</string>
+    <string name="phone_bar_expanded">"Visada išplėsta"</string>
+    <string name="phone_bar_compact">"Visada kompaktiška"</string>
+    <string name="phone_bar_classic">"Klasikinė"</string>
+    <string name="phone_bar_try">"Bakstelėkite juostą, kad išbandytumėte."</string>
+    <string name="phone_bar_try_adaptive">"Bakstelėkite juostą, kad išbandytumėte. Slinkite peržiūrą, kad pamatytumėte, kaip keičiasi dydis."</string>
 </resources>

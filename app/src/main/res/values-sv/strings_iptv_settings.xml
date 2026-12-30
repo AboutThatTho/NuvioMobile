@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">Dölj kanalerna i live-tv. Sporthubben kan fortfarande hitta och spela dem.</string>
     <string name="iptv_settings_use_https">Använd HTTPS</string>
     <string name="iptv_settings_use_https_sub">Slå på om din leverantörs adress börjar med https://</string>
+    <string name="phone_bar_style">"Navigeringsfält"</string>
+    <string name="phone_bar_adaptive">"Adaptivt"</string>
+    <string name="phone_bar_expanded">"Alltid utökat"</string>
+    <string name="phone_bar_compact">"Alltid kompakt"</string>
+    <string name="phone_bar_classic">"Klassiskt"</string>
+    <string name="phone_bar_try">"Tryck på fältet för att prova det."</string>
+    <string name="phone_bar_try_adaptive">"Tryck på fältet för att prova det. Rulla i förhandsvisningen för att se storleken anpassas."</string>
 </resources>

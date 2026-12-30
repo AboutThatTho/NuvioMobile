@@ -1025,4 +1025,11 @@
     <string name="iptv_settings_sports_only_help">Скрыть эти каналы из прямого эфира. Спортхаб по-прежнему найдёт и включит их.</string>
     <string name="iptv_settings_use_https">Использовать HTTPS</string>
     <string name="iptv_settings_use_https_sub">Включите, если адрес вашего провайдера начинается с https://</string>
+    <string name="phone_bar_style">"Панель навигации"</string>
+    <string name="phone_bar_adaptive">"Адаптивный"</string>
+    <string name="phone_bar_expanded">"Всегда развёрнутый"</string>
+    <string name="phone_bar_compact">"Всегда компактный"</string>
+    <string name="phone_bar_classic">"Классический"</string>
+    <string name="phone_bar_try">"Нажмите на панель, чтобы попробовать."</string>
+    <string name="phone_bar_try_adaptive">"Нажмите на панель, чтобы попробовать. Прокрутите предпросмотр, чтобы проверить адаптивный размер."</string>
 </resources>

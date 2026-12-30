@@ -406,6 +406,7 @@
     <string name="music_spotify_cursor_off_hint">"Ο δείκτης είναι ανενεργός. Πατήστε Πίσω ή Ακύρωση."</string>
     <string name="music_spotify_dpad_hint">"Τα βέλη κινούν τον δείκτη · OK για κλικ · Πίσω για απόκρυψη"</string>
     <string name="music_spotify_waiting">"Αναμονή σύνδεσης στο Spotify."</string>
+    <string name="music_spotify_not_google">"Η σύνδεση με Google δεν λειτουργεί εδώ. Χρησιμοποίησε το email σου στο Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Λήψη όλων (.zip)"</string>
     <string name="music_share_footer">"Μόνο συσκευές σε αυτό το δίκτυο μπορούν να ανοίξουν τη σελίδα. Διακόψτε την κοινή χρήση από την TV για να κλείσει."</string>

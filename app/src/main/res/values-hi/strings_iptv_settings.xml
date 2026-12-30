@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">इन चैनलों को लाइव टीवी से छिपाएँ। स्पोर्ट्स हब अब भी इन्हें खोजकर चला सकता है।</string>
     <string name="iptv_settings_use_https">HTTPS का उपयोग करें</string>
     <string name="iptv_settings_use_https_sub">अगर आपके प्रोवाइडर का पता https:// से शुरू होता है तो चालू करें</string>
+    <string name="phone_bar_style">"नेविगेशन बार"</string>
+    <string name="phone_bar_adaptive">"अनुकूली"</string>
+    <string name="phone_bar_expanded">"हमेशा बड़ा"</string>
+    <string name="phone_bar_compact">"हमेशा छोटा"</string>
+    <string name="phone_bar_classic">"क्लासिक"</string>
+    <string name="phone_bar_try">"आज़माने के लिए बार पर टैप करें।"</string>
+    <string name="phone_bar_try_adaptive">"आज़माने के लिए बार पर टैप करें। आकार बदलता देखने के लिए प्रीव्यू को स्क्रॉल करें।"</string>
 </resources>

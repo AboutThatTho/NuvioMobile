@@ -1024,4 +1024,11 @@
     <string name="iptv_settings_sports_only_help">Nascondi questi canali dalla TV in diretta. L\'hub sportivo può comunque trovarli e riprodurli.</string>
     <string name="iptv_settings_use_https">Usa HTTPS</string>
     <string name="iptv_settings_use_https_sub">Attiva se l’indirizzo del tuo provider inizia con https://</string>
+    <string name="phone_bar_style">"Barra di navigazione"</string>
+    <string name="phone_bar_adaptive">"Adattivo"</string>
+    <string name="phone_bar_expanded">"Sempre espansa"</string>
+    <string name="phone_bar_compact">"Sempre compatta"</string>
+    <string name="phone_bar_classic">"Classico"</string>
+    <string name="phone_bar_try">"Tocca la barra per provarla."</string>
+    <string name="phone_bar_try_adaptive">"Tocca la barra per provarla. Scorri l'anteprima per provare il ridimensionamento adattivo."</string>
 </resources>

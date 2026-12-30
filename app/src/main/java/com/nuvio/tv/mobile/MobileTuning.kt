@@ -152,6 +152,8 @@ fun MobileWrapRow(
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
     verticalAlignment: androidx.compose.ui.Alignment.Vertical,
+    /** Every line starts at the page's edge, for buttons under text that does; otherwise they are centred. */
+    fromStart: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
@@ -169,7 +171,7 @@ fun MobileActionRow(
                 var y = 0
                 lines.forEach { line ->
                     val tall = line.maxOf { it.height }
-                    var x = if (oneLine) 0 else (constraints.maxWidth - width(line)) / 2
+                    var x = if (oneLine || fromStart) 0 else (constraints.maxWidth - width(line)) / 2
                     line.forEach { it.placeRelative(x, y + (tall - it.height) / 2); x += it.width + gap }
                     y += tall + gap
                 }

@@ -204,12 +204,17 @@ fun CatalogSeeAllScreen(
         modifier = Modifier
             .fillMaxSize()
             .pageBackground()
-            // A phone's Back button has its own room above it. The posters run on to the foot of the page.
+            // A phone's title has its own room. The posters run on to the foot of the page.
             .padding(top = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp))
     ) {
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress) // Back arrow on the phone
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
+        val addonLine = catalogRow?.addonName?.takeIf { uiState.catalogAddonNameEnabled }?.let { stringResource(R.string.catalog_see_all_from, it) }
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        if (upright) com.nuvio.tv.ui.components.NuvioPageTop(
+            catalogRow?.catalogName ?: stringResource(R.string.catalog_see_all_title_fallback),
+            Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm), subtitle = addonLine,
+            leading = { com.nuvio.tv.mobile.MobileTitleBack(onBackPress) }
+        ) else Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xxxl),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -220,18 +225,14 @@ fun CatalogSeeAllScreen(
             )
         }
 
-        if (uiState.catalogAddonNameEnabled) {
-            catalogRow?.addonName?.let { addonName ->
-                Text(
-                    modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
-                    text = stringResource(R.string.catalog_see_all_from, addonName),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.TextSecondary
-                )
-            }
-        }
+        if (addonLine != null && !upright) Text(
+            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
+            text = addonLine,
+            style = MaterialTheme.typography.bodyMedium,
+            color = NuvioTheme.colors.TextSecondary
+        )
 
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+        if (!upright) Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
         val hasItems = catalogRow?.items?.isNotEmpty() == true
         // A row that never arrives (its request failed) is given up on, with Retry, rather than loading forever.

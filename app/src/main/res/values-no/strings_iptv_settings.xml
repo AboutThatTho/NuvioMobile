@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">Skjul disse kanalene i direkte-TV. Sportshuben kan fortsatt finne og spille dem.</string>
     <string name="iptv_settings_use_https">Bruk HTTPS</string>
     <string name="iptv_settings_use_https_sub">Slå på hvis adressen til leverandøren din starter med https://</string>
+    <string name="phone_bar_style">"Navigasjonslinje"</string>
+    <string name="phone_bar_adaptive">"Adaptiv"</string>
+    <string name="phone_bar_expanded">"Alltid utvidet"</string>
+    <string name="phone_bar_compact">"Alltid kompakt"</string>
+    <string name="phone_bar_classic">"Klassisk"</string>
+    <string name="phone_bar_try">"Trykk på linjen for å prøve."</string>
+    <string name="phone_bar_try_adaptive">"Trykk på linjen for å prøve. Rull forhåndsvisningen for å prøve adaptiv størrelse."</string>
 </resources>

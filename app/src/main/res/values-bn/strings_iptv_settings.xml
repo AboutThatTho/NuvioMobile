@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">এই চ্যানেলগুলো লাইভ টিভি থেকে লুকান। স্পোর্টস হাব তবুও এগুলো খুঁজে চালাতে পারবে।</string>
     <string name="iptv_settings_use_https">HTTPS ব্যবহার করুন</string>
     <string name="iptv_settings_use_https_sub">আপনার প্রোভাইডারের ঠিকানা https:// দিয়ে শুরু হলে চালু করুন</string>
+    <string name="phone_bar_style">"নেভিগেশন বার"</string>
+    <string name="phone_bar_adaptive">"অ্যাডাপ্টিভ"</string>
+    <string name="phone_bar_expanded">"সর্বদা প্রসারিত"</string>
+    <string name="phone_bar_compact">"সর্বদা কম্প্যাক্ট"</string>
+    <string name="phone_bar_classic">"ক্লাসিক"</string>
+    <string name="phone_bar_try">"পরীক্ষা করে দেখতে বারটিতে ট্যাপ করুন।"</string>
+    <string name="phone_bar_try_adaptive">"পরীক্ষা করে দেখতে বারটিতে ট্যাপ করুন। অ্যাডাপ্টিভ সাইজিং দেখতে প্রিভিউটি স্ক্রোল করুন।"</string>
 </resources>

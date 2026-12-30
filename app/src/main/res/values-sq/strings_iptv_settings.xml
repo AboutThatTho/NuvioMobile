@@ -1020,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">Fshihi këto kanale nga TV direkt. Qendra sportive mund t’i gjejë dhe luajë sërish.</string>
     <string name="iptv_settings_use_https">Përdor HTTPS</string>
     <string name="iptv_settings_use_https_sub">Aktivizoje nëse adresa e ofruesit tënd fillon me https://</string>
+    <string name="phone_bar_style">"Shiriti i navigimit"</string>
+    <string name="phone_bar_adaptive">"Përshtatës"</string>
+    <string name="phone_bar_expanded">"Gjithmonë i zgjeruar"</string>
+    <string name="phone_bar_compact">"Gjithmonë kompakt"</string>
+    <string name="phone_bar_classic">"Klasik"</string>
+    <string name="phone_bar_try">"Prek shiritin për ta provuar."</string>
+    <string name="phone_bar_try_adaptive">"Prek shiritin për ta provuar. Lëviz pamjen paraprake për të parë si përshtatet madhësia."</string>
 </resources>

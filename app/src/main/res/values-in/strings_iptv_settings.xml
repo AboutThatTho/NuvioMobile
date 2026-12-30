@@ -1022,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">Sembunyikan channel ini dari TV Langsung. Pusat Olahraga tetap bisa menemukan dan memutarnya.</string>
     <string name="iptv_settings_use_https">Gunakan HTTPS</string>
     <string name="iptv_settings_use_https_sub">Aktifkan jika alamat penyedia Anda diawali dengan https://</string>
+    <string name="phone_bar_style">"Bilah Navigasi"</string>
+    <string name="phone_bar_adaptive">"Adaptif"</string>
+    <string name="phone_bar_expanded">"Selalu Diperluas"</string>
+    <string name="phone_bar_compact">"Selalu Ringkas"</string>
+    <string name="phone_bar_classic">"Klasik"</string>
+    <string name="phone_bar_try">"Ketuk bilah untuk mencobanya."</string>
+    <string name="phone_bar_try_adaptive">"Ketuk bilah untuk mencobanya. Gulir pratinjau untuk mencoba ukuran adaptif."</string>
 </resources>

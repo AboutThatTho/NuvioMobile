@@ -207,13 +207,17 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
     val guideStart = muiSearchStartTab(LiveTvSearchBridge.GUIDE, s)
     val onDemandStart = muiSearchStartTab(LiveTvSearchBridge.ON_DEMAND, s)
     val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
-    PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(SettingsCategory.LIVE_TV) }) { first ->
+    PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(null) }) { first ->
+        // On a phone the tab stands under the name: beside it a long one made the row taller, a short one didn't.
+        val under = com.nuvio.tv.mobile.rememberIsMobileView()
         NuvioMenuRow(
-            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart), modifier = Modifier.focusRequester(first),
+            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart).takeUnless { under },
+            description = tabName(guideStart).takeIf { under }, modifier = Modifier.focusRequester(first),
             onClick = { model.update { it.copy(searchStartGuide = model.tabs.after(guideStart)) } },
         )
         NuvioMenuRow(
-            stringResource(R.string.muisearch_opens_on_demand), value = tabName(onDemandStart),
+            stringResource(R.string.muisearch_opens_on_demand), value = tabName(onDemandStart).takeUnless { under },
+            description = tabName(onDemandStart).takeIf { under },
             onClick = { model.update { it.copy(searchStartOnDemand = model.tabs.after(onDemandStart)) } },
         )
         NuvioMenuRow(

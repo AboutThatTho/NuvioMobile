@@ -409,6 +409,7 @@
     <string name="music_spotify_cursor_off_hint">"Kurzor vypnut. Stiskněte Zpět nebo Zrušit."</string>
     <string name="music_spotify_dpad_hint">"Kříž hýbe kurzorem · OK klikne · Zpět ho skryje"</string>
     <string name="music_spotify_waiting">"Čeká se na přihlášení ke Spotify."</string>
+    <string name="music_spotify_not_google">"Přihlášení přes Google tu nefunguje. Použij e-mail ke Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Stáhnout vše (.zip)"</string>
     <string name="music_share_footer">"Tuto stránku mohou otevřít jen zařízení v této síti. Zavřete ji ukončením sdílení na televizi."</string>

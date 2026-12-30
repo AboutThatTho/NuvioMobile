@@ -1027,4 +1027,11 @@
     <string name="iptv_settings_sports_only_help">إخفاء هذه القنوات من البث المباشر. يظل بإمكان مركز الرياضة العثور عليها وتشغيلها.</string>
     <string name="iptv_settings_use_https">استخدام HTTPS</string>
     <string name="iptv_settings_use_https_sub">فعّله إذا كان عنوان مزوّدك يبدأ بـ https://</string>
+    <string name="phone_bar_style">"شريط التنقل"</string>
+    <string name="phone_bar_adaptive">"متكيف"</string>
+    <string name="phone_bar_expanded">"موسّع دائمًا"</string>
+    <string name="phone_bar_compact">"مدمج دائمًا"</string>
+    <string name="phone_bar_classic">"كلاسيكي"</string>
+    <string name="phone_bar_try">"المس الشريط لتجربته."</string>
+    <string name="phone_bar_try_adaptive">"انقر على الشريط لتجربته. مرّر المعاينة لتجربة الحجم التكيفي."</string>
 </resources>

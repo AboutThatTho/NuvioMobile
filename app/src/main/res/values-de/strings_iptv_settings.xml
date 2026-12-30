@@ -1023,4 +1023,11 @@
     <string name="iptv_settings_sports_only_help">Diese Sender in Live TV ausblenden. Der Sport-Hub kann sie weiterhin finden und abspielen.</string>
     <string name="iptv_settings_use_https">HTTPS verwenden</string>
     <string name="iptv_settings_use_https_sub">Einschalten, wenn die Adresse deines Anbieters mit https:// beginnt</string>
+    <string name="phone_bar_style">"Navigationsleiste"</string>
+    <string name="phone_bar_adaptive">"Adaptiv"</string>
+    <string name="phone_bar_expanded">"Immer groß"</string>
+    <string name="phone_bar_compact">"Immer kompakt"</string>
+    <string name="phone_bar_classic">"Klassisch"</string>
+    <string name="phone_bar_try">"Tippe auf die Leiste, um sie auszuprobieren."</string>
+    <string name="phone_bar_try_adaptive">"Tippe auf die Leiste, um sie auszuprobieren. Scrolle in der Vorschau, um zu sehen, wie sich die Größe anpasst."</string>
 </resources>

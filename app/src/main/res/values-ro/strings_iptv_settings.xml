@@ -1021,4 +1021,11 @@
     <string name="iptv_settings_sports_only_help">Ascunde aceste canale din TV în direct. Centrul sportiv le poate găsi și reda în continuare.</string>
     <string name="iptv_settings_use_https">Folosește HTTPS</string>
     <string name="iptv_settings_use_https_sub">Activează dacă adresa furnizorului tău începe cu https://</string>
+    <string name="phone_bar_style">"Bară de navigare"</string>
+    <string name="phone_bar_adaptive">"Adaptivă"</string>
+    <string name="phone_bar_expanded">"Mereu extinsă"</string>
+    <string name="phone_bar_compact">"Mereu compactă"</string>
+    <string name="phone_bar_classic">"Clasică"</string>
+    <string name="phone_bar_try">"Atinge bara pentru a o încerca."</string>
+    <string name="phone_bar_try_adaptive">"Atinge bara pentru a o încerca. Derulează previzualizarea pentru a vedea cum se adaptează dimensiunea."</string>
 </resources>

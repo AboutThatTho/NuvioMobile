@@ -57,6 +57,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.record.RecordingStorage
 import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
@@ -138,7 +139,7 @@ internal fun MusicWebDavScreen(
                             label = stringResource(R.string.music_server),
                             onClick = { editing = true }
                         )
-                    } else {
+                    } else if (!rememberIsPhoneDevice()) {
                         MusicButton(
                             icon = Icons.Default.QrCode2,
                             label = stringResource(R.string.music_link_with_phone),

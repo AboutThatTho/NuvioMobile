@@ -1376,7 +1376,7 @@ open class MainActivity : ComponentActivity() {
                     }
                     val handleExitApp: () -> Unit = {
                         // Closing would take the music with it.
-                        if (com.nuvio.tv.mediaextras.musicPlaysOn()) moveTaskToBack(true)
+                        if (com.nuvio.tv.mediaextras.musicPlaysOn() || com.nuvio.tv.mobile.backKeepsPhoneOpen(confirmExitEnabled)) moveTaskToBack(true)
                         else if (!confirmExitEnabled || backPressedOnce) {
                             finishAffinity()
                             finishAndRemoveTask()

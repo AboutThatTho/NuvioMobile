@@ -1023,4 +1023,11 @@
     <string name="iptv_settings_sports_only_help">Verberg deze zenders in Live TV. De Sporthub kan ze nog steeds vinden en afspelen.</string>
     <string name="iptv_settings_use_https">HTTPS gebruiken</string>
     <string name="iptv_settings_use_https_sub">Zet aan als het adres van je provider met https:// begint</string>
+    <string name="phone_bar_style">"Navigatiebalk"</string>
+    <string name="phone_bar_adaptive">"Adaptief"</string>
+    <string name="phone_bar_expanded">"Altijd uitgevouwen"</string>
+    <string name="phone_bar_compact">"Altijd compact"</string>
+    <string name="phone_bar_classic">"Klassiek"</string>
+    <string name="phone_bar_try">"Tik op de balk om hem uit te proberen."</string>
+    <string name="phone_bar_try_adaptive">"Tik op de balk om hem uit te proberen. Scrol in het voorbeeld om te zien hoe het formaat zich aanpast."</string>
 </resources>

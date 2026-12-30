@@ -181,8 +181,10 @@ internal fun MusicRoundButton(
 
 /** The arrow that leaves a page. */
 @Composable
-internal fun MusicBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) =
+internal fun MusicBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    com.nuvio.tv.mobile.MobileOwnBack()
     MusicRoundButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.music_back), onClick, modifier)
+}
 
 /** What is playing, for the top bar (and Home's): its cover, name and artist. OK opens Now Playing. */
 @Composable
@@ -291,7 +293,7 @@ internal fun MusicPageHeader(
 /** A row of buttons; on an upright phone they wrap. */
 @Composable
 internal fun MusicActions(content: @Composable () -> Unit) =
-    MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) { content() }
+    MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically, fromStart = true) { content() }
 
 /** Two things side by side; on an upright phone one under the other. Each gets the modifier for its width. */
 @Composable

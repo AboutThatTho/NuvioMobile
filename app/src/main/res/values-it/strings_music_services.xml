@@ -15,6 +15,7 @@
     <string name="music_spotify_cursor_off_hint">"Cursore disattivato. Premere Indietro o Annulla."</string>
     <string name="music_spotify_dpad_hint">"La croce direzionale sposta il cursore · OK fa clic · Indietro lo nasconde"</string>
     <string name="music_spotify_waiting">"In attesa dell'accesso a Spotify."</string>
+    <string name="music_spotify_not_google">"L\'accesso con Google qui non funziona. Usa la tua email Spotify."</string>
     <string name="music_spotify_reading_library">"Leggendo la tua libreria Spotify…"</string>
     <string name="music_youtube_music_busy">"YouTube Music è occupato; in attesa di 20 secondi."</string>
 </resources>

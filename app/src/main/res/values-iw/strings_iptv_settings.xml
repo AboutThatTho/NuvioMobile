@@ -1024,4 +1024,11 @@
     <string name="iptv_settings_sports_only_help">הסתרת הערוצים האלה מהטלוויזיה החיה. מרכז הספורט עדיין יכול למצוא ולנגן אותם.</string>
     <string name="iptv_settings_use_https">שימוש ב-HTTPS</string>
     <string name="iptv_settings_use_https_sub">הפעילו אם הכתובת של הספק שלכם מתחילה ב-https://</string>
+    <string name="phone_bar_style">"סרגל ניווט"</string>
+    <string name="phone_bar_adaptive">"מותאם"</string>
+    <string name="phone_bar_expanded">"תמיד מורחב"</string>
+    <string name="phone_bar_compact">"תמיד מכווץ"</string>
+    <string name="phone_bar_classic">"קלאסי"</string>
+    <string name="phone_bar_try">"יש להקיש על הסרגל כדי לנסות."</string>
+    <string name="phone_bar_try_adaptive">"יש להקיש על הסרגל כדי לנסות. יש לגלול בתצוגה המקדימה כדי לנסות גודל מותאם."</string>
 </resources>

@@ -47,6 +47,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import kotlinx.coroutines.launch
 
 /** Spotify, Last.fm, music sources, Navidrome and WebDAV in one place. */
@@ -247,7 +248,7 @@ internal fun MusicIntegrationsScreen(
                                     }
                                 }
                             )
-                            MusicButton(
+                            if (!rememberIsPhoneDevice()) MusicButton( // This is the phone: you type here
                                 icon = Icons.Default.QrCode2,
                                 label = stringResource(R.string.music_link_with_phone),
                                 onClick = { phoneTarget = MusicPhoneTarget.LASTFM }

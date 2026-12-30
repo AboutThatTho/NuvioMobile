@@ -1022,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">Ẩn các kênh này khỏi TV trực tiếp. Trung tâm thể thao vẫn tìm và phát được.</string>
     <string name="iptv_settings_use_https">Dùng HTTPS</string>
     <string name="iptv_settings_use_https_sub">Bật nếu địa chỉ của nhà cung cấp bắt đầu bằng https://</string>
+    <string name="phone_bar_style">"Thanh điều hướng"</string>
+    <string name="phone_bar_adaptive">"Tự thích ứng"</string>
+    <string name="phone_bar_expanded">"Luôn mở rộng"</string>
+    <string name="phone_bar_compact">"Luôn thu gọn"</string>
+    <string name="phone_bar_classic">"Cổ điển"</string>
+    <string name="phone_bar_try">"Chạm vào thanh điều hướng để dùng thử."</string>
+    <string name="phone_bar_try_adaptive">"Chạm vào thanh điều hướng để dùng thử. Cuộn phần xem trước để thử tự động thay đổi kích thước"</string>
 </resources>

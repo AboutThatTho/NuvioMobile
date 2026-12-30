@@ -1024,4 +1024,11 @@
     <string name="iptv_settings_sports_only_help">Masquer ces chaînes de la TV en direct. Le Hub Sports peut toujours les trouver et les lire.</string>
     <string name="iptv_settings_use_https">Utiliser HTTPS</string>
     <string name="iptv_settings_use_https_sub">À activer si l’adresse de votre fournisseur commence par https://</string>
+    <string name="phone_bar_style">"Barre de navigation"</string>
+    <string name="phone_bar_adaptive">"Adaptatif"</string>
+    <string name="phone_bar_expanded">"Toujours étendu"</string>
+    <string name="phone_bar_compact">"Toujours compact"</string>
+    <string name="phone_bar_classic">"Classique"</string>
+    <string name="phone_bar_try">"Appuyez sur la barre pour l’essayer."</string>
+    <string name="phone_bar_try_adaptive">"Appuyez sur la barre pour l’essayer. Faites défiler l’aperçu pour essayer le dimensionnement adaptatif."</string>
 </resources>

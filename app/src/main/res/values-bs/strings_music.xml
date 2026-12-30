@@ -414,6 +414,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursor isključen. Pritisni Nazad ili Otkaži."</string>
     <string name="music_spotify_dpad_hint">"Strelice pomjeraju kursor · OK klikće · Nazad ga skriva"</string>
     <string name="music_spotify_waiting">"Čeka se Spotify prijava."</string>
+    <string name="music_spotify_not_google">"Google prijava ovdje ne radi. Koristi Spotify e-poštu."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Preuzmi sve (.zip)"</string>
     <string name="music_share_footer">"Ovu stranicu mogu otvoriti samo uređaji na ovoj mreži. Zatvori je prekidom dijeljenja na TV-u."</string>
