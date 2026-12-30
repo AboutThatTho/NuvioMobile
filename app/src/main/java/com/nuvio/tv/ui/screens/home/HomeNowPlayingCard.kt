@@ -56,21 +56,27 @@ import kotlinx.coroutines.delay
  * Holding OK on the song stops the audio and closes the card.
  *
  * On a hold, the card stays on screen until OK is let go: if it vanished while OK was still down, the highlight would
- * jump to the next top bar button and the release would press it (as with the Home Music pill).
+ * jump to the next top bar button and the release would press it (as with the Home Music pill). [releasing] is that
+ * wait, kept by the spot the card is in so that it doesn't bring in the score meanwhile.
  */
 @Composable
-fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusRequester? = null) {
+fun HomeNowPlayingCard(
+    releasing: Boolean,
+    onReleasingChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    focusRequester: FocusRequester? = null
+) {
     val context = LocalContext.current
     // Can be switched off in Settings → Sidebar → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val info by NowPlaying.card.collectAsStateWithLifecycle()
-    var releasing by remember { mutableStateOf(false) }
     LaunchedEffect(releasing) {
         if (releasing) {
             delay(8_000) // safety: never keep the card for good
-            releasing = false
+            onReleasingChange(false)
         }
     }
+    var okDown by remember { mutableStateOf(false) } // A finger's hold has no release to wait for
     val visible = (info != null && cardOn) || releasing
     // The last thing shown stays on the card while it fades out.
     var last by remember { mutableStateOf<NowPlayingInfo?>(null) }
@@ -79,7 +85,8 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusReque
         visible = visible,
         modifier = modifier.onPreviewKeyEvent { event ->
             val ok = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
-            if (releasing && ok && event.type == KeyEventType.KeyUp) releasing = false
+            if (ok) okDown = event.type == KeyEventType.KeyDown
+            if (releasing && ok && !okDown) onReleasingChange(false)
             false
         },
         enter = fadeIn(tween(FADE_MS)),
@@ -87,7 +94,7 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusReque
     ) {
         last?.let {
             NowPlayingCardBody(it, focusRequester, onStop = {
-                releasing = true
+                onReleasingChange(okDown)
                 NowPlaying.stopPlaying(context)
             })
         }

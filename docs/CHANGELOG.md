@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
 - Add From Your Phone: the page your phone opens now has the TV's options too: Backup Servers, Sports Hub Only, Load Built-In Guide and User Agent.
 - Add From Your Phone: playlists, logins, portals and guides already on your TV can be changed from your phone, under Edit Existing. Saved passwords, links and MAC addresses are not shown there; leave them empty to keep them.
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.

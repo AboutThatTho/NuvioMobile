@@ -55,9 +55,8 @@ import kotlinx.coroutines.delay
  * final or game to come hidden with a held OK shrinks and fades away at once; live games can't be hidden.
  */
 @Composable
-fun HomeTopBarPlayingSlot() {
+internal fun HomeTopBarPlayingSlot(sports: HomeSportsState = rememberHomeSportsState()) {
     val context = LocalContext.current
-    val sports = rememberHomeSportsState()
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val playing by NowPlaying.card.collectAsStateWithLifecycle()
     val nowShown = playing != null && cardOn
@@ -69,6 +68,8 @@ fun HomeTopBarPlayingSlot() {
     // After a held OK hides a game, it stays (invisible, holding the remote) until OK is let go, and that release is
     // swallowed: otherwise it would press what's next, like Now Playing's song button.
     var releasing by remember { mutableStateOf(false) }
+    // The same for Now Playing: after a held OK stops the music, the score waits until OK is let go.
+    var musicReleasing by remember { mutableStateOf(false) }
     // Just let go after hiding a game: what goes shrinks and fades instead of rolling.
     var justHid by remember { mutableStateOf(false) }
     LaunchedEffect(justHid) {
@@ -104,7 +105,7 @@ fun HomeTopBarPlayingSlot() {
         if (musicOn && !musicWasOn) upShown = false
         musicWasOn = musicOn
     }
-    val showSports = game != null && (!nowShown || upShown || flashing)
+    val showSports = game != null && !musicReleasing && (!nowShown || upShown || flashing)
     // While the card is on Home, Sports' own scoring alerts stay hidden there: the card shows the goal itself.
     LifecycleStartEffect(game != null) {
         HomeSportsTicker.showing.value = game != null
@@ -200,7 +201,11 @@ fun HomeTopBarPlayingSlot() {
                     }
                 }
             } else {
-                HomeNowPlayingCard(focusRequester = playingFocus)
+                HomeNowPlayingCard(
+                    releasing = musicReleasing,
+                    onReleasingChange = { musicReleasing = it },
+                    focusRequester = playingFocus
+                )
             }
         }
         // Which way the other card is: a small arrow above Now Playing, below the score.
