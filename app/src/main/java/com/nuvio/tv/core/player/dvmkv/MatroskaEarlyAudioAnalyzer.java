@@ -11,7 +11,8 @@ import java.io.IOException;
 import java.util.Arrays;
 
 /**
- * Early peek scanner and bitstream refiner for Matroska audio tracks whose container CodecID does
+ * Early peek scanner, which also keeps a {@link DolbyVisionPrimer} for the video tracks that want
+ * one, and bitstream refiner for Matroska audio tracks whose container CodecID does
  * not distinguish sub-formats:
  * <ul>
  *   <li>{@code A_EAC3}: distinguishes Dolby Digital Plus with Dolby Atmos ({@code audio/eac3-joc})
@@ -66,12 +67,12 @@ final class MatroskaEarlyAudioAnalyzer {
   }
 
   /**
-   * Best-effort refinement of pending audio track formats before {@code finishTracksElement()}
+   * Best-effort refinement of pending audio track formats (and Dolby Vision primers) before {@code finishTracksElement()}
    * publishes formats. The input must sit right after the Tracks element. Never consumes input and
    * always resets the peek position; the scan buffer is released once this call returns.
    */
   static void analyzeEarly(ExtractorInput input, SparseArray<MatroskaExtractor.Track> tracks) {
-    if (!hasEarlyAnalyzableTrack(tracks)) {
+    if (!needsEarlyScan(tracks, /* cursor= */ 0)) {
       return;
     }
     MatroskaEarlyAudioAnalyzer analyzer = new MatroskaEarlyAudioAnalyzer(tracks);
@@ -170,9 +171,14 @@ final class MatroskaEarlyAudioAnalyzer {
         && track.contentCompressionAlgorithm != CONTENT_COMPRESSION_ZLIB;
   }
 
-  private static boolean hasEarlyAnalyzableTrack(SparseArray<MatroskaExtractor.Track> tracks) {
+  private static boolean needsEarlyScan(
+      SparseArray<MatroskaExtractor.Track> tracks, int cursor) {
     for (int i = 0; i < tracks.size(); i++) {
-      if (isEarlyAnalyzable(tracks.valueAt(i))) {
+      MatroskaExtractor.Track track = tracks.valueAt(i);
+      if (isEarlyAnalyzable(track)
+          || (cursor < DolbyVisionPrimer.MAX_PEEK_BYTES
+              && track.primer != null
+              && track.primer.pending)) {
         return true;
       }
     }
@@ -203,7 +209,7 @@ final class MatroskaEarlyAudioAnalyzer {
 
   private void scanElementSequence(ExtractorInput input, int cursor, int sequenceEnd)
       throws IOException {
-    while (cursor < sequenceEnd && hasEarlyAnalyzableTrack(tracks)) {
+    while (cursor < sequenceEnd && needsEarlyScan(tracks, cursor)) {
       if (!ensureScanBytes(input, cursor + 1)) {
         return;
       }
@@ -256,6 +262,10 @@ final class MatroskaEarlyAudioAnalyzer {
     }
     int trackNumber = (int) readEbmlVintValue(dataStart, trackNumberLength);
     MatroskaExtractor.Track track = tracks.get(trackNumber);
+    if (track != null && track.primer != null) {
+      retainPrimer(input, track, dataStart + trackNumberLength, dataEnd);
+      return;
+    }
     if (track == null || !isEarlyAnalyzable(track)) {
       return;
     }
@@ -351,6 +361,25 @@ final class MatroskaEarlyAudioAnalyzer {
       if (track.audioAnalysisRemainingSamples == 0) {
         track.waitingForAudioAnalysis = false;
       }
+    }
+  }
+
+  /** Keeps the first video block for {@link DolbyVisionPrimer}, unless it is laced or too large. */
+  private void retainPrimer(
+      ExtractorInput input, MatroskaExtractor.Track track, int headerStart, int dataEnd)
+      throws IOException {
+    DolbyVisionPrimer primer = track.primer;
+    if (primer == null || !primer.pending) {
+      return;
+    }
+    primer.pending = false;
+    int flags = scanBuffer[headerStart + 2] & 0xFF;
+    int pos = headerStart + 3; // Skip 2-byte relative timecode and flags byte.
+    if ((flags & 0x06) == 0
+        && pos < dataEnd
+        && dataEnd <= DolbyVisionPrimer.MAX_PEEK_BYTES
+        && ensureScanBytes(input, dataEnd)) {
+      primer.retain(Arrays.copyOfRange(scanBuffer, pos, dataEnd), track.nalUnitLengthFieldLength);
     }
   }
 

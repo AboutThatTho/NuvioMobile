@@ -59,7 +59,6 @@ import androidx.media3.extractor.TrueHdSampleRechunker;
 import androidx.media3.extractor.text.SubtitleParser;
 import androidx.media3.extractor.text.SubtitleTranscodingExtractorOutput;
 import com.google.common.collect.ImmutableList;
-import java.io.ByteArrayOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.lang.annotation.Documented;
@@ -125,6 +124,11 @@ public class MatroskaExtractor implements Extractor {
    * existing behavior unless this hook is provided.
    */
   public interface DolbyVisionSampleTransformer {
+
+    /** Opt in to retaining an unmodified IDR for this track's decoder, including on resume. */
+    default boolean needsDolbyVisionIdr() {
+      return false;
+    }
 
     /**
      * Returns whether this transformer actually wants to process samples for the given track.
@@ -2613,37 +2617,6 @@ public class MatroskaExtractor implements Extractor {
     return annexBSize;
   }
 
-  private byte[] convertLengthDelimitedSampleToAnnexB(
-      byte[] sampleLengthDelimitedData, int dataLength, int nalUnitLengthFieldLength, String codecId)
-      throws ParserException {
-    if (nalUnitLengthFieldLength <= 0 || nalUnitLengthFieldLength > 4) {
-      throw ParserException.createForMalformedContainer(
-          "Invalid NAL length field size for " + codecId + ": " + nalUnitLengthFieldLength,
-          /* cause= */ null);
-    }
-
-    ParsableByteArray source = new ParsableByteArray(sampleLengthDelimitedData, dataLength);
-    ByteArrayOutputStream output = new ByteArrayOutputStream(dataLength + 64);
-    while (source.bytesLeft() > 0) {
-      if (source.bytesLeft() < nalUnitLengthFieldLength) {
-        throw ParserException.createForMalformedContainer(
-            "Truncated NAL length for " + codecId, /* cause= */ null);
-      }
-      int nalLength = 0;
-      for (int i = 0; i < nalUnitLengthFieldLength; i++) {
-        nalLength = (nalLength << 8) | source.readUnsignedByte();
-      }
-      if (nalLength < 0 || source.bytesLeft() < nalLength) {
-        throw ParserException.createForMalformedContainer(
-            "Invalid NAL length for " + codecId + ": " + nalLength, /* cause= */ null);
-      }
-      output.write(NalUnitUtil.NAL_START_CODE, 0, NalUnitUtil.NAL_START_CODE.length);
-      output.write(source.getData(), source.getPosition(), nalLength);
-      source.skipBytes(nalLength);
-    }
-    return output.toByteArray();
-  }
-
   private void writeSupplementalMainSampleSizePrefix(TrackOutput output, int sampleSize) {
     scratch.reset(/* limit= */ 4);
     scratch.getData()[0] = (byte) ((sampleSize >> 24) & 0xFF);
@@ -3310,6 +3283,7 @@ public class MatroskaExtractor implements Extractor {
     public @MonotonicNonNull Format format;
     public int nalUnitLengthFieldLength;
     public boolean requiresDolbyVisionTransform;
+    @Nullable DolbyVisionPrimer primer;
     public boolean isHevc;
     // Leading HEVC samples still to scan for an alternative transfer SEI.
     public int hevcAlternativeTransferSamplesToCheck = MAX_HEVC_ALTERNATIVE_TRANSFER_SAMPLES;
@@ -3713,6 +3687,14 @@ public class MatroskaExtractor implements Extractor {
           dolbyVisionSampleTransformer != null
               && dolbyVisionSampleTransformer.shouldTransform(codecs, dolbyVisionConfigBytes);
       isHevc = CODEC_ID_H265.equals(codecId);
+      if (isHevc && !isWebm && !hasContentEncryption && drmInitData == null
+          && contentCompressionAlgorithm == CONTENT_COMPRESSION_NONE
+          && !requiresDolbyVisionTransform && "dvhe.08.03".equals(codecs)
+          && MimeTypes.VIDEO_DOLBY_VISION.equals(mimeType)
+          && dolbyVisionSampleTransformer != null && dolbyVisionSampleTransformer.needsDolbyVisionIdr()) {
+        primer = new DolbyVisionPrimer();
+        format = format.buildUpon().setCustomData(primer).build();
+      }
       dolbyVisionRpuSamplesToInspect =
           (isHevc && isDolbyVisionTrack && dolbyVisionSampleTransformer != null)
               ? MAX_DOVI_RPU_INSPECT_SAMPLES
