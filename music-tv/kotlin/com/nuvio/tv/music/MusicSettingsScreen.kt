@@ -46,7 +46,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * Left/Right (or OK, or a tap) change a value, Up/Down move between rows, Back closes.
  */
 @Composable
-internal fun MusicSettingsScreen(bar: MenuBar, onClose: () -> Unit, onOpenIntegrations: () -> Unit) = MusicNuvioSize {
+internal fun MusicSettingsScreen(
+    bar: MenuBar,
+    onClose: () -> Unit,
+    onOpenIntegrations: () -> Unit,
+    /** Party and the account ([MusicPartyAndAccount]), on an upright phone, which has no buttons of theirs. */
+    first: (@Composable () -> Unit)? = null
+) = MusicNuvioSize {
     val runtime = MusicRuntime.current ?: return@MusicNuvioSize
     val firstFocus = remember { FocusRequester() }
     MuiReturnFocusOnClose()
@@ -55,6 +61,7 @@ internal fun MusicSettingsScreen(bar: MenuBar, onClose: () -> Unit, onOpenIntegr
         runCatching { firstFocus.requestFocus() }
     }
     NuvioMenuDropDown(title = stringResource(R.string.music_settings_screen_title), bar = bar, onDismiss = onClose) {
+        first?.invoke()
         // Last.fm, music sources and your own server (Navidrome, WebDAV).
         NuvioMenuRow(
             stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
@@ -75,6 +82,15 @@ internal fun MusicSettingsScreen(bar: MenuBar, onClose: () -> Unit, onOpenIntegr
         val allSettings = LocalAllSettings.current
         AllSettingsRow { onClose(); allSettings(SettingsCategory.MUSIC) }
     }
+}
+
+/** Party and the account as rows of the quick settings: an upright phone's top line has room for the gear only. */
+@Composable
+internal fun MusicPartyAndAccount(partyRunning: Boolean, accountName: String?, onOpenParty: () -> Unit, onOpenAccount: () -> Unit) {
+    val (running, open) = rememberPartyButton(partyRunning, onOpenParty)
+    NuvioMenuRow(stringResource(R.string.music_sidebar_party), onClick = open, value = if (running) stringResource(R.string.music_mx_on) else null)
+    if (accountName == null) NuvioMenuRow(stringResource(R.string.music_p2_sign_in_to_youtube_music), onClick = onOpenAccount)
+    else NuvioMenuRow(stringResource(R.string.music_account_fallback), onClick = onOpenAccount, value = accountName)
 }
 
 @Composable

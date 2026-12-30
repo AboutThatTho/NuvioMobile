@@ -73,6 +73,10 @@ import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
 import io.mockk.every
+import com.nuvio.tv.radio.RadioTab
+import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioBrowserApi
+import io.mockk.coEvery
 import io.mockk.mockkObject
 import io.mockk.unmockkAll
 import kotlinx.coroutines.CoroutineScope
@@ -360,6 +364,62 @@ open class MusicUprightTest {
         }
     }
 
+    @Test fun `the library's top is two lines, with the rest in menus`() {
+        var tab = MusicTab.LIBRARY
+        var added = 0
+        show { MusicTextTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 40.dp)) {
+            MusicTopNavigation(tab, { tab = it }, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() })
+            MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, { added++ }, {}, {}, {}, {}, { _, _ -> }, {}, {})
+        } } }
+        repeat(20) { Thread.sleep(20); settle() }
+        look("library top")
+        assertEquals("Playlists is beside More", compose.onNodeWithText("Playlists").place().run { top + bottom }.value, compose.onNodeWithContentDescription("More").place().run { top + bottom }.value, 2f)
+        tap("More")
+        settle(15)
+        touch.picture(compose, "$size library more")
+        compose.onNodeWithText("Show as List").performClick()
+        settle(15)
+        tap("More")
+        settle(15)
+        compose.onNodeWithText("New Playlist").performClick()
+        settle(15)
+        assertEquals(1, added)
+        look("library list")
+        compose.onNodeWithText("Library").performClick()
+        settle(15)
+        touch.picture(compose, "$size library pages")
+        compose.onNodeWithText("Radio").performClick()
+        settle()
+        assertEquals(MusicTab.RADIO, tab)
+    }
+
+    @Test fun `Local's buttons, two and More`() {
+        mockkObject(MusicDriveUploader) // Its sign-in is kept with a key only a real phone has
+        every { MusicDriveUploader.init(any()) } returns Unit
+        page(back = false) { MusicLocalScreen(onPlay = { _, _ -> }) }
+        look("local")
+        tap("More")
+        settle(15)
+        touch.picture(compose, "$size local more")
+    }
+
+    @Test fun `Radio's top`() {
+        val stations = (1..9).map { RadioStation("s$it", "Station $it", "https://a.invalid/$it", null, "Spain", "ES", listOf("news", "pop", "classical", "oldies"), "MP3", 128, "https://a.invalid") }
+        mockkObject(RadioBrowserApi)
+        coEvery { RadioBrowserApi.popular(any()) } returns stations
+        coEvery { RadioBrowserApi.allInCountry(any()) } returns stations
+        coEvery { RadioBrowserApi.topCountries(any()) } returns emptyList()
+        RadioLibrary.setCountry("ES")
+        playing(stations[0].toSong())
+        page(back = false) { RadioTab() }
+        look("radio page")
+    }
+
+    @Test @Config(qualifiers = "de-w360dp-h640dp-port-xhdpi") fun `the library's top in German`() {
+        page(back = false) { MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}) }
+        look("library german")
+    }
+
     @Test fun `your own songs by an artist`() {
         val artist = byArtist(likedOnSpotify).first { it.name == "Artist 1" }
         val (songs, sections) = libraryPage(artist.pageId, likedOnSpotify, "Albums")
@@ -504,12 +564,22 @@ open class MusicUprightTest {
         mockkObject(PhoneTvLink)
         every { PhoneTvLink.state } returns tv
         show { MusicTextTheme { Box(Modifier.padding(top = 40.dp)) {
-            MusicTopNavigation(MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, {}, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() })
+            var settings by remember { mutableStateOf(false) }
+            MusicTopNavigation(
+                MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { settings = true }, { opened++ }, {}, MusicBarButtons(), remember { FocusRequester() },
+                settings = if (settings) { { bar -> MusicSettingsScreen(bar, { settings = false }, {}) { MusicPartyAndAccount(false, "Someone", { settings = false; opened++ }) { settings = false } } } } else null
+            )
         } } }
-        tap("Party")
+        assertEquals("Its own button only while one is on", 0, compose.onAllNodesWithContentDescription("Party").fetchSemanticsNodes().size)
+        tap("Music Settings")
+        settle(15)
+        touch.picture(compose, "$size top settings")
+        compose.onNodeWithText("Someone").assertExists()
+        compose.onNodeWithText("Party").performClick()
+        settle()
         assertEquals(1, opened)
         assertFalse(PhoneTvPages.isOpen)
-        tv.value = tv.value.copy(connected = true, tv = tv.value.tvs.first(), now = TvState(party = OnTvParty()))
+        tv.value = tv.value.copy(connected = true, tv = tv.value.tvs.first(), now = TvState(party = OnTvParty(running = true)))
         settle()
         tap("Party")
         assertEquals(1, opened)
