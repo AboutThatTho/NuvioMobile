@@ -268,6 +268,15 @@ private fun PicturePage(activity: ComponentActivity, vm: PlayerViewModel) {
             }
         }
         item {
+            val rumble by com.nuvio.tv.thor.effects.Rumble.strength.collectAsState()
+            Section("4D Rumble", Icons.Default.Brightness6)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Off", "Light", "Normal", "Strong").forEachIndexed { index, name ->
+                    Pill(name, selected = rumble == index) { com.nuvio.tv.thor.effects.Rumble.setStrength(index) }
+                }
+            }
+        }
+        item {
             Section("Subtitles", Icons.Default.ClosedCaption)
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item { Pill("Off", selected = ui.selectedSubtitleTrackIndex < 0 && ui.selectedAddonSubtitle == null) { vm.onEvent(PlayerEvent.OnDisableSubtitles) } }

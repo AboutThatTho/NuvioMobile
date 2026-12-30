@@ -133,6 +133,7 @@ object Ambilight {
         fun color(i: Int) = Color.rgb(s[i].toInt(), s[i + 1].toInt(), s[i + 2].toInt())
         val luma = (0.2126f * now[6] + 0.7152f * now[7] + 0.0722f * now[8]) / 255f
         val pulse = ((luma - lastLuma) * 4f).coerceIn(0f, 1f)
+        if (luma - lastLuma > 0.18f && luma > 0.35f) FourDDirector.onScreenFlash()
         lastLuma = lastLuma + (luma - lastLuma) * 0.25f
         val light = Light(color(0), color(3), color(6), luma, pulse)
         _light.value = light

@@ -901,6 +901,11 @@ shared helpers: `docs/HELPERS.md`.
 - `DoseData.kt`: DoseRow, DoseDetail, DoseData
 - `DoseScreen.kt`: DoseScreen()
 
+## tv/thor/effects
+
+- `Ambilight.kt`: Ambilight
+- `JoystickLights.kt`: JoystickLights
+
 ## tv/thor/live
 
 - `LiveClock.kt`: clockText(), rememberNow()
@@ -4288,8 +4293,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/thor/effects
 
-- `Ambilight.kt`: Ambilight
-- `JoystickLights.kt`: JoystickLights
+- `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
+- `Rumble.kt`: Rumble
 
 ## tv/ui/components
 

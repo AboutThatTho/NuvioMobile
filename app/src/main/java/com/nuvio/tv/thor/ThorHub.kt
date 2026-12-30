@@ -20,9 +20,17 @@ object ThorHub {
         app = application
         com.nuvio.tv.thor.media.AnimeData.init(application)
         com.nuvio.tv.thor.dose.DoseData.init(application)
+        com.nuvio.tv.thor.effects.Rumble.init(application)
     }
 
-    fun attachPlayer(viewModel: PlayerViewModel) { _player.value = viewModel }
+    fun attachPlayer(viewModel: PlayerViewModel) {
+        _player.value = viewModel
+        com.nuvio.tv.thor.effects.Rumble.playerOpen(true)
+    }
 
-    fun detachPlayer(viewModel: PlayerViewModel) { if (_player.value === viewModel) _player.value = null }
+    fun detachPlayer(viewModel: PlayerViewModel) {
+        if (_player.value !== viewModel) return
+        _player.value = null
+        com.nuvio.tv.thor.effects.Rumble.playerOpen(false)
+    }
 }
