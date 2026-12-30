@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Live TV: when a provider closes the connection of a channel that was playing fine (some do it every minute), Nuvio opens it again at once, without the "Reconnecting" message. A channel that keeps dropping soon after it starts moves on to a backup channel.
+- Live TV: background work (updates, Setup Sync, Discover and others) waits while a channel plays full screen, as it does for movies, so slower boxes stutter less. On a channel left on for hours it gets a few minutes now and then.
+- Live TV: matching the TV guide to a big playlist takes less memory, so Nuvio is less likely to close on small devices.
 - Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
@@ -340,10 +343,11 @@ Everything since 1.3.0-beta.3.
 - Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
 - Shorts on a phone: the channel's name is close under the title, and the play bar is just over the buttons instead of against the channel's name.
 - Phone: the card about a TV nearby has its buttons in line with its text.
+- While you make a theme on your phone or computer, the TV shows every change as you pick it. Nothing is kept until you press Add to Nuvio.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
-- Phones, and tablets held upright: nuTube's and Music's buttons in the bar look different from Nuvio's. Home and Search carry a small play mark or music note, and the icons have a light touch of red or light blue.
+- Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.
 
 ## 1.3.0-beta.3
 

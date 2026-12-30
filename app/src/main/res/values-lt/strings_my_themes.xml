@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Pasirinkti failą</string>
     <string name="my_themes_web_wrong">Tai ne temos failas.</string>
     <string name="my_themes_web_make">Sukurkite savo</string>
-    <string name="my_themes_web_make_about">Televizorius pasikeičia paspaudus Pridėti. Paspauskite dar kartą tuo pačiu pavadinimu, kad keistumėte toliau.</string>
+    <string name="my_themes_web_make_about">Televizorius iškart rodo kiekvieną pakeitimą. Paspauskite Pridėti, kad temą išsaugotumėte. Paspauskite dar kartą tuo pačiu pavadinimu, kad keistumėte toliau.</string>
     <string name="my_themes_web_start">Pradėti nuo</string>
     <string name="my_themes_web_name">Temos pavadinimas</string>
     <string name="my_themes_web_maker">Autorius</string>

@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Velg en fil</string>
     <string name="my_themes_web_wrong">Det er ikke en temafil.</string>
     <string name="my_themes_web_make">Lag ditt eget</string>
-    <string name="my_themes_web_make_about">TV-en endrer seg når du trykker på Legg til. Trykk igjen med samme navn for å endre det mer.</string>
+    <string name="my_themes_web_make_about">TV-en viser hver endring med en gang. Trykk på Legg til for å beholde temaet. Trykk igjen med samme navn for å endre det mer.</string>
     <string name="my_themes_web_start">Start fra</string>
     <string name="my_themes_web_name">Temaets navn</string>
     <string name="my_themes_web_maker">Laget av</string>

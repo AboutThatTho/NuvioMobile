@@ -204,12 +204,13 @@ internal fun MobileBottomBar(pages: List<DrawerItem>, selectedRoute: String?, mo
     }
 }
 
-/** The panel at the bottom of a phone that holds the bar's buttons. */
+/** The panel at the bottom of a phone that holds the bar's buttons, with a see-through [tint] over it. */
 @Composable
-internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable RowScope.() -> Unit) = Row(
+internal fun MobileBarRow(modifier: Modifier = Modifier, tint: Color = Color.Transparent, buttons: @Composable RowScope.() -> Unit) = Row(
     modifier
         .fillMaxWidth()
         .skinPanel(androidx.compose.ui.graphics.RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)
+        .background(tint)
         .navigationBarsPadding(),
     content = buttons,
 )
@@ -223,10 +224,10 @@ internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit) = 
 /** The height of the bar's buttons. */
 private val BAR_HEIGHT = 56.dp
 
-/** One of the bar's buttons: its icon with its name under it, in [lit] for the page that is open, else its icon in [quiet]. */
+/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
 @Composable
-internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier, lit: Color = NuvioTheme.colors.Secondary, quiet: Color = NuvioTheme.colors.TextSecondary) {
-    val tint = if (selected) lit else NuvioTheme.colors.TextSecondary
+internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
+    val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
     Column(
         Modifier
             .weight(1f)
@@ -236,7 +237,7 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = if (selected) lit else quiet, modifier = Modifier.size(NuvioTheme.spacing.xl))
+        if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
         Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
     }
 }

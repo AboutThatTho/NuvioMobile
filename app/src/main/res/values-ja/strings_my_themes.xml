@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">ファイルを選択</string>
     <string name="my_themes_web_wrong">テーマファイルではありません。</string>
     <string name="my_themes_web_make">自分で作る</string>
-    <string name="my_themes_web_make_about">「追加」を押すとテレビに反映されます。同じ名前でもう一度押すと、さらに変更できます。</string>
+    <string name="my_themes_web_make_about">変更はすぐにテレビに表示されます。「追加」を押すとテーマが保存されます。同じ名前でもう一度押すと、さらに変更できます。</string>
     <string name="my_themes_web_start">元にするテーマ</string>
     <string name="my_themes_web_name">テーマ名</string>
     <string name="my_themes_web_maker">作成者</string>

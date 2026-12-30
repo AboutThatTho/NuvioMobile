@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Dosya Seç</string>
     <string name="my_themes_web_wrong">Bu bir tema dosyası değil.</string>
     <string name="my_themes_web_make">Kendin Yap</string>
-    <string name="my_themes_web_make_about">Ekle\'ye bastığında TV\'n değişir. Daha fazla değiştirmek için aynı adla yeniden bas.</string>
+    <string name="my_themes_web_make_about">TV\'n her değişikliği anında gösterir. Temayı saklamak için Ekle\'ye bas. Daha fazla değiştirmek için aynı adla yeniden bas.</string>
     <string name="my_themes_web_start">Başlangıç teması</string>
     <string name="my_themes_web_name">Tema adı</string>
     <string name="my_themes_web_maker">Yapan</string>

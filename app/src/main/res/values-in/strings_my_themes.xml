@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Pilih File</string>
     <string name="my_themes_web_wrong">Itu bukan file tema.</string>
     <string name="my_themes_web_make">Buat Sendiri</string>
-    <string name="my_themes_web_make_about">TV Anda berubah saat Anda menekan Tambah. Tekan lagi dengan nama yang sama untuk mengubahnya lagi.</string>
+    <string name="my_themes_web_make_about">TV Anda menampilkan setiap perubahan saat Anda membuatnya. Tekan Tambah untuk menyimpan tema. Tekan lagi dengan nama yang sama untuk mengubahnya lagi.</string>
     <string name="my_themes_web_start">Mulai dari</string>
     <string name="my_themes_web_name">Nama tema</string>
     <string name="my_themes_web_maker">Dibuat oleh</string>

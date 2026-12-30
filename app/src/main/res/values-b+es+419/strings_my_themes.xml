@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Elegir un archivo</string>
     <string name="my_themes_web_wrong">Ese no es un archivo de tema.</string>
     <string name="my_themes_web_make">Crea el tuyo</string>
-    <string name="my_themes_web_make_about">Tu TV cambia cuando presionas Agregar. Presiónalo de nuevo con el mismo nombre para seguir cambiándolo.</string>
+    <string name="my_themes_web_make_about">Tu TV muestra cada cambio al momento. Presiona Agregar para conservar el tema. Presiónalo de nuevo con el mismo nombre para seguir cambiándolo.</string>
     <string name="my_themes_web_start">Empezar desde</string>
     <string name="my_themes_web_name">Nombre del tema</string>
     <string name="my_themes_web_maker">Hecho por</string>

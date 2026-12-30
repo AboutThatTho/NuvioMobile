@@ -131,23 +131,18 @@ fun LiveTvLoadingHost(navController: NavController) {
         // refuse the movie with "too many requests" / HTTP 429).
         if (route.startsWith("player/") || route.startsWith("stream/")) entry.liveTvPlayback().releaseNow()
     }
-    // "Start in Full Screen" on: keep the automatic background work away while the last channel
-    // starts and plays full screen (otherwise the video stutters on slower boxes).
+    // Keeps the automatic background work away while a channel plays full screen, and with "Start in Full Screen"
+    // on also while the last one starts (otherwise the video stutters on slower boxes).
     val autoPlayStart by remember(entry) {
         entry.liveTvPreferences().settings.map { it.autoPlayLastChannel }.distinctUntilChanged()
     }.collectAsState(false)
     androidx.compose.runtime.LaunchedEffect(autoPlayStart) {
-        val hold = com.nuvio.tv.livetv.data.BackgroundWork.liveHold
-        if (!autoPlayStart) {
-            hold.value = false
-            return@LaunchedEffect
-        }
-        if (!com.nuvio.tv.livetv.data.BackgroundWork.launchHoldDone) {
+        if (autoPlayStart && !com.nuvio.tv.livetv.data.BackgroundWork.launchHoldDone) {
             com.nuvio.tv.livetv.data.BackgroundWork.launchHoldDone = true
-            hold.value = true
+            com.nuvio.tv.livetv.data.BackgroundWork.liveHold.value = true
             kotlinx.coroutines.withTimeoutOrNull(20_000L) { LiveTvFullscreen.active.first { it } }
         }
-        LiveTvFullscreen.active.collect { hold.value = it }
+        com.nuvio.tv.livetv.data.BackgroundWork.holdWhileWatching(LiveTvFullscreen.active)
     }
     val message = when {
         live.loading && !live.quiet && !live.silent -> live.message ?: stringResource(R.string.iptv_gt_updating)

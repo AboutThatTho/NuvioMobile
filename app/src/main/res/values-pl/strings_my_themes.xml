@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Wybierz plik</string>
     <string name="my_themes_web_wrong">To nie jest plik motywu.</string>
     <string name="my_themes_web_make">Stwórz własny</string>
-    <string name="my_themes_web_make_about">Telewizor zmienia się po naciśnięciu Dodaj. Naciśnij ponownie z tą samą nazwą, aby zmieniać dalej.</string>
+    <string name="my_themes_web_make_about">Telewizor od razu pokazuje każdą zmianę. Naciśnij Dodaj, aby zachować motyw. Naciśnij ponownie z tą samą nazwą, aby zmieniać dalej.</string>
     <string name="my_themes_web_start">Zacznij od</string>
     <string name="my_themes_web_name">Nazwa motywu</string>
     <string name="my_themes_web_maker">Autor</string>
