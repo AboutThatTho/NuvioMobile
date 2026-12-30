@@ -78,6 +78,7 @@ class RecordingPlaylistAnswerTest {
     }
 
     @After fun tearDown() {
+        endRecorders(started)
         server.shutdown()
         unmockkConstructor(RecordingFiles::class)
         unmockkStatic(VpnHttpClient::class)
@@ -112,12 +113,14 @@ class RecordingPlaylistAnswerTest {
         assertEquals(1, server.requestCount)
     }
 
+    private val started = mutableListOf<LiveTvRecorder>()
+
     private fun record(finite: Boolean, stopInMs: Long): LiveTvRecording {
         val prefs = mockk<LiveTvPreferences>(relaxed = true)
         val settings = LiveTvSettings(detectCommercials = false)
         every { prefs.settings } returns MutableStateFlow(settings)
         coEvery { prefs.currentSettings() } returns settings
-        val recorder = LiveTvRecorder(context, prefs, mockk<StalkerGateway>(relaxed = true))
+        val recorder = LiveTvRecorder(context, prefs, mockk<StalkerGateway>(relaxed = true)).also { started += it }
         val url = server.url("/channel.ts").toString()
         val channel = LiveChannel(
             "news", "playlist", "Playlist", "News Channel", null, null, null,

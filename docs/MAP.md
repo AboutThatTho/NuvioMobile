@@ -1842,6 +1842,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/record
 
+- `EndRecorders.kt`: endRecorders()
 - `LockedRecordingsTest.kt`: LockedRecordingsTest
 - `RecordingKeepForeverSchedulerTest.kt`: RecordingKeepForeverSchedulerTest
 - `RecordingKeepLastSchedulerTest.kt`: RecordingKeepLastSchedulerTest
