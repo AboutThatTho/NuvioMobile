@@ -260,6 +260,14 @@ private fun PicturePage(activity: ComponentActivity, vm: PlayerViewModel) {
         item { BrightnessRow(activity) }
         item { VolumeRow() }
         item {
+            val rings by com.nuvio.tv.thor.effects.Ambilight.rings.collectAsState()
+            Section("Joystick lights", Icons.Default.Brightness6)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("Follow the picture", selected = rings) { com.nuvio.tv.thor.effects.Ambilight.setRings(activity, true) }
+                Pill("My own colour", selected = !rings) { com.nuvio.tv.thor.effects.Ambilight.setRings(activity, false) }
+            }
+        }
+        item {
             Section("Subtitles", Icons.Default.ClosedCaption)
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item { Pill("Off", selected = ui.selectedSubtitleTrackIndex < 0 && ui.selectedAddonSubtitle == null) { vm.onEvent(PlayerEvent.OnDisableSubtitles) } }

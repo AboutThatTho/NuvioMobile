@@ -4286,6 +4286,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
 
+## tv/thor/effects
+
+- `Ambilight.kt`: Ambilight
+- `JoystickLights.kt`: JoystickLights
+
 ## tv/ui/components
 
 - `AutoResizeText.kt`: AutoResizeText(), WholeWordText()
