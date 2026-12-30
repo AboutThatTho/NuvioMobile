@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Poslužitelj</string>
     <string name="iptv_phone_username_label">Korisničko ime</string>
     <string name="iptv_phone_password_label">Lozinka</string>
-    <string name="iptv_phone_include_live">Uključi TV kanale</string>
-    <string name="iptv_phone_include_vod">Uključi filmove i serije (On Demand)</string>
     <string name="iptv_phone_epg_label">EPG poveznica</string>
     <string name="iptv_phone_send">Pošalji na TV</string>
     <string name="iptv_phone_network_note">Radi samo na istom Wi‑Fi-ju kao tvoj TV. Ova stranica prestaje raditi kad zatvoriš zaslon na svom TV-u.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Zalijepi EPG poveznicu.</string>
     <string name="iptv_phone_kind_missing">Odaberi što dodati.</string>
     <string name="iptv_phone_sent">Poslano. Pogledaj svoj TV.</string>
+    <string name="iptv_phone_mode_add">Dodaj novo</string>
+    <string name="iptv_phone_mode_edit">Uredi postojeće</string>
+    <string name="iptv_phone_edit_pick">Dodirnite ono što želite promijeniti.</string>
+    <string name="iptv_phone_edit_locked">Prijave za popise su zaključane. Na TV-u otvorite popis za uređivanje i unesite PIN, zatim ponovno skenirajte kod.</string>
+    <string name="iptv_phone_edit_gone">To više nije na vašem TV-u.</string>
+    <string name="iptv_phone_keep_saved">Ostavite prazno da zadržite spremljeno</string>
+    <string name="iptv_phone_edit_saved">Spremljeno: %1$s. TV ga sada ažurira.</string>
 </resources>

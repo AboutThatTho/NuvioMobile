@@ -16,8 +16,6 @@
     <string name="iptv_phone_epg_optional_label">"Enlace EPG (opcional)"</string>
     <string name="iptv_phone_user_agent_label">"Agente de usuario (opcional)"</string>
     <string name="iptv_phone_user_agent_placeholder">"Déjalo vacío para el predeterminado"</string>
-    <string name="iptv_phone_include_live">"Incluir canales de TV"</string>
-    <string name="iptv_phone_include_vod">"Incluir películas y series (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Enlace EPG"</string>
     <string name="iptv_phone_send">"Enviar a la TV"</string>
     <string name="iptv_phone_network_note">"Solo funciona en la misma red Wi‑Fi que tu televisor. Esta página deja de funcionar cuando cierras la pantalla en el televisor."</string>
@@ -37,4 +35,11 @@
     <string name="iptv_phone_inclusion_missing">"Activa los canales de TV o las películas y series."</string>
     <string name="iptv_phone_epg_missing">"Pega el enlace EPG."</string>
     <string name="iptv_phone_kind_missing">"Elige qué agregar."</string>
+    <string name="iptv_phone_mode_add">Agregar nuevo</string>
+    <string name="iptv_phone_mode_edit">Editar existente</string>
+    <string name="iptv_phone_edit_pick">Toca el que quieras cambiar.</string>
+    <string name="iptv_phone_edit_locked">Los accesos de las listas están bloqueados. En tu TV, abre una lista para editarla e ingresa el PIN; después, vuelve a escanear el código.</string>
+    <string name="iptv_phone_edit_gone">Ese ya no está en tu TV.</string>
+    <string name="iptv_phone_keep_saved">Déjalo vacío para conservar lo guardado</string>
+    <string name="iptv_phone_edit_saved">%1$s guardado. Tu TV lo está actualizando.</string>
 </resources>

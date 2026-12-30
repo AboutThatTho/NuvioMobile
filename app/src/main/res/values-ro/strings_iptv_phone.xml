@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Server</string>
     <string name="iptv_phone_username_label">Nume utilizator</string>
     <string name="iptv_phone_password_label">Parolă</string>
-    <string name="iptv_phone_include_live">Include canale TV</string>
-    <string name="iptv_phone_include_vod">Include filme și seriale (On Demand)</string>
     <string name="iptv_phone_epg_label">Link EPG</string>
     <string name="iptv_phone_send">Trimite pe televizor</string>
     <string name="iptv_phone_network_note">Funcționează doar pe același Wi‑Fi ca TV-ul tău. Această pagină nu mai funcționează când închizi ecranul de pe TV.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Lipește linkul EPG.</string>
     <string name="iptv_phone_kind_missing">Alege ce adaugi.</string>
     <string name="iptv_phone_sent">Trimis. Uită-te la televizor.</string>
+    <string name="iptv_phone_mode_add">Adaugă nou</string>
+    <string name="iptv_phone_mode_edit">Editează existent</string>
+    <string name="iptv_phone_edit_pick">Atinge ce vrei să schimbi.</string>
+    <string name="iptv_phone_edit_locked">Datele de conectare ale listelor sunt blocate. Pe TV, deschide o listă pentru editare și introdu codul PIN, apoi scanează din nou codul.</string>
+    <string name="iptv_phone_edit_gone">Acesta nu mai este pe televizorul tău.</string>
+    <string name="iptv_phone_keep_saved">Lasă gol pentru a păstra ce e salvat</string>
+    <string name="iptv_phone_edit_saved">%1$s salvat. Televizorul îl actualizează acum.</string>
 </resources>

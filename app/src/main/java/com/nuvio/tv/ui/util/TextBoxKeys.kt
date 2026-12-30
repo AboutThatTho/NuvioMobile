@@ -11,6 +11,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import com.nuvio.tv.core.tvlink.TvTyping
 
 /**
  * For every text box: once the on-screen keyboard is closed, the arrows leave the box and OK opens the keyboard again.
@@ -33,6 +34,7 @@ fun Modifier.textBoxKeys(): Modifier = composed {
             Key.DirectionLeft -> focusManager.moveFocus(FocusDirection.Left)
             Key.DirectionRight -> focusManager.moveFocus(FocusDirection.Right)
             Key.DirectionCenter -> {
+                TvTyping.openedAgain()
                 keyboard?.show()
                 true
             }

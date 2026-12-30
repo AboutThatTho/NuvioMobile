@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"שרת"</string>
     <string name="iptv_phone_username_label">"שם משתמש"</string>
     <string name="iptv_phone_password_label">"סיסמה"</string>
-    <string name="iptv_phone_include_live">"לכלול ערוצי טלוויזיה"</string>
-    <string name="iptv_phone_include_vod">"לכלול סרטים וסדרות (On Demand)"</string>
     <string name="iptv_phone_epg_label">"קישור EPG"</string>
     <string name="iptv_phone_send">"שליחה לטלוויזיה"</string>
     <string name="iptv_phone_network_note">"עובד רק באותה רשת Wi‑Fi של הטלוויזיה. הדף מפסיק לעבוד כשסוגרים את המסך בטלוויזיה."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"הדביקו את קישור ה-EPG."</string>
     <string name="iptv_phone_kind_missing">"בחרו מה להוסיף."</string>
     <string name="iptv_phone_sent">נשלח. הביטו בטלוויזיה.</string>
+    <string name="iptv_phone_mode_add">הוספת חדש</string>
+    <string name="iptv_phone_mode_edit">עריכת קיים</string>
+    <string name="iptv_phone_edit_pick">הקישו על מה שתרצו לשנות.</string>
+    <string name="iptv_phone_edit_locked">פרטי ההתחברות של רשימות ההשמעה נעולים. בטלוויזיה, פתחו רשימה לעריכה והזינו את הקוד הסודי, ואז סרקו שוב את הקוד.</string>
+    <string name="iptv_phone_edit_gone">הפריט הזה כבר לא בטלוויזיה שלכם.</string>
+    <string name="iptv_phone_keep_saved">השאירו ריק כדי לשמור על הקיים</string>
+    <string name="iptv_phone_edit_saved">%1$s נשמר. הטלוויזיה מעדכנת אותו עכשיו.</string>
 </resources>

@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Server"</string>
     <string name="iptv_phone_username_label">"Uživatelské jméno"</string>
     <string name="iptv_phone_password_label">"Heslo"</string>
-    <string name="iptv_phone_include_live">"Zahrnout TV kanály"</string>
-    <string name="iptv_phone_include_vod">"Zahrnout filmy a seriály (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Odkaz EPG"</string>
     <string name="iptv_phone_send">"Odeslat do TV"</string>
     <string name="iptv_phone_network_note">"Funguje jen na stejné Wi‑Fi jako vaše TV. Stránka přestane fungovat, když na TV zavřete obrazovku."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Vložte odkaz EPG."</string>
     <string name="iptv_phone_kind_missing">"Vyberte, co přidat."</string>
     <string name="iptv_phone_sent">Odesláno. Podívejte se na svou TV.</string>
+    <string name="iptv_phone_mode_add">Přidat nové</string>
+    <string name="iptv_phone_mode_edit">Upravit stávající</string>
+    <string name="iptv_phone_edit_pick">Klepněte na to, co chcete změnit.</string>
+    <string name="iptv_phone_edit_locked">Přihlašovací údaje playlistů jsou zamčené. V televizi otevřete playlist k úpravě a zadejte PIN, pak kód naskenujte znovu.</string>
+    <string name="iptv_phone_edit_gone">Tohle už v televizi není.</string>
+    <string name="iptv_phone_keep_saved">Nechte prázdné, chcete-li zachovat uložené</string>
+    <string name="iptv_phone_edit_saved">Uloženo: %1$s. Televize to teď aktualizuje.</string>
 </resources>

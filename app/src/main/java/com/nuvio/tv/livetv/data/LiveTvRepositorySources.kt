@@ -18,12 +18,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
-internal suspend fun LiveTvRepository.addPlaylist(name: String, url: String, userAgent: String = "", epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false): String {
+internal suspend fun LiveTvRepository.addPlaylist(name: String, url: String, userAgent: String = "", epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false, useEmbeddedEpg: Boolean = true): String {
     val id = UUID.randomUUID().toString()
     prefs.updatePlaylists {
         it + PlaylistSource(
             id = id, name = name.ifBlank { statusText(R.string.iptv_settings_support_playlist_fallback) }, url = url.trim(), userAgent = userAgent.trim(),
-            importVod = importVod, vodSwitchSet = !importVod, sportsOnly = sportsOnly
+            importVod = importVod, vodSwitchSet = !importVod, sportsOnly = sportsOnly, useEmbeddedEpg = useEmbeddedEpg
         )
     }
     val guideId = addGuideForNewPlaylist(id, name.ifBlank { "Playlist" }, epgUrl)
@@ -113,7 +113,9 @@ suspend fun LiveTvRepository.addXtream(
     importLive: Boolean = true,
     epgUrl: String = "",
     backupHosts: List<String> = emptyList(),
-    sportsOnly: Boolean = false
+    sportsOnly: Boolean = false,
+    userAgent: String = "",
+    useEmbeddedEpg: Boolean = true
 ): String {
     val id = UUID.randomUUID().toString()
     // Accept a pasted full link: keep just the server, and take the login from it if needed.
@@ -127,6 +129,8 @@ suspend fun LiveTvRepository.addXtream(
             xtreamUsername = user, xtreamPassword = pass,
             xtreamBackupHosts = backupHosts,
             sportsOnly = sportsOnly,
+            userAgent = userAgent.trim(),
+            useEmbeddedEpg = useEmbeddedEpg,
             importVod = importVod,
             importLive = importLive
         )

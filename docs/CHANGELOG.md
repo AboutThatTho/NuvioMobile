@@ -42,6 +42,8 @@ Everything since 1.3.0-beta.3.
 - Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
 - Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
 - Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
+- Add From Your Phone: the page your phone opens now has the TV's options too: Backup Servers, Sports Hub Only, Load Built-In Guide and User Agent.
+- Add From Your Phone: playlists, logins, portals and guides already on your TV can be changed from your phone, under Edit Existing. Saved passwords, links and MAC addresses are not shown there; leave them empty to keep them.
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.
 - Music looks for new likes and playlists on Spotify when you open Library, if it last looked more than 5 minutes ago.
 - Live TV: when a provider closes the connection of a channel that was playing fine (some do it every minute), Nuvio opens it again at once, without the "Reconnecting" message. A channel that keeps dropping soon after it starts moves on to a backup channel.
@@ -151,6 +153,7 @@ Everything since 1.3.0-beta.3.
 - Library on a TV: filters in use are named beside the list, and one button clears them all.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
+- Typing on the TV from a connected phone: the phone's keyboard now opens for every text box on the TV, Settings' search included, also on TVs that don't tell apps their own keyboard is up. Typing on the TV works as before.
 - Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
 - Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
 - Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.

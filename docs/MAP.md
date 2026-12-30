@@ -3543,7 +3543,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/crash
 
-- `AddFromPhoneServer.kt`: AddFromPhoneServer, labels, kind, tabs, gf, p, b
+- `AddFromPhoneSaved.kt`: SavedOnTv, savedOnTv(), editedFromPhone()
+- `AddFromPhoneServer.kt`: AddFromPhoneServer, labels, kind, tabs, boxes, l, gf, p, b
 - `BackupPhoneServer.kt`: BackupPhoneServer, labels, file
 - `CrashCatcher.kt`: CrashCatcher, CrashCatcherInitProvider
 - `CrashReportActivity.kt`: CrashReportActivity, shortCrash()

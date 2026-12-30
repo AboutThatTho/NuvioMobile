@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Sunucu"</string>
     <string name="iptv_phone_username_label">"Kullanıcı adı"</string>
     <string name="iptv_phone_password_label">"Şifre"</string>
-    <string name="iptv_phone_include_live">"TV kanallarını dahil et"</string>
-    <string name="iptv_phone_include_vod">"Filmleri ve dizileri dahil et (On Demand)"</string>
     <string name="iptv_phone_epg_label">"EPG bağlantısı"</string>
     <string name="iptv_phone_send">"TV’ye gönder"</string>
     <string name="iptv_phone_network_note">"Yalnızca TV’nle aynı Wi‑Fi ağında çalışır. TV’deki ekranı kapattığında bu sayfa çalışmayı bırakır."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"EPG bağlantısını yapıştır."</string>
     <string name="iptv_phone_kind_missing">"Ne ekleneceğini seç."</string>
     <string name="iptv_phone_sent">Gönderildi. TV\'ne bak.</string>
+    <string name="iptv_phone_mode_add">Yeni Ekle</string>
+    <string name="iptv_phone_mode_edit">Mevcut Olanı Düzenle</string>
+    <string name="iptv_phone_edit_pick">Değiştirmek istediğine dokun.</string>
+    <string name="iptv_phone_edit_locked">Oynatma listesi girişleri kilitli. TV\'nde düzenlemek için bir liste aç ve PIN\'i gir, ardından kodu yeniden tara.</string>
+    <string name="iptv_phone_edit_gone">Bu artık TV\'nde yok.</string>
+    <string name="iptv_phone_keep_saved">Kayıtlı olanı korumak için boş bırak</string>
+    <string name="iptv_phone_edit_saved">%1$s kaydedildi. TV\'n şimdi güncelliyor.</string>
 </resources>
