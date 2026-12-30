@@ -566,10 +566,10 @@ internal fun ShortsPlayer(
             Column(
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = infoStart, bottom = if (upright) SHORTS_BUTTONS_ROOM + 8.dp else maxHeight * 0.08f)
+                    .padding(start = infoStart, bottom = if (upright) SHORTS_BUTTONS_ROOM + 13.dp else maxHeight * 0.08f)
                     .width(infoWidth)
                     .then(slide),
-                verticalArrangement = Arrangement.spacedBy(if (upright) 14.dp else 18.dp)
+                verticalArrangement = Arrangement.spacedBy(if (upright) NuvioTheme.spacing.xxs else 18.dp) // Upright the channel belongs to the title, not to the line under it
             ) {
                 LiveText(
                     about?.title?.takeIf { it.isNotBlank() } ?: video.title,
