@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.ChannelGroup
+import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.channelsInGroup
 import com.nuvio.tv.livetv.ui.saveFavorites
@@ -21,6 +22,11 @@ internal fun canPickFavorites(groupId: String): Boolean =
 internal fun MuiPickFavorites(vm: LiveTvViewModel, groupId: String, onBack: () -> Unit, onDone: () -> Unit) {
     val all = remember(groupId) { vm.channelsInGroup(groupId) }
     val title = remember(groupId) { vm.uiState.value.groups.firstOrNull { it.id == groupId }?.title }
+    MuiPickFavorites(vm, title, all, onBack, onDone)
+}
+
+@Composable
+internal fun MuiPickFavorites(vm: LiveTvViewModel, title: String?, all: List<LiveChannel>, onBack: () -> Unit, onDone: () -> Unit) {
     val favorites = vm.userState.value.favorites
     MuiChecklist(
         title = stringResource(R.string.mui7_pick_favs), subtitle = title,

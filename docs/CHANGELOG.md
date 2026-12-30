@@ -438,6 +438,7 @@ Everything since 1.3.0-beta.3.
 - New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
+- Phones: Pick Favorites, Copy Several to a Group and Manage Visibility in Live TV's guide open a list to tap. They only worked with a remote.
 
 ## 1.3.0-beta.3
 
