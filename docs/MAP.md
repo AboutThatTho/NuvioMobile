@@ -1298,6 +1298,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeSheet.kt`: NuTubeSheet(), NuTubeSheetRow()
 - `NuTubeSponsorChoices.kt`: NuTubeSponsorChoices, subscriberCountOnly()
 - `NuTubeStart.kt`: NuTubeStart
+- `NuTubeStartSource.kt`: NuTubeStartSource, NuTubeStartPeriod
 - `NuTubeStartupBufferPolicy.kt`: NuTubeStartupBufferPolicy
 - `NuTubeStillWatching.kt`: NuTubeStillWatching, NuTubeStillWatchingDialog()
 - `NuTubeStreamRefresh.kt`: NuTubeStreamRefresh
@@ -1349,7 +1350,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), warmUpTv(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), +8
-- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), StreamLookup, +2
+- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), StreamLookup, +4
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +20
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
@@ -1984,6 +1985,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `NuTubeSabrTest.kt`: NuTubeSabrTest
 - `NuTubeScreenOffTest.kt`: NuTubeScreenOffTest
+- `NuTubeStartSourceTest.kt`: NuTubeStartSourceTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
@@ -2067,6 +2069,7 @@ shared helpers: `docs/HELPERS.md`.
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/converters/jsonpath/typeadapter
 
 - `JsonPathSkipTypeAdapter.java`: JsonPathSkipTypeAdapter
+- `JsonPathTypeAdapter.java`: JsonPathTypeAdapter
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/helpers
 
@@ -2321,6 +2324,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SabrMediaPeriod.java`
 - `SabrMediaSource.java`
 - `SabrSampleDeduplicator.java`
+- `SabrStart.java`
 - `ValidatedNetwork.java`
 
 ## sabr-source/src/main/java/com/nuvio/sabr/manifest
@@ -2402,6 +2406,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DefaultSabrChunkSourceTest.java`: DefaultSabrChunkSourceTest
 - `GoogleVideoHostsTest.java`: GoogleVideoHostsTest
 - `SabrSampleDeduplicatorTest.java`: SabrSampleDeduplicatorTest
+- `SabrStartTest.java`: SabrStartTest
 - `TestManifests.java`
 
 ## sabr-source/src/test/java/com/nuvio/sabr/manifest
