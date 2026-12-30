@@ -40,5 +40,6 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 ## Keep the work cheap
 - Batch related edits, then build once: `./gradlew :app:assembleFullDebug -PdevAbi=arm64-v8a`.
 - Test only what you touched (`--tests 'com.nuvio.tv.<package>.*'`); run the full unit suite once before a push.
+- Group small changes into one push: each push starts a GitHub check. The slow page tests don't run on a push: start "UI checks" once by hand, on the final commit, before a test build or a release (`gh api -X POST repos/Br0ck25/NuvioTVLauncher/actions/workflows/ui-checks.yml/dispatches -f ref=<branch>`).
 - Run Gradle with `-q` and filter its output to errors (`^e: `) and failures. Don't paste whole logs.
 - Keep files under 1,500 lines (aim for about 800). Don't add to one already past that: split it by responsibility first.
