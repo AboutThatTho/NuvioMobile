@@ -601,8 +601,8 @@ internal fun ShortsPlayer(
                 buttons()
             }
 
-            // An upright phone has it along the bottom of the screen, under the buttons.
-            if (upright) ShortsProgress({ progress }, Modifier.align(Alignment.BottomStart))
+            // An upright phone has it just over the buttons, clear of the channel's name.
+            if (upright) ShortsProgress({ progress }, Modifier.align(Alignment.BottomStart).padding(bottom = shortsProgressUp(buttonsRoom)))
 
             // The remote's one spot while no panel is open.
             Box(

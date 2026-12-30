@@ -210,7 +210,7 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
     },
     focusedContainerColor = NuvioButtonColors.focusedContainer,
     focusedContentColor = NuvioButtonColors.focusedContent,
-    disabledContainerColor = NuvioTheme.colors.DisabledContainer
+    disabledContainerColor = buttonRest(NuvioTheme.colors.DisabledContainer)
 )
 
 /**
