@@ -225,7 +225,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, outside: 
         hint = false
     }
     val windowName = stringResource(R.string.camera_picture_in_picture)
-    Box(Modifier.matchParentSize().then(if (outside) Modifier else Modifier.padding(start = startRoom, bottom = barRoom).padding(margin))) {
+    Box(Modifier.matchParentSize().padding(start = if (outside) 0.dp else startRoom, bottom = if (outside) 0.dp else barRoom).padding(if (outside) 0.dp else margin)) {
         Box(
             Modifier
                 // Read while placing only: a slide moves the picture without drawing anything again.
