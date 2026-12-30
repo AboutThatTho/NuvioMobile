@@ -136,11 +136,11 @@ private fun ColumnScope.PanelHighlight(
             MuiText(stringResource(R.string.msp_panel_empty), size = 15, color = Mui.Dim, maxLines = 3)
             return
         }
+        PanelScoreBand(ev, now, use24h, hideScores)
         val mine = remember(matches, ev.id) { matches[ev.id].orEmpty().sortedByDescending { it.score } }
-        val watch = if (mine.isNotEmpty() && ev.state != GameState.POST) {
-            stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_on_n_channels_hold, R.string.sportsui_on_n_channels_hold_touch), mine.size)
-        } else ev.broadcasts.joinToString(" · ") // Its room stays when there are none, so the table doesn't move
-        PanelScoreBand(ev, now, use24h, hideScores, watch)
+        if (mine.isNotEmpty() && ev.state != GameState.POST) {
+            MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_on_n_channels_hold, R.string.sportsui_on_n_channels_hold_touch), mine.size), size = 14, color = Color(0xFFCFD5DF))
+        } else MuiText(ev.broadcasts.joinToString(" · "), size = 14, color = Color(0xFFCFD5DF)) // Its line stays when there are none, so the table doesn't move
         val league = SportsCatalog.league(ev.leagueId)
         val st = rememberSpotlightTable(vm, league, hideScores)
         if (st.table != null) {
@@ -167,9 +167,9 @@ private fun PlayingChip(name: String, modifier: Modifier) {
 private fun PanelHeading(text: String) =
     NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text) }
 
-/** The game in short: both crests in the teams' colours, the status (LIVE · 67', the time), the score, the league and where to [watch] it. */
+/** The game in short: both crests in the teams' colours, the status (LIVE · 67', the time), the score and the league. */
 @Composable
-internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideScores: Boolean, watch: String? = null) {
+internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideScores: Boolean) {
     val ctx = LocalContext.current
     val league = SportsCatalog.league(ev.leagueId)
     val sport = league?.sport ?: Sport.OTHER
@@ -177,8 +177,10 @@ internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideSco
     val two = sides.size == 2 && sport != Sport.TENNIS
     val c1 = if (two) rememberTeamPaint(sides[0].team) else officialLeagueColor(league)
     val c2 = if (two) rememberTeamPaint(sides[1].team) else companion(officialLeagueColor(league))
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).sportsGradient(c1, c2).padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-    Row(Modifier.fillMaxWidth().height(104.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().height(104.dp).clip(RoundedCornerShape(16.dp)).sportsGradient(c1, c2).padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         if (two) MuiTeamLogo(sides[0].team, PANEL_CREST)
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val status = when (ev.state) {
@@ -200,8 +202,6 @@ internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideSco
             league?.let { SpotlightChip(it.name) }
         }
         if (two) MuiTeamLogo(sides[1].team, PANEL_CREST)
-    }
-    if (watch != null) MuiText(watch, size = 13, color = Mui.Text, modifier = Modifier.padding(bottom = 10.dp), maxLines = 1)
     }
 }
 
