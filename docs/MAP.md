@@ -118,6 +118,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/deeplink
 
 - `AreaLink.kt`: AreaLink
+- `YouTubeWebLink.kt`: YouTubeWebLink
 
 ## tv/core/di
 
@@ -1391,6 +1392,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/deeplink
 
 - `AreaLinkTest.kt`: AreaLinkTest
+- `YouTubeWebLinkTest.kt`: YouTubeWebLinkTest
 
 ## app/src/test/java/com/nuvio/tv/core/discover
 
@@ -1859,6 +1861,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
+- `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
