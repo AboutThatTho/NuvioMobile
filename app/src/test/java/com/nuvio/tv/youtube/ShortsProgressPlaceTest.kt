@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -23,7 +22,6 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LiveText
@@ -50,12 +48,11 @@ class ShortsProgressPlaceTest {
     @Before fun phone() { MobileMode.touchscreen = true }
     @After fun after() { MobileMode.touchscreen = null }
 
-    /** The bottom of the Shorts screen, laid out as ShortsPlayer does, with the buttons in [least] or what is left under the Short. */
+    /** The bottom of the Shorts screen, laid out as ShortsPlayer does, for a Short that [fills] it or ends above it. */
     private fun show(fills: Boolean) = compose.setContent {
         NuvioTheme {
-            BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
-                val under: Dp = if (fills) 0.dp else maxHeight - maxWidth * 16 / 9
-                val room = maxOf(under, SHORTS_BUTTONS_ROOM)
+            Box(Modifier.fillMaxSize().background(Color.Black)) {
+                val room = SHORTS_BUTTONS_ROOM
                 Box(Modifier.fillMaxWidth().then(if (fills) Modifier.fillMaxSize() else Modifier.aspectRatio(9f / 16f)).background(Brush.verticalGradient(listOf(Color(0xFF55707F), Color(0xFF6B5548), Color.Black))))
                 Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = room + 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     LiveText("BIG NEWS", size = 22.sp, color = Color.White)
@@ -68,7 +65,7 @@ class ShortsProgressPlaceTest {
                     ShortsSubscribe(null, ShortsSpot.VIDEO) {}
                     ShortsButtons("a", null, ShortsSpot.VIDEO, all = false) {}
                 }
-                ShortsProgress({ 0.2f }, Modifier.align(Alignment.BottomStart).padding(bottom = shortsProgressUp(room)).testTag("line"))
+                ShortsProgress({ 0.2f }, Modifier.align(Alignment.BottomStart).padding(bottom = SHORTS_PROGRESS_UP).testTag("line"))
             }
         }
     }

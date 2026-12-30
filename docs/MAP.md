@@ -1308,7 +1308,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
-- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), shortsProgressUp(), ShortsButton()
+- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, SHORTS_PROGRESS_UP, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), ShortsButton()
 - `ShortsPlayer.kt`: ShortsMotion, ShortsSpot, ShortsPlayer()
 - `TvLinkPlaylistHook.kt`: TvLinkPlaylistHook(), restOfPlaylist(), toWaiting(), toItem()
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
@@ -1987,6 +1987,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeVideoScreenTest.kt`: NuTubeVideoScreenTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
+- `ShortsProgressPlaceTest.kt`: ShortsProgressPlaceTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeAccountRecoverTest.kt`: YouTubeAccountRecoverTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
