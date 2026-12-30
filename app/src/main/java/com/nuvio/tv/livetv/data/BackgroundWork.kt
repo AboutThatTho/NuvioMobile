@@ -11,6 +11,8 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -47,6 +49,8 @@ object BackgroundWork {
     private const val AFTER_PLAYER_GAP_MS = 750L
     private const val AFTER_PLAYER_MAX_MS = 5_000L
     private const val HEAVY_LIMIT_MS = 20 * 60_000L
+    internal const val LIVE_HOLD_MS = 3 * 60 * 60_000L
+    internal const val LIVE_BREAK_MS = 10 * 60_000L
 
     fun noteRemoteInput(at: Long) {
         lastRemoteInputAt = at
@@ -204,23 +208,38 @@ object BackgroundWork {
     }
 
     /**
-     * Only for people with "Start in Full Screen" on: true from the moment the app opens until
-     * the last channel is playing full screen (at most 20 s), and then for as long as Live TV
-     * stays full screen. Set from the app's navigation (LiveTvLoadingHost). The start-up work
-     * used to run right while the channel was starting, which made it choppy on slower boxes.
+     * True while Live TV is full screen ([holdWhileWatching]). With "Start in Full Screen" on, also from the moment
+     * the app opens until the last channel is playing full screen (at most 20 s). Set from the app's navigation
+     * (LiveTvLoadingHost). Background work beside a channel made it choppy on slower boxes.
      */
     val liveHold = MutableStateFlow(false)
 
     /** The 20 s hold at app start has been used up (it only happens once per app launch). */
     @Volatile var launchHoldDone = false
 
-    /** Waits while Nuvio's player is open, or while the start-in-full-screen hold is on. */
+    /**
+     * Keeps [liveHold] on while Live TV is [fullScreen] and Nuvio is in front, not in standby. A channel left on all day
+     * lets the work go ahead for a few minutes now and then, or its guide would run out.
+     */
+    suspend fun holdWhileWatching(fullScreen: kotlinx.coroutines.flow.Flow<Boolean>) {
+        kotlinx.coroutines.flow.combine(fullScreen, appResumed) { full, resumed -> full && resumed }
+            .distinctUntilChanged().collectLatest { watching ->
+                liveHold.value = watching
+                while (watching) {
+                    delay(LIVE_HOLD_MS)
+                    liveHold.value = false
+                    delay(LIVE_BREAK_MS)
+                    liveHold.value = true
+                }
+            }
+    }
+
+    /** Waits while Nuvio's player is open, or a channel plays full screen ([liveHold]). */
     suspend fun awaitIdle() {
         com.nuvio.tv.core.launcher.LauncherInFront.await() // Also waits while another app is in front
         while (nuvioPlaying.value || liveHold.value) {
-            val playerOpen = nuvioPlaying.value
             kotlinx.coroutines.flow.combine(nuvioPlaying, liveHold) { a, b -> !a && !b }.first { it }
-            if (playerOpen) awaitTurnAfterPlayer()
+            awaitTurnAfterPlayer()
         }
     }
 
@@ -254,7 +273,7 @@ object BackgroundWork {
         }
     }
 
-    /** Waits only for the start-in-full-screen hold (Nuvio's player doesn't hold this work back). */
+    /** Waits only for a channel playing full screen (Nuvio's player doesn't hold this work back). */
     suspend fun awaitLiveHold() {
         if (liveHold.value) liveHold.first { !it }
     }

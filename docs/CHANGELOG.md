@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Live TV: background work (updates, Setup Sync, Discover and others) waits while a channel plays full screen, as it does for movies, so slower boxes stutter less. On a channel left on for hours it gets a few minutes now and then.
 - Live TV: matching the TV guide to a big playlist takes less memory, so Nuvio is less likely to close on small devices.
 - Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
