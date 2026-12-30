@@ -1689,6 +1689,7 @@
     <string name="search_start_subtitle_no_discover">Discover নিষ্ক্রিয় করা আছে। কমপক্ষে ২টি অক্ষর লিখুন</string>
     <string name="search_recent_title">সাম্প্রতিক সার্চ</string>
     <string name="search_recent_clear">হিস্ট্রি মুছুন</string>
+    <string name="cd_remove_recent_search">সাম্প্রতিক সার্চ থেকে %1$s সরান</string>
     <string name="search_voice_no_speech">কোনো কথা শনাক্ত করা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="search_voice_mic_permission">ভয়েস সার্চের জন্য মাইক্রোফোন পারমিশন প্রয়োজন।</string>
     <string name="search_voice_failed">ভয়েস রিকগনিশন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।</string>

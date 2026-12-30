@@ -307,9 +307,7 @@ fun SearchScreen(
     // Modern Interface: the tabs (Everything / Live TV / On Demand / Movies & series) decide what is searched.
     val muiSearch = com.nuvio.tv.livetv.mui.rememberMuiSearch()
     val searchScope = muiSearch?.scope ?: baseSearchScope
-    val muiTabsFocus = remember { FocusRequester() }
-    val muiSearchGearFocus = remember { FocusRequester() }
-    var muiSearchSettingsOpen by remember { mutableStateOf(false) }
+    val filterFocus = remember { FocusRequester() }
     // Matching IPTV channels and programmes.
     val liveTvResults = com.nuvio.tv.livetv.ui.rememberLiveTvSearchResults(
         query = trimmedSubmittedQuery,
@@ -429,7 +427,7 @@ fun SearchScreen(
     /** What Up from a section's first row goes to: the section above it, or the search field. */
     fun sectionUp(kind: String): FocusRequester? {
         val i = presentSections.indexOf(kind)
-        if (i <= 0) return if (muiSearch != null) muiTabsFocus else lastInputFocusRequester
+        if (i <= 0) return lastInputFocusRequester
         // Below the addon rows: plain Up reaches their last row.
         return sectionEntry(presentSections[i - 1])
     }
@@ -730,9 +728,7 @@ fun SearchScreen(
                         // To the first section in the set order (Live TV or On Demand
                         // when they come first; otherwise the addon rows, as usual).
                         val firstEntry = presentSections.firstOrNull()?.let { sectionEntry(it) }
-                        if (muiSearch != null && muiTabsFocus.tryRequestFocus()) {
-                            focusResults = false
-                        } else if (firstEntry != null && firstEntry.tryRequestFocus()) {
+                        if (firstEntry != null && firstEntry.tryRequestFocus()) {
                             focusResults = false
                         } else {
                             focusResults = true
@@ -748,24 +744,9 @@ fun SearchScreen(
                     showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
                     placeholder = searchPlaceholder,
                     keyboardController = keyboardController,
-                    isScreenActive = isScreenActive
+                    isScreenActive = isScreenActive,
+                    filter = muiSearch?.let { { com.nuvio.tv.livetv.mui.MuiSearchFilter(it, filterFocus) } }
                 )
-            }
-
-            // Modern Interface: the tabs under the search box and the gear for the search settings.
-            if (muiSearch != null) {
-                item(key = "mui_search_tabs") {
-                    com.nuvio.tv.livetv.mui.MuiTheme {
-                        com.nuvio.tv.livetv.mui.MuiSearchTabs(
-                            model = muiSearch,
-                            entry = muiTabsFocus,
-                            upTo = lastInputFocusRequester,
-                            downTo = presentSections.firstOrNull()?.let { sectionEntry(it) },
-                            gearFocus = muiSearchGearFocus,
-                            onGear = { muiSearchSettingsOpen = true },
-                        )
-                    }
-                }
             }
 
             if (showAskLine) {
@@ -851,8 +832,7 @@ fun SearchScreen(
                                 onSectionFocusChanged = { focused ->
                                     isRecentSearchSectionFocused = focused
                                 },
-                                emptyHistoryFocusRequester = searchFocusRequester,
-                                modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg))
+                                emptyHistoryFocusRequester = searchFocusRequester
                             )
                         } else {
                             EmptyScreenState(
@@ -1091,17 +1071,6 @@ fun SearchScreen(
             }
             // Sections set to come after the addon rows.
             forkAfterCatalog.forEach { forkSection(it) }
-        }
-        if (muiSearch != null && muiSearchSettingsOpen) {
-            com.nuvio.tv.livetv.mui.MuiTheme {
-                com.nuvio.tv.livetv.mui.MuiSearchSettingsPanel(muiSearch, onClose = {
-                    muiSearchSettingsOpen = false
-                    coroutineScope.launch {
-                        withFrameNanos { }
-                        muiSearchGearFocus.requestFocus()
-                    }
-                })
-            }
         }
     }
 

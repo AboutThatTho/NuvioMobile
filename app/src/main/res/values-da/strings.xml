@@ -3036,6 +3036,7 @@
     <string name="player_post_play_trailer_countdown">"Trailer om %1$d"</string>
     <string name="player_post_play_trailer_playing">"Traileren afspilles"</string>
     <string name="player_post_play_trailer">"Trailer"</string>
+    <string name="cd_remove_recent_search">"Fjern %1$s fra seneste søgninger"</string>
     <string name="search_placeholder_live">"Søg i kanaler og udsendelser"</string>
     <string name="search_placeholder_on_demand">"Søg i On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Søg i kanaler, udsendelser og On Demand"</string>

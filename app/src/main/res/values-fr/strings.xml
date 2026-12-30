@@ -1956,6 +1956,7 @@
     <string name="search_start_subtitle_no_discover">La fonction Découvrir est désactivée. Saisissez au moins 2 caractères.</string>
     <string name="search_recent_title">Recherches récentes</string>
     <string name="search_recent_clear">Effacer l’historique</string>
+    <string name="cd_remove_recent_search">Retirer %1$s des recherches récentes</string>
     <string name="search_voice_no_speech">Aucune voix détectée. Veuillez réessayer.</string>
     <string name="search_voice_mic_permission">L’autorisation d’utiliser le micro est requise pour la recherche vocale.</string>
     <string name="search_voice_failed">Échec de la reconnaissance vocale. Veuillez réessayer.</string>

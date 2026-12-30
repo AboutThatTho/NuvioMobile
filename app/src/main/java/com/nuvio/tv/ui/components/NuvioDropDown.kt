@@ -108,6 +108,8 @@ internal fun <T> NuvioChoiceMenu(
     subtitle: String? = null,
     /** Keeps every row one line tall, so a menu low on a TV's screen shows more of them without scrolling. */
     notesAtEnd: Boolean = false,
+    /** Rows of their own under the choices (the settings). */
+    more: (@Composable () -> Unit)? = null,
 ) {
     val start = remember { choices.indexOfFirst { it.value == selected }.coerceAtLeast(0) }
     val first = remember { FocusRequester() }
@@ -132,6 +134,7 @@ internal fun <T> NuvioChoiceMenu(
     }
     if (choices.size <= LONG_MENU) NuvioMenuDialog(title = title, subtitle = subtitle, onDismiss = onDismiss) {
         choices.forEachIndexed { i, choice -> row(i, choice) }
+        more?.invoke()
     } else NuvioLongMenu(title, onDismiss, rememberLazyListState((start - 2).coerceAtLeast(0)), subtitle) {
         itemsIndexed(choices) { i, choice -> row(i, choice) }
     }

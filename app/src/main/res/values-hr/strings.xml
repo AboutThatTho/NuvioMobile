@@ -1983,6 +1983,7 @@
     <string name="search_start_subtitle_no_discover">Otkrij je onemogućen. Unesi najmanje 2 znaka</string>
     <string name="search_recent_title">Nedavna pretraživanja</string>
     <string name="search_recent_clear">Očisti povijest</string>
+    <string name="cd_remove_recent_search">Ukloni %1$s iz nedavnih pretraživanja</string>
     <string name="search_voice_no_speech">Govor nije prepoznat. Pokušaj ponovno.</string>
     <string name="search_voice_mic_permission">Za glasovno pretraživanje potrebno je dopuštenje za mikrofon.</string>
     <string name="search_voice_failed">Prepoznavanje glasa nije uspjelo. Pokušaj ponovno.</string>

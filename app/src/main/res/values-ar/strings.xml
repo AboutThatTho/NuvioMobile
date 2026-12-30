@@ -1780,6 +1780,7 @@
     <string name="search_start_subtitle_no_discover">ميزة استكشاف معطّلة. أدخل حرفين على الأقل</string>
     <string name="search_recent_title">سجل البحث</string>
     <string name="search_recent_clear">مسح السجل</string>
+    <string name="cd_remove_recent_search">إزالة %1$s من سجل البحث</string>
     <string name="search_voice_no_speech">لم يتم اكتشاف أي كلام. حاول مجددًا.</string>
     <string name="search_voice_mic_permission">إذن الميكروفون مطلوب للبحث الصوتي.</string>
     <string name="search_voice_failed">فشل التعرف على الصوت. حاول مجددًا.</string>

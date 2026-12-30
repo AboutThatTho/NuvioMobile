@@ -1807,6 +1807,7 @@
   <string name="search_start_subtitle_no_discover">Η Ανακάλυψη είναι απενεργοποιημένη. Εισάγετε τουλάχιστον 2 χαρακτήρες</string>
   <string name="search_recent_title">Πρόσφατες αναζητήσεις</string>
   <string name="search_recent_clear">Εκκαθάριση ιστορικού</string>
+  <string name="cd_remove_recent_search">Αφαίρεση %1$s από τις πρόσφατες αναζητήσεις</string>
   <string name="search_voice_no_speech">Δεν ανιχνεύτηκε ομιλία. Δοκιμάστε ξανά.</string>
   <string name="search_voice_mic_permission">Απαιτείται άδεια μικροφώνου για φωνητική αναζήτηση.</string>
   <string name="search_voice_failed">Η αναγνώριση φωνής απέτυχε. Δοκιμάστε ξανά.</string>

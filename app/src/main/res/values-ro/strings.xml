@@ -1916,6 +1916,7 @@
     <string name="search_start_subtitle_no_discover">Descoperă este dezactivat. Introdu cel puțin 2 caractere</string>
     <string name="search_recent_title">Căutări recente</string>
     <string name="search_recent_clear">Șterge istoricul</string>
+    <string name="cd_remove_recent_search">Elimină %1$s din căutările recente</string>
     <string name="search_voice_no_speech">Nu s-a detectat voce. Încearcă din nou.</string>
     <string name="search_voice_mic_permission">Este necesară permisiunea pentru microfon pentru căutarea vocală.</string>
     <string name="search_voice_failed">Recunoașterea vocală a eșuat. Încearcă din nou.</string>

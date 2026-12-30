@@ -35,7 +35,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -83,7 +84,9 @@ internal fun SearchInputField(
     showDiscoverButton: Boolean,
     placeholder: String,
     keyboardController: androidx.compose.ui.platform.SoftwareKeyboardController?,
-    isScreenActive: Boolean = true
+    isScreenActive: Boolean = true,
+    /** What is searched, at the end of the box. */
+    filter: (@Composable () -> Unit)? = null
 ) {
     var isDiscoverButtonFocused by remember { mutableStateOf(false) }
     var isVoiceButtonFocused by remember { mutableStateOf(false) }
@@ -158,7 +161,7 @@ internal fun SearchInputField(
                 label = "rmsRing"
             )
 
-            val rings = com.nuvio.tv.mobile.mobileDp(72.dp, buttonSize) // Drawn round the button, outside its place, so it lines up with the tabs
+            val rings = com.nuvio.tv.mobile.mobileDp(72.dp, buttonSize) // Drawn round the button, outside its place, so it lines up with the page
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(buttonSize)
@@ -245,94 +248,123 @@ internal fun SearchInputField(
             fieldValue = TextFieldValue(text = query, selection = TextRange(query.length))
         }
 
-        OutlinedTextField(
-            value = fieldValue,
-            onValueChange = { newValue ->
-                val isImeResetOnFocus = newValue.text.isEmpty() && fieldValue.text.isNotEmpty() &&
-                    SystemClock.uptimeMillis() - focusGainedAtMs < IME_FOCUS_RESET_WINDOW_MS
-                if (!isImeResetOnFocus) {
-                    fieldValue = newValue
-                    if (newValue.text != query) onQueryChanged(newValue.text, false)
-                }
-            },
+        // The frame is drawn round the box and the filter together; the box itself ends where the filter starts.
+        var isFieldFocused by remember { mutableStateOf(false) }
+        Row(
             modifier = Modifier
                 .weight(1f)
-                .focusRequester(searchFocusRequester)
-                .focusProperties {
-                    canFocus = isScreenActive && !awaitingQueryLayout
-                }
-                .then(
-                    if (awaitingQueryLayout) {
-                        Modifier.onGloballyPositioned { awaitingQueryLayout = false }
-                    } else Modifier
+                .border(
+                    width = if (isFieldFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
+                    color = if (isFieldFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
+                    shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                 )
-                .onFocusChanged { focusState ->
-                    if (focusState.isFocused) focusGainedAtMs = SystemClock.uptimeMillis()
-                    onSearchFieldFocusChanged(focusState.isFocused)
-                }
-                .onPreviewKeyEvent { keyEvent ->
-                    if (keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
-                        keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
-                    ) {
-                        // Selecting the field reopens the keyboard, which resets the same way.
-                        focusGainedAtMs = SystemClock.uptimeMillis()
+                .background(
+                    color = NuvioTheme.colors.BackgroundCard,
+                    shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
+                ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextField(
+                value = fieldValue,
+                onValueChange = { newValue ->
+                    val isImeResetOnFocus = newValue.text.isEmpty() && fieldValue.text.isNotEmpty() &&
+                        SystemClock.uptimeMillis() - focusGainedAtMs < IME_FOCUS_RESET_WINDOW_MS
+                    if (!isImeResetOnFocus) {
+                        fieldValue = newValue
+                        if (newValue.text != query) onQueryChanged(newValue.text, false)
                     }
-                    when (keyEvent.nativeKeyEvent.keyCode) {
-                        KeyEvent.KEYCODE_ENTER,
-                        KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                            if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) {
-                                onSubmit()
-                            }
-                            return@onPreviewKeyEvent true
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(searchFocusRequester)
+                    .focusProperties {
+                        canFocus = isScreenActive && !awaitingQueryLayout
+                    }
+                    .then(
+                        if (awaitingQueryLayout) {
+                            Modifier.onGloballyPositioned { awaitingQueryLayout = false }
+                        } else Modifier
+                    )
+                    .onFocusChanged { focusState ->
+                        isFieldFocused = focusState.isFocused
+                        if (focusState.isFocused) focusGainedAtMs = SystemClock.uptimeMillis()
+                        onSearchFieldFocusChanged(focusState.isFocused)
+                    }
+                    .onPreviewKeyEvent { keyEvent ->
+                        if (keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
+                            keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
+                        ) {
+                            // Selecting the field reopens the keyboard, which resets the same way.
+                            focusGainedAtMs = SystemClock.uptimeMillis()
                         }
-
-                        KeyEvent.KEYCODE_DPAD_DOWN -> {
-                            if (canMoveToResults) {
+                        when (keyEvent.nativeKeyEvent.keyCode) {
+                            KeyEvent.KEYCODE_ENTER,
+                            KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) {
-                                    keyboardController?.hide()
-                                    onMoveToResults()
+                                    onSubmit()
                                 }
                                 return@onPreviewKeyEvent true
                             }
+
+                            KeyEvent.KEYCODE_DPAD_DOWN -> {
+                                if (canMoveToResults) {
+                                    if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) {
+                                        keyboardController?.hide()
+                                        onMoveToResults()
+                                    }
+                                    return@onPreviewKeyEvent true
+                                }
+                            }
                         }
+                        false
                     }
-                    false
-                }
-                .textBoxKeys(),
-            keyboardOptions = KeyboardOptions.Default.copy(
-                 imeAction = ImeAction.Done,
-                 autoCorrectEnabled = false
-             ),
-            keyboardActions = KeyboardActions(
-                onDone = {
-                    onSubmit()
-                    keyboardController?.hide()
-                }
-            ),
-            singleLine = true,
-            shape = skinShape(NuvioTheme.skin.parts.fieldCorner),
-            placeholder = {
-                Text(
-                    text = sidebarLabelText(placeholder), // nuTube's "nu" as in the side menu
-                    inlineContent = sidebarLabelInline(NuvioTheme.colors.TextTertiary),
-                    maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    color = NuvioTheme.colors.TextTertiary
+                    .textBoxKeys(),
+                keyboardOptions = KeyboardOptions.Default.copy(
+                     imeAction = ImeAction.Done,
+                     autoCorrectEnabled = false
+                 ),
+                keyboardActions = KeyboardActions(
+                    onDone = {
+                        onSubmit()
+                        keyboardController?.hide()
+                    }
+                ),
+                singleLine = true,
+                placeholder = {
+                    Text(
+                        text = sidebarLabelText(placeholder), // nuTube's "nu" as in the side menu
+                        inlineContent = sidebarLabelInline(NuvioTheme.colors.TextTertiary),
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        color = NuvioTheme.colors.TextTertiary
+                    )
+                },
+                textStyle = TextStyle(
+                    textDirection = TextDirection.Content
+                ),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    focusedTextColor = NuvioTheme.colors.TextPrimary,
+                    unfocusedTextColor = NuvioTheme.colors.TextPrimary,
+                    cursorColor = NuvioTheme.colors.FocusRing
                 )
-            },
-            textStyle = TextStyle(
-                textDirection = TextDirection.Content
-            ),
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = NuvioTheme.colors.BackgroundCard,
-                unfocusedContainerColor = NuvioTheme.colors.BackgroundCard,
-                focusedIndicatorColor = NuvioTheme.colors.FocusRing,
-                unfocusedIndicatorColor = NuvioTheme.colors.Border,
-                focusedTextColor = NuvioTheme.colors.TextPrimary,
-                unfocusedTextColor = NuvioTheme.colors.TextPrimary,
-                cursorColor = NuvioTheme.colors.FocusRing
             )
-        )
+            if (filter != null) {
+                Box(
+                    Modifier
+                        .padding(horizontal = NuvioTheme.spacing.sm)
+                        // Down goes where it goes from the box.
+                        .onPreviewKeyEvent { keyEvent ->
+                            val down = canMoveToResults && keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_DOWN
+                            if (down && keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) onMoveToResults()
+                            down
+                        }
+                ) { filter() }
+            }
+        }
 
         // Clear button, requested in review. Placed beside the field rather than as a trailing
         // icon so it is reachable with the D-pad, matching the voice button's treatment.
@@ -370,5 +402,5 @@ internal fun SearchInputField(
 
 private const val IME_FOCUS_RESET_WINDOW_MS = 500L
 
-/** The page's edge: the tabs under the box and the results start there too. */
+/** The page's edge: what is under the box start there too. */
 internal val SEARCH_EDGE = 48.dp

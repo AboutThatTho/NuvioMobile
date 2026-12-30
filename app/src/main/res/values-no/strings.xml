@@ -2215,6 +2215,7 @@
     <string name="still_watching_threshold_sub">"Antall episoder spilt automatisk før du blir spurt."</string>
     <string name="search_recent_title">"Nylige søk"</string>
     <string name="search_recent_clear">"Tøm historikk"</string>
+    <string name="cd_remove_recent_search">"Fjern %1$s fra nylige søk"</string>
     <string name="search_no_results_title">"Ingen resultater"</string>
     <string name="search_no_results_subtitle">"Prøv å søke med andre søkeord"</string>
     <string name="search_placeholder_live">"Søk i kanaler og programmer"</string>

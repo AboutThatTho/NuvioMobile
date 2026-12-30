@@ -3038,6 +3038,7 @@
     <string name="player_post_play_trailer_countdown">"Трейлер через %1$d"</string>
     <string name="player_post_play_trailer_playing">"Відтворюється трейлер"</string>
     <string name="player_post_play_trailer">"Трейлер"</string>
+    <string name="cd_remove_recent_search">"Видалити %1$s з недавніх пошуків"</string>
     <string name="search_placeholder_live">"Пошук каналів і передач"</string>
     <string name="search_placeholder_on_demand">"Пошук в On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Пошук каналів, передач і On Demand"</string>

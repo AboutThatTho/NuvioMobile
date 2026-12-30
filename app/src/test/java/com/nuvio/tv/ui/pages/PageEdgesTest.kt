@@ -35,7 +35,7 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiSearchModel
 import com.nuvio.tv.livetv.mui.MuiSearchTab
-import com.nuvio.tv.livetv.mui.MuiSearchTabs
+import com.nuvio.tv.livetv.mui.MuiSearchFilter
 import com.nuvio.tv.livetv.mui.MuiTheme
 import com.nuvio.tv.livetv.mui.SectionTitle
 import com.nuvio.tv.livetv.mui.tabsFor
@@ -45,6 +45,7 @@ import com.nuvio.tv.mobile.menuRoute
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.detail.EpisodesRow
 import com.nuvio.tv.ui.screens.detail.SeasonTabs
+import com.nuvio.tv.ui.screens.search.RecentSearchesSection
 import com.nuvio.tv.ui.screens.search.SearchInputField
 import com.nuvio.tv.ui.screens.settings.settingsScrollArrows
 import com.nuvio.tv.ui.screens.stream.SourceChipsRow
@@ -88,12 +89,13 @@ class PageEdgesTest {
                 SearchInputField(
                     query = "", canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = FocusRequester(), onSearchFieldFocusChanged = {},
                     onVoiceFocusChanged = {}, onQueryChanged = { _, _ -> }, onSubmit = {}, showVoiceSearch = true, isVoiceListening = false, voiceRmsLevel = 0f,
-                    onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = "Search", keyboardController = null
+                    onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = "Search", keyboardController = null,
+                    filter = { MuiSearchFilter(model, FocusRequester()) }
                 )
-                MuiTheme { MuiSearchTabs(model, FocusRequester(), null, null, FocusRequester(), {}) }
+                RecentSearchesSection(listOf("waitin"), {}, {}, {}, {}, FocusRequester())
             }
         }
-        compose.assertSameStart(text(R.string.cd_voice_search), text(R.string.muisearch_everything))
+        compose.assertSameStart(text(R.string.cd_voice_search), text(R.string.search_recent_title))
     }
 
     @Test fun `Search on a TV`() = search()

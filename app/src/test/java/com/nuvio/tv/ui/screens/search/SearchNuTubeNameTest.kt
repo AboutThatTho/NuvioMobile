@@ -14,8 +14,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.mui.MuiSearchModel
 import com.nuvio.tv.livetv.mui.MuiSearchTab
-import com.nuvio.tv.livetv.mui.MuiSearchTabs
-import com.nuvio.tv.livetv.mui.MuiTheme
+import com.nuvio.tv.livetv.mui.MuiSearchFilter
 import com.nuvio.tv.livetv.mui.tabsFor
 import com.nuvio.tv.livetv.ui.SearchResultsRow
 import com.nuvio.tv.livetv.ui.SearchScope
@@ -33,7 +32,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** nuTube's name on Search, with the menu's lettering: its tab (highlighted and not), the search box its results' heading and a menu's choice. */
+/** nuTube's name on Search, with the menu's lettering: the filter (highlighted and not), the search box, its results' heading and a menu's choice. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = Screens.TV, application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -53,9 +52,9 @@ class SearchNuTubeNameTest {
                     SearchInputField(
                         query = "", canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = FocusRequester(), onSearchFieldFocusChanged = {},
                         onVoiceFocusChanged = {}, onQueryChanged = { _, _ -> }, onSubmit = {}, showVoiceSearch = true, isVoiceListening = false, voiceRmsLevel = 0f,
-                        onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = box, keyboardController = null
+                        onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = box, keyboardController = null,
+                        filter = { MuiSearchFilter(model, FocusRequester()) }
                     )
-                    MuiTheme { MuiSearchTabs(model, FocusRequester(), null, null, FocusRequester(), {}) }
                     SearchResultsRow("nuTube · Channels") {}
                     NuvioMenuRow("Search From Guide Opens", value = "nuTube", onClick = {})
                 }
@@ -68,7 +67,7 @@ class SearchNuTubeNameTest {
         listOf(box, "nuTube · Channels").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
     }
 
-    @Test fun `on a TV, its tab highlighted`() = search("search-name-tv", MuiSearchTab.EVERYTHING)
+    @Test fun `on a TV, its filter highlighted`() = search("search-name-tv", MuiSearchTab.NUTUBE)
     @Test @Config(qualifiers = Screens.PHONE) fun `on a phone`() = search("search-name-phone", MuiSearchTab.EVERYTHING, touch = true)
-    @Test @Config(qualifiers = Screens.PHONE) fun `on a phone, its tab picked`() = search("search-name-phone-picked", MuiSearchTab.NUTUBE, touch = true)
+    @Test @Config(qualifiers = Screens.PHONE) fun `on a phone, its filter picked`() = search("search-name-phone-picked", MuiSearchTab.NUTUBE, touch = true)
 }

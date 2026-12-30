@@ -2,38 +2,42 @@
 
 package com.nuvio.tv.livetv.mui
 
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
+import com.nuvio.tv.ui.components.LocalButtonRest
+import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.NuvioButtonSurface
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.rememberSettingsButton
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.NuvioMenuRow
-import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.PageSettingsPanel
 import com.nuvio.tv.ui.screens.settings.PanelSwitch
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
-import com.nuvio.tv.mobile.mobileRowScroll
-import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
@@ -149,55 +153,44 @@ private fun tabName(tab: String): String = when (tab) {
 }
 
 /**
- * The tabs under the search box and the gear button that opens the search settings. Up goes to the search box,
- * Down to [downTo] (the first results).
+ * What the search looks in, at the end of the search box: a button with the one in use, which opens the others and the
+ * search settings. Upright on a phone it is only an icon, lit while it isn't Everything (the box says what is searched).
  */
 @Composable
-internal fun MuiSearchTabs(
-    model: MuiSearchModel,
-    entry: FocusRequester,
-    upTo: FocusRequester?,
-    downTo: FocusRequester?,
-    gearFocus: FocusRequester,
-    onGear: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val keep = Modifier.focusProperties {
-        if (upTo != null) up = upTo
-        if (downTo != null) down = downTo
-    }
-    val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onGear)
+internal fun MuiSearchFilter(model: MuiSearchModel, focus: FocusRequester, modifier: Modifier = Modifier) {
+    var open by remember { mutableStateOf(false) }
+    var settingsOpen by remember { mutableStateOf(false) }
+    val settings = rememberSettingsButton { settingsOpen = true }
+    val scope = rememberCoroutineScope()
+    val title = stringResource(R.string.usenet_filters)
+    val name = tabName(model.tab)
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-    val tabs: @Composable () -> Unit = {
-        model.tabs.forEachIndexed { i, t ->
-            MuiTab(
-                tabName(t), selected = model.tab == t,
-                modifier = keep.then(if (i == 0) Modifier.focusRequester(entry) else Modifier),
-                onClick = { model.setTab(t) },
-            )
+    fun back() { scope.launch { withFrameNanos { }; runCatching { focus.requestFocus() } } }
+    MenuButton({ open = true }) { place, press ->
+        val button = modifier.then(place).then(settings.modifier).focusRequester(focus)
+        if (upright) NuvioRoundButton(Icons.Default.FilterList, "$title: $name", press, button, selected = model.tab != MuiSearchTab.EVERYTHING)
+        else CompositionLocalProvider(LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) { // Apart from the box it is in
+            NuvioButtonSurface(press, button, contentPadding = PaddingValues(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm)) {
+                Text(sidebarLabelText(name), inlineContent = sidebarLabelInline(LocalContentColor.current), maxLines = 1)
+                Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+            }
         }
     }
-    com.nuvio.tv.ui.components.TabLine { Row(
-        // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
-        if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp)
-        else modifier.fillMaxWidth().padding(start = com.nuvio.tv.ui.screens.search.SEARCH_EDGE - NUVIO_TAB_LIFT_ROOM, end = com.nuvio.tv.ui.screens.search.SEARCH_EDGE),
-        horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val tabScroll = rememberScrollState()
-        if (upright) tabs()
-        // On a TV the gear keeps its place; names too long for the row (another language, a very large font) slide.
-        else Row(
-            Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(horizontal = NUVIO_TAB_LIFT_ROOM),
-            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) { tabs() }
-        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), modifier = keep.then(gear.modifier), requester = gearFocus, iconOnly = true, onClick = gear.onClick)
-    } }
+    if (open) NuvioChoiceMenu(
+        title, model.tabs.map { NuvioChoice(it, tabName(it)) }, selected = model.tab,
+        onPick = { open = false; model.setTab(it); back() }, onDismiss = { open = false },
+        more = { NuvioMenuRow(stringResource(R.string.muisearch_settings_title), onClick = { open = false; settings.onClick() }) },
+    )
+    if (settingsOpen) MuiTheme {
+        MuiSearchSettingsPanel(model) {
+            settingsOpen = false
+            back()
+        }
+    }
 }
 
 /**
- * The search settings, dropping down from the search tabs' button: which tab a search from the guide / from On Demand
+ * The search settings, dropping down from the filter button: which tab a search from the guide / from On Demand
  * opens on, how the Live TV results look and the channel preview. The order of the results is in Settings.
  */
 @Composable

@@ -1706,6 +1706,7 @@
     <string name="search_start_subtitle_no_discover">探索已停用。請輸入至少 2 個字元</string>
     <string name="search_recent_title">最近的搜尋</string>
     <string name="search_recent_clear">清除歷史記錄</string>
+    <string name="cd_remove_recent_search">從最近搜尋中移除 %1$s</string>
     <string name="search_voice_no_speech">未偵測到語音。請重試。</string>
     <string name="search_voice_mic_permission">語音搜尋需要麥克風權限。</string>
     <string name="search_voice_failed">語音辨識失敗。請重試。</string>

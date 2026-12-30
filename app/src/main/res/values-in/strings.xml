@@ -2740,6 +2740,7 @@
     <string name="player_post_play_trailer_countdown">Trailer dalam %1$d</string>
     <string name="player_post_play_trailer_playing">Trailer sedang diputar</string>
     <string name="player_post_play_trailer">Trailer</string>
+    <string name="cd_remove_recent_search">Hapus %1$s dari pencarian terbaru</string>
     <string name="library_filter_watched">Sudah Ditonton</string>
     <string name="library_watched_filter_all">Semua</string>
     <string name="library_watched_filter_watched">Sudah Ditonton</string>

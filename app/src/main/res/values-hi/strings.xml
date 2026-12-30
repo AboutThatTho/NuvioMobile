@@ -2149,6 +2149,7 @@
     <string name="still_watching_threshold_sub">"पूछने से पहले अपने-आप चले एपिसोड की संख्या।"</string>
     <string name="search_recent_title">"हाल की खोजें"</string>
     <string name="search_recent_clear">"इतिहास साफ़ करें"</string>
+    <string name="cd_remove_recent_search">"%1$s को हाल की खोजों से हटाएँ"</string>
     <string name="search_no_results_title">"कोई नतीजा नहीं"</string>
     <string name="search_no_results_subtitle">"दूसरे शब्दों से खोजकर देखें"</string>
     <string name="search_placeholder_live">"चैनल और शो खोजें"</string>

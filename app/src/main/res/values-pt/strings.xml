@@ -1512,6 +1512,7 @@
     <string name="search_start_subtitle">"Introduza pelo menos 2 caracteres"</string>
     <string name="search_recent_title">"Pesquisas recentes"</string>
     <string name="search_recent_clear">"Limpar histórico"</string>
+    <string name="cd_remove_recent_search">"Remover %1$s das pesquisas recentes"</string>
     <string name="search_voice_no_speech">"Nenhuma fala detetada. Tente novamente."</string>
     <string name="search_voice_failed">"O reconhecimento de voz falhou. Tente novamente."</string>
     <string name="search_voice_unavailable">"A pesquisa por voz não está disponível neste dispositivo."</string>

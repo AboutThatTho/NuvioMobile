@@ -1960,6 +1960,7 @@
     <string name="search_start_subtitle_no_discover">El descubrimiento está desactivado. Introduce al menos 2 caracteres</string>
     <string name="search_recent_title">Búsquedas recientes</string>
     <string name="search_recent_clear">Borrar historial</string>
+    <string name="cd_remove_recent_search">Quitar %1$s de las búsquedas recientes</string>
     <string name="search_voice_no_speech">Sin voz detectada. Intenta de nuevo.</string>
     <string name="search_voice_mic_permission">Se requiere permiso de micrófono para búsqueda por voz.</string>
     <string name="search_voice_failed">Falló el reconocimiento de voz. Intenta de nuevo.</string>

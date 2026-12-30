@@ -1,15 +1,17 @@
 package com.nuvio.tv.ui.screens.search
 
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.History
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,26 +21,28 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.NuvioMenuDialog
-import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.NuvioButtonSurface
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
 /**
- * What was searched for lately, as small buttons that wrap under the tabs, Clear History last. Holding one offers to
- * remove just that search.
+ * What was searched for lately, as plain lines under the search box with Clear History last. Only the highlighted line is
+ * a bar, with an X beside it that removes that search; for a finger every line has its X.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun RecentSearchesSection(
     recentSearches: List<String>,
@@ -49,82 +53,96 @@ internal fun RecentSearchesSection(
     emptyHistoryFocusRequester: FocusRequester,
     modifier: Modifier = Modifier
 ) {
-    var held by remember { mutableStateOf<String?>(null) }
     // The search that takes the highlight once the removed one is gone.
     var afterRemoval by remember { mutableStateOf<String?>(null) }
     val afterRemovalFocus = remember { FocusRequester() }
     LaunchedEffect(recentSearches) {
         if (afterRemoval == null) return@LaunchedEffect
-        repeat(2) { withFrameNanos { } } // The menu's window closes first
+        withFrameNanos { }
         runCatching { afterRemovalFocus.requestFocus() }
         afterRemoval = null
     }
-    val clearAll = {
-        runCatching { emptyHistoryFocusRequester.requestFocus() }
-        onClearHistory()
-    }
+    val touch = rememberIsPhoneDevice()
+    val tall = mobileDp(RECENT_LINE, NuvioTheme.spacing.xxxl)
+    val line = Modifier.height(tall)
+    // The lines' text starts at the page's edge, so their bar starts before it.
+    val edge = mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .padding(start = edge - RECENT_SIDE, end = edge)
             .onFocusChanged { onSectionFocusChanged(it.hasFocus) }
             .focusGroup()
-            .padding(top = NuvioTheme.spacing.sm), // A little apart from the tabs, which look alike
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Text(
             text = stringResource(R.string.search_recent_title),
             style = MaterialTheme.typography.titleMedium,
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.spokenHeading()
+            modifier = Modifier.padding(start = RECENT_SIDE, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm).spokenHeading()
         )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-        ) {
-            recentSearches.forEach { search ->
-                key(search) {
-                    NuvioActionButton(
-                        text = search,
+        recentSearches.forEachIndexed { index, search ->
+            key(search) {
+                var lit by remember { mutableStateOf(false) }
+                Row(
+                    modifier = Modifier.widthIn(max = RECENT_WIDTH).onFocusChanged { lit = it.hasFocus },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    NuvioButtonSurface(
                         onClick = { onSearchSelected(search) },
-                        modifier = Modifier
-                            .widthIn(max = RECENT_SEARCH_WIDTH)
+                        modifier = line.weight(1f)
                             .then(if (search == afterRemoval) Modifier.focusRequester(afterRemovalFocus) else Modifier),
-                        icon = Icons.Default.History,
-                        onLongClick = { held = search }
-                    )
+                        lift = false,
+                        bare = true,
+                        contentPadding = PaddingValues(horizontal = RECENT_SIDE)
+                    ) {
+                        Icon(Icons.Default.History, contentDescription = null, modifier = Modifier.size(RECENT_ICON))
+                        Text(
+                            text = search,
+                            style = MaterialTheme.typography.bodyLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(start = NuvioTheme.spacing.md)
+                        )
+                    }
+                    Box(Modifier.padding(start = NuvioTheme.spacing.sm).size(tall)) {
+                        if (lit || touch) NuvioButtonSurface(
+                            onClick = {
+                                afterRemoval = recentSearches.getOrNull(index + 1) ?: recentSearches.getOrNull(index - 1)
+                                if (afterRemoval == null && !touch) runCatching { emptyHistoryFocusRequester.requestFocus() }
+                                onRemoveSearch(search)
+                            },
+                            modifier = Modifier.size(tall),
+                            lift = false,
+                            bare = true,
+                            contentPadding = PaddingValues(horizontal = (tall - RECENT_ICON) / 2)
+                        ) {
+                            Icon(
+                                Icons.Default.Close,
+                                contentDescription = stringResource(R.string.cd_remove_recent_search, search),
+                                modifier = Modifier.size(RECENT_ICON)
+                            )
+                        }
+                    }
                 }
             }
-            NuvioActionButton(
-                text = stringResource(R.string.search_recent_clear),
-                onClick = clearAll,
-                icon = Icons.Default.Delete
-            )
         }
-    }
-
-    held?.let { search ->
-        NuvioMenuDialog(title = search, onDismiss = { held = null }) {
-            NuvioMenuRow(
-                label = stringResource(R.string.cw_action_remove),
-                onClick = {
-                    val index = recentSearches.indexOf(search)
-                    held = null
-                    afterRemoval = recentSearches.getOrNull(index + 1) ?: recentSearches.getOrNull(index - 1)
-                    if (afterRemoval == null) runCatching { emptyHistoryFocusRequester.requestFocus() }
-                    onRemoveSearch(search)
-                }
-            )
-            NuvioMenuRow(
-                label = stringResource(R.string.search_recent_clear),
-                onClick = {
-                    held = null
-                    clearAll()
-                }
-            )
+        NuvioButtonSurface(
+            onClick = {
+                if (!touch) runCatching { emptyHistoryFocusRequester.requestFocus() } // A finger would get the keyboard
+                onClearHistory()
+            },
+            modifier = line,
+            lift = false,
+            bare = true,
+            contentPadding = PaddingValues(horizontal = RECENT_SIDE)
+        ) {
+            Text(stringResource(R.string.search_recent_clear), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
         }
     }
 }
 
-/** A long search is cut short here, so it doesn't take a line to itself. */
-private val RECENT_SEARCH_WIDTH = 280.dp
+private val RECENT_WIDTH = 560.dp
+private val RECENT_LINE = 40.dp
+private val RECENT_SIDE = 14.dp
+private val RECENT_ICON = 18.dp

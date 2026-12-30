@@ -14,16 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.domain.model.Video
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.mui.MuiScale
-import com.nuvio.tv.livetv.mui.MuiSearchModel
-import com.nuvio.tv.livetv.mui.MuiSearchTab
-import com.nuvio.tv.livetv.mui.MuiSearchTabs
 import com.nuvio.tv.livetv.mui.MuiSportsTopBar
 import com.nuvio.tv.livetv.mui.MuiTheme
-import com.nuvio.tv.livetv.mui.tabsFor
 import com.nuvio.tv.livetv.mui.SportsTab
-import com.nuvio.tv.livetv.ui.SearchScope
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
@@ -46,15 +40,6 @@ class EpisodesOnEveryScreenTest : EveryScreen("episodes") {
             SeasonTabs((1..12).toList(), 1, {}, selectedTabFocusRequester = remember { FocusRequester() })
             EpisodesRow((1..8).map { first.copy(id = "tt1:1:$it", episode = it) }, onEpisodeClick = {}, onToggleEpisodeWatched = {})
         }
-    }
-}
-
-/** Search's tabs. */
-class SearchTabsOnEveryScreenTest : EveryScreen("search tabs") {
-    @Composable override fun Page() {
-        val settings = LiveTvSettings(showInSidebar = true, onDemandEnabled = true)
-        val model = remember { MuiSearchModel("", settings, MuiSearchTab.EVERYTHING, tabsFor(settings), SearchScope(true, true, true), {}, {}) }
-        Column(Modifier.padding(vertical = 40.dp)) { MuiTheme { MuiSearchTabs(model, remember { FocusRequester() }, null, null, remember { FocusRequester() }, {}) } }
     }
 }
 

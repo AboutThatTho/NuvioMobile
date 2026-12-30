@@ -1941,6 +1941,7 @@
     <string name="search_start_subtitle_no_discover">Keşfet kapalı. En az 2 karakter girin</string>
     <string name="search_recent_title">Son aramalar</string>
     <string name="search_recent_clear">Geçmişi temizle</string>
+    <string name="cd_remove_recent_search">%1$s öğesini son aramalardan kaldır</string>
     <string name="search_voice_no_speech">Konuşma algılanamadı. Tekrar deneyin.</string>
     <string name="search_voice_mic_permission">Sesli arama için mikrofon izni gereklidir.</string>
     <string name="search_voice_failed">Ses tanıma başarısız oldu. Tekrar deneyin.</string>

@@ -1951,6 +1951,7 @@
     <string name="search_start_subtitle_no_discover">A Felfedezés ki van kapcsolva. Adj meg legalább 2 karaktert</string>
     <string name="search_recent_title">Legutóbbi keresések</string>
     <string name="search_recent_clear">Előzmények törlése</string>
+    <string name="cd_remove_recent_search">%1$s eltávolítása a legutóbbi keresésekből</string>
     <string name="search_voice_no_speech">Nem észleltem beszédet. Próbáld újra.</string>
     <string name="search_voice_mic_permission">A hangalapú kereséshez mikrofonengedély szükséges.</string>
     <string name="search_voice_failed">A hangfelismerés nem sikerült. Próbáld újra.</string>
