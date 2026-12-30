@@ -62,6 +62,7 @@ Everything since 1.3.0-beta.3.
 - Plex on a phone: approving the code in the browser no longer ends with a new code to approve.
 - Home: Down from the info bar at the top right goes back to the page in the Classic and Grid layouts with the hero turned off. The remote used to get stuck up there.
 - Home: right after setting up the app for the first time, Up from the big picture reaches the info bar at the top right. It used to need a restart first.
+- Player: after several videos in a row, a movie, stream or nuTube video no longer stops with "Failed to initialize player".
 - Pictures no longer go blank until you restart the app when other work in the app gets stuck: they now load on their own.
 - Pictures that couldn't load because the TV had just woken up, or memory was full, are tried again. Continue Watching no longer gives up on a picture after one bad moment.
 - Nuvio no longer slowly uses more memory the longer it stays open: the details it keeps about movies, shows and people now have a limit.

@@ -142,7 +142,7 @@ public final class VpnIptvBypass {
     }
 
     static synchronized void invalidate() {
-        for (OkHttpClient client : outsideClients.values()) client.connectionPool().evictAll();
+        for (OkHttpClient client : outsideClients.values()) VpnHttpClient.closeIdle(client);
         outsideClients.clear();
     }
 
