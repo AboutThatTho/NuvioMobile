@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -26,6 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.tv.material3.Icon
+import com.nuvio.tv.core.apps.AppTileArt
+import com.nuvio.tv.core.apps.AppTileLook
 import com.nuvio.tv.R
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -71,7 +74,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 @Composable
 fun InstalledAppCard(
     app: InstalledApp,
-    loadImage: suspend (InstalledApp, com.nuvio.tv.core.apps.AppTileShape) -> Bitmap?,
+    loadImage: suspend (InstalledApp, com.nuvio.tv.core.apps.AppTileShape, AppTileLook) -> Bitmap?,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -105,8 +108,9 @@ fun InstalledAppCard(
 ) {
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
-    val image by produceState(com.nuvio.tv.core.apps.AppTileImages.peek(app, tileShape), app.packageName, app.iconKey, tileShape) {
-        value = loadImage(app, tileShape)
+    val look = NuvioTheme.skin.appTiles
+    val image by produceState(com.nuvio.tv.core.apps.AppTileImages.peek(app, tileShape, look), app.packageName, app.iconKey, tileShape, look) {
+        value = loadImage(app, tileShape, look)
     }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
@@ -120,7 +124,8 @@ fun InstalledAppCard(
         com.nuvio.tv.core.apps.AppTileShape.SQUARE -> androidx.compose.ui.graphics.RectangleShape
         com.nuvio.tv.core.apps.AppTileShape.PILL -> RoundedCornerShape(50)
     }
-    val bannerArt = app.isTvApp && !tileShape.usesIcon
+    // A banner fills the tile, also one an icon pack gives an app that has none itself.
+    val bannerArt = !tileShape.usesIcon && (app.isTvApp || image?.let { AppTileArt.isWide(it) } == true)
     // The name under the tile: always on other screens; on Home only for the icon shapes, as the App names setting says
     // (a banner carries its own name, a pill shows it inside). Its room is kept while hidden, so the row doesn't jump.
     val nameUnder = !isPill && (showLabel || (tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.OFF))
@@ -159,6 +164,7 @@ fun InstalledAppCard(
                 border = when {
                     moving -> Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = cardShape)
                     isPill -> Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.10f)), shape = cardShape)
+                    look == AppTileLook.GLASS -> Border(BorderStroke(1.dp, glassEdge), shape = cardShape)
                     else -> Border.None
                 },
                 focusedBorder = if (quietFocus) Border.None else Border(
@@ -230,6 +236,12 @@ fun InstalledAppCard(
 }
 
 private const val DIMMED_ALPHA = 0.45f
+
+/** The light edge of a glass tile, brightest where the light falls on it. */
+private val glassEdge = Brush.linearGradient(
+    *listOf(0f to 0.69f, 0.3f to 0.25f, 0.65f to 0.15f, 1f to 0.44f)
+        .map { (at, light) -> at to Color.White.copy(alpha = light) }.toTypedArray() // theme-check: ok: light on the glass theme's tiles
+)
 
 /** Where the app is hidden (Home row, Apps page), when the screen shows it. */
 @Composable

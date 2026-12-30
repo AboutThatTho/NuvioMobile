@@ -47,6 +47,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.core.apps.AppTileArt
+import com.nuvio.tv.core.apps.AppTileLook
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppTileShape
 import com.nuvio.tv.core.apps.InstalledApp
@@ -102,7 +104,7 @@ internal fun AppTileStyleDialog(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            samples.forEach { app -> PreviewTile(app, shape) { a, s -> apps.image(a, s) } }
+                            samples.forEach { app -> PreviewTile(app, shape, apps::image) }
                         }
                         if (isSelected) Icon(Icons.Default.Check, stringResource(R.string.cd_selected), tint = ring, modifier = Modifier.size(20.dp))
                     }
@@ -114,8 +116,9 @@ internal fun AppTileStyleDialog(
 
 /** One small, non-focusable tile in [shape], drawn from the same art the real tile uses. */
 @Composable
-private fun PreviewTile(app: InstalledApp, shape: AppTileShape, load: suspend (InstalledApp, AppTileShape) -> Bitmap?) {
-    val bitmap by produceState<Bitmap?>(null, app.packageName, app.iconKey, shape) { value = load(app, shape) }
+private fun PreviewTile(app: InstalledApp, shape: AppTileShape, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?) {
+    val look = NuvioTheme.skin.appTiles
+    val bitmap by produceState<Bitmap?>(null, app.packageName, app.iconKey, shape, look) { value = load(app, shape, look) }
     val height: Dp = 40.dp
     val (width, clip: Shape) = when (shape) {
         AppTileShape.BANNER -> height * (16f / 9f) to RoundedCornerShape(8.dp) // theme-check: ok: the tile's own shape
@@ -137,7 +140,7 @@ private fun PreviewTile(app: InstalledApp, shape: AppTileShape, load: suspend (I
                 Text(app.label, color = Color.White, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = 6.dp))
             }
         } else {
-            Art(bitmap, if (shape == AppTileShape.BANNER && !app.isTvApp) ContentScale.Fit else ContentScale.Crop)
+            Art(bitmap, if (shape == AppTileShape.BANNER && !app.isTvApp && bitmap?.let { AppTileArt.isWide(it) } != true) ContentScale.Fit else ContentScale.Crop)
         }
     }
 }

@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppTileLook
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.ThemeChoice
 
@@ -116,6 +117,8 @@ class NuvioSkin(
     val outlinedTabs: Boolean = false,
     /** Live TV and Sports light their page with what is highlighted: the show's blurred picture, the teams' colours. */
     val litPages: Boolean = false,
+    /** What is behind the logos of Nuvio Launcher Icons. */
+    val appTiles: AppTileLook = AppTileLook.DARK,
     /** Light in the page's background; null: one colour. */
     val pageLight: SkinPageLight? = null,
     /** The font of titles and headings; null: the one picked in Settings. */
@@ -193,6 +196,7 @@ data class SkinSpec(
     val glow: Boolean = false,
     val outlinedTabs: Boolean = false,
     val litPages: Boolean = false,
+    val appTiles: AppTileLook = AppTileLook.DARK,
     val pageLight: SkinPageLight? = null,
     val headings: SkinFont? = null,
     val parts: SkinParts = SkinParts()
@@ -255,6 +259,7 @@ object NuvioSkins {
             glow = spec.glow,
             outlinedTabs = spec.outlinedTabs,
             litPages = spec.litPages,
+            appTiles = spec.appTiles,
             pageLight = spec.pageLight?.let { light -> on?.let { light.copy(light = it.surface(light.light)) } ?: light },
             headings = spec.headings?.family,
             parts = spec.parts
@@ -347,6 +352,7 @@ private val GLASS = run {
         glow = true,
         outlinedTabs = true,
         litPages = true,
+        appTiles = AppTileLook.GLASS,
         pages = SkinPagesSpec(card = card, raised = raised, focus = highlight, line = line, track = fixed(0x66B4BCCB)),
         // Nearly black, a little lighter in two corners: the glass takes its colour from the artwork behind it.
         pageLight = SkinPageLight(Color(0xFF3A3C42), listOf(0f to 0.75f, 0.40f to 0.22f, 0.70f to 0.08f, 1f to 0.50f))
@@ -399,6 +405,7 @@ private val MATERIAL = run {
         overlayButton = SkinTone.Clear(surfaceContainer, 0.92f),
         controlFocusRing = primary,
         pages = SkinPagesSpec(card = surfaceHigh, raised = surfaceHighest, focus = primaryContainer, line = line, track = SkinTone.Clear(outline, 0.45f)),
-        headings = SkinFont.ROBOTO_FLEX
+        headings = SkinFont.ROBOTO_FLEX,
+        appTiles = AppTileLook.PASTEL
     )
 }

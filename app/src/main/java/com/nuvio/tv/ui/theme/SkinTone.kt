@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.luminance
 import kotlin.math.atan2
 import kotlin.math.cbrt
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.pow
 import kotlin.math.sin
 
@@ -147,6 +148,13 @@ private fun pastel(hue: Float, chroma: Float, tone: Float): Color {
             return Color(rgb[0].coerceIn(0f, 1f), rgb[1].coerceIn(0f, 1f), rgb[2].coerceIn(0f, 1f), 1f, ColorSpaces.LinearSrgb).convert(ColorSpaces.Srgb)
         strength -= CHROMA_STEP / 2
     }
+}
+
+/** This colour's hue at a Material [chroma] and [tone]; a colour with little hue of its own gets less of it. */
+internal fun Color.pastelOf(chroma: Float, tone: Float): Color {
+    val lab = convert(ColorSpaces.Oklab)
+    val own = hypot(lab.green, lab.blue)
+    return pastel(seenHue(), chroma * (own / 0.03f).coerceAtMost(1f), tone)
 }
 
 /** White, black, or too grey to have a hue worth using. */

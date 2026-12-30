@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppTileLook
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -167,6 +168,7 @@ private class ThemeReader(private val file: JsonObject) {
             glow = effects.flag("glow"),
             outlinedTabs = effects.flag("outlinedTabs"),
             litPages = effects.flag("litPages"),
+            appTiles = effects.value("appTiles") { v -> AppTileLook.entries.firstOrNull { it.name.equals((v as? JsonPrimitive)?.content, ignoreCase = true) } } ?: plain.appTiles,
             pageLight = light(),
             headings = font(),
             parts = plain.parts.run {
@@ -217,7 +219,7 @@ private class ThemeReader(private val file: JsonObject) {
     private inner class Part(private val name: String) {
         private val values = file[name] as? JsonObject ?: JsonObject(emptyMap())
 
-        private fun <T> value(key: String, read: (JsonElement) -> T?): T? {
+        fun <T> value(key: String, read: (JsonElement) -> T?): T? {
             val found = values[key] ?: return null
             return read(found) ?: null.also { changed += "$name.$key" }
         }
@@ -297,6 +299,7 @@ private class ThemeWriter(private val spec: SkinSpec) {
         spec.pages?.run { putJsonObject("pages") { tone("card", card); tone("raised", raised); tone("highlight", focus); tone("line", line); tone("track", track) } }
         putJsonObject("effects") {
             put("glow", spec.glow); put("outlinedTabs", spec.outlinedTabs); put("litPages", spec.litPages); put("softRows", spec.softRows)
+            put("appTiles", spec.appTiles.name.lowercase())
         }
         spec.pageLight?.let { light ->
             putJsonObject("pageLight") {

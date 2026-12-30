@@ -113,9 +113,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val iconPacks: IconPackSettingsViewModel = hiltViewModel()
     val iconPackState by iconPacks.uiState.collectAsStateWithLifecycle()
     var showIconPackDialog by remember { mutableStateOf(false) }
-    val packName = iconPackState.selectedIconPackPackage?.let { selected ->
-        iconPackState.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
-    }
 
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
@@ -270,7 +267,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             label = stringResource(R.string.appearance_icon_pack_row_title),
             icon = Icons.Default.Palette,
             description = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.launcher_settings_icon_pack_desc)),
-            value = packName ?: stringResource(R.string.launcher_settings_none),
+            value = iconPackState.selectedIconPackName ?: stringResource(R.string.launcher_settings_none),
             chevron = true,
             onClick = {
                 iconPacks.refresh()
@@ -452,6 +449,9 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             installedPacks = iconPackState.installedIconPacks,
             selectedPackage = iconPackState.selectedIconPackPackage,
             isLoading = iconPackState.isLoadingIconPacks,
+            ownPackInstalled = iconPacks.ownPackInstalled.collectAsState().value,
+            ownPackStatus = iconPacks.ownPackStatus?.collectAsState()?.value,
+            onDownloadOwnPack = iconPacks::downloadOwnPack,
             onSelect = { pkg ->
                 iconPacks.select(pkg)
                 showIconPackDialog = false
