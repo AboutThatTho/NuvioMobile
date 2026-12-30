@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"பார்த்த வரலாற்றையும் இயக்க முன்னேற்றத்தையும் சாதனங்களுக்கிடையே ஒத்திசை"</string>
+    <string name="wetrakr_connected_as">"%1$s ஆக இணைக்கப்பட்டுள்ளது"</string>
+    <string name="wetrakr_account_fallback">"WeTrakr பயனர்"</string>
+    <string name="wetrakr_awaiting_instruction">"QR குறியீட்டை ஸ்கேன் செய்யவும், அல்லது கீழே உள்ள முகவரியில் இந்தக் குறியீட்டை உள்ளிடவும்."</string>
+    <string name="wetrakr_qr_description">"உங்கள் WeTrakr கணக்கை இணைக்க QR குறியீடு"</string>
+    <string name="wetrakr_disconnect_title">"WeTrakr ஐத் துண்டிக்கவா?"</string>
+    <string name="wetrakr_disconnect_subtitle">"இந்தச் சுயவிவரத்தில் இருந்து பார்வைப் புதுப்பிப்புகளை அனுப்புவதை நிறுத்து. உங்கள் WeTrakr வரலாறு அப்படியே இருக்கும்."</string>
+    <string name="wetrakr_missing_client">"இந்தப் பதிப்பில் WeTrakr இணைப்பு கிடையாது."</string>
+    <string name="wetrakr_access_denied">"இணைப்பு நிராகரிக்கப்பட்டது. கணக்கை இணைக்க மீண்டும் முயலவும்."</string>
+    <string name="wetrakr_rate_limited">"WeTrakr கோரிக்கை வரம்பு எட்டப்பட்டது. வரம்பு மீட்டமைந்ததும் ஒத்திசைவு தொடரும்."</string>
+    <string name="wetrakr_error_code_expired">"WeTrakr குறியீடு காலாவதியானது. மீண்டும் தொடங்கவும்."</string>
+    <string name="wetrakr_error_authorization_revoked">"WeTrakr அங்கீகாரம் ரத்தானது. மீண்டும் இணைக்கவும்."</string>
+    <string name="wetrakr_error_network">"WeTrakr ஐ அடைய முடியவில்லை. மீண்டும் முயலவும்."</string>
+</resources>

@@ -10,7 +10,8 @@ import com.nuvio.tv.domain.model.WatchProgress
  */
 private val percentOnlyResumeProviders = setOf(
     TrackingProviderId.MDBLIST.storageId,
-    TrackingProviderId.SIMKL.storageId
+    TrackingProviderId.SIMKL.storageId,
+    TrackingProviderId.WETRAKR.storageId
 )
 
 /**

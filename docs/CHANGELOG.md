@@ -434,6 +434,9 @@ Everything since 1.3.0-beta.3.
 - nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
 - Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.
+- New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
+- Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
+- Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
 
 ## 1.3.0-beta.3
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Sinhronizuj istoriju gledanja i napredak reprodukcije između uređaja</string>
+    <string name="wetrakr_connected_as">Povezan kao %1$s</string>
+    <string name="wetrakr_account_fallback">WeTrakr korisnik</string>
+    <string name="wetrakr_awaiting_instruction">Skenirajte QR kod ili unesite ovaj kod na adresi ispod.</string>
+    <string name="wetrakr_qr_description">QR kod za povezivanje WeTrakr naloga</string>
+    <string name="wetrakr_disconnect_title">Prekinuti vezu sa WeTrakr-om?</string>
+    <string name="wetrakr_disconnect_subtitle">Prestani da šalješ ažuriranja gledanja sa ovog profila. Vaša WeTrakr istorija se čuva.</string>
+    <string name="wetrakr_missing_client">WeTrakr povezivanje nije dostupno u ovoj verziji.</string>
+    <string name="wetrakr_access_denied">Povezivanje je odbijeno. Pokušajte ponovo da povežete nalog.</string>
+    <string name="wetrakr_rate_limited">Dostignut je limit zahteva za WeTrakr. Sinhronizacija će se nastaviti kada se limit resetuje.</string>
+    <string name="wetrakr_error_code_expired">WeTrakr kod je istekao. Počnite ponovo.</string>
+    <string name="wetrakr_error_authorization_revoked">WeTrakr autorizacija je opozvana. Povežite se ponovo.</string>
+    <string name="wetrakr_error_network">Nije moguće pristupiti WeTrakr-u. Pokušajte ponovo.</string>
+</resources>

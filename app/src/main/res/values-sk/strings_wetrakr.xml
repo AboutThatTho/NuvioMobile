@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Synchronizovať históriu sledovania a priebeh prehrávania naprieč zariadeniami</string>
+    <string name="wetrakr_connected_as">Pripojené ako %1$s</string>
+    <string name="wetrakr_account_fallback">Používateľ WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Naskenujte QR kód alebo zadajte tento kód na adrese nižšie.</string>
+    <string name="wetrakr_qr_description">QR kód na pripojenie vášho účtu WeTrakr</string>
+    <string name="wetrakr_disconnect_title">Odpojiť WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Prestať odosielať aktualizácie o sledovaní z tohto profilu. Vaša história na WeTrakr sa zachová.</string>
+    <string name="wetrakr_missing_client">Pripojenie WeTrakr nie je v tejto verzii dostupné.</string>
+    <string name="wetrakr_access_denied">Pripojenie bolo odmietnuté. Skúste znova pripojiť svoj účet.</string>
+    <string name="wetrakr_rate_limited">Bol dosiahnutý limit požiadaviek WeTrakr. Synchronizácia sa obnoví po resetovaní limitu.</string>
+    <string name="wetrakr_error_code_expired">Platnosť kódu WeTrakr vypršala. Začnite znova.</string>
+    <string name="wetrakr_error_authorization_revoked">Autorizácia WeTrakr bola zrušená. Pripojte sa znova.</string>
+    <string name="wetrakr_error_network">Nezadarilo sa spojiť so službou WeTrakr. Skúste to znova.</string>
+</resources>

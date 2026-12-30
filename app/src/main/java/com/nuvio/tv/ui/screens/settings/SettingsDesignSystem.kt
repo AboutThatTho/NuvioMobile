@@ -763,7 +763,9 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary
+    valueColor: Color = NuvioTheme.colors.TextSecondary,
+    /** A logo that isn't an SVG. */
+    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
@@ -802,9 +804,10 @@ internal fun SettingsActionRow(
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (leadingRawIconRes != null) {
+            val artwork = leadingPainter ?: leadingRawIconRes?.let { rememberRawSvgPainter(it, leadingArtworkSize) }
+            if (artwork != null) {
                 Image(
-                    painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
+                    painter = artwork,
                     contentDescription = null,
                     modifier = Modifier
                         .size(leadingArtworkSize)

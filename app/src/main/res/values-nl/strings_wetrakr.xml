@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Synchroniseer kijkgeschiedenis en afspeelvoortgang tussen apparaten</string>
+    <string name="wetrakr_connected_as">Verbonden als %1$s</string>
+    <string name="wetrakr_account_fallback">WeTrakr-gebruiker</string>
+    <string name="wetrakr_awaiting_instruction">Scan de QR-code of voer deze code in op het onderstaande adres.</string>
+    <string name="wetrakr_qr_description">QR-code om je WeTrakr-account te verbinden</string>
+    <string name="wetrakr_disconnect_title">Verbinding met WeTrakr verbreken?</string>
+    <string name="wetrakr_disconnect_subtitle">Dit profiel stuurt dan geen kijkgegevens meer naar WeTrakr. Je WeTrakr-geschiedenis blijft bewaard.</string>
+    <string name="wetrakr_missing_client">WeTrakr-verbinding is niet beschikbaar in deze build.</string>
+    <string name="wetrakr_access_denied">De verbinding is geweigerd. Probeer het opnieuw om je account te verbinden.</string>
+    <string name="wetrakr_rate_limited">De verzoeklimiet van WeTrakr is bereikt. Het synchroniseren gaat verder zodra de limiet is gereset.</string>
+    <string name="wetrakr_error_code_expired">De WeTrakr-code is verlopen. Begin opnieuw.</string>
+    <string name="wetrakr_error_authorization_revoked">De WeTrakr-autorisatie is ingetrokken. Koppel opnieuw.</string>
+    <string name="wetrakr_error_network">Kan WeTrakr niet bereiken. Probeer het opnieuw.</string>
+</resources>

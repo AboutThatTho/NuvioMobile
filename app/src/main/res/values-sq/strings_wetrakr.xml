@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"Sinkronizo historikun e shikimit dhe ecurinë mes pajisjeve"</string>
+    <string name="wetrakr_connected_as">"I lidhur si %1$s"</string>
+    <string name="wetrakr_account_fallback">"Përdorues WeTrakr"</string>
+    <string name="wetrakr_awaiting_instruction">"Skano kodin QR, ose fut këtë kod te adresa më poshtë."</string>
+    <string name="wetrakr_qr_description">"Kodi QR për të lidhur llogarinë WeTrakr"</string>
+    <string name="wetrakr_disconnect_title">"Të shkëputet WeTrakr?"</string>
+    <string name="wetrakr_disconnect_subtitle">"Ndalo dërgimin e përditësimeve të shikimit nga ky profil. Historiku në WeTrakr ruhet."</string>
+    <string name="wetrakr_missing_client">"Lidhja me WeTrakr nuk ofrohet në këtë version."</string>
+    <string name="wetrakr_access_denied">"Lidhja u refuzua. Provo përsëri për të lidhur llogarinë."</string>
+    <string name="wetrakr_rate_limited">"U arrit kufiri i kërkesave të WeTrakr. Sinkronizimi vazhdon pasi të rivendoset kufiri."</string>
+    <string name="wetrakr_error_code_expired">Kodi WeTrakr ka skaduar. Fillo përsëri.</string>
+    <string name="wetrakr_error_authorization_revoked">Autorizimi WeTrakr u anulua. Lidhu përsëri.</string>
+    <string name="wetrakr_error_network">Nuk mund të arrihet WeTrakr. Provo përsëri.</string>
+</resources>

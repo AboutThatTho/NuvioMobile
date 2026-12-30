@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">مزامنة سجل المشاهدة وتقدّم التشغيل عبر الأجهزة</string>
+    <string name="wetrakr_connected_as">متصل باسم %1$s</string>
+    <string name="wetrakr_account_fallback">مستخدم WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">امسح رمز QR، أو أدخل هذا الرمز على الرابط أدناه.</string>
+    <string name="wetrakr_qr_description">رمز QR لربط حساب WeTrakr</string>
+    <string name="wetrakr_disconnect_title">فصل WeTrakr؟</string>
+    <string name="wetrakr_disconnect_subtitle">إيقاف إرسال تحديثات المشاهدة من هذا الملف الشخصي. يُحتفظ بسجل WeTrakr.</string>
+    <string name="wetrakr_missing_client">اتصال WeTrakr غير متاح في هذه النسخة.</string>
+    <string name="wetrakr_access_denied">رُفض الاتصال. حاول مجددًا لربط حسابك.</string>
+    <string name="wetrakr_rate_limited">بلغ WeTrakr الحد الأقصى للطلبات. ستستأنف المزامنة عند تجدّد الحد.</string>
+    <string name="wetrakr_error_code_expired">انتهت صلاحية رمز WeTrakr. ابدأ من جديد.</string>
+    <string name="wetrakr_error_authorization_revoked">تم إلغاء تفويض WeTrakr. اربط من جديد.</string>
+    <string name="wetrakr_error_network">تعذر الوصول إلى WeTrakr. حاول مجددًا.</string>
+</resources>

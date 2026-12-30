@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Sinkronkan riwayat tontonan dan progres pemutaran antar perangkat</string>
+    <string name="wetrakr_connected_as">Terhubung sebagai %1$s</string>
+    <string name="wetrakr_account_fallback">Pengguna WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Pindai kode QR, atau masukkan kode ini di alamat berikut.</string>
+    <string name="wetrakr_qr_description">Kode QR untuk menghubungkan akun WeTrakr Anda</string>
+    <string name="wetrakr_disconnect_title">Putuskan WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Berhenti mengirim pembaruan tontonan dari profil ini. Riwayat WeTrakr Anda tetap disimpan.</string>
+    <string name="wetrakr_missing_client">Koneksi WeTrakr tidak tersedia pada build ini.</string>
+    <string name="wetrakr_access_denied">Koneksi ditolak. Coba lagi untuk menghubungkan akun Anda.</string>
+    <string name="wetrakr_rate_limited">Batas permintaan WeTrakr telah tercapai. Sinkronisasi akan dilanjutkan setelah batas direset.</string>
+    <string name="wetrakr_error_code_expired">Kode WeTrakr kedaluwarsa. Mulai lagi.</string>
+    <string name="wetrakr_error_authorization_revoked">Otorisasi WeTrakr dicabut. Hubungkan lagi.</string>
+    <string name="wetrakr_error_network">Tidak dapat menjangkau WeTrakr. Coba lagi.</string>
+</resources>

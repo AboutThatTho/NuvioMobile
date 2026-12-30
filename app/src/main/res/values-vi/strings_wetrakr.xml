@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Đồng bộ lịch sử đã xem và tiến trình phát lại trên các thiết bị</string>
+    <string name="wetrakr_connected_as">Đã kết nối với %1$s</string>
+    <string name="wetrakr_account_fallback">Người dùng WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Quét mã QR hoặc nhập mã này tại địa chỉ bên dưới.</string>
+    <string name="wetrakr_qr_description">Mã QR để kết nối tài khoản WeTrakr của bạn</string>
+    <string name="wetrakr_disconnect_title">Ngắt kết nối WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Dừng gửi cập nhật xem từ hồ sơ này. Lịch sử WeTrakr của bạn vẫn được giữ lại.</string>
+    <string name="wetrakr_missing_client">Kết nối WeTrakr không có sẵn trong bản dựng này.</string>
+    <string name="wetrakr_access_denied">Kết nối bị từ chối. Vui lòng thử lại để kết nối tài khoản của bạn.</string>
+    <string name="wetrakr_rate_limited">Đã đạt giới hạn yêu cầu của WeTrakr. Quá trình đồng bộ sẽ tiếp tục sau khi giới hạn được đặt lại.</string>
+    <string name="wetrakr_error_code_expired">Mã WeTrakr đã hết hạn. Vui lòng bắt đầu lại.</string>
+    <string name="wetrakr_error_authorization_revoked">Ủy quyền WeTrakr đã bị thu hồi. Vui lòng kết nối lại.</string>
+    <string name="wetrakr_error_network">Không thể kết nối với WeTrakr. Vui lòng thử lại.</string>
+</resources>
