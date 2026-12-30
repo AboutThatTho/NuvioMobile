@@ -41,6 +41,10 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("song") data class QueueSong(val song: StoredSong, val next: Boolean) : PhoneSays
     /** One of [TvState.songs], at [at] in them: plays it now, or takes it off. */
     @Serializable @SerialName("waiting_song") data class PickSong(val id: String, val at: Int, val remove: Boolean) : PhoneSays
+    /** The song [id] that is on or in the queue goes into Liked Songs, or out. */
+    @Serializable @SerialName("like") data class Like(val id: String, val on: Boolean) : PhoneSays
+    /** The same for one of [TvState.playlists]; no [playlist]: a new one. */
+    @Serializable @SerialName("playlist") data class InPlaylist(val id: String, val playlist: String, val on: Boolean) : PhoneSays
     /** The video of [TvState.given] opens on the phone, so the TV closes it. */
     @Serializable @SerialName("took") data class Took(val number: Long) : PhoneSays
     /** One of [OnTvFilm.audio] or [OnTvFilm.subtitles], by its id. */
@@ -93,6 +97,11 @@ internal data class WaitingVideo(
 @Serializable
 @Immutable
 internal data class WaitingSong(val id: String, val title: String, val artist: String, val picture: String? = null, val by: String? = null)
+
+/** A playlist of Music on the TV. [has]: the song that is on is in it. */
+@Serializable
+@Immutable
+internal data class OnTvPlaylist(val id: String, val name: String, val has: Boolean = false)
 
 /** What the phone asks the TV to play. The TV finds its own source for it. */
 @Serializable
@@ -203,6 +212,10 @@ internal data class TvState(
     /** What plays after a nuTube video, and after a song. */
     val videos: List<WaitingVideo> = emptyList(),
     val songs: List<WaitingSong> = emptyList(),
+    /** The [song] with its album and artist, and whether it is in Liked Songs; null from a TV that can't be told to like it. */
+    val songFacts: StoredSong? = null,
+    val liked: Boolean? = null,
+    val playlists: List<OnTvPlaylist> = emptyList(),
     val film: OnTvFilm? = null,
     val game: OnTvGame? = null,
     val given: GivenVideo? = null,
@@ -233,7 +246,7 @@ internal fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }
 /** Messages on the wire: a length, then JSON. */
 internal object TvLinkWire {
     private const val MAX_BYTES = 65_536
-    /** From a phone that was let in: a list of songs is long. */
+    /** Once let in: a list of songs is long. */
     const val MAX_BYTES_KNOWN = 1_048_576
     private val json = Json { ignoreUnknownKeys = true; explicitNulls = false; coerceInputValues = true }
 
@@ -241,7 +254,7 @@ internal object TvLinkWire {
     fun send(out: DataOutputStream, message: TvSays) = write(out, json.encodeToString(TvSays.serializer(), message))
     /** The next message, or null for one this version doesn't know. */
     fun fromPhone(input: DataInputStream, maxBytes: Int = MAX_BYTES): PhoneSays? = read(input, maxBytes).let { runCatching { json.decodeFromString(PhoneSays.serializer(), it) }.getOrNull() }
-    fun fromTv(input: DataInputStream): TvSays? = read(input).let { runCatching { json.decodeFromString(TvSays.serializer(), it) }.getOrNull() }
+    fun fromTv(input: DataInputStream, maxBytes: Int = MAX_BYTES): TvSays? = read(input, maxBytes).let { runCatching { json.decodeFromString(TvSays.serializer(), it) }.getOrNull() }
 
     private fun write(out: DataOutputStream, text: String) {
         val bytes = text.toByteArray()

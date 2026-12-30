@@ -37,7 +37,7 @@ internal class TvLinkClient private constructor(
     fun listen(onState: (TvState) -> Unit) {
         runCatching {
             socket.soTimeout = TvLinkServer.SILENCE_MS
-            while (true) (TvLinkWire.fromTv(input) as? TvSays.State)?.let { onState(it.state) }
+            while (true) (TvLinkWire.fromTv(input, TvLinkWire.MAX_BYTES_KNOWN) as? TvSays.State)?.let { onState(it.state) }
         }
         close()
     }

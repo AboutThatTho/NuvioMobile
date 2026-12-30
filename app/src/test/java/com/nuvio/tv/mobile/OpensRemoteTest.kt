@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -92,7 +93,7 @@ class OpensRemoteTest {
         assertTrue(PhoneTvPages.isOpen)
         assertEquals("home", nav.currentDestination?.route)
         compose.onNodeWithText("Heat").assertIsDisplayed()
-        compose.onNodeWithText(RuntimeEnvironment.getApplication().getString(R.string.tv_link_remote)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(RuntimeEnvironment.getApplication().getString(R.string.tv_link_remote)).assertIsDisplayed()
         touch.picture(compose, "opens-remote")
         // Closed by hand it stays closed until something else is started.
         compose.runOnIdle { PhoneTvPages.close() }

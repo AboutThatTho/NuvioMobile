@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">To není kód z TV. Zkuste to znovu.</string>
     <string name="tv_link_dont_allow">Nepovolit</string>
     <string name="tv_link_not_now">Na %1$s nikdo neodpověděl. Vyberte ji a zeptejte se znovu.</string>
+    <string name="tv_link_bar">Lišta pro připojení k TV</string>
+    <string name="tv_link_bar_sub">Dole na obrazovce, když je poblízku TV. Když je vypnutá, najdete „Přehrát na TV“ pod Více.</string>
+    <string name="tv_link_bar_hidden">„Přehrát na TV“ je teď pod Více. Lištu vrátíte v Nastavení › Lišta nabídky.</string>
 </resources>

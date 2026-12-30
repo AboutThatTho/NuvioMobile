@@ -49,7 +49,15 @@ internal object MobileAppBar {
 
     fun set(context: Context, on: Boolean) { store(context).edit().putBoolean("on", on).apply(); changes++ }
 
-    /** After Setup Sync wrote the setting. */
+    /** Whether a TV that is around has its bar, [MobileOnTvBar], before it is connected. */
+    fun showsTv(context: Context): Boolean {
+        changes
+        return store(context).getBoolean("tv", true)
+    }
+
+    fun showTv(context: Context, on: Boolean) { store(context).edit().putBoolean("tv", on).apply(); changes++ }
+
+    /** After Setup Sync wrote the settings. */
     fun reload() { changes++ }
 }
 
@@ -100,4 +108,12 @@ internal fun AppBarRow() {
     val context = LocalContext.current
     val on = MobileAppBar.on(context)
     SettingsToggleRow(stringResource(R.string.phone_app_bar), stringResource(R.string.phone_app_bar_sub), checked = on, onToggle = { MobileAppBar.set(context, !on) })
+}
+
+/** Settings › Menu Bar: brings back the bar to connect to a TV once its X has hidden it. */
+@Composable
+internal fun TvBarRow() {
+    val context = LocalContext.current
+    val on = MobileAppBar.showsTv(context)
+    SettingsToggleRow(stringResource(R.string.tv_link_bar), stringResource(R.string.tv_link_bar_sub), checked = on, onToggle = { MobileAppBar.showTv(context, !on) })
 }

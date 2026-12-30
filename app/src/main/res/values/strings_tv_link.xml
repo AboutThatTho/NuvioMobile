@@ -36,4 +36,7 @@
     <string name="tv_link_box_wrong">That isn\'t the code on the TV. Try again.</string>
     <string name="tv_link_dont_allow">Don\'t Allow</string>
     <string name="tv_link_not_now">Nobody answered on %1$s. Choose it to ask again.</string>
+    <string name="tv_link_bar">Connect to TV Bar</string>
+    <string name="tv_link_bar_sub">At the bottom of the screen while a TV is nearby. When it\'s off, Play on TV is under More.</string>
+    <string name="tv_link_bar_hidden">Play on TV is under More now. To bring the bar back, go to Settings › Menu Bar.</string>
 </resources>
