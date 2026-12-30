@@ -515,7 +515,7 @@ class ProfileSettingsSyncService @Inject constructor(
                         put(key.name, encoded)
                     }
                 }
-                put(feature, serialized)
+                put(feature, if (feature == TrackingSourceSync.FEATURE) TrackingSourceSync.toAccount(serialized) else serialized)
             }
         }
 
@@ -533,13 +533,13 @@ class ProfileSettingsSyncService @Inject constructor(
         applyingRemoteBlob = true
         try {
             syncedFeatures.forEach { feature ->
-                val featureJson = featuresJson[feature]?.jsonObject ?: return@forEach
+                val featureJson = featuresJson[feature]?.jsonObject?.let { if (feature == TrackingSourceSync.FEATURE) TrackingSourceSync.chosen(it) else it } ?: return@forEach
                 if (feature == PluginDataStore.FEATURE) {
                     if(com.nuvio.tv.settings.sharing.SharingTransfer.coreAllowed(feature,"group_streams_by_repository",profileId,matchSource,matchSource==null)) importPluginSettings(profileId, featureJson)
                     return@forEach
                 }
                 profileDataStoreFactory.get(profileId, feature).edit { mutablePrefs ->
-                    val policyEntries=mutablePrefs.asMap().filterKeys { !com.nuvio.tv.settings.sharing.SharingTransfer.coreAllowed(feature,it.name,profileId,matchSource,matchSource==null) }
+                    val policyEntries=mutablePrefs.asMap().filterKeys { (feature == TrackingSourceSync.FEATURE && TrackingSourceSync.unclear(featuresJson[feature]?.jsonObject, it.name)) || !com.nuvio.tv.settings.sharing.SharingTransfer.coreAllowed(feature,TrackingSourceSync.ruledBy(it.name),profileId,matchSource,matchSource==null) }
                     val preservedEntries = captureLocalOnlyPreferenceEntries(feature, mutablePrefs)
                     val priorDiscoverLocation = if (feature == "layout_settings") {
                         mutablePrefs[stringPreferencesKey("discover_location")]
@@ -722,6 +722,9 @@ class ProfileSettingsSyncService @Inject constructor(
     }
 
     private fun buildFeatureSignature(prefs: Preferences, feature: String = ""): String {
+        if (feature == TrackingSourceSync.FEATURE) {
+            return buildFeatureSignature(JsonObject(prefs.asMap().entries.mapNotNull { (key, value) -> encodePreferenceValue(value)?.let { key.name to it } }.toMap()), feature)
+        }
         return prefs.asMap()
             .entries
             .mapNotNull { (key, rawValue) ->
@@ -735,7 +738,7 @@ class ProfileSettingsSyncService @Inject constructor(
     }
 
     private fun buildFeatureSignature(featureJson: JsonObject, feature: String = ""): String {
-        return featureJson.entries
+        return (if (feature == TrackingSourceSync.FEATURE) TrackingSourceSync.chosen(featureJson) else featureJson).entries
             .filterNot { (key, _) -> shouldExcludePreferenceFromProfileSettingsSync(feature, key) }
             .sortedBy { it.key }
             .joinToString(separator = "|") { (key, value) -> "$key=$value" }

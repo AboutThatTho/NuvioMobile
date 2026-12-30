@@ -87,6 +87,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var playerSettings: dagger.Lazy<com.nuvio.tv.data.local.PlayerSettingsDataStore>
     @Inject lateinit var sharingAuth: dagger.Lazy<com.nuvio.tv.core.auth.AuthManager>
     @Inject lateinit var libraryStatusAutomation: dagger.Lazy<LibraryStatusAutomation>
+    @Inject lateinit var trackingSourceRepair: dagger.Lazy<com.nuvio.tv.core.tracking.TrackingSourceRepair>
     @Inject lateinit var homeCatalogPrefetcher: dagger.Lazy<HomeCatalogPrefetcher>
 
     private val appStartupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -226,6 +227,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             runCatching { startupSyncService.get() }
             runCatching { simklAnimeIdPreferenceHolder.get() }
             runCatching { serverUserStateProjection.get().start() }
+            runCatching { trackingSourceRepair.get().start() }
             // Keeps this app's own accessibility service switched on once the phone setup has
             // granted the permission. Reads system settings, so it runs off the main thread.
             runCatching { com.nuvio.tv.core.launcher.AccessibilityWatchdog.start(this) }
