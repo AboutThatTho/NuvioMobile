@@ -113,7 +113,7 @@ class PrivatePinTest {
         var closed = 0
         val sent = mutableListOf<String>()
         show { PinInputDialog("Enter PIN", "PIN", "OK", length = 4, wrong = false, onDismiss = { closed++ }, onConfirm = { sent += it }) }
-        fun type(vararg keys: Key) = keys.forEach { key ->
+        fun type(keys: List<Key>) = keys.forEach { key ->
             compose.onNode(hasContentDescription("PIN", substring = true)).performKeyInput { pressKey(key) }
             compose.mainClock.advanceTimeBy(100)
         }
@@ -121,10 +121,10 @@ class PrivatePinTest {
             compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
             compose.mainClock.advanceTimeBy(100)
         }
-        type(Key.DirectionLeft, Key.DirectionRight); back()
+        type(listOf(Key.DirectionLeft, Key.DirectionRight)); back()
         assertEquals(0, closed)
-        type(Key.DirectionDown, Key.DirectionCenter, Key.DirectionDown, Key.DirectionDown, Key.DirectionLeft)
-        type(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft)
+        type(listOf(Key.DirectionDown, Key.DirectionCenter, Key.DirectionDown, Key.DirectionDown, Key.DirectionLeft))
+        type(listOf(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft))
         assertEquals(listOf("1507", "1111"), sent)
         back()
         assertEquals(1, closed)
