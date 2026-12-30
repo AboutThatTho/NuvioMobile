@@ -41,6 +41,8 @@ import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.domain.model.AppTheme
+import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
@@ -342,16 +344,79 @@ class MusicNowPlayingWideTest {
         compose.assertNothingCutOff { settle() }
     }
 
-    @Test fun `on a TV, a radio station`() {
+    private val station = RadioStation(
+        "1", "CFNY 102.1 \"The Edge\" Toronto, ON (MP3)", "https://a.invalid/stream", null, "Canada", "CA",
+        listOf("commercial", "modern rock", "toronto"), "MP3", 128, "https://edge.invalid"
+    )
+
+    private fun openStation(onAir: String?) {
+        RadioLibrary.recordPlayed(station)
+        val song = station.toSong().copy(thumbnailUrl = art)
+        RadioSongLike.noteOnAir(song.videoId, onAir ?: "")
+        open(song.copy(artist = onAir ?: song.artist)) { copy(videoAvailable = false, videoSong = null) }
+    }
+
+    @Test fun `on a TV, a radio station has its own buttons and the song on air has others`() {
         asTelevision()
-        open(Song(RadioStation.ID_PREFIX + "1", "Radio Paradise Main Mix", "Eureka, California", art, localUri = "https://a.invalid/stream")) { copy(videoAvailable = false, videoSong = null) }
+        openStation("Justice, Tame Impala, SZA, and a Whole Orchestra - $long")
         screen.picture(compose, "tv radio")
+        compose.onNodeWithText("Info").assertDoesNotExist()
+        compose.onNodeWithText("(MP3)", substring = true).assertDoesNotExist()
         compose.assertNothingCutOff { settle() }
         light("Pause")
-        go(Key.DirectionUp, "Info")
+        listOf("Previous", "Next", "Next").forEach { go(Key.DirectionRight, it) }
+        go(Key.DirectionUp, "Favorite")
+        screen.picture(compose, "tv radio favorite")
+        go(Key.DirectionRight, "Collections")
+        screen.picture(compose, "tv radio collections")
+        go(Key.DirectionUp, "Playlist")
+        screen.picture(compose, "tv radio playlist")
+        go(Key.DirectionLeft, "Like")
+        screen.picture(compose, "tv radio like")
+        go(Key.DirectionDown, "Favorite")
         go(Key.DirectionDown, "Pause")
-        repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
-        go(Key.DirectionRight, "Like")
+    }
+
+    @Test fun `on a TV, an ad on the radio can't be liked, and takes the highlight to Pause`() {
+        asTelevision()
+        openStation("Tame Impala - Let It Happen")
+        light("Like")
+        RadioSongLike.noteOnAir(RadioStation.ID_PREFIX + "1", "Amazon - Uncharted - Amazon Promo")
+        settle(); settle()
+        compose.onNodeWithContentDescription("Like").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Pause").assertIsFocused()
+        screen.picture(compose, "tv radio ad")
+        go(Key.DirectionUp, "Favorite")
+    }
+
+    @Test fun `on a TV, a station that doesn't name its songs`() {
+        asTelevision()
+        openStation(null)
+        screen.picture(compose, "tv radio no song")
+        compose.onNodeWithContentDescription("Like").assertDoesNotExist()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test @Config(qualifiers = "w768dp-h432dp-land-television-xhdpi") fun `on a TV with everything drawn large, a radio station`() {
+        asTelevision()
+        openStation("Justice, Tame Impala, SZA, and a Whole Orchestra - $long")
+        screen.picture(compose, "tv radio large")
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun `on a tablet on its side, a radio station`() {
+        screen.touch()
+        openStation("Tame Impala - Let It Happen")
+        screen.picture(compose, "tablet radio")
+        compose.assertTapsFit()
+    }
+
+    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun `on a phone on its side, a radio station`() {
+        screen.touch()
+        openStation("Tame Impala - Let It Happen")
+        screen.picture(compose, "phone side radio")
+        light("Favorite") // Scrolls to it
+        screen.picture(compose, "phone side radio cards")
     }
 
     @Test @Config(qualifiers = "w768dp-h432dp-land-television-xhdpi") fun `on a TV with everything drawn large`() {

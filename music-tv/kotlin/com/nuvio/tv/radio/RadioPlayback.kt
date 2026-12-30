@@ -45,8 +45,13 @@ object RadioPlayback {
     fun liveTitle(metadata: Metadata): String? {
         for (i in 0 until metadata.length()) {
             val entry = metadata.get(i)
-            if (entry is IcyInfo) return entry.title?.trim()?.takeIf { it.isNotBlank() && it != "-" }
+            if (entry is IcyInfo) return entry.title?.let(::tidyTitle)?.takeIf { it.isNotBlank() }
         }
         return null
     }
+
+    /** Lone symbols a station leaves at the ends of "Artist - Title", where it had nothing to fill in ("Artist - Title ~ - ."). */
+    private val LEFTOVERS = Regex("""^([~\-–—|*.,;:_/\\]+(\s+|$))+|((^|\s+)[~\-–—|*.,;:_/\\]+)+$""")
+
+    internal fun tidyTitle(text: String): String = text.trim().replace(LEFTOVERS, "").trim()
 }

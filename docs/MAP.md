@@ -1995,6 +1995,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeSizeTest.kt`: HomeSizeTest
 - `HomeTopBarKeysTest.kt`: HomeTopBarKeysApp, HomeTopBarKeysTest
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
+- `HomeTopBarPlayingSlotTest.kt`: HomeTopBarPlayingSlotTest
 - `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
@@ -2414,7 +2415,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioMenus.kt`: RadioStationMenu(), RadioCollectionsMenu(), RadioCollectionMenu(), RadioCollectionNameDialog()
 - `RadioNotesBackdrop.kt`: RadioNotesBackdrop
 - `RadioNowPlayingBackdrop.kt`: RadioNowPlayingBackdrop()
-- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo(), RadioLiveBar(), rememberRadioLiked(), radioLiked()
+- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo(), RadioCards(), RadioLiveBar(), rememberRadioLiked(), radioLiked()
 - `RadioOnAirArt.kt`: RadioOnAirArt
 - `RadioPlayback.kt`: RadioPlayback
 - `RadioReconnect.kt`: RadioReconnect

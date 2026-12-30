@@ -82,4 +82,28 @@ class RadioStationTest {
         // A blank dot is no logo.
         assertEquals("", RadioLogos.logoFor(unread, mapOf(RadioLogos.OWN + "s" to RadioLogos.DOT)))
     }
+
+    @Test
+    fun `the symbols a station leaves round a song's name go`() {
+        assertEquals("Amazon - Uncharted - Amazon Promo", RadioPlayback.tidyTitle("Amazon - Uncharted - Amazon Promo ~ - ."))
+        assertEquals("Artist", RadioPlayback.tidyTitle("Artist - "))
+        assertEquals("Title", RadioPlayback.tidyTitle(" - Title"))
+        listOf("-", " ~ - . ").forEach { assertEquals("", RadioPlayback.tidyTitle(it)) }
+        listOf("R.E.M. - E-Bow the Letter", "Fun. - We Are Young...", "P!nk - So What?", "Prince - 7", "...And You Will Know Us - Another Morning Stoner")
+            .forEach { assertEquals(it, RadioPlayback.tidyTitle(it)) }
+    }
+
+    @Test
+    fun `the player leaves the stream's format out of a station's name`() {
+        fun played(name: String) = RadioStation("s", name, "https://a.invalid/s").toSong().title
+        assertEquals("CFNY 102.1 \"The Edge\" Toronto, ON", played("CFNY 102.1 \"The Edge\" Toronto, ON (MP3)"))
+        assertEquals("Radio Paradise", played("Radio Paradise [AAC+ 64k]"))
+        listOf("Radio One (Rock)", "(MP3)", "MP3 Radio").forEach { assertEquals(it, played(it)) }
+    }
+
+    @Test
+    fun `an ad is not a song to like`() {
+        listOf("Amazon - Uncharted - Amazon Promo", "Advertisement", "Visit www.edge.invalid", "The Edge").forEach { assertFalse(it, RadioSongLike.isSong(it, "The Edge")) }
+        listOf("Huey Lewis and the News - The Power of Love", "DJ Promo - Guns N' Mics", "Bad News").forEach { assertTrue(it, RadioSongLike.isSong(it, "The Edge")) }
+    }
 }

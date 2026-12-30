@@ -7,6 +7,9 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.3.
 
 - Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
+- Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
+- Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
+- Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Add From Your Phone: the page your phone opens now has the TV's options too: Backup Servers, Sports Hub Only, Load Built-In Guide and User Agent.
 - Add From Your Phone: playlists, logins, portals and guides already on your TV can be changed from your phone, under Edit Existing. Saved passwords, links and MAC addresses are not shown there; leave them empty to keep them.
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.

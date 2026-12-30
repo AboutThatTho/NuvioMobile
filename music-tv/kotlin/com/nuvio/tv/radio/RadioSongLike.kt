@@ -66,6 +66,11 @@ object RadioSongLike {
         return if (title.isBlank()) TrackMatcher.Target(title = artist) else TrackMatcher.Target(title = title, artist = artist)
     }
 
+    private val AD = Regex("""\b(advert\w*|jingle|reclame|werbung)\b|\bpromo$|www\.|https?:""", RegexOption.IGNORE_CASE)
+
+    /** Whether [text] can be a song to like: not an ad, nor just the name of the [station]. */
+    internal fun isSong(text: String, station: String): Boolean = !AD.containsMatchIn(text) && !text.equals(station, ignoreCase = true)
+
     /** The heart of the playing radio [song]: likes what's on air, or takes it out of Liked Songs when it is in there. */
     fun toggleOnAir(context: Context, song: Song?) {
         val target = onAirFor(song)?.let(::parse)

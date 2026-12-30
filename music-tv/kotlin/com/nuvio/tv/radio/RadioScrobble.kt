@@ -73,7 +73,7 @@ object RadioScrobble {
 
     /** Artist and title from the stream's text, or null when it doesn't read as a song. */
     internal fun songOf(text: String, stationName: String): Pair<String, String>? {
-        val target = RadioSongLike.parse(text) ?: return null
+        val target = RadioSongLike.parse(text)?.takeIf { RadioSongLike.isSong(text, stationName) } ?: return null
         val artist = target.artist.trim()
         val title = target.title.trim()
         if (artist.length < 2 || title.length < 2) return null
