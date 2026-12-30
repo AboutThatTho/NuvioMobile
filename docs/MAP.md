@@ -2186,6 +2186,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNowPlayingPanels.kt`: QueuePanel()
 - `MusicNowPlayingPins.kt`: MusicNowPlayingPins()
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
+- `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
@@ -2247,6 +2248,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNowPlayingWideTest.kt`: MusicNowPlayingWideTest
 - `MusicPagesTest.kt`: MusicPagesTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
+- `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSessionPlayerTest.kt`: MusicSessionPlayerTest
