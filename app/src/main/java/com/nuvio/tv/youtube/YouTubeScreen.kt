@@ -378,13 +378,15 @@ fun YouTubeScreen(
                 if (!upright) searchBox()
                 // The tabs, or the name of the channel or playlist you're in.
                 if (!searching) Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                    val subTitle = state.subTitle ?: (if (state.tab == YtTab.HOME) "nuTube" else stringResource(state.tab.titleRes)).takeIf { inBar }
+                    val subTitle = state.subTitle ?: (if (state.tab == YtTab.HOME) com.nuvio.tv.NUTUBE_LABEL else stringResource(state.tab.titleRes)).takeIf { inBar }
                     if (subTitle != null && state.channel != null) {
                         // A channel's name is in its header, under this line.
                         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                     } else if (subTitle != null) {
+                        // nuTube's own name has its "nu" as in the side menu; a playlist's stays as it was written.
                         Text(
-                            subTitle,
+                            if (state.subTitle == null) com.nuvio.tv.sidebarLabelText(subTitle) else androidx.compose.ui.text.AnnotatedString(subTitle),
+                            inlineContent = com.nuvio.tv.sidebarLabelInline(NuvioTheme.colors.TextPrimary),
                             color = NuvioTheme.colors.TextPrimary,
                             style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                             maxLines = 1,

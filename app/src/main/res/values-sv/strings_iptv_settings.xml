@@ -752,6 +752,7 @@
     <string name="phone_sync_menu_bar">"Synka menyraden med tv:n"</string>
     <string name="phone_app_bar">"Kontextberoende menyrad"</string>
     <string name="phone_app_bar_sub">"I nuTube och Musik visar raden appens egna sidor. Alla Nuvios sidor finns under Mer."</string>
+    <string name="phone_search_nuvio">"Sök i Nuvio"</string>
     <string name="phone_same_menu_on">"Den här enheten och tv:n har samma sidor, ordning och startsida."</string>
     <string name="phone_last_profile_sub">Hoppar över profilvalet och öppnar den profil som senast användes på den här enheten. Tv:n behåller sitt eget val.</string>
     <string name="phone_same_menu_off">"Den här enheten har egna sidor, egen ordning och startsida."</string>

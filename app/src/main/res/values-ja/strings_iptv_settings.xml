@@ -754,6 +754,7 @@
     <string name="phone_sync_menu_bar">"メニューバーをテレビと同期"</string>
     <string name="phone_app_bar">"アプリ別メニューバー"</string>
     <string name="phone_app_bar_sub">"nuTube とミュージックでは、バーにそのアプリのページが表示されます。Nuvio のページはすべて「その他」にあります。"</string>
+    <string name="phone_search_nuvio">"Nuvio を検索"</string>
     <string name="phone_same_menu_on">"このデバイスとテレビは、ページ、並び順、最初に開くページが同じです。"</string>
     <string name="phone_last_profile_sub">プロフィール選択を省略し、このデバイスで最後に使ったプロフィールを開きます。テレビの設定は変わりません。</string>
     <string name="phone_same_menu_off">"このデバイス専用のページ、並び順、最初に開くページを使っています。"</string>
