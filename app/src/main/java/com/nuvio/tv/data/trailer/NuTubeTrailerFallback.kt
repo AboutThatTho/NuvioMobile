@@ -50,7 +50,7 @@ class NuTubeTrailerFallback @Inject constructor(
                 Log.w(FALLBACK_TAG, "nuTube engine unavailable: ${it.javaClass.simpleName}")
                 return@withContext null
             }
-        runCatching { engine.resetPlaybackClient() }
+        runCatching { engine.beginLookup(true, false) }
         val startedAt = SystemClock.elapsedRealtime()
         var switches = 0
         while (true) {

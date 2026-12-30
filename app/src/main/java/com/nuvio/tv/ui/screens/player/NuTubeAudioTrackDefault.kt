@@ -264,7 +264,7 @@ internal fun PlayerRuntimeController.applyNuTubeAudioPreferenceIfUnset(
             candidates.add(
                 NuTubeAudioTrackDefault.Candidate(
                     index = audioIndex,
-                    trackId = format.id,
+                    trackId = format.id?.substringAfterLast(':'), // "0:251" beside captions of their own (NuTubeSabr)
                     language = format.language,
                     label = format.label,
                     sampleMimeType = format.sampleMimeType,

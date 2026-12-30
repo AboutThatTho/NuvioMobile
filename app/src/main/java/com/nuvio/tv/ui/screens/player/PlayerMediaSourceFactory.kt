@@ -57,6 +57,7 @@ import java.net.SocketTimeoutException
 import java.net.URLDecoder
 import java.util.Base64
 import java.util.Locale
+import com.nuvio.tv.youtube.NuTubeSabr
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
@@ -399,10 +400,16 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         }
         val forceDefaultFactory = customExtractorsFactory != null || customSubtitleParserFactory != null
 
+        // A nuTube video that streams by SABR has only its captions at its address.
+        fun withSabr(source: () -> MediaSource) = NuTubeSabr.source(
+            url, mediaItem, PlayerPlaybackNetworking.createHttpDataSourceFactory(sanitizedHeaders, readTimeoutMs = NuTubeSabr.READ_TIMEOUT_MS),
+            addedSubtitles = subtitleConfigurations.isNotEmpty(), others = source
+        )
+
         // Sidecar subtitles are more reliable through DefaultMediaSourceFactory.
         if (subtitleConfigurations.isNotEmpty()) {
             return wrapAudioDelay(
-                mediaSource = defaultFactory.createMediaSource(mediaItem),
+                mediaSource = withSabr { defaultFactory.createMediaSource(mediaItem) },
                 audioDelayUsProvider = audioDelayUsProvider
             )
         }
@@ -413,11 +420,11 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                 .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
                 .apply { drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } } }
                 .createMediaSource(mediaItem)
-            isDash && !forceDefaultFactory -> DashMediaSource.Factory(httpDataSourceFactory)
+            isDash && !forceDefaultFactory -> withSabr { DashMediaSource.Factory(httpDataSourceFactory)
                 .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
                 .apply { drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } } }
-                .createMediaSource(mediaItem)
-            else -> defaultFactory.createMediaSource(mediaItem)
+                .createMediaSource(mediaItem) }
+            else -> withSabr { defaultFactory.createMediaSource(mediaItem) }
         }
         return wrapAudioDelay(mediaSource = mediaSource, audioDelayUsProvider = audioDelayUsProvider)
     }

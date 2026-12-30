@@ -55,6 +55,7 @@ import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.library.LibraryScreen
+import com.nuvio.tv.livetv.ondemand.leaveProviderTitle
 import com.nuvio.tv.ui.screens.player.PlayerExitReason
 import com.nuvio.tv.ui.screens.player.PlayerScreen
 import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
@@ -80,6 +81,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import com.nuvio.tv.music.MusicVideoSession
 import kotlinx.coroutines.flow.first
+import com.nuvio.tv.youtube.pickNext
+import com.nuvio.tv.youtube.rememberPlayed
 import com.nuvio.tv.youtube.SponsorBlockUi
 import com.nuvio.tv.youtube.SponsorSkipCard
 import com.nuvio.tv.youtube.NuTubeChatSheet
@@ -431,7 +434,15 @@ internal fun NavGraphBuilder.playerDestination(
             onStopOrDispose { ytPlayerVm.stopChat() }
         }
         // nuTube carries on when you leave a video with Background Audio or Picture-in-Picture.
-        com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
+        val following = androidx.compose.runtime.remember(youtubeVm) {
+            youtubeVm?.let { vm ->
+                com.nuvio.tv.youtube.NuTubeBackground.Following({ vm.pickNext(it) }, { vm.rememberPlayed(it) }) { id ->
+                    if (stopHere.value || repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE) repeat.value
+                    else com.nuvio.tv.youtube.NuTubeRepeat.atEnd(playerContext, id)
+                }
+            }
+        }
+        com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm, following) { ytState.info }
 
         // TV: the row of other videos under the player's buttons
         val moreVideos = androidx.compose.runtime.remember(ytState.related) { com.nuvio.tv.youtube.playerRowVideos(ytState.related) }
@@ -705,6 +716,7 @@ internal fun NavGraphBuilder.playerDestination(
                     return@PlayerScreen
                 }
                 if (discoverMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
+                if (playbackCompleted && navController.leaveProviderTitle(args?.getString("contentId"))) return@PlayerScreen
                 val initialSeason = args?.getString("season")?.toIntOrNull()
                 val initialEpisode = args?.getString("episode")?.toIntOrNull()
                 val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
@@ -898,7 +910,7 @@ internal fun NavGraphBuilder.playerDestination(
                     navController.navigate(route) {
                         popUpTo(Screen.Player.route) { inclusive = true }
                     }
-                } else {
+                } else if (!navController.leaveProviderTitle(contentId)) {
                     if (exitReason == PlayerExitReason.StillWatchingPrompt) {
                         val detailEntry = navController.currentBackStack.value
                             .lastOrNull { it.destination.route?.startsWith("detail/") == true }

@@ -359,8 +359,11 @@ class OnDemandRepository @Inject constructor(
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitNoHeavy()
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteIdle()
             }
+            val movieProblem = lastProblem
+            lastProblem = null
             val series = runCatching { importKind(pl, VodKind.SERIES) }
                 .onFailure { if (pl.isStalker) Log.w(TAG, "Series for ${pl.name} failed: ${problemText(pl, it)}") else Log.w(TAG, "Series for ${pl.name} failed", it); lastProblem = text(R.string.iptv_status_import_series_failed, pl.name, problemTextResolved(pl, it)) }
+            lastProblem = listOfNotNull(movieProblem, lastProblem).joinToString("\n").ifEmpty { null } // Both, when both failed
             // What was kept from before the import can be old: a show has new episodes. Kept when the provider didn't answer.
             if (movies.isSuccess) forgetInfo(pl.id, VodKind.MOVIE)
             if (series.isSuccess) forgetInfo(pl.id, VodKind.SERIES)
@@ -750,6 +753,16 @@ class OnDemandRepository @Inject constructor(
     /** The provider answered with something other than a list (an expired login's details, say). */
     private class NotAList(message: String) : Exception(message)
 
+    /** What is wrong with the login, when its details came instead of a list. */
+    private fun loginProblem(reader: JsonReader): String? = runCatching {
+        reader.beginObject()
+        while (reader.hasNext()) {
+            if (reader.nextName() == "user_info") return@runCatching com.nuvio.tv.livetv.data.xtreamLoginProblem(org.json.JSONObject(readFlat(reader) as Map<*, *>))
+            reader.skipValue()
+        }
+        null
+    }.getOrNull()?.let { com.nuvio.tv.core.util.KnownText.of(context, it) }
+
     /**
      * Streams one provider list straight into the database, a title at a time. If the provider
      * stops part-way, [onStop] is told and everything received so far is still yielded.
@@ -775,7 +788,7 @@ class OnDemandRepository @Inject constructor(
                 // Panels don't always send perfectly valid JSON; be forgiving.
                 reader.isLenient = true
                 try {
-                    if (reader.peek() != JsonToken.BEGIN_ARRAY) { onStop(NotAList(text(R.string.iptv_repository_status_generic_error))); return@sequence }
+                    if (reader.peek() != JsonToken.BEGIN_ARRAY) { onStop(NotAList(loginProblem(reader) ?: text(R.string.iptv_repository_status_generic_error))); return@sequence }
                     reader.beginArray()
                 } catch (e: Exception) {
                     onStop(e); return@sequence
@@ -876,7 +889,10 @@ class OnDemandRepository @Inject constructor(
                 } catch (e: android.os.OperationCanceledException) {
                     queryContext.ensureActive()
                     throw e
-                } catch (e: Exception) { emptyList() }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not read a page of titles", e)
+                    emptyList()
+                }
                 var page = read()
                 if (hide && page.isNotEmpty()) {
                     // A page or two may come back with newly found titles to set aside.

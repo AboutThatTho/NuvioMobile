@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.core.tvlink.OnTvPlaylist
 import android.content.Context
 import android.util.Log
 import androidx.annotation.OptIn
@@ -37,6 +38,7 @@ internal object InAppMusic {
     private val opening = Mutex()
     /** The link to a phone carries a limited amount: the rest follow as these are answered. */
     private const val MOST_REQUESTS = 20
+    private const val MOST_PLAYLISTS = 100
 
     private val player: MusicPlayerStore? get() = MusicRuntime.current?.musicPlayer
 
@@ -77,11 +79,18 @@ internal object InAppMusic {
         player.playFrom(song, positionMs, start)
     }
 
+    /** [song] is about to play ([playFrom]): it shows as loading, and Music's service starts, right away. */
+    suspend fun expect(context: Context, song: Song) {
+        val player = open(context).musicPlayer
+        player.init(context)
+        player.expect(song)
+    }
+
     /** Has the stream of [videoId] ready ahead of [playFrom], which then starts at once. */
     suspend fun getReady(context: Context, videoId: String) {
         val runtime = open(context)
         runtime.musicPlayer.init(context)
-        NuTubeStreamRefresh.lookup(videoId)?.getOrNull()?.takeIf { it.isFresh }
+        NuTubeStreamRefresh.lookup(videoId, plain = true)?.getOrNull()?.takeIf { it.isFresh }
             ?.let { runtime.musicStreamResolver.adopt(videoId, it.url, it.headers) }
     }
 
@@ -115,6 +124,26 @@ internal object InAppMusic {
         val now = player.state.value
         val index = (now.index + 1 + at).takeIf { now.queue.getOrNull(it)?.videoId == id } ?: now.queue.indexOfFirst { it.videoId == id }
         if (index >= 0) player.jumpTo(index)
+    }
+
+    /** Whether the song [id] is in Liked Songs, here or on the YouTube account. */
+    fun isLiked(id: String): Boolean = MusicRuntime.current?.let { music ->
+        music.musicLibrary.isLiked(id) || music.musicAccountRepository.liked.value.any { it.videoId == id }
+    } == true
+
+    private fun queued(id: String) = player?.state?.value?.queue?.firstOrNull { it.videoId == id }
+
+    /** Puts the song [id] of the queue into Liked Songs, or takes it out. */
+    fun like(id: String, on: Boolean) { if (isLiked(id) != on) queued(id)?.let(MusicLikes::toggle) }
+
+    /** The playlists made here, and whether the song [id] is in each. */
+    fun playlistsWith(id: String): List<OnTvPlaylist> = MusicRuntime.current?.musicLibrary?.playlists?.value.orEmpty()
+        .take(MOST_PLAYLISTS).map { list -> OnTvPlaylist(list.id, list.name, list.songs.any { it.videoId == id }) }
+
+    /** Puts the song [id] of the queue into [playlist], a new one when it is empty, or takes it out. */
+    fun inPlaylist(id: String, playlist: String, on: Boolean) {
+        val library = MusicRuntime.current?.musicLibrary ?: return
+        if (on) queued(id)?.let { library.addToPlaylist(playlist.ifEmpty { library.createPlaylist().id }, it) } else library.removeFromPlaylist(playlist, id)
     }
 
     /** The party guests add songs to, for a phone linked to this TV. */

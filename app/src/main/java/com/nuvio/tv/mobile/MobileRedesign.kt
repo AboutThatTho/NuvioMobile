@@ -111,7 +111,7 @@ private const val TURNED = 0.25f
 private const val TURN_FRAMES = 6
 
 /** The pages have moved by then ([rememberUprightLayout] waits 2). */
-private const val MOVE_FRAMES = 4
+internal const val MOVE_FRAMES = 4
 
 /** Smaller than this and the redesign's text and buttons are too small for a phone. */
 private const val SIDEWAYS_MIN = 0.72f

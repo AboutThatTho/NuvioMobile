@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">এটি টিভির কোড নয়। আবার চেষ্টা করুন।</string>
     <string name="tv_link_dont_allow">অনুমতি দেবেন না</string>
     <string name="tv_link_not_now">%1$s-এ কেউ উত্তর দেয়নি। আবার জিজ্ঞাসা করতে এটি বেছে নিন।</string>
+    <string name="tv_link_bar">টিভিতে সংযোগের বার</string>
+    <string name="tv_link_bar_sub">কাছে টিভি থাকলে স্ক্রিনের নিচে দেখায়। বন্ধ থাকলে “টিভিতে চালান” আরও-তে থাকে।</string>
+    <string name="tv_link_bar_hidden">“টিভিতে চালান” এখন আরও-তে আছে। বারটি ফেরাতে সেটিংস › মেনু বার-এ যান।</string>
 </resources>

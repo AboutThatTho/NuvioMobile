@@ -138,6 +138,7 @@ class PhoneMenuPageTest {
         val startup = compose.onNodeWithText(text(R.string.side_menu_startup_sync)).getUnclippedBoundsInRoot().top
         assertTrue(startup < compose.onNodeWithText(text(R.string.iptv_side_menu_pages)).getUnclippedBoundsInRoot().top)
         compose.onNodeWithText(text(R.string.phone_sync_menu_bar)).assertExists()
+        compose.onNodeWithText(text(R.string.tv_link_bar)).assertExists()
         compose.picture("menu page phone")
         compose.onNodeWithText(text(R.string.apps_title)).assertDoesNotExist()
         compose.onNodeWithText(text(R.string.iptv_gear_settings)).assertDoesNotExist()

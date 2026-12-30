@@ -48,7 +48,7 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
         onDispose { if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || !musicPlaysOn()) music.close() }
     }
     // Music plays on while you browse Nuvio. Leaving it for another app or standby pauses it on a TV.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!musicPlaysOn()) music.pause() }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!musicPlaysOn(MobileMode.screenIsOff(context))) music.pause() }
     // A nuTube video carried on has its own rules (NuTubeBackground), but Live TV stops that too.
     LaunchedEffect(route, music) {
         val live = route == Screen.LiveTvPlayer.route || route == Screen.LiveTvMultiview.route ||
@@ -77,9 +77,11 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
 
 /**
  * A phone's music goes on when Nuvio is left or closed, with its player in the notification shade. So does a nuTube
- * video's background sound, but not a video in the small window, which is left behind.
+ * video's background sound, but not a video in the small window, which is left behind, unless only the screen went off
+ * ([screenOff]).
  */
-internal fun musicPlaysOn(): Boolean = MobileMode.phoneDevice && !(NuTubeBackground.isCarrying && NuTubeBackground.inWindow) &&
+internal fun musicPlaysOn(screenOff: Boolean = false): Boolean = MobileMode.phoneDevice &&
+    (screenOff || !(NuTubeBackground.isCarrying && NuTubeBackground.inWindow)) &&
     InAppMusic.state.value.let { it.isPlaying || it.isBuffering }
 
 internal fun Context.livePlayback() =

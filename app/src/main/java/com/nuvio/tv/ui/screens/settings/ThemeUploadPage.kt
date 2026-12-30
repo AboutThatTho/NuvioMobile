@@ -2,17 +2,19 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,34 +29,30 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.mobile.MobileThemeMaker
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.NuvioButtonLook
-import com.nuvio.tv.ui.components.nuvioRowLook
-import com.nuvio.tv.ui.components.nuvioTileLook
-import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.ui.components.pageBackground
-import com.nuvio.tv.ui.theme.NuvioComponents
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.SkinPreview
-import com.nuvio.tv.ui.util.tryRequestFocus
 
-/** The code to scan, beside a sample in the theme sent last, so whoever is making one sees each change on the TV. */
+/** The code to scan, beside a small Home in the theme sent last, so whoever is making one sees each change on the TV. */
 @Composable
 internal fun ThemeUploadPage(state: ThemeUpload, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     val done = remember { FocusRequester() }
-    LaunchedEffect(Unit) { done.tryRequestFocus() }
+    // A frame later: a button asked before it is drawn has the focus without showing it.
+    LaunchedEffect(Unit) { done.requestFocusAfterFrames() }
     SkinPreview(state.added ?: AppSkin.CLASSIC) {
         val upright = rememberIsCompact()
         Box(Modifier.fillMaxSize().pageBackground(), contentAlignment = Alignment.Center) {
@@ -62,15 +60,16 @@ internal fun ThemeUploadPage(state: ThemeUpload, onClose: () -> Unit) {
                 Modifier.verticalScroll(rememberScrollState()).padding(NuvioTheme.spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
             ) {
+                Showing(state, Modifier.fillMaxWidth())
                 Code(state, onClose, done, Modifier.fillMaxWidth())
-                Sample(Modifier.fillMaxWidth())
             } else Row(
-                Modifier.padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxxl),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Code(state, onClose, done, Modifier.weight(1f))
-                Sample(Modifier.weight(1f))
+                // Scrolls only on a low screen or with large text. The room at its sides is what a highlighted button grows into.
+                Code(state, onClose, done, Modifier.width(CODE_WIDTH).verticalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xl))
+                Showing(state, Modifier.weight(1f))
             }
         }
     }
@@ -78,17 +77,19 @@ internal fun ThemeUploadPage(state: ThemeUpload, onClose: () -> Unit) {
 
 @Composable
 private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, modifier: Modifier) =
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-        Text(
-            state.problem ?: stringResource(R.string.my_themes_scan),
-            style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center
-        )
-        if (state.code != null) Image(state.code.asImageBitmap(), stringResource(R.string.cd_qr_code), Modifier.size(200.dp))
-        if (state.address != null) Text(state.address, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
-        // Its place is kept, so nothing moves when the first theme arrives.
-        Text(
-            state.added?.let { stringResource(R.string.my_themes_added, it.theme.name) }.orEmpty(),
-            style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, minLines = 2, maxLines = 2
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+        Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            Text(stringResource(R.string.my_themes_add), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+            Text(
+                state.problem ?: stringResource(R.string.my_themes_scan),
+                style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
+            )
+        }
+        if (state.code != null) Image(state.code.asImageBitmap(), stringResource(R.string.cd_qr_code), Modifier.size(CODE_SIZE))
+        if (state.address != null) Text(
+            state.address.removePrefix("http://"),
+            Modifier.skinCard(CircleShape, NuvioTheme.colors.BackgroundCard).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+            style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1
         )
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             // A phone or tablet can't scan its own screen: the page opens in the app.
@@ -101,29 +102,28 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
         }
     }
 
-/** Drawn only: the parts that show a theme best. */
+/** The small Home, with the theme's name and colours under it. */
 @Composable
-private fun Sample(modifier: Modifier) = Column(
-    modifier.clearAndSetSemantics { }.skinPanel(RoundedCornerShape(NuvioTheme.skin.parts.dialogCorner)).padding(NuvioTheme.skin.parts.panelRoom),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-) {
-    val tile = NuvioComponents.tokens.posterCard
-    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        NuvioButtonLook(stringResource(R.string.my_themes_web_buttons), false)
-        NuvioButtonLook(stringResource(R.string.my_themes_web_buttons), true)
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-        for (lit in listOf(false, true)) Box(
-            Modifier.weight(1f).height(tile.width * 0.75f)
-                .nuvioTileLook(lit, RoundedCornerShape(tile.cornerRadius), NuvioTheme.colors.BackgroundCard)
-        ) {
-            Text(stringResource(R.string.my_themes_web_card), Modifier.padding(NuvioTheme.spacing.md), color = NuvioTheme.colors.TextPrimary, style = MaterialTheme.typography.bodyMedium)
+private fun Showing(state: ThemeUpload, modifier: Modifier) = Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+    ThemeHome(state.added?.theme?.name ?: stringResource(R.string.theme_classic), Modifier.fillMaxWidth())
+    Row(
+        Modifier.heightIn(min = NuvioTheme.spacing.xxxl + NuvioTheme.spacing.sm),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+    ) {
+        // Room for two lines is kept, so nothing moves when the first theme arrives.
+        Text(
+            state.added?.let { stringResource(R.string.my_themes_added, it.theme.name) } ?: stringResource(R.string.theme_classic),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis
+        )
+        val colors = NuvioTheme.colors
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            for (color in listOf(colors.Background, colors.BackgroundElevated, colors.BackgroundCard, colors.Secondary, colors.FocusRing, colors.TextSecondary)) {
+                Box(Modifier.size(NuvioTheme.spacing.xl).background(colors.TextTertiary, CircleShape).padding(NuvioTheme.spacing.hairline).background(colors.Background, CircleShape).background(color, CircleShape))
+            }
         }
     }
-    for (lit in listOf(false, true)) Column(
-        Modifier.fillMaxWidth().nuvioRowLook(lit, rest = NuvioTheme.colors.BackgroundCard).padding(NuvioTheme.spacing.md)
-    ) {
-        Text(stringResource(R.string.my_themes_web_rows), color = NuvioTheme.colors.TextPrimary, style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.my_themes_web_quiet), color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.bodySmall)
-    }
 }
+
+private val CODE_WIDTH = 300.dp
+private val CODE_SIZE = 184.dp

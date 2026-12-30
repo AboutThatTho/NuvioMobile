@@ -567,7 +567,7 @@
     <string name="home_rows_music_shuffle_hint">Показывать ряд в случайном порядке, новом при каждом запуске приложения. Если выключено, сохраняется порядок самого ряда.</string>
     <string name="home_rows_pick_music_loading">Загрузка ваших плейлистов…</string>
     <string name="home_rows_pick_music_none">Пока нет плейлистов или радиоколлекций. Создайте их в разделе «Музыка» или войдите там в YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Песни, альбомы, исполнители, плейлисты и радиостанции, закреплённые в разделе «Музыка», в виде маленьких плиток. OK — включить; удерживайте OK для действий</string>
+    <string name="home_rows_pick_music_pins_hint">Альбомы, исполнители, плейлисты и радиостанции, закреплённые в разделе «Музыка», в виде маленьких плиток. OK — включить; удерживайте OK для действий</string>
     <string name="home_rows_pick_music_playlist">Плейлист или радиоколлекция</string>
     <string name="home_rows_pick_music_playlist_hint">Один из ваших плейлистов на этом телевизоре или в YouTube Music либо радиоколлекция. OK — играть с этой песни или станции; удерживайте OK для действий</string>
     <string name="home_rows_pick_radio_collection_hint">Ваша собственная коллекция станций. OK — включить; удерживайте OK для действий</string>

@@ -103,6 +103,7 @@ keeps its solid bar.
 - The glow round a card is a few fading outlines, or a shadow for posters (off in Performance Mode).
 - The page's glow is one gradient painted in the page's own fill, so there is no extra layer.
 - With Glass on, the modern side menu's live blur is off.
+- In Classic the open modern side menu and Live TV's side panels are blurred live from Android 12, and over one copy (`darkGlassPanel`) before it.
 - Pure Black Surfaces stays black in every theme; only the rim is the theme's.
 
 The frost follows the approach of [VesperTV](https://github.com/NoXqc/VesperTV); the look borrows from

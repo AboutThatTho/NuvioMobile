@@ -807,69 +807,17 @@ class MusicViewModel @Inject constructor(
      * page really opens, so the caller can close Now Playing without leaving a dead screen
      * when no artist page exists.
      */
-    fun openArtist(song: Song, onOpened: () -> Unit = {}) {
-        val name = song.artist.trim()
-        if (name.isEmpty()) return
-        val direct = song.artistId?.takeIf { it.isNotBlank() }
-            ?: song.artists.firstOrNull { it.name.equals(name, ignoreCase = true) }
-                ?.browseId?.takeIf { it.isNotBlank() }
-        if (direct != null) {
-            openDetail(
-                browseId = direct,
-                title = name,
-                subtitle = text(R.string.music_p2_artist),
-                thumbnailUrl = song.thumbnailUrl,
-                type = BrowseType.ARTIST
-            )
-            onOpened()
-            return
-        }
-        viewModelScope.launch {
-            val id = withContext(Dispatchers.IO) {
-                runCatching { YtMusicRepository.findArtistPageId(name) }
-                    .getOrNull()?.getOrNull()
-            }
-            if (!id.isNullOrBlank()) {
-                openDetail(
-                    browseId = id,
-                    title = name,
-                    subtitle = text(R.string.music_p2_artist),
-                    thumbnailUrl = song.thumbnailUrl,
-                    type = BrowseType.ARTIST
-                )
-                onOpened()
-            }
-        }
-    }
+    fun openArtist(song: Song, onOpened: () -> Unit = {}) = openPageOf(song, album = false, onOpened)
 
     /** Opens [song]'s album page, looking the link up when the row didn't carry one. */
     fun openAlbum(song: Song, onOpened: () -> Unit = {}) {
-        if (song.localUri != null) return
-        val direct = song.albumId?.takeIf { it.isNotBlank() }
-        if (direct != null) {
-            openDetail(
-                browseId = direct,
-                title = song.albumName?.takeIf { it.isNotBlank() } ?: text(R.string.music_p2_album),
-                subtitle = song.artist,
-                thumbnailUrl = song.thumbnailUrl,
-                type = BrowseType.ALBUM
-            )
-            onOpened()
-            return
-        }
+        if (song.localUri == null) openPageOf(song, album = true, onOpened)
+    }
+
+    private fun openPageOf(song: Song, album: Boolean, onOpened: () -> Unit) {
         viewModelScope.launch {
-            val full = withContext(Dispatchers.IO) {
-                runCatching { YtMusicRepository.trackLinks(song.videoId) }
-                    .getOrNull()?.getOrNull()
-            }
-            val id = full?.albumId?.takeIf { it.isNotBlank() } ?: return@launch
-            openDetail(
-                browseId = id,
-                title = full.albumName?.takeIf { it.isNotBlank() } ?: text(R.string.music_p2_album),
-                subtitle = song.artist,
-                thumbnailUrl = song.thumbnailUrl,
-                type = BrowseType.ALBUM
-            )
+            val page = MusicLinks.pageOf(context, song, album) ?: return@launch
+            openDetail(page.browseId, page.title, page.subtitle, page.thumbnailUrl, page.type)
             onOpened()
         }
     }

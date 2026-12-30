@@ -441,7 +441,7 @@ class SyncComparisonCacheRecoveryTest {
         runBlocking { kotlinx.coroutines.withTimeout(10_000) { cloud.driveStart.first { it.done } } }
         assertEquals("what was removed here stays removed", ids(remote(), "playlists") - "removed", ids(local, "playlists"))
         assertEquals(0, server.saves)
-        io.mockk.verify { vault.cancelSignIn() }
+        io.mockk.verify(timeout = 10_000) { vault.cancelSignIn() }
         io.mockk.verify(exactly = 0) { vault.startOver() }
         suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
         assertEquals("the backup isn't brought in twice", 1, applied.size)

@@ -6,7 +6,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.pageCardShape
 import com.nuvio.tv.ui.components.pageCardScale
 import androidx.compose.ui.unit.DpSize
-import com.nuvio.tv.livetv.mui.NuvioSize
+import com.nuvio.tv.ui.components.AtNuvioSize
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.background
@@ -98,58 +98,29 @@ internal fun MuiTidyHeader(
     downloadsFocus: FocusRequester,
     tidyOn: Boolean,
     onTidy: () -> Unit,
+    tidyFocus: FocusRequester,
     onSearch: () -> Unit,
     searchFocus: FocusRequester,
     onSettings: () -> Unit,
 ) {
     val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onSettings)
     val upright = com.nuvio.tv.mobile.rememberIsMobileView() // No room for the switch beside the buttons there
+    val tidy = @Composable { AtNuvioSize { TidySwitch(tidyOn, Modifier.focusRequester(tidyFocus), onTidy) } } // As with Tidy View off, the same size on the screen
     MuiTopLine(tabs = {
-        playlist?.invoke()
+        playlist?.let { AtNuvioSize(it) }
         if (showKinds) {
             // Tabs always show their names.
             MuiTab(stringResource(R.string.iptv_od_movies), selected = moviesSelected, onClick = onMovies)
             MuiTab(stringResource(R.string.iptv_od_series), selected = !moviesSelected, onClick = onSeries)
         }
         MuiTab(stringResource(R.string.iptv_od_downloads), selected = false, requester = downloadsFocus, onClick = onDownloads)
-        if (upright) MuiTidySwitch(tidyOn, onTidy)
+        if (upright) tidy()
     }, buttons = {
-        if (!upright) MuiTidySwitch(tidyOn, onTidy)
+        if (!upright) tidy()
         MuiTopRound(Icons.Default.Search, stringResource(R.string.nav_search), iconOnly = true, requester = searchFocus, onClick = onSearch)
         // A plain round ⚙ like the other round buttons; its name shows beside it while highlighted.
         MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_od_settings), iconOnly = true, modifier = gear.modifier, onClick = gear.onClick)
     })
-}
-
-/** "Tidy View" with a small switch in the accent colour. */
-@Composable
-private fun MuiTidySwitch(on: Boolean, onClick: () -> Unit) {
-    MuiFocusBox(shape = RoundedCornerShape(NuvioTheme.radii.full), scale = 1f, onClick = onClick) { _ ->
-        Row(
-            Modifier.height(MuiTopBarHeight).skinCard(RoundedCornerShape(NuvioTheme.radii.full), Mui.Card).padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            NuvioSize { com.nuvio.tv.ui.components.NuvioSwitch(on) }
-            MuiText(stringResource(R.string.iptv_od_tidy_view), size = 14)
-        }
-    }
-}
-
-/** The playlist button's look in the Modern Interface: "Playlist  All playlists ▾". */
-@Composable
-internal fun MuiPlaylistButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    MuiFocusBox(modifier, shape = RoundedCornerShape(NuvioTheme.radii.full), scale = 1f, onClick = onClick) { _ ->
-        Row(
-            Modifier.height(MuiTopBarHeight).skinCard(RoundedCornerShape(NuvioTheme.radii.full), Mui.Card).padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            MuiText(stringResource(R.string.iptv_od_playlist), size = 15, color = Mui.Dim)
-            MuiText(label, size = 15, strong = true)
-            Icon(Icons.Default.KeyboardArrowDown, null, tint = Mui.Dim, modifier = Modifier.size(16.dp))
-        }
-    }
 }
 
 @Composable
@@ -220,7 +191,7 @@ internal fun MuiTidyBody(
                         }
                     }
                     FadeRoom(start = SIDE_FADE, end = SIDE_FADE) {
-                        LazyRow(Modifier.muiGlowRoom().rowEdgeFade(state).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = state, horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = muiGlowPadding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
+                        LazyRow(Modifier.muiGlowRoom().rowEdgeFade(state).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = state, horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = muiGlowPadding(start = 0.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
                             items(row.items, key = { it.id }) { card ->
                                 val key = "c:" + row.catalogId + ":" + card.id
                                 MuiPosterCard(
@@ -247,7 +218,7 @@ internal fun MuiTidyBody(
                     val directors = col.id == TidyIds.DIRECTORS
                     val colState = rememberLazyListState()
                     FadeRoom(start = SIDE_FADE, end = SIDE_FADE) {
-                        LazyRow(Modifier.muiGlowRoom().rowEdgeFade(colState).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = colState, horizontalArrangement = Arrangement.spacedBy(if (directors) 22.dp else 14.dp), contentPadding = muiGlowPadding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
+                        LazyRow(Modifier.muiGlowRoom().rowEdgeFade(colState).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = colState, horizontalArrangement = Arrangement.spacedBy(if (directors) 22.dp else 14.dp), contentPadding = muiGlowPadding(start = 0.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
                             items(col.folders, key = { it.id }) { f ->
                                 val key = "f:" + col.id + ":" + f.id
                                 val req = reqFor(key)

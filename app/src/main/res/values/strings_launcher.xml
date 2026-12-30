@@ -728,7 +728,7 @@
     <string name="home_rows_music_shuffle_hint">Show the row in a random order, a new one each time the app starts. Off keeps the row\'s own order.</string>
     <string name="home_rows_pick_music_loading">Loading your playlists…</string>
     <string name="home_rows_pick_music_none">No playlists or radio collections yet. Make one in Music, or sign in to YouTube Music there.</string>
-    <string name="home_rows_pick_music_pins_hint">The songs, albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK for its options</string>
+    <string name="home_rows_pick_music_pins_hint">The albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK for its options</string>
     <string name="home_rows_pick_music_playlist">A Playlist or Radio Collection</string>
     <string name="home_rows_pick_music_playlist_hint">One of your playlists, on this TV or on YouTube Music, or a radio collection. OK plays from that song or station; hold OK for its options</string>
     <string name="home_rows_pick_radio_collection_hint">Your own collection of stations. OK plays one; hold OK for its options</string>

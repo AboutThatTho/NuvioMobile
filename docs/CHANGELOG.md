@@ -10,8 +10,9 @@ Everything since 1.3.0-beta.3.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
 - Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
 - Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
-- Now Playing on a TV and a tablet held sideways: the lyrics' source is plain text above the seek bar. OK on it goes to the next source, and the lyrics fade from one to the other.
-- Now Playing: Like, Add to Playlist and Pin are next to the play buttons, and Shuffle and Repeat moved to the other end of the row.
+- Now Playing on a TV and a tablet held sideways: the lyrics' source is small text right under the last line. OK on it goes to the next source, and the lyrics fade from one to the other.
+- Now Playing on a TV and a tablet held sideways: all the buttons are together on the left, starting with play, and the Lyrics, Up Next and Info tabs and the lyrics are lined up with the top and bottom of the cover.
+- Music: songs can no longer be pinned, in Now Playing or in a song's menu. Songs you had pinned stay in Your Music until you take them off with hold OK. Albums, artists, playlists and radio stations can still be pinned.
 - Music: round buttons no longer stretch when they're highlighted. Each keeps its size and shows a small label under it, like on a movie's page.
 - Liked Songs and History on a TV: Down from the buttons goes to the first song, and Up from it goes to the sort menu, now a button at the end of the line over the songs.
 - Music: Back returns to the card you opened and to where you had scrolled, instead of to the tabs at the top.
@@ -27,7 +28,15 @@ Everything since 1.3.0-beta.3.
 - Library on a TV: filters in use are named beside the list, and one button clears them all.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
-- The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 12 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.
+- Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
+- Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
+- Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
+- Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
+- Phone remote: a long music queue no longer drops the connection to the TV.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then under More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
+- Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
+- Manage Add-ons shows its title again with Modern Sidebar on.
+- The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
 - Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
 - Setup has fewer screens: one scan of the QR code starts everything. You sign in to Nuvio on your phone while the TV sets itself up, and Home opens by itself when both are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.
@@ -60,6 +69,10 @@ Everything since 1.3.0-beta.3.
 - On Demand: new movies and episodes show up once a day even if Nuvio is never restarted. It used to check only when the app started.
 - Music on a phone: it keeps playing when you leave Nuvio, back out of it or lock the phone, with a player in the notification shade and on the lock screen. A nuTube video you play as background audio does too.
 - Music: Previous and Next work on Android's own player in the notification shade.
+- Music on a phone: the player on the lock screen and in the notification shade also has Shuffle and Like.
+- Music on a locked phone: the next song loads and plays even when the phone has nothing else to do.
+- nuTube on a phone: turning the screen off no longer stops a video. Its sound plays on with a player on the lock screen, and the picture is back at the same place when you unlock.
+- nuTube on a phone: a video playing as background audio goes on to your queue, playlist or Autoplay's next video, and the lock screen player has Previous and Next.
 - Discover: Channels says when it can't load, with a Retry button.
 - Home: Discover's rows take the new language as soon as you change it, and no longer end in "- Discover".
 - Phone held sideways: the small video window no longer covers a title page's buttons, and a nuTube channel's banner is darker behind its name.
@@ -70,6 +83,14 @@ Everything since 1.3.0-beta.3.
 - Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.
 - Ambient Mode: Allow TV to Sleep lets the TV go to sleep by its own timers while the pictures show. It is off unless you turn it on.
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
+- nuTube: pressing Down from the tabs works again after you've moved along the first row. It used to do nothing.
+- nuTube: Download opens with the best quality highlighted, not "Save to" at the bottom.
+- On Demand: when a movie only your provider has comes to its end, you go back to On Demand. It used to open a page that said no add-on knows it.
+- On a TV with the side menu showing, the menu no longer cuts off the edge of the first button at the top of On Demand, Live TV, Sports, the Calendar and Recordings while it's highlighted.
+- Turning a phone while you're typing, in Search or any other text box, no longer closes the app.
+- On Demand: when an update fails, the message names both movies and series if both failed, and says so when your account has expired or the login is refused. Live TV no longer asks you to check your password when the account has expired.
+- On Demand on a TV: in the Classic and Grid layouts the page starts under the buttons at the top, which used to cover the group names. Turning Tidy View off keeps you on its switch.
+- Player: Audio Transcoding replaces Force AC-3. Choose Dolby Digital or Dolby Digital Plus, and which sound formats are converted to it for a soundbar or TV that can't play them. Your old choice carries over (by HeliumMarcos, #144).
 - Player: Dolby Atmos is recognised from the sound itself in MKV files, Blu-ray files and MPV, also when the track's name doesn't say so (#141).
 - Player: DTS-HD tracks say which kind they are, such as DTS-HD MA or DTS:X.
 - Player: movies with Dolby TrueHD or DTS-HD sound no longer play silently on a TV or soundbar that can't decode them; the app decodes the sound itself. A lossless track the device can't play is no longer picked either.
@@ -247,6 +268,7 @@ Everything since 1.3.0-beta.3.
 - German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
+- nuTube asks YouTube for videos the way SmartTube does, as YouTube's TV app first, and plays the streams that app gets (SABR). If one of them stops working, the video goes on from the same place with ordinary streams.
 - Player: Nuvio no longer closes in the middle of a movie or show when a phone connected as its remote drops off.
 - Player: when a video stops for good while Nuvio is looking for a smoother source, it switches source or shows the error instead of loading forever.
 - Player: on devices with little memory the video buffer stays within what Nuvio can spare, so big files are less likely to make it close.
@@ -272,6 +294,19 @@ Everything since 1.3.0-beta.3.
 - On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
 - Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 - On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
+- On Demand: a group your provider brings back at the top of the page always shows. Sometimes it stayed away until you restarted the app.
+- On Demand on a phone: the arrow beside a row's name opens the whole list in the Modern layout. It did nothing before.
+- Update Now on a playlist updates its movies and series too, not only its channels.
+- On Demand: the playlist button looks like the buttons beside it and follows your theme. It could be black.
+- On Demand: posters, headings and the big picture are no longer darkened along the sides and bottom of the page, and Tidy View is as tall as the buttons beside it.
+- On Demand on a phone: the big picture at the top fades in under the buttons instead of starting at a hard line.
+- On Demand settings: while movies and series import, the progress shows once instead of three times.
+- On Demand: the page opens on your first group. It opened on the second when the first was a big one.
+- On Demand: turning Tidy View on or off keeps the highlight on its button, and its buttons are the same with it on as with it off. A highlighted Tidy View that is off can be read.
+- On Demand on a phone or tablet: the big picture no longer slides over the buttons, See All fits the screen as Home's does, and a title page from your provider has a Back button. Held sideways, a tablet's buttons make way for the posters too.
+- On Demand: a title page from your provider writes a movie's length as "1h 30m" and always shows how many copies there are.
+- Live TV: adding a second playlist, or channels from an add-on, no longer brings back the groups you had hidden. Starred, locked, renamed and reordered groups stay as they were too. If it already happened to you, they return the next time you open the app.
+- Manage VOD Groups: the list fades at its ends, and on a phone nothing looks picked until you tap it.
 - Discover: a new Personalized Discover switch in Settings › Sidebar › Discover. Off, Discover is base Nuvio's page again: browse your add-ons by type, catalog and genre. Our picks, moods, channels and their Home rows go, your ratings stay, and you can still rate.
 - Discover set to Off now also clears its rows from Home and stops making picks in the background. Rating movies and shows, and your trackers, go on as before.
 - With more than one TV, the phone now finds them all more reliably. Switch TV in the remote moves you to another one, and Disconnect shows the TVs you can connect to instead.
@@ -289,6 +324,8 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: Settings › Sidebar is now called Menu Bar, with the opening page and syncing at the top. The Apps and Settings rows are gone there: neither did anything on a phone, and Settings is always at the top of More.
 - Phones and tablets: the menu no longer follows the TV's unless you switch on Sync Menu Bar With TV. Your synced pages still come over once, the first time the phone syncs; after that the phone has its own, and changing them never changes the TV.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
+- Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
+- The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
 
 ## 1.3.0-beta.3
 

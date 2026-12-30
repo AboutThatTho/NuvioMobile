@@ -7,6 +7,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.youtubeapi.app.visitor.ClientVisitorService;
 import com.liskovsoft.youtubeapi.common.helpers.AppClient;
 import com.liskovsoft.googlecommon.common.helpers.RetrofitHelper;
+import com.liskovsoft.youtubeapi.service.internal.FormatInfoWrapper;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.liskovsoft.youtubeapi.innertube.initialresponse.InitialResponseService;
 import com.liskovsoft.youtubeapi.innertube.ytcfg.YtCfgService;
@@ -35,6 +36,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
     private List<TranslationLanguage> mCachedTranslationLanguages;
     private int mTranslationLanguagesAttempts;
     private boolean mIsRestrictedVideosAllowed = true;
+    private volatile Call<?> mRequest; // Nuvio fork: see cancelRequest
 
     private VideoInfoService() {
         mVideoInfoApi = RetrofitHelper.create(VideoInfoApi.class);
@@ -81,6 +83,17 @@ public class VideoInfoService extends VideoInfoServiceBase {
         return getVideoInfoReal(TV_CLIENT, videoId, clickTrackingParams);
     }
 
+    /**
+     * Nuvio fork: ends the request being made, whose lookup nobody waits for any more (see FormatInfoWrapper#stopLookup)
+     */
+    public void cancelRequest() {
+        Call<?> request = mRequest;
+
+        if (request != null) {
+            request.cancel();
+        }
+    }
+
     public void switchNextSubtitle() {
         CaptionTrack.sFormat = Helpers.getNextValue(CaptionTrack.CaptionFormat.values(), CaptionTrack.sFormat);
     }
@@ -107,6 +120,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
             result = InitialResponseService.getVideoInfo(videoId, client.isAuthSupported() && mUseAuth);
         } else {
             String videoInfoQuery = VideoInfoApiHelper.getVideoInfoQuery(client, videoId, clickTrackingParams);
+            FormatInfoWrapper.throwIfStopped(videoId); // Nuvio fork: stopped while the token or the scripts were made
             result = getVideoInfo(client, videoInfoQuery);
         }
 
@@ -137,6 +151,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
     }
 
     private @Nullable VideoInfo getVideoInfo(Call<VideoInfo> wrapper, boolean auth) {
+        mRequest = wrapper;
         VideoInfo videoInfo = RetrofitHelper.get(wrapper, auth);
 
         if (videoInfo == null) {
@@ -149,6 +164,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
     }
 
     private @Nullable VideoInfo getVideoInfoReel(Call<VideoInfoReel> wrapper, boolean auth) {
+        mRequest = wrapper;
         VideoInfoReel videoInfo = RetrofitHelper.get(wrapper, auth);
 
         if (videoInfo == null || videoInfo.getVideoInfo() == null) {
@@ -168,6 +184,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
     private VideoInfoHls getVideoInfoHls(AppClient client, String videoInfoQuery) {
         Call<VideoInfoHls> wrapper = mVideoInfoApi.getVideoInfoHls(videoInfoQuery, getVisitorData(client),
                 client.getUserAgent(), client.getInnerTubeName(), client.getClientVersion());
+        mRequest = wrapper;
 
         return RetrofitHelper.get(wrapper, client.isAuthSupported() && mUseAuth);
     }
@@ -206,6 +223,9 @@ public class VideoInfoService extends VideoInfoServiceBase {
                     webInfo = getVideoInfoReal(AppClient.WEB_DUMMY, videoId, clickTrackingParams);
                 } catch (Exception e) {
                     e.printStackTrace();
+                    if (mRequest != null && mRequest.isCanceled()) {
+                        mTranslationLanguagesAttempts--; // Nuvio fork: stopped, not failed
+                    }
                 }
                 if (webInfo != null && webInfo.getTranslationLanguages() != null && !webInfo.getTranslationLanguages().isEmpty()) {
                     mCachedTranslationLanguages = webInfo.getTranslationLanguages();

@@ -315,7 +315,7 @@ internal fun Content(
                         CompositionLocalProvider(LocalBringIntoViewSpec provides rememberNuTubeRowScroll(defaultBringIntoViewSpec, rowState, FOCUS_ROOM)) { // Home's: the card stays at the row's start
                         LazyRow(
                             // A channel's first row sits on its picture, where a fade in the page's colour shows as a dark patch.
-                            modifier = (if (header != null && rowIndex == 0) Modifier.rowEdgeFade(rowState) else Modifier.rowEdgeFade(rowState, startPadding = 0.dp)).feedRow(nav, rowKey, feedScope),
+                            modifier = (if (header != null && rowIndex == 0) Modifier.rowEdgeFade(rowState) else Modifier.rowEdgeFade(rowState, startPadding = 0.dp)).feedRow(nav, rowKey, feedScope, firstCardFocus.takeIf { rowIndex == firstRowIndex }),
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),

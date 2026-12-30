@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">A sor véletlenszerű sorrendben jelenik meg, minden indításkor másban. Kikapcsolva a sor saját sorrendje marad.</string>
     <string name="home_rows_pick_music_loading">Lejátszási listáid betöltése…</string>
     <string name="home_rows_pick_music_none">Még nincs lejátszási lista vagy rádiógyűjtemény. Hozz létre egyet a Zenében, vagy jelentkezz be ott a YouTube Musicba.</string>
-    <string name="home_rows_pick_music_pins_hint">A Zenében kitűzött dalok, albumok, előadók, lejátszási listák és rádióállomások kis csempékként. OK lejátssza; OK lenyomva: lehetőségek</string>
+    <string name="home_rows_pick_music_pins_hint">A Zenében kitűzött albumok, előadók, lejátszási listák és rádióállomások kis csempékként. OK lejátssza; OK lenyomva: lehetőségek</string>
     <string name="home_rows_pick_music_playlist">Lejátszási lista vagy rádiógyűjtemény</string>
     <string name="home_rows_pick_music_playlist_hint">Egy lejátszási listád ezen a tévén vagy a YouTube Musicon, vagy egy rádiógyűjtemény. Az OK attól a daltól vagy állomástól játssza; OK lenyomva: lehetőségek</string>
     <string name="home_rows_pick_radio_collection_hint">A saját állomásgyűjteményed. OK lejátssza; OK lenyomva: lehetőségek</string>

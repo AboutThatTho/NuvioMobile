@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">To nije kod sa TV-a. Pokušajte ponovo.</string>
     <string name="tv_link_dont_allow">Ne dozvoli</string>
     <string name="tv_link_not_now">Niko nije odgovorio na uređaju %1$s. Izaberite ga da pitate ponovo.</string>
+    <string name="tv_link_bar">Traka za povezivanje sa TV-om</string>
+    <string name="tv_link_bar_sub">Na dnu ekrana dok je TV u blizini. Kad je isključena, „Pusti na TV-u“ je pod Više.</string>
+    <string name="tv_link_bar_hidden">„Pusti na TV-u“ je sada pod Više. Traku možete vratiti u Podešavanja › Traka menija.</string>
 </resources>

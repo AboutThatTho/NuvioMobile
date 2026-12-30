@@ -26,7 +26,7 @@ internal data class AppPagesSetup(
 @Composable
 internal fun rememberPhonePages(): (@Composable (AppPagesSetup) -> Unit)? {
     if (!rememberIsPhoneDevice()) return null
-    return remember { movableContentOf { setup: AppPagesSetup -> Pages(setup) } }
+    return remember { movableContentOf { setup: AppPagesSetup -> TurnSafeTextBoxes { Pages(setup) } } }
 }
 
 /** The pages, for whichever layout is showing. */
@@ -34,7 +34,10 @@ internal fun rememberPhonePages(): (@Composable (AppPagesSetup) -> Unit)? {
 internal fun AppPages(navController: NavHostController, startDestination: String, hideBuiltInHeaders: Boolean, discoverInMenu: Boolean) {
     val setup = AppPagesSetup(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
     val phone = rememberIsPhoneDevice()
-    CompositionLocalProvider(LocalPhoneNav provides navController.takeIf { phone }) { LocalPhonePages.current?.invoke(setup) ?: Pages(setup) }
+    CompositionLocalProvider(LocalPhoneNav provides navController.takeIf { phone }) {
+        val moving = LocalPhonePages.current
+        if (moving != null) moving(setup) else Pages(setup)
+    }
 }
 
 @Composable

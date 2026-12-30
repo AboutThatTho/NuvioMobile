@@ -158,7 +158,6 @@ internal fun resolveSurvivingPostDeleteAddonUrl(
 @Composable
 fun AddonManagerScreen(
     viewModel: AddonManagerViewModel = hiltViewModel(),
-    showBuiltInHeader: Boolean = true,
     onBackPress: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -435,7 +434,7 @@ fun AddonManagerScreen(
             Text(
                 text = stringResource(R.string.addon_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
+                color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier.spokenHeading()
             )
 

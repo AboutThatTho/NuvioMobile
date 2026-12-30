@@ -12,21 +12,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
+import com.liskovsoft.youtubeapi.community.ChannelTab
+import com.music.bitchord.data.model.BrowseItem
+import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tvlink.OnTvChapter
 import com.nuvio.tv.core.tvlink.OnTvChoice
 import com.nuvio.tv.core.tvlink.OnTvFilm
 import com.nuvio.tv.core.tvlink.OnTvGame
+import com.nuvio.tv.core.tvlink.OnTvParty
 import com.nuvio.tv.core.tvlink.OnTvPerson
+import com.nuvio.tv.core.tvlink.OnTvPlaylist
+import com.nuvio.tv.core.tvlink.PartyChange
+import com.nuvio.tv.core.tvlink.PartyRequest
 import com.nuvio.tv.core.tvlink.PhoneSays
+import com.nuvio.tv.core.tvlink.QueuePlace
+import com.nuvio.tv.core.tvlink.TvState
+import com.nuvio.tv.core.tvlink.WaitingSong
+import com.nuvio.tv.core.tvlink.WaitingVideo
 import com.nuvio.tv.livetv.sports.GameDetails
 import com.nuvio.tv.livetv.sports.GameExtras
 import com.nuvio.tv.livetv.sports.GameMoment
@@ -42,33 +57,25 @@ import com.nuvio.tv.livetv.sports.StatLine
 import com.nuvio.tv.livetv.sports.TableRow
 import com.nuvio.tv.livetv.sports.TeamInfo
 import com.nuvio.tv.livetv.sports.sportsText
-import com.nuvio.tv.core.tvlink.TvState
-import com.nuvio.tv.core.tvlink.WaitingSong
-import com.nuvio.tv.core.tvlink.WaitingVideo
+import com.nuvio.tv.music.StoredSong
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.NuTubeChannel
 import com.nuvio.tv.youtube.YouTubePlayerViewModel
+import com.nuvio.tv.youtube.YouTubeViewModel
 import com.nuvio.tv.youtube.YtChatLine
 import com.nuvio.tv.youtube.YtComment
 import com.nuvio.tv.youtube.YtItem
 import com.nuvio.tv.youtube.YtKind
 import com.nuvio.tv.youtube.YtPlayerState
+import com.nuvio.tv.youtube.YtRow
+import com.nuvio.tv.youtube.YtUiState
 import com.nuvio.tv.youtube.YtVideoInfo
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
-import com.nuvio.tv.core.tvlink.OnTvParty
-import com.nuvio.tv.core.tvlink.PartyChange
-import com.nuvio.tv.core.tvlink.PartyRequest
-import com.nuvio.tv.core.tvlink.QueuePlace
-import com.nuvio.tv.youtube.NuTubeChannel
-import com.nuvio.tv.youtube.YouTubeViewModel
-import com.nuvio.tv.youtube.YtRow
-import com.nuvio.tv.youtube.YtUiState
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -91,7 +98,7 @@ class MobileTvCompanionTest {
     @get:Rule(order = 0) val touch = TabletPill(byFinger = true)
 
     private val sent = mutableListOf<PhoneSays>()
-    private var addSongs = 0
+    private var openedPage: BrowseItem? = null
     private var now by mutableStateOf(TvState())
     private fun text(id: Int, vararg with: Any) = RuntimeEnvironment.getApplication().getString(id, *with)
 
@@ -109,7 +116,8 @@ class MobileTvCompanionTest {
     )
     private val song = TvState(
         "The Long Way Home After Midnight, Live From the Old Harbour Hall", "The Workshop Band and Friends", TvState.Kind.MUSIC, playing = true, positionMs = 61_000, durationMs = 240_000,
-        canSkip = true, canSeek = true, song = "s0", songs = List(12) { WaitingSong("s${it + 1}", if (it == 1) long else "Song ${it + 1}", "Artist ${it + 1}") }
+        canSkip = true, canSeek = true, song = "s0", liked = true, playlists = listOf(OnTvPlaylist("p1", "Sunday Morning", has = true), OnTvPlaylist("p2", "Songs for a Very Long Drive Through the Night and Back Again")),
+        songFacts = StoredSong("s0", "The Long Way Home", "The Workshop Band", artistId = "UCband", albumId = "MPREalbum", albumName = "Harbour"), songs = List(12) { WaitingSong("s${it + 1}", if (it == 1) long else "Song ${it + 1}", "Artist ${it + 1}") }
     )
 
     private val info = YtVideoInfo(
@@ -134,7 +142,7 @@ class MobileTvCompanionTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) {
-                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { addSongs++ }, { about }, { channelPage }, onOpenPerson = { id, name -> opened = id to name }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
+                TvCompanion("Living Room TV", PhoneTvState(connected = true, now = now, heardAt = SystemClock.elapsedRealtime()), sent::add, { openedPage = it }, { about }, { channelPage }, onOpenPerson = { id, name -> opened = id to name }, gameDetails = { game, delay -> asked = game to delay; stats }) {}
             } }
         }
         picture(name)
@@ -143,6 +151,8 @@ class MobileTvCompanionTest {
     private fun settle() = repeat(12) { compose.mainClock.advanceTimeBy(100); Thread.sleep(10); compose.waitForIdle() }
     private fun picture(name: String) { settle(); touch.picture(compose, "companion-$name"); compose.assertTapsFit() }
     private fun tap(label: String) { compose.onNodeWithText(label).performClick(); settle() }
+
+    private fun half(label: Int) { compose.onNodeWithContentDescription(text(label)).performClick(); settle() }
 
     private fun nuTube(name: String) {
         show("nutube-$name", video)
@@ -193,6 +203,52 @@ class MobileTvCompanionTest {
     @Test @Config(qualifiers = "iw-$SMALL") fun `a nuTube video in Hebrew`() = nuTube("hebrew")
     @Test @Config(qualifiers = "w740dp-h360dp-land-xhdpi") fun `a nuTube video on a phone held sideways`() = nuTube("sideways")
     @Test @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi") fun `a nuTube video on a tablet`() = nuTube("tablet")
+
+    private fun addSongs(name: String) {
+        now = song
+        compose.mainClock.autoAdvance = false
+        val results = listOf(Song("s2", long, "Someone", null), Song("n1", "New Song", "The Workshop Band and Friends", null))
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).padding(top = 32.dp)) {
+            TvAddSongsPage(now, sent::add, find = { _, words -> results.takeIf { words == "rain" }.orEmpty() }) {}
+        } } }
+        settle()
+        compose.onNode(hasSetTextAction()).performTextInput("rain")
+        picture("add-songs-$name")
+        compose.onNodeWithContentDescription(text(R.string.nutube_queue_remove)).performClick()
+        assertEquals(PhoneSays.PickSong("s2", 0, remove = true), sent.last())
+        compose.onNodeWithContentDescription(text(R.string.nutube_queue_add)).performClick(); settle()
+        assertEquals("n1", (sent.last() as PhoneSays.QueueSong).song.videoId)
+        compose.onNodeWithContentDescription(text(R.string.nutube_queue_added)).assertIsDisplayed()
+    }
+
+    @Test fun `songs are added without leaving the remote`() = addSongs("phone")
+    @Test @Config(qualifiers = "ta-$SMALL") fun `adding songs in Tamil`() = addSongs("tamil")
+
+    @Test fun `a video whose details didn't come can be asked for again`() {
+        details.value = YtPlayerState()
+        show("nutube-failed", video)
+        tap(text(R.string.nutube_try_again))
+        verify { about.retry() }
+    }
+
+    @Test fun `a channel that doesn't answer can be asked again`() {
+        channelState.value = YtUiState(loading = false, error = "No answer", channel = NuTubeChannel("UC1", "The Workshop"))
+        show("channel-failed", video)
+        tap(long)
+        picture("channel-failed-page")
+        compose.onNodeWithText("No answer").assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.nutube_try_again)).assertIsDisplayed()
+    }
+
+    @Test fun `the front page's videos stay when the Videos tab has none`() {
+        val first = YtUiState(loading = false, rows = listOf(YtRow("Videos", listOf(related(1)))), channel = NuTubeChannel("UC1", "The Workshop"))
+        channelState.value = first
+        show("channel-front", video)
+        tap(long)
+        channelState.value = first.copy(rows = emptyList(), channel = first.channel?.copy(tab = ChannelTab(ChannelTab.Kind.VIDEOS, "p")))
+        settle()
+        compose.onNodeWithText("Related 1").assertIsDisplayed()
+    }
 
     private val party = OnTvParty(
         running = true, url = "http://192.168.68.66:43009/party/3968addfdd/", asksFirst = true,
@@ -351,8 +407,20 @@ class MobileTvCompanionTest {
         assertEquals(PhoneSays.PickSong("s1", 0, remove = false), sent.last())
         compose.onAllNodesWithContentDescription(text(R.string.nutube_queue_remove)).onFirst().performClick()
         assertEquals(PhoneSays.PickSong("s1", 0, remove = true), sent.last())
-        compose.onNodeWithText(text(R.string.tv_link_add_songs)).performClick()
-        assertEquals(1, addSongs)
+        compose.onNodeWithContentDescription(text(R.string.music_menu_unlike)).performClick()
+        assertEquals(PhoneSays.Like("s0", false), sent.last())
+        compose.onNodeWithText(song.detail).performClick(); settle()
+        assertEquals("UCband", openedPage?.browseId)
+        compose.onNodeWithContentDescription(text(R.string.music_p2_add_to_playlist)).performClick()
+        picture("music-$name-playlists")
+        tap("Sunday Morning")
+        assertEquals(PhoneSays.InPlaylist("s0", "p1", false), sent.last())
+        tap(text(R.string.music_action_new_playlist))
+        assertEquals(PhoneSays.InPlaylist("s0", "", true), sent.last())
+        compose.onNodeWithContentDescription(text(R.string.action_back)).performClick(); settle()
+        tap(text(R.string.tv_link_add_songs))
+        picture("music-$name-add")
+        compose.onNodeWithContentDescription(text(R.string.action_back)).performClick(); settle()
         now = song.copy(songs = emptyList())
         picture("music-$name-last")
         compose.onNodeWithText(text(R.string.music_p2_this_is_the_last_track)).assertIsDisplayed()
@@ -371,7 +439,7 @@ class MobileTvCompanionTest {
         settle()
         touch.picture(compose, "companion-sheet")
         compose.onNodeWithText("Song 3").assertIsDisplayed()
-        tap(text(R.string.tv_link_remote))
+        half(R.string.tv_link_remote)
         touch.picture(compose, "companion-sheet-remote")
         toEnd()
         compose.onNodeWithText(text(R.string.music_mx_disconnect)).assertIsDisplayed()
@@ -394,12 +462,12 @@ class MobileTvCompanionTest {
 
     @Test fun `the remote is a tap away and stays when the song changes`() {
         show("tabs", song)
-        tap(text(R.string.tv_link_remote))
+        half(R.string.tv_link_remote)
         compose.onNodeWithText(text(R.string.tv_link_add_songs)).assertDoesNotExist()
         now = song.copy(song = "s1", title = "Song 1")
         settle()
         compose.onNodeWithText(text(R.string.tv_link_add_songs)).assertDoesNotExist()
-        tap(text(R.string.music_nav_label))
+        half(R.string.music_nav_label)
         compose.onNodeWithText(text(R.string.tv_link_add_songs)).assertIsDisplayed()
     }
 }

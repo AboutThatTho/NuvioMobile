@@ -230,7 +230,7 @@ open class PageMenusTest {
     fun `on demand's playlist`() {
         val choices = listOf("Playlist One", long, "Playlist Three").mapIndexed { i, n -> OnDemandViewModel.VodPlaylistChoice("p$i", n, "1,204 movies · 310 series", hidden = i == 2) }
         page.show { MuiTheme { MuiScale { Column(Modifier.fillMaxSize().muiScreenBackground().muiPageFrame(), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            MuiTidyHeader({ PlaylistPicker(choices, "p0") {} }, true, true, {}, {}, {}, remember { FocusRequester() }, true, {}, {}, remember { FocusRequester() }, {})
+            MuiTidyHeader({ PlaylistPicker(choices, "p0") {} }, true, true, {}, {}, {}, remember { FocusRequester() }, true, {}, remember { FocusRequester() }, {}, remember { FocusRequester() }, {})
             MuiTidyBody(listOf(row("Trending")), emptyList(), false, { false }, { null }, remember { FocusRequester() }, {}, {}, {}, {}, {}, { _, _ -> }, null)
         } } } }
         page.check("Playlist One", "$language od playlist", saved = language == "en")

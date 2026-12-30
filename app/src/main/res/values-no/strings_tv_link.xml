@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Det er ikke koden på TV-en. Prøv igjen.</string>
     <string name="tv_link_dont_allow">Ikke tillat</string>
     <string name="tv_link_not_now">Ingen svarte på %1$s. Velg den for å spørre igjen.</string>
+    <string name="tv_link_bar">Linje for TV-tilkobling</string>
+    <string name="tv_link_bar_sub">Nederst på skjermen når en TV er i nærheten. Når den er av, ligger «Spill på TV» under Mer.</string>
+    <string name="tv_link_bar_hidden">«Spill på TV» ligger nå under Mer. Få linjen tilbake i Innstillinger › Menylinje.</string>
 </resources>

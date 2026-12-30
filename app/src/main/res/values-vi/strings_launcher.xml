@@ -558,7 +558,7 @@
     <string name="home_rows_music_shuffle_hint">Hiển thị hàng theo thứ tự ngẫu nhiên, đổi mới mỗi lần mở ứng dụng. Tắt để giữ thứ tự vốn có của hàng.</string>
     <string name="home_rows_pick_music_loading">Đang tải danh sách phát của bạn…</string>
     <string name="home_rows_pick_music_none">Chưa có danh sách phát hay bộ sưu tập radio nào. Hãy tạo trong Âm nhạc, hoặc đăng nhập YouTube Music tại đó.</string>
-    <string name="home_rows_pick_music_pins_hint">Bài hát, album, nghệ sĩ, danh sách phát và đài radio bạn đã ghim trong Âm nhạc, dưới dạng ô nhỏ. OK để phát; giữ OK để xem tùy chọn</string>
+    <string name="home_rows_pick_music_pins_hint">Album, nghệ sĩ, danh sách phát và đài radio bạn đã ghim trong Âm nhạc, dưới dạng ô nhỏ. OK để phát; giữ OK để xem tùy chọn</string>
     <string name="home_rows_pick_music_playlist">Danh sách phát hoặc bộ sưu tập radio</string>
     <string name="home_rows_pick_music_playlist_hint">Một danh sách phát của bạn, trên TV này hoặc trên YouTube Music, hoặc một bộ sưu tập radio. OK phát từ bài hát hay đài đó; giữ OK để xem tùy chọn</string>
     <string name="home_rows_pick_radio_collection_hint">Bộ sưu tập đài của riêng bạn. OK để phát; giữ OK để xem tùy chọn</string>

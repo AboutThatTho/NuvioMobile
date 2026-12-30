@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">রো-টি এলোমেলো ক্রমে দেখায়, অ্যাপ প্রতিবার চালু হলে নতুন ক্রমে। বন্ধ থাকলে রো-এর নিজস্ব ক্রম থাকে।</string>
     <string name="home_rows_pick_music_loading">আপনার প্লেলিস্ট লোড হচ্ছে…</string>
     <string name="home_rows_pick_music_none">এখনও কোনো প্লেলিস্ট বা রেডিও কালেকশন নেই। মিউজিকে একটি তৈরি করুন, বা সেখানে YouTube Music-এ সাইন ইন করুন।</string>
-    <string name="home_rows_pick_music_pins_hint">মিউজিকে আপনার পিন করা গান, অ্যালবাম, শিল্পী, প্লেলিস্ট ও রেডিও স্টেশন, ছোট টাইল হিসেবে। OK চাপলে চলে; বিকল্পের জন্য OK ধরে রাখুন</string>
+    <string name="home_rows_pick_music_pins_hint">মিউজিকে আপনার পিন করা অ্যালবাম, শিল্পী, প্লেলিস্ট ও রেডিও স্টেশন, ছোট টাইল হিসেবে। OK চাপলে চলে; বিকল্পের জন্য OK ধরে রাখুন</string>
     <string name="home_rows_pick_music_playlist">প্লেলিস্ট বা রেডিও কালেকশন</string>
     <string name="home_rows_pick_music_playlist_hint">এই টিভিতে বা YouTube Music-এ থাকা আপনার একটি প্লেলিস্ট, বা একটি রেডিও কালেকশন। OK সেই গান বা স্টেশন থেকে চালায়; বিকল্পের জন্য OK ধরে রাখুন</string>
     <string name="home_rows_pick_radio_collection_hint">আপনার নিজের স্টেশন কালেকশন। OK একটি চালায়; বিকল্পের জন্য OK ধরে রাখুন</string>

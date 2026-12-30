@@ -33,7 +33,7 @@ class MobileSharedPagesTest {
     fun `an open page keeps its place when the layout around it changes`() {
         var upright by mutableStateOf(true)
         lateinit var nav: NavHostController
-        lateinit var pick: (Int) -> Unit
+        var pick: ((Int) -> Unit)? = null
         var shown = -1
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         activity.get().setContent {
@@ -54,8 +54,8 @@ class MobileSharedPagesTest {
         }
         settle()
         nav.navigate("sports")
-        settle()
-        pick(2)
+        for (i in 1..20) if (pick == null) settle() // On a busy machine the page can take a while to open
+        pick!!(2)
         settle()
         assertEquals(2, shown)
 

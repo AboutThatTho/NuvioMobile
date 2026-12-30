@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Toon de rij in willekeurige volgorde, elke keer dat de app start een nieuwe. Uit behoudt de eigen volgorde van de rij.</string>
     <string name="home_rows_pick_music_loading">Je playlists laden…</string>
     <string name="home_rows_pick_music_none">Nog geen playlists of radiocollecties. Maak er een in Muziek, of log daar in bij YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">De nummers, albums, artiesten, playlists en radiozenders die je in Muziek hebt vastgezet, als kleine tegels. OK speelt er een af; houd OK ingedrukt voor opties</string>
+    <string name="home_rows_pick_music_pins_hint">De albums, artiesten, playlists en radiozenders die je in Muziek hebt vastgezet, als kleine tegels. OK speelt er een af; houd OK ingedrukt voor opties</string>
     <string name="home_rows_pick_music_playlist">Een playlist of radiocollectie</string>
     <string name="home_rows_pick_music_playlist_hint">Een van je playlists, op deze tv of op YouTube Music, of een radiocollectie. OK speelt vanaf dat nummer of die zender; houd OK ingedrukt voor opties</string>
     <string name="home_rows_pick_radio_collection_hint">Je eigen collectie zenders. OK speelt er een af; houd OK ingedrukt voor opties</string>

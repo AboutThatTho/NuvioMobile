@@ -564,7 +564,7 @@
     <string name="home_rows_music_shuffle_hint">Afișează rândul în ordine aleatorie, alta la fiecare pornire a aplicației. Oprit păstrează ordinea proprie a rândului.</string>
     <string name="home_rows_pick_music_loading">Se încarcă playlisturile tale…</string>
     <string name="home_rows_pick_music_none">Nu există încă playlisturi sau colecții radio. Creează una în Muzică sau conectează-te acolo la YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Melodiile, albumele, artiștii, playlisturile și posturile de radio fixate în Muzică, ca dale mici. OK redă; ține apăsat OK pentru opțiuni</string>
+    <string name="home_rows_pick_music_pins_hint">Albumele, artiștii, playlisturile și posturile de radio fixate în Muzică, ca dale mici. OK redă; ține apăsat OK pentru opțiuni</string>
     <string name="home_rows_pick_music_playlist">Un playlist sau o colecție radio</string>
     <string name="home_rows_pick_music_playlist_hint">Unul dintre playlisturile tale, de pe acest TV sau din YouTube Music, ori o colecție radio. OK redă de la melodia sau postul respectiv; ține apăsat OK pentru opțiuni</string>
     <string name="home_rows_pick_radio_collection_hint">Propria ta colecție de posturi. OK redă; ține apăsat OK pentru opțiuni</string>

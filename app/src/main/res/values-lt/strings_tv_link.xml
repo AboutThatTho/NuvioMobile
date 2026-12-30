@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Tai ne televizoriuje rodomas kodas. Bandykite dar kartą.</string>
     <string name="tv_link_dont_allow">Neleisti</string>
     <string name="tv_link_not_now">Niekas neatsakė įrenginyje %1$s. Pasirinkite jį, kad paklaustumėte dar kartą.</string>
+    <string name="tv_link_bar">Prisijungimo prie televizoriaus juosta</string>
+    <string name="tv_link_bar_sub">Ekrano apačioje, kai netoliese yra televizorius. Kai išjungta, „Leisti televizoriuje“ yra skiltyje Daugiau.</string>
+    <string name="tv_link_bar_hidden">„Leisti televizoriuje“ dabar yra skiltyje Daugiau. Juostą grąžinsite čia: Nustatymai › Meniu juosta.</string>
 </resources>
