@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Title pages: a trailer's card shows its description when the add-on sends one.
 - Player: Dolby Vision MKV files no longer get stuck when you resume or seek on devices with Dolby's own decoder.
 - Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
 - Library on a TV: the list's name lights up when the page opens with the highlight on it.
