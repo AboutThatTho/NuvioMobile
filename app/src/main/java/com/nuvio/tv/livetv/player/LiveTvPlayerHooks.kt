@@ -86,7 +86,7 @@ class LiveTvPlayerHooks @Inject constructor(
     }
 
     /** Playlist id -> the kind of catch-up link that last worked there (this session only). */
-    val catchupForms = java.util.concurrent.ConcurrentHashMap<String, String>()
+    val catchupForms: java.util.concurrent.ConcurrentMap<String, String> = java.util.concurrent.ConcurrentHashMap()
 
     private val playlistNoHls: StateFlow<Map<String, Long>> = prefs.playlists
         .map { l -> l.associate { it.id to it.catchupNoHlsSince } }
