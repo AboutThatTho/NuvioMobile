@@ -486,6 +486,8 @@ shared helpers: `docs/HELPERS.md`.
 - `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), sameGuideLinks(), putAuto(), +4
 - `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
 - `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), clearUpSoon(), clearUpNow(), +5
+- `GuideAhead.kt`: GuideAhead
+- `GuideOverlap.kt`: GuideOverlap
 - `GuideUpdateJob.kt`: GuideUpdateJob
 - `LiveTvGroupIds.kt`: GroupIdMove, followGroupIds()
 - `LiveTvPreferencesBackups.kt`: BackupChoiceKeys, ownBackupsIn(), changeOwnBackups()
@@ -508,6 +510,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), guideWindowStamp(), laterDaysDue(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), +13
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
 - `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
+- `RepeatedText.kt`: RepeatedText
+- `XmltvQuickReader.kt`: XmltvQuickReader
 - `XtreamLoginProblem.kt`: xtreamLoginProblem()
 
 ## tv/livetv/home
@@ -1679,6 +1683,8 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonPacingTest.kt`: AddonPacingTest
 - `ChannelValueSharingTest.kt`: ChannelValueSharingTest
 - `GroupIdsFollowPlaylistsTest.kt`: GroupIdsFollowPlaylistsTest
+- `GuideAheadTest.kt`: GuideAheadTest
+- `GuideOverlapTest.kt`: GuideOverlapTest
 - `GuideQuickNameMatchTest.kt`: GuideQuickNameMatchTest
 - `LiveTvGuideSourceEditsTest.kt`: LiveTvGuideSourceEditsTest
 - `LiveTvPrivatePlaylistsTest.kt`: LiveTvPrivatePlaylistsTest
@@ -1688,6 +1694,8 @@ shared helpers: `docs/HELPERS.md`.
 - `M3uParserBadEncodingTest.kt`: M3uParserBadEncodingTest
 - `PagesInUseTest.kt`: PagesInUseTest
 - `ShowOrFilmTest.kt`: ShowOrFilmTest
+- `XmltvParserQuickReadTest.kt`: XmltvParserQuickReadTest
+- `XmltvParserShortcutTest.kt`: XmltvParserShortcutTest
 - `XtreamCategoryFallbackTest.kt`: XtreamCategoryFallbackTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/home
@@ -3559,12 +3567,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ForkDnsLookup.kt`: ForkDnsLookup
 - `ForkHttp.kt`: ForkHttp
 - `ForkService.kt`: ForkService
-- `GuideAhead.kt`: GuideAhead
 - `GuideChannelSignature.kt`: guideChannelSignature()
 - `GuideContentChanges.kt`: guideContentChanges(), storedGuideRevisions()
 - `GuideListingCoverage.kt`: isExplicitGuidePlaceholder(), GuideListingCoverage
 - `GuideNowNext.kt`: GuideNowNext
-- `GuideOverlap.kt`: GuideOverlap
 - `GuideRangeCache.kt`: GuideRangeCache, mergeGuideShows(), updateGuideShows()
 - `GuideRefreshQueue.kt`: GuideRefreshRequest, GuideRefreshQueue
 - `GuideUploads.kt`: GuideUploads
@@ -3587,7 +3593,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaylistLinks.kt`: PlaylistLinks
 - `ProgrammeIdentityPool.kt`: ProgrammeIdentityPool
 - `RenamedChannels.kt`: RenamedChannels
-- `RepeatedText.kt`: RepeatedText
 - `SavedChannelIndex.kt`: SavedChannelIndex, CHANNELS_CACHE_VERSION, readSavedChannel(), writeSavedChannel()
 - `SqliteCompact.kt`: SqliteCompact
 - `StalkerGuideRequests.kt`: StalkerGuideRequests
@@ -3595,7 +3600,6 @@ shared helpers: `docs/HELPERS.md`.
 - `VpnPlaybackSignal.kt`: VpnPlaybackSignal
 - `VpnReportLines.kt`: VpnReportLines
 - `XmltvParser.kt`: XmltvChannel, XmltvResult, GuideReadCount, XmltvParser
-- `XmltvQuickReader.kt`: XmltvQuickReader
 - `XtreamHostRouting.kt`: XtreamEndpoints, isXtreamConnectionFailure(), XtreamHostRouting
 - `XtreamLineup.kt`: XtreamLineup
 - `ZoneFinder.kt`: ZoneFinder

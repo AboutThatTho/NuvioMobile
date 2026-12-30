@@ -884,8 +884,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     )
                 }
             }.apply {
-                setParameters(buildUponParameters().setAllowInvalidateSelectionsOnRendererCapabilitiesChange(true))
-                if (youtubeVod) setParameters(buildUponParameters().also { NuTubeQualityChoice.startWith(this@initializePlayer.context, it) })
+                setParameters(buildUponParameters().setAllowInvalidateSelectionsOnRendererCapabilitiesChange(true).also { if (youtubeVod) NuTubeQualityChoice.startWith(this@initializePlayer.context, it) })
                 if (tunnelingActive && !safeAudioModeEnabled) {
                     setParameters(buildUponParameters().setTunnelingEnabled(true))
                 } else if (safeAudioModeEnabled) {
@@ -1163,8 +1162,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             val replacesPlayer = _exoPlayer != null
             disposeExoPlayerBeforeRebuild()
             mediaSourceFactory.stalkerMediaPolicy = prepared?.policy
-            // Fork: a nuTube video that opens has no player before it whose decoder has to settle.
-            if (replacesPlayer || !youtubeVod) delay(PLAYER_REBUILD_SETTLE_DELAY_MS)
+            if (replacesPlayer || !youtubeVod) delay(PLAYER_REBUILD_SETTLE_DELAY_MS) // Fork: no decoder has to settle before a nuTube video opens
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
             // Sync background state in case the host activity already left RESUMED before
             // PlayerScreen registered its lifecycle observer.

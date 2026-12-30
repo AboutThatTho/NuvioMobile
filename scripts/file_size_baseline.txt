@@ -6,7 +6,7 @@
 3142 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvGuideScreen.kt
 2599 app/src/main/java/com/nuvio/tv/ui/screens/settings/LiveTvSettingsContent.kt
 2317 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
-2315 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+2313 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
 2277 app/src/main/java/com/nuvio/tv/ui/screens/player/iec/IecPassthroughAudioSink.kt
 2226 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvPlayerScreen.kt
 2177 app/src/main/java/com/nuvio/tv/livetv/mui/MuiSports.kt
