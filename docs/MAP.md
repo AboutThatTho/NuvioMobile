@@ -2217,6 +2217,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicQueueRows.kt`: MusicQueueRows()
 - `MusicSaver.kt`: MusicSaver
 - `MusicSessionPlayer.kt`: MusicSessionPlayer
+- `MusicSharpPicture.kt`: sharpestPictures(), SharpPicture, rememberSharpPicture()
 - `MusicSpotify.kt`: MusicSpotifyState, line, MusicSpotifyStore
 - `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
 - `MusicSpotifyLikes.kt`: SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
@@ -2277,6 +2278,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
+- `MusicSharpPictureTest.kt`: MusicSharpPictureTest
 - `MusicSpotifyLikesTest.kt`: MusicSpotifyLikesTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
