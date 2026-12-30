@@ -318,6 +318,8 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: Settings › Sidebar is now called Menu Bar, with the opening page and syncing at the top. The Apps and Settings rows are gone there: neither did anything on a phone, and Settings is always at the top of More.
 - Phones and tablets: the menu no longer follows the TV's unless you switch on Sync Menu Bar With TV. Your synced pages still come over once, the first time the phone syncs; after that the phone has its own, and changing them never changes the TV.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
+- Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
+- The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
 
 ## 1.3.0-beta.3
 
