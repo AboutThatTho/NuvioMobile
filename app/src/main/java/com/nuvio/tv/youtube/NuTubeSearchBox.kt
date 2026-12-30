@@ -45,13 +45,17 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreInterceptKeyBeforeSoftKeyboard
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -204,6 +208,20 @@ internal fun NuTubeSearchBox(
         var hadTextFocus by remember { mutableStateOf(false) }
         val textFocus = remember { FocusRequester() }
         val clearFocus = remember { FocusRequester() }
+        val inputMode = LocalInputModeManager.current
+        // Done typing without a search: the highlight stays on the open box, so the recent searches are one Down away.
+        fun stopTyping() {
+            state.editing = false
+            keyboard?.hide()
+            state.iconFocus.tryRequestFocus()
+        }
+        // Back while typing only puts the keyboard away. Left to the system, a TV keyboard that passes Back on to us (Fire
+        // TV) also moved focus off the field, which took it back and opened the keyboard again. A finger keeps the system's way.
+        fun backStopsTyping(event: KeyEvent): Boolean {
+            if (event.key != Key.Back || !state.editing || inputMode.inputMode == InputMode.Touch) return false
+            if (event.type == KeyEventType.KeyUp) stopTyping()
+            return true
+        }
         LaunchedEffect(reclaimTick) {
             if (reclaimTick > 0 && state.editing) {
                 delay(40)
@@ -273,6 +291,15 @@ internal fun NuTubeSearchBox(
                     cursorBrush = SolidColor(NuvioTheme.colors.TextPrimary),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = {
+                        if (state.query.isBlank()) {
+                            // Nothing to search for: on to the recent searches.
+                            if (inputMode.inputMode == InputMode.Touch) keyboard?.hide()
+                            else {
+                                stopTyping()
+                                if (state.suggestionsOpen && suggestions.isNotEmpty()) state.firstSuggestion.tryRequestFocus()
+                            }
+                            return@KeyboardActions
+                        }
                         // Close the keyboard and move on to the results.
                         keyboard?.hide()
                         state.suggestionsOpen = false
@@ -285,11 +312,12 @@ internal fun NuTubeSearchBox(
                         .weight(1f)
                         .onPlaced { textPlaced = true }
                         .focusRequester(textFocus)
+                        .onPreInterceptKeyBeforeSoftKeyboard(::backStopsTyping) // From a remote, before the keyboard has it
                         .onPreviewKeyEvent { e ->
                             if (e.type == KeyEventType.KeyDown && (e.key == Key.DirectionDown || e.key == Key.DirectionUp ||
                                     e.key == Key.DirectionLeft || e.key == Key.DirectionRight)
                             ) lastArrowAt = android.os.SystemClock.uptimeMillis()
-                            false
+                            backStopsTyping(e) // From a phone, or passed on by the keyboard
                         }
                         // Only while typing: the arrows never land inside the text field by themselves.
                         .focusProperties {

@@ -2299,6 +2299,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `NuTubeSabrTest.kt`: NuTubeSabrTest
 - `NuTubeScreenOffTest.kt`: NuTubeScreenOffTest
+- `NuTubeSearchBoxTest.kt`: NuTubeSearchBoxTest
 - `NuTubeStartSourceTest.kt`: NuTubeStartSourceTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
