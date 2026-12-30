@@ -47,6 +47,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.sharing_copy_title, R.string.sharing_copy_row_summary)
         row(R.string.profile_idle_title, R.string.profile_idle_subtitle)
         row(R.string.profile_standby_title, R.string.profile_standby_subtitle)
+        row(R.string.private_pin_title, R.string.private_pin_subtitle)
     }
     group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
         row(R.string.iptv_settings_connect_google_drive, R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)
@@ -347,8 +348,11 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SIDE_MENU, label = string(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
         row(string(R.string.iptv_settings_open_the_app_on), string(R.string.phone_menu_start_hint) + " When the App Starts, opening page")
         if (phone) row(string(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.phone_sync_menu_bar else R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher, Sidebar")
-        if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
-        if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.tv_link_bar, R.string.tv_link_bar_sub)
+        if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
+            row(string(R.string.phone_bar_style), "Bottom Bar Style, Adaptive, Always Expanded, Always Compact, Classic")
+            row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
+            row(R.string.tv_link_bar, R.string.tv_link_bar_sub)
+        }
     }
     group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_settings_look)) {
         val before = " How the Menu Looks, Sidebar & Navigation"

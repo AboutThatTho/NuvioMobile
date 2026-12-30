@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Shtimi i një profili kërkon PIN-in e profilit kryesor."</string>
     <string name="profile_guard_pin_settings_support">"Cilësimet në këtë profil janë të kyçura. Fut PIN-in e profilit kryesor për t\'i hapur."</string>
     <string name="profile_guard_pin_change_support">"Fut PIN-in e profilit kryesor për ta çaktivizuar këtë kyçje."</string>
+    <string name="private_pin_title">"Tastierë private për PIN"</string>
+    <string name="private_pin_subtitle">"Fut PIN-in me Lart dhe Poshtë për rreshtin, pastaj Majtas, OK ose Djathtas për numrin, që askush që sheh TV-në të mos e dijë cilin zgjedh."</string>
+    <string name="private_pin_hint">"Lart dhe Poshtë zgjedhin rreshtin. Majtas, OK ose Djathtas zgjedh numrin, dhe Poshtë në rreshtin e fundit është 0. Kthehu fshin."</string>
 </resources>

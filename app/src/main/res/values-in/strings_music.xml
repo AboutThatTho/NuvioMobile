@@ -182,7 +182,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Colokkan drive USB berisi file audio, lalu tekan Pindai."</string>
     <string name="music_p2_preparing">"Menyiapkan…"</string>
     <string name="music_p2_previous">"Sebelumnya"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Mulai Radio Lagu"</string>
     <string name="music_p2_refresh_youtube_music">"Segarkan YouTube Music"</string>
     <string name="music_p2_refreshing">"Menyegarkan..."</string>
     <string name="music_p2_repeat_all">"Ulangi semua"</string>
@@ -405,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursor nonaktif. Tekan Kembali atau Batal."</string>
     <string name="music_spotify_dpad_hint">"D-pad menggerakkan kursor · OK mengklik · Kembali menyembunyikan"</string>
     <string name="music_spotify_waiting">"Menunggu masuk Spotify."</string>
+    <string name="music_spotify_not_google">"Masuk dengan Google tidak bisa di sini. Gunakan email Spotify Anda."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Unduh semua (.zip)"</string>
     <string name="music_share_footer">"Hanya perangkat di jaringan ini yang bisa membuka halaman ini. Hentikan berbagi dari TV untuk menutupnya."</string>

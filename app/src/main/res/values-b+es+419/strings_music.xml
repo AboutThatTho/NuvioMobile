@@ -170,7 +170,7 @@
     <string name="music_p2_play_a_track_to_see">"Reproduce una pista para ver su letra."</string>
     <string name="music_p2_preparing">"Preparando…"</string>
     <string name="music_p2_previous">"Anterior"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Iniciar radio de la canción"</string>
     <string name="music_p2_refresh_youtube_music">"Actualizar YouTube Music"</string>
     <string name="music_p2_refreshing">"Actualizando…"</string>
     <string name="music_p2_repeat">"Repetir"</string>
@@ -337,6 +337,7 @@
     <string name="music_spotify_loading">"Cargando Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor apagado. Presiona Atrás o Cancelar."</string>
     <string name="music_spotify_waiting">"Esperando el inicio de sesión en Spotify."</string>
+    <string name="music_spotify_not_google">"El acceso con Google no funciona aquí. Usa tu correo de Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Descargar todo (.zip)"</string>
     <string name="music_share_track_count_on_device">"%1$s en %2$s"</string>

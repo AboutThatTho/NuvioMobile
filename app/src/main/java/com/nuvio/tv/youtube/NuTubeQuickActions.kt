@@ -72,13 +72,6 @@ internal fun YouTubeViewModel.quickLike(item: YtItem) {
     }
 }
 
-/** The video's menu with only your playlists in it. */
-internal fun YouTubeViewModel.quickSave(item: YtItem) {
-    if (!signedInOrSay()) return
-    openMenu(item)
-    _menu.update { it?.copy(saving = true) }
-}
-
 /** The comments of the video [YouTubeViewModel.commentsOf], over the list. */
 @Composable
 internal fun NuTubeFeedComments(feed: YouTubeViewModel, onPlay: (YtItem) -> Unit) {

@@ -155,7 +155,7 @@ suspend fun PlayerSettingsDataStore.setNextEpisodeThresholdMinutesBeforeEnd(minu
         prefs[nextEpisodeThresholdMinutesBeforeEndKey] = normalizeHalfStep(
             value = minutes,
             min = 0f,
-            max = 3.5f
+            max = com.nuvio.tv.ui.screens.player.PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES
         )
     }
 }

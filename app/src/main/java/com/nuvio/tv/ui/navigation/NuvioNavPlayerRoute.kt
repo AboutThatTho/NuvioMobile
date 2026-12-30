@@ -592,6 +592,7 @@ internal fun NavGraphBuilder.playerDestination(
                             onChat = openChat,
                             onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
                             onDownload = if (ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
+                            onHideChannel = ytPlayerVm::toggleHideChannel,
                             onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
                             onPlay = { item ->
                                 youtubeVm.start(item, ytState.related) { picked ->

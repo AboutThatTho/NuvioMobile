@@ -133,7 +133,6 @@
     <string name="nutube_playlist_no_delete">"Этот плейлист нельзя удалить отсюда."</string>
     <string name="nutube_sign_in_first">"Сначала войдите в nuTube с помощью кнопки учетной записи на странице nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Не удалось удалить плейлист."</string>
-    <string name="nutube_unsubscribed">"Отменил подписку"</string>
     <string name="nutube_removed_from">"%1$s удалено"</string>
     <string name="nutube_saved_to">"Сохранено в %1$s."</string>
     <string name="nutube_unpinned">"Удален со страницы nuTube."</string>

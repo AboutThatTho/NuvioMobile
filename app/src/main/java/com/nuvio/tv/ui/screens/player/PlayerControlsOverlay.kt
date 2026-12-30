@@ -217,13 +217,13 @@ internal fun PlayerControlsOverlay(
                 onShowChaptersPanel, onYouTubeLike, onYouTubeDislike, onYouTubeComments, onYouTubeSavePlaylist, onYouTubeChat,
                 autoplay = youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
                 onAutoplay = onYouTubeLoop?.takeIf { !isLivePlayback }?.let { press -> { repeat(youtubeRepeat.pressesToAutoplay()) { press() } } },
-                onStay = onResetHideTimer
+                onStay = onResetHideTimer,
+                onAudioOnly = onYouTubeCarryOn?.takeIf { !isLivePlayback }?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) } }
             ),
             com.nuvio.tv.mobile.nuTubeMenu(
                 uiState, isLivePlayback, upright, youtubeChannelHidden, youtubeRepeat,
                 onYouTubeQuality, onShowSpeedDialog, onShowAudioDialog, onShowChaptersPanel, onYouTubeLoop,
-                onYouTubeCarryOn?.takeIf { !isLivePlayback }?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) } },
-                onYouTubeCarryOn?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) } },
+                onYouTubeCarryOn?.takeIf { com.nuvio.tv.mobile.PhonePip.button(androidx.compose.ui.platform.LocalContext.current) }?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) } },
                 onShowYouTubeDescription, onYouTubeDownload, onYouTubeChannel, onToggleAspectRatio, onShowZoomDialog,
                 onYouTubeHideChannel, onOpenInExternalPlayer, onShowStreamInfo, onReportPlaybackIssue
             ),

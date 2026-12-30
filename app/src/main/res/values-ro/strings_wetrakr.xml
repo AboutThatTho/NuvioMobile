@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Sincronizează istoricul vizionărilor și progresul redării între dispozitive</string>
+    <string name="wetrakr_connected_as">Conectat ca %1$s</string>
+    <string name="wetrakr_account_fallback">Utilizator WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Scanează codul QR sau introdu acest cod la adresa de mai jos.</string>
+    <string name="wetrakr_qr_description">Cod QR pentru a-ți conecta contul WeTrakr</string>
+    <string name="wetrakr_disconnect_title">Deconectezi WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Oprește trimiterea actualizărilor de vizionare din acest profil. Istoricul tău WeTrakr rămâne păstrat.</string>
+    <string name="wetrakr_missing_client">Conexiunea WeTrakr nu este disponibilă în această versiune.</string>
+    <string name="wetrakr_access_denied">Conexiunea a fost refuzată. Încearcă din nou să îți conectezi contul.</string>
+    <string name="wetrakr_rate_limited">Limita de cereri WeTrakr a fost atinsă. Sincronizarea va fi reluată după resetarea limitei.</string>
+    <string name="wetrakr_error_code_expired">Codul WeTrakr a expirat. Începe din nou.</string>
+    <string name="wetrakr_error_authorization_revoked">Autorizarea WeTrakr a fost revocată. Conectează-te din nou.</string>
+    <string name="wetrakr_error_network">Nu s-a putut contacta WeTrakr. Încearcă din nou.</string>
+</resources>

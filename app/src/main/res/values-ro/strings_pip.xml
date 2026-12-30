@@ -10,4 +10,7 @@
     <string name="pip_size_small">Mică</string>
     <string name="pip_size_medium">Medie</string>
     <string name="pip_size_large">Mare</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Videoclipul redat trece într-o fereastră mică atunci când îl părăsiți sau doar cu butonul său.</string>
+    <string name="pip_mode_button">Doar cu butonul</string>
 </resources>

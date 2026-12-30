@@ -76,6 +76,8 @@ internal class HomePreview(
         return false
     }
 
+    fun togglePause() = playback.setPaused(!playback.state.value.userPaused)
+
     fun stop() {
         if (active && playback.state.value.channelKey == channelKey) playback.stop()
     }
@@ -96,6 +98,7 @@ private val LocalPreviewPlayer = compositionLocalOf<Player?> { null }
 
 @Composable
 internal fun HomePreviewHost(navController: NavHostController, content: @Composable () -> Unit) {
+    val context = LocalContext.current
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val session = if (isHomePreviewRoute(route)) remember(navController) { PreviewSession() } else null
@@ -106,6 +109,7 @@ internal fun HomePreviewHost(navController: NavHostController, content: @Composa
         LocalPreviewOwner provides entry,
         LocalPreviewPlayer provides player,
         LocalHomePreview provides preview,
+        LocalPreviewFullScreen provides { openPreviewFullScreen(context, navController) },
         content = content,
     )
 }
@@ -188,7 +192,7 @@ private fun retainPreview(preview: HomePreview): Player? {
 }
 
 @Composable
-internal fun HomePreviewSurface(preview: HomePreview, modifier: Modifier) {
+internal fun HomePreviewSurface(preview: HomePreview, modifier: Modifier, onLeave: () -> Unit) {
     val playback = preview.playback
     val settings = preview.settings
     val player = LocalPreviewPlayer.current
@@ -202,6 +206,7 @@ internal fun HomePreviewSurface(preview: HomePreview, modifier: Modifier) {
             onAttached = { playback.onSurfaceAttached() },
         )
         PreviewStatus(playback)
+        HomePreviewControls(preview, onLeave)
     }
 }
 

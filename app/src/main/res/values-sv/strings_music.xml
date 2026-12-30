@@ -185,7 +185,7 @@
     <string name="music_p2_popular">"Populärt"</string>
     <string name="music_p2_preparing">"Förbereder…"</string>
     <string name="music_p2_previous">"Föregående"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Starta låtradio"</string>
     <string name="music_p2_refresh_youtube_music">"Uppdatera YouTube Music"</string>
     <string name="music_p2_refreshing">"Uppdaterar..."</string>
     <string name="music_p2_repeat_all">"Upprepa alla"</string>
@@ -404,6 +404,7 @@
     <string name="music_spotify_cursor_off_hint">"Markören av. Tryck på Bakåt eller Avbryt."</string>
     <string name="music_spotify_dpad_hint">"Styrkorset flyttar markören · OK klickar · Bakåt döljer den"</string>
     <string name="music_spotify_waiting">"Väntar på Spotify-inloggning."</string>
+    <string name="music_spotify_not_google">"Google-inloggning fungerar inte här. Använd din Spotify-e-post."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Ladda ner alla (.zip)"</string>
     <string name="music_share_footer">"Bara enheter på det här nätverket kan öppna sidan. Sluta dela från TV:n för att stänga den."</string>

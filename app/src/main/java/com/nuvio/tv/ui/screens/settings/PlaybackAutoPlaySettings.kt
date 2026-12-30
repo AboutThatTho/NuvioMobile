@@ -316,7 +316,7 @@ internal fun PlaybackUpNextSection(
             value = (settings.nextEpisodeThresholdMinutesBeforeEnd * 2f).roundToInt(),
             valueText = "${formatHalfStepValue(settings.nextEpisodeThresholdMinutesBeforeEnd)} min",
             minValue = 0,
-            maxValue = 7,
+            maxValue = (com.nuvio.tv.ui.screens.player.PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES * 2f).roundToInt(),
             step = 1,
             onValueChange = { value -> onUpdate { setNextEpisodeThresholdMinutesBeforeEnd(value / 2f) } }
         )

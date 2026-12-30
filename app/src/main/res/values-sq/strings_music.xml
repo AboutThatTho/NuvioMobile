@@ -185,7 +185,7 @@
     <string name="music_p2_popular">"Popullore"</string>
     <string name="music_p2_preparing">"Po përgatitet…"</string>
     <string name="music_p2_previous">"E mëparshmja"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Nis radion e këngës"</string>
     <string name="music_p2_refresh_youtube_music">"Rifresko YouTube Music"</string>
     <string name="music_p2_refreshing">"Po rifreskohet..."</string>
     <string name="music_p2_repeat_all">"Përsërit të gjitha"</string>
@@ -406,6 +406,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursori joaktiv. Shtyp Kthehu ose Anulo."</string>
     <string name="music_spotify_dpad_hint">"Shigjetat lëvizin kursorin · OK klikon · Kthehu e fsheh"</string>
     <string name="music_spotify_waiting">"Po pritet hyrja në Spotify."</string>
+    <string name="music_spotify_not_google">"Hyrja me Google nuk punon këtu. Përdor emailin e Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Shkarko të gjitha (.zip)"</string>
     <string name="music_share_footer">"Vetëm pajisjet në këtë rrjet mund ta hapin këtë faqe. Ndalo ndarjen nga televizori për ta mbyllur."</string>

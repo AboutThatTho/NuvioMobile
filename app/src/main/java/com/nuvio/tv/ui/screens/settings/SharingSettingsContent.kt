@@ -249,6 +249,7 @@ internal fun SharingSettingsContent(
                         if (!phone) {
                             item(key = "picker_after") { ProfilePickerAfterRow(indent) }
                             item(key = "picker_standby") { ProfilePickerStandbyRow(indent) }
+                            item(key = "private_pin") { com.nuvio.tv.ui.screens.profile.PrivatePinRow(indent) }
                         }
                     }
                     // ------------------------------------------------ Sync to your other devices
@@ -437,24 +438,12 @@ internal fun SharingSettingsContent(
     when (val d = dialog) {
         null -> Unit
         is SyncDialog.Confirm -> ConfirmDeleteDialog(title = d.title, message = d.message, onDismiss = close, onConfirm = { d.action(); close() }, confirmLabel = d.label)
-        is SyncDialog.LoginPin -> com.nuvio.tv.livetv.ui.TextInputDialog(
-            title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_pin_for_logins),
-            initial = "", hint = context.getString(R.string.iptv_od_pin), confirmLabel = context.getString(R.string.iptv_settings_next), numeric = true, secret = true,
-            onDismiss = close,
-            onConfirm = {
-                if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() }
-                else pinWrong = true
-            }
-        )
-        is SyncDialog.ParentalPin -> com.nuvio.tv.livetv.ui.TextInputDialog(
-            title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_your_current_pin),
-            initial = "", hint = context.getString(R.string.iptv_od_pin), confirmLabel = context.getString(R.string.iptv_settings_next), numeric = true, secret = true,
-            onDismiss = close,
-            onConfirm = {
-                if (com.nuvio.tv.livetv.parental.ParentalControls.checkPin(it, liveSettings)) { pinWrong = false; close(); d.then() }
-                else pinWrong = true
-            }
-        )
+        is SyncDialog.LoginPin -> ParentalPinDialog(R.string.iptv_settings_enter_pin_for_logins, R.string.iptv_settings_next, liveSettings, pinWrong, close) {
+            if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() } else pinWrong = true
+        }
+        is SyncDialog.ParentalPin -> ParentalPinDialog(R.string.iptv_settings_enter_your_current_pin, R.string.iptv_settings_next, liveSettings, pinWrong, close) {
+            if (com.nuvio.tv.livetv.parental.ParentalControls.checkPin(it, liveSettings)) { pinWrong = false; close(); d.then() } else pinWrong = true
+        }
         SyncDialog.BackupPhone -> BackupPhoneDialog(viewModel = live, onBackup = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         SyncDialog.BackupsOnTv -> BackupsOnTvDialog(viewModel = live, onPick = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         is SyncDialog.RestoreBackup -> {

@@ -187,7 +187,7 @@
     <string name="music_p2_popular">"Populære"</string>
     <string name="music_p2_preparing">"Forbereder…"</string>
     <string name="music_p2_previous">"Forrige"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Start sangradio"</string>
     <string name="music_p2_refresh_youtube_music">"Opdater YouTube Music"</string>
     <string name="music_p2_refreshing">"Opdaterer..."</string>
     <string name="music_p2_repeat_all">"Gentag alle"</string>
@@ -410,6 +410,7 @@
     <string name="music_spotify_cursor_off_hint">"Markør fra. Tryk på Tilbage eller Annuller."</string>
     <string name="music_spotify_dpad_hint">"Piletasterne flytter markøren · OK klikker · Tilbage skjuler den"</string>
     <string name="music_spotify_waiting">"Venter på Spotify-login."</string>
+    <string name="music_spotify_not_google">"Google-login virker ikke her. Brug din Spotify-e-mail."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Download alle (.zip)"</string>
     <string name="music_share_footer">"Kun enheder på dette netværk kan åbne siden. Stop delingen fra tv\'et for at lukke den."</string>

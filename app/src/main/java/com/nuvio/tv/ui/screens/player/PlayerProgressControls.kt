@@ -607,13 +607,22 @@ private fun SeekOverlay(
     thumbVisible: Boolean = false,
     showChapterTitle: Boolean = true
 ) {
+    // An upright phone's picture is small: the bar lies at its bottom with the time over it, where the controls have theirs.
+    val small = com.nuvio.tv.mobile.rememberIsMobileView()
+    val time: @Composable () -> Unit = {
+        Text(
+            text = "${formatTime(currentPosition)} / ${formatTime(duration)}",
+            style = MaterialTheme.typography.bodyMedium.copy(shadow = OverPicture), // No shade under it, as the controls have
+            color = Color.White.copy(alpha = 0.9f)
+        )
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+            .padding(horizontal = if (small) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, vertical = if (small) NuvioTheme.spacing.xs else NuvioTheme.spacing.xl)
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            if (showChapterTitle) {
+            if (small) time() else if (showChapterTitle) {
                 ChapterTitle(chapters = chapters, positionMs = currentPosition)
             }
             Box {
@@ -636,18 +645,9 @@ private fun SeekOverlay(
                 )
             }
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "${formatTime(currentPosition)} / ${formatTime(duration)}",
-                    style = MaterialTheme.typography.bodyMedium.copy(shadow = OverPicture), // No shade under it, as the controls have
-                    color = Color.White.copy(alpha = 0.9f)
-                )
+            if (!small) {
+                Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) { time() }
             }
         }
     }

@@ -31,6 +31,7 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -82,6 +83,33 @@ class MobileNuTubeLiveTest {
         compose.waitForIdle()
         compose.picture(name)
         compose.assertTapsFit()
+    }
+
+    @Test fun `the less used rows of the gear's menu are behind More`() {
+        compose.setContent {
+            NuvioTheme {
+                val menu = nuTubeMenu(
+                    state.value, false, true, false, com.nuvio.tv.youtube.NuTubeRepeat.NEXT, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+                )
+                val names = menu.associate { it.label to it.rare }
+                assertEquals(true, names[text(R.string.cd_stream_info)])
+                assertEquals(true, names[text(R.string.cd_open_external_player)])
+                assertEquals(false, names[text(R.string.nutube_quality)])
+                // Upright it is in the page's own menu; the sound alone has a button.
+                assertEquals(null, names[text(R.string.nutube_label_channel_hide)])
+                assertEquals(null, names[text(R.string.nutube_label_background_audio)])
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    @Test fun `the small window follows its setting`() {
+        val app = RuntimeEnvironment.getApplication()
+        assertEquals(listOf(true, true), listOf(PhonePip.onLeaving(app), PhonePip.button(app)))
+        PhonePip.setMode(app, PhonePip.Mode.BUTTON)
+        assertEquals(listOf(false, true), listOf(PhonePip.onLeaving(app), PhonePip.button(app)))
+        PhonePip.setMode(app, PhonePip.Mode.OFF)
+        assertEquals(listOf(false, false), listOf(PhonePip.onLeaving(app), PhonePip.button(app)))
     }
 
     private fun bar(there: Boolean) = compose.onNodeWithContentDescription(text(R.string.cd_seek_bar)).run { if (there) assertExists() else assertDoesNotExist() }

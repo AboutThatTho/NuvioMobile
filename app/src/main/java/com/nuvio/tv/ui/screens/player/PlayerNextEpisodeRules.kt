@@ -91,7 +91,7 @@ object PlayerNextEpisodeRules {
                     ((1.0 - clampedPercent / 100.0) * durationMs).toLong()
                 }
                 NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-                    val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+                    val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
                     (clampedMinutes * 60_000f).toLong()
                 }
             }
@@ -103,7 +103,7 @@ object PlayerNextEpisodeRules {
                         (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
                     }
                     NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-                        val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+                        val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
                         val remainingMs = durationMs - positionMs
                         remainingMs <= (clampedMinutes * 60_000f).toLong()
                     }
@@ -122,7 +122,7 @@ object PlayerNextEpisodeRules {
                 (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
             }
             NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-                val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+                val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
                 val remainingMs = durationMs - positionMs
                 remainingMs <= (clampedMinutes * 60_000f).toLong()
             }
@@ -169,12 +169,15 @@ object PlayerNextEpisodeRules {
 
     const val POST_OUTRO_AUTOPLAY_GAP_MS = 5_000L
 
+    /** The most minutes before the end the user can ask for Next Episode: end credits run longer than 3.5 minutes. */
+    const val MAX_THRESHOLD_MINUTES = 10f
+
     const val END_OF_VIDEO_EPSILON_MS = 1_000L
 
     /** How close to the duration MPV treats as the end of the file. */
     const val NEAR_END_MS = 500L
 
-    private fun userThresholdPositionMs(
+    internal fun userThresholdPositionMs(
         durationMs: Long,
         thresholdMode: NextEpisodeThresholdMode,
         thresholdPercent: Float,
@@ -185,7 +188,7 @@ object PlayerNextEpisodeRules {
             kotlin.math.ceil(durationMs * (clampedPercent / 100.0)).toLong()
         }
         NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-            val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+            val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
             durationMs - (clampedMinutes * 60_000f).toLong()
         }
     }

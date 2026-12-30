@@ -260,7 +260,6 @@
     <string name="nutube_playlist_no_delete">"Playlisten kan ikke slettes herfra."</string>
     <string name="nutube_sign_in_first">"Tilknyt først en YouTube-konto i nuTube-indstillingerne."</string>
     <string name="nutube_playlist_delete_failed">"Playlisten kunne ikke slettes."</string>
-    <string name="nutube_unsubscribed">"Abonnement afmeldt"</string>
     <string name="nutube_removed_from">"%1$s fjernet"</string>
     <string name="nutube_unpinned">"Fjernet fra nuTube-siden"</string>
     <string name="nutube_card_no_remove">"Kortet kan ikke fjernes."</string>

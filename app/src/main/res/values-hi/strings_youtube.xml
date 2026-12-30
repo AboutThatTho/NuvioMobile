@@ -260,7 +260,6 @@
     <string name="nutube_playlist_no_delete">"यह प्लेलिस्ट यहाँ से नहीं मिटाई जा सकती।"</string>
     <string name="nutube_sign_in_first">"पहले nuTube सेटिंग्स में YouTube अकाउंट लिंक करें।"</string>
     <string name="nutube_playlist_delete_failed">"प्लेलिस्ट मिटाई नहीं जा सकी।"</string>
-    <string name="nutube_unsubscribed">"सब्सक्रिप्शन हटाया"</string>
     <string name="nutube_removed_from">"%1$s हटाया गया"</string>
     <string name="nutube_unpinned">"nuTube पेज से हटाया गया"</string>
     <string name="nutube_card_no_remove">"यह कार्ड नहीं हटाया जा सकता।"</string>

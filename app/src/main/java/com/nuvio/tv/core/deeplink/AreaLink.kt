@@ -61,12 +61,13 @@ sealed interface AreaLink {
             }
         }
 
-        /** The link a search (or "play …") sent by another app stands for, or null for any other intent. */
+        /** The link a search (or "play …") or a YouTube address sent by another app stands for, or null for any other intent. */
         fun of(intent: Intent?): String? {
             val words = intent?.getStringExtra(SearchManager.QUERY)?.trim().orEmpty()
             return when (intent?.action) {
                 Intent.ACTION_SEARCH -> if (words.isEmpty()) null else "${SCHEME}search?q=${encode(words)}"
                 MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH -> "${SCHEME}music/play?q=${encode(words)}"
+                Intent.ACTION_VIEW -> intent.dataString?.let(YouTubeWebLink::toAreaLink)
                 else -> null
             }
         }

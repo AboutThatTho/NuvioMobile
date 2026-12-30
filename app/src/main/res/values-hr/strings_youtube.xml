@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"Ovaj se popis ne može izbrisati odavde."</string>
     <string name="nutube_sign_in_first">"Najprije poveži YouTube račun u postavkama nuTubea."</string>
     <string name="nutube_playlist_delete_failed">"Popis se nije mogao izbrisati."</string>
-    <string name="nutube_unsubscribed">"Pretplata otkazana"</string>
     <string name="nutube_removed_from">"%1$s uklonjeno"</string>
     <string name="nutube_unpinned">"Uklonjeno sa stranice nuTube"</string>
     <string name="nutube_card_no_remove">"Ova se kartica ne može ukloniti."</string>

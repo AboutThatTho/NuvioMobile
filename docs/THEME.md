@@ -22,7 +22,9 @@ phone's own Live TV page.
   (`mobile/MobileStatusBarRoom.kt`). Neither changes anything on a TV.
 - Upright on a phone the top of a page is one line, `MobileTopLine`: tabs at the start, the page's buttons at the end, no
   page name (owner, Dec 23). Every page has the bottom bar, and a page inside a page says so with `MobileInnerPage()`,
-  which gives it the Back button.
+  which gives it the Back button. That stands beside the page's title, never in a line of its own above it (owner,
+  Dec 29): `NuvioPageTop` does it by itself, a title drawn another way starts with `if (backInTitle()) MobileTitleBack()`.
+- The phone's bar has five looks (`BarStyle`); three float over the page. Which pages run on under it: `runsUnderBar`.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus

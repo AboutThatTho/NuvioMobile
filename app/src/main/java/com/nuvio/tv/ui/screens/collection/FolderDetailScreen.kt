@@ -8,10 +8,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.home.HomePreviewSurface
+import com.nuvio.tv.livetv.home.homePreviewKeys
 import com.nuvio.tv.livetv.home.rememberHomePreview
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
@@ -30,6 +32,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListPrefetchStrategy
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -87,7 +90,9 @@ import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.LocalLandscapePosterMode
+import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.nuvioCardDepth
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.screens.home.ClassicFocusArtwork
 import com.nuvio.tv.ui.screens.home.ClassicFocusGradientBackdrop
@@ -123,11 +128,8 @@ fun FolderDetailScreen(
     // Modern folders use Home's existing hero. Other layouts reserve the end of
     // the heading, including while the folder's catalogs are still loading.
     val classic = followsHome && uiState.homeLayout == HomeLayout.CLASSIC
-    Box(Modifier.fillMaxSize().onPreviewKeyEvent { event ->
-        if (preview == null || event.key != Key.MediaStop) return@onPreviewKeyEvent false
-        if (event.type == KeyEventType.KeyDown) preview.stop()
-        true
-    }) {
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    Box(Modifier.fillMaxSize().homePreviewKeys(preview)) {
         Box(Modifier.fillMaxSize().padding(top = if (preview != null && classic) PreviewHeight else 0.dp)) {
             FolderDetailContent(viewModel, uiState, onNavigateToDetail, onBack)
         }
@@ -136,7 +138,8 @@ fun FolderDetailScreen(
                 preview,
                 Modifier.align(Alignment.TopEnd)
                     .padding(end = NuvioTheme.spacing.xxxl, top = if (followsHome) 0.dp else NuvioTheme.spacing.xl)
-                    .height(PreviewHeight).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
+                    .height(PreviewHeight).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true),
+                onLeave = { if (!focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Down)) focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Left) }
             )
         }
     }
@@ -349,14 +352,16 @@ private fun FolderDetailContent(
 
 @Composable
 private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .reservePreview()
-            .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.sm),
+            .padding(horizontal = if (upright) NuvioTheme.spacing.lg else NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
+        if (upright) com.nuvio.tv.mobile.MobileTitleBack()
         if (!folder.coverImageUrl.isNullOrBlank()) {
             val iconWidth: androidx.compose.ui.unit.Dp
             val iconHeight: androidx.compose.ui.unit.Dp
@@ -420,14 +425,68 @@ internal fun TabbedGridContent(
         tabFocusRequesters.getOrNull(uiState.selectedTabIndex)?.let { runCatching { it.requestFocus() } }
     }
 
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    val edge = if (upright) NuvioTheme.spacing.lg else NuvioTheme.spacing.xxxl
+    val tabType: @Composable (FolderTab) -> String? = { tab ->
+        if (!uiState.catalogTypeSuffixEnabled || tab.typeLabel.isBlank()) null else when {
+            tab.isAllTab -> stringResource(R.string.collections_tab_combined)
+            tab.rawType.lowercase() == "movie" -> stringResource(R.string.type_movie)
+            tab.rawType.lowercase() == "series" -> stringResource(R.string.type_series)
+            else -> tab.typeLabel
+        }
+    }
+    val tabs: @Composable () -> Unit = {
+        if (uiState.tabs.size > 1) {
+            TabRow(
+                selectedTabIndex = uiState.selectedTabIndex,
+                modifier = Modifier
+                    .focusRestorer {
+                        tabFocusRequesters.getOrNull(uiState.selectedTabIndex) ?: FocusRequester.Default
+                    }
+            ) {
+                uiState.tabs.forEachIndexed { index, tab ->
+                    Tab(
+                        selected = index == uiState.selectedTabIndex,
+                        onFocus = { onSelectTab(index) },
+                        onClick = {
+                            onSelectTab(index)
+                            gridScrollToTopTrigger++
+                        },
+                        modifier = if (index < tabFocusRequesters.size) {
+                            Modifier.focusRequester(tabFocusRequesters[index])
+                        } else Modifier
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+                            horizontalAlignment = Alignment.Start
+                        ) {
+                            Text(
+                                text = if (tab.isAllTab) stringResource(R.string.collections_tab_all) else tab.label,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                            tabType(tab)?.let { type ->
+                                Text(
+                                    text = type,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = NuvioTheme.colors.TextTertiary
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .reservePreview()
-            .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
+            .padding(start = edge, end = edge, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
+        if (upright) com.nuvio.tv.mobile.MobileTitleBack()
         if (!folder.coverImageUrl.isNullOrBlank()) {
             val iconWidth: androidx.compose.ui.unit.Dp
             val iconHeight: androidx.compose.ui.unit.Dp
@@ -463,50 +522,22 @@ internal fun TabbedGridContent(
         )
         discoverAction?.invoke()
 
-        if (uiState.tabs.size > 1) {
-            TabRow(
-                selectedTabIndex = uiState.selectedTabIndex,
-                modifier = Modifier
-                    .focusRestorer {
-                        tabFocusRequesters.getOrNull(uiState.selectedTabIndex) ?: FocusRequester.Default
-                    }
-            ) {
-                uiState.tabs.forEachIndexed { index, tab ->
-                    Tab(
-                        selected = index == uiState.selectedTabIndex,
-                        onFocus = { onSelectTab(index) },
-                        onClick = {
-                            onSelectTab(index)
-                            gridScrollToTopTrigger++
-                        },
-                        modifier = if (index < tabFocusRequesters.size) {
-                            Modifier.focusRequester(tabFocusRequesters[index])
-                        } else Modifier
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
-                            horizontalAlignment = Alignment.Start
-                        ) {
-                            Text(
-                                text = if (tab.isAllTab) stringResource(R.string.collections_tab_all) else tab.label,
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                            if (uiState.catalogTypeSuffixEnabled && tab.typeLabel.isNotBlank()) {
-                                val localizedType = when {
-                                    tab.isAllTab -> stringResource(R.string.collections_tab_combined)
-                                    tab.rawType.lowercase() == "movie" -> stringResource(R.string.type_movie)
-                                    tab.rawType.lowercase() == "series" -> stringResource(R.string.type_series)
-                                    else -> tab.typeLabel
-                                }
-                                Text(
-                                    text = localizedType,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = NuvioTheme.colors.TextTertiary
-                                )
-                            }
-                        }
-                    }
-                }
+        if (!upright) tabs()
+    }
+    // Upright there's no room for them beside the name: a line of their own, fading at the page's edges.
+    if (upright && uiState.tabs.size > 1) {
+        val along = rememberScrollState()
+        Row(
+            Modifier.fillMaxWidth().rowEdgeFade(along, edge).horizontalScroll(along).padding(horizontal = edge, vertical = NuvioTheme.spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+        ) {
+            uiState.tabs.forEachIndexed { index, tab ->
+                val name = if (tab.isAllTab) stringResource(R.string.collections_tab_all) else tab.label
+                NuvioTab(
+                    text = listOfNotNull(name, tabType(tab)).joinToString(" · "),
+                    selected = index == uiState.selectedTabIndex,
+                    onClick = { onSelectTab(index); gridScrollToTopTrigger++ }
+                )
             }
         }
     }
@@ -635,7 +666,7 @@ internal fun TabbedGridContent(
             val globalLandscape = LocalLandscapePosterMode.current
             Row(modifier = Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.weight(3f)) {
-            val posterCardStyle = usualCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl * 2, NuvioTheme.spacing.lg, globalLandscape)
+            val posterCardStyle = usualCardStyle.fittedTo(maxWidth - edge * 2, NuvioTheme.spacing.lg, globalLandscape)
             LazyVerticalGrid(
                 state = gridState,
                 columns = GridCells.Adaptive(minSize = if (globalLandscape) posterCardStyle.landscapeWidth else posterCardStyle.width),
@@ -647,8 +678,8 @@ internal fun TabbedGridContent(
                     }
                     .dpadRepeatThrottle(),
                 contentPadding = PaddingValues(
-                    start = NuvioTheme.spacing.xxxl,
-                    end = NuvioTheme.spacing.xxxl,
+                    start = edge,
+                    end = edge,
                     top = NuvioTheme.spacing.lg,
                     bottom = NuvioTheme.spacing.xxxl
                 ),
@@ -1126,6 +1157,8 @@ private fun FollowLayoutContent(
     }
     val loadMoreLabel = stringResource(R.string.action_load_more)
 
+    val folderTitle = uiState.folder?.title.orEmpty()
+    val folderPicture = uiState.folder?.titleLogoUrl ?: uiState.folder?.coverImageUrl ?: uiState.folder?.heroBackdropUrl
     when (uiState.homeLayout) {
         HomeLayout.CLASSIC -> {
             val classicPosterCardStyle = remember(posterCardStyle) {
@@ -1154,7 +1187,7 @@ private fun FollowLayoutContent(
                 }
             }
 
-            Box(modifier = Modifier.fillMaxSize()) {
+            com.nuvio.tv.mobile.MobileFolderPage(folderTitle, folderPicture) { Box(modifier = Modifier.fillMaxSize()) {
                 ClassicFocusGradientBackdrop(
                     artworkProvider = { focusedArtwork },
                     enabled = classicFocusGradientEnabled,
@@ -1178,7 +1211,7 @@ private fun FollowLayoutContent(
                     trailerPreviewUrls = trailerPreviewUrls,
                     trailerPreviewAudioUrls = trailerPreviewAudioUrls
                 )
-            }
+            } }
         }
         HomeLayout.GRID -> {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -1196,7 +1229,7 @@ private fun FollowLayoutContent(
                 )
             }
         }
-        HomeLayout.MODERN -> Column(Modifier.fillMaxSize()) { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; com.nuvio.tv.mobile.MobileFolderHeader(uiState.folder?.title.orEmpty(), uiState.folder?.titleLogoUrl ?: uiState.folder?.coverImageUrl ?: uiState.folder?.heroBackdropUrl) { backDispatcher?.onBackPressedDispatcher?.onBackPressed() }; Box(Modifier.weight(1f)) { androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileNoHero provides com.nuvio.tv.mobile.MobileMode.scaffoldShown) { ModernHomeContent( // Phone banner and title, no hero
+        HomeLayout.MODERN -> com.nuvio.tv.mobile.MobileFolderPage(folderTitle, folderPicture) { androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileNoHero provides com.nuvio.tv.mobile.MobileMode.scaffoldShown) { ModernHomeContent( // Phone banner and title, no hero
             uiState = homeState,
             modernPresentation = homeState.modernHomePresentation,
             focusState = focusState,
@@ -1219,6 +1252,6 @@ private fun FollowLayoutContent(
             onFocusedRowKeyChanged = onFocusedRowKeyChanged,
             scrollToTopTrigger = scrollToTopTrigger,
             blockLeftOnFirstExpandedItem = true
-        ) } } }
+        ) } }
     }
 }

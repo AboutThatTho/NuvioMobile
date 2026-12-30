@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Чтобы добавить профиль, нужен PIN главного профиля."</string>
     <string name="profile_guard_pin_settings_support">"Настройки этого профиля заблокированы. Введите PIN главного профиля, чтобы открыть их."</string>
     <string name="profile_guard_pin_change_support">"Введите PIN главного профиля, чтобы снять блокировку."</string>
+    <string name="private_pin_title">"Скрытый ввод PIN-кода"</string>
+    <string name="private_pin_subtitle">"Вводите PIN-код кнопками вверх и вниз для ряда, затем влево, OK или вправо для цифры, чтобы никто у телевизора не видел, какую вы выбрали."</string>
+    <string name="private_pin_hint">"Вверх и вниз выбирают ряд. Влево, OK или вправо выбирает цифру, а вниз в последнем ряду — это 0. Назад удаляет."</string>
 </resources>

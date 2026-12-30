@@ -133,7 +133,6 @@
     <string name="nutube_playlist_no_delete">"Cette playlist ne peut pas être supprimée d'ici."</string>
     <string name="nutube_sign_in_first">"Connectez-vous d'abord à nuTube, avec le bouton de compte sur la page nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Impossible de supprimer la playlist."</string>
-    <string name="nutube_unsubscribed">"Désabonné"</string>
     <string name="nutube_removed_from">"%1$s supprimé"</string>
     <string name="nutube_saved_to">"Enregistré dans %1$s"</string>
     <string name="nutube_unpinned">"Supprimé de la page nuTube"</string>

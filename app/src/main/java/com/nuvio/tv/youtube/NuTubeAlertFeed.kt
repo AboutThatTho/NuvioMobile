@@ -4,6 +4,13 @@ import android.content.Context
 import android.util.Log
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 
+/** One line for each channel in [page] and [listed] whose id is known, from either, by name. */
+internal fun channelsWithIds(page: List<Pair<String?, String>>, listed: List<Pair<String?, String>>): List<Pair<String, String>> {
+    val ids = page.mapNotNull { (id, name) -> id?.let { name.trim().lowercase() to it } }.toMap()
+    return (page + listed).mapNotNull { (id, name) -> (id ?: ids[name.trim().lowercase()])?.takeIf(String::isNotBlank)?.let { it to name.trim() } }
+        .filter { it.second.isNotBlank() }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
+}
+
 /** What phone notifications (alerts/) read from nuTube. Blocking (network): call off the main thread. */
 object NuTubeAlertFeed {
     data class Video(val id: String, val title: String, val channelId: String?, val channel: String?)
@@ -27,11 +34,23 @@ object NuTubeAlertFeed {
         return Video(id, i.title.orEmpty(), i.channelId, i.author?.substringBefore(" • "))
     }
 
-    /** The channels subscribed to, id to name, by name; null when signed out or YouTube didn't answer. */
+    /** No account on nuTube. The engine alone can't tell: it says "not signed in" for a moment after the app starts, and once a token ran out. */
+    fun signedOut(context: Context): Boolean = runCatching { YouTubeAccountScopes.accounts(context, AccountScope.NUTUBE).isEmpty() }.getOrDefault(false)
+
+    /**
+     * The channels subscribed to, id to name, by name; null when signed out or YouTube didn't answer. YouTube's own page has the
+     * ids; the engine's list has every channel, mostly without its id, so those take the page's by name.
+     */
     fun channels(context: Context): List<Pair<String, String>>? = runCatching {
-        val engine = signedIn(context) ?: return null
-        engine.contentService.subscribedChannelsByNameObserve.blockingFirst()?.mediaItems
-            ?.mapNotNull { i -> i.channelId?.let { it to i.title.orEmpty() } }
-            ?.filter { it.second.isNotBlank() }?.distinctBy { it.first }?.sortedBy { it.second.lowercase() }
+        if (signedOut(context)) return null
+        if (signedIn(context) == null && !YouTubeAccountScopes.recover(context, AccountScope.NUTUBE)) return null
+        val page = runCatching { SubscriptionsPage.load() }.onFailure { Log.w("NuTubeAlertFeed", "no subscriptions page", it) }.getOrNull()
+        val listed = runCatching { YouTubeAccountScopes.engine(context, AccountScope.NUTUBE).contentService.subscribedChannelsByNameObserve.blockingFirst() }
+            .onFailure { Log.w("NuTubeAlertFeed", "no list of channels", it) }.getOrNull()?.mediaItems
+        if (page == null && listed == null) return null
+        channelsWithIds(
+            page?.let { it.allChannels + it.topChannels }.orEmpty().map { it.channelId to it.item.title.orEmpty() },
+            listed.orEmpty().filterNotNull().map { it.channelId to it.title.orEmpty() }
+        )
     }.onFailure { Log.w("NuTubeAlertFeed", "no channels", it) }.getOrNull()
 }

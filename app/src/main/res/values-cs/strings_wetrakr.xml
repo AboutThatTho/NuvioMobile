@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"Synchronizuje historii sledování a postup přehrávání mezi zařízeními"</string>
+    <string name="wetrakr_connected_as">"Připojeno jako %1$s"</string>
+    <string name="wetrakr_account_fallback">"Uživatel WeTrakr"</string>
+    <string name="wetrakr_awaiting_instruction">"Naskenujte QR kód nebo zadejte tento kód na adrese níže."</string>
+    <string name="wetrakr_qr_description">"QR kód pro připojení účtu WeTrakr"</string>
+    <string name="wetrakr_disconnect_title">"Odpojit WeTrakr?"</string>
+    <string name="wetrakr_disconnect_subtitle">"Přestat z tohoto profilu odesílat údaje o sledování. Historie na WeTrakr zůstane."</string>
+    <string name="wetrakr_missing_client">"Připojení WeTrakr není v tomto sestavení dostupné."</string>
+    <string name="wetrakr_access_denied">"Připojení bylo odmítnuto. Zkuste účet připojit znovu."</string>
+    <string name="wetrakr_rate_limited">"Byl dosažen limit požadavků WeTrakr. Synchronizace bude pokračovat po obnovení limitu."</string>
+    <string name="wetrakr_error_code_expired">"Platnost kódu WeTrakr vypršela. Začněte znovu."</string>
+    <string name="wetrakr_error_authorization_revoked">"Oprávnění WeTrakr bylo zrušeno. Připojte se znovu."</string>
+    <string name="wetrakr_error_network">"WeTrakr není dostupný. Zkuste to znovu."</string>
+</resources>

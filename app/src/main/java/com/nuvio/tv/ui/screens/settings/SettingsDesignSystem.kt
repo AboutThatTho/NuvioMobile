@@ -574,6 +574,7 @@ internal fun SettingsGroupCard(
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // There the names start where the rows' own do
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN, SettingsUiStyle.HORIZON -> Column(
             modifier = modifier
@@ -587,7 +588,7 @@ internal fun SettingsGroupCard(
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.2.sp,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(start = if (phone) NuvioTheme.spacing.sm + ROW_TEXT_START else NuvioTheme.spacing.lg)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
@@ -595,7 +596,7 @@ internal fun SettingsGroupCard(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.padding(start = if (phone) NuvioTheme.spacing.sm + ROW_TEXT_START else NuvioTheme.spacing.lg)
                 )
             }
             Column(
@@ -624,22 +625,26 @@ internal fun SettingsGroupCard(
             if (!title.isNullOrBlank()) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), // Set as the rows under it, only heavier
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.spokenHeading()
+                    modifier = Modifier.spokenHeading().padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextSecondary
+                    color = NuvioTheme.colors.TextSecondary,
+                    modifier = Modifier.padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )
             }
             content()
         }
     }
 }
+
+/** Where a row's text starts inside it. */
+private val ROW_TEXT_START = 18.dp
 
 /** Room for the longest descriptions, which run longer still in other languages; three lines cut some off. */
 private const val SETTINGS_SUBTITLE_LINES = 8
@@ -758,7 +763,9 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary
+    valueColor: Color = NuvioTheme.colors.TextSecondary,
+    /** A logo that isn't an SVG. */
+    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
@@ -797,9 +804,10 @@ internal fun SettingsActionRow(
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (leadingRawIconRes != null) {
+            val artwork = leadingPainter ?: leadingRawIconRes?.let { rememberRawSvgPainter(it, leadingArtworkSize) }
+            if (artwork != null) {
                 Image(
-                    painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
+                    painter = artwork,
                     contentDescription = null,
                     modifier = Modifier
                         .size(leadingArtworkSize)

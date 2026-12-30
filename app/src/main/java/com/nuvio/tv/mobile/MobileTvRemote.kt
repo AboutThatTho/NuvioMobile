@@ -284,8 +284,11 @@ internal val TV_BAR_HEIGHT = 56.dp
 @Composable
 internal fun OnTvBar(state: PhoneTvState, onHide: () -> Unit, onOpen: () -> Unit) {
     val now = state.now
+    val floats = LocalBarLook.current.style.floats
     Row(
-        Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).clickable(role = Role.Button, onClick = onOpen)
+        (if (floats) Modifier.padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.sm).fillMaxWidth()
+            .skinPanel(androidx.compose.foundation.shape.RoundedCornerShape(NuvioTheme.radii.xl), kind = SkinPanelKind.RESTING)
+        else Modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)).clickable(role = Role.Button, onClick = onOpen)
             .heightIn(min = TV_BAR_HEIGHT).padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {

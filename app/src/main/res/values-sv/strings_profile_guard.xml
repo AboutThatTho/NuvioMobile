@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Huvudprofilens PIN-kod krävs för att lägga till en profil."</string>
     <string name="profile_guard_pin_settings_support">"Inställningar är låsta i den här profilen. Ange huvudprofilens PIN-kod för att öppna dem."</string>
     <string name="profile_guard_pin_change_support">"Ange huvudprofilens PIN-kod för att ta bort låset."</string>
+    <string name="private_pin_title">"Privat PIN-knappsats"</string>
+    <string name="private_pin_subtitle">"Ange PIN-koder med Upp och Ner för raden och sedan Vänster, OK eller Höger för siffran, så att ingen framför tv:n ser vilken du väljer."</string>
+    <string name="private_pin_hint">"Upp och Ner väljer en rad. Vänster, OK eller Höger väljer siffran, och Ner på sista raden är 0. Tillbaka raderar."</string>
 </resources>

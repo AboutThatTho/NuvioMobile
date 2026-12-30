@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
@@ -170,7 +171,11 @@ fun BoxScope.PipWindowHost() {
     if (PipWindow.focused) BackHandler { if (!keyHintsShown) PipWindow.leave() } // A swipe back isn't a key
     LaunchedEffect(PipWindow.spot) { PipWindow.saveSpot(context) }
 
-    PipFrame(playing, com.nuvio.tv.classicSidebarRoom(), grown = growing && videoId != null, progress = { if (film != null) film.progress() else if (videoId == null || liveVideo || camera != null || live != null || sound.durationMs <= 0L) null else sound.positionMs.toFloat() / sound.durationMs }) {
+    // A phone's window goes on as Android's own when Nuvio is left; a camera stays behind.
+    val outside = com.nuvio.tv.mobile.rememberSmallWindowOutside(playing && camera == null)
+    LaunchedEffect(outside) { if (outside) PipWindow.leave() }
+
+    PipFrame(playing, com.nuvio.tv.classicSidebarRoom(), outside = outside, grown = growing && videoId != null, progress = { if (film != null) film.progress() else if (videoId == null || liveVideo || camera != null || live != null || sound.durationMs <= 0L) null else sound.positionMs.toFloat() / sound.durationMs }) {
         if (camera != null) {
             CameraPicture(camera)
         } else if (live != null) {
@@ -187,10 +192,10 @@ fun BoxScope.PipWindowHost() {
 /**
  * The window itself, at its spot: [picture] with the ring, buttons and arrows over it. It keeps clear of [startRoom],
  * the classic side menu, which is drawn over the page. [grown]: it goes to an upright video's place at the top instead,
- * the screen's full width, and lets touches through. [progress]: how far it is, a phone's window shows it as a line.
+ * the screen's full width, and lets touches through. [outside]: it is Android's small window, which the picture fills alone. [progress]: how far it is, a phone's window shows it as a line.
  */
 @Composable
-internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Boolean = false, progress: () -> Float? = { null }, picture: @Composable () -> Unit) {
+internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, outside: Boolean = false, grown: Boolean = false, progress: () -> Float? = { null }, picture: @Composable () -> Unit) {
     val focused = PipWindow.focused
     val moving = PipWindow.moving
     val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
@@ -207,7 +212,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Bo
     val ring by animateColorAsState(if (ringed) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border)
     val growth = animateFloatAsState(if (grown) 1f else 0f, tween(GROW_MS))
     val inUpright by remember { derivedStateOf { growth.value > 0f } }
-    val shape = if (inUpright) RoundedCornerShape(NuvioTheme.radii.lg * (1f - growth.value)) else RoundedCornerShape(NuvioTheme.radii.lg)
+    val shape = if (outside) RectangleShape else if (inUpright) RoundedCornerShape(NuvioTheme.radii.lg * (1f - growth.value)) else RoundedCornerShape(NuvioTheme.radii.lg)
     val share = com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction)
     val margin = if (com.nuvio.tv.mobile.rememberSidewaysPhone()) NuvioTheme.spacing.md else NuvioTheme.spacing.xl
     val barRoom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp
@@ -220,11 +225,15 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Bo
         hint = false
     }
     val windowName = stringResource(R.string.camera_picture_in_picture)
-    Box(Modifier.matchParentSize().padding(start = startRoom, bottom = barRoom).padding(margin)) {
+    Box(Modifier.matchParentSize().padding(start = if (outside) 0.dp else startRoom, bottom = if (outside) 0.dp else barRoom).padding(if (outside) 0.dp else margin)) {
         Box(
             Modifier
                 // Read while placing only: a slide moves the picture without drawing anything again.
                 .layout { measurable, constraints ->
+                    if (outside) {
+                        val all = measurable.measure(Constraints.fixed(constraints.maxWidth, constraints.maxHeight))
+                        return@layout layout(all.width, all.height) { all.place(0, 0) }
+                    }
                     val g = growth.value
                     val top = statusBar.getTop(this) - margin.toPx()
                     val start = (startRoom + margin).roundToPx()
@@ -239,14 +248,14 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Bo
                         )
                     }
                 }
-                .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, below = { below[0] }, enabled = !grown, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
+                .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, below = { below[0] }, enabled = !grown && !outside, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
                 .clip(shape)
                 .background(NuvioTheme.colors.Background)
                 .then(if (grown) Modifier else Modifier.mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() }))
                 .then(if (grown || focused || !com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
         ) {
             picture()
-            AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut(tween(if (focused) HINT_CUT_MS else HINT_FADE_MS, easing = LinearEasing))) {
+            if (!outside) AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut(tween(if (focused) HINT_CUT_MS else HINT_FADE_MS, easing = LinearEasing))) {
                 Text(
                     AnnotatedString.fromHtml(stringResource(R.string.pip_hold_back_hint)),
                     style = MaterialTheme.typography.labelLarge,
@@ -270,7 +279,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Bo
             AnimatedVisibility(moving, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
                 PipArrows()
             }
-            if (phone && !grown) {
+            if (phone && !grown && !outside) {
                 AnimatedVisibility(focused, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
                     Box(Modifier.fillMaxSize()) {
                         MobilePipControls(playing, { PipWindow.press(PipControl.PLAY_PAUSE) }, { PipWindow.press(PipControl.EXPAND) }, { PipWindow.press(PipControl.CLOSE) }, PipWindow::leave)
@@ -279,7 +288,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, grown: Bo
                 MobilePipProgress(progress())
             }
             // Over the picture, so its corners can't cover the outline.
-            if (!grown) Box(
+            if (!grown && !outside) Box(
                 Modifier
                     .matchParentSize()
                     .border(if (ringed) RING_WIDTH else NuvioTheme.spacing.hairline, ring, shape)

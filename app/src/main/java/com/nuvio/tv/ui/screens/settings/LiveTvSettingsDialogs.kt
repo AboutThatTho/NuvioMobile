@@ -477,3 +477,13 @@ internal fun UnhideDialog(
         }
     }
 }
+
+/** Asks for the parental PIN in [settings], hidden while it is typed; [wrong] says the last one didn't match. */
+@Composable
+internal fun ParentalPinDialog(
+    @androidx.annotation.StringRes title: Int, @androidx.annotation.StringRes confirm: Int, settings: com.nuvio.tv.livetv.model.LiveTvSettings,
+    wrong: Boolean, onDismiss: () -> Unit, @androidx.annotation.StringRes hint: Int = R.string.iptv_od_pin, onPin: (String) -> Unit
+) = com.nuvio.tv.ui.screens.profile.PinInputDialog(
+    title = stringResource(if (wrong) R.string.iptv_settings_wrong_pin_try_again else title), hint = stringResource(hint), confirmLabel = stringResource(confirm),
+    length = settings.parentalPin.length, wrong = wrong, onDismiss = onDismiss, onConfirm = onPin
+)

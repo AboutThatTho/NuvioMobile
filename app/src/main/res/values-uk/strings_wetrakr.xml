@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"Синхронізація історії переглядів і прогресу між пристроями"</string>
+    <string name="wetrakr_connected_as">"Підключено як %1$s"</string>
+    <string name="wetrakr_account_fallback">"Користувач WeTrakr"</string>
+    <string name="wetrakr_awaiting_instruction">"Скануйте QR-код або введіть цей код за адресою нижче."</string>
+    <string name="wetrakr_qr_description">"QR-код для підключення WeTrakr"</string>
+    <string name="wetrakr_disconnect_title">"Відключити WeTrakr?"</string>
+    <string name="wetrakr_disconnect_subtitle">"Припинити надсилати перегляди з цього профілю. Історія в WeTrakr збережеться."</string>
+    <string name="wetrakr_missing_client">"Підключення WeTrakr недоступне в цій збірці."</string>
+    <string name="wetrakr_access_denied">"Підключення відхилено. Спробуйте підключитися ще раз."</string>
+    <string name="wetrakr_rate_limited">"Досягнуто ліміту запитів WeTrakr. Синхронізація відновиться після скидання ліміту."</string>
+    <string name="wetrakr_error_code_expired">"Термін дії коду WeTrakr минув. Почніть знову."</string>
+    <string name="wetrakr_error_authorization_revoked">"Авторизацію WeTrakr скасовано. Підключіться знову."</string>
+    <string name="wetrakr_error_network">"Не вдалося зв’язатися з WeTrakr. Спробуйте ще раз."</string>
+</resources>

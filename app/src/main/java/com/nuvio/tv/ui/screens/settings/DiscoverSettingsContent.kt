@@ -415,6 +415,7 @@ private fun trackerName(source: String): String =
         com.nuvio.tv.core.tracking.TrackingProviderId.TRAKT -> "Trakt"
         com.nuvio.tv.core.tracking.TrackingProviderId.SIMKL -> "Simkl"
         com.nuvio.tv.core.tracking.TrackingProviderId.MDBLIST -> "MDBList"
+        com.nuvio.tv.core.tracking.TrackingProviderId.WETRAKR -> "WeTrakr"
         null -> source
     }
 

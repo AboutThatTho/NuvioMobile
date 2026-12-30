@@ -15,6 +15,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursor wyłączony. Naciśnij Wstecz lub Anuluj."</string>
     <string name="music_spotify_dpad_hint">"D-pad przesuwa kursor · Klika OK · Wstecz ukrywa to"</string>
     <string name="music_spotify_waiting">"„Oczekiwanie na zalogowanie się do Spotify”."</string>
+    <string name="music_spotify_not_google">"Logowanie przez Google tu nie działa. Użyj e-maila do Spotify."</string>
     <string name="music_spotify_reading_library">"Czytanie Twojej biblioteki Spotify…"</string>
     <string name="music_youtube_music_busy">"„YouTube Music jest zajęty; czekam 20 sekund”."</string>
 </resources>

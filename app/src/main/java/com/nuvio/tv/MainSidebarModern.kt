@@ -127,7 +127,7 @@ internal fun ModernSidebarScaffold(
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
-        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
+        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending && !com.nuvio.tv.mobile.PhoneSmallWindow.outside
     val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the pill follows "Hide floating pill" elsewhere
     val sidebarTokens = NuvioComponents.tokens.sidebar
     val collapsedSidebarWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth

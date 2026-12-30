@@ -73,6 +73,7 @@ TABS_ON_PURPOSE = {
     "MainSidebarLegacy.kt": "The side menu's entries.",
     "ModernSidebarBlurPanel.kt": "The side menu's entries.",
     "mobile/MobileScaffold.kt": "The phone's bottom bar.",
+    "mobile/MobileBarStyle.kt": "The phone's bottom bar, and its preview.",
     "mobile/MobileAppBar.kt": "The phone's bottom bar.",
     "mobile/MobileTvCompanion.kt": "The phone's two-way switch and chips about what the TV plays, as their mock-up draws them.",
     "livetv/mui/MuiGamePanel.kt": "The panel over a playing game: its tabs are moved by the panel.",

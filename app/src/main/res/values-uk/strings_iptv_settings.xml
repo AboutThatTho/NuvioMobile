@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Введіть поточний PIN"</string>
     <string name="iptv_settings_current_pin">"Поточний PIN"</string>
     <string name="iptv_settings_next">"Далі"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN має містити від 4 до 8 цифр"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Виберіть PIN (від 4 до 8 цифр)"</string>
     <string name="iptv_settings_new_pin">"Новий PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Введіть PIN, щоб вимкнути батьківський контроль"</string>
     <string name="iptv_settings_turn_off">"Вимкнути"</string>
@@ -1026,4 +1024,11 @@
     <string name="iptv_settings_sports_only_help">Сховати ці канали з прямого ТБ. Спортхаб усе одно зможе їх знайти й увімкнути.</string>
     <string name="iptv_settings_use_https">Використовувати HTTPS</string>
     <string name="iptv_settings_use_https_sub">Увімкніть, якщо адреса вашого провайдера починається з https://</string>
+    <string name="phone_bar_style">"Панель навігації"</string>
+    <string name="phone_bar_adaptive">"Адаптивний"</string>
+    <string name="phone_bar_expanded">"Завжди розгорнутий"</string>
+    <string name="phone_bar_compact">"Завжди компактний"</string>
+    <string name="phone_bar_classic">"Класичний"</string>
+    <string name="phone_bar_try">"Торкніться панелі, щоб спробувати."</string>
+    <string name="phone_bar_try_adaptive">"Торкніться панелі, щоб спробувати. Прокрутіть попередній перегляд, щоб перевірити адаптивний розмір."</string>
 </resources>

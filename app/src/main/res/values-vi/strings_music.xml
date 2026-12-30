@@ -186,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Cắm ổ USB có tệp âm thanh rồi nhấn Quét."</string>
     <string name="music_p2_preparing">"Đang chuẩn bị…"</string>
     <string name="music_p2_previous">"Trước"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Phát radio theo bài hát"</string>
     <string name="music_p2_refresh_youtube_music">"Làm mới YouTube Music"</string>
     <string name="music_p2_refreshing">"Đang làm mới..."</string>
     <string name="music_p2_repeat_all">"Lặp lại tất cả"</string>
@@ -404,6 +404,7 @@
     <string name="music_spotify_cursor_off_hint">"Con trỏ đã tắt. Nhấn Quay lại hoặc Hủy."</string>
     <string name="music_spotify_dpad_hint">"Phím mũi tên di chuyển con trỏ · OK để nhấp · Quay lại để ẩn"</string>
     <string name="music_spotify_waiting">"Đang chờ đăng nhập Spotify."</string>
+    <string name="music_spotify_not_google">"Đăng nhập bằng Google không dùng được ở đây. Hãy dùng email Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Tải tất cả (.zip)"</string>
     <string name="music_share_footer">"Chỉ thiết bị trong mạng này mở được trang này. Dừng chia sẻ trên TV để đóng."</string>

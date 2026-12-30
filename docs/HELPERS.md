@@ -215,7 +215,7 @@ to change a line, change the KDoc.
   - `overlayEdge()`: The line round them.
   - `NuvioOverlayButton()`: One button.
 - `NuvioPageTop.kt`
-  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon), the name with [subtitle] un...
+  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon; a phone puts its Back button...
 - `NuvioParts.kt`
   - `NuvioSwitch()`: An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
   - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
@@ -248,6 +248,7 @@ to change a line, change the KDoc.
   - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
   - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
+  - `NUVIO_ROUND_PICTURE`: A profile's picture in a round button, the same on every page; the highlight shows round it.
   - `nuvioLift()`: How much a focused button [width] wide grows: [most] (the theme's, 10%), less for a long one ([NUVIO_LIFT_MOST]).
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...

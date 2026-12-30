@@ -188,7 +188,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Csatlakoztass hangfájlokat tartalmazó USB-meghajtót, majd nyomd meg a Keresést."</string>
     <string name="music_p2_preparing">"Előkészítés…"</string>
     <string name="music_p2_previous">"Előző"</string>
-    <string name="music_p2_radio">"Rádió"</string>
+    <string name="music_p2_radio">"Dalrádió indítása"</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music frissítése"</string>
     <string name="music_p2_refreshing">"Frissítés..."</string>
     <string name="music_p2_repeat_all">"Összes ismétlése"</string>
@@ -406,6 +406,7 @@
     <string name="music_spotify_cursor_off_hint">"A kurzor ki. Nyomd meg a Vissza vagy a Mégse gombot."</string>
     <string name="music_spotify_dpad_hint">"A nyilak mozgatják a kurzort · OK kattint · Vissza elrejti"</string>
     <string name="music_spotify_waiting">"Spotify-bejelentkezésre vár."</string>
+    <string name="music_spotify_not_google">"A Google-bejelentkezés itt nem működik. Használd a Spotify-e-mailed."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Összes letöltése (.zip)"</string>
     <string name="music_share_footer">"Ezt az oldalt csak a hálózat eszközei nyithatják meg. A bezáráshoz állítsd le a megosztást a TV-n."</string>

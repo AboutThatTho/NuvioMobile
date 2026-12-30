@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Adicionar um perfil exige o PIN do perfil principal."</string>
     <string name="profile_guard_pin_settings_support">"As Configurações neste perfil estão bloqueadas. Digite o PIN do perfil principal para abrir."</string>
     <string name="profile_guard_pin_change_support">"Digite o PIN do perfil principal para desativar este bloqueio."</string>
+    <string name="private_pin_title">"Teclado de PIN privado"</string>
+    <string name="private_pin_subtitle">"Digite os PINs com Cima e Baixo para a linha e depois Esquerda, OK ou Direita para o número, para que ninguém que veja a TV saiba qual você escolhe."</string>
+    <string name="private_pin_hint">"Cima e Baixo escolhem a linha. Esquerda, OK ou Direita escolhe o número, e Baixo na última linha é 0. Voltar apaga."</string>
 </resources>

@@ -258,7 +258,6 @@
     <string name="nutube_playlist_no_delete">"Spellistan kan inte tas bort härifrån."</string>
     <string name="nutube_sign_in_first">"Koppla först ett YouTube-konto i nuTube-inställningarna."</string>
     <string name="nutube_playlist_delete_failed">"Det gick inte att ta bort spellistan."</string>
-    <string name="nutube_unsubscribed">"Prenumerationen avslutad"</string>
     <string name="nutube_removed_from">"%1$s borttagen"</string>
     <string name="nutube_unpinned">"Borttagen från nuTube-sidan"</string>
     <string name="nutube_card_no_remove">"Kortet kan inte tas bort."</string>

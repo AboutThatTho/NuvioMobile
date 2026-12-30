@@ -123,9 +123,18 @@ internal fun NotificationsSettingsContent(initialFocusRequester: FocusRequester?
 private fun ChannelsDialog(settings: AlertSettings, onPicked: (Map<String, String>) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     var loaded by remember { mutableStateOf(false) }
+    var problem by remember { mutableStateOf<Int?>(null) }
     var channels by remember { mutableStateOf(settings.channels.toList()) }
     LaunchedEffect(Unit) {
-        val list = withContext(Dispatchers.IO) { NuTubeAlertFeed.channels(context) }.orEmpty()
+        val (list, why) = withContext(Dispatchers.IO) {
+            val found = NuTubeAlertFeed.channels(context)
+            found.orEmpty() to when {
+                found != null -> null
+                NuTubeAlertFeed.signedOut(context) -> R.string.alerts_channels_sign_in
+                else -> R.string.nutube_load_failed
+            }
+        }
+        problem = why
         channels = (list + settings.channels.toList()).distinctBy { it.first }
         loaded = true
     }
@@ -141,8 +150,7 @@ private fun ChannelsDialog(settings: AlertSettings, onPicked: (Map<String, Strin
         subtitle = stringResource(
             when {
                 !loaded -> R.string.iptv_gx_loading
-                channels.isEmpty() -> R.string.alerts_channels_sign_in
-                else -> R.string.alerts_channels_sub
+                else -> problem ?: R.string.alerts_channels_sub
             }
         )
     )

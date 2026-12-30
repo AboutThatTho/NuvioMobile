@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Nhập mã PIN hiện tại"</string>
     <string name="iptv_settings_current_pin">"Mã PIN hiện tại"</string>
     <string name="iptv_settings_next">"Tiếp"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"Mã PIN cần 4 đến 8 chữ số"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Chọn mã PIN (4 đến 8 chữ số)"</string>
     <string name="iptv_settings_new_pin">"Mã PIN mới"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Nhập mã PIN để tắt kiểm soát của phụ huynh"</string>
     <string name="iptv_settings_turn_off">"Tắt"</string>
@@ -1023,4 +1021,11 @@
     <string name="iptv_settings_sports_only_help">Ẩn các kênh này khỏi TV trực tiếp. Trung tâm thể thao vẫn tìm và phát được.</string>
     <string name="iptv_settings_use_https">Dùng HTTPS</string>
     <string name="iptv_settings_use_https_sub">Bật nếu địa chỉ của nhà cung cấp bắt đầu bằng https://</string>
+    <string name="phone_bar_style">"Thanh điều hướng"</string>
+    <string name="phone_bar_adaptive">"Tự thích ứng"</string>
+    <string name="phone_bar_expanded">"Luôn mở rộng"</string>
+    <string name="phone_bar_compact">"Luôn thu gọn"</string>
+    <string name="phone_bar_classic">"Cổ điển"</string>
+    <string name="phone_bar_try">"Chạm vào thanh điều hướng để dùng thử."</string>
+    <string name="phone_bar_try_adaptive">"Chạm vào thanh điều hướng để dùng thử. Cuộn phần xem trước để thử tự động thay đổi kích thước"</string>
 </resources>

@@ -16,7 +16,6 @@ import com.nuvio.tv.livetv.ui.isGroupFavorite
 import com.nuvio.tv.livetv.ui.isGroupLockSet
 import com.nuvio.tv.livetv.ui.parentalEnabled
 import com.nuvio.tv.livetv.ui.renameGroup
-import com.nuvio.tv.livetv.ui.saveFavorites
 import com.nuvio.tv.livetv.ui.saveGroupOrder
 import com.nuvio.tv.livetv.ui.saveGroupVisibility
 import com.nuvio.tv.livetv.ui.updateSettings
@@ -95,7 +94,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
             var wrongTries by remember { mutableStateOf(0) }
             MuiPinDialog(
                 title = stringResource(R.string.iptv_guide_pin_enter_remove_lock), subtitle = group.title, confirmLabel = stringResource(R.string.iptv_guide_remove_lock),
-                wrongCount = wrongTries,
+                wrongCount = wrongTries, length = settings.parentalPin.length,
                 onDone = { pin ->
                     if (vm.checkPin(pin)) { vm.setGroupLocked(group.id, false); LiveTvNotice.show(removed); onClose() }
                     else wrongTries++
@@ -176,19 +175,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                 onClose = onClose, onBack = back,
             )
         }
-        GroupSheet.FAVORITES -> {
-            val all = remember(group.id) { vm.channelsInGroup(group.id) }
-            val favs = vm.userState.value.favorites
-            MuiChecklist(
-                title = stringResource(R.string.mui7_pick_favs), subtitle = group.title,
-                rows = all.map { it.key to "${it.number}  ${it.name}" },
-                checked0 = all.map { it.key }.filter { it in favs }.toSet(),
-                onLabel = stringResource(R.string.mui7_favorite), offLabel = stringResource(R.string.mui7_not_favorite),
-                onIcon = Icons.Filled.Star, offIcon = Icons.Filled.StarBorder,
-                onSave = { chosen -> vm.saveFavorites(all, chosen) },
-                onClose = onClose, onBack = back,
-            )
-        }
+        GroupSheet.FAVORITES -> MuiPickFavorites(vm, group.id, onBack = back, onDone = onClose)
         GroupSheet.REORDER -> {
             // Only this playlist's groups while the list has playlist headings, as with Move up / down.
             val peers = remember { CategoryOrder(ui.groups, settings.groupPlaylistHeadings, group.id).peers }
@@ -229,7 +216,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                     if (!group.special) {
                         add(MuiItem(if (fav) stringResource(R.string.live_category_unfavorite) else stringResource(R.string.live_category_favorite), icon = Icons.Filled.Star) { vm.setGroupFavorite(group.id, !fav); onClose() })
                     }
-                    if (group.id != ChannelGroup.FAVORITES && group.id != ChannelGroup.RECENT && group.id != ChannelGroup.SEARCH) {
+                    if (canPickFavorites(group.id)) {
                         add(MuiItem(stringResource(R.string.mui7_pick_favs), hint = stringResource(R.string.mui7_pick_favs_hint), icon = Icons.Filled.StarBorder) { sheet = GroupSheet.FAVORITES })
                     }
                     if (!group.special) add(MuiItem(stringResource(R.string.mui_rename_category), icon = Icons.Filled.Edit) { sheet = GroupSheet.RENAME })

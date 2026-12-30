@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">סנכרון היסטוריית צפייה והתקדמות הפעלה בין מכשירים</string>
+    <string name="wetrakr_connected_as">מחובר בתור %1$s</string>
+    <string name="wetrakr_account_fallback">משתמש WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">ניתן לסרוק את קוד ה-QR, או להזין את הקוד הזה בכתובת שלמטה.</string>
+    <string name="wetrakr_qr_description">קוד QR לחיבור חשבון ה-WeTrakr</string>
+    <string name="wetrakr_disconnect_title">לנתק את WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">הפסקת שליחת עדכוני צפייה מהפרופיל הזה. היסטוריית ה-WeTrakr נשמרת.</string>
+    <string name="wetrakr_missing_client">חיבור WeTrakr אינו זמין בגרסה זו.</string>
+    <string name="wetrakr_access_denied">החיבור נדחה. כדאי לנסות שוב כדי לחבר את החשבון.</string>
+    <string name="wetrakr_rate_limited">מגבלת הבקשות של WeTrakr מוצתה. הסנכרון יתחדש לאחר איפוס המגבלה.</string>
+    <string name="wetrakr_error_code_expired">קוד ה-WeTrakr פג תוקף. יש להתחיל מחדש.</string>
+    <string name="wetrakr_error_authorization_revoked">האישור ל-WeTrakr בוטל. יש להתחבר שוב.</string>
+    <string name="wetrakr_error_network">לא ניתן להתחבר ל-WeTrakr. כדאי לנסות שוב.</string>
+</resources>

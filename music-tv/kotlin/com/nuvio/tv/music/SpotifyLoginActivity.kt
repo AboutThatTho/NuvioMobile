@@ -244,6 +244,8 @@ class SpotifyLoginActivity : Activity() {
     }
 
     private fun showHint() {
+        // Google lets nobody sign in to it inside another app. Spotify's own ways work.
+        if (isGoogleSignIn(webView.url)) return status.setText(R.string.music_spotify_not_google)
         status.setText(if (phone) R.string.music_spotify_waiting else R.string.music_spotify_dpad_hint)
     }
 
@@ -381,3 +383,7 @@ class SpotifyLoginActivity : Activity() {
         }
     }
 }
+
+/** Google's sign-in page, which "Continue with Google" on Spotify's page leads to. */
+internal fun isGoogleSignIn(url: String?): Boolean =
+    url != null && Regex("https://accounts\\.google\\.(com|co\\.[a-z]{2}|[a-z]{2,3}(\\.[a-z]{2})?)(/.*)?").matches(url)

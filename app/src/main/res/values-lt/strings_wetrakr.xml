@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Sinchronizuoti žiūrėjimo istoriją ir atkūrimo eigą visuose įrenginiuose</string>
+    <string name="wetrakr_connected_as">Prisijungta kaip %1$s</string>
+    <string name="wetrakr_account_fallback">WeTrakr naudotojas</string>
+    <string name="wetrakr_awaiting_instruction">Nuskaitykite QR kodą arba įveskite šį kodą žemiau nurodytu adresu.</string>
+    <string name="wetrakr_qr_description">QR kodas WeTrakr paskyrai prijungti</string>
+    <string name="wetrakr_disconnect_title">Atjungti WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Nebesiųsti šio profilio žiūrėjimo atnaujinimų. Jūsų WeTrakr istorija išliks.</string>
+    <string name="wetrakr_missing_client">Šioje programos versijoje WeTrakr prijungimas neprieinamas.</string>
+    <string name="wetrakr_access_denied">Prisijungimas atmestas. Bandykite dar kartą prijungti paskyrą.</string>
+    <string name="wetrakr_rate_limited">Pasiektas WeTrakr užklausų limitas. Sinchronizavimas bus pratęstas limitui atsinaujinus.</string>
+    <string name="wetrakr_error_code_expired">WeTrakr kodo galiojimas baigėsi. Pradėkite iš naujo.</string>
+    <string name="wetrakr_error_authorization_revoked">WeTrakr prieigos leidimas atšauktas. Prisijunkite iš naujo.</string>
+    <string name="wetrakr_error_network">Nepavyko pasiekti WeTrakr. Bandykite dar kartą.</string>
+</resources>

@@ -686,7 +686,7 @@ class LiveTvViewModel @Inject constructor(
     }
 
     /** Playlist id -> the kind of catch-up link that last worked there (this session only, shared by every screen). */
-    internal val catchupForms: java.util.concurrent.ConcurrentHashMap<String, String> get() = hooks.catchupForms
+    internal val catchupForms: java.util.concurrent.ConcurrentMap<String, String> get() = hooks.catchupForms
 
     /** Playlist id -> the catch-up format picked in its settings ("" = Automatic). */
     internal val playlistCatchupFormat: StateFlow<Map<String, String>> = prefs.playlists

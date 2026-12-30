@@ -20,7 +20,7 @@ import kotlin.math.floor
 @Composable
 internal fun rememberSidewaysPhone(): Boolean = rememberIsCompact() && !rememberIsMobileView()
 
-private const val BAR_SCALE = .88f
+private const val BAR_SCALE = .78f
 /** The top bar's buttons end here, so the title's logo starts under it. */
 private val BAR_BOTTOM = 60.dp
 
@@ -35,7 +35,7 @@ internal fun SidewaysPhoneScale(content: @Composable () -> Unit) {
 /** The top bar's middle is level with the menu's pill, on a tablet held sideways too. */
 @Composable
 internal fun homeTopBarTop(tv: Dp): Dp = when {
-    rememberSidewaysPhone() -> 25.dp
+    rememberSidewaysPhone() -> 31.dp
     rememberIsPhoneDevice() && !rememberIsMobileView() -> 20.dp
     else -> tv
 }
@@ -46,7 +46,7 @@ internal fun homeTopBarEnd(tv: Dp): Dp = if (rememberSidewaysPhone()) tv / BAR_S
 
 /** Under the full-screen hero's buttons, above the first row. */
 @Composable
-internal fun heroTextBottom(tv: Dp): Dp = if (rememberSidewaysPhone()) NuvioTheme.spacing.lg else tv
+internal fun heroTextBottom(tv: Dp): Dp = if (rememberSidewaysPhone()) NuvioTheme.spacing.sm else tv
 
 /** The hero's logo: what is left between the top bar and the lines under it. [rowPx]: what the first row takes of [screen]'s height. */
 @Composable

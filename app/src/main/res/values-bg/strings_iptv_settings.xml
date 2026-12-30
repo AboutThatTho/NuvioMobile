@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Въведете текущия си PIN"</string>
     <string name="iptv_settings_current_pin">"Текущ PIN"</string>
     <string name="iptv_settings_next">"Напред"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN трябва да е от 4 до 8 цифри"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Изберете PIN (4 до 8 цифри)"</string>
     <string name="iptv_settings_new_pin">"Нов PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Въведете PIN, за да изключите родителския контрол"</string>
     <string name="iptv_settings_turn_off">"Изключване"</string>
@@ -1021,4 +1019,11 @@
     <string name="iptv_settings_sports_only_help">Скриване на тези канали от ТВ на живо. Спортният център пак може да ги намира и пуска.</string>
     <string name="iptv_settings_use_https">Използване на HTTPS</string>
     <string name="iptv_settings_use_https_sub">Включете, ако адресът на доставчика ви започва с https://</string>
+    <string name="phone_bar_style">"Навигационна лента"</string>
+    <string name="phone_bar_adaptive">"Адаптивна"</string>
+    <string name="phone_bar_expanded">"Винаги разширена"</string>
+    <string name="phone_bar_compact">"Винаги компактна"</string>
+    <string name="phone_bar_classic">"Класическа"</string>
+    <string name="phone_bar_try">"Натиснете лентата, за да я изпробвате."</string>
+    <string name="phone_bar_try_adaptive">"Натиснете лентата, за да я изпробвате. Превъртете прегледа, за да видите как размерът се адаптира."</string>
 </resources>

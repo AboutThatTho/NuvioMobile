@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"अपना वर्तमान पिन दर्ज करें"</string>
     <string name="iptv_settings_current_pin">"मौजूदा पिन"</string>
     <string name="iptv_settings_next">"अगला"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"पिन में 4 से 8 अंक होने चाहिए"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"एक पिन चुनें (4 से 8 अंक)"</string>
     <string name="iptv_settings_new_pin">"नया पिन"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"पैरेंटल कंट्रोल बंद करने के लिए अपना पिन डालें"</string>
     <string name="iptv_settings_turn_off">"बंद करें"</string>
@@ -1021,4 +1019,11 @@
     <string name="iptv_settings_sports_only_help">इन चैनलों को लाइव टीवी से छिपाएँ। स्पोर्ट्स हब अब भी इन्हें खोजकर चला सकता है।</string>
     <string name="iptv_settings_use_https">HTTPS का उपयोग करें</string>
     <string name="iptv_settings_use_https_sub">अगर आपके प्रोवाइडर का पता https:// से शुरू होता है तो चालू करें</string>
+    <string name="phone_bar_style">"नेविगेशन बार"</string>
+    <string name="phone_bar_adaptive">"अनुकूली"</string>
+    <string name="phone_bar_expanded">"हमेशा बड़ा"</string>
+    <string name="phone_bar_compact">"हमेशा छोटा"</string>
+    <string name="phone_bar_classic">"क्लासिक"</string>
+    <string name="phone_bar_try">"आज़माने के लिए बार पर टैप करें।"</string>
+    <string name="phone_bar_try_adaptive">"आज़माने के लिए बार पर टैप करें। आकार बदलता देखने के लिए प्रीव्यू को स्क्रॉल करें।"</string>
 </resources>

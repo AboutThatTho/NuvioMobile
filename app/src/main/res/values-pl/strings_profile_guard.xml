@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Dodanie profilu wymaga kodu PIN głównego profilu."</string>
     <string name="profile_guard_pin_settings_support">"Ustawienia w tym profilu są zablokowane. Wpisz PIN głównego profilu, aby je otworzyć."</string>
     <string name="profile_guard_pin_change_support">"Wpisz PIN głównego profilu, aby wyłączyć tę blokadę."</string>
+    <string name="private_pin_title">"Prywatna klawiatura PIN"</string>
+    <string name="private_pin_subtitle">"Wpisuj PIN przyciskami Góra i Dół dla rzędu, a potem Lewo, OK lub Prawo dla cyfry, aby nikt przed telewizorem nie widział, którą wybierasz."</string>
+    <string name="private_pin_hint">"Góra i Dół wybierają rząd. Lewo, OK lub Prawo wybiera cyfrę, a Dół w ostatnim rzędzie to 0. Wstecz usuwa."</string>
 </resources>

@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"প্রোফাইল যোগ করতে প্রধান প্রোফাইলের PIN লাগবে।"</string>
     <string name="profile_guard_pin_settings_support">"এই প্রোফাইলের সেটিংস লক করা। খুলতে প্রধান প্রোফাইলের PIN দিন।"</string>
     <string name="profile_guard_pin_change_support">"এই লক বন্ধ করতে প্রধান প্রোফাইলের PIN দিন।"</string>
+    <string name="private_pin_title">"ব্যক্তিগত পিন কীপ্যাড"</string>
+    <string name="private_pin_subtitle">"সারির জন্য উপরে ও নিচে, তারপর সংখ্যার জন্য বামে, OK বা ডানে চেপে পিন দিন, যাতে টিভি দেখা কেউ বুঝতে না পারে আপনি কোনটি বেছেছেন।"</string>
+    <string name="private_pin_hint">"উপরে ও নিচে সারি বাছে। বামে, OK বা ডানে সংখ্যা বাছে, আর শেষ সারিতে নিচে মানে 0। ব্যাক মুছে দেয়।"</string>
 </resources>

@@ -133,7 +133,6 @@
     <string name="nutube_playlist_no_delete">"Deze afspeellijst kan hier niet worden verwijderd."</string>
     <string name="nutube_sign_in_first">"Meld u eerst aan bij nuTube, met de accountknop op de nuTube-pagina."</string>
     <string name="nutube_playlist_delete_failed">"Kan de afspeellijst niet verwijderen."</string>
-    <string name="nutube_unsubscribed">"Uitgeschreven"</string>
     <string name="nutube_removed_from">"%1$s verwijderd"</string>
     <string name="nutube_saved_to">"Opgeslagen op %1$s"</string>
     <string name="nutube_unpinned">"Verwijderd van de nuTube-pagina"</string>

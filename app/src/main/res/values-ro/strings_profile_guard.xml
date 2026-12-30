@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Pentru a adăuga un profil este necesar PIN-ul profilului principal."</string>
     <string name="profile_guard_pin_settings_support">"Setările din acest profil sunt blocate. Introdu PIN-ul profilului principal ca să le deschizi."</string>
     <string name="profile_guard_pin_change_support">"Introdu PIN-ul profilului principal ca să elimini blocarea."</string>
+    <string name="private_pin_title">"Tastatură PIN privată"</string>
+    <string name="private_pin_subtitle">"Introdu codurile PIN cu Sus și Jos pentru rând, apoi Stânga, OK sau Dreapta pentru cifră, ca nimeni care se uită la TV să nu vadă ce alegi."</string>
+    <string name="private_pin_hint">"Sus și Jos aleg un rând. Stânga, OK sau Dreapta alege cifra, iar Jos pe ultimul rând este 0. Înapoi șterge."</string>
 </resources>

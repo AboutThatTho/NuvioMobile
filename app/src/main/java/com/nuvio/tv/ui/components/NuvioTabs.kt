@@ -165,6 +165,9 @@ val NUVIO_TAB_LIFT_ROOM = 12.dp
  */
 val NUVIO_TAB_ROUND = 40.dp
 
+/** A profile's picture in a round button, the same on every page; the highlight shows round it. */
+val NUVIO_ROUND_PICTURE = 34.dp
+
 /** The TV button's lift when focused (ButtonDefaults.scale), and Classic's `SkinParts.buttonLift`. */
 private const val FOCUSED_SCALE = 1.1f
 

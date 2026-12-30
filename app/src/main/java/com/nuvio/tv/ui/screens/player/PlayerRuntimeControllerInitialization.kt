@@ -884,7 +884,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     )
                 }
             }.apply {
-                setParameters(buildUponParameters().setAllowInvalidateSelectionsOnRendererCapabilitiesChange(true))
+                setParameters(buildUponParameters().setAllowInvalidateSelectionsOnRendererCapabilitiesChange(true).also { if (youtubeVod) NuTubeQualityChoice.startWith(this@initializePlayer.context, it) })
                 if (tunnelingActive && !safeAudioModeEnabled) {
                     setParameters(buildUponParameters().setTunnelingEnabled(true))
                 } else if (safeAudioModeEnabled) {
@@ -1111,11 +1111,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         delegate = extractorsFactory,
                         config = DolbyVisionConversionConfig(
                             active = isExperimentalDv7ToDv81ActiveForCurrentPlayback,
-                            forcedMode = when {
-                                libdoviModeOverrideActive -> libdoviModeOverride
-                                dv7Mode1Forced -> 1
-                                else -> -1
-                            },
+                            forcedMode = if (libdoviModeOverrideActive) libdoviModeOverride else if (dv7Mode1Forced) 1 else -1,
                             preserveMapping = playerSettings.dv7ToDv81PreserveMappingEnabled &&
                                     manualDv81Selected,
                             dv5Enabled = playerSettings.dv5ToDv81Enabled,
@@ -1160,9 +1156,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .build()
             }
 
+            val replacesPlayer = _exoPlayer != null
             disposeExoPlayerBeforeRebuild()
             mediaSourceFactory.stalkerMediaPolicy = prepared?.policy
-            delay(PLAYER_REBUILD_SETTLE_DELAY_MS)
+            if (replacesPlayer || !youtubeVod) delay(PLAYER_REBUILD_SETTLE_DELAY_MS) // Fork: no decoder has to settle before a nuTube video opens
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
             // Sync background state in case the host activity already left RESUMED before
             // PlayerScreen registered its lifecycle observer.
@@ -2204,6 +2201,7 @@ internal fun PlayerRuntimeController.initializePlayer(
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (e: Exception) {
+            Log.w(PlayerRuntimeController.TAG, "PLAYER_START_FAILED", e) // Often without a message: the screen can't say why
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
             startupTrace?.mark(MovieStartupStep.ERROR, (e as? PlaybackException)?.errorCode)
             if (returnToFeatureAfterExtraFailure(e.message ?: e.javaClass.simpleName)) {

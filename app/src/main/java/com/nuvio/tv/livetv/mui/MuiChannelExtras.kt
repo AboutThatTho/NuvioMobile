@@ -257,7 +257,7 @@ internal fun MuiCopyOne(vm: LiveTvViewModel, channel: LiveChannel, onBack: () ->
 
 /** Copy several channels of the category you are in: pick the group, then tick the channels. */
 @Composable
-internal fun MuiCopySeveral(vm: LiveTvViewModel, channel: LiveChannel, channels: List<LiveChannel>, onBack: () -> Unit, onDone: () -> Unit) {
+internal fun MuiCopySeveral(vm: LiveTvViewModel, channel: LiveChannel, channels: List<LiveChannel>, onBack: () -> Unit, onDone: () -> Unit, ticked: Boolean = true) {
     val targets = remember(channel.key) { vm.bulkCopyTargets().filter { it.id != channel.groupId } }
     val chosen = remember { mutableStateOf<ChannelGroup?>(null) }
     var creating by remember { mutableStateOf(false) }
@@ -281,7 +281,7 @@ internal fun MuiCopySeveral(vm: LiveTvViewModel, channel: LiveChannel, channels:
     if (target == null && naming == null) {
         MuiMenu(
             title = stringResource(R.string.mui7_copy_several), subtitle = stringResource(R.string.mui_copy_several_hint), onClose = onBack,
-            header = { CopyChips(listOf(channel)) },
+            header = if (ticked) ({ CopyChips(listOf(channel)) }) else null,
             items = buildList {
                 add(MuiItem(newGroupLabel, icon = Icons.Filled.Add) { creating = true })
                 targets.forEach { g -> add(MuiItem(g.title, hint = channelCount(g.count), icon = Icons.Filled.ContentCopy) { chosen.value = g }) }
@@ -292,7 +292,7 @@ internal fun MuiCopySeveral(vm: LiveTvViewModel, channel: LiveChannel, channels:
     MuiChecklist(
         title = stringResource(R.string.mui7_copy_pick_title), subtitle = naming ?: target?.title,
         rows = channels.map { it.key to "${it.number}  ${it.name}" },
-        checked0 = setOf(channel.key),
+        checked0 = if (ticked) setOf(channel.key) else emptySet(),
         onLabel = stringResource(R.string.mui7_copy_picked), offLabel = stringResource(R.string.mui7_copy_not_picked),
         onIcon = Icons.Filled.ContentCopy, offIcon = Icons.Filled.ContentCopy,
         onSave = { keys ->

@@ -61,12 +61,12 @@ import com.nuvio.tv.youtube.openChannel
  * opens, press and hold or the three dots open its menu.
  */
 
-/** A video across the page: its picture, then the channel's picture (not on the channel's [ownPage]) beside the name, the channel, views and time, and under those Like, Comments and Save. [preview]: it plays without sound. */
+/** A video across the page: its picture, then the channel's picture (not on the channel's [ownPage]) beside the name, the channel, views and time, and under those Like. [preview]: it plays without sound. */
 @Composable
 internal fun LargeVideo(item: YtItem, viewModel: YouTubeViewModel, wide: Boolean, ownPage: Boolean, preview: Boolean, onPlay: () -> Unit, onMenu: () -> Unit) = VideoCard(
     item, wide, ownPage, onPlay, onMenu, { NuTubeChannelPictures.find(viewModel, item, it) }, { id, name -> viewModel.openChannel(id, name) },
     over = { if (preview) YouTubeThumbnailPreview(item, viewModel, silent = true) },
-    under = if (item.kind == YtKind.VIDEO) ({ QuickButtons(item, viewModel) }) else null
+    under = if (item.kind == YtKind.VIDEO) ({ QuickLike(item, viewModel) }) else null
 )
 
 /** [LargeVideo] without a page's own parts, for the videos under the player too: [over] is drawn on its picture, [under] stands below its facts. */
@@ -207,7 +207,7 @@ private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large:
 @Composable
 private fun MenuDots(onMenu: () -> Unit, modifier: Modifier = Modifier) =
     Box(modifier.size(width = 44.dp, height = 40.dp).clickable(role = Role.Button, onClick = onMenu), Alignment.TopCenter) {
-        Icon(Icons.Default.MoreVert, stringResource(R.string.mui_options), tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(20.dp))
+        Icon(Icons.Default.MoreVert, stringResource(R.string.mui_options), tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(24.dp))
     }
 
 @Composable

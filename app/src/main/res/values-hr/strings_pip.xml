@@ -10,4 +10,7 @@
     <string name="pip_size_small">Malo</string>
     <string name="pip_size_medium">Srednje</string>
     <string name="pip_size_large">Veliko</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Video koji se reproducira prelazi u mali prozor kad ga napustite, ili samo svojim gumbom.</string>
+    <string name="pip_mode_button">Samo gumbom</string>
 </resources>

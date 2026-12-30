@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"新增個人檔案需要主要個人檔案的 PIN 碼。"</string>
     <string name="profile_guard_pin_settings_support">"此個人檔案的設定已鎖定。輸入主要個人檔案的 PIN 碼即可開啟。"</string>
     <string name="profile_guard_pin_change_support">"輸入主要個人檔案的 PIN 碼以關閉此鎖定。"</string>
+    <string name="private_pin_title">"私密 PIN 鍵盤"</string>
+    <string name="private_pin_subtitle">"用上下鍵選擇列，再用左鍵、OK 或右鍵選擇數字來輸入 PIN，看電視的人不會知道您選了哪個。"</string>
+    <string name="private_pin_hint">"上下鍵選擇列。左鍵、OK 或右鍵選擇數字，在最後一列按下鍵為 0。返回鍵刪除。"</string>
 </resources>

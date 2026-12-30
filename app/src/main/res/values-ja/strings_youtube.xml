@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"このプレイリストはここから削除できません。"</string>
     <string name="nutube_sign_in_first">"先に nuTube の設定でYouTubeアカウントを連携してください。"</string>
     <string name="nutube_playlist_delete_failed">"プレイリストを削除できませんでした。"</string>
-    <string name="nutube_unsubscribed">"登録を解除しました"</string>
     <string name="nutube_removed_from">"%1$sを削除しました"</string>
     <string name="nutube_unpinned">"nuTubeページから削除しました"</string>
     <string name="nutube_card_no_remove">"このカードは削除できません。"</string>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"देखने का इतिहास और प्लेबैक प्रोग्रेस सभी डिवाइस पर सिंक करें"</string>
+    <string name="wetrakr_connected_as">"%1$s के रूप में जुड़े हैं"</string>
+    <string name="wetrakr_account_fallback">"WeTrakr उपयोगकर्ता"</string>
+    <string name="wetrakr_awaiting_instruction">"QR कोड स्कैन करें, या नीचे दिए पते पर यह कोड डालें।"</string>
+    <string name="wetrakr_qr_description">"अपना WeTrakr अकाउंट जोड़ने के लिए QR कोड"</string>
+    <string name="wetrakr_disconnect_title">"WeTrakr डिस्कनेक्ट करें?"</string>
+    <string name="wetrakr_disconnect_subtitle">"इस प्रोफ़ाइल से देखने के अपडेट भेजना बंद होगा। आपका WeTrakr इतिहास बना रहेगा।"</string>
+    <string name="wetrakr_missing_client">"इस बिल्ड में WeTrakr कनेक्शन उपलब्ध नहीं है।"</string>
+    <string name="wetrakr_access_denied">"कनेक्शन अस्वीकार किया गया। अकाउंट जोड़ने के लिए फिर कोशिश करें।"</string>
+    <string name="wetrakr_rate_limited">"WeTrakr की अनुरोध सीमा पूरी हो गई है। सीमा रीसेट होने पर सिंक फिर शुरू होगा।"</string>
+    <string name="wetrakr_error_code_expired">"WeTrakr कोड की अवधि समाप्त। फिर शुरू करें।"</string>
+    <string name="wetrakr_error_authorization_revoked">"WeTrakr की अनुमति रद्द हो गई। फिर कनेक्ट करें।"</string>
+    <string name="wetrakr_error_network">"WeTrakr तक नहीं पहुँच सके। फिर कोशिश करें।"</string>
+</resources>

@@ -258,7 +258,6 @@
     <string name="nutube_playlist_no_delete">"Ez a lista innen nem törölhető."</string>
     <string name="nutube_sign_in_first">"Előbb kapcsolj YouTube-fiókot a nuTube beállításaiban."</string>
     <string name="nutube_playlist_delete_failed">"A lejátszási listát nem sikerült törölni."</string>
-    <string name="nutube_unsubscribed">"Leiratkozva"</string>
     <string name="nutube_removed_from">"%1$s eltávolítva"</string>
     <string name="nutube_unpinned">"Eltávolítva a nuTube oldalról"</string>
     <string name="nutube_card_no_remove">"Ez a kártya nem távolítható el."</string>

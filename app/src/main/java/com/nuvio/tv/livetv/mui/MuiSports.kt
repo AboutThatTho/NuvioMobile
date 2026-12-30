@@ -131,7 +131,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.runtime.State
 import com.nuvio.tv.livetv.data.BackgroundWork
@@ -2127,45 +2126,6 @@ private fun rememberSportsArtwork(
 
 internal fun crestRequest(ctx: android.content.Context, url: String, px: Int) =
     SportsImages.request(ctx, SportsImages.sized(url, px) ?: SportsImages.secure(url), px)
-
-/** Reuse the card's exact request. Draw a moving badge without laying out an image, mask and shadow. */
-@Composable
-private fun movingCrest(window: SportsCrestWindow<android.graphics.Bitmap>, team: TeamInfo, px: Int): State<androidx.compose.ui.graphics.ImageBitmap?> {
-    val ctx = LocalContext.current.applicationContext
-    val url = remember(team, SportsLogoResolver.generation, SportsLookPrefs.logoProvider) { SportsLogoResolver.peek(team) ?: team.logo }
-    return androidx.compose.runtime.key(window, url, px) {
-        val cached = remember { url?.let { window.get(it, px) }?.takeUnless { it.isRecycled } }
-        if (cached != null) {
-            remember { mutableStateOf(cached.asImageBitmap()) }
-        } else produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, url, px) {
-            if (url.isNullOrBlank() || px <= 0) return@produceState
-            val loader = coil3.SingletonImageLoader.get(ctx)
-            val request = crestRequest(ctx, url, px)
-            val result = loader.execute(request)
-            val image = if (result is coil3.request.ErrorResult && request.data != SportsImages.secure(url)) {
-                loader.execute(SportsImages.request(ctx, SportsImages.secure(url), px)).image
-            } else result.image
-            val bitmap = (image as? coil3.BitmapImage)?.bitmap ?: return@produceState
-            window.put(url, px, bitmap)
-            value = bitmap.asImageBitmap()
-        }
-    }
-}
-
-/** The two crests on a card whose row is still moving: only the pictures at hand, loaded at [crest]. [place]: each one's centre and size. */
-@Composable
-internal fun MovingCrests(
-    window: SportsCrestWindow<android.graphics.Bitmap>, left: TeamInfo, right: TeamInfo, crest: Dp, modifier: Modifier,
-    place: androidx.compose.ui.graphics.drawscope.DrawScope.(Int) -> Pair<androidx.compose.ui.geometry.Offset, Float>,
-) {
-    val px = with(LocalDensity.current) { crest.roundToPx() }
-    val images = listOf(movingCrest(window, left, px), movingCrest(window, right, px))
-    Spacer(modifier.drawBehind {
-        images.forEachIndexed { side, image ->
-            image.value?.let { val (centre, size) = place(side); drawCrest(it, centre, size) }
-        }
-    })
-}
 
 /** One speculative load at a time. Visible cards own provider lookups and fallback. */
 private suspend fun readAheadCards(ctx: android.content.Context, events: List<SportsEvent>, crestPx: Int, window: SportsCrestWindow<android.graphics.Bitmap>) {

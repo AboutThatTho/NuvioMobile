@@ -121,6 +121,10 @@ public final class DefaultSabrChunkSource implements ChunkSource {
      * The media requests answered with no media near the period's end, in a row (see maybeEndTrack)
      */
     private int trackEndAnswers;
+    /**
+     * The time of the first sample queued, C.TIME_UNSET before it: set once the sample can be read (see SabrStart)
+     */
+    private volatile long firstSampleTimeUs = C.TIME_UNSET;
 
     public DefaultSabrChunkSource(SabrManifest manifest, AdaptationSet adaptationSet, ExoTrackSelection trackSelection,
                                   DataSource dataSource) {
@@ -155,6 +159,10 @@ public final class DefaultSabrChunkSource implements ChunkSource {
         sabrStream.setFormatSelector(formatSelector);
         selectedFormat = format;
         selectedItag = formatId != null ? formatId.getItag() : -1;
+    }
+
+    long getFirstSampleTimeUs() {
+        return firstSampleTimeUs;
     }
 
     public void updateTrackSelection(ExoTrackSelection trackSelection) {
@@ -540,7 +548,11 @@ public final class DefaultSabrChunkSource implements ChunkSource {
             @Override
             protected ChunkExtractor.TrackOutputProvider getTrackOutputProvider(BaseMediaChunkOutput output) {
                 // FIX: a response that ends mid-segment makes the server send that segment again
-                return sampleDeduplicator.wrap(this, output);
+                return sampleDeduplicator.wrap(this, output, timeUs -> {
+                    if (firstSampleTimeUs == C.TIME_UNSET) {
+                        firstSampleTimeUs = timeUs;
+                    }
+                });
             }
         };
     }

@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Profil hozzáadásához a fő profil PIN-kódja kell."</string>
     <string name="profile_guard_pin_settings_support">"Ennél a profilnál a Beállítások zárolva vannak. A megnyitáshoz írd be a fő profil PIN-kódját."</string>
     <string name="profile_guard_pin_change_support">"A zárolás kikapcsolásához írd be a fő profil PIN-kódját."</string>
+    <string name="private_pin_title">"Privát PIN-billentyűzet"</string>
+    <string name="private_pin_subtitle">"A PIN-kódnál a Fel és Le a sort, majd a Balra, OK vagy Jobbra a számot választja, így a tévét néző nem látja, melyiket nyomod."</string>
+    <string name="private_pin_hint">"A Fel és Le sort választ. A Balra, OK vagy Jobbra a számot, az utolsó sorban a Le a 0. A Vissza töröl."</string>
 </resources>

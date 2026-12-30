@@ -15,6 +15,7 @@
     <string name="music_spotify_cursor_off_hint">"Curseur éteint. Appuyez sur Retour ou Annuler."</string>
     <string name="music_spotify_dpad_hint">"Le D-pad déplace le curseur · OK clique · Retour le cache"</string>
     <string name="music_spotify_waiting">"En attente de connexion à Spotify."</string>
+    <string name="music_spotify_not_google">"La connexion Google ne marche pas ici. Utilisez votre e-mail Spotify."</string>
     <string name="music_spotify_reading_library">"Lire votre bibliothèque Spotify…"</string>
     <string name="music_youtube_music_busy">"YouTube Music est occupé ; j'attends 20 secondes."</string>
 </resources>

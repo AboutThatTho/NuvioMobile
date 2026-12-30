@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"உங்கள் தற்போதைய PIN-ஐ உள்ளிடவும்"</string>
     <string name="iptv_settings_current_pin">"தற்போதைய PIN"</string>
     <string name="iptv_settings_next">"அடுத்து"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN-க்கு 4 முதல் 8 இலக்கங்கள் தேவை"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"PIN-ஐத் தேர்ந்தெடுக்கவும் (4 முதல் 8 இலக்கங்கள்)"</string>
     <string name="iptv_settings_new_pin">"புதிய PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"பெற்றோர் கட்டுப்பாடுகளை முடக்க உங்கள் PIN-ஐ உள்ளிடவும்"</string>
     <string name="iptv_settings_turn_off">"முடக்கவும்"</string>
@@ -1021,4 +1019,11 @@
     <string name="iptv_settings_sports_only_help">இந்தச் சேனல்களை நேரலை டிவியில் மறை. விளையாட்டு மையம் இன்னும் கண்டு இயக்கும்.</string>
     <string name="iptv_settings_use_https">HTTPS பயன்படுத்து</string>
     <string name="iptv_settings_use_https_sub">உங்கள் வழங்குநரின் முகவரி https:// என்று தொடங்கினால் இயக்கவும்</string>
+    <string name="phone_bar_style">"வழிசெலுத்தல் பட்டி"</string>
+    <string name="phone_bar_adaptive">"தகவமைப்பு"</string>
+    <string name="phone_bar_expanded">"எப்போதும் விரிவாக"</string>
+    <string name="phone_bar_compact">"எப்போதும் சுருக்கமாக"</string>
+    <string name="phone_bar_classic">"பாரம்பரியம்"</string>
+    <string name="phone_bar_try">"பட்டியைத் தட்டி முயற்சிக்கவும்."</string>
+    <string name="phone_bar_try_adaptive">"பட்டியைத் தட்டி முயற்சிக்கவும். மாற்றத்திற்கேற்ப அளவைச் சோதிக்க முன்னோட்டத்தை உருட்டவும்."</string>
 </resources>

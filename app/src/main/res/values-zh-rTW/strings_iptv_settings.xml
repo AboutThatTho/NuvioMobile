@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"輸入當前 PIN"</string>
     <string name="iptv_settings_current_pin">"當前 PIN"</string>
     <string name="iptv_settings_next">"下一步"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN 需要 4 到 8 位數字"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"設定 PIN（4 到 8 位數字）"</string>
     <string name="iptv_settings_new_pin">"新 PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"輸入 PIN 以關閉家長控制"</string>
     <string name="iptv_settings_turn_off">"關閉"</string>
@@ -1023,4 +1021,11 @@
     <string name="iptv_settings_sports_only_help">在電視直播中隱藏這些頻道。體育中心仍可找到並播放它們。</string>
     <string name="iptv_settings_use_https">使用 HTTPS</string>
     <string name="iptv_settings_use_https_sub">如果供應商的網址以 https:// 開頭，請開啟</string>
+    <string name="phone_bar_style">"導覽列"</string>
+    <string name="phone_bar_adaptive">"自適應"</string>
+    <string name="phone_bar_expanded">"永遠展開"</string>
+    <string name="phone_bar_compact">"永遠精簡"</string>
+    <string name="phone_bar_classic">"經典"</string>
+    <string name="phone_bar_try">"點按列以試用。"</string>
+    <string name="phone_bar_try_adaptive">"點按列以試用。捲動預覽以試用自適應大小。"</string>
 </resources>

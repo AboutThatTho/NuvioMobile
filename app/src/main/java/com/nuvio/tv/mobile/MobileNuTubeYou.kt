@@ -16,9 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
@@ -48,7 +46,6 @@ import com.nuvio.tv.youtube.checkBell
 import com.nuvio.tv.youtube.openMenu
 import com.nuvio.tv.youtube.openYours
 import com.nuvio.tv.youtube.quickLike
-import com.nuvio.tv.youtube.quickSave
 import com.nuvio.tv.youtube.rememberNuTubeHomeCardWidth
 
 /** The You page's top: who is signed in, and the downloads. Its settings are behind the gear in the line above. */
@@ -105,14 +102,11 @@ internal fun NuTubeBellButton(viewModel: YouTubeViewModel, /** The account has b
     }
 }
 
-/** Like, Comments and Save under a video in the list. */
+/** Like under a video in the list; Comments and Save are in its menu. */
 @Composable
-internal fun QuickButtons(item: YtItem, viewModel: YouTubeViewModel) = Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+internal fun QuickLike(item: YtItem, viewModel: YouTubeViewModel) {
     val liked = viewModel.likes.of(item.videoId)
     QuickButton(Icons.Default.ThumbUp, stringResource(if (liked) R.string.nutube_label_unlike else R.string.nutube_label_like), on = liked) { viewModel.quickLike(item) }
-    // A live video has its chat instead.
-    if (!item.isLive) QuickButton(Icons.Default.Forum, stringResource(R.string.nutube_label_comments)) { viewModel.commentsOf.value = item }
-    QuickButton(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.action_save)) { viewModel.quickSave(item) }
 }
 
 @Composable

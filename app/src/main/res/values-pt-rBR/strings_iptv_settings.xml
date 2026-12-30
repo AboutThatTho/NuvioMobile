@@ -445,8 +445,6 @@
     <string name="iptv_settings_wrong_pin_try_again">"PIN errado, tente de novo"</string>
     <string name="iptv_settings_enter_your_current_pin">"Digite seu PIN atual"</string>
     <string name="iptv_settings_current_pin">"PIN atual"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"O PIN precisa ter de 4 a 8 dígitos"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Escolha um PIN (de 4 a 8 dígitos)"</string>
     <string name="iptv_settings_new_pin">"Novo PIN"</string>
     <string name="iptv_settings_channels_in_the_row_2">"Canais na fileira"</string>
     <string name="iptv_settings_home_row_title">"Título da fileira do Início"</string>
@@ -944,4 +942,11 @@
     <string name="iptv_settings_modern_card_gradient">"Brilho com as cores dos times nos cartões de jogos"</string>
     <string name="iptv_settings_modern_card_gradient_summary">"Cada cartão de jogo brilha nas cores dos dois times. Desative para cartões planos."</string>
     <string name="iptv_settings_modern_interface_summary">"Um visual grafite plano para o guia de TV e a Central de Esportes: tons neutros de cinza, cartões mais arredondados e sem fundo colorido. A cor do seu tema continua destacando o item selecionado."</string>
+    <string name="phone_bar_style">"Barra de navegação"</string>
+    <string name="phone_bar_adaptive">"Adaptativo"</string>
+    <string name="phone_bar_expanded">"Sempre expandido"</string>
+    <string name="phone_bar_compact">"Sempre compacto"</string>
+    <string name="phone_bar_classic">"Clássico"</string>
+    <string name="phone_bar_try">"Toque na barra para testar."</string>
+    <string name="phone_bar_try_adaptive">"Toque na barra para testar. Role a prévia para experimentar o dimensionamento adaptativo."</string>
 </resources>

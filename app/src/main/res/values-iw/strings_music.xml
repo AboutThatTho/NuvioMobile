@@ -188,7 +188,7 @@
     <string name="music_p2_popular">"פופולרי"</string>
     <string name="music_p2_preparing">"בהכנה…"</string>
     <string name="music_p2_previous">"הקודם"</string>
-    <string name="music_p2_radio">"רדיו"</string>
+    <string name="music_p2_radio">"הפעלת רדיו לפי השיר"</string>
     <string name="music_p2_refresh_youtube_music">"רענון YouTube Music"</string>
     <string name="music_p2_refreshing">"מרענן..."</string>
     <string name="music_p2_repeat_all">"חזרה על הכול"</string>
@@ -408,6 +408,7 @@
     <string name="music_spotify_cursor_off_hint">"הסמן כבוי. לחצו חזרה או ביטול."</string>
     <string name="music_spotify_dpad_hint">"החצים מזיזים את הסמן · OK לוחץ · חזרה מסתיר"</string>
     <string name="music_spotify_waiting">"ממתין להתחברות ל-Spotify."</string>
+    <string name="music_spotify_not_google">"הכניסה עם Google לא עובדת כאן. השתמשו באימייל של Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"הורדת הכול (.zip)"</string>
     <string name="music_share_footer">"רק מכשירים ברשת הזו יכולים לפתוח את העמוד. הפסיקו את השיתוף מהטלוויזיה כדי לסגור אותו."</string>

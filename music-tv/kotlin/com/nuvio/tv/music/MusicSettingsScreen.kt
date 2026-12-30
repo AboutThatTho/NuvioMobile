@@ -229,7 +229,7 @@ internal fun MusicSettingsBody(
 
         // Download quality moved to Settings › Downloads.
 
-        if (!quick) group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
+        if (!quick) group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(profile, action, choice) }
 
         if (!quick) MusicHomeRowSettings(profile, choice, action, group)
 

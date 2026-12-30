@@ -122,7 +122,7 @@ internal fun LegacySidebarScaffold(
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
-        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
+        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending && !com.nuvio.tv.mobile.PhoneSmallWindow.outside
     val legacySidebarPresence by animateFloatAsState(
         targetValue = if (showSidebar) 1f else 0f,
         animationSpec = tween(

@@ -187,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Під’єднайте USB з аудіофайлами та натисніть «Сканувати»."</string>
     <string name="music_p2_preparing">"Підготовка…"</string>
     <string name="music_p2_previous">"Попередній"</string>
-    <string name="music_p2_radio">"Радіо"</string>
+    <string name="music_p2_radio">"Увімкнути радіо за піснею"</string>
     <string name="music_p2_refresh_youtube_music">"Оновити YouTube Music"</string>
     <string name="music_p2_refreshing">"Оновлення..."</string>
     <string name="music_p2_repeat_all">"Повторювати все"</string>
@@ -409,6 +409,7 @@
     <string name="music_spotify_cursor_off_hint">"Курсор вимкнено. Натисніть «Назад» або «Скасувати»."</string>
     <string name="music_spotify_dpad_hint">"Хрестовина рухає курсор · OK натискає · «Назад» ховає"</string>
     <string name="music_spotify_waiting">"Очікування входу в Spotify."</string>
+    <string name="music_spotify_not_google">"Вхід через Google тут не працює. Використайте пошту Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Завантажити все (.zip)"</string>
     <string name="music_share_footer">"Цю сторінку можуть відкрити лише пристрої в цій мережі. Щоб закрити, зупиніть доступ на TV."</string>

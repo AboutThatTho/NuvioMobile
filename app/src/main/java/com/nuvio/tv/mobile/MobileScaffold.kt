@@ -2,17 +2,13 @@ package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.statusBars
@@ -31,16 +27,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
-import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Every page the menu shows, as the mobile view can list them (no groups, children, apps, or the Apps page). */
@@ -148,14 +141,17 @@ fun MobileScaffold(
     val density = androidx.compose.ui.platform.LocalDensity.current
     val navigationRoom = androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.asPaddingValues().calculateBottomPadding()
     var barHeight by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BAR_HEIGHT + navigationRoom) }
+    val barStyle = MobileAppBar.style(androidx.compose.ui.platform.LocalContext.current)
+    val look = androidx.compose.runtime.remember(barStyle) { BarLook(barStyle) }
+    androidx.compose.runtime.LaunchedEffect(currentRoute, look) { look.grow(); look.lifted = false }
     Box(Modifier.fillMaxSize()) {
         val baseRoute = currentRoute?.substringBefore('?')
         val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
         val topInset = androidx.compose.foundation.layout.WindowInsets.Companion.statusBars.asPaddingValues().calculateTopPadding()
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().then(if (barStyle == BarStyle.ADAPTIVE) Modifier.nestedScroll(look.follows) else Modifier)) {
             // Each page keeps clear of the bar and the clock itself (mobilePage), so it doesn't change size as the bar goes.
             androidx.compose.runtime.CompositionLocalProvider(
-                LocalMobileBarRoom provides MobileBarRoom(if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow)
+                LocalMobileBarRoom provides MobileBarRoom(if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow, look.takeIf { barStyle.floats })
             ) {
                 AppPages(
                     navController = navController,
@@ -165,20 +161,20 @@ fun MobileScaffold(
                 )
             }
             // A title's page and Home are drawn behind the clock and scroll under it: a dark fade keeps the two apart.
-            val underClock = baseRoute?.substringBefore('/') == "detail" || baseRoute == "home" && com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled
-            if (underClock && !liveFullNow) Box(
+            val underClock = baseRoute?.substringBefore('/') == "detail" || baseRoute == "home" && com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled || look.lifted
+            if (underClock && !liveFullNow && !PhoneSmallWindow.outside) Box(
                 Modifier.fillMaxWidth().height(topInset * 1.6f).background(
                     androidx.compose.ui.graphics.Brush.verticalGradient(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background.let { listOf(it.copy(alpha = 0.9f), it.copy(alpha = 0.7f), it.copy(alpha = 0f)) })
                 )
             )
         }
-        if (!liveFullNow) androidx.compose.animation.AnimatedVisibility(
+        if (!liveFullNow && !PhoneSmallWindow.outside) androidx.compose.animation.AnimatedVisibility(
             visible = hasBottomBar(currentRoute),
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
         ) {
-            Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalBarLook provides look) { Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
                 val newTv = if (baseRoute == "home") rememberNewTv() else null
                 if (newTv != null) MobileTvFoundCard(newTv)
                 MobileOnTvBar(baseRoute, introduced = newTv != null)
@@ -187,7 +183,7 @@ fun MobileScaffold(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
                     onSelect = onSelect, onMore = { showMore = true }
                 )
-            }
+            } }
         }
     }
 }
@@ -204,43 +200,11 @@ internal fun MobileBottomBar(pages: List<DrawerItem>, selectedRoute: String?, mo
     }
 }
 
-/** The panel at the bottom of a phone that holds the bar's buttons, with a see-through [tint] over it. */
-@Composable
-internal fun MobileBarRow(modifier: Modifier = Modifier, tint: Color = Color.Transparent, buttons: @Composable RowScope.() -> Unit) = Row(
-    modifier
-        .fillMaxWidth()
-        .skinPanel(androidx.compose.ui.graphics.RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)
-        .background(tint)
-        .navigationBarsPadding(),
-    content = buttons,
-)
-
 /** The bar's last button, always on the far right. */
 @Composable
 internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit) = MobileBarButton(
     rememberVectorPainter(Icons.Default.Menu), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_more), selected, Modifier.clickable(role = Role.Button, onClick = onMore)
 )
-
-/** The height of the bar's buttons. */
-private val BAR_HEIGHT = 56.dp
-
-/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
-@Composable
-internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
-    val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
-    Column(
-        Modifier
-            .weight(1f)
-            .heightIn(min = BAR_HEIGHT)
-            .then(press)
-            .padding(vertical = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
-        Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
-    }
-}
 
 @Composable
 private fun DrawerItem.painter(): Painter? = icon?.let { rememberVectorPainter(it) } ?: iconRes?.let { com.nuvio.tv.ui.util.rememberRawSvgPainter(it) }

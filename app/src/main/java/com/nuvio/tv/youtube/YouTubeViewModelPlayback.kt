@@ -37,7 +37,7 @@ fun YouTubeViewModel.prefetchFirstFeedVideo() {
     val first = (current.rows.asSequence().flatMap { it.items.asSequence() } + current.grid.asSequence())
         .firstOrNull { it.kind == YtKind.VIDEO && !it.isLive && it.videoId != null } ?: return
     val id = first.videoId ?: return
-    if (resolved[id]?.isFresh == true) return
+    if (hasLinks(id)) return
     lookupById(id, first.title, first.thumbnail)
 }
 /**
@@ -78,7 +78,7 @@ fun YouTubeViewModel.playById(
  */
 fun YouTubeViewModel.prefetch(item: YtItem) {
     val id = item.videoId ?: return
-    if (item.kind != YtKind.VIDEO || resolved[item.lookupKey(id)]?.isFresh == true) return
+    if (item.kind != YtKind.VIDEO || hasLinks(item.lookupKey(id))) return
     cancelPrefetchLookup()
     prefetchJob?.cancel()
     prefetchJob = viewModelScope.launch {

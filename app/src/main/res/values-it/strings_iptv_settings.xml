@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Inserisci il PIN attuale"</string>
     <string name="iptv_settings_current_pin">"PIN attuale"</string>
     <string name="iptv_settings_next">"Avanti"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"Il PIN deve avere da 4 a 8 cifre"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Scegli un PIN (da 4 a 8 cifre)"</string>
     <string name="iptv_settings_new_pin">"Nuovo PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Inserisci il PIN per disattivare il controllo genitori"</string>
     <string name="iptv_settings_turn_off">"Disattiva"</string>
@@ -1025,4 +1023,11 @@
     <string name="iptv_settings_sports_only_help">Nascondi questi canali dalla TV in diretta. L\'hub sportivo può comunque trovarli e riprodurli.</string>
     <string name="iptv_settings_use_https">Usa HTTPS</string>
     <string name="iptv_settings_use_https_sub">Attiva se l’indirizzo del tuo provider inizia con https://</string>
+    <string name="phone_bar_style">"Barra di navigazione"</string>
+    <string name="phone_bar_adaptive">"Adattivo"</string>
+    <string name="phone_bar_expanded">"Sempre espansa"</string>
+    <string name="phone_bar_compact">"Sempre compatta"</string>
+    <string name="phone_bar_classic">"Classico"</string>
+    <string name="phone_bar_try">"Tocca la barra per provarla."</string>
+    <string name="phone_bar_try_adaptive">"Tocca la barra per provarla. Scorri l'anteprima per provare il ridimensionamento adattivo."</string>
 </resources>

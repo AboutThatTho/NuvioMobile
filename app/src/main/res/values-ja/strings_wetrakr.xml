@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">デバイス間で視聴履歴と再生進行状況を同期</string>
+    <string name="wetrakr_connected_as">%1$s として接続中</string>
+    <string name="wetrakr_account_fallback">WeTrakrユーザー</string>
+    <string name="wetrakr_awaiting_instruction">QRコードをスキャンするか、以下のアドレスでこのコードを入力してください。</string>
+    <string name="wetrakr_qr_description">WeTrakrアカウントを接続するQRコード</string>
+    <string name="wetrakr_disconnect_title">WeTrakrを切断しますか？</string>
+    <string name="wetrakr_disconnect_subtitle">このプロフィールからの視聴更新の送信を停止します。WeTrakrの履歴は保持されます。</string>
+    <string name="wetrakr_missing_client">このビルドではWeTrakr接続は利用できません。</string>
+    <string name="wetrakr_access_denied">接続が拒否されました。アカウントを接続するために再試行してください。</string>
+    <string name="wetrakr_rate_limited">WeTrakrのリクエスト制限に達しました。制限がリセットされた後に同期が再開されます。</string>
+    <string name="wetrakr_error_code_expired">WeTrakrコードの有効期限が切れました。やり直してください。</string>
+    <string name="wetrakr_error_authorization_revoked">WeTrakr認証が取り消されました。再度接続してください。</string>
+    <string name="wetrakr_error_network">WeTrakrに到達できません。もう一度お試しください。</string>
+</resources>

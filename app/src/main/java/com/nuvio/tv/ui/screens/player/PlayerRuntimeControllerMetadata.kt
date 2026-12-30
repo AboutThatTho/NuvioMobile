@@ -410,6 +410,7 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
                 thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
             )
         ) return
+        nextEpisodeOfferArmed = false
         endDetectionArmed = true
     }
     if (!_uiState.value.error.isNullOrBlank()) return
@@ -424,21 +425,15 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
         }
         return
     }
-    if (state.postPlayMode != null || state.postPlayDismissedForCurrentEpisode) return
+    if (state.postPlayDismissedForCurrentEpisode) return
+    if (state.postPlayMode != null && !isNextEpisodeButtonOnly(state)) return
 
     val effectiveDuration = effectiveDurationEarly
 
     // Preload: start fetching sources for next episode before the button appears.
     if (preloadNextEpisodeSourcesSetting && !nextEpisodePreloadTriggered && state.nextEpisode != null) {
         val preloadLeadMs = NEXT_EPISODE_LEAD_MS
-        val shouldPreloadByCard = PlayerNextEpisodeRules.shouldShowNextEpisodeCard(
-            positionMs = positionMs + preloadLeadMs,
-            durationMs = effectiveDuration,
-            skipIntervals = skipIntervals,
-            thresholdMode = nextEpisodeThresholdModeSetting,
-            thresholdPercent = nextEpisodeThresholdPercentSetting,
-            thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
-        )
+        val shouldPreloadByCard = isNextEpisodeOffered(positionMs + preloadLeadMs, effectiveDuration)
         val shouldPreloadByEnd = effectiveDuration > 0L &&
             (effectiveDuration - positionMs) <= preloadLeadMs
         val postCreditsSkipStartMs = PlayerNextEpisodeRules.postCreditsSkipStartMs(
@@ -461,7 +456,11 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
         thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
     )
 
-    if (!shouldShow) return
+    if (!shouldShow) {
+        offerNextEpisode(positionMs, effectiveDuration, state)
+        return
+    }
+    nextEpisodeButtonOnly = false
 
     if (_uiState.value.postPlayDismissedForCurrentEpisode) return
 

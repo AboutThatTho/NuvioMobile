@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Norint pridėti profilį reikia pagrindinio profilio PIN kodo."</string>
     <string name="profile_guard_pin_settings_support">"Šio profilio Nustatymai užrakinti. Įveskite pagrindinio profilio PIN kodą, kad juos atidarytumėte."</string>
     <string name="profile_guard_pin_change_support">"Įveskite pagrindinio profilio PIN kodą, kad išjungtumėte šį užraktą."</string>
+    <string name="private_pin_title">"Privati PIN klaviatūra"</string>
+    <string name="private_pin_subtitle">"Įveskite PIN mygtukais Aukštyn ir Žemyn rinkdamiesi eilutę, tada Kairėn, OK arba Dešinėn – skaičių, kad žiūrintys televizorių nematytų, kurį renkatės."</string>
+    <string name="private_pin_hint">"Aukštyn ir Žemyn pasirenka eilutę. Kairėn, OK arba Dešinėn pasirenka skaičių, o Žemyn paskutinėje eilutėje yra 0. Atgal ištrina."</string>
 </resources>
