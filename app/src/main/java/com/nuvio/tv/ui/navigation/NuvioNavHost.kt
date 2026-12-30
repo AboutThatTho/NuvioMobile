@@ -1303,7 +1303,6 @@ private fun PlaybackNavHost(
         settingsComposable(Screen.AddonManager.route) {
             com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = { navController.popBackStack() }) {
             AddonManagerScreen(
-                showBuiltInHeader = !hideBuiltInHeaders,
                 onBackPress = { navController.popBackStack() }
             )
             }

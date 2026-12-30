@@ -26,7 +26,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
-/** Modern Sidebar Blur: which devices have it, and that it is on until switched off. */
+/** Modern Sidebar and its blur: which devices have the blur, and that both are on until switched off. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class MenuBlursTest {
@@ -55,6 +55,9 @@ class MenuBlursTest {
         assertTrue(settings.modernSidebarBlurEnabled.first())
         settings.setModernSidebarBlurEnabled(false)
         assertFalse(settings.modernSidebarBlurEnabled.first())
+        assertTrue(settings.modernSidebarEnabled.first())
+        settings.setModernSidebarEnabled(false)
+        assertFalse("the classic sidebar, chosen", settings.modernSidebarEnabled.first())
         scope.cancel()
     }
 }
