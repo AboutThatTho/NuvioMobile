@@ -986,7 +986,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             val codecSelector = if (forceSoftwareVideo) {
                 softwareVideoCodecSelector(createDolbyVisionFallbackCodecSelector(convertToDv81Active = convertToDv81Active))
             } else {
-                createDolbyVisionFallbackCodecSelector(convertToDv81Active = convertToDv81Active)
+                createDolbyVisionFallbackCodecSelector(convertToDv81Active = convertToDv81Active).withAmlogicVc1Fallback(Build.DEVICE)
             }
             scope.launch(kotlinx.coroutines.Dispatchers.Default) { softwareOnlyDecoderNames }
             // Bluetooth media sink (A2DP / LE Audio): Media3 only advertises PCM. Do not attempt

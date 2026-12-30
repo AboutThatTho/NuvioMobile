@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Player: VC-1 video (an older format) plays on the Xiaomi TV Box S (2nd Gen).
 - Trailers: trailers from your add-ons also play inside collection folders, and pressing buttons while a trailer plays stutters less.
 - Trakt: when Trakt is busy, Nuvio waits as long as it asks before checking again.
 - Subtitles: a sync made by listening to the sound is remembered when the stream's link changes, and subtitles that are up to 7 minutes off can be fixed.
