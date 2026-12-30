@@ -357,6 +357,7 @@ fun CatalogRowSection(
         }
 
         CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        val focusIndices = rememberVisibleFocusIndices(listState)
         LazyRow(
             state = listState,
             modifier = Modifier
@@ -366,8 +367,7 @@ fun CatalogRowSection(
                 .focusRequester(resolvedRowFocusRequester)
                 .focusRestorer {
                     if (enableRowFocusRestorer) {
-                        val visibleIndices = listState.layoutInfo.visibleItemsInfo
-                            .map { it.index }
+                        val visibleIndices = focusIndices.value
                             .filter { it in catalogRow.items.indices }
                         val preferredIndex = if (lastFocusedItemIndex.intValue >= 0) {
                             lastFocusedItemIndex.intValue

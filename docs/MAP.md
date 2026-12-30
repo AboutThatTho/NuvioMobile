@@ -189,6 +189,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/image
 
 - `DiscoverMixArt.kt`: DiscoverMixArt
+- `GpuWake.kt`: RestDetector, GpuWake
 - `PictureRescue.kt`: PictureRescue, pictureIsMissing()
 - `PictureThreads.kt`: ownPictureThreads(), pictureQueue()
 - `ScrollAwareDecodeLock.kt`: RemoteScroll, ScrollAwareDecodeLock
@@ -858,6 +859,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `StartScrim.kt`: startScrim(), fadeSide()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
+- `VisibleFocusIndices.kt`: rememberVisibleFocusIndices()
 - `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
 ## tv/ui/components/posteroptions
@@ -1495,6 +1497,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PictureQueueTest.kt`: PictureQueueTest
 - `PictureRescueTest.kt`: PictureRescueTest
 - `PictureThreadsTest.kt`: PictureThreadsTest
+- `RestDetectorTest.kt`: RestDetectorTest
 - `ScrollAwareDecodeLockTest.kt`: ScrollAwareDecodeLockTest
 
 ## app/src/test/java/com/nuvio/tv/core/launcher

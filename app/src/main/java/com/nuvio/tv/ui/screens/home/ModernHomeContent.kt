@@ -427,6 +427,7 @@ fun ModernHomeContent(
             if (com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(selection.payload.itemId)) return@LaunchedEffect
             val expansionDelayMs = (uiState.focusedPosterBackdropExpandDelaySeconds.coerceAtLeast(0) * 1000L).coerceAtLeast(150L)
             delay(expansionDelayMs)
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
             if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
             if (shouldActivateFocusedPosterFlow &&
                 !isSidebarExpanded.value &&
@@ -457,6 +458,7 @@ fun ModernHomeContent(
             }
             if (selection.focusKey == lastRequestedTrailerFocusKey) return@LaunchedEffect
             delay(150)
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
             if (focusedCatalogSelection.value?.focusKey != selection.focusKey) return@LaunchedEffect
             onRequestTrailerPreview(
                 payload.itemId,

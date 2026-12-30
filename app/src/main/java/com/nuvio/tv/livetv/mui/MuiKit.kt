@@ -7,14 +7,10 @@ import com.nuvio.tv.ui.components.PageHighlight
 import com.nuvio.tv.ui.components.outsideOutline
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import androidx.compose.ui.graphics.compositeOver
-import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.drawFocusGlow
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.graphics.SolidColor
-import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
@@ -31,7 +27,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.onClick as accessibilityClick
 import androidx.compose.ui.semantics.onLongClick as accessibilityLongClick
 
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.AnimationSpec
@@ -311,42 +306,6 @@ internal fun MuiTopClock(modifier: Modifier = Modifier) {
         }
     }
     MuiText(com.nuvio.tv.livetv.ui.formatClock(now, Mui.use24h), size = 17, color = Mui.Text, modifier = modifier.padding(start = 8.dp, end = 4.dp))
-}
-
-/**
- * A Modern screen's background. With a background colour picked (Live TV display › Background): near-black with a soft
- * glow of that colour in the top-left and bottom-right corners; Onyx is plain black. Otherwise the flat Modern grey.
- */
-@Composable
-internal fun Modifier.muiScreenBackground(): Modifier {
-    if (!Mui.backdropOn) return pageBackground(Mui.page ?: SolidColor(Mui.Bg))
-    val t = Mui.tint ?: return pageBackground(SolidColor(Color.Black))
-    // One modifier per colour, kept across redraws (the gradients are built once per size, not on every change).
-    val under = LocalPageUnderMenu.current // Glass, Material: it runs on under the side menu
-    val painter = remember(t, under) {
-        Modifier.drawWithCache {
-            val area = Size(size.width + under.toPx(), size.height)
-            val left = if (layoutDirection == LayoutDirection.Ltr) -under.toPx() else 0f
-            val big = maxOf(area.width, area.height)
-            val base = lerp(t, Color.Black, 0.95f)
-            val topLeft = Brush.radialGradient(
-                listOf(t.copy(alpha = 0.30f), t.copy(alpha = 0.12f), Color.Transparent),
-                center = Offset.Zero, radius = (big * 0.62f).coerceAtLeast(1f),
-            )
-            val bottomRight = Brush.radialGradient(
-                listOf(t.copy(alpha = 0.24f), t.copy(alpha = 0.09f), Color.Transparent),
-                center = Offset(area.width, area.height), radius = (big * 0.56f).coerceAtLeast(1f),
-            )
-            onDrawBehind {
-                translate(left = left) {
-                    drawRect(base, size = area)
-                    drawRect(topLeft, size = area)
-                    drawRect(bottomRight, size = area)
-                }
-            }
-        }
-    }
-    return pageBackground(painter)
 }
 
 @Composable

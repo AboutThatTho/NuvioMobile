@@ -101,6 +101,7 @@ internal fun ClassicFocusGradientBackdrop(
             }
 
             delay(CLASSIC_FOCUS_GRADIENT_DEBOUNCE_MS)
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
 
             val color = colorCache[artwork] ?: run {
                 var resolved = resolveArtworkColor(context, artwork, fallbackColor)
