@@ -441,6 +441,7 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
+- Icon pack: Nuvio Launcher Icons has a banner, an icon and a menu picture for thousands of apps, drawn to match your theme. It is used by default once it is installed, and Icon Pack in Settings and Change Icon on an app offer to download it.
 - Now Playing in Music: Up Next is now called Queue. On a TV, holding OK on a song in it takes the song out straight away.
 - Now Playing in Music: Add Songs under the queue shows songs like the one that plays, with a search over them, in the same place. OK adds a song, OK again takes it out.
 - Now Playing in Music: a song without lyrics opens on its queue, and the Clean View button's icon is faint, as there is nothing to show in it.
