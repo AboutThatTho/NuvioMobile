@@ -66,7 +66,6 @@ class LiveTvHomeDrawerTest {
 
     @After
     fun tearDown() {
-        HomeTopBarFocus.bars = 0
         HeroLanding.attached = false
         LiveTvHomeDrawer.updateBannerShown = false
         LiveTvHomeDrawer.close()
