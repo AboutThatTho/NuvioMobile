@@ -15,7 +15,8 @@ import com.nuvio.tv.livetv.data.EpgDatabase.Companion.OWN_SOURCE
 import com.nuvio.tv.livetv.data.EpgDatabase.Companion.PENDING
 import com.nuvio.tv.livetv.data.EpgDatabase.Companion.isEmptyListing
 
-fun EpgDatabase.startSource(src: String): SourceWriter = SourceWriter(src)
+/** [only]: just these guide channels are written; the rest of what's stored for [src] stays. */
+fun EpgDatabase.startSource(src: String, only: Set<String>? = null): SourceWriter = SourceWriter(src, only)
 /** Guide channel rows a read of [src] wrote but never finished: marked for deleting. */
 internal fun EpgDatabase.markUnfinishedDead(db: SQLiteDatabase, src: String) {
     db.execSQL("UPDATE guide_ch SET state = $DEAD WHERE src = ? AND state = $PENDING", arrayOf<Any>(src))

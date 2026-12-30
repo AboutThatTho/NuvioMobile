@@ -383,7 +383,8 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
     val columns = teamColumns()
     val teams = remember(follows.teams) { follows.teams.map { it.asTeam() } }
     val leagueIds = remember(follows) { (follows.pins + follows.leagues).distinct() }
-    val leagues = remember(leagueIds) { leagueIds.mapNotNull { SportsCatalog.league(it) } }
+    val extraVersion by vm.extraVersion.collectAsStateWithLifecycle()
+    val leagues = remember(leagueIds, extraVersion) { leagueIds.mapNotNull { SportsCatalog.league(it) } }
     // Suggestions: teams of the leagues you follow (your teams' leagues first) that you don't follow yet.
     val suggested by produceState<List<TeamInfo>>(emptyList(), follows.teams.size, leagueIds) {
         delay(400)

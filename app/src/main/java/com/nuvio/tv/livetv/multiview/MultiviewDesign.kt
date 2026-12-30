@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.multiview
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.focus.focusProperties
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import kotlinx.coroutines.delay
@@ -95,7 +98,10 @@ internal fun MultiviewChip(
     subtle: Boolean = false,
     onClick: () -> Unit,
 ) {
-    com.nuvio.tv.livetv.mui.MuiMiniPill(text, modifier, selected, enabled, icon, subtle, center, onClick)
+    val buttonModifier = if (enabled) modifier else modifier
+        .focusProperties { canFocus = false }
+        .semantics { disabled() }
+    com.nuvio.tv.livetv.mui.MuiMiniPill(text, buttonModifier, selected, enabled, icon, subtle, center, onClick)
 }
 
 /** "On now" for a card or pane: the show and its times, or nothing when the guide has none. */

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.sports.replayName
 import com.nuvio.tv.ui.components.startScrim
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
@@ -77,6 +78,9 @@ import java.util.Locale
 internal const val UFC_LEAGUE_ID = "mma/ufc"
 
 /** Short name for a poster tile: "UFC 325: Volkanovski vs. Lopes 2" -> "UFC 325". */
+/** Longer than this, a score such as "245 & 180/3 – 312 & 113/6" gets smaller letters in the panel. */
+internal const val LONG_SCORE = 15
+
 private fun sameDay(a: Long, b: Long): Boolean {
     val x = java.util.Calendar.getInstance().apply { timeInMillis = a }
     val y = java.util.Calendar.getInstance().apply { timeInMillis = b }
@@ -136,6 +140,7 @@ internal fun MuiUfcPage(
     onPlayClip: (com.nuvio.tv.livetv.sports.SportsHighlights.Clip) -> Unit = {},
 ) {
     val noVideo = stringResource(R.string.mui_no_video_event)
+    val hideScores = vm.settings.collectAsStateWithLifecycle().value.hideScores
     val matches by vm.matches.collectAsStateWithLifecycle()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val ufc = remember(events) { events.filter { it.leagueId == UFC_LEAGUE_ID }.distinctBy { it.id } }
@@ -194,7 +199,7 @@ internal fun MuiUfcPage(
                 }
             }
         }
-        item(key = "ufc-highlights") { HighlightsRow(league, onPlay = onPlayClip) }
+        item(key = "ufc-highlights") { HighlightsRow(league, hideScores, onPlay = onPlayClip) }
         if (trailers.isNotEmpty()) {
             item(key = "trailers-title") { MuiText(stringResource(R.string.mui_trailers_highlights), size = 24, strong = true) }
             item(key = "trailers") {
@@ -321,7 +326,8 @@ internal fun MuiUfcEventPage(
     val vod by vm.repo.vodMatches.collectAsStateWithLifecycle()
     val vids by vm.repo.videoMatches.collectAsStateWithLifecycle()
     val follows by vm.follows.collectAsStateWithLifecycle()
-    DisposableEffect(ev.id) {
+    // Again when it finishes, so its replays and highlights are looked for.
+    DisposableEffect(ev.id, ev.state == GameState.POST) {
         vm.repo.openGame(ev)
         onDispose { vm.repo.closeGame(ev.id) }
     }
@@ -329,6 +335,7 @@ internal fun MuiUfcEventPage(
     val art = rememberArts(listOf(ev))[ev.id]
     val channels = matches[ev.id].orEmpty().sortedByDescending { it.score }
     val replays = vod[ev.id].orEmpty() + vids[ev.id].orEmpty()
+    val hideScores = vm.settings.collectAsStateWithLifecycle().value.hideScores
     val reminded = follows.reminders.any { it.eventId == ev.id }
     val dateFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     val first = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -380,7 +387,7 @@ internal fun MuiUfcEventPage(
                 item { MuiText(stringResource(R.string.mui_replays_and_highlights), size = 22, strong = true, modifier = Modifier.padding(top = 8.dp)) }
                 if (replays.isEmpty()) item { MuiText(stringResource(R.string.mui_looking_for_videos), size = 17, color = Mui.Dim) }
                 items(replays.take(14)) { m ->
-                    ChannelPlayRow(m, null, Mui.Dim, null) { onWatchHighlight(m) }
+                    ChannelPlayRow(m, null, Mui.Dim, null, title = replayName(m, hideScores)) { onWatchHighlight(m) }
                 }
             }
         }

@@ -18,9 +18,10 @@ fun LiveTvViewModel.recordingStillStarting(recordingId: String): Boolean {
     return rec.status == com.nuvio.tv.livetv.record.RecordingStatus.RECORDING && !recorder.playlistFile(rec).isFile
 }
 fun LiveTvViewModel.playRecording(recordingId: String, fromStart: Boolean, poster: String? = null): Boolean {
-    val rec = recorder.recordings.value.firstOrNull { it.id == recordingId } ?: return false
+    val rec = recorder.openRecordings.value.firstOrNull { it.id == recordingId } ?: return false
     val file = recorder.playlistFile(rec)
     if (!file.isFile) return false
+    cancelWaitingReplay()
     val ctx = recorder.appContext
     val cid = com.nuvio.tv.livetv.record.RecordingResume.contentIdFor(rec.id)
     val resume = if (fromStart) 0L else com.nuvio.tv.livetv.record.RecordingResume.load(ctx, cid)?.first ?: 0L
@@ -54,7 +55,7 @@ fun LiveTvViewModel.stopRecordingPlayback() {
 }
 /** The episode after [recordingId] in its show's folder (Recordings' order), or null. */
 internal fun LiveTvViewModel.nextInFolder(recordingId: String): RecordingUpNext? {
-    val done = recorder.recordings.value.filter { !it.isRecording }
+    val done = recorder.openRecordings.value.filter { !it.isRecording }
     val show = com.nuvio.tv.livetv.record.groupRecorded(done)
         .filterIsInstance<com.nuvio.tv.livetv.record.RecordedShow>()
         .firstOrNull { sh -> sh.episodes.any { it.id == recordingId } } ?: return null

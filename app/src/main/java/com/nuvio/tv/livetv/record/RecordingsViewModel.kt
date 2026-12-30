@@ -78,13 +78,18 @@ class RecordingsViewModel @Inject constructor(
     private val matchFixes: com.nuvio.tv.livetv.data.TitleMatchFixes,
     private val tmdbApi: com.nuvio.tv.data.remote.api.TmdbApi
 ) : ViewModel() {
-    val recordings = recorder.recordings
+    val recordings = recorder.openRecordings
     internal val optimization = recorder.optimization
+    /** How many recordings the parental lock is holding back. */
+    val lockedCount: kotlinx.coroutines.flow.StateFlow<Int> =
+        kotlinx.coroutines.flow.combine(recorder.recordings, recorder.openRecordings) { all, open -> (all.size - open.size).coerceAtLeast(0) }
+            .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000), 0)
     /** How far a move between drives has got (null when nothing is moving). */
     val move = recorder.move
 
     // Other TVs' recordings on the network folder show up as soon as the page opens.
-    init { recorder.refreshLibrary() }
+    // The channel list is needed to tell which recordings are of a locked group.
+    init { recorder.refreshLibrary(); liveRepository.ensureLoaded(updateCheckDelayMs = 20_000) }
 
     /** While the page stays open: another TV's recording finishing, or a new one, shows within a few minutes. */
     suspend fun keepLibraryFresh() {

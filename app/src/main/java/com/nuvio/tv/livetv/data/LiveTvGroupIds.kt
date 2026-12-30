@@ -11,6 +11,9 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.OwnBackups
 import com.nuvio.tv.livetv.model.PlaylistSource
 
+/** A playlist id (they are random UUIDs). */
+private val PLAYLIST_ID = Regex("""[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}""")
+
 /**
  * A playlist's group is known by its name alone while one playlist is on, and as "<playlist id>::<name>" with two or more
  * (see [LiveTvRepository.buildChannels]). Everything saved for a group goes by that id, so turning on a second playlist
@@ -24,7 +27,7 @@ internal class GroupIdMove(private val owner: String?, private val single: Strin
     fun group(id: String): String {
         if (id.isBlank() || id.startsWith("__") || id.startsWith(ChannelGroup.CUSTOM_PREFIX) || id.startsWith("vod:")) return id
         val prefix = id.substringBefore("::", "")
-        val full = if (prefix in playlistIds || LiveTvPreferences.PLAYLIST_ID.matches(prefix)) id
+        val full = if (prefix in playlistIds || PLAYLIST_ID.matches(prefix)) id
             else if (owner == null || owner == single) return id else "$owner::$id"
         return if (single != null) full.removePrefix("$single::") else full
     }

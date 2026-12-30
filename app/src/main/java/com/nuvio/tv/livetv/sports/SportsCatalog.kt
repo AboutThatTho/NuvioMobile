@@ -537,6 +537,13 @@ object SportsCatalog {
     }
 
     /**
+     * Whether [leagueId] was taken off in Edit League List, either way it can be stored (see [shown]):
+     * for the places that only have the settings (Home's sports row, the watch list, channel checks).
+     */
+    fun takenOff(leagueId: String, s: SportsSettings): Boolean =
+        leagueId in s.hiddenLeagues || "-$leagueId" in s.hiddenLeagues
+
+    /**
      * Turns a league on or off for All Events: in-region ones are taken off by id; ones from
      * elsewhere are added with "+id" (see [shown]).
      */
@@ -810,7 +817,10 @@ object SportsCatalog {
         "la galaxy" to listOf("galaxy"),
         "los angeles fc" to listOf("lafc"),
         "new york red bulls" to listOf("red bulls", "ny red bulls"),
-        "new york city fc" to listOf("nycfc", "nyc fc")
+        "new york city fc" to listOf("nycfc", "nyc fc"),
+        // World Juniors teams: guides write these countries both ways.
+        "usa" to listOf("united states"),
+        "czechia" to listOf("czech republic")
     )
 
     /** "FC", "AFC" and similar on the end or start of names: guides often leave them off. */
@@ -821,7 +831,7 @@ object SportsCatalog {
 
     /**
      * How a guide might name [team]: strong names (enough on their own, with the other team) and
-     * weak ones (a city: Detroit plays four sports). College teams go by their school.
+     * weak ones (a city: Detroit plays four sports). College teams go by their school, however it's written.
      */
     fun teamNames(team: TeamInfo, league: League): Pair<List<String>, List<String>> {
         val strong = LinkedHashSet<String>()
@@ -832,8 +842,8 @@ object SportsCatalog {
         val nick = n(team.name)
         val loc = n(team.location)
         if (league.schoolNames) {
-            loc?.let { strong += it }
-            nick?.let { if (loc == null || nick != loc) weak += it }
+            strong += SportsSchools.names(team)
+            nick?.let { weak += it }
         } else if (league.sport == Sport.FOOTBALL) {
             nick?.let { strong += it; strong += it.replace(CLUB_BITS, "").trim() }
             loc?.let { if (loc != nick) weak += it }

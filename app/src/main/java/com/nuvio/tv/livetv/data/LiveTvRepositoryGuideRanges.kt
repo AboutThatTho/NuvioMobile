@@ -630,7 +630,7 @@ internal suspend fun LiveTvRepository.storeStalkerListings(pl: PlaylistSource, c
             if (guideInDb) guideDb.putChannelRange(ch.key, from, to, merged)
             if (guideInDb && PlaybackMemory.compact.value) return@withCurrentPlaylist
             val current = _programs.value[ch.key].orEmpty()
-            val all = (current + merged).associateBy { it.startMs }.values.sortedBy { it.startMs }
+            val all = addShows(current, merged)
             if (guideInDb) {
                 guideRangeCache.track(ch.key)
                 guideNowNext.record(listOf(ch.key), guideDb.nowNext(displayAt, channels = listOf(ch.key)), displayAt)
@@ -710,4 +710,4 @@ fun LiveTvRepository.releaseCatchupViewport() { catchupWindow.clear(); catchupRe
  * kept as they are, the rest go in, in start order. The one way every read adds listings,
  * so the guide and overlay mode always have the same shows.
  */
-internal fun LiveTvRepository.addShows(cur: List<EpgProgram>?, list: List<EpgProgram>): List<EpgProgram> = mergeGuideShows(cur, list)
+internal fun LiveTvRepository.addShows(cur: List<EpgProgram>?, list: List<EpgProgram>): List<EpgProgram> = updateGuideShows(cur, list)

@@ -1,5 +1,9 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.sameShowName
+import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.showName
+import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.EP_KEY
+import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.HD_WORD
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -150,7 +154,7 @@ suspend fun CalendarRepository.setShowChannel(contentId: String, channelKey: Str
     matchGuide()
 }
 /** Every channel you have, to set one for a show. */
-fun CalendarRepository.channelsForPicker(): List<com.nuvio.tv.livetv.model.LiveChannel> = liveRepo.channels.value
+fun CalendarRepository.channelsForPicker(): List<com.nuvio.tv.livetv.model.LiveChannel> = offeredChannels()
 /** The channel remembered for [network], if any. */
 fun CalendarRepository.pickedChannel(network: String?): String? = pickKey(network)?.let { channelPicks.value[it] }
 /** Remembers [hit]'s channel for [network] (or forgets the pick with null). */
@@ -190,7 +194,7 @@ suspend fun CalendarRepository.setAlways(e: CalendarEntry, hit: CalendarGuideHit
  * network, your favorites, HD), so you can choose.
  */
 internal suspend fun CalendarRepository.withGuide(entries: List<CalendarEntry>, s: LiveTvSettings): List<CalendarEntry> {
-    val channels = liveRepo.channels.value
+    val channels = offeredChannels()
     if (channels.isEmpty()) return entries.map { it.withGuideTime() }
     val now = System.currentTimeMillis()
     val wanted = entries.filter { e ->
@@ -204,7 +208,7 @@ internal suspend fun CalendarRepository.withGuide(entries: List<CalendarEntry>, 
     val byKey = channels.associateBy { it.key }
     val favorites = runCatching { prefs.userState.first().favorites.toSet() }.getOrDefault(emptySet())
     val picks = channelPicks.value
-    val hd = Regex("(?i)\\b(fhd|hd|1080|4k|uhd)\\b")
+    val hd = HD_WORD
     val found = HashMap<String, List<CalendarGuideHit>>()
     // One small look per episode, at its own air time. (One big look for every show at once
     // ran into the limit on results: common words, and shows on many channels, used it up
@@ -230,9 +234,12 @@ internal suspend fun CalendarRepository.withGuide(entries: List<CalendarEntry>, 
         val lastEp = e.lastEpisode ?: e.episode
         val epTitle = e.episodeTitle?.let { LiveTvRepository.normalize(it) }?.takeIf { it.length >= 4 }
         var looked = 0
+        // The show's name is worked out once, and each guide title once: the same title is on many channels.
+        val wantedName = showName(e.title)
+        val sameTitle = HashMap<String, Boolean>()
         val options = hits.mapNotNull { (key, p0) ->
             val ch = byKey[key] ?: return@mapNotNull null
-            if (!sameShow(p0.title, e.title)) return@mapNotNull null
+            if (!sameTitle.getOrPut(p0.title) { sameShowName(p0.title, wantedName) }) return@mapNotNull null
             val p = if (shift == 0L) p0 else p0.copy(startMs = p0.startMs + shift, stopMs = p0.stopMs + shift)
             val off = p.startMs - air
             // Around the first airing; a later feed (West Coast) up to about 3 hours after.
@@ -244,7 +251,7 @@ internal suspend fun CalendarRepository.withGuide(entries: List<CalendarEntry>, 
             val sameEp = when {
                 gk == null -> null
                 gk.startsWith("s") && wantedEp != null -> {
-                    val m = Regex("s(\\d+)e(\\d+)").find(gk)
+                    val m = EP_KEY.find(gk)
                     val gs = m?.groupValues?.get(1)?.toInt()
                     val ge = m?.groupValues?.get(2)?.toInt()
                     when {
@@ -293,7 +300,7 @@ internal suspend fun CalendarRepository.withGuide(entries: List<CalendarEntry>, 
             // feed), else whatever's on at the first airing.
             val expected = air + expectedOff
             fun on(t: Long, pr: EpgProgram) = pr.startMs <= t + 10 * 60_000L && pr.stopMs > t
-            val p = progs.firstOrNull { sameShow(it.title, e.title) && (on(air, it) || on(expected, it)) }
+            val p = progs.firstOrNull { sameShowName(it.title, wantedName) && (on(air, it) || on(expected, it)) }
                 ?: progs.firstOrNull { on(air, it) }
             CalendarGuideHit(
                 ch.key, ch.name, ch.logo,

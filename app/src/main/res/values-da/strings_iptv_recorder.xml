@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Navnet blev gemt i netværksmappen, men kunne ikke opdateres her. Åbn Optagelser igen</string>
     <string name="iptv_drive_folder_save_downloads">Gem downloads her</string>
     <string name="iptv_drive_folder_pick_for_downloads">Vælg et drev og en mappe til downloads.</string>
+    <string name="iptv_rec_schedule_save_failed">Optageplanen kunne ikke gemmes. Tjek lagerpladsen, og prøv igen.</string>
+    <string name="iptv_rec_schedule_saving">Gemmer optageplan…</string>
 </resources>

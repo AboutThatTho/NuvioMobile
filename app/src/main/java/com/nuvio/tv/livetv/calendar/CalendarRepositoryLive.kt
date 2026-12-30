@@ -133,5 +133,5 @@ internal fun CalendarRepository.publishHome() {
         .filter { it.kind == CalendarKind.MOVIE && it.followed && CalendarTag.AT_HOME in it.tags && !it.watched &&
             !it.day.isAfter(today) && !it.day.isBefore(today.minusDays(14)) }
         .distinctBy { it.contentId }
-    CalendarHomeFeed.publish(context.withAppLocale(), released, upcoming, movies)
+    CalendarHomeFeed.publish(context.withAppLocale(), profileManager.activeProfileId.value, released, upcoming, movies)
 }

@@ -183,6 +183,9 @@ class SportsRepository @Inject constructor(
         SportsCatalog.all.filter(SportsEventListings::hasSourceChoice).mapTo(HashSet()) { it.id }.toSet()
     )
     val listingSourceLeagues: StateFlow<Set<String>> = _listingSourceLeagues.asStateFlow()
+    /** Goes up each time the leagues that come with the data ([SportsCatalog.extra]) are read, for screens listing every league. */
+    internal val _extraVersion = MutableStateFlow(0)
+    val extraVersion: StateFlow<Int> = _extraVersion.asStateFlow()
 
     /**
      * Some guide/fixture cards are replaced before `known`. Restore only an explicitly chosen
@@ -351,7 +354,15 @@ class SportsRepository @Inject constructor(
     internal val matchSaveLock = Mutex()
     @Volatile internal var initialMatchesRead = false
     internal var channelEdits = 0L
-    internal val _addonLive = MutableStateFlow<Map<String, List<ChannelMatch>>>(emptyMap())
+    /** Channels found for a live game whose guide has had something else on for a while, by game (see [rebuildLiveScores]). */
+    internal val _movedOn = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
+    /** Streams your sports add-ons gave for games, by profile and then event id. */
+    internal val savedAddonLive = MutableStateFlow<Map<Int, Map<String, SportsAddonRetry.Saved>>>(emptyMap())
+    /** The same for the profile in use, by event id. */
+    internal val _addonLive: StateFlow<Map<String, List<ChannelMatch>>> =
+        combine(savedAddonLive, prefs.activeProfileId) { all, profile -> all[profile].orEmpty().mapValues { it.value.streams } }
+            .distinctUntilChanged().stateIn(scope, SharingStarted.Eagerly, emptyMap())
+    internal val addonLooks = SportsAddonLooks(scope)
 
     /** Your channel order (Live TV › Playback › Backups & Game Channels), as Sports uses it. */
     val channelOrder: StateFlow<SportsChannelSort> = prefs.settings.map { SportsChannelSort.from(it) }
@@ -371,8 +382,9 @@ class SportsRepository @Inject constructor(
      * channels moved up. That's done here, on what's already matched, so changing the region
      * never searches the guide again (with no region chosen this is the list as it was).
      */
-    internal val visiblePlaylistMatches = combine(_matches, titleExclusions) { existing, exclusions -> exclusions.visibleMatches(existing) }
-        .stateIn(scope, SharingStarted.Eagerly, emptyMap())
+    internal val visiblePlaylistMatches = combine(_matches, titleExclusions, _movedOn) { existing, exclusions, movedOn ->
+        exclusions.visibleMatches(existing).withMovedOn(movedOn)
+    }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
     val matches: StateFlow<Map<String, List<ChannelMatch>>> = combine(
         visiblePlaylistMatches,
         settings.map { it.channelRegion }.distinctUntilChanged(),
@@ -381,7 +393,7 @@ class SportsRepository @Inject constructor(
     ) { visible, region, sort, addon ->
         if (sort.enabled) return@combine rankGameMatches(visible, region, sort, addon)
         lastRankedMatches = null
-        val m = if (region.isBlank()) visible else visible.mapValues { (_, list) -> ChannelRegions.regionFirst(list, region) }
+        val m = if (region.isBlank()) visible else visible.mapValues { (_, list) -> ChannelRegions.regionFirst(list, region).doubtfulLast() }
         // Streams from your sports addons (HighFly…) go after your own channels.
         if (addon.isEmpty()) m else {
             val out = HashMap(m)
@@ -495,6 +507,7 @@ class SportsRepository @Inject constructor(
         // the next one showing it (wherever the game was started from: here, the Calendar, a
         // reminder, the guide).
         playback.gameFailover = ::nextChannelForGame
+        playback.renewGameStream = ::renewAddonStream
         playback.onBackupSwitched = { failed -> probeHistory.recordBackup(prefs.currentProfile, failed) }
         watchDelayedScores()
         // A game picked to watch, or streams found in your sports add-ons: the player's score,
@@ -654,6 +667,10 @@ class SportsRepository @Inject constructor(
 
     /** When a league's games were last looked at (they may not have changed, so weren't replaced). */
     internal val checkedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /** When a league's scores were last really read, changed or not ([checkedAt] also moves when a league is passed over). */
+    internal val scoresReadAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /** Leagues whose last change came from an old copy: their delayed scores raise no alert until then (see [SportsAlertAge]). */
+    internal val alertsQuietUntil = java.util.concurrent.ConcurrentHashMap<String, Long>()
     /** When each league last had all its days read (see [SportsFetchPlan]). */
     internal val fullAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     /** A short fingerprint of the last answer per league: the same answer isn't read or saved again. */

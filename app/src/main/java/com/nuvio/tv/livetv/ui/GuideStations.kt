@@ -15,7 +15,10 @@ class GuideStations private constructor(
     // [match]: the first feed of all that share the name; [station]: of those left together after your wrong matches.
     private class Feed(val station: String, val match: String, var rank: Int = -1)
 
-    fun station(key: String) = feeds[key]?.station ?: key
+    /** A copied channel (see [ChannelPlacement]) belongs to the station of its original. */
+    private fun feedOf(key: String): Feed? = feeds[key] ?: if (ChannelPlacement.isPlacement(key)) feeds[ChannelPlacement.baseKeyOf(key)] else null
+
+    fun station(key: String) = feedOf(key)?.station ?: key
 
     internal fun backups(key: String): List<LiveChannel>? = feeds[ChannelPlacement.baseKeyOf(key)]?.let { feedsByStation[it.match] }
 
@@ -26,7 +29,7 @@ class GuideStations private constructor(
         val members = HashMap<String, MutableList<LiveChannel>>()
         val rows = ArrayList<LiveChannel>(channels.size)
         for (channel in channels) {
-            val feed = feeds[channel.key]
+            val feed = feedOf(channel.key)
             val previous = feed?.let { positions.putIfAbsent(it.station, rows.size) }
             if (feed == null || previous == null) {
                 rows.add(channel)
@@ -35,9 +38,9 @@ class GuideStations private constructor(
             // The first feed is already in rows. Only allocate an alternatives list on the second.
             val current = rows[previous]
             members.getOrPut(feed.station) { arrayListOf(current) }.add(channel)
-            if (feed.rank < feeds.getValue(current.key).rank) rows[previous] = channel
+            if (feed.rank < checkNotNull(feedOf(current.key)).rank) rows[previous] = channel
         }
-        for (group in members.values) group.sortBy { feeds.getValue(it.key).rank }
+        for (group in members.values) group.sortBy { checkNotNull(feedOf(it.key)).rank }
         return GuideStationRows(if (rows.size == channels.size) channels else rows,
             positions.mapValues { rows[it.value].key }, members)
     }

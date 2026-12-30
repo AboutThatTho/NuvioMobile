@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.sports.displayStatus
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.aspectRatio
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -185,7 +186,7 @@ private fun SpotlightCard(
         Column(room, verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val status = when (ev.state) {
-                    GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · ")
+                    GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), displayStatus(ctx, ev, hideScores)).filter { !it.isNullOrBlank() }.joinToString(" · ")
                     // The day too, always: "Today 3:00 PM", "Sat 26 Dec 3:00 PM", "FT · Sat 19 Dec".
                     else -> whenLabel(ctx, ev, now, use24h, hideScores)
                 }
@@ -306,7 +307,7 @@ internal fun MuiMyNowPlaying(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     MuiText(stringResource(R.string.msp_now_playing).uppercase(Locale.getDefault()), size = 12, strong = true, color = Color(0xFFCFD5DF))
                     val status = when (ev.state) {
-                        GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · ")
+                        GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), displayStatus(ctx, ev, hideScores)).filter { !it.isNullOrBlank() }.joinToString(" · ")
                         GameState.PRE -> startLabel(ctx, ev, use24h)
                         else -> cornerStatus(ctx, ev, use24h, hideScores).uppercase(Locale.getDefault())
                     }

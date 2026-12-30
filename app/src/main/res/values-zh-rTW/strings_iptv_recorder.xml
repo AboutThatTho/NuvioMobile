@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">名稱已儲存到網路資料夾，但無法在此更新。請重新開啟錄影內容</string>
     <string name="iptv_drive_folder_save_downloads">將下載內容儲存到這裡</string>
     <string name="iptv_drive_folder_pick_for_downloads">請選擇下載用的磁碟機和資料夾。</string>
+    <string name="iptv_rec_schedule_save_failed">無法儲存錄影排程。請檢查儲存空間後再試一次。</string>
+    <string name="iptv_rec_schedule_saving">正在儲存錄影排程…</string>
 </resources>

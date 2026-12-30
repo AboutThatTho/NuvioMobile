@@ -179,7 +179,7 @@ open class PageMenusTest {
         every { vm.repo.vodAddons } returns MutableStateFlow(emptyMap())
         every { vm.repo.suggestNuvioSports } returns MutableStateFlow(false)
         every { vm.repo.channelOrder } returns MutableStateFlow(SportsChannelSort())
-        page.show { MuiTheme { MuiScale { MuiGamePage(vm, ev, now, false, false, {}, {}, {}, {}, {}) } } }
+        page.show { MuiTheme { MuiScale { MuiGamePage(vm, ev, now, false, false, {}, {}, {}, {}, {}, {}) } } }
     }
 
     @Test

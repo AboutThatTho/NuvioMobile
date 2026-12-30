@@ -162,6 +162,7 @@ internal fun BackupFlyoutContent(
         delay(900)
         restingIndex = index
     }
+    val backHeld = (androidx.compose.ui.platform.LocalContext.current as? com.nuvio.tv.MainActivity)?.longPressBackHeld
     val keys = Modifier
             .focusRequester(focus)
             .onPreviewKeyEvent { e ->
@@ -199,7 +200,11 @@ internal fun BackupFlyoutContent(
                         okHoldJob?.cancel()
                         openMenu()
                     }
-                    e.key == Key.DirectionLeft || e.key == Key.Back -> onClose()
+                    e.key == Key.DirectionLeft || e.key == Key.Back -> {
+                        // As in the channel list: a Back held a moment too long must not also leave full screen.
+                        if (e.key == Key.Back) backHeld?.value = true
+                        onClose()
+                    }
                 }
                 true
             }

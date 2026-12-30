@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">حُفظ الاسم في مجلد الشبكة، لكن تعذّر تحديثه هنا. أعد فتح التسجيلات</string>
     <string name="iptv_drive_folder_save_downloads">حفظ التنزيلات هنا</string>
     <string name="iptv_drive_folder_pick_for_downloads">اختر قرصًا ومجلدًا للتنزيلات.</string>
+    <string name="iptv_rec_schedule_save_failed">تعذر حفظ جدول التسجيل. تحقق من مساحة التخزين وحاول مجددًا.</string>
+    <string name="iptv_rec_schedule_saving">جارٍ حفظ جدول التسجيل…</string>
 </resources>

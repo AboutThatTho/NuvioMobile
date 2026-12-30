@@ -62,12 +62,15 @@ private val REPEAT_NAMES = listOf(
 /** Calendar day numbers (Sunday = 1) in the order they are shown, Monday first. */
 private val WEEK = listOf(2, 3, 4, 5, 6, 7, 1)
 
-/** One setting: its name on the left; the value between two arrows on the right. Left / Right change it, OK steps forward. */
+/**
+ * One setting: its name on the left; the value between two arrows on the right. Left / Right change it, OK steps forward.
+ * Without [steps] there is nothing to step through: no arrows, and only OK does something.
+ */
 @Composable
-private fun StepRow(label: String, value: String, requester: FocusRequester? = null, onStep: (Int) -> Unit) {
+private fun StepRow(label: String, value: String, requester: FocusRequester? = null, steps: Boolean = true, onStep: (Int) -> Unit) {
     MuiFocusBox(
         Modifier.fillMaxWidth().onKeyEvent { e ->
-            if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
+            if (!steps || e.type != KeyEventType.KeyDown) return@onKeyEvent false
             when (e.key) {
                 Key.DirectionLeft -> { onStep(-1); true }
                 Key.DirectionRight -> { onStep(1); true }
@@ -85,9 +88,9 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
             // The arrows stand where their keys are, in a right-to-left language too.
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
                 Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
+                    if (steps) Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
                     MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
-                    Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+                    if (steps) Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
                 }
             }
         }
@@ -138,12 +141,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
         R.string.iptv_manual_recording_repeat_custom -> customDays
         else -> emptySet()
     }
-    fun startMs(): Long = Calendar.getInstance().apply {
-        timeInMillis = now
-        add(Calendar.DAY_OF_YEAR, dayOffset)
-        set(Calendar.HOUR_OF_DAY, minuteOfDay / 60); set(Calendar.MINUTE, minuteOfDay % 60)
-        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
+    fun startMs(): Long = recordingStartMs(now, dayOffset, minuteOfDay)
     fun nextAiring(days: Set<Int>): Long {
         for (ahead in 0..7) {
             val c = Calendar.getInstance().apply {
@@ -206,7 +204,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
     LaunchedEffect(Unit) { muiTakeFocus(first) }
     MuiDialogFrame(title = stringResource(R.string.iptv_manual_recording_title), subtitle = if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.iptv_manual_recording_hint) else channel.name, onClose = onClose, width = 620.dp) {
         Column3(Modifier) {
-            StepRow(stringResource(R.string.iptv_manual_recording_channel), channel.name, requester = first) { }
+            StepRow(stringResource(R.string.iptv_manual_recording_channel), channel.name, requester = first, steps = false) { }
             val custom = REPEAT_NAMES[repeat] == R.string.iptv_manual_recording_repeat_custom
             StepRow(
                 stringResource(R.string.iptv_manual_recording_repeat),
@@ -228,7 +226,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
                 StepRow(stringResource(R.string.iptv_manual_recording_day), when (dayOffset) {
                     0 -> stringResource(R.string.iptv_manual_recording_today)
                     1 -> stringResource(R.string.iptv_manual_recording_tomorrow)
-                    else -> dayFmt.format(Date(now + dayOffset * 86_400_000L))
+                    else -> dayFmt.format(Date(startMs()))
                 }) { d ->
                     dayOffset = (dayOffset + d).coerceIn(0, 30); problem = null
                 }
@@ -241,7 +239,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
                 lengthMin % 60 == 0 -> stringResource(R.string.iptv_manual_recording_length_h, lengthMin / 60)
                 else -> stringResource(R.string.iptv_manual_recording_length_h_min, lengthMin / 60, lengthMin % 60)
             }) { d -> lengthMin = (lengthMin + d * 30).coerceIn(30, 8 * 60) }
-            StepRow(stringResource(R.string.iptv_manual_recording_name), name) { naming = true }
+            StepRow(stringResource(R.string.iptv_manual_recording_name), name, steps = false) { naming = true }
         }
         Spacer(Modifier.height(8.dp))
         MuiText(
@@ -278,6 +276,14 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
         }
     }
 }
+
+/** [minuteOfDay] on the day [dayOffset] days from [now], by the calendar: a day is not 24 hours when the clocks change. */
+internal fun recordingStartMs(now: Long, dayOffset: Int, minuteOfDay: Int): Long = Calendar.getInstance().apply {
+    timeInMillis = now
+    add(Calendar.DAY_OF_YEAR, dayOffset)
+    set(Calendar.HOUR_OF_DAY, minuteOfDay / 60); set(Calendar.MINUTE, minuteOfDay % 60)
+    set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+}.timeInMillis
 
 /** A column of rows with a small gap. */
 @Composable

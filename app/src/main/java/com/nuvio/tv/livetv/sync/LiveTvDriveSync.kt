@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
+import com.nuvio.tv.livetv.data.forgetDeletedPlaylists
 import com.nuvio.tv.ui.components.googleCodeLink
 import android.content.Context
 import androidx.annotation.StringRes
@@ -272,12 +273,20 @@ class LiveTvDriveSync @Inject constructor(
 
     // ------------------------------------------------------------------ writing a setup here
 
+    /** Playlists this setup took away (deleted on another device): what was kept for their channels goes too. */
+    private suspend fun forgetPlaylistsGoneSince(before: List<com.nuvio.tv.livetv.model.PlaylistSource>) {
+        val now = prefs.currentPlaylists().mapTo(HashSet()) { it.id }
+        val gone = before.mapTo(HashSet()) { it.id } - now
+        if (now.isNotEmpty() && gone.isNotEmpty()) prefs.forgetDeletedPlaylists(gone)
+    }
+
     internal suspend fun applyLocally(data: JSONObject, includeDeviceSettings: Boolean = false) {
         run {
             val before = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             val playlistsBefore = prefs.currentPlaylists()
             val changed = if (includeDeviceSettings) prefs.importFromBackup(data)
                 else prefs.importFromSync(projectXtreamBackupHosts(data, playlistsBefore))
+            forgetPlaylistsGoneSince(playlistsBefore)
             val after = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             com.nuvio.tv.livetv.model.PlaylistServerChanges.lines(playlistsBefore, prefs.currentPlaylists())
                 .forEach { com.nuvio.tv.livetv.model.LiveTvLoadReport.add(it) }
@@ -494,6 +503,23 @@ class LiveTvDriveSync @Inject constructor(
                 mergeList(bm.keys.toList(), lm.keys.toList(), rm.keys.toList()).forEach { g ->
                     val v = mergeList(bm[g].orEmpty(), lm[g].orEmpty(), rm[g].orEmpty())
                     if (v.isNotEmpty()) out.put(g, org.json.JSONArray(v))
+                }
+                shell.put("v", out.toString())
+            }
+            "epg_overrides" -> {
+                // Guides picked in Assign EPG, channel by channel: a pick made, changed or taken back
+                // on this device since the last sync is kept, the others come from the other device.
+                fun map(e: JSONObject?) = JSONObject(e?.optString("v").orEmpty().ifBlank { "{}" })
+                val bm = map(b); val lm = map(l)
+                val out = map(r)
+                (bm.keys().asSequence() + lm.keys().asSequence()).toSet().forEach { channel ->
+                    val here = lm.optString(channel)
+                    when {
+                        here == bm.optString(channel) -> Unit
+                        here.isEmpty() -> out.remove(channel)
+                        // Nothing synced before: a pick the other device has too stays as it is there.
+                        b != null || !out.has(channel) -> out.put(channel, here)
+                    }
                 }
                 shell.put("v", out.toString())
             }
@@ -732,7 +758,7 @@ class LiveTvDriveSync @Inject constructor(
         /** Settings that are lists of sources, merged source by source. */
         val SOURCE_LISTS = setOf("playlists", "epg_sources")
         val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
-        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
+        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "epg_overrides", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
         val PROFILE_SUFFIX = Regex("""_p\d+$""")
         const val MODE_APPDATA = "appdata"
         const val MODE_FILE = "file"

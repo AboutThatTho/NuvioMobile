@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import android.os.Build
 import com.nuvio.tv.core.player.decodeRawPgs
 import com.nuvio.tv.ui.screens.player.audiosync.AudioSyncTaps
 import android.content.Context
@@ -133,6 +134,10 @@ internal class SubtitleOffsetRenderersFactory(
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
             .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor))
+        // The onn 4K Pro: its DTS playback counter can jump back, which stalls the picture.
+        if (Build.DEVICE == "jarvis2" && !bluetoothForcePcm && !audioTranscodingPlan.forceAc3Capabilities) {
+            builder.setAudioTrackProvider(OnnDtsAudioTrackProvider)
+        }
         val baseAudioSink = builder.build()
         // Arc-style HBR output: TrueHD is packed as Dolby MAT (or IEC 61937 MAT bursts),
         // and DTS-HD is packaged into IEC 61937 bursts on a compatible HDMI route.

@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">名前はネットワークフォルダーに保存されましたが、ここでは更新できませんでした。録画を開き直してください</string>
     <string name="iptv_drive_folder_save_downloads">ダウンロードをここに保存</string>
     <string name="iptv_drive_folder_pick_for_downloads">ダウンロード先のドライブとフォルダーを選んでください。</string>
+    <string name="iptv_rec_schedule_save_failed">録画予約を保存できませんでした。空き容量を確認してもう一度お試しください。</string>
+    <string name="iptv_rec_schedule_saving">録画予約を保存中…</string>
 </resources>

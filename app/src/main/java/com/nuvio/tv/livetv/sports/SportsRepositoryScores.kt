@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.currentProgramsAt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -85,6 +86,26 @@ internal fun SportsRepository.rebuildLiveScores() {
     }
     SportsLive.byChannel.value = out
     SportsLive.cardByChannel.value = cards
+    findMovedOn(evs, now, guideNow)
+}
+
+/**
+ * A channel found for a game that's still on, whose own listing is over and whose guide now has something else
+ * entirely ("WTGL Golf" after the basketball): it goes after the game's other channels.
+ */
+internal fun SportsRepository.findMovedOn(evs: Map<String, SportsEvent>, now: Long, guideNow: Long) {
+    val over = HashMap<String, List<ChannelMatch>>()
+    for ((id, list) in _matches.value) {
+        if (evs[id]?.state != GameState.LIVE) continue
+        val ended = list.filter { m -> m.score < 150 && m.program?.let { it.stopMs + OVERRUN_GRACE_MS <= now } == true }
+        if (ended.isNotEmpty()) over[id] = ended
+    }
+    val onNow = if (over.isEmpty()) emptyMap() else
+        sportsCatching { guideDb.currentProgramsAt(guideNow, over.values.flatten().map { it.channel.key }.distinct()) }.getOrDefault(emptyMap())
+    _movedOn.value = over.mapValues { (id, list) ->
+        list.filter { m -> onNow[m.channel.key]?.let { !SportsMatcher.couldBeGame(evs.getValue(id), it) } == true }
+            .mapTo(HashSet()) { it.channel.key }
+    }.filterValues { it.isNotEmpty() }
 }
 /**
  * Score Delay: held-back changes show when they're due, scores elsewhere in the app follow
@@ -108,6 +129,7 @@ internal fun SportsRepository.watchDelayedScores() {
                     .groupBy { it.leagueId }
                     .forEach { (leagueId, changed) ->
                         val league = SportsCatalog.league(leagueId) ?: return@forEach
+                        if ((alertsQuietUntil[leagueId] ?: 0L) > System.currentTimeMillis()) return@forEach
                         noticeScoring(league, changed.mapNotNull { before[it.id] }, changed)
                     }
             }

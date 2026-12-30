@@ -317,6 +317,27 @@ internal fun prepareGuideLists(
     }
 }
 
+/**
+ * The channel [dir] steps from [key] in [list] (wrapping round). When [key] isn't in [list]: the
+ * one [dir] steps from [widerKey] in [wider] instead, and only without that [list]'s first channel.
+ */
+internal fun zapTarget(
+    list: List<LiveChannel>, key: String?, dir: Int,
+    wider: List<LiveChannel> = emptyList(), widerKey: String? = key
+): LiveChannel? {
+    if (list.isEmpty()) return null
+    fun spot(channels: List<LiveChannel>, k: String?): Int {
+        if (k == null) return -1
+        val found = channels.indexOfFirst { it.key == k }
+        // Playing from one spot, zapping in another spot's group: start from that channel's spot here.
+        return if (found >= 0) found else channels.indexOfFirst { ChannelPlacement.baseKeyOf(it.key) == ChannelPlacement.baseKeyOf(k) }
+    }
+    val idx = spot(list, key)
+    if (idx >= 0) return list[Math.floorMod(idx + dir, list.size)]
+    val other = spot(wider, widerKey)
+    return if (other >= 0) wider[Math.floorMod(other + dir, wider.size)] else list[0]
+}
+
 internal fun LiveTvUiState.resolvePreviousChannel(key: String?, lookup: (String) -> LiveChannel?): LiveChannel? {
     if (key == null) return null
     // History stores the original feed. Reuse its visible copy so the guide can

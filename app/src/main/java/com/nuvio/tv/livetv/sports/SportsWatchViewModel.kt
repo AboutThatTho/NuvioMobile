@@ -163,7 +163,7 @@ class SportsWatchViewModel @Inject constructor(
         if (!profileStillCurrent()) return null
         val event = repo.events.value.firstOrNull { it.id == eventId } ?: return null
         val currentSettings = settings.value
-        if (!currentSettings.inUse || event.leagueId in currentSettings.hiddenLeagues ||
+        if (!currentSettings.inUse || SportsCatalog.takenOff(event.leagueId, currentSettings) ||
             !SportsWatchPolicy.liveEvent(event, System.currentTimeMillis())) return null
         val snapshot = permissions.value ?: return null
         val latestRules = (rules.value ?: return null).copy(
@@ -184,7 +184,7 @@ class SportsWatchViewModel @Inject constructor(
     internal fun liveAddonsForEndedGame(ev: SportsEvent) = flow {
         val current = rules.first { it != null }
         if (!profileStillCurrent() || current == null || !current.sports.inUse ||
-            ev.leagueId in current.sports.hiddenLeagues || !SportsWatchPolicy.lookupOvertimeAddons(ev, System.currentTimeMillis())) {
+            SportsCatalog.takenOff(ev.leagueId, current.sports) || !SportsWatchPolicy.lookupOvertimeAddons(ev, System.currentTimeMillis())) {
             emit(emptyList())
             return@flow
         }
@@ -197,7 +197,7 @@ class SportsWatchViewModel @Inject constructor(
     internal fun mayPlayEndedGameAddon(ev: SportsEvent, channel: LiveChannel): Boolean {
         val sports = settings.value
         val current = rules.value ?: return false
-        return profileStillCurrent() && ev.leagueId !in sports.hiddenLeagues && "${ev.id}|${channel.key}" !in sports.blocked &&
+        return profileStillCurrent() && !SportsCatalog.takenOff(ev.leagueId, sports) && "${ev.id}|${channel.key}" !in sports.blocked &&
             current.copy(sports = sports, unlockedGroups = ParentalControls.unlocked.value).permitsAddon(channel)
     }
 

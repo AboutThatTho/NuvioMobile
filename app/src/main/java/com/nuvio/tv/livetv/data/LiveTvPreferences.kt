@@ -529,6 +529,7 @@ class LiveTvPreferences @Inject internal constructor(
         com.nuvio.tv.livetv.model.LiveTvLoadReport.settingsSource = {
             val profile = profileManager.activeProfile?.name?.takeIf { it.isNotBlank() }
                 ?: "profile ${profileManager.activeProfileId.value}"
+            com.nuvio.tv.livetv.player.Mpeg2Report.lines(context) +
             com.nuvio.tv.livetv.model.LiveTvLoadReport.describeSettings(
                 profile, playlists.first(), userState.first(), settings.first()
             )
@@ -541,6 +542,14 @@ class LiveTvPreferences @Inject internal constructor(
         }
         background.launch {
             profileManager.activeProfileId.collect { id -> runCatching { seedProfile(id) } }
+        }
+        // What was opened with the PIN locks again on another profile or after a new PIN.
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            com.nuvio.tv.livetv.parental.ParentalControls.relockOnChange(
+                kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id ->
+                    id to p[Keys.parentalPin].orEmpty()
+                }
+            )
         }
         // Keeps the matched-profiles list current (it also arrives with a cloud restore).
         background.launch {
@@ -663,7 +672,7 @@ class LiveTvPreferences @Inject internal constructor(
         noteRemovedSources(removed)
     }
 
-    suspend fun updateEpgSources(transform: (List<EpgSource>) -> List<EpgSource>) {
+    suspend fun updateEpgSources(transform: (List<EpgSource>) -> List<EpgSource>) = sourceMutations.withLock {
         var removed = emptySet<String>()
         store.edit { p ->
             val before = decodeEpgs(p[Keys.epgs])
@@ -885,14 +894,14 @@ class LiveTvPreferences @Inject internal constructor(
     // ---------- Channels renamed in the playlist ----------
     // Everything kept per channel key, in every profile: favorites, recents, last channels,
     // hidden channels, groups you made, channel order and copies, reminders, and the per-channel
-    // renames, logos, numbers, guide choices, picture shapes, audio and quality.
+    // renames, logos, numbers, guide choices, picture shapes, audio, quality and captions.
 
     internal val keyLists = setOf("favorites", "recent")
     internal val keySingles = setOf("last_channel", "previous_channel")
     internal val keyListMaps = setOf("channel_order", "channel_copies")
     internal val keyMaps = setOf(
         "channel_names", "channel_logos", "channel_numbers", "epg_overrides",
-        "picture_shapes", "channel_audio", "channel_quality"
+        "picture_shapes", "channel_audio", "channel_quality", "channel_captions", "recent_groups"
     )
 
     suspend fun renamedChannelsChecked(): Boolean = deviceStore.data.first()[Keys.renamedChannelsChecked] == true
@@ -936,8 +945,13 @@ class LiveTvPreferences @Inject internal constructor(
         }
     }
 
-    /** [addToRecent] false: adult channels, which never go in Recently watched. */
-    suspend fun recordWatched(key: String, addToRecent: Boolean = true) {
+    /**
+     * [addToRecent] false: adult channels, which never go in Recently watched. [backupOf]: the
+     * channel this one is a backup of (it wouldn't play, or the copy was picked from Backups).
+     * The channel before stays the one watched before that, so Last Channel doesn't go back to
+     * the channel that was just left for its backup.
+     */
+    suspend fun recordWatched(key: String, addToRecent: Boolean = true, backupOf: String? = null) {
         // Last/previous/recent are kept on the original channel, whichever spot was watched.
         val base = ChannelPlacement.baseKeyOf(key)
         // A game must not replace the last/previous Live TV channel, even for auto-resume.
@@ -945,7 +959,8 @@ class LiveTvPreferences @Inject internal constructor(
         if (currentPlaylists().any { it.id == sourceId && it.sportsOnly }) return
         store.edit { p ->
             val last = p[my(Keys.lastChannel)]
-            if (last != null && last != base) p[my(Keys.previousChannel)] = last
+            val stoodInFor = backupOf?.let { ChannelPlacement.baseKeyOf(it) }
+            if (last != null && last != base && last != stoodInFor) p[my(Keys.previousChannel)] = last
             p[my(Keys.lastChannel)] = base
             if (addToRecent) {
                 val recent = decodeStringList(p[my(Keys.recent)]).filter { it != base }
@@ -1280,8 +1295,6 @@ class LiveTvPreferences @Inject internal constructor(
             "remote_buttons_v1" // From the removed per-screen remote buttons: a TV that saved one never syncs it
         )
         internal val PROFILE_SUFFIX = Regex("""_p\d+$""")
-        /** A playlist id (they are random UUIDs). */
-        internal val PLAYLIST_ID = Regex("""[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}""")
         /** Also matches each profile's own copy ("recent_p2"). */
         val SYNC_EXCLUDED = object : AbstractSet<String>() {
             override val size get() = SYNC_EXCLUDED_BASE.size

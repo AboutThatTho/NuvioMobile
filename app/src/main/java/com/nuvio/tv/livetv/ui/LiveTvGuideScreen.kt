@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -793,13 +792,20 @@ private fun LiveTvGuideScreenBody(
                 .filter { it.offset >= gInfo.viewportStartOffset && it.offset + it.size <= gInfo.viewportEndOffset }
                 .map { it.index }
             if (idx !in visible) runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
+            // Search results have no tile of their own in the list: the highlight goes to Search
+            // above the groups. It used to stay on the channels with the list open, where Left and
+            // OK did nothing and Back opened the side menu.
+            val onResults = ui.selectedGroupId == ChannelGroup.SEARCH
+            var taken = onResults && groupSearchFocus.tryRequestFocus()
             // Try a few times: the group's tile has to be on screen before it can take focus.
-            for (attempt in 0 until 4) {
+            if (!taken) for (attempt in 0 until 4) {
                 repeat(3) { androidx.compose.runtime.withFrameNanos { } }
-                if (fullscreenComing || fullscreen) break
-                if (groupsFocus.tryRequestFocus()) break
+                if (fullscreenComing || fullscreen) return@launch
+                if (groupsFocus.tryRequestFocus() || (onResults && groupSearchFocus.tryRequestFocus())) { taken = true; break }
                 runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
             }
+            // Nothing in the list could take the highlight: it isn't left open behind the channels.
+            if (!taken && !groupSearchFocus.tryRequestFocus()) groupsOpen = false
         }
     }
     /**
@@ -2419,8 +2425,7 @@ private fun LiveTvGuideScreenBody(
                 channel = ch,
                 sources = chSources,
                 // This spot's own guide when it has one, otherwise the original's.
-                current = user.epgOverrides[ch.key]
-                    ?: user.epgOverrides[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)],
+                current = viewModel.pickedEpg(ch.key, user),
                 automatic = epgAutoMatches[ch.key]
                     ?: epgAutoMatches[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)],
                 loading = status.loading || epgListsLoading,
@@ -3126,29 +3131,3 @@ private const val GUIDE_IDLE_FULL_SCREEN_MINUTES = 2
 
 /** Hide all / show all while managing visibility: asked first. */
 private enum class BulkVisibility { HIDE_GROUPS, SHOW_GROUPS, HIDE_CHANNELS, SHOW_CHANNELS }
-
-/**
- * Fix match for a guide listing: pick the right show or movie when the poster (or what Find &
- * stream opens) is a different title with the same name. The pick is kept per name, so every
- * airing of it on any channel, and its recordings, use it.
- */
-@Composable
-internal fun GuideFixMatch(viewModel: LiveTvViewModel, program: EpgProgram, channel: LiveChannel, onDone: () -> Unit) {
-    val fix = viewModel.fixFor(program.title)
-    val hint = com.nuvio.tv.livetv.data.LiveTvPosterResolver.typeHint(program, channel)
-    val series = hint?.takeIf { it.strong }?.let { it.kind == com.nuvio.tv.livetv.data.LiveTvPosterResolver.Kind.SERIES }
-    val query = if (series == true) com.nuvio.tv.livetv.data.LiveTvPosterResolver.searchTitleFor(program, channel) else program.title
-    FixMatchDialog(
-        title = program.title,
-        initialQuery = fix?.meta?.name ?: LiveTvSearchBridge.cleanTitle(query).ifBlank { query },
-        initialSeries = series,
-        initialYear = if (series == true) null else program.year,
-        scopeNote = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_fix_match_scope),
-        hasFix = fix != null,
-        current = com.nuvio.tv.livetv.data.TitleMatchFixes.currentOf(fix),
-        search = { q, kind, year -> viewModel.searchMatches(q, kind, year) },
-        onPick = { c -> viewModel.setMatch(program.title, c); onDone() },
-        onReset = { viewModel.setMatch(program.title, null); onDone() },
-        onDismiss = onDone
-    )
-}

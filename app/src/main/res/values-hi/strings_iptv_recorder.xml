@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">नाम नेटवर्क फ़ोल्डर में सेव हुआ, पर यहाँ अपडेट नहीं हो सका। रिकॉर्डिंग दोबारा खोलें</string>
     <string name="iptv_drive_folder_save_downloads">डाउनलोड यहाँ सेव करें</string>
     <string name="iptv_drive_folder_pick_for_downloads">डाउनलोड के लिए ड्राइव और फ़ोल्डर चुनें।</string>
+    <string name="iptv_rec_schedule_save_failed">रिकॉर्डिंग शेड्यूल सेव नहीं हुआ। स्टोरेज जाँचकर फिर कोशिश करें।</string>
+    <string name="iptv_rec_schedule_saving">रिकॉर्डिंग शेड्यूल सेव हो रहा है…</string>
 </resources>

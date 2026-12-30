@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.player
 
+import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.RENEW_WAIT_MS
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
@@ -146,6 +147,7 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
     reconnectJob?.cancel()
     reconnectJob = scope.launch {
         delay((attempt * 2_000L).coerceAtMost(10_000L))
+        awaitForeground()
         val ch = currentChannel ?: return@launch
         if (activeStalkerRef != null) {
             restartStalker(if (_state.value.catchupTitle != null) _player?.currentPosition ?: 0L else 0L)
@@ -155,6 +157,21 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
         activeAddonChannel?.takeIf { it.key == ch.key && _state.value.catchupTitle == null }?.let { original ->
             play(original, reconnectAttempt = attempt)
             return@launch
+        }
+        // A game's stream from a sports add-on: its link may have run out, so the add-on is
+        // asked once for a new one before another channel takes over.
+        if (attempt == 1 && _state.value.catchupTitle == null && _recordingPlayback.value == null && !replayLocal &&
+            ch.sourceId == com.nuvio.tv.livetv.sports.SportsAddonSource.SOURCE_ID
+        ) {
+            val fresh = kotlinx.coroutines.withTimeoutOrNull(RENEW_WAIT_MS) { renewGameStream?.invoke(ch) }
+            awaitForeground()
+            if (currentChannel?.key != ch.key) return@launch
+            if (fresh != null && fresh.url != currentUrl) {
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name}: trying a new link from its add-on")
+                stopShift()
+                playResolved(fresh, reconnectAttempt = attempt)
+                return@launch
+            }
         }
         reopen()
     }

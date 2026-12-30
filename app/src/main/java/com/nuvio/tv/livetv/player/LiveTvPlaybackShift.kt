@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.player
 
+import androidx.media3.common.MimeTypes
+import com.nuvio.tv.livetv.model.LiveChannel
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
@@ -57,11 +59,23 @@ internal fun LiveTvPlaybackController.retireDirectResponse() {
         else -> scope.launch { prior.join(); latest.join() }
     }
 }
+/** The rewind buffer asked for a ".ts" link and got a playlist. */
+internal fun LiveTvPlaybackController.playlistInBuffer(channel: LiveChannel, url: String, session: LiveTvTimeshift.Session?) {
+    if (currentChannel?.key != channel.key || currentUrl != url) return
+    // Remembered, so the next direct start goes straight to HLS without asking twice.
+    hlsFallback?.started(url, MimeTypes.APPLICATION_M3U8)
+    // The shared live view ended: start a buffer that saves it as HLS. Others carry on by themselves.
+    if (session != null && timeshift.session === session && session.restartForPlaylist) bufferFailed()
+}
+
 /** The buffer couldn't keep up (or the stream won't record): play this channel directly. */
 internal fun LiveTvPlaybackController.bufferFailed() {
     val ch = currentChannel ?: return
-    bufferFailedKey = ch.key
-    com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Rewind buffer failed on ${ch.name}; playing it directly")
+    // The shared start got a playlist: the next buffer saves it as HLS, so don't rule it out.
+    if (timeshift.session?.restartForPlaylist != true) {
+        bufferFailedKey = ch.key
+        com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Rewind buffer failed on ${ch.name}; playing it directly")
+    }
     goLiveFresh()
 }
 /** Drops the buffer and plays the channel again from now (a new buffer, if it's on). */
@@ -70,7 +84,17 @@ internal fun LiveTvPlaybackController.goLiveFresh() {
     val url = currentUrl
     stopShift()
     currentUrl = null
-    play(ch, overrideUrl = url.takeIf { it != ch.url })
+    keepingAddon { play(ch, overrideUrl = url.takeIf { it != ch.url }) }
+}
+
+/**
+ * Plays the channel already on again with the link it has. An add-on channel stays one, so a
+ * later retry still asks its add-on for a new link instead of repeating an expired one.
+ */
+internal inline fun LiveTvPlaybackController.keepingAddon(replay: () -> Unit) {
+    val addon = activeAddonChannel?.takeIf { it.key == currentChannel?.key }
+    replay()
+    if (addon != null && currentChannel?.key == addon.key) activeAddonChannel = addon
 }
 /** Going full screen with Rewind Anytime on: switch the channel over to the buffer. */
 internal fun LiveTvPlaybackController.watchFullscreen() {
@@ -99,8 +123,10 @@ internal fun LiveTvPlaybackController.reloadShiftAt(positionMs: Long, why: Strin
         if (timeshift.session != session) return@launch
         // Never below what's actually still in the buffer (older parts may have been
         // trimmed since): a position earlier than that would just fail the same way again.
-        val startAt = if (session.liveTs != null) (absolutePosition - timeshift.trimmedMs).coerceAtLeast(0L)
-            else positionMs.coerceAtLeast(timeshift.trimmedMs)
+        // The player counts from the first part still in the buffer, so take off what has been
+        // trimmed by now. (Comparing the two as they stood asked for a place past the newest part
+        // once more had been trimmed than the buffer holds.)
+        val startAt = (absolutePosition - timeshift.trimmedMs).coerceAtLeast(0L)
         shiftStartPending = startAt == 0L
         p.setMediaSource(localRecordingSource(session.playUri), startAt)
         p.prepare()

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.sports.displayStatus
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.sports.nowAndNext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -167,6 +168,14 @@ private fun PlayingChip(name: String, modifier: Modifier) {
 private fun PanelHeading(text: String) =
     NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text) }
 
+/** Both scores on one short line, without a cricket score's overs and target: the game's page has those. */
+internal fun shortScore(left: String, right: String): String = "${left.replace(OVERS, "")} – ${right.replace(OVERS, "")}"
+
+/** "104 – 118" fits between the crests in full size; a cricket score doesn't. */
+private const val PANEL_LONG_SCORE = 9
+
+private val OVERS = Regex("""\s*\([^)]*\bov\b[^)]*\)""")
+
 /** The game in short: both crests in the teams' colours, the status (LIVE · 67', the time), the score and the league. */
 @Composable
 internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideScores: Boolean) {
@@ -175,6 +184,7 @@ internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideSco
     val sport = league?.sport ?: Sport.OTHER
     val sides = ev.ordered(sport)
     val two = sides.size == 2 && sport != Sport.TENNIS
+    val score = if (two) shortScore(sides[0].score.orEmpty(), sides[1].score.orEmpty()) else ""
     val c1 = if (two) rememberTeamPaint(sides[0].team) else officialLeagueColor(league)
     val c2 = if (two) rememberTeamPaint(sides[1].team) else companion(officialLeagueColor(league))
     Row(
@@ -184,7 +194,7 @@ internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideSco
         if (two) MuiTeamLogo(sides[0].team, PANEL_CREST)
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val status = when (ev.state) {
-                GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · ")
+                GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), displayStatus(ctx, ev, hideScores)).filter { !it.isNullOrBlank() }.joinToString(" · ")
                 GameState.PRE -> listOfNotNull(
                     dayWord(ctx, ev.startMs, now),
                     startLabel(ctx, ev, use24h).takeIf { !ev.hasTime },
@@ -195,7 +205,7 @@ internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideSco
             if (status.isNotBlank()) MuiText(status, size = 12, weight = FontWeight.Bold, color = if (ev.state == GameState.LIVE) Color(0xFFFFB3B5) else Color(0xFFCFD5DF))
             when {
                 !two -> MuiText(ev.title, size = 18, strong = true, maxLines = 2)
-                ev.hasScore && !hideScores -> MuiText("${sides[0].score} – ${sides[1].score}", size = 32, weight = FontWeight.Black)
+                ev.hasScore && !hideScores -> MuiText(score, size = if (score.length > PANEL_LONG_SCORE) 20 else 32, weight = FontWeight.Black)
                 ev.state == GameState.PRE && ev.hasTime -> MuiText(formatClock(ev.startMs, use24h), size = 28, weight = FontWeight.Black)
                 else -> MuiText(stringResource(R.string.iptv_calendar_vs), size = 24, weight = FontWeight.Black)
             }

@@ -56,7 +56,7 @@ CARD_FILL = re.compile(r"\.?clip\((?P<shape>(?:[^()]|\([^()]*\))*)\)\s*\.backgro
 CARD_COLOUR = re.compile(r"\b(?:Mui\.(?:Card|Raised|Sheer|Panel)|BackgroundCard|BackgroundElevated|SurfaceVariant|SportsLook\.Card(?:Raised)?|ModernLook\.Card(?:Raised)?)\b")
 SMALL = re.compile(r"RoundedCornerShape\((?:[1-8]\.dp|(?:NuvioTheme\.)?radii\.(?:xxs|xs|sm))\)")
 # Many small cells on one glass panel: an edge on each would be busy, and drawn for every cell while scrolling.
-PLAIN_CARDS = {"livetv/mui/MuiGuide.kt"}
+PLAIN_CARDS = {"livetv/mui/MuiGuide.kt", "livetv/mui/MuiGuideInfoPanel.kt"}
 
 
 # A card or edge colour can be see-through already (Glass: white at 9%), so copy(alpha = ...) makes it nearly white.

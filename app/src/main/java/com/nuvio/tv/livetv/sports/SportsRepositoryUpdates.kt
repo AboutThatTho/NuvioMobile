@@ -271,18 +271,23 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                     else {
                         // A league being asked directly while a game is on: today alone is enough
                         // most of the time (yesterday and tomorrow hardly change), a third of the requests.
-                        val busy = data[l.id]?.events?.any { it.state == GameState.LIVE || (it.state == GameState.PRE && it.startMs in (now - 15 * MINUTE)..(now + 10 * MINUTE)) } == true
+                        val busyGames = data[l.id]?.events?.filter { it.state == GameState.LIVE || (it.state == GameState.PRE && it.startMs in (now - 15 * MINUTE)..(now + 10 * MINUTE)) }.orEmpty()
+                        val busy = busyGames.isNotEmpty()
+                        // A game still on after midnight US Eastern is under yesterday's ESPN day.
+                        val busyDays = busyGames.mapTo(HashSet()) { SportsFetchPlan.espnDay(it.startMs) }
                         var direct = (useDirect && !espnRefused) || feeds.sharedDead(now)
-                        var askDays = if (direct) SportsFetchPlan.daysToFetch(days, busy, leagueData.value[l.id] != null, fullAt[l.id] ?: 0L, now) else days
-                        val raws = if (!direct) fetchViaSharedCache(l, days, now)
+                        var askDays = if (direct) SportsFetchPlan.daysToFetch(days, busy, leagueData.value[l.id] != null, fullAt[l.id] ?: 0L, now, busyDays) else days
+                        // The days that answered: the others keep their saved games.
+                        val answered: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+                        val raws = if (!direct) fetchViaSharedCache(l, days, now, answered = answered)
                         else try {
-                            fetchScoreboard(l, from, to, askDays)
+                            fetchScoreboard(l, from, to, askDays, answered)
                         } catch (e: java.io.IOException) {
                             // ESPN wouldn't answer: the shared copy instead of nothing.
                             if (feeds.sharedDead(now)) throw e
                             direct = false
                             askDays = days
-                            fetchViaSharedCache(l, days, now, directProblem = describe(e))
+                            fetchViaSharedCache(l, days, now, directProblem = describe(e), answered = answered)
                         }
                         if (direct && askDays.size == days.size) fullAt[l.id] = now
                         // Same answer as last time (or the shared file hasn't changed): nothing to read or save.
@@ -291,7 +296,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                             raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrElse { emptyList() } }
                                 .distinctBy { it.id }
                         }?.let { fresh ->
-                            if (askDays.size < days.size) SportsFetchPlan.merge(leagueData.value[l.id]?.events, fresh, askDays, SportsFetchPlan::espnDay) else fresh
+                            SportsFetchPlan.mergeAnswered(leagueData.value[l.id]?.events, fresh, days, askDays, answered, SportsFetchPlan::espnDay)
                         }
                     }
                 }
@@ -299,6 +304,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                     lastScoreFailureAt.remove(l.id)
                     if (parsed == null) {
                         checkedAt[l.id] = System.currentTimeMillis()
+                        scoresReadAt[l.id] = System.currentTimeMillis()
                         touch(File(dir, "sb_${safe(l.id)}.json"))
                         same.incrementAndGet()
                         return@onSuccess
@@ -309,14 +315,19 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                     read.incrementAndGet()
                     val before = leagueData.value[l.id]?.events
                     val at = System.currentTimeMillis()
+                    // A copy saved before the app was closed, or held while it was in the
+                    // background, is too old to alert on: what changed since isn't news.
+                    val beforeRecent = SportsAlertAge.recent(maxOf(leagueData.value[l.id]?.fetchedAt ?: 0L, scoresReadAt[l.id] ?: 0L), at)
+                    if (before != null && !beforeRecent) alertsQuietUntil[l.id] = SportsAlertAge.quietUntil(at, scoreDelayMs.value)
                     checkedAt[l.id] = at
+                    scoresReadAt[l.id] = at
                     // Only when a game actually changed: everything built from the games
                     // (the page, rows, finding channels) is worked out again on every change.
                     if (before != parsed || leagueData.value[l.id]?.error != null) leagueData.update { it + (l.id to LeagueData(parsed, at, null)) }
                     val file = File(dir, "sb_${safe(l.id)}.json")
                     if (before != parsed || resave.remove("sb|" + l.id)) saveGames(file, at, parsed) else touch(file)
                     // With Score Delay on, alerts come from the delayed scores instead (see watchDelayedScores).
-                    if (before != null && scoreDelayMs.value <= 0) noticeScoring(l, before, parsed)
+                    if (before != null && beforeRecent && scoreDelayMs.value <= 0) noticeScoring(l, before, parsed)
                 }.onFailure { e ->
                     if (e is ScoreRefreshDeferred) return@onFailure
                     lastScoreFailureAt[l.id] = System.currentTimeMillis()
@@ -523,13 +534,14 @@ internal suspend fun SportsRepository.updateWeek(now: Long, force: Boolean) {
             // One request for the whole week; a feed that won't take a range of days: a day at a time.
             // A day at a time (ESPN turns down a range of days).
             val askDirect = feeds.sharedDead(now) || (useDirect && feeds.scoreboardRefusal(l, now) == null)
+            val answered = HashSet<String>()
             val raws: List<String>? = if (askDirect) singleDays.mapNotNull { d ->
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-                sportsCatching { feeds.scoreboardDayRaw(l, d) }.getOrNull()
+                sportsCatching { feeds.scoreboardDayRaw(l, d) }.onSuccess { answered += d }.getOrNull()
             }
                 // ESPN wouldn't answer for any day: the shared copy instead of nothing.
-                .takeIf { it.isNotEmpty() || feeds.sharedDead(now) } ?: fetchWeekViaSharedCache(l, singleDays, now)
-                else fetchWeekViaSharedCache(l, singleDays, now)
+                .takeIf { it.isNotEmpty() || feeds.sharedDead(now) } ?: fetchWeekViaSharedCache(l, singleDays, now, answered)
+                else fetchWeekViaSharedCache(l, singleDays, now, answered)
             val at = System.currentTimeMillis()
             // Same as last time: nothing to read or save.
             if (raws == null || raws.isNotEmpty() && sameAsLast("wk|" + l.id, raws) && weekData.value[l.id] != null) {
@@ -544,7 +556,10 @@ internal suspend fun SportsRepository.updateWeek(now: Long, force: Boolean) {
                 return@withPermit
             }
             val parsed = withContext(com.nuvio.tv.livetv.data.BackgroundWork.quiet) {
-                raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrDefault(emptyList()) }.distinctBy { it.id }
+                raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrDefault(emptyList()) }
+                    // A day that didn't answer keeps its saved games.
+                    .let { SportsFetchPlan.mergeAnswered(weekData.value[l.id]?.events, it, singleDays, singleDays, answered, SportsFetchPlan::espnDay) }
+                    .distinctBy { it.id }
             }
             checkedAt["wk|" + l.id] = at
             val before = weekData.value[l.id]?.events
@@ -626,9 +641,10 @@ internal suspend fun SportsRepository.updateAhead(now: Long, force: Boolean) {
     val backFrom = now - LEAGUE_BACK_DAYS * DAY
     val backTo = now - DAY
     for (l in due) {
+        val answered = HashSet<String>()
         val raws = wanted.mapNotNull { m ->
             com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-            sportsCatching { feeds.scoreboardDayRaw(l, m) }.getOrNull()
+            sportsCatching { feeds.scoreboardDayRaw(l, m) }.onSuccess { answered += m }.getOrNull()
         }
         val at = System.currentTimeMillis()
         if (raws.isEmpty()) {
@@ -637,6 +653,8 @@ internal suspend fun SportsRepository.updateAhead(now: Long, force: Boolean) {
         }
         val parsed = withContext(com.nuvio.tv.livetv.data.BackgroundWork.quiet) {
             raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrDefault(emptyList()) }
+                // A month that didn't answer keeps its saved games.
+                .let { SportsFetchPlan.mergeAnswered(aheadData.value[l.id]?.events, it, wanted, wanted, answered) { ms -> SportsFetchPlan.espnDay(ms).take(6) } }
                 .filter { it.startMs in keepFrom until keepTo || (it.startMs in backFrom until backTo && it.state != GameState.PRE) }
                 .distinctBy { it.id }
                 .let { list ->
@@ -667,9 +685,10 @@ internal suspend fun SportsRepository.updateSeasonPast(now: Long, ids: Set<Strin
     val wanted = (1..SEASON_MONTHS).map { months.format(java.util.Date(now - it * 30L * DAY)) }.distinct().filter { it != thisMonth }
     val from = now - SEASON_MONTHS * 31L * DAY
     for (l in due) {
+        val answered = HashSet<String>()
         val raws = wanted.mapNotNull { m ->
             com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-            sportsCatching { feeds.scoreboardDayRaw(l, m) }.getOrNull()
+            sportsCatching { feeds.scoreboardDayRaw(l, m) }.onSuccess { answered += m }.getOrNull()
         }
         val at = System.currentTimeMillis()
         if (raws.isEmpty()) {
@@ -678,6 +697,8 @@ internal suspend fun SportsRepository.updateSeasonPast(now: Long, ids: Set<Strin
         }
         val parsed = withContext(com.nuvio.tv.livetv.data.BackgroundWork.quiet) {
             raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrDefault(emptyList()) }
+                // A month that didn't answer keeps its saved games.
+                .let { SportsFetchPlan.mergeAnswered(aheadData.value[SEASON_KEY + l.id]?.events, it, wanted, wanted, answered) { ms -> SportsFetchPlan.espnDay(ms).take(6) } }
                 .filter { it.startMs in from until now - DAY && it.state != GameState.PRE }
                 .distinctBy { it.id }
         }
@@ -716,12 +737,16 @@ internal suspend fun SportsRepository.updatePast(now: Long) {
     val gate = Semaphore(if (smallMemory) 1 else 3)
     coroutineScopeFetch(due) { l ->
         gate.withPermit {
+            val answered = HashSet<String>()
             val raws: List<String> = singleDays.mapNotNull { d ->
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-                sportsCatching { feeds.scoreboardDayRaw(l, d) }.getOrNull()
+                sportsCatching { feeds.scoreboardDayRaw(l, d) }.onSuccess { answered += d }.getOrNull()
             }
             val at = System.currentTimeMillis()
-            val parsed = raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrDefault(emptyList()) }.distinctBy { it.id }
+            val parsed = raws.flatMap { raw -> sportsCatching { SportsFeeds.parseScoreboard(l, raw) }.getOrDefault(emptyList()) }
+                // A day that didn't answer keeps its saved games.
+                .let { SportsFetchPlan.mergeAnswered(weekData.value["p|" + l.id]?.events, it, singleDays, singleDays, answered, SportsFetchPlan::espnDay) }
+                .distinctBy { it.id }
             weekData.update { it + ("p|" + l.id to LeagueData(parsed, if (raws.isEmpty()) at - HOUR else at, null)) }
             // A league with a My Sports row: kept for next time (see readSavedMine).
             if (raws.isNotEmpty() && l.id in rowLeagues) saveGames(pastFile(l.id), at, parsed)
@@ -748,10 +773,12 @@ internal suspend fun SportsRepository.updateOneSchedule(t: FollowedTeam, now: Lo
     // A saved schedule that still holds a game gone stale (live for days, or never started) is fetched again now.
     if (cur != null && now - cur.fetchedAt < (if (force) HOUR else 6 * HOUR) && cur.events.none { SportsStale.isStale(it, now) }) return
     val raws = ArrayList<Pair<League, String>>()
-    sportsCatching { feeds.teamScheduleRaw(path, t.teamId, fixtures = false) }.getOrNull()?.let { raws += l to it }
+    var lostResults = false
+    var lostFixtures = false
+    sportsCatching { feeds.teamScheduleRaw(path, t.teamId, fixtures = false) }.onFailure { lostResults = true }.getOrNull()?.let { raws += l to it }
     if (path.startsWith("soccer/") || l.national) {
         com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-        sportsCatching { feeds.teamScheduleRaw(path, t.teamId, fixtures = true) }.getOrNull()?.let { raws += l to it }
+        sportsCatching { feeds.teamScheduleRaw(path, t.teamId, fixtures = true) }.onFailure { lostFixtures = true }.getOrNull()?.let { raws += l to it }
         // The team's other competitions: results as well as games to come (ESPN gives a
         // league's results only when asked for that league, so England's Nations League
         // games and friendlies, or a club's cup games, need their own request).
@@ -760,7 +787,8 @@ internal suspend fun SportsRepository.updateOneSchedule(t: FollowedTeam, now: Lo
             val rp = rl.espnPath ?: return
             for (fixtures in listOf(false, true)) {
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-                sportsCatching { feeds.teamScheduleRaw(rp, t.teamId, fixtures = fixtures) }.getOrNull()?.let { raws += rl to it }
+                sportsCatching { feeds.teamScheduleRaw(rp, t.teamId, fixtures = fixtures) }
+                    .onFailure { if (fixtures) lostFixtures = true else lostResults = true }.getOrNull()?.let { raws += rl to it }
             }
         }
     }
@@ -771,7 +799,9 @@ internal suspend fun SportsRepository.updateOneSchedule(t: FollowedTeam, now: Lo
         scheduleData.update { m -> m + (t.key to LeagueData(m[t.key]?.events.orEmpty(), at - 5 * HOUR, "failed")) }
         return
     }
-    val list = withContext(com.nuvio.tv.livetv.data.BackgroundWork.quiet) { mergeSchedule(raws) }
+    val list = withContext(com.nuvio.tv.livetv.data.BackgroundWork.quiet) {
+        SportsFetchPlan.keepSchedule(cur?.events, mergeSchedule(raws), lostResults, lostFixtures, at)
+    }
     scheduleData.update { it + (t.key to LeagueData(list, at, null)) }
     sportsCatching {
         File(dir, "ts_${safe(t.key)}.json").writeText("$at\n" + raws.joinToString(RAW_SEP) { (rl, raw) -> rl.id + "\t" + raw })

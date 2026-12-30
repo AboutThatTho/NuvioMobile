@@ -47,6 +47,65 @@ Everything since 1.3.0-beta.3.
 - Live TV: when a provider closes the connection of a channel that was playing fine (some do it every minute), Nuvio opens it again at once, without the "Reconnecting" message. A channel that keeps dropping soon after it starts moves on to a backup channel.
 - Live TV: background work (updates, Setup Sync, Discover and others) waits while a channel plays full screen, as it does for movies, so slower boxes stutter less. On a channel left on for hours it gets a few minutes now and then.
 - Live TV: matching the TV guide to a big playlist takes less memory, so Nuvio is less likely to close on small devices.
+- TV Guide: an update no longer empties the guide or shows old and new listings on top of each other: the new listings are in before the old ones go, and the show you're on, its info and any open menu follow along.
+- TV Guide: a guide update carries on when you leave the app, reads only the channels that are missing, and no longer reads the same file again when it has nothing new.
+- TV Guide: a guide file that has lost most of its channels, or can't be read, no longer replaces the listings you have. Nuvio uses your next best guide instead.
+- TV Guide: shows without an end time, and channels a guide file lists late, no longer go missing.
+- TV Guide: time shifts are right again: with playlists that share a guide, with offsets written like "+05:30", for shows near the edge of the hours kept, and where the clock is a quarter hour off.
+- TV Guide: a channel whose chosen guide is gone gets a match by itself again, and Assign EPG shows it. Channels copied to other groups keep their guide.
+- Assign EPG: a guide picked just before you leave Live TV is kept, guides that aren't downloaded yet are listed, and changes from two devices are combined channel by channel.
+- TV Guide: OK on the show that's on now goes to live, also while an earlier show of that channel is playing.
+- TV Guide: typing a number finds channels in folded groups and in other groups.
+- TV Guide: Right on a channel's name reaches its shows on other days too, and Up or Down past the end of the list keeps the time you were at.
+- TV Guide: Up and Down keep working after hours in the guide, holding Left or Up works with remotes that don't repeat, and midnight no longer moves you.
+- TV Guide: the highlight stays in the group list after closing a menu there, and the list opens on the right group when its playlist was folded.
+- TV Guide search ignores capitals in every language, searching again puts the highlight on the new results, and Left goes to the group list.
+- TV Guide: a category is shown once, and episode numbers no longer turn into the guide's own codes. The LIVE, NEW and CATCH-UP tags follow the app's language.
+- TV Guide: Fix Match keeps the newest search's results, and 24/7 channels get the poster of the show instead of one with the episode's name.
+- Live TV: a channel link that turns out to be a playlist starts right away, and can be paused, rewound and recorded like any other channel.
+- Live TV: a link that only looks like a playlist no longer fills the memory when paused or recorded.
+- Live TV: rewinding stays available through short storage hiccups and returns to the same place. The separate Play and Pause buttons on a remote work with it too.
+- Live TV: catch-up carries on from the same moment after a network drop, and a recording keeps its place when you leave the app.
+- Live TV: DTS sound no longer makes the picture stutter on the onn 4K Pro.
+- Live TV: Channel Up and Down, Last Channel and Back do what you expect after a backup channel or a jump to another group.
+- Live TV: the remote's Play/Pause works from the Channel Row, picking a channel there no longer opens the bar again, and a radio channel isn't restarted when you go in or out of full screen.
+- Live TV: a channel stays stopped or up to date while you're out of the app, instead of coming back to an old picture.
+- Live TV opens on Favorites or your chosen group again when that is set, also right after the app starts, and Favorites show sooner.
+- Live TV: big channel lists from add-ons load much faster, and channel lists take less memory.
+- Live TV: an update that fails or brings a web page instead of a playlist no longer replaces your channels, and one bad line no longer rejects the whole list.
+- Live TV: Stalker portals work when their links have the player's name in quotes, and one bad channel no longer rejects the list.
+- Live TV: renaming a channel keeps its caption choice, and favorites stay when playlists aren't synced.
+- Live TV search no longer starts over every minute.
+- Channel options start from the channel's current number and hide the right group, holding Up or Down at the end of a list works with every remote, and a category's OK always goes to its first channel.
+- Multiview: Back returns to the Layout button, buttons that can't be used are skipped, and a playlist update no longer restarts the channels playing.
+- Recordings: a show right after another on the same channel starts on time instead of waiting for the first one's extra minutes.
+- Recordings carry on after the app closes or the TV restarts, and a scheduled one is saved before Nuvio says it's set.
+- Recordings: "Keep Last" never deletes ones marked Keep Forever and doesn't count failed ones, and the low storage check covers every kind of channel.
+- Recordings: a deleted one no longer comes back, a failed one is no longer announced as recording, and unplugging the drive ends it in the list.
+- Recordings: the app no longer freezes when a network folder that can't be reached is removed or changed.
+- Live TV reports leave out logins and passwords.
+- Parental controls: locked groups also apply to recordings, Home's rows, the TV's own Home screen, the Calendar, reminders and Last Channel.
+- Parental controls: a locked group stays locked when it is renamed or its channels are hidden, and locking it stops its channel. A locked recording can be opened with the PIN from Recordings.
+- Adult channels stay out of Recently Watched everywhere.
+- Sports: a game that fails to play asks its add-on for a new link, and games are looked for until shortly after they start.
+- Sports: streams of an add-on you removed go away, and an add-on's notices and web pages are no longer listed as channels. Stream names are tidier.
+- Sports: a live game stays on today's list after midnight and keeps its live score.
+- Sports: a failed update no longer empties part of a day, week or season, and an open game page stays up to date.
+- Sports: replays show up as soon as a game ends, and Watch From Start no longer plays the game live first.
+- Sports: automatic game switches are no longer lost, late or sent to a postponed game.
+- Sports: Hide Scores also covers highlights, results and the names of plays.
+- Sports: no more score alerts for what happened while the app was closed.
+- Sports: Back from a game puts the highlight on that game again, and "Live Matches" arriving late no longer pushes the page out of view.
+- Sports: a game's page shows the whole time beside each play, says which TV channels have the game when none is found, and offers to open Add-ons.
+- Sports: a league you turned off stays off on Home, and Nuvio's own leagues are listed in All Leagues.
+- Sports: college games are found on channels that use the school's short name, and USA and Czechia games find their streams.
+- Sports: the panel shows whole cricket scores, and World Juniors games have the hockey crests.
+- Sports: the channel in the Sports window keeps playing on Home, as the guide's does.
+- On Demand: a title whose details can't be read no longer closes the app, saved categories stay when an update fails, and pressing Update Now twice doesn't update twice.
+- Calendar: a card you remove from Home's Upcoming row stays removed, for that profile only, and a failed look-up no longer hides a show.
+- Reminders: one that came due while the app was closed is no longer shown hours later.
+- Removing a profile also removes its Live TV data, and signing out keeps your downloads list.
+- Sync: the order of backup channels syncs across devices.
 - Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.

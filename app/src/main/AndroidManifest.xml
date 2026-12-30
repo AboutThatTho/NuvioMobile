@@ -374,6 +374,12 @@
         </activity-alias>
 
         <profileable android:shell="true" />
+        <!-- A guide update carries on when the app leaves the screen. -->
+        <service
+            android:name=".livetv.data.GuideUpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
     </application>
 
 </manifest>

@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Keys
-import com.nuvio.tv.livetv.data.LiveTvPreferences.Companion.PLAYLIST_ID
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Companion.PROFILE_SUFFIX
 
 suspend fun LiveTvPreferences.editHomeRows(transform: (String?) -> String) {
@@ -38,6 +37,7 @@ suspend fun LiveTvPreferences.setGroupLocked(groupId: String, locked: Boolean) {
     store.edit { p ->
         val cur = p[Keys.lockedGroups] ?: emptySet()
         p[Keys.lockedGroups] = if (locked) cur + groupId else cur - groupId
+        if (locked) com.nuvio.tv.livetv.parental.ParentalControls.relock(groupId)
     }
 }
 suspend fun LiveTvPreferences.addReminder(r: Reminder) {
@@ -171,20 +171,23 @@ internal fun LiveTvPreferences.encodeReminders(list: List<Reminder>): String {
     return arr.toString()
 }
 /**
- * Takes out everything kept for channels and groups of playlists that no longer exist: hidden
+ * Takes out everything kept for channels and groups of the deleted playlists [deletedIds]: hidden
  * groups and channels, favorites, recents, custom groups' channels, channel copies and orders,
  * group order, reminders, renames and per-channel choices, for every profile. Deleting a
  * playlist used to leave all of it behind (hundreds of hidden groups still listed in
  * Settings, custom groups counting channels that were gone).
+ *
+ * Never "every playlist this device doesn't have": with playlists left out of sync, another
+ * device's favorites are for playlists only it has, and taking them out here wiped them there.
  *
  * Only what clearly belongs to a deleted playlist goes: channel keys start with the
  * playlist's id ("<id>|…") and its group ids with "<id>::" when there is more than one
  * playlist. Group names without a playlist id (a single playlist's) can't be told apart and
  * are left alone. Returns how many entries were taken out.
  */
-suspend fun LiveTvPreferences.forgetDeletedPlaylists(existingIds: Set<String>): Int {
+suspend fun LiveTvPreferences.forgetDeletedPlaylists(deletedIds: Set<String>): Int {
     var removed = 0
-    fun deadOwner(owner: String) = owner.isNotEmpty() && owner !in existingIds && PLAYLIST_ID.matches(owner)
+    fun deadOwner(owner: String) = owner in deletedIds
     fun deadChannel(key: String) = deadOwner(key.substringBefore('|', ""))
     fun deadGroup(id: String) = deadOwner(id.substringBefore("::", ""))
     fun <T> keep(list: List<T>, dead: (T) -> Boolean): List<T> = list.filterNot(dead).also { removed += list.size - it.size }

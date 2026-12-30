@@ -93,7 +93,10 @@ data class VodEpisode(
     val tech: VodTech? = null,
     val stalkerRef: com.nuvio.stalker.StalkerStreamRef? = null,
     val playlistId: String = ""
-)
+) {
+    /** One row of an episode list. A playlist can give two files the same [id], so it isn't enough alone. */
+    val listKey: String get() = "$season/$episode/$id/$url"
+}
 
 /** What the provider says about a movie or series (for the fallback detail screen). */
 data class VodInfo(
@@ -106,6 +109,13 @@ data class VodInfo(
     val episodes: List<VodEpisode> = emptyList(),
     val tech: VodTech? = null
 )
+
+/** An Xtream category reply: a list, or on some panels an object keyed by number. Null when it's neither, or an account error. */
+internal fun xtreamCategories(reply: String): List<JSONObject>? = when (val json = runCatching { org.json.JSONTokener(reply).nextValue() }.getOrNull()) {
+    is org.json.JSONArray -> (0 until json.length()).mapNotNull { json.optJSONObject(it) }
+    is JSONObject -> json.keys().asSequence().mapNotNull { json.optJSONObject(it) }.filter { it.has("category_id") }.toList().ifEmpty { null }
+    else -> null
+}
 
 /** [silent]: a routine re-import of a catalog that's already there (no bubble on screen for it). */
 data class OnDemandStatus(val loading: Boolean = false, val message: String? = null, val silent: Boolean = false)
@@ -307,14 +317,24 @@ class OnDemandRepository @Inject constructor(
         scope.launch(com.nuvio.tv.livetv.data.BackgroundWork.quiet) { kotlinx.coroutines.delay(1_500); refresh(force = false) }
     }
 
+    /** A full update is running or waiting its turn: pressing again would only queue another one. */
+    private val updatingAll = java.util.concurrent.atomic.AtomicBoolean(false)
+
     fun refreshNow() {
-        scope.launch { refresh(force = true) }
+        if (!updatingAll.compareAndSet(false, true)) return
+        scope.launch { try { refresh(force = true) } finally { updatingAll.set(false) } }
     }
 
     /** "Update now" on one login: re-imports just that provider's movies and series. */
     fun refreshNow(playlistId: String) {
-        scope.launch { kotlinx.coroutines.delay(500); refresh(force = true, onlyId = playlistId) }
+        if (!updatingOne.add(playlistId)) return
+        scope.launch {
+            try { kotlinx.coroutines.delay(500); refresh(force = true, onlyId = playlistId) } finally { updatingOne.remove(playlistId) }
+        }
     }
+
+    /** Logins whose own update is running or waiting its turn: pressing again would only queue another one. */
+    private val updatingOne: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * Imports providers that are due (or all, when [force]); drops ones that were turned off.
@@ -617,7 +637,7 @@ class OnDemandRepository @Inject constructor(
                 title = r.title, plot = null, image = r.image, url = r.url, playlistId = pl.id
             )
         }
-        return VodInfo(plot = null, cover = item.icon, backdrop = null, genre = null, releaseDate = item.year?.toString(), durationText = null, episodes = episodes)
+        return VodInfo(plot = null, cover = item.icon, backdrop = null, genre = null, releaseDate = item.year?.toString(), durationText = null, episodes = episodes.distinctBy { it.listKey })
     }
 
     private suspend fun ensureCurrentStalker(source: PlaylistSource) {
@@ -667,12 +687,13 @@ class OnDemandRepository @Inject constructor(
         val listAction = if (kind == VodKind.MOVIE) "get_vod_streams" else "get_series"
         val what = if (kind == VodKind.MOVIE) "movies" else "series"
         val categories = ArrayList<Pair<String, String>>()
-        runCatching {
-            val arr = org.json.JSONArray(getText("$api&action=$catAction", pl.userAgent, refreshHttp))
-            for (i in 0 until arr.length()) {
-                val c = arr.optJSONObject(i) ?: continue
-                categories += c.optString("category_id") to c.optString("category_name").ifBlank { text(R.string.iptv_ondemand_other_category) }
-            }
+        val listed = runCatching { xtreamCategories(getText("$api&action=$catAction", pl.userAgent, refreshHttp)) }.getOrNull()
+        if (listed != null) {
+            for (c in listed) categories += c.optString("category_id") to c.optString("category_name").ifBlank { text(R.string.iptv_ondemand_other_category) }
+        } else {
+            // The categories didn't come: the titles can still be updated, under the categories saved last time.
+            categories += db.categories(pl.id, kind)
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("On Demand \"${pl.name}\": the $what categories didn't come; using the ${categories.size} saved ones")
         }
         _status.value = OnDemandStatus(true, text(if (kind == VodKind.MOVIE) R.string.iptv_status_importing_movies else R.string.iptv_status_importing_series, pl.name), silent = quietImport)
         var n = 0
@@ -1138,7 +1159,7 @@ class OnDemandRepository @Inject constructor(
             genre = info.optString("genre").takeIf { it.isNotBlank() },
             releaseDate = (info.optString("releasedate").ifBlank { info.optString("releaseDate") }).takeIf { it.isNotBlank() },
             durationText = info.optString("duration").takeIf { it.isNotBlank() },
-            episodes = episodes.sortedWith(compareBy({ it.season }, { it.episode })),
+            episodes = episodes.distinctBy { it.listKey }.sortedWith(compareBy({ it.season }, { it.episode })),
             tech = parseTech(info)
         )
         infoCache[cacheKey] = result
