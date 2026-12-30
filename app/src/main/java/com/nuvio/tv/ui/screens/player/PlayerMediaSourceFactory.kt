@@ -403,7 +403,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         // A nuTube video that streams by SABR has only its captions at its address.
         fun withSabr(source: () -> MediaSource) = NuTubeSabr.source(
             url, mediaItem, PlayerPlaybackNetworking.createHttpDataSourceFactory(sanitizedHeaders, readTimeoutMs = NuTubeSabr.READ_TIMEOUT_MS),
-            addedSubtitles = subtitleConfigurations.isNotEmpty(), others = source
+            addedSubtitles = subtitleConfigurations.isNotEmpty(), others = { com.nuvio.tv.youtube.NuTubeStartSource.of(url, source()) }
         )
 
         // Sidecar subtitles are more reliable through DefaultMediaSourceFactory.

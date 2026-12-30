@@ -44,6 +44,8 @@ import java.util.List;
     private List<ChunkSampleStream<DefaultSabrChunkSource>> sampleStreams = new ArrayList<>();
     private SequenceableLoader compositeLoader = loaderFactory.empty();
     @Nullable private Callback callback;
+    /** Null until the first tracks are selected: a later selection goes on where the player is. */
+    @Nullable private SabrStart start;
 
     SabrMediaPeriod(SabrManifest manifest, DataSource.Factory dataSourceFactory, @Nullable TransferListener transferListener,
                     LoadErrorHandlingPolicy loadErrorHandlingPolicy, MediaSourceEventListener.EventDispatcher eventDispatcher,
@@ -121,9 +123,16 @@ import java.util.List;
             }
         }
 
+        if (start == null) {
+            start = new SabrStart(hasPicture(selections) ? positionUs : 0);
+        } else {
+            start.selectAgain(hasPicture(selections), positionUs);
+        }
+
         for (int i = 0; i < selections.length; i++) {
             if (streams[i] == null && selections[i] != null) {
-                ChunkSampleStream<DefaultSabrChunkSource> stream = createStream(selections[i], positionUs);
+                boolean isEarly = start.isOpen() && typeOf(selections[i]) == C.TRACK_TYPE_AUDIO;
+                ChunkSampleStream<DefaultSabrChunkSource> stream = createStream(selections[i], isEarly ? start.soundFromUs() : positionUs);
                 streams[i] = stream;
                 streamResetFlags[i] = true;
                 selectedStreams.add(stream);
@@ -140,6 +149,20 @@ import java.util.List;
         compositeLoader = loaderFactory.create(selectedStreams, trackTypes);
 
         return positionUs;
+    }
+
+    private boolean hasPicture(@NullableType ExoTrackSelection[] selections) {
+        for (ExoTrackSelection selection : selections) {
+            if (selection != null && typeOf(selection) == C.TRACK_TYPE_VIDEO) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private int typeOf(ExoTrackSelection selection) {
+        return manifest.adaptationSets.get(trackGroups.indexOf(selection.getTrackGroup())).type;
     }
 
     @SuppressWarnings("unchecked")
@@ -173,6 +196,10 @@ import java.util.List;
 
     @Override
     public void discardBuffer(long positionUs, boolean toKeyframe) {
+        if (start != null && start.isOpen()) {
+            return; // the player may still go back to the first picture
+        }
+
         for (ChunkSampleStream<DefaultSabrChunkSource> sampleStream : sampleStreams) {
             sampleStream.discardBuffer(positionUs, toKeyframe);
         }
@@ -200,7 +227,29 @@ import java.util.List;
 
     @Override
     public long readDiscontinuity() {
-        return C.TIME_UNSET;
+        if (start == null || !start.isOpen()) {
+            return C.TIME_UNSET;
+        }
+
+        long startUs = C.TIME_UNSET;
+
+        for (ChunkSampleStream<DefaultSabrChunkSource> sampleStream : sampleStreams) {
+            if (sampleStream.primaryTrackType == C.TRACK_TYPE_VIDEO) {
+                startUs = start.decide(sampleStream.getChunkSource().getFirstSampleTimeUs());
+            }
+        }
+
+        if (startUs != C.TIME_UNSET) {
+            for (ChunkSampleStream<DefaultSabrChunkSource> sampleStream : sampleStreams) {
+                // Back to the start in what is queued. Sound that hasn't come that far has nothing to go back to, and would be asked
+                // for again: the player leaves out what is before the start.
+                if (sampleStream.primaryTrackType == C.TRACK_TYPE_VIDEO || sampleStream.getBufferedPositionUs() > startUs) {
+                    sampleStream.seekToUs(startUs);
+                }
+            }
+        }
+
+        return startUs;
     }
 
     @Override
@@ -210,6 +259,10 @@ import java.util.List;
 
     @Override
     public long seekToUs(long positionUs) {
+        if (start != null) {
+            start.cancel();
+        }
+
         for (ChunkSampleStream<DefaultSabrChunkSource> sampleStream : sampleStreams) {
             sampleStream.seekToUs(positionUs);
         }

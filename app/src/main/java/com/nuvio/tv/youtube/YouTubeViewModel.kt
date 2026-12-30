@@ -166,7 +166,9 @@ data class YtPlayable(
     /** Opened as a Short, so it plays in the Shorts player. */
     val isShorts: Boolean = false,
     /** When this was looked up. YouTube's stream links stop working after a few hours. */
-    val lookedUpAt: Long = android.os.SystemClock.elapsedRealtime()
+    val lookedUpAt: Long = android.os.SystemClock.elapsedRealtime(),
+    /** Found before the TV client was ready ([startsWithoutTv]): YouTube refuses some of these links minutes later. */
+    val stopgap: Boolean = false
 ) {
     /** Still safe to play from, without asking YouTube again. */
     val isFresh: Boolean get() = android.os.SystemClock.elapsedRealtime() - lookedUpAt < 20 * 60 * 1000L

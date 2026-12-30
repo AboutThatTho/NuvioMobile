@@ -96,7 +96,8 @@ internal fun YouTubeViewModel.resolveBlocking(
 ): YtPlayable = LOOKUPS.take(turn) {
     val tvSound = YouTubeSettings.audioPreference(context) != YouTubeSettings.AUDIO_AUTO
     val withoutTv = startsWithoutTv(plain, tvSound, service.isWarmedUp())
-    resolveLocked(videoId, title, thumbnail, plain || withoutTv || NuTubeSabr.isOff(), turn).also { if (withoutTv) warmUpLater() }
+    resolveLocked(videoId, title, thumbnail, plain || withoutTv || NuTubeSabr.isOff(), turn)
+        .copy(stopgap = withoutTv).also { if (withoutTv) warmUpLater() }
 }
 
 /**
@@ -269,6 +270,9 @@ internal fun YouTubeViewModel.lookup(video: YtItem, wanted: Boolean = false): De
     val id = video.videoId ?: return CompletableDeferred(Result.failure(IllegalStateException("Not a video")))
     return lookupById(id, video.title, video.thumbnail, video.needsPlainStreams, wanted)
 }
+/** Whether nothing needs looking up ahead for [key]. A stopgap is looked up again once the TV client is ready; pressed before that, it plays. */
+internal fun YouTubeViewModel.hasLinks(key: String): Boolean = resolved[key]?.let { isGoodAhead(it) { service.isWarmedUp() } } == true
+internal fun isGoodAhead(found: YtPlayable, warmedUp: () -> Boolean): Boolean = found.isFresh && !(found.stopgap && warmedUp())
 internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: String?, plain: Boolean = false, wanted: Boolean = false): Deferred<Result<YtPlayable>> {
     val prefVersion = YouTubeSettings.audioPreferenceVersion
     if (resolvedAudioPrefVersion != prefVersion) {
@@ -276,7 +280,7 @@ internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: S
         resolvedAudioPrefVersion = prefVersion
     }
     val key = lookupKey(id, plain)
-    resolved[key]?.takeIf { it.isFresh }?.let { return CompletableDeferred(Result.success(it)) }
+    resolved[key]?.takeIf { if (wanted) it.isFresh else hasLinks(key) }?.let { return CompletableDeferred(Result.success(it)) }
     // A cancelled one still ending isn't shared: whoever asks now would get its cancellation
     val lookup = checkNotNull(inflight.compute(key) { _, running ->
         running?.takeUnless { it.result.isCancelled } ?: newLookup(key, id, title, thumbnail, plain)

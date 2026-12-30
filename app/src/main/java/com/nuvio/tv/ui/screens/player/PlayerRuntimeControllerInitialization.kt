@@ -1160,9 +1160,11 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .build()
             }
 
+            val replacesPlayer = _exoPlayer != null
             disposeExoPlayerBeforeRebuild()
             mediaSourceFactory.stalkerMediaPolicy = prepared?.policy
-            delay(PLAYER_REBUILD_SETTLE_DELAY_MS)
+            // Fork: a nuTube video that opens has no player before it whose decoder has to settle.
+            if (replacesPlayer || !youtubeVod) delay(PLAYER_REBUILD_SETTLE_DELAY_MS)
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
             // Sync background state in case the host activity already left RESUMED before
             // PlayerScreen registered its lifecycle observer.
