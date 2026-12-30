@@ -1,5 +1,10 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -108,15 +113,42 @@ class MobileAppBarTest {
 
     @Test
     fun `More has Nuvio's pages under its name`() {
-        val pages = listOf("home" to R.string.nav_home, "search" to R.string.nav_search, "library" to R.string.nav_library, "discover" to R.string.nav_discover)
+        val pages = listOf("library" to R.string.nav_library, "search" to R.string.nav_search, "home" to R.string.nav_home, "discover" to R.string.nav_discover)
             .map { (route, label) -> DrawerItem(route, text(label), iconRes = R.raw.sidebar_library) }
         compose.mainClock.autoAdvance = false
         compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-            MobileMoreSheet(pages, DrawerItem("settings", text(R.string.nav_settings), iconRes = R.raw.sidebar_settings), UserProfile(1, "Sam", "#1E88E5"), "music", {}, {}, title = text(R.string.app_name))
+            MobileMoreSheet(nuvioPagesInMore(pages, text(R.string.phone_search_nuvio)), DrawerItem("settings", text(R.string.nav_settings), iconRes = R.raw.sidebar_settings), UserProfile(1, "Sam", "#1E88E5"), "music", {}, {}, title = text(R.string.app_name))
         } } }
         settle()
         touch.picture(compose, "appbar-more")
         whole(text(R.string.app_name))
+        whole(text(R.string.phone_search_nuvio))
+    }
+
+    @Test
+    fun `the three bars side by side`() {
+        val nuvio = listOf(DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home), DrawerItem("search", text(R.string.nav_search), iconRes = R.raw.sidebar_search),
+            DrawerItem("youtube", "nuTube", iconRes = R.raw.sidebar_nutube), DrawerItem("music", "Music", icon = Icons.Default.LibraryMusic))
+        var app by mutableStateOf<List<AppPages>>(emptyList())
+        var step by mutableStateOf(0)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+            MobileBottomBar(nuvio, "home", moreSelected = false, onSelect = {}, onMore = {})
+            when (step) {
+                0 -> NuTubeBarPages(YtTab.entries.toList(), YtUiState(tab = YtTab.HOME, signedIn = true), NuTubeSearchState()) {}
+                1 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = false) {}
+                2 -> com.nuvio.tv.music.MusicBarPages(MusicTab.HOME, searching = true) {}
+            }
+            app.forEach { MobileAppPagesBar(it, onMore = {}) }
+        } } }
+        repeat(3) {
+            settle()
+            compose.runOnIdle { app = app + MobileAppBar.app!!; step++ }
+        }
+        settle()
+        assertEquals(listOf("youtube", "music", "music"), app.map { it.route })
+        assertEquals(listOf(AppMark.FOOT, AppMark.LENS), app[1].pages.mapNotNull { it.mark })
+        touch.picture(compose, "appbar-three")
     }
 
     @Test

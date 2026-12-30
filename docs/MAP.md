@@ -683,6 +683,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
+- `AppBarIcon.kt`: AppBarLook, AppMark, rememberAppBarIcon()
 - `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
 - `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
@@ -720,7 +721,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), MOVE_FRAMES, mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileBarRow(), MobileMoreButton(), MobileBarButton(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
+- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileBarRow(), MobileMoreButton(), MobileBarButton(), MobileMoreSheet(), nuvioPagesInMore(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()

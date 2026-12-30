@@ -27,6 +27,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
@@ -127,10 +128,10 @@ fun MobileScaffold(
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val pages = pageItems(items)
+    val searchNuvio = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_search_nuvio)
     // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home and Search first.
     val app = MobileAppBar.app?.takeIf { rememberAppBarOn() && it.route == currentRoute?.substringBefore('?') }
-    val more = if (app == null) morePages(pages, ownOrder) else
-        pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }.sortedBy { p -> mainRoutes.take(2).indexOf(p.route).let { if (it < 0) 2 else it } }
+    val more = if (app == null) morePages(pages, ownOrder) else nuvioPagesInMore(pages, searchNuvio)
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
     if (showMore) {
         MobileMoreSheet(
@@ -222,10 +223,10 @@ internal fun RowScope.MobileMoreButton(selected: Boolean, onMore: () -> Unit) = 
 /** The height of the bar's buttons. */
 private val BAR_HEIGHT = 56.dp
 
-/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
+/** One of the bar's buttons: its icon with its name under it, in [lit] for the page that is open, else its icon in [quiet]. */
 @Composable
-internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
-    val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
+internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier, lit: Color = NuvioTheme.colors.Secondary, quiet: Color = NuvioTheme.colors.TextSecondary) {
+    val tint = if (selected) lit else NuvioTheme.colors.TextSecondary
     Column(
         Modifier
             .weight(1f)
@@ -235,8 +236,8 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
-        Text(label, color = tint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
+        if (icon != null) Icon(icon, contentDescription = null, tint = if (selected) lit else quiet, modifier = Modifier.size(NuvioTheme.spacing.xl))
+        Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
     }
 }
 
@@ -277,6 +278,12 @@ internal fun MobileMoreSheet(
         }
     }
 }
+
+/** Nuvio's pages in More while nuTube or Music has the bar: Home and Search first, Search called [searchNuvio] as the bar has a Search of its own. */
+internal fun nuvioPagesInMore(pages: List<DrawerItem>, searchNuvio: String): List<DrawerItem> =
+    pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
+        .sortedBy { p -> mainRoutes.take(2).indexOf(p.route).let { if (it < 0) 2 else it } }
+        .map { if (it.route == com.nuvio.tv.ui.navigation.Screen.Search.route) it.copy(label = searchNuvio) else it }
 
 /** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
 internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")

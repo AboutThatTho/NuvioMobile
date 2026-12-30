@@ -90,7 +90,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>, state: LazyListState 
                         ?: entry.rawIconRes?.let { com.nuvio.tv.ui.util.rememberRawSvgPainter(it) }
                     if (painter != null) Icon(painter, contentDescription = null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(24.dp))
                 }
-                Text(entry.title, color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
+                Text(com.nuvio.tv.sidebarLabelText(entry.title), inlineContent = com.nuvio.tv.sidebarLabelInline(NuvioTheme.colors.TextPrimary), color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
             }
         }
         item {

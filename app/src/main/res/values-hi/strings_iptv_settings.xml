@@ -752,6 +752,7 @@
     <string name="phone_sync_menu_bar">"मेनू बार को टीवी से सिंक करें"</string>
     <string name="phone_app_bar">"संदर्भ मेनू बार"</string>
     <string name="phone_app_bar_sub">"nuTube और संगीत में बार उसी ऐप के पेज दिखाता है। Nuvio के सभी पेज और में मिलते हैं।"</string>
+    <string name="phone_search_nuvio">"Nuvio में खोजें"</string>
     <string name="phone_same_menu_on">"इस डिवाइस और आपके टीवी पर एक जैसे पेज, क्रम और शुरुआती पेज रहते हैं।"</string>
     <string name="phone_last_profile_sub">प्रोफ़ाइल चुनने का पेज छोड़कर इस डिवाइस पर पिछली बार इस्तेमाल की गई प्रोफ़ाइल खोलें। आपके टीवी की अपनी पसंद बनी रहती है।</string>
     <string name="phone_same_menu_off">"इस डिवाइस के अपने पेज, क्रम और शुरुआती पेज हैं।"</string>
