@@ -194,6 +194,8 @@ class BackgroundTrailerController @Inject constructor() {
             onFirstFrameRendered = active.onFirstFrameRendered
         )
         pinnedOwner = owner
+        opening = active.bounds?.let { bounds -> surround?.let { BackgroundTrailerOpening(it, bounds) } }
+        isGrowing = active.bounds != null
         startTransferTimeout()
         return true
     }
