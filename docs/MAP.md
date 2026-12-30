@@ -890,7 +890,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/thor/bottom
 
 - `BottomScreen.kt`: BottomScreen
-- `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), ThorBrightness
+- `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), BrightnessRow(), ThorBrightness, Label(), Section(), Pill(), RoundButton(), +1
 
 ## tv/thor/chat
 
@@ -904,7 +904,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/thor/effects
 
 - `Ambilight.kt`: Ambilight
+- `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `JoystickLights.kt`: JoystickLights
+- `Rumble.kt`: Rumble
 
 ## tv/thor/live
 
@@ -4291,10 +4293,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
 
-## tv/thor/effects
+## tv/thor/theater
 
-- `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
-- `Rumble.kt`: Rumble
+- `TheaterLook.kt`: TheaterLook, TheaterPrefs
+- `TheaterPage.kt`: TheaterPage(), TheaterView()
+- `TheaterScene.kt`: Guest, RoomLight, TheaterScene
 
 ## tv/ui/components
 

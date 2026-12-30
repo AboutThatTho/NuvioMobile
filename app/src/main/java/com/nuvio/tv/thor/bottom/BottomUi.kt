@@ -176,7 +176,7 @@ private fun PlayerPages(activity: ComponentActivity, vm: PlayerViewModel, repo: 
             when (tab) {
                 PlayerTab.Remote -> RemotePage(activity, vm)
                 PlayerTab.Picture -> PicturePage(activity, vm)
-                PlayerTab.Party -> if (repo != null) PartyPage(repo)
+                PlayerTab.Party -> if (repo != null) PartyPage(activity, repo, vm)
             }
         }
     }
@@ -302,7 +302,7 @@ private fun trackName(name: String, language: String?): String =
 
 /** The top screen's brightness for this app (Android's own setting is left alone). */
 @Composable
-private fun BrightnessRow(activity: ComponentActivity) {
+internal fun BrightnessRow(activity: ComponentActivity) {
     var level by remember {
         mutableFloatStateOf(activity.window.attributes.screenBrightness.takeIf { it >= 0f } ?: ThorBrightness.saved(activity) ?: 0.6f)
     }
@@ -351,7 +351,22 @@ internal object ThorBrightness {
 // ------------------------------------------------------------------------------------------------ the watch party
 
 @Composable
-private fun PartyPage(repo: PartyRepository) {
+private fun PartyPage(activity: ComponentActivity, repo: PartyRepository, vm: PlayerViewModel) {
+    var theater by remember { mutableStateOf(true) }
+    Column(Modifier.fillMaxSize()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill("Theater", selected = theater) { theater = true }
+            Pill("Chat", selected = !theater) { theater = false }
+        }
+        Spacer(Modifier.height(10.dp))
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (theater) com.nuvio.tv.thor.theater.TheaterPage(activity, repo, vm) else ChatPage(repo)
+        }
+    }
+}
+
+@Composable
+private fun ChatPage(repo: PartyRepository) {
     val state by repo.state.collectAsState()
     val party = state.party ?: return
     val messages by repo.chat.messages.collectAsState()
@@ -469,12 +484,12 @@ private fun press(activity: ComponentActivity, code: Int) {
 // ------------------------------------------------------------------------------------------------ pieces
 
 @Composable
-private fun Label(text: String, size: TextUnit, weight: FontWeight = FontWeight.Medium, color: Color = Color.White, lines: Int = 1) {
+internal fun Label(text: String, size: TextUnit, weight: FontWeight = FontWeight.Medium, color: Color = Color.White, lines: Int = 1) {
     Text(text, color = color, fontSize = size, fontWeight = weight, maxLines = lines, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
-private fun Section(title: String, icon: ImageVector) {
+internal fun Section(title: String, icon: ImageVector) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
         Icon(icon, contentDescription = null, tint = Mui.Dim, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
@@ -483,7 +498,7 @@ private fun Section(title: String, icon: ImageVector) {
 }
 
 @Composable
-private fun Pill(text: String, modifier: Modifier = Modifier, selected: Boolean = false, icon: ImageVector? = null, onClick: () -> Unit) {
+internal fun Pill(text: String, modifier: Modifier = Modifier, selected: Boolean = false, icon: ImageVector? = null, onClick: () -> Unit) {
     Row(
         modifier.height(48.dp).clip(RoundedCornerShape(24.dp))
             .background(if (selected) Mui.ButtonFocus else Mui.Card)
@@ -498,7 +513,7 @@ private fun Pill(text: String, modifier: Modifier = Modifier, selected: Boolean 
 }
 
 @Composable
-private fun RoundButton(icon: ImageVector, size: Dp, primary: Boolean = false, onClick: () -> Unit) {
+internal fun RoundButton(icon: ImageVector, size: Dp, primary: Boolean = false, onClick: () -> Unit) {
     Box(
         Modifier.size(size).clip(CircleShape).background(if (primary) Mui.ButtonFocus else Mui.Card)
             .clickable(onClick = onClick),
@@ -507,7 +522,7 @@ private fun RoundButton(icon: ImageVector, size: Dp, primary: Boolean = false, o
 }
 
 @Composable
-private fun Slider(value: Float, onChange: (Float) -> Unit) {
+internal fun Slider(value: Float, onChange: (Float) -> Unit) {
     BoxWithConstraints(
         Modifier.fillMaxWidth().height(40.dp)
             .pointerInput(Unit) { detectTapGestures { o -> onChange((o.x / size.width).coerceIn(0f, 1f)) } }

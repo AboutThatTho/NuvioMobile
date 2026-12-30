@@ -137,13 +137,34 @@ object Ambilight {
         lastLuma = lastLuma + (luma - lastLuma) * 0.25f
         val light = Light(color(0), color(3), color(6), luma, pulse)
         _light.value = light
-        if (_rings.value) {
+        val flashing = android.os.SystemClock.uptimeMillis() < flashUntil
+        if (flashing) {
+            showing = true
+            JoystickLights.show(flashColor, flashColor)
+        } else if (_rings.value) {
             showing = true
             JoystickLights.show(vivid(light.left), vivid(light.right))
         } else if (showing) {
             showing = false
             JoystickLights.restore()
         }
+    }
+
+    @Volatile private var flashUntil = 0L
+    @Volatile private var flashColor = Color.WHITE
+
+    /**
+     * The joystick rings flash [color] for [ms] (a watch-party reaction, someone arriving), then go back to the picture.
+     * Shown even with nothing playing; not while the rings are set to the user's own colour.
+     */
+    fun flash(color: Int, ms: Long = 450L) {
+        if (!_rings.value) return
+        flashColor = color
+        flashUntil = android.os.SystemClock.uptimeMillis() + ms
+        JoystickLights.show(color, color)
+        handler.postDelayed({
+            if (android.os.SystemClock.uptimeMillis() >= flashUntil && _light.value == null) JoystickLights.restore()
+        }, ms + 30)
     }
 
     private fun luma(c: Int) = (0.2126f * Color.red(c) + 0.7152f * Color.green(c) + 0.0722f * Color.blue(c)) / 255f
