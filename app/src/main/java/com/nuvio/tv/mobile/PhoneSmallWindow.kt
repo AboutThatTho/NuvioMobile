@@ -6,16 +6,25 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.os.Build
 import android.util.Rational
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.nuvio.tv.launcher.PipWindow
 
 /**
  * Nuvio's own small window ([com.nuvio.tv.launcher.PipWindowHost]) on a phone, once Nuvio is left: it becomes Android's
@@ -80,4 +89,30 @@ internal fun rememberSmallWindowOutside(playing: Boolean): Boolean {
         onDispose { if (activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInPictureInPictureMode && !activity.isChangingConfigurations) activity.moveTaskToBack(true) }
     }
     return outside
+}
+
+/**
+ * Nuvio's pages, under its small window. While that is Android's window they keep the size they had: they are out of
+ * sight, and some can't be drawn in a space that small. A player's own page isn't under it, and does shrink.
+ */
+@Composable
+internal fun PagesUnderSmallWindow(content: @Composable () -> Unit) {
+    if (!rememberIsPhoneDevice()) return content()
+    val activity = LocalContext.current.activity()
+    // Asked for directly, not from state: the size changes before anyone is told about the window.
+    fun shrunk() = PipWindow.showing && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && (PhoneSmallWindow.outside || activity?.isInPictureInPictureMode == true)
+    val now = LocalConfiguration.current
+    val before = remember { arrayOf(now) }
+    if (!shrunk()) before[0] = now
+    val room = remember { arrayOfNulls<Constraints>(1) }
+    CompositionLocalProvider(LocalConfiguration provides before[0]) {
+        Box(
+            Modifier.layout { measurable, constraints ->
+                val kept = if (shrunk()) room[0] ?: constraints else constraints.also { room[0] = it }
+                val pages = measurable.measure(kept)
+                layout(constraints.constrainWidth(pages.width), constraints.constrainHeight(pages.height)) { pages.place(0, 0) }
+            },
+            propagateMinConstraints = true
+        ) { content() }
+    }
 }

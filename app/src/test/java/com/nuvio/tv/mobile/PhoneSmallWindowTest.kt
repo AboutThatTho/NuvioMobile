@@ -2,6 +2,7 @@ package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.launcher.PipFrame
 import com.nuvio.tv.launcher.PipWindow
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -33,7 +35,7 @@ class PhoneSmallWindowTest {
     @get:Rule val compose = createComposeRule()
 
     @Before fun show() { MobileMode.heldView = null; PipWindow.onShowing(true) }
-    @After fun hide() = PipWindow.onShowing(false)
+    @After fun hide() { PipWindow.onShowing(false); PhoneSmallWindow.outside = false; MobileMode.heldView = null }
 
     @Test fun `the picture fills Android's window alone, and is the same picture back in its corner`() {
         var outside by mutableStateOf(false)
@@ -69,6 +71,20 @@ class PhoneSmallWindowTest {
         compose.runOnIdle { PhoneSmallWindow.outside = false }
         compose.onNodeWithTag("turning cover").assertExists()
         MobileMode.heldView = null
+    }
+
+    /** Home's rows had less than no room in Android's window, and Nuvio closed. */
+    @Test fun `the pages under Android's window keep their size`() {
+        var wide by mutableStateOf(300.dp)
+        compose.setContent { NuvioTheme { Box(Modifier.size(wide, 600.dp)) { PagesUnderSmallWindow { Box(Modifier.fillMaxSize().testTag("page")) } } } }
+        fun width() = compose.onNodeWithTag("page").getUnclippedBoundsInRoot().let { it.right - it.left }
+        assertEquals(300.dp, width())
+        compose.runOnIdle { PhoneSmallWindow.outside = true; wide = 120.dp }
+        compose.waitForIdle()
+        assertEquals(300.dp, width())
+        compose.runOnIdle { PhoneSmallWindow.outside = false; wide = 200.dp }
+        compose.waitForIdle()
+        assertEquals(200.dp, width())
     }
 
     /** The player's page closes after the window has its video. */
