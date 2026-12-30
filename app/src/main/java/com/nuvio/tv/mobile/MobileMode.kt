@@ -80,8 +80,14 @@ object MobileMode {
             InputDevice.getDeviceIds().any { InputDevice.getDevice(it)?.supportsSource(InputDevice.SOURCE_TOUCHSCREEN) == true }
         ).also { touchscreen = it }
 
-    /** Whether the side menu can be blurred glass (Modern Sidebar Blur): on a TV or tablet, not a phone, from Android 12. */
-    fun menuBlurs(c: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+    /**
+     * Whether what is behind the side menu is blurred as it moves, from Android 12. Before that the open menu stands over one
+     * blurred copy of the page (darkGlassPanel). A test sets it.
+     */
+    internal var blursLive: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+    /** Whether the side menu can be blurred glass (Modern Sidebar Blur): on a TV or tablet, not a phone, from Android 8. */
+    fun menuBlurs(c: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
         (!isPhoneDevice(c) || c.resources.configuration.smallestScreenWidthDp >= TABLET_DP)
 
     /** The screen is taller than it is wide: show the mobile view. */

@@ -67,6 +67,7 @@ import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.theme.NuvioStrokes
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.darkGlassPanel
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -114,6 +115,8 @@ internal fun ModernSidebarBlurPanel(
     sidebarIconScale: Float,
     sidebarExpandProgressState: State<Float>,
     blurEnabled: Boolean,
+    /** Over one blurred copy of the page, where Android can't blur it live. */
+    stillBlur: Boolean,
     sidebarHazeState: HazeState,
     panelShape: RoundedCornerShape,
     drawerItemFocusRequesters: Map<String, FocusRequester>,
@@ -169,6 +172,7 @@ internal fun ModernSidebarBlurPanel(
             }
             .then(
                 if (NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.SIDE_MENU)
+                else if (stillBlur) Modifier.darkGlassPanel(panelShape, blurs = true)
                 else Modifier
                     .clip(panelShape)
                     .then(expandedPanelBlurModifier)
