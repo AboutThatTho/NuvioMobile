@@ -208,6 +208,7 @@ class HomeTopBarKeysTest {
 
     /** After the first setup a new Home fades in over the old one, whose bar leaves last. */
     @Test fun `the bar stays in reach when an older one leaves after it came`() {
+        HomeTopBarFocus.bars = 0 // A page another test left open is still counted
         var homes by mutableStateOf(listOf(1))
         compose.setContent {
             NuvioTheme { homes.forEach { home -> androidx.compose.runtime.key(home) { HomeTopBarHeader({}, {}) } } }
