@@ -7,6 +7,7 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import androidx.compose.runtime.Immutable
 import com.nuvio.tv.core.party.PartyError
+import com.nuvio.tv.core.party.PartyLook
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.music.StoredSong
 import kotlinx.serialization.SerialName
@@ -62,6 +63,8 @@ internal sealed interface PhoneSays {
     @Serializable @SerialName("say") data class Say(val words: String, val again: Boolean = false) : PhoneSays
     /** An emoji that floats up on every screen of the watch party. */
     @Serializable @SerialName("react") data class React(val emoji: String) : PhoneSays
+    /** How the TV shows the watch party's messages from now on. */
+    @Serializable @SerialName("party_look") data class ShowParty(val look: PartyLook) : PhoneSays
     @Serializable @SerialName("ping") data object Ping : PhoneSays
 }
 
@@ -205,6 +208,7 @@ internal data class OnTvWatchParty(
     val canStart: Boolean = false, val busy: Boolean = false, val blocked: PartyError? = null, val problem: PartyError? = null, val running: Boolean = false, val code: String = "", val link: String = "",
     val title: String = "", val watching: Boolean = false, val connected: Boolean = false, val host: Boolean = false, val hostOnly: Boolean = false, val mostPeople: Int = 0,
     val people: List<OnTvPartyPerson> = emptyList(), val messages: List<OnTvPartyMessage> = emptyList(), val waiting: Int = 0,
+    val look: PartyLook = PartyLook(),
 )
 
 /** [status]: a name of PartyMemberStatus; null for someone offline. */

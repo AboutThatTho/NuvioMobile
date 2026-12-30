@@ -4,18 +4,21 @@ import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyChatMessage
 import com.nuvio.tv.core.party.PartyChatStatus
 import com.nuvio.tv.core.party.PartyError
+import com.nuvio.tv.core.party.PartyLook
 import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.core.party.PartyRepository
-import com.nuvio.tv.core.party.upTo
+import com.nuvio.tv.core.party.readable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 
 /** The watch party the TV is in, for a phone that is its remote: the TV has the seat, and the phone writes and presses for it. */
-internal class TvWatchParty(private val party: PartyRepository) {
+internal class TvWatchParty(private val party: PartyRepository, private val look: StateFlow<PartyLook> = MutableStateFlow(PartyLook()), private val saveLook: (PartyLook) -> Unit = {}) {
     private var problem: PartyError? = null
 
     /** Changes with everything a phone shows of the party. */
-    val changes: Flow<Any> = combine(party.state, party.chat.messages, party.canUse) { state, messages, can -> Triple(state, messages, can) }
+    val changes: Flow<Any> = combine(party.state, party.chat.messages, party.canUse, look) { parts -> parts.toList() }
 
     fun look(player: WatchedOnTv?): OnTvWatchParty {
         val state = party.state.value
@@ -24,12 +27,12 @@ internal class TvWatchParty(private val party: PartyRepository) {
             !party.canUse.value -> PartyError.SignInRequired
             else -> null
         }
-        val now = state.party ?: return OnTvWatchParty(canStart = blocked == null && player?.partyMedia() != null, busy = state.busy, blocked = blocked, problem = problem)
+        val now = state.party ?: return OnTvWatchParty(canStart = blocked == null && player?.partyMedia() != null, busy = state.busy, blocked = blocked, problem = problem, look = look.value)
         val watched = player?.partyMedia()?.key
         val all = party.chat.messages.value
-        val readable = if (player?.behindParty() == true) all.upTo(player.state().positionMs, watched, behind = true) else all
+        val readable = all.readable(look.value, player)
         return now.forPhone(readable.takeLast(MOST), waiting = all.size - readable.size, watching = watched == now.media.key)
-            .copy(busy = state.busy, blocked = blocked, problem = problem)
+            .copy(busy = state.busy, blocked = blocked, problem = problem, look = look.value)
     }
 
     /** True when the title the party watches has to be opened here. */
@@ -52,6 +55,7 @@ internal class TvWatchParty(private val party: PartyRepository) {
 
     fun say(message: PhoneSays.Say) { if (message.again) party.chat.retry(message.words) else party.chat.send(message.words) }
     fun react(emoji: String) = party.react(emoji)
+    fun show(look: PartyLook) = saveLook(look)
 
     private fun isElsewhere(player: WatchedOnTv?) = party.state.value.party?.let { it.media.key != player?.partyMedia()?.key } == true
 

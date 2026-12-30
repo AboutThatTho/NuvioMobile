@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0d0d0d">
+<title>Watch Party</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:#0d0d0d;color:#fff;font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+#page{width:100%;max-width:560px;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:16px 16px 10px}
+h1{font-size:19px;margin:0;overflow-wrap:anywhere}
+#title{color:#b3b3b3;font-size:15px;overflow-wrap:anywhere}
+#me{display:flex;align-items:center;gap:10px;padding:0 16px 8px;border-bottom:1px solid #ffffff1a;color:#b3b3b3;font-size:15px}
+#as{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;min-height:48px;min-width:48px}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#change{color:#fff;padding:0 4px}
+.face{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:600}
+#notice{margin:10px 16px 0;padding:10px 14px;border-radius:12px;background:#3a2020;font-size:14px}
+#chat{flex:1;min-height:0;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column}
+#chat>:first-child{margin-top:auto}
+.none{color:#b3b3b3;text-align:center;padding:24px 0}
+.line{display:grid;grid-template-columns:30px 1fr;column-gap:8px;margin-top:10px;align-items:end}
+.line .name{grid-column:2;color:#b3b3b3;font-size:13px;padding-inline-start:4px;overflow-wrap:anywhere}
+.line p{grid-column:2;justify-self:start;margin:0;max-width:88%;background:#262626;border-radius:20px;border-end-start-radius:4px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.line.mine{display:block;text-align:end}
+.line.mine p{display:inline-block;text-align:start;background:#fff;color:#0d0d0d;border-end-start-radius:20px;border-end-end-radius:4px}
+.failed{display:block;color:#ff9c9c;font-size:13px}
+#react{display:flex;justify-content:space-between;padding:4px 10px}
+#react button{font-size:27px;line-height:1;padding:0;transition:transform .12s}
+#react button:active{transform:scale(1.3)}
+form{display:flex;gap:8px;padding:4px 16px 14px}
+input{flex:1;min-width:0;height:48px;border-radius:24px;background:#262626;padding:0 18px}
+input::placeholder{color:#9a9a9a}
+.go{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:#0d0d0d;display:grid;place-items:center}
+#door{padding:24px 0 0;display:block}
+#door h2{font-size:24px;margin:0 16px 4px}
+#door p{margin:0 16px 14px;color:#b3b3b3}
+#door form{flex-direction:column}
+#door input{flex:none;width:100%}
+#door button{border-radius:24px;background:#fff;color:#0d0d0d;font-weight:600}
+</style>
+</head>
+<body>
+<main id="page">
+  <header><h1 id="tv"></h1><div id="title"></div></header>
+  <div id="notice" role="status" hidden></div>
+  <section id="door" hidden>
+    <h2 id="ask"></h2><p id="help"></p>
+    <form id="enter"><input id="name" maxlength="24" autocomplete="given-name" enterkeyhint="go"><button id="begin"></button></form>
+  </section>
+  <div id="me" hidden><span class="face" id="face"></span><span id="as"></span><button id="change"></button></div>
+  <div id="chat" role="log" hidden></div>
+  <div id="react" hidden></div>
+  <form id="say" hidden>
+    <input id="words" maxlength="440" autocomplete="off" enterkeyhint="send">
+    <button class="go" id="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 11.5l7-7 7 7"/></svg></button>
+  </form>
+</main>
+<script>
+"use strict";
+const T = "{{words}}", $ = id => document.getElementById(id), COLORS = ["#7c5cff", "#e0527a", "#d98a2b", "#2aa889", "#3b82d6", "#a855c7"];
+const saved = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+const id = saved.get("nuvio-guest") || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("");
+saved.set("nuvio-guest", id);
+let asking = false, drawn = "", name = null, misses = 0, readUntil = 0;
+
+document.title = T.party;
+$("ask").textContent = T.ask; $("help").textContent = T.help; $("begin").textContent = T.enter; $("name").setAttribute("aria-label", T.ask);
+$("change").textContent = T.change; $("words").placeholder = T.message; $("words").setAttribute("aria-label", T.message); $("send").setAttribute("aria-label", T.send);
+$("name").value = saved.get("nuvio-name") || "";
+
+/* What went wrong with something you did stays long enough to read, though the page looks again every second. */
+function notice(text, hold) { if (!text && Date.now() < readUntil) return; readUntil = hold ? Date.now() + 4000 : 0; $("notice").hidden = !text; $("notice").textContent = text || "" }
+function color(who) { let sum = 0; for (const c of who) sum = (sum * 31 + c.codePointAt(0)) >>> 0; return COLORS[sum % COLORS.length] }
+function face(el, who) { el.textContent = (Array.from(who)[0] || "?").toUpperCase(); el.style.background = color(who) }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e }
+
+function show(page) {
+  $("tv").textContent = page.tv; $("title").textContent = page.title;
+  name = page.name || null;
+  const door = asking || !name;
+  $("door").hidden = !door;
+  for (const part of ["me", "chat", "react", "say"]) $(part).hidden = door;
+  if (door) return;
+  $("as").textContent = T.as.replace("%1$s", name); face($("face"), name);
+  if (!$("react").children.length) for (const emoji of page.reactions) {
+    const b = el("button", "", emoji); b.type = "button"; b.onclick = () => ask("react", emoji); $("react").append(b);
+  }
+  const now = JSON.stringify(page.messages);
+  if (now === drawn) return;
+  drawn = now;
+  const chat = $("chat"), atEnd = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80;
+  let before = null;
+  chat.replaceChildren(...(page.messages.length ? page.messages.map(m => {
+    const line = el("div", m.mine ? "line mine" : "line");
+    if (!m.mine) {
+      if (before !== m.name) line.append(el("span", "name", m.name));
+      const f = el("span", "face"); face(f, m.name); line.append(f);
+    }
+    before = m.mine ? null : m.name;
+    line.append(el("p", "", m.words));
+    if (m.failed) line.append(el("span", "failed", T.failed));
+    return line;
+  }) : [el("div", "none", T.none)]));
+  if (atEnd) chat.scrollTop = chat.scrollHeight;
+}
+
+async function ask(what, body) {
+  let answer;
+  try { answer = await fetch(what, { method: body === undefined ? "GET" : "POST", headers: { "X-Guest": id, "Content-Type": "text/plain; charset=utf-8" }, body, cache: "no-store" }) } catch { answer = null }
+  if (answer && answer.ok) { misses = 0; notice(""); show(await answer.json()); return true }
+  if (answer && answer.status === 429) notice(T.slow, true);
+  else if (answer && answer.status === 403) { name = null; ask("state") } // The TV started over: it asks for the name again
+  else if (body !== undefined || ++misses > 2) notice(T.lost, body !== undefined);
+  return false;
+}
+
+$("enter").onsubmit = async e => {
+  e.preventDefault();
+  const wanted = $("name").value.trim();
+  if (!wanted) return $("name").focus();
+  asking = false;
+  if (await ask("name", wanted)) { saved.set("nuvio-name", wanted); $("chat").scrollTop = $("chat").scrollHeight; $("words").focus() } else asking = true;
+};
+$("change").onclick = () => { asking = true; $("name").value = name || ""; $("door").hidden = false; for (const part of ["me", "chat", "react", "say"]) $(part).hidden = true; $("name").focus() };
+$("say").onsubmit = async e => {
+  e.preventDefault();
+  const words = $("words").value.trim();
+  if (!words) return;
+  $("words").value = ""; $("chat").scrollTop = $("chat").scrollHeight;
+  if (!await ask("say", words) && !$("words").value) $("words").value = words;
+};
+(async function look() { if (!document.hidden) await ask("state"); setTimeout(look, 1200) })();
+</script>
+</body>
+</html>

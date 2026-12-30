@@ -1,18 +1,18 @@
 # Files already over 1500 lines (docs/LAUNCHER_RULES.md section 4), with their size when recorded.
 # gen_map.py --check fails if one grows past it, or another file passes 1500. After a split, run
 # gen_map.py --sizes-update.
-4211 app/src/main/java/com/nuvio/tv/core/player/dvmkv/MatroskaExtractor.java
+4193 app/src/main/java/com/nuvio/tv/core/player/dvmkv/MatroskaExtractor.java
 3473 app/src/main/java/com/nuvio/tv/core/server/AddonWebPage.kt
 3142 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvGuideScreen.kt
 2599 app/src/main/java/com/nuvio/tv/ui/screens/settings/LiveTvSettingsContent.kt
-2317 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
-2313 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+2311 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+2280 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
 2277 app/src/main/java/com/nuvio/tv/ui/screens/player/iec/IecPassthroughAudioSink.kt
 2226 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvPlayerScreen.kt
-2177 app/src/main/java/com/nuvio/tv/livetv/mui/MuiSports.kt
-2080 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
+2151 app/src/main/java/com/nuvio/tv/livetv/mui/MuiSports.kt
+2079 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
 2015 app/src/main/java/com/nuvio/tv/livetv/mui/MuiGuide.kt
-1882 app/src/main/java/com/nuvio/tv/MainActivity.kt
+1858 app/src/main/java/com/nuvio/tv/MainActivity.kt
 1845 music-tv/kotlin/com/music/bitchord/data/innertube/InnertubeParser.kt
 1789 app/src/main/java/com/nuvio/tv/livetv/mui/MuiLiveTv.kt
 1601 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerSubtitleRtlFix.kt

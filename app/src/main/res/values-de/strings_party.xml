@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"Zum Beitreten mit dem Handy scannen"</string>
     <string name="party_invite_share">"Oder teile den Code. Freunde geben ihn unter „Watch Party“ in jeder Nuvio-App ein."</string>
     <string name="party_invite_qr">"QR-Code zur Watch-Party-Einladung"</string>
-    <string name="party_phone_chat_note">"Öffne zum Chatten Watch Party auf dem Handy mit diesem Profil."</string>
 </resources>

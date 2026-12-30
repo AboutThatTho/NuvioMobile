@@ -12,6 +12,11 @@ Everything since 1.3.0-beta.3.
 - Classic layout: the color glow behind the highlighted poster follows you sooner, and waits only while you scroll fast.
 - Title pages: a trailer's card shows its description when the add-on sends one.
 - Player: Dolby Vision MKV files no longer get stuck when you resume or seek on devices with Dolby's own decoder.
+- Watch Party has a chat on the TV: messages pop up in a corner and fade, or stay in a small box. In the party's panel, Messages on This TV sets that, the corner, the text size and the background, or turns it off.
+- Watch Party: reactions such as 😂 and 🔥 float up the side of the picture on every TV with Nuvio Launcher.
+- Watch Party: anyone on your Wi-Fi can scan the code in the TV's party panel and chat from their phone's browser, with just a name. No app or account needed.
+- Watch Party: with No Spoilers, on by default, messages wait until you reach that moment in the movie. Quiet Mode keeps them off the TV.
+- The phone's remote has a Watch Party tab while a movie or show plays on the TV: start or join a party there, then chat, react, go back 10 seconds, pause, or ask for a break.
 - Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
 - Library on a TV: the list's name lights up when the page opens with the highlight on it.
 - Settings: clearer names for Live TV and Sports options, such as Starting Page, Starting Group, Channel List Over the Picture and Leagues From. Info Panel Artwork can now be switched in Settings too.

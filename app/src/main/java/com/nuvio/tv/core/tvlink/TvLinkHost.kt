@@ -23,6 +23,7 @@ import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.core.player.WatchQueue
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.core.launcher.LauncherHostEntryPoint
+import com.nuvio.tv.core.party.PartyLookStore
 import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.sports.SportsEventCodec
@@ -118,7 +119,7 @@ internal object TvLinkHost : TvLinkOwner {
         if (::context.isInitialized) return
         context = appContext.applicationContext
         name = deviceName(context)
-        watchParty = TvWatchParty(EntryPointAccessors.fromApplication(context, LauncherHostEntryPoint::class.java).partyRepository())
+        watchParty = PartyLookStore.of(context).let { TvWatchParty(EntryPointAccessors.fromApplication(context, LauncherHostEntryPoint::class.java).partyRepository(), it.look, it::save) }
         scope.launch {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             server = withContext(Dispatchers.IO) {
@@ -267,6 +268,7 @@ internal object TvLinkHost : TvLinkOwner {
                 is PhoneSays.Page -> if (inFront()) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PAGE, id = message.route))
                 is PhoneSays.Party -> party(message)
                 is PhoneSays.WatchParty -> if (watchParty?.change(message, player) == true) open(PlayOnTvRequest(PlayOnTvRequest.Kind.PARTY))
+                is PhoneSays.ShowParty -> watchParty?.show(message.look)
                 is PhoneSays.Say -> watchParty?.say(message)
                 is PhoneSays.React -> { watchParty?.react(message.emoji); return@launch }
                 is PhoneSays.Took -> if (given?.number == message.number) {

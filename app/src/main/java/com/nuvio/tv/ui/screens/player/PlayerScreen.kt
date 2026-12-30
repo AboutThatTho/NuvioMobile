@@ -91,10 +91,8 @@ import androidx.tv.material3.Icon
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyMedia
-import com.nuvio.tv.core.party.PartyNotice
-import com.nuvio.tv.core.party.PartySync
 import com.nuvio.tv.ui.screens.party.PartyPanel
-import com.nuvio.tv.ui.screens.party.PartyStatusPill
+import com.nuvio.tv.ui.screens.party.rememberPartyChatAddress
 import com.nuvio.tv.core.player.PlayerWindowBackdrop
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.keepLtr
@@ -194,18 +192,9 @@ fun PlayerScreen(
     PlayerSeekThumbsHook(viewModel)
     val playerBadges = rememberPlayerBadges(viewModel, uiState)
     val partyState by viewModel.party.state.collectAsState()
-    val partyPlayback by viewModel.party.playback.collectAsState()
     val partyAvailable by viewModel.party.available.collectAsState()
     val partyCanUse by viewModel.party.canUse.collectAsState()
     val partyProfile by viewModel.party.profile.collectAsState()
-    var partyNotice by remember { mutableStateOf<PartyNotice?>(null) }
-    LaunchedEffect(Unit) {
-        viewModel.party.notices.collectLatest { next ->
-            partyNotice = next
-            kotlinx.coroutines.delay(3000)
-            partyNotice = null
-        }
-    }
     val postPlayRecommendationState by viewModel.postPlayRecommendationUiState.collectAsState()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsState(initial = false)
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -1809,35 +1798,7 @@ fun PlayerScreen(
             StreamSourceIndicator(text = uiState.streamSourceIndicatorText)
         }
 
-        partyState.party?.let { party ->
-            val waitingNames = if (partyPlayback?.paused == true && partyPlayback?.waiting == true) {
-                PartySync.waitingMemberIds(party, emptySet())
-                    .filter { it != party.memberId }
-                    .mapNotNull { id -> party.member(id)?.displayName }
-            } else {
-                emptyList()
-            }
-            val noticeText = partyNotice?.let { notice -> partyNoticeText(notice) }
-            val partyPausedBehind = uiState.partyBehind && !uiState.isPlaying && !uiState.isBuffering
-            PartyStatusPill(
-                visible = (uiState.showControls || waitingNames.isNotEmpty() || !party.connected || noticeText != null || partyPausedBehind) &&
-                    !uiState.showPartyPanel && uiState.error == null,
-                members = party.members,
-                message = when {
-                    !party.connected -> stringResource(R.string.party_reconnecting)
-                    waitingNames.isNotEmpty() -> stringResource(R.string.party_waiting_for, waitingNames.joinToString())
-                    partyPlayback?.waiting == true -> stringResource(R.string.party_waiting)
-                    noticeText != null -> noticeText
-                    partyPausedBehind -> stringResource(R.string.party_paused_for_you)
-                    uiState.partyBehind -> uiState.partyBehindMs?.let { stringResource(R.string.party_behind, formatPlaybackTime(it)) }
-                    else -> null
-                },
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 28.dp)
-                    .then(playerControlsDim)
-            )
-        }
+        partyState.party?.let { PlayerPartyLayer(viewModel, it, uiState, onTv = !phoneDevice, raised = skipButtonActuallyVisible, dim = playerControlsDim) }
 
         AnimatedVisibility(
             visible = uiState.showPlayerEngineSwitchInfo && uiState.error == null,
@@ -2101,6 +2062,8 @@ fun PlayerScreen(
                         viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
                     },
                     onClose = { viewModel.onEvent(PlayerEvent.OnDismissPartyPanel) },
+                    chatAddress = if (phoneDevice) null else rememberPartyChatAddress(viewModel.party, partyState.party),
+                    onTv = !phoneDevice,
                     modifier = Modifier.align(Alignment.CenterEnd)
                 )
             }

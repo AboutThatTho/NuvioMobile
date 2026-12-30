@@ -85,6 +85,7 @@ class TvSharedSettingsSync @Inject constructor(
             ICON -> icons.get().state.value.let {mapOf("color" to it.selected.name,"launcher_follows_icon_color" to it.launcherFollowsColour)}
             LANGUAGE -> mapOf("locale_tag" to "")
             "image_performance" -> mapOf("rgb565_enabled" to true,"hardware_bitmaps_enabled" to (android.os.Build.VERSION.SDK_INT<=30))
+            PARTY -> com.nuvio.tv.core.party.PartyLookStore.of(context).look.value.let {mapOf("shown" to it.shown.name,"corner" to it.corner.name,"size" to it.size.name,"background" to it.background,"quiet" to it.quiet,"no_spoilers" to it.noSpoilers)}
             NETWORK -> mapOf("buffer_mb" to com.nuvio.tv.livetv.record.NetworkFolderStore.bufferMb(context))
             "nuvio_tv_autosync" -> mapOf("automatic_subtitle_sync_enabled" to true,"automatic_subtitle_sync_aggressive_mode" to true,"automatic_subtitle_sync_tolerance_ms" to 300)
             "nuvio_audio_sync_settings" -> mapOf("audio_sync_fallback_enabled" to false,"audio_sync_sampling_mode" to "LOW")
@@ -182,6 +183,7 @@ class TvSharedSettingsSync @Inject constructor(
         const val SEEK_PREFIX = "seek_thumbs_"
         private const val SEEK = "seek_thumbnails"
         private const val DNS = "livetv_dns"
+        private const val PARTY = "watch_party_messages"
         private const val NETWORK = "livetv_network_folder_info"
         private const val USENET = "usenet_performance"
         private const val USENET_WIRE = "${PREFIX}usenet_performance"
@@ -194,6 +196,7 @@ class TvSharedSettingsSync @Inject constructor(
             // the image memory options, which depend on each device's memory.
             SEEK to mapOf("enabled" to "b", "when" to "str", "storage_mb" to "i"),
             DNS to mapOf("choice" to "str"),
+            PARTY to mapOf("no_spoilers" to "b"), // How a TV shows the messages is its own
             USENET to mapOf(
                 "profile" to "str", "readAhead" to "i", "maxConnections" to "i", "prewarmOnLaunch" to "b",
                 "fastMkvStartup" to "b", "fastNzbFetch" to "b", "prefetchResults" to "b", "cacheNzb" to "b",

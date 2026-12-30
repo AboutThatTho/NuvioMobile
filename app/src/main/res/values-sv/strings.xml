@@ -3530,7 +3530,6 @@
     <string name="silo_error_temporary_password">Ändra först ditt tillfälliga lösenord i Silos webbapp och logga sedan in igen.</string>
     <string name="silo_error_password_off">Lösenordsinloggning är avstängd på den här servern. Använd en kod.</string>
     <string name="silo_error_too_many_tries">För många försök. Vänta en stund och försök igen.</string>
-    <string name="party_phone_chat_note">Öppna Visningsgrupp med den här profilen på telefonen för att chatta.</string>
 
 
     <!-- audio_sync_strings.xml -->

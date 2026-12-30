@@ -74,5 +74,4 @@
     <string name="party_invite_scan">Leia com um telemóvel para entrar</string>
     <string name="party_invite_share">Ou partilha o código. Os amigos podem introduzi-lo em Sessão de grupo em qualquer aplicação Nuvio.</string>
     <string name="party_invite_qr">Código QR de convite para sessão de grupo</string>
-    <string name="party_phone_chat_note">Abra a Sessão de grupo no seu telemóvel com este perfil para conversar.</string>
 </resources>

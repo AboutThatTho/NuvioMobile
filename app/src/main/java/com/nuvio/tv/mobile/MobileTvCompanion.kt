@@ -24,6 +24,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -63,6 +65,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseItem
 import com.nuvio.tv.R
+import com.nuvio.tv.core.party.PartyError
+import com.nuvio.tv.core.tvlink.OnTvWatchParty
 import com.nuvio.tv.core.tvlink.PhoneSays
 import com.nuvio.tv.core.tvlink.TvState
 import com.nuvio.tv.livetv.sports.GameDetails
@@ -77,10 +81,10 @@ import kotlinx.coroutines.delay
 /*
  * The remote's other tab: a page about what the connected TV plays, so nothing has to cover the picture there. A nuTube
  * video has its comments, chapters and what comes next (MobileTvNuTube.kt), a song its queue (MobileTvMusic.kt), a game its score and stats (MobileTvGame.kt), a film or
- * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt).
+ * episode its cast, chapters, sound and subtitles (MobileTvFilm.kt). A film also has the watch party's tab (MobileTvWatchParty.kt).
  */
 
-internal enum class AboutTv { NUTUBE, MUSIC, GAME, FILM }
+internal enum class AboutTv { NUTUBE, MUSIC, GAME, FILM, WATCH_PARTY }
 
 /** Which page there is about what the TV plays; null for none. */
 internal fun TvState.about(): AboutTv? = when {
@@ -89,8 +93,14 @@ internal fun TvState.about(): AboutTv? = when {
     game != null -> AboutTv.GAME
     film != null -> AboutTv.FILM
     party?.running == true && kind != TvState.Kind.VIDEO && kind != TvState.Kind.LIVE -> AboutTv.MUSIC // Waiting for its first song
+    watchParty?.running == true -> AboutTv.WATCH_PARTY // Its film isn't on here yet
     else -> null
 }
+
+/** The watch party, where there is a tab for it: while a film or an episode is on, and as long as the TV is in one. */
+private fun TvState.partyTab(): OnTvWatchParty? = watchParty?.takeIf { it.running || (film != null && it.blocked != PartyError.Unavailable) }
+
+private enum class TvTab { PAGE, PARTY, REMOTE }
 
 /** The page about what the TV plays, which it opens on, and the [remote], a tap away. */
 @Composable
@@ -104,27 +114,38 @@ internal fun ColumnScope.TvCompanion(
     remote: @Composable () -> Unit,
 ) {
     val about = state.now.about() ?: return
-    var onRemote by remember { mutableStateOf(openOnRemote) }
+    val party = state.now.partyTab()
+    var picked by remember { mutableStateOf(if (openOnRemote) TvTab.REMOTE else TvTab.PAGE) }
+    val tab = when {
+        picked == TvTab.PAGE && about == AboutTv.WATCH_PARTY -> TvTab.PARTY
+        picked == TvTab.PARTY && party == null -> TvTab.PAGE
+        else -> picked
+    }
+    // Joining takes the film away until the party's one is on: the chat stays open through it.
+    LaunchedEffect(tab) { if (tab == TvTab.PARTY) picked = tab }
     val track = NuvioTheme.colors.TextPrimary.copy(alpha = 0.08f)
     // One row, so what plays has the rest of the page: the TV's name, and the switch between its page and the remote.
     Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { TvName(name, centered = false, onSwitch = { PhoneTvPages.picking = true }) }
-        val (icon, label) = when (about) {
+        val page = when (about) {
             AboutTv.MUSIC -> Icons.Default.MusicNote to R.string.music_nav_label
             AboutTv.GAME -> Icons.Default.SportsScore to R.string.iptv_panel_game
             AboutTv.NUTUBE -> Icons.Default.SmartDisplay to R.string.video_section
             AboutTv.FILM -> Icons.Default.Movie to if (state.now.detail.isEmpty()) R.string.type_movie else R.string.episodes_episode
+            AboutTv.WATCH_PARTY -> null
         }
         Row(Modifier.height(48.dp).drawBehind { // Drawn lower than the 48 dp a finger gets
             val inset = 6.dp.toPx()
             drawRoundRect(track, Offset(0f, inset), Size(size.width, size.height - inset * 2), CornerRadius(size.height))
         }) {
-            Half(icon, stringResource(label), !onRemote) { onRemote = false }
-            Half(Icons.Default.SettingsRemote, stringResource(R.string.tv_link_remote), onRemote) { onRemote = true }
+            page?.let { (icon, label) -> Half(icon, stringResource(label), tab == TvTab.PAGE) { picked = TvTab.PAGE } }
+            if (party != null) Half(Icons.Default.Groups, stringResource(R.string.party_title), tab == TvTab.PARTY) { picked = TvTab.PARTY }
+            Half(Icons.Default.SettingsRemote, stringResource(R.string.tv_link_remote), tab == TvTab.REMOTE) { picked = TvTab.REMOTE }
         }
     }
     when {
-        onRemote -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { remote() }
+        tab == TvTab.PARTY && party != null -> TvWatchPartyPage(state, party, send)
+        tab == TvTab.REMOTE -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { remote() }
         about == AboutTv.NUTUBE -> TvNuTubePage(state, send, aboutVideo(), browse)
         about == AboutTv.GAME -> TvGamePage(state, send, gameDetails)
         about == AboutTv.FILM -> TvFilmPage(state, send, onOpenPerson)

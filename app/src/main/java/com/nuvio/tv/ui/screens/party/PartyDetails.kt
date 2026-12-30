@@ -29,7 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.StopCircle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -383,11 +382,13 @@ private fun PartyHint(
 @Composable
 internal fun PartyActions(
     party: ActiveParty,
+    onTv: Boolean,
     onLeave: () -> Unit,
     onEnd: () -> Unit,
 ) {
     var confirmEnd by remember { mutableStateOf(false) }
     Column {
+        if (onTv) PartyMessagesRow()
         SettingsActionRow(
             title = stringResource(R.string.party_leave),
             subtitle = null,
@@ -402,10 +403,6 @@ internal fun PartyActions(
                 leadingIcon = Icons.Rounded.StopCircle,
             )
         }
-        PartyHint(
-            icon = Icons.Rounded.Smartphone,
-            text = stringResource(R.string.party_phone_chat_note),
-        )
     }
     if (confirmEnd) {
         ConfirmDialog(

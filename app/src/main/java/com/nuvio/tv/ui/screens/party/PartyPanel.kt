@@ -76,6 +76,10 @@ fun PartyPanel(
     behindMs: Long?,
     onCatchUp: () -> Unit,
     onClose: () -> Unit,
+    /** Where guests chat from ([ScanToChat]). */
+    chatAddress: String? = null,
+    /** Not a phone that plays the film itself. */
+    onTv: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -125,6 +129,8 @@ fun PartyPanel(
                 } else {
                     PartyContent(
                         party = party,
+                        chatAddress = chatAddress,
+                        onTv = onTv,
                         playerMedia = playerMedia,
                         canShareStream = canShareStream,
                         behindMs = behindMs,
@@ -202,6 +208,8 @@ private fun StartContent(
 @Composable
 private fun PartyContent(
     party: ActiveParty,
+    chatAddress: String?,
+    onTv: Boolean,
     playerMedia: PartyMedia,
     canShareStream: Boolean,
     behindMs: Long?,
@@ -217,10 +225,11 @@ private fun PartyContent(
     val contentFocusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { contentFocusRequester.requestFocusAfterFrames() }
     Column(modifier = Modifier.fillMaxSize()) {
-        CodeSection(code = party.code, connected = party.connected)
+        if (onTv) ScanToChat(party, chatAddress) else CodeSection(code = party.code, connected = party.connected)
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sidePanel.inner))
         PartyDetailsList(
             party = party,
+            onTv = onTv,
             playerMedia = playerMedia,
             canShareStream = canShareStream,
             behindMs = behindMs,
@@ -242,6 +251,7 @@ private fun PartyContent(
 @Composable
 private fun PartyDetailsList(
     party: ActiveParty,
+    onTv: Boolean,
     playerMedia: PartyMedia,
     canShareStream: Boolean,
     behindMs: Long?,
@@ -317,6 +327,7 @@ private fun PartyDetailsList(
             onRemove = onRemove,
             selfBehindMs = behindMs,
         )
+        if (onTv) PartyMessagesRow()
         if (party.isHost) {
             HostSettings(
                 party = party,
@@ -334,6 +345,7 @@ private fun PartyDetailsList(
         }
         PartyActions(
             party = party,
+            onTv = false, // Further up
             onLeave = onLeave,
             onEnd = onEnd,
         )

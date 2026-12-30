@@ -66,6 +66,7 @@ import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.screens.settings.settingsHeaderInset
 import com.nuvio.tv.ui.screens.stream.StreamBackdrop
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -383,6 +384,7 @@ private fun PartyContent(
     party: ActiveParty,
     onWatch: (PartyMedia) -> Unit,
 ) {
+    val onTv = !rememberIsPhoneDevice()
     val listState = rememberLazyListState()
     val watchFocusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { watchFocusRequester.requestFocusAfterFrames() }
@@ -398,7 +400,8 @@ private fun PartyContent(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl),
         ) {
             MediaHeader(party.media)
-            CodeSection(
+            if (onTv) ScanToChat(party, rememberPartyChatAddress(repository, party))
+            else CodeSection(
                 code = party.code,
                 connected = party.connected,
                 slotHeight = 52.dp,
@@ -426,6 +429,7 @@ private fun PartyContent(
                         )
                         PartyActions(
                             party = party,
+                            onTv = onTv,
                             onLeave = repository::leave,
                             onEnd = repository::end,
                         )

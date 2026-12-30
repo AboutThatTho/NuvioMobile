@@ -274,6 +274,8 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
 - `PartyGuestServer.kt`: PartyGuestPage, PartyGuestLine, PartyGuests, PartyGuestServer
+- `PartyLook.kt`: PartyShown, PartyCorner, PartyTextSize, PartyLook, PartyLookStore, next(), readable()
+- `PartyScanToChat.kt`: PartyScanToChat
 
 ## tv/core/performance
 
@@ -851,6 +853,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvParty.kt`: PartyLine(), TvPartyPage()
 - `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
 - `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
+- `MobileTvWatchParty.kt`: TvWatchPartyPage()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
@@ -1118,8 +1121,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/party
 
+- `PartyChatOnTv.kt`: PartyChatOnTv()
+- `PartyChatParts.kt`: PartyWriter, partyColorOf(), partyNameColor(), partyName(), label
 - `PartyDrawerContent.kt`: PartyDrawerContent()
 - `PartyJoin.kt`: PartyJoinState, rememberPartyJoinState(), PartyJoinKeypad()
+- `PartyScanCode.kt`: rememberPartyChatAddress(), ScanToChat(), PartyMessagesRow(), PartyMessagesMenu()
 
 ## tv/ui/screens/player
 
@@ -1152,6 +1158,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerMoveVideo.kt`: moveRequest(), movedProgress(), MoveVideoButton()
 - `PlayerNuTubeActions.kt`: NuTubeMoreActions, PlayerNuTubeActions()
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
+- `PlayerPartyLayer.kt`: PlayerPartyLayer()
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
@@ -1986,6 +1993,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTurnTextTest.kt`: MobileTurnTextTest
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
+- `MobileTvWatchPartyTest.kt`: MobileTvWatchPartyTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
@@ -2144,6 +2152,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/library
 
 - `LibraryPageTest.kt`: LibraryOnEveryScreenTest, LibraryPageTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/party
+
+- `PartyChatOnTvTest.kt`: PartyChatOnTvTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 

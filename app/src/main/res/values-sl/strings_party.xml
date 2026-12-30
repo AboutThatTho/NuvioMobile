@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"Za pridružitev skenirajte s telefonom"</string>
     <string name="party_invite_share">"Ali delite kodo. Prijatelji jo lahko vnesejo v Skupni ogled v kateri koli aplikaciji Nuvio."</string>
     <string name="party_invite_qr">"Koda QR z vabilom na skupni ogled"</string>
-    <string name="party_phone_chat_note">"Za klepet v telefonu s tem profilom odprite Skupni ogled."</string>
 </resources>
