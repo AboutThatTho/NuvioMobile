@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Det er ikke koden på tv\'et. Prøv igen.</string>
     <string name="tv_link_dont_allow">Tillad ikke</string>
     <string name="tv_link_not_now">Ingen svarede på %1$s. Vælg det for at spørge igen.</string>
+    <string name="tv_link_bar">Linje til tv-forbindelse</string>
+    <string name="tv_link_bar_sub">Nederst på skærmen, når der er et tv i nærheden. Når den er slået fra, ligger “Afspil på tv” under Mere.</string>
+    <string name="tv_link_bar_hidden">“Afspil på tv” ligger nu under Mere. Få linjen tilbage i Indstillinger › Menulinje.</string>
 </resources>

@@ -346,7 +346,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLinkClient.kt`: TvLinkAnswer, TvLinkClient
 - `TvLinkHost.kt`: WatchedOnTv, PlaylistOnTv, TvLinkHost, PARTY, TV_ID
 - `TvLinkKeys.kt`: TvLinkIdentity, deviceName(), DAY_MS
-- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, QueuePlace, WaitingVideo, WaitingSong, PlayOnTvRequest, +14
+- `TvLinkMessages.kt`: PhoneSays, TvSays, Refusal, TvKey, KeyPhase, PartyChange, QueuePlace, WaitingVideo, WaitingSong, OnTvPlaylist, +15
 - `TvLinkServer.kt`: TvLinkOwner, TvLinkServer
 - `TvTyping.kt`: TvTyping, SuggestOnPhone()
 
@@ -686,7 +686,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
 - `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
-- `MobileAppBar.kt`: AppPage, AppPages, MobileAppBar, rememberAppBarOn(), AppBarPages(), MobileAppPagesBar(), AppBarRow()
+- `MobileAppBar.kt`: AppPage, AppPages, MobileAppBar, rememberAppBarOn(), AppBarPages(), MobileAppPagesBar(), AppBarRow(), TvBarRow()
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), LocalBackInTopLine, BACK_IN_LINE, MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), +3
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
@@ -744,11 +744,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
 - `MobileTvGame.kt`: TvGamePage(), rememberTvGameDetails()
-- `MobileTvMusic.kt`: TvMusicPage()
-- `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvVideoLine()
+- `MobileTvMusic.kt`: TvMusicPage(), TvAddSongsPage()
+- `MobileTvNuTube.kt`: TvNuTubePage(), NothingHere(), TvPageFailed(), TvVideoLine()
 - `MobileTvParty.kt`: PartyLine(), TvPartyPage()
-- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), MobileSleepingTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), TvFoundCard(), +7
-- `MobileTvTyping.kt`: TvTypingPage()
+- `MobileTvRemote.kt`: PhoneTvPages, rememberTvNearby(), rememberTvBarShown(), MobileTvRow(), rememberTvConnected(), rememberTvParty(), PhoneTvLinkEffect(), HomeTopBarTvButton(), rememberNewTv(), MobileTvFoundCard(), +8
+- `MobileTvTyping.kt`: TvTypingPage(), TvTextBox()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()

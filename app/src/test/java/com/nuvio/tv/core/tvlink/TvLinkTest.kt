@@ -115,6 +115,20 @@ class TvLinkTest {
         assertTrue(runCatching { TvLinkWire.fromPhone(DataInputStream(wire.inputStream())) }.isFailure)
     }
 
+    @Test fun `a TV with a very long queue keeps its phone`() {
+        val tv = Tv()
+        val link = (connect(serve(tv)) as TvLinkAnswer.Connected).link
+        val seen = CopyOnWriteArrayList<TvState>()
+        thread { link.listen { seen += it } }
+        val now = TvState("Rain", song = "s1", songs = List(300) { WaitingSong("s$it", "A Rather Long Song Name $it", "Artist", "https://lh3.googleusercontent.com/" + "x".repeat(300)) }, liked = true, playlists = listOf(OnTvPlaylist("p1", "Sunday", has = true)), songFacts = StoredSong("s1", "Rain", "Artist", artistId = "UC1"))
+        tv.state.value = now
+        until { seen.lastOrNull() == now }
+        val asked = listOf(PhoneSays.Like("s1", false), PhoneSays.InPlaylist("s1", "p1", true))
+        asked.forEach { link.send(it) }
+        until { tv.heard == asked }
+        link.close()
+    }
+
     @Test fun `what the page about a video or a song needs goes both ways`() {
         val tv = Tv()
         val link = (connect(serve(tv)) as TvLinkAnswer.Connected).link

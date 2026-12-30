@@ -29,6 +29,12 @@ Everything since 1.3.0-beta.3.
 - Library on a TV: filters in use are named beside the list, and one button clears them all.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
+- Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
+- Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
+- Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
+- Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
+- Phone remote: a long music queue no longer drops the connection to the TV.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then under More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
 - Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
 - Manage Add-ons shows its title again with Modern Sidebar on.
 - The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.

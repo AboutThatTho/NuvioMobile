@@ -201,6 +201,13 @@ class YouTubePlayerViewModel @Inject constructor(
         }
     }
 
+    /** Asks again for a video whose details didn't come. */
+    fun retry() {
+        val id = videoId ?: return
+        videoId = null
+        load(id)
+    }
+
     private fun toInfo(id: String, m: MediaItemMetadata): YtVideoInfo {
         return YtVideoInfo(
             videoId = id,

@@ -96,14 +96,7 @@ internal fun ColumnScope.TvTypingPage(tv: String, box: OnTvField, send: (PhoneSa
             ),
             keyboardActions = KeyboardActions(onSearch = { done(words.text) }, onDone = { done(words.text) }),
             modifier = Modifier.weight(1f).focusRequester(field).textBoxKeys(),
-            decorationBox = { text ->
-                Box(Modifier.nuvioFieldLook(false).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm), Alignment.CenterStart) {
-                    if (words.text.isEmpty() && box.suggestions != null) Text(
-                        stringResource(R.string.nav_search), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis
-                    )
-                    text()
-                }
-            }
+            decorationBox = { text -> TvTextBox(empty = words.text.isEmpty(), hint = if (box.suggestions != null) stringResource(R.string.nav_search) else "", text) }
         )
     }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = NuvioTheme.spacing.sm)) {
@@ -112,6 +105,14 @@ internal fun ColumnScope.TvTypingPage(tv: String, box: OnTvField, send: (PhoneSa
         box.suggestions.orEmpty().forEach { one -> MobileSheetRow(one, onClick = { done(one) }) { Icon(icon, null, tint = NuvioTheme.colors.TextSecondary) } }
     }
 }
+
+/** What a text box on these pages looks like round its [text]; [hint] while it is [empty]. */
+@Composable
+internal fun TvTextBox(empty: Boolean, hint: String, text: @Composable () -> Unit) =
+    Box(Modifier.nuvioFieldLook(false).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm), Alignment.CenterStart) {
+        if (empty && hint.isNotEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        text()
+    }
 
 private const val MOST_LETTERS = 1_000
 /** The TV's words are behind what was typed here for this long. */

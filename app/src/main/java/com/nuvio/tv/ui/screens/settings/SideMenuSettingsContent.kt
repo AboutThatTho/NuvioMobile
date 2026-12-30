@@ -201,6 +201,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 )
                 if (phone) com.nuvio.tv.mobile.SameMenuRow(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
                 if (phone && upright) com.nuvio.tv.mobile.AppBarRow()
+                if (phone && upright) com.nuvio.tv.mobile.TvBarRow()
             }
         }
     }

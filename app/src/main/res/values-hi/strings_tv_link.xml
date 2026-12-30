@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">यह टीवी वाला कोड नहीं है। दोबारा कोशिश करें।</string>
     <string name="tv_link_dont_allow">अनुमति न दें</string>
     <string name="tv_link_not_now">%1$s पर किसी ने जवाब नहीं दिया। दोबारा पूछने के लिए इसे चुनें।</string>
+    <string name="tv_link_bar">टीवी से कनेक्ट करने का बार</string>
+    <string name="tv_link_bar_sub">पास में टीवी होने पर स्क्रीन के नीचे दिखता है। बंद होने पर “टीवी पर चलाएँ” “और” में मिलता है।</string>
+    <string name="tv_link_bar_hidden">“टीवी पर चलाएँ” अब “और” में है। बार वापस लाने के लिए सेटिंग्स › मेनू बार पर जाएँ।</string>
 </resources>

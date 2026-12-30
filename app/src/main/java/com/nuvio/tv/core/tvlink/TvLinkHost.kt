@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.tvlink
 
+import com.nuvio.tv.music.toStored
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -273,6 +274,8 @@ internal object TvLinkHost : TvLinkOwner {
                 }
                 is PhoneSays.QueueSong -> InAppMusic.queue(context, message.song.toSong(), message.next)
                 is PhoneSays.PickSong -> InAppMusic.pick(message.id, message.at, message.remove)
+                is PhoneSays.Like -> InAppMusic.like(message.id, message.on)
+                is PhoneSays.InPlaylist -> InAppMusic.inPlaylist(message.id, message.playlist, message.on)
                 is PhoneSays.Skip -> player?.skip(message.forward) ?: if (message.forward) NowPlaying.skipNext() else NowPlaying.skipPrevious()
                 else -> return@launch
             }
@@ -339,7 +342,9 @@ internal object TvLinkHost : TvLinkOwner {
             NowPlayingSource.NUTUBE -> timed.copy(nuTube = own.song?.videoId.orEmpty(), videos = videosAfter(own.song?.videoId.orEmpty()))
             NowPlayingSource.MUSIC -> timed.copy(
                 song = own.song?.videoId.orEmpty(),
-                songs = own.upNext.map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl, InAppMusic.addedBy(it.videoId)) }
+                songFacts = own.song?.toStored()?.copy(localUri = null, localPath = null), liked = own.song?.let { InAppMusic.isLiked(it.videoId) },
+                playlists = InAppMusic.playlistsWith(own.song?.videoId.orEmpty()),
+                songs = own.upNext.take(MOST_SONGS).map { WaitingSong(it.videoId, it.title, it.artist, it.thumbnailUrl, InAppMusic.addedBy(it.videoId)) }
             )
             else -> state // A radio station has no end and no queue
         }
@@ -365,6 +370,8 @@ internal object TvLinkHost : TvLinkOwner {
 }
 
 private const val MOST_VIDEOS = 40
+/** An older phone lets go of a TV that sends it more than 64 KB. */
+private const val MOST_SONGS = 100
 /** A page of Music to open: its party. */
 internal const val PARTY = "party"
 /** How long the phone has to open a video handed to it. */

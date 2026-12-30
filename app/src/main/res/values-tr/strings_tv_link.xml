@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">TV\'deki kod bu değil. Yeniden deneyin.</string>
     <string name="tv_link_dont_allow">İzin Verme</string>
     <string name="tv_link_not_now">%1$s üzerinde kimse yanıt vermedi. Yeniden sormak için seçin.</string>
+    <string name="tv_link_bar">TV’ye Bağlanma Çubuğu</string>
+    <string name="tv_link_bar_sub">Yakında bir TV varken ekranın altında görünür. Kapalıyken “TV\'de Oynat” Diğer altındadır.</string>
+    <string name="tv_link_bar_hidden">“TV\'de Oynat” artık Diğer altında. Çubuğu geri getirmek için Ayarlar › Menü Çubuğu bölümüne gidin.</string>
 </resources>
