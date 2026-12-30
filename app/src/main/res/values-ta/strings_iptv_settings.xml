@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">விளம்பர இடைவேளைகள்: %1$d</string>
     <string name="iptv_dvr_status_none">விளம்பர இடைவேளைகள் இல்லை</string>
     <string name="iptv_dvr_status_failed">விளம்பரங்களைச் சரிபார்க்க முடியவில்லை</string>
-    <string name="iptv_settings_open_live_tv_on">"நேரலை டிவியைத் திறக்கும் இடம்"</string>
+    <string name="iptv_settings_open_live_tv_on">தொடக்கக் குழு</string>
     <string name="iptv_settings_open_live_tv_on_summary">"நேரலை டிவியைத் திறக்கும்போது சேனல் பட்டியல் எந்தக் குழுவில் தொடங்கும்"</string>
     <string name="iptv_settings_open_group_last">"கடைசிக் குழு"</string>
     <string name="iptv_settings_open_group_last_desc">"நீங்கள் கடைசியாக ஒரு சேனலைப் பார்த்த குழு"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"நேரடி டிவியைப் பார்க்கும் போது, OK சமீபத்திய சேனல்களைத் திறக்கிறது. டிவி வழிகாட்டிக்கு மீண்டும் OK அழுத்தவும்."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK முழுத் திரையைத் திறக்கிறது"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"ஒரு நிகழ்ச்சியில் OK அதை முதலில் முன்னோட்டத்தில் இயக்காமல் நேரடியாக முழுத் திரைக்குச் செல்கிறது"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"சேனல் பெயர்களில் இறங்கவும் (கேபிள் பெட்டி போல)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">பெயர் பட்டியலில் இருந்து சேனலை மாற்று</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"ஒரு குழுவைத் தேர்ந்தெடுப்பது சேனல் பெயர்களில் இறங்குகிறது: மேல் மற்றும் கீழ் சேனலை மாற்றுகிறது, OK இயக்குகிறது, வலது அட்டவணையைக் காட்டுகிறது, இடது குழுக்களுக்குத் திரும்புகிறது"</string>
-    <string name="iptv_settings_overlay_mode">"மேலடுக்கு முறை"</string>
+    <string name="iptv_settings_overlay_mode">படத்தின் மேல் சேனல் பட்டியல்</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"பார்க்கும் போது இடது வீடியோவின் மேல் சேனல்களையும் அட்டவணைகளையும் காட்டுகிறது. முடக்கம்: இடது வழிகாட்டிக்குத் திரும்புகிறது."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"சேனலை மாற்றும் போது பட்டியல்களைத் திறந்து வைக்கவும்"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"மேலடுக்கு முறை, பேக்கப்கள் மற்றும் Multiview: மற்றொரு சேனலில் OK அதற்கு மாறுகிறது மற்றும் பட்டியல் திறந்து இருக்கும், இதனால் நீங்கள் தொடர்ந்து பார்க்கலாம். இயங்கும் சேனலில் OK அல்லது பின் அதை மூடுகிறது."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"மேலடுக்கு: பட்டியலுக்கு அருகில் அட்டவணையையும் விவரங்களையும் காட்டவும்"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">படத்தின் மேல் சேனல் பட்டியல், காப்புச் சேனல்கள் &amp; பலகாட்சி: வேறு சேனலில் OK அழுத்தினால் அதற்கு மாறும், பட்டியல் திறந்தே இருக்கும், நீங்கள் தொடர்ந்து புரட்டலாம். ஓடும் சேனலில் OK அல்லது பின் அதை மூடும்.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">பட்டியலுக்கு அருகில் நிகழ்ச்சி நிரலைக் காட்டு</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"சேனல் பட்டியலுக்கு அடுத்து சிறப்பிக்கப்பட்ட சேனலின் வரவிருக்கும் நிகழ்ச்சிகளும் இப்போது என்ன உள்ளது என்பதும். முடக்கம்: பட்டியல் மட்டும்; வலது இன்னும் அவற்றைத் திறக்கிறது."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"சேனல் மேல் / கீழ் இதற்குள் நகர்கிறது"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"பார்க்கும் போது மேல் மற்றும் கீழ் (அல்லது CH+ மற்றும் CH−) எந்த சேனல்கள் வழியாகச் செல்கின்றன"</string>

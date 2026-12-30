@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"Zenders die je bekijkt, verschijnen hier."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK opent volledig scherm"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK op een programma gaat meteen naar volledig scherm, in plaats van het eerst in het voorbeeld af te spelen"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Op zendernamen uitkomen (zoals een decoder)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Van zender wisselen vanuit de namenlijst</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Een groep kiezen brengt je bij de zendernamen: Omhoog en Omlaag wisselen van zender, OK speelt af, Rechts toont de programmering, Links gaat terug naar de groepen"</string>
-    <string name="iptv_settings_overlay_mode">"Overlaymodus"</string>
+    <string name="iptv_settings_overlay_mode">Zenderlijst over het beeld</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Links tijdens het kijken toont zenders en programmering over de video. Uit: Links gaat terug naar de gids."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Lijst open houden bij zenderwissel"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Overlaymodus, Back-ups en Multiview: OK op een andere zender schakelt ernaar en de lijst blijft open, zodat je kunt doorzappen. OK op de spelende zender of Terug sluit hem."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Overlay: programmering en details naast de lijst tonen"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Zenderlijst over het beeld, Reservezenders en Multiview: OK op een andere zender schakelt ernaar en de lijst blijft open, zodat je kunt blijven zappen. OK op de spelende zender of Terug sluit de lijst.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Programma naast de lijst tonen</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"De komende programma’s van de gemarkeerde zender en wat er nu op is, naast de zenderlijst. Uit: alleen de lijst; Rechts opent ze nog steeds."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Zender omhoog/omlaag binnen"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Door welke zenders Omhoog en Omlaag (of CH+ en CH−) gaan tijdens het kijken"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">Reclameblokken: %1$d</string>
     <string name="iptv_dvr_status_none">Geen reclameblokken gevonden</string>
     <string name="iptv_dvr_status_failed">Kon niet op reclame controleren</string>
-    <string name="iptv_settings_open_live_tv_on">"Live tv openen op"</string>
+    <string name="iptv_settings_open_live_tv_on">Startgroep</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Met welke groep de zenderlijst begint als je Live tv opent"</string>
     <string name="iptv_settings_open_group_last">"Laatste groep"</string>
     <string name="iptv_settings_open_group_last_desc">"De groep waarin je het laatst een zender keek"</string>

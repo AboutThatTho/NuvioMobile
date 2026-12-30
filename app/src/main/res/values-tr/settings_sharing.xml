@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Yedek oynatma listesi sırası</string>
     <string name="sharing_f_live_banner_seconds">Bilgi bandı süresi (saniye)</string>
     <string name="sharing_f_live_bar_hidden">Gizli oynatma çubuğu düğmeleri</string>
-    <string name="sharing_f_live_browse_by_channel_name">Kanal adına göre göz at</string>
     <string name="sharing_f_live_channel_audio">Kanal başına ses parçası</string>
     <string name="sharing_f_live_channel_copies">Gruplardaki kanal kopyaları</string>
     <string name="sharing_f_live_channel_logos">Özel kanal logoları</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Kapatılan logo kaynakları</string>
     <string name="sharing_f_live_mark_playing_channel">Oynatılan kanalı işaretle</string>
     <string name="sharing_f_live_overlay_keep_open">Listeyi açık tut</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Ayrıntıları katmanda göster</string>
     <string name="sharing_f_live_panel_background">Panel arka planı</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Hızlı Kanallar: son liste</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Görüntü şekilleri</string>
     <string name="sharing_f_live_playlist_refresh_hours">Oynatma listesi güncelleme aralığı (saat)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV grupta açılır</string>
     <string name="sharing_f_live_resume_in_preview">Önizlemede oynatmaya devam et</string>
     <string name="sharing_f_live_reverse_zap">Kanal yukarı/aşağı yönünü tersine çevir</string>
     <string name="sharing_f_live_search_order">Arama sonucu sırası</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Tercih edilen kanal grupları</string>
     <string name="sharing_f_live_sports_leaguechannels">Tercih edilen lig kanalları</string>
     <string name="sharing_f_live_sports_teamchannels">Tercih edilen takım kanalları</string>
-    <string name="sharing_f_live_sports_region">Bölge</string>
     <string name="sharing_f_live_sports_remindminutes">Öncesinde hatırlat (dakika)</string>
     <string name="sharing_f_live_sports_remindmyteams">Takımlarım hakkında hatırlat</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Skor gecikmesi (saniye)</string>

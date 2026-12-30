@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">备用频道播放列表顺序</string>
     <string name="sharing_f_live_banner_seconds">信息横幅显示时间（秒）</string>
     <string name="sharing_f_live_bar_hidden">隐藏的播放栏按钮</string>
-    <string name="sharing_f_live_browse_by_channel_name">按频道名称浏览</string>
     <string name="sharing_f_live_channel_audio">每个频道的音频轨道</string>
     <string name="sharing_f_live_channel_copies">分组中的频道副本</string>
     <string name="sharing_f_live_channel_logos">自定义频道标志</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">已关闭的标志来源</string>
     <string name="sharing_f_live_mark_playing_channel">标记正在播放的频道</string>
     <string name="sharing_f_live_overlay_keep_open">保持列表打开</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">在覆盖层中显示详情</string>
     <string name="sharing_f_live_panel_background">面板背景</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">快速频道：上次的列表</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">画面形状</string>
     <string name="sharing_f_live_playlist_refresh_hours">播放列表更新间隔（小时）</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV 打开时所在的分组</string>
     <string name="sharing_f_live_resume_in_preview">在预览中继续播放</string>
     <string name="sharing_f_live_reverse_zap">反转频道上下键</string>
     <string name="sharing_f_live_search_order">搜索结果顺序</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">首选频道分组</string>
     <string name="sharing_f_live_sports_leaguechannels">首选联赛频道</string>
     <string name="sharing_f_live_sports_teamchannels">首选球队频道</string>
-    <string name="sharing_f_live_sports_region">地区</string>
     <string name="sharing_f_live_sports_remindminutes">提前提醒（分钟）</string>
     <string name="sharing_f_live_sports_remindmyteams">提醒我关注的球队</string>
     <string name="sharing_f_live_sports_scoredelayseconds">比分延迟（秒）</string>

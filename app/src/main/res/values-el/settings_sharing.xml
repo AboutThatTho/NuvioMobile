@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Σειρά εφεδρικών λιστών αναπαραγωγής</string>
     <string name="sharing_f_live_banner_seconds">Χρόνος μπάνερ πληροφοριών (δευτερόλεπτα)</string>
     <string name="sharing_f_live_bar_hidden">Κρυφά κουμπιά μπάρας αναπαραγωγής</string>
-    <string name="sharing_f_live_browse_by_channel_name">Περιήγηση ανά όνομα καναλιού</string>
     <string name="sharing_f_live_channel_audio">Ηχητικό κομμάτι ανά κανάλι</string>
     <string name="sharing_f_live_channel_copies">Αντίγραφα καναλιών σε ομάδες</string>
     <string name="sharing_f_live_channel_logos">Προσαρμοσμένα λογότυπα καναλιών</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Απενεργοποιημένες πηγές λογοτύπων</string>
     <string name="sharing_f_live_mark_playing_channel">Σήμανση του καναλιού που αναπαράγεται</string>
     <string name="sharing_f_live_overlay_keep_open">Διατήρηση λίστας ανοιχτής</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Εμφάνιση λεπτομερειών σε επικάλυψη</string>
     <string name="sharing_f_live_panel_background">Φόντο πλαισίου</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Γρήγορα κανάλια: τελευταία λίστα</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Σχήματα εικόνας</string>
     <string name="sharing_f_live_playlist_refresh_hours">Ενημέρωση λίστας αναπαραγωγής κάθε (ώρες)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Το Live TV ανοίγει σε ομάδα</string>
     <string name="sharing_f_live_resume_in_preview">Συνέχιση αναπαραγωγής στην προεπισκόπηση</string>
     <string name="sharing_f_live_reverse_zap">Αντιστροφή καναλιού πάνω/κάτω</string>
     <string name="sharing_f_live_search_order">Σειρά αποτελεσμάτων αναζήτησης</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Προτιμώμενες ομάδες καναλιών</string>
     <string name="sharing_f_live_sports_leaguechannels">Προτιμώμενα κανάλια πρωταθλημάτων</string>
     <string name="sharing_f_live_sports_teamchannels">Κανάλια προτιμώμενων ομάδων</string>
-    <string name="sharing_f_live_sports_region">Περιοχή</string>
     <string name="sharing_f_live_sports_remindminutes">Υπενθύμιση πριν (λεπτά)</string>
     <string name="sharing_f_live_sports_remindmyteams">Υπενθύμιση για τις ομάδες μου</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Καθυστέρηση σκορ (δευτερόλεπτα)</string>

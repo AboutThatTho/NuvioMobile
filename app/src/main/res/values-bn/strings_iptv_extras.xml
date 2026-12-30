@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" এবং আরও %1$dটি"</string>
     <string name="iptv_sports_arrange_my_sports">মাই স্পোর্টস সাজান</string>
     <string name="iptv_sports_arrange_my_sports_hint">মাই স্পোর্টসে আপনার টিম ও লিগের সারির ক্রম</string>
-    <string name="iptv_sports_your_region">আপনার অঞ্চল</string>
+    <string name="iptv_sports_your_region">লিগ কোথাকার</string>
     <string name="iptv_sports_your_region_hint">সব ইভেন্টে আপনার অঞ্চলের লিগ দেখা যায়, আর আপনি যা ফলো করেন তাও</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (এই ডিভাইস)</string>
     <string name="iptv_sports_hide_scores_hint">যখন আপনি ক্যাচ আপে বা পরে দেখছেন তার জন্য। খেলায় কারা খেলছে আর কখন, তা দেখা যায়, কিন্তু স্কোর নয়</string>

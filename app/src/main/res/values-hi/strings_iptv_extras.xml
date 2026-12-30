@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" और %1$d और"</string>
     <string name="iptv_sports_arrange_my_sports">My Sports व्यवस्थित करें</string>
     <string name="iptv_sports_arrange_my_sports_hint">My Sports पर आपकी टीमों और लीग की पंक्तियों का क्रम</string>
-    <string name="iptv_sports_your_region">आपका क्षेत्र</string>
+    <string name="iptv_sports_your_region">लीग कहाँ की</string>
     <string name="iptv_sports_your_region_hint">All Events में आपके क्षेत्र की लीग दिखती हैं, साथ ही वह सब कुछ जिसे आप फ़ॉलो करते हैं</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (यह डिवाइस)</string>
     <string name="iptv_sports_hide_scores_hint">जब आप कैच-अप पर या बाद में देख रहे हों। गेम दिखाते हैं कि कौन खेल रहा है और कब, पर स्कोर नहीं</string>

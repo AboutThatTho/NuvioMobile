@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" ir dar %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Tvarkyti „Mano sportas“</string>
     <string name="iptv_sports_arrange_my_sports_hint">Jūsų komandų ir lygų eilučių tvarka „Mano sportas“ puslapyje</string>
-    <string name="iptv_sports_your_region">Jūsų regionas</string>
+    <string name="iptv_sports_your_region">Lygos iš</string>
     <string name="iptv_sports_your_region_hint">„Visi įvykiai“ rodo jūsų regiono lygas ir viską, ką stebite</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (šis įrenginys)</string>
     <string name="iptv_sports_hide_scores_hint">Kai žiūrite pakartojimą ar vėliau. Rungtynės rodo, kas žaidžia ir kada, bet ne rezultatą</string>

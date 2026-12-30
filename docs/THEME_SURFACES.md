@@ -92,7 +92,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 322 in 192 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 321 in 191 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -222,8 +222,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
-- `ui/screens/search/`
-  - `SearchRecent.kt`
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -324,7 +322,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 239 in 62 files.
+`NuvioMenuRow`. 238 in 61 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -336,7 +334,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
   - `MuiReorder.kt`
-  - `MuiSearch.kt` ×3
+  - `MuiSearch.kt` ×4
 - `livetv/ondemand/`
   - `PlaylistDownloadsScreen.kt` ×4
 - `livetv/record/`
@@ -382,8 +380,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×7
-- `ui/screens/search/`
-  - `SearchRecent.kt` ×2
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
@@ -716,7 +712,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 183 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 184 in 83 files.
 
 - `./`
   - `MainActivity.kt`
@@ -790,7 +786,7 @@ Other values of the theme (`NuvioTheme.skin`). 183 in 83 files.
 - `ui/screens/plugin/`
   - `PluginRepos.kt` ×2
 - `ui/screens/search/`
-  - `SearchInputField.kt` ×7
+  - `SearchInputField.kt` ×8
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `CustomThemeEditor.kt` ×2

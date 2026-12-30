@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" và thêm %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Sắp xếp Thể thao của tôi</string>
     <string name="iptv_sports_arrange_my_sports_hint">Thứ tự các hàng đội và giải đấu của bạn trên Thể thao của tôi</string>
-    <string name="iptv_sports_your_region">Khu vực của bạn</string>
+    <string name="iptv_sports_your_region">Giải đấu của</string>
     <string name="iptv_sports_your_region_hint">Tất cả sự kiện hiển thị các giải ở khu vực của bạn, cùng mọi thứ bạn theo dõi</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (thiết bị này)</string>
     <string name="iptv_sports_hide_scores_hint">Dành cho khi bạn xem lại hoặc xem sau. Các trận hiển thị đội thi đấu và giờ, nhưng không hiển thị tỉ số</string>

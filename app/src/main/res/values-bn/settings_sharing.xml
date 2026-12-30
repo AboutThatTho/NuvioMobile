@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">ব্যাকআপ প্লেলিস্ট ক্রম</string>
     <string name="sharing_f_live_banner_seconds">ইনফো ব্যানার সময় (সেকেন্ড)</string>
     <string name="sharing_f_live_bar_hidden">লুকানো প্লে বার বোতাম</string>
-    <string name="sharing_f_live_browse_by_channel_name">চ্যানেলের নাম দিয়ে ব্রাউজ করুন</string>
     <string name="sharing_f_live_channel_audio">প্রতি চ্যানেলে অডিও ট্র্যাক</string>
     <string name="sharing_f_live_channel_copies">গ্রুপে চ্যানেলের কপি</string>
     <string name="sharing_f_live_channel_logos">কাস্টম চ্যানেল লোগো</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">বন্ধ করা লোগো উৎস</string>
     <string name="sharing_f_live_mark_playing_channel">চলমান চ্যানেল মার্ক করুন</string>
     <string name="sharing_f_live_overlay_keep_open">তালিকা খোলা রাখুন</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">ওভারলেতে বিবরণ দেখান</string>
     <string name="sharing_f_live_panel_background">প্যানেলের ব্যাকগ্রাউন্ড</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: শেষ তালিকা</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">ছবির আকার</string>
     <string name="sharing_f_live_playlist_refresh_hours">প্লেলিস্ট আপডেট প্রতি (ঘণ্টা)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV গ্রুপে খোলে</string>
     <string name="sharing_f_live_resume_in_preview">প্রিভিউতে প্লে চালিয়ে যান</string>
     <string name="sharing_f_live_reverse_zap">চ্যানেল উপরে/নিচে উল্টান</string>
     <string name="sharing_f_live_search_order">সার্চ ফলাফলের ক্রম</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">পছন্দের চ্যানেল গ্রুপ</string>
     <string name="sharing_f_live_sports_leaguechannels">পছন্দের লিগ চ্যানেল</string>
     <string name="sharing_f_live_sports_teamchannels">পছন্দের টিম চ্যানেল</string>
-    <string name="sharing_f_live_sports_region">অঞ্চল</string>
     <string name="sharing_f_live_sports_remindminutes">আগে মনে করিয়ে দিন (মিনিট)</string>
     <string name="sharing_f_live_sports_remindmyteams">আমার টিমের কথা মনে করিয়ে দিন</string>
     <string name="sharing_f_live_sports_scoredelayseconds">স্কোর দেরি (সেকেন্ড)</string>

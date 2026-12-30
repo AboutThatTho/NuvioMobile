@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Reklámszünetek: %1$d</string>
     <string name="iptv_dvr_status_none">Nem található reklámszünet</string>
     <string name="iptv_dvr_status_failed">Nem sikerült reklámokat keresni</string>
-    <string name="iptv_settings_open_live_tv_on">"Élő TV megnyitása itt"</string>
+    <string name="iptv_settings_open_live_tv_on">Kezdő csoport</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Melyik csoporttal kezdődjön a csatornalista az Élő TV megnyitásakor"</string>
     <string name="iptv_settings_open_group_last">"Utolsó csoport"</string>
     <string name="iptv_settings_open_group_last_desc">"A csoport, amelyben legutóbb csatornát néztél"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Élő TV nézése közben az OK megnyitja a Legutóbbi csatornákat. Nyomd meg újra az OK-t a műsorújsághoz."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK teljes képernyőt nyit"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"Egy műsoron az OK egyenesen teljes képernyőre megy, ahelyett hogy előbb az előnézetben játszaná"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Érkezés a csatornanevekre (mint egy kábelbox)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Csatornaváltás a névlistából</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Egy csoport kiválasztása a csatornanevekre érkezik: a Fel és Le csatornát vált, az OK lejátszik, a Jobbra a műsort mutatja, a Balra visszamegy a csoportokhoz"</string>
-    <string name="iptv_settings_overlay_mode">"Overlay mód"</string>
+    <string name="iptv_settings_overlay_mode">Csatornalista a képen</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Nézés közben a Balra a videó fölött mutatja a csatornákat és műsorokat. Ki: a Balra visszamegy a műsorújsághoz."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Listák nyitva tartása csatornaváltáskor"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Overlay mód, Tartalékok és Multiview: egy másik csatornán az OK átvált rá, és a lista nyitva marad, így tovább lapozhatsz. A lejátszott csatornán az OK vagy a Vissza bezárja."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Overlay: műsor és részletek megjelenítése a lista mellett"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Csatornalista a képen, Tartalék csatornák és Többképes nézet: az OK egy másik csatornán átvált rá, és a lista nyitva marad, így tovább lapozhatsz. Az OK a lejátszott csatornán vagy a Vissza bezárja.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Műsor megjelenítése a lista mellett</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"A kijelölt csatorna közelgő műsorai és az éppen futó műsor, a csatornalista mellett. Ki: csak a lista; a Jobbra továbbra is megnyitja őket."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Csatorna fel/le mozgás ezen belül"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Mely csatornák között lépked a Fel és Le (vagy CH+ és CH−) nézés közben"</string>

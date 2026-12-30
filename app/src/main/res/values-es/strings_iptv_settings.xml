@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"Aquí aparecerán los canales que veas."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK abre a pantalla completa"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"Al pulsar OK sobre un programa, se abre directamente a pantalla completa en lugar de reproducirse primero en la vista previa"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Situarse en los nombres de canales (como en un decodificador)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Cambiar de canal desde la lista de nombres</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Al elegir un grupo, te sitúas en los nombres de canales: Arriba y Abajo cambian de canal, OK reproduce, Derecha muestra la programación e Izquierda vuelve a los grupos"</string>
-    <string name="iptv_settings_overlay_mode">"Modo superpuesto"</string>
+    <string name="iptv_settings_overlay_mode">Lista de canales sobre la imagen</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Al pulsar Izquierda mientras ves un canal, se muestran los canales y la programación sobre el vídeo. Desactivado: Izquierda vuelve a la guía."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Mantener la lista abierta al cambiar de canal"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Modo superposición, Respaldos y Multivista: OK sobre otro canal cambia a él y la lista permanece abierta para que puedas seguir explorando. OK sobre el canal en reproducción o Atrás la cierra."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Superposición: mostrar programación y detalles junto a la lista"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Lista de canales sobre la imagen, Alternativas y Multivista: OK en otro canal cambia a él y la lista sigue abierta, para que puedas seguir pasando. OK en el canal en reproducción o Atrás la cierra.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Mostrar la programación junto a la lista</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Los próximos programas del canal resaltado y el programa en emisión, junto a la lista de canales. Desactivado: solo la lista; Derecha sigue abriéndolos."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Subir/bajar canal se mueve dentro de"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Por qué canales se desplazan Arriba y Abajo (o CH+ y CH−) mientras ves la TV"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">Pausas publicitarias: %1$d</string>
     <string name="iptv_dvr_status_none">No se encontraron pausas publicitarias</string>
     <string name="iptv_dvr_status_failed">No se pudieron buscar anuncios</string>
-    <string name="iptv_settings_open_live_tv_on">"Abrir TV en directo en"</string>
+    <string name="iptv_settings_open_live_tv_on">Grupo inicial</string>
     <string name="iptv_settings_open_live_tv_on_summary">"El grupo con el que empieza la lista de canales al abrir TV en directo"</string>
     <string name="iptv_settings_open_group_last">"Último grupo"</string>
     <string name="iptv_settings_open_group_last_desc">"El grupo en el que viste un canal por última vez"</string>

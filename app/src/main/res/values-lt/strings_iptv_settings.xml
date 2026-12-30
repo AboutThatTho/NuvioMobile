@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Reklamų pertraukos: %1$d</string>
     <string name="iptv_dvr_status_none">Reklamų pertraukų nerasta</string>
     <string name="iptv_dvr_status_failed">Nepavyko ieškoti reklamų</string>
-    <string name="iptv_settings_open_live_tv_on">"Atidaryti tiesioginę TV ties"</string>
+    <string name="iptv_settings_open_live_tv_on">Pradinė grupė</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Nuo kurios grupės prasideda kanalų sąrašas atidarius tiesioginę TV"</string>
     <string name="iptv_settings_open_group_last">"Paskutinė grupė"</string>
     <string name="iptv_settings_open_group_last_desc">"Grupė, kurioje paskutinį kartą žiūrėjote kanalą"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Žiūrint tiesioginę TV, OK atidaro neseniai žiūrėtus kanalus. Dar kartą paspauskite OK, kad atidarytumėte TV gidą."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK atidaro visą ekraną"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"Paspaudus OK ant laidos, iš karto pereinama į visą ekraną, o ne pirmiausia leidžiama peržiūroje"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Sustoti ties kanalų pavadinimais (kaip kabelinės TV priedėlis)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Keisti kanalą iš pavadinimų sąrašo</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Pasirinkus grupę sustojama ties kanalų pavadinimais: Aukštyn ir Žemyn keičia kanalą, OK leidžia, Dešinėn rodo tvarkaraštį, Kairėn grįžta į grupes"</string>
-    <string name="iptv_settings_overlay_mode">"Perdangos režimas"</string>
+    <string name="iptv_settings_overlay_mode">Kanalų sąrašas ant vaizdo</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Žiūrint paspaudus Kairėn, kanalai ir tvarkaraščiai rodomi ant vaizdo. Išjungta: Kairėn grįžta į gidą."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Palikti sąrašus atidarytus keičiant kanalą"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Perdangos režimas, atsarginės kopijos ir Multiview: paspaudus OK ant kito kanalo, į jį perjungiama, o sąrašas lieka atidarytas, kad galėtumėte toliau naršyti. OK ant leidžiamo kanalo arba Atgal jį uždaro."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Perdanga: rodyti tvarkaraštį ir informaciją šalia sąrašo"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Kanalų sąrašas ant vaizdo, atsarginiai kanalai ir Kelių vaizdų režimas: paspaudus OK ant kito kanalo perjungiama į jį, o sąrašas lieka atidarytas, tad galite naršyti toliau. OK ant rodomo kanalo arba Atgal jį uždaro.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Rodyti programą šalia sąrašo</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Pažymėto kanalo būsimos laidos ir tai, kas rodoma dabar, šalia kanalų sąrašo. Išjungta: tik sąrašas; Dešinėn vis tiek jas atidaro."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Kanalas aukštyn / žemyn juda tarp"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Per kuriuos kanalus žingsniuoja Aukštyn ir Žemyn (arba CH+ ir CH−) žiūrint"</string>

@@ -825,6 +825,14 @@ internal fun LiveTvSettingsContent(
                             }
                         }
                     )
+                    val artwork = com.nuvio.tv.livetv.ui.BarPart.POSTER
+                    SettingsToggleRow(
+                        context.getString(R.string.mui_disp_artwork),
+                        context.getString(R.string.mui_disp_artwork_note),
+                        artwork !in com.nuvio.tv.livetv.ui.BarPart.parse(s.guideInfoHidden),
+                        { update { com.nuvio.tv.livetv.ui.BarPart.parse(it.guideInfoHidden).let { cur ->
+                            it.copy(guideInfoHidden = com.nuvio.tv.livetv.ui.BarPart.join(if (artwork in cur) cur - artwork else cur + artwork)) } } }
+                    )
                     SubHeading(context.getString(R.string.iptv_settings_channel_rows))
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_show_channel_names),

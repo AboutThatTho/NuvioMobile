@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" en nog %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Mijn Sport indelen</string>
     <string name="iptv_sports_arrange_my_sports_hint">De volgorde van je team- en competitierijen op Mijn Sport</string>
-    <string name="iptv_sports_your_region">Je regio</string>
+    <string name="iptv_sports_your_region">Competities uit</string>
     <string name="iptv_sports_your_region_hint">Alle evenementen toont de competities van je regio, plus alles wat je volgt</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (dit apparaat)</string>
     <string name="iptv_sports_hide_scores_hint">Voor als je kijkt via terugkijken of later. Wedstrijden tonen wie er speelt en wanneer, maar niet de score</string>

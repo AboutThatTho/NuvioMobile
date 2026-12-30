@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Рекламни паузи: %1$d</string>
     <string name="iptv_dvr_status_none">Няма открити рекламни паузи</string>
     <string name="iptv_dvr_status_failed">Проверката за реклами не бе успешна</string>
-    <string name="iptv_settings_open_live_tv_on">"Отваряне на ТВ на живо в"</string>
+    <string name="iptv_settings_open_live_tv_on">Начална група</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Групата, с която започва списъкът с канали при отваряне на ТВ на живо"</string>
     <string name="iptv_settings_open_group_last">"Последна група"</string>
     <string name="iptv_settings_open_group_last_desc">"Групата, в която последно сте гледали канал"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Докато гледате Live TV, OK отваря Скорошни канали. Натиснете OK отново за програмния водач."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK отваря на цял екран"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK върху предаване отива директно на цял екран, вместо първо да го възпроизведе в прегледа"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Кацане върху имената на каналите (като кабелен декодер)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Смяна на канал от списъка с имена</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Избирането на група каца върху имената на каналите: Нагоре и Надолу сменят канала, OK пуска, Надясно показва програмата, Наляво се връща към групите"</string>
-    <string name="iptv_settings_overlay_mode">"Режим на наслагване"</string>
+    <string name="iptv_settings_overlay_mode">Списък с канали върху картината</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Наляво, докато гледате, показва канали и програми върху видеото. Изкл.: Наляво се връща към програмния водач."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Запазване на списъците отворени при смяна на канала"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Режим на наслагване, Резервни и Multiview: OK върху друг канал превключва към него и списъкът остава отворен, така че можете да продължите да прелиствате. OK върху възпроизвеждащия се канал или Назад го затваря."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Наслагване: показване на програма и подробности до списъка"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Списък с канали върху картината, Резервни канали и Мултиизглед: OK върху друг канал превключва към него и списъкът остава отворен, за да продължите да разглеждате. OK върху текущия канал или „Назад“ го затваря.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Показване на програмата до списъка</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Предстоящите предавания на маркирания канал и какво се излъчва сега, до списъка с канали. Изкл.: само списъкът; Надясно все още ги отваря."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Канал нагоре / надолу се движи в рамките на"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"През кои канали минават Нагоре и Надолу (или CH+ и CH−), докато гледате"</string>

@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Reklamepauser: %1$d</string>
     <string name="iptv_dvr_status_none">Ingen reklamepauser fundet</string>
     <string name="iptv_dvr_status_failed">Kunne ikke søge efter reklamer</string>
-    <string name="iptv_settings_open_live_tv_on">"Åbn Live TV på"</string>
+    <string name="iptv_settings_open_live_tv_on">Startgruppe</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Hvilken gruppe kanallisten starter på, når du åbner Live TV"</string>
     <string name="iptv_settings_open_group_last">"Seneste gruppe"</string>
     <string name="iptv_settings_open_group_last_desc">"Gruppen, du sidst så en kanal i"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Mens du ser Live TV, åbner OK Seneste kanaler. Tryk på OK igen for TV-guiden."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK åbner fuld skærm"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK på et program går direkte til fuld skærm i stedet for først at afspille det i forhåndsvisningen"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Land på kanalnavne (som en kabelboks)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Skift kanal fra navnelisten</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Når du vælger en gruppe, lander du på kanalnavnene: Op og Ned skifter kanal, OK afspiller, Højre viser programoversigten, Venstre går tilbage til grupperne"</string>
-    <string name="iptv_settings_overlay_mode">"Overlaytilstand"</string>
+    <string name="iptv_settings_overlay_mode">Kanalliste oven på billedet</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Venstre under afspilning viser kanaler og programoversigter oven på videoen. Fra: Venstre går tilbage til guiden."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Hold lister åbne ved kanalskift"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Overlaytilstand, Backups og Multiview: OK på en anden kanal skifter til den, og listen forbliver åben, så du kan blive ved med at bladre. OK på den kanal, der afspilles, eller Tilbage lukker den."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Overlay: Vis programoversigt og detaljer ved siden af listen"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Kanalliste oven på billedet, Reservekanaler og Multivisning: OK på en anden kanal skifter til den, og listen bliver stående, så du kan bladre videre. OK på den afspillede kanal eller Tilbage lukker den.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Vis programoversigten ved siden af listen</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Den markerede kanals kommende programmer og det, der vises nu, ved siden af kanallisten. Fra: kun listen; Højre åbner dem stadig."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Kanal op / ned bevæger sig inden for"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Hvilke kanaler Op og Ned (eller CH+ og CH−) bladrer igennem under afspilning"</string>

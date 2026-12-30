@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">グループのアイコン</string>
     <string name="mui_set_group_icons">グループのアイコン</string>
     <string name="mui_set_group_icons_summary">新しいデザインで各グループの前に表示される国旗やアイコン。</string>
-    <string name="sharing_f_live_open_live_tv_tab">ライブTVを開くタブ</string>
-    <string name="mui_set_open_tab">ライブTVを開くタブ</string>
+    <string name="mui_set_open_tab">最初に開くページ</string>
     <string name="mui_set_open_tab_summary">新しいデザインを開いたときのタブ：番組表、チャンネル一覧、または前回使ったタブ。</string>
     <string name="mui_set_open_tab_last">前回のタブ</string>
     <string name="mui_groups">グループ</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">グループ、チャンネル、番組表、外観</string>
     <string name="mui_disp_tab_groups">グループとチャンネル</string>
     <string name="mui_disp_tab_look">外観とフィルター</string>
-    <string name="mui_disp_open_group">開くグループ</string>
+    <string name="mui_disp_open_group">最初に開くグループ</string>
     <string name="mui_disp_group_list">グループ一覧</string>
     <string name="mui_disp_both_tabs">両方のタブ</string>
     <string name="mui_disp_group_icons_note">左側の国旗とアイコン</string>

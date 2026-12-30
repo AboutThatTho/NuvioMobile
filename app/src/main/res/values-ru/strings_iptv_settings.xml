@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"Здесь появятся каналы, которые вы смотрите."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK открывает на весь экран"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK на передаче сразу открывает её на весь экран, без воспроизведения в предпросмотре"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Переходить к названиям каналов (как на приставке)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Переключать каналы из списка названий</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"При выборе группы фокус переходит к названиям каналов: «Вверх» и «Вниз» переключают канал, OK запускает, «Вправо» показывает программу, «Влево» возвращает к группам"</string>
-    <string name="iptv_settings_overlay_mode">"Режим наложения"</string>
+    <string name="iptv_settings_overlay_mode">Список каналов поверх картинки</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"«Влево» во время просмотра показывает каналы и программу поверх видео. Выключено: «Влево» возвращает в телегид."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Не закрывать список при смене канала"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Режим наложения, резервные каналы и мультиэкран: OK на другом канале переключает на него, а список остаётся открытым, чтобы листать дальше. OK на текущем канале или «Назад» закрывает его."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Наложение: показывать программу и подробности рядом со списком"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Список каналов поверх картинки, Запасные каналы и Мультипросмотр: OK на другом канале переключает на него, а список остаётся открытым, чтобы листать дальше. OK на текущем канале или «Назад» закрывает его.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Показывать программу рядом со списком</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Предстоящие передачи выделенного канала и то, что идёт сейчас, рядом со списком каналов. Выключено: только список; «Вправо» всё равно их открывает."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Переключение каналов в пределах"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"По каким каналам переключают «Вверх» и «Вниз» (или CH+ и CH−) во время просмотра"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">Рекламные паузы: %1$d</string>
     <string name="iptv_dvr_status_none">Рекламные паузы не найдены</string>
     <string name="iptv_dvr_status_failed">Не удалось найти рекламу</string>
-    <string name="iptv_settings_open_live_tv_on">"Открывать ТВ в прямом эфире на"</string>
+    <string name="iptv_settings_open_live_tv_on">Начальная группа</string>
     <string name="iptv_settings_open_live_tv_on_summary">"С какой группы начинается список каналов при открытии ТВ в прямом эфире"</string>
     <string name="iptv_settings_open_group_last">"Последняя группа"</string>
     <string name="iptv_settings_open_group_last_desc">"Группа, в которой вы последний раз смотрели канал"</string>

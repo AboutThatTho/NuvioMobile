@@ -204,7 +204,7 @@
     <string name="sharing_f_live_backup_source_order">Backup Playlist Order</string>
     <string name="sharing_f_live_banner_seconds">Info Banner Time (seconds)</string>
     <string name="sharing_f_live_bar_hidden">Hidden Play Bar Buttons</string>
-    <string name="sharing_f_live_browse_by_channel_name">Browse by Channel Name</string>
+    <string name="sharing_f_live_browse_by_channel_name">@string/iptv_settings_land_on_channel_names_like_a_cable_box</string>
     <string name="sharing_f_live_channel_audio">Audio Track Per Channel</string>
     <string name="sharing_f_live_channel_copies">Channel Copies in Groups</string>
     <string name="sharing_f_live_channel_logos">Custom Channel Logos</string>
@@ -236,7 +236,7 @@
     <string name="sharing_f_live_mark_playing_channel">Mark the Playing Channel</string>
     <string name="sharing_f_live_overlay_keep_open">Keep List Open</string>
     <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Show Details in Overlay</string>
+    <string name="sharing_f_live_overlay_show_details">@string/iptv_settings_overlay_show_schedule_and_details_beside_the_list</string>
     <string name="sharing_f_live_panel_background">Panel Background</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: Last List</string>
@@ -245,7 +245,7 @@
     <string name="sharing_f_live_picture_shapes">Picture Shapes</string>
     <string name="sharing_f_live_playlist_refresh_hours">Playlist Update Every (hours)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV Opens on Group</string>
+    <string name="sharing_f_live_open_group">@string/iptv_settings_open_live_tv_on</string>
     <string name="sharing_f_live_resume_in_preview">Keep Playing in Preview</string>
     <string name="sharing_f_live_reverse_zap">Reverse Channel Up/Down</string>
     <string name="sharing_f_live_search_order">Search Result Order</string>
@@ -690,7 +690,7 @@
     <string name="sharing_f_live_sports_preferredgroups">Preferred Channel Groups</string>
     <string name="sharing_f_live_sports_leaguechannels">Preferred League Channels</string>
     <string name="sharing_f_live_sports_teamchannels">Preferred Team Channels</string>
-    <string name="sharing_f_live_sports_region">Region</string>
+    <string name="sharing_f_live_sports_region">@string/iptv_sports_your_region</string>
     <string name="sharing_f_live_sports_remindminutes">Remind Me Before (minutes)</string>
     <string name="sharing_f_live_sports_remindmyteams">Remind Me About My Teams</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Score Delay (seconds)</string>

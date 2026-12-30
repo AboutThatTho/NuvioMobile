@@ -71,12 +71,12 @@ In the guide's **Gear** (Guide display), the arrows move between the switches an
 
 ### Live TV with the Modern Interface
 
-Live TV opens on the **Guide** (Settings › Live TV › Opening Live TV › **Open Live TV on tab**: Guide, Channels or the one used last).
+Live TV opens on the **Guide** (Settings › Live TV › Opening Live TV › **Starting Page**: Guide, Channels or the one used last).
 
 | Button | Guide tab |
 |---|---|
 | **Back** on a show that isn't on now (later, earlier or another day) | Back to what's on now on the same channel and the guide returns to its normal start, dropping the earlier hours that holding ◀ loaded (another day: back to today first) |
-| **Browse by channel name** on (Settings › Live TV) | **▲ / ▼** move between channel names · **▶** goes to the show on now · **◀** (tap) or **Back** from the shows goes back to the name · **OK** on a name plays the channel · Hold **OK** on a name: channel options |
+| **Change Channel From the Names List** on (Settings › Live TV) | **▲ / ▼** move between channel names · **▶** goes to the show on now · **◀** (tap) or **Back** from the shows goes back to the name · **OK** on a name plays the channel · Hold **OK** on a name: channel options |
 | **◀** (tap) on the show that's on now (on any channel), on the first show of a row, or **Back** on a show that's on now | The group list slides in on the left and pushes the guide over, with the highlight on the group you are in. A tap never goes back into earlier shows |
 | **▲ / ▼** in the group list | One group at a time; the guide shows each group as you pass it (an empty group, such as an empty Favorites, only shows when you press **OK** on it). **▲** from the first group reaches **Search** (above the groups, level with the times) |
 | **OK** on **Search** | Type a channel name or number: the guide shows only the channels that match, then the channels showing a show by that name now or in the next day (**Back** returns to your group) |
@@ -157,6 +157,8 @@ Turn on **Simple Live TV** in **Settings → Live TV → Playback → Opening & 
 **Remote buttons** shows **Open recent channels** as the default short OK action in Simple Live TV. You can also assign it to another button on the Live TV screen.
 
 ### Overlay mode
+(**Channel List Over the Picture** in Settings › Live TV.)
+
 | Button | Action |
 |---|---|
 | **▲ / ▼** | Channels (in a show's info, read the whole description) |

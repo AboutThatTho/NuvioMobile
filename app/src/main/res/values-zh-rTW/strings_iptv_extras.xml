@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" 還有 %1$d 個"</string>
     <string name="iptv_sports_arrange_my_sports">整理我的體育</string>
     <string name="iptv_sports_arrange_my_sports_hint">你的球隊和聯賽行在“我的體育”中的順序</string>
-    <string name="iptv_sports_your_region">你的地區</string>
+    <string name="iptv_sports_your_region">聯賽地區</string>
     <string name="iptv_sports_your_region_hint">“全部賽事”顯示你所在地區的聯賽，以及你關注的所有內容</string>
     <string name="iptv_sports_region_name_this_tv">%1$s（此裝置）</string>
     <string name="iptv_sports_hide_scores_hint">適用於回看或稍後觀看時。比賽會顯示對陣雙方和時間，但不顯示比分</string>

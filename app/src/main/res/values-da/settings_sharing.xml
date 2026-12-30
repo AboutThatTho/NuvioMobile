@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Playlistrækkefølge for reserver</string>
     <string name="sharing_f_live_banner_seconds">Infobannertid (sekunder)</string>
     <string name="sharing_f_live_bar_hidden">Skjulte knapper i afspilningsbjælken</string>
-    <string name="sharing_f_live_browse_by_channel_name">Gennemse efter kanalnavn</string>
     <string name="sharing_f_live_channel_audio">Lydspor pr. kanal</string>
     <string name="sharing_f_live_channel_copies">Kanalkopier i grupper</string>
     <string name="sharing_f_live_channel_logos">Brugerdefinerede kanallogoer</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Logokilder slået fra</string>
     <string name="sharing_f_live_mark_playing_channel">Markér den kanal, der afspilles</string>
     <string name="sharing_f_live_overlay_keep_open">Hold listen åben</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Vis detaljer i overlay</string>
     <string name="sharing_f_live_panel_background">Panelbaggrund</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Hurtigkanaler: seneste liste</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Billedformer</string>
     <string name="sharing_f_live_playlist_refresh_hours">Playlistopdatering hver (timer)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV åbner på gruppe</string>
     <string name="sharing_f_live_resume_in_preview">Bliv ved med at afspille i forhåndsvisning</string>
     <string name="sharing_f_live_reverse_zap">Omvend kanal op/ned</string>
     <string name="sharing_f_live_search_order">Rækkefølge for søgeresultater</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Foretrukne kanalgrupper</string>
     <string name="sharing_f_live_sports_leaguechannels">Foretrukne ligakanaler</string>
     <string name="sharing_f_live_sports_teamchannels">Foretrukne holdkanaler</string>
-    <string name="sharing_f_live_sports_region">Region</string>
     <string name="sharing_f_live_sports_remindminutes">Påmind mig før (minutter)</string>
     <string name="sharing_f_live_sports_remindmyteams">Påmind mig om mine hold</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Resultatforsinkelse (sekunder)</string>

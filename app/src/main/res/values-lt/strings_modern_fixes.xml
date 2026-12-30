@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Grupių piktogramos</string>
     <string name="mui_set_group_icons">Grupių piktogramos</string>
     <string name="mui_set_group_icons_summary">Vėliava ar piktograma prieš kiekvieną grupę naujoje išvaizdoje.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Kortelė atidarant tiesioginę TV</string>
-    <string name="mui_set_open_tab">Atidaryti tiesioginę TV kortelėje</string>
+    <string name="mui_set_open_tab">Pradinis puslapis</string>
     <string name="mui_set_open_tab_summary">Kortelė, kurioje atsidaro nauja išvaizda: Gidas, Kanalų sąrašas arba paskutinė naudota.</string>
     <string name="mui_set_open_tab_last">Paskutinė naudota</string>
     <string name="mui_groups">Grupės</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Grupės, kanalai, gidas ir išvaizda</string>
     <string name="mui_disp_tab_groups">Grupės ir kanalai</string>
     <string name="mui_disp_tab_look">Išvaizda ir filtrai</string>
-    <string name="mui_disp_open_group">Atidaryti grupėje</string>
+    <string name="mui_disp_open_group">Pradinė grupė</string>
     <string name="mui_disp_group_list">Grupių sąrašas</string>
     <string name="mui_disp_both_tabs">abi kortelės</string>
     <string name="mui_disp_group_icons_note">Vėliavos ir piktogramos kairėje</string>

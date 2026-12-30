@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" и ещё %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Упорядочить «Мой спорт»</string>
     <string name="iptv_sports_arrange_my_sports_hint">Порядок строк ваших команд и лиг в «Моём спорте»</string>
-    <string name="iptv_sports_your_region">Ваш регион</string>
+    <string name="iptv_sports_your_region">Лиги из</string>
     <string name="iptv_sports_your_region_hint">«Все события» показывает лиги вашего региона плюс то, что вы отслеживаете</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (это устройство)</string>
     <string name="iptv_sports_hide_scores_hint">Для просмотра из архива или позже. У игр показывается, кто играет и когда, но не счёт</string>

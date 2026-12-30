@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Urutan playlist cadangan</string>
     <string name="sharing_f_live_banner_seconds">Waktu banner info (detik)</string>
     <string name="sharing_f_live_bar_hidden">Tombol bilah putar tersembunyi</string>
-    <string name="sharing_f_live_browse_by_channel_name">Telusuri berdasarkan nama saluran</string>
     <string name="sharing_f_live_channel_audio">Trek audio per saluran</string>
     <string name="sharing_f_live_channel_copies">Salinan saluran dalam grup</string>
     <string name="sharing_f_live_channel_logos">Logo saluran kustom</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Sumber logo dinonaktifkan</string>
     <string name="sharing_f_live_mark_playing_channel">Tandai saluran yang sedang diputar</string>
     <string name="sharing_f_live_overlay_keep_open">Biarkan daftar tetap terbuka</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Tampilkan detail di overlay</string>
     <string name="sharing_f_live_panel_background">Latar panel</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: daftar terakhir</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Bentuk gambar</string>
     <string name="sharing_f_live_playlist_refresh_hours">Perbarui playlist setiap (jam)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV membuka di grup</string>
     <string name="sharing_f_live_resume_in_preview">Tetap putar di pratinjau</string>
     <string name="sharing_f_live_reverse_zap">Balik saluran naik/turun</string>
     <string name="sharing_f_live_search_order">Urutan hasil pencarian</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Grup saluran pilihan</string>
     <string name="sharing_f_live_sports_leaguechannels">Saluran liga pilihan</string>
     <string name="sharing_f_live_sports_teamchannels">Saluran tim pilihan</string>
-    <string name="sharing_f_live_sports_region">Wilayah</string>
     <string name="sharing_f_live_sports_remindminutes">Ingatkan saya sebelum (menit)</string>
     <string name="sharing_f_live_sports_remindmyteams">Ingatkan saya tentang tim saya</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Penundaan skor (detik)</string>

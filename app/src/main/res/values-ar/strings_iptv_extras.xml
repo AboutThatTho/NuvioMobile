@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" و%1$d أخرى"</string>
     <string name="iptv_sports_arrange_my_sports">ترتيب رياضتي</string>
     <string name="iptv_sports_arrange_my_sports_hint">ترتيب صفوف فرقك ودورياتك في «رياضتي»</string>
-    <string name="iptv_sports_your_region">منطقتك</string>
+    <string name="iptv_sports_your_region">الدوريات من</string>
     <string name="iptv_sports_your_region_hint">«كل الأحداث» يعرض دوريات منطقتك، إضافة إلى كل ما تتابعه</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (هذا الجهاز)</string>
     <string name="iptv_sports_hide_scores_hint">للمشاهدة عبر إعادة المشاهدة أو لاحقًا. تعرض المباريات من يلعب ومتى، ولكن دون النتيجة</string>

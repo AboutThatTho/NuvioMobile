@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" och %1$d till"</string>
     <string name="iptv_sports_arrange_my_sports">Ordna Min sport</string>
     <string name="iptv_sports_arrange_my_sports_hint">Ordningen på dina lag- och ligarader på Min sport</string>
-    <string name="iptv_sports_your_region">Din region</string>
+    <string name="iptv_sports_your_region">Ligor från</string>
     <string name="iptv_sports_your_region_hint">Alla evenemang visar din regions ligor, plus allt du följer</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (den här enheten)</string>
     <string name="iptv_sports_hide_scores_hint">För när du tittar på catch-up eller senare. Matcher visar vem som spelar och när, men inte resultatet</string>

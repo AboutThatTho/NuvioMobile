@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"視聴したチャンネルがここに表示されます。"</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK で全画面"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"番組で OK を押すと、プレビューで再生せずにすぐ全画面になります"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"チャンネル名に移動（ケーブルボックス風）"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">名前の一覧からチャンネルを切り替え</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"グループを選ぶとチャンネル名に移動します: 上下でチャンネル変更、OK で再生、右で番組表、左でグループに戻ります"</string>
-    <string name="iptv_settings_overlay_mode">"オーバーレイモード"</string>
+    <string name="iptv_settings_overlay_mode">映像に重ねるチャンネル一覧</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"視聴中に左を押すと、映像の上にチャンネルと番組表を表示します。オフ: 左で番組表に戻ります。"</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"チャンネルを変えても一覧を開いたまま"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"オーバーレイ、バックアップ、マルチビュー: 別のチャンネルで OK を押すと切り替わり、一覧は開いたままなので続けて切り替えられます。再生中のチャンネルで OK を押すか、戻るで閉じます。"</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"オーバーレイ: 一覧の横に番組表と詳細を表示"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">映像に重ねるチャンネル一覧、予備チャンネル、マルチビュー: 別のチャンネルで OK を押すと切り替わり、一覧は開いたままなので続けて選べます。再生中のチャンネルで OK か「戻る」で閉じます。</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">一覧の横に番組表を表示</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"チャンネル一覧の横に、選択中のチャンネルのこの先の番組と放送中の内容を表示します。オフ: 一覧のみ。右で開くこともできます。"</string>
     <string name="iptv_settings_channel_up_down_moves_within">"チャンネル上下の範囲"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"視聴中に上下（または CH+ と CH−）で切り替わるチャンネル"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">CM: %1$d 回</string>
     <string name="iptv_dvr_status_none">CMは見つかりませんでした</string>
     <string name="iptv_dvr_status_failed">CMを検出できませんでした</string>
-    <string name="iptv_settings_open_live_tv_on">"ライブTVを開くグループ"</string>
+    <string name="iptv_settings_open_live_tv_on">最初に開くグループ</string>
     <string name="iptv_settings_open_live_tv_on_summary">"ライブTVを開いたときにチャンネルリストが表示するグループ"</string>
     <string name="iptv_settings_open_group_last">"前回のグループ"</string>
     <string name="iptv_settings_open_group_last_desc">"最後にチャンネルを視聴したグループ"</string>

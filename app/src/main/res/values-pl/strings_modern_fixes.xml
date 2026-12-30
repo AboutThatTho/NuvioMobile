@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Ikony grup</string>
     <string name="mui_set_group_icons">Ikony grup</string>
     <string name="mui_set_group_icons_summary">Flaga lub ikona przed każdą grupą w nowym wyglądzie.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Karta przy otwieraniu TV na żywo</string>
-    <string name="mui_set_open_tab">Otwieraj TV na żywo na karcie</string>
+    <string name="mui_set_open_tab">Strona startowa</string>
     <string name="mui_set_open_tab_summary">Karta, na której otwiera się nowy wygląd: Przewodnik, lista Kanałów lub ostatnio używana.</string>
     <string name="mui_set_open_tab_last">Ostatnio używana</string>
     <string name="mui_groups">Grupy</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Grupy, kanały, przewodnik i wygląd</string>
     <string name="mui_disp_tab_groups">Grupy i kanały</string>
     <string name="mui_disp_tab_look">Wygląd i filtry</string>
-    <string name="mui_disp_open_group">Otwieraj na grupie</string>
+    <string name="mui_disp_open_group">Grupa startowa</string>
     <string name="mui_disp_group_list">Lista grup</string>
     <string name="mui_disp_both_tabs">obie karty</string>
     <string name="mui_disp_group_icons_note">Flagi i ikony po lewej</string>

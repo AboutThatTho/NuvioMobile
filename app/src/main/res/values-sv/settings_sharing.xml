@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Spellisteordning för reserver</string>
     <string name="sharing_f_live_banner_seconds">Tid för infobanner (sekunder)</string>
     <string name="sharing_f_live_bar_hidden">Dolda knappar i uppspelningsfältet</string>
-    <string name="sharing_f_live_browse_by_channel_name">Bläddra efter kanalnamn</string>
     <string name="sharing_f_live_channel_audio">Ljudspår per kanal</string>
     <string name="sharing_f_live_channel_copies">Kanalkopior i grupper</string>
     <string name="sharing_f_live_channel_logos">Anpassade kanallogotyper</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Avstängda logotypkällor</string>
     <string name="sharing_f_live_mark_playing_channel">Markera kanalen som spelas</string>
     <string name="sharing_f_live_overlay_keep_open">Behåll listan öppen</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Visa detaljer i överlagring</string>
     <string name="sharing_f_live_panel_background">Panelbakgrund</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Snabbkanaler: senaste listan</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Bildformer</string>
     <string name="sharing_f_live_playlist_refresh_hours">Uppdatera spellista var (timmar)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV öppnar på grupp</string>
     <string name="sharing_f_live_resume_in_preview">Fortsätt spela i förhandsvisning</string>
     <string name="sharing_f_live_reverse_zap">Vänd kanal upp/ner</string>
     <string name="sharing_f_live_search_order">Ordning för sökresultat</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Föredragna kanalgrupper</string>
     <string name="sharing_f_live_sports_leaguechannels">Föredragna ligakanaler</string>
     <string name="sharing_f_live_sports_teamchannels">Föredragna lagkanaler</string>
-    <string name="sharing_f_live_sports_region">Region</string>
     <string name="sharing_f_live_sports_remindminutes">Påminn mig före (minuter)</string>
     <string name="sharing_f_live_sports_remindmyteams">Påminn mig om mina lag</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Resultatfördröjning (sekunder)</string>

@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more"> și încă %1$d</string>
     <string name="iptv_sports_arrange_my_sports">Aranjează Sportul meu</string>
     <string name="iptv_sports_arrange_my_sports_hint">Ordinea rândurilor echipelor și ligilor tale în Sportul meu</string>
-    <string name="iptv_sports_your_region">Regiunea ta</string>
+    <string name="iptv_sports_your_region">Ligi din</string>
     <string name="iptv_sports_your_region_hint">Toate evenimentele arată ligile din regiunea ta, plus tot ce urmărești</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (acest dispozitiv)</string>
     <string name="iptv_sports_hide_scores_hint">Pentru când urmărești din reluare sau mai târziu. Meciurile arată cine joacă și când, dar nu și scorul</string>

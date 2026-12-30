@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more"> и още %1$d</string>
     <string name="iptv_sports_arrange_my_sports">Подреди Моят спорт</string>
     <string name="iptv_sports_arrange_my_sports_hint">Редът на редовете с отборите и лигите ви в Моят спорт</string>
-    <string name="iptv_sports_your_region">Вашият регион</string>
+    <string name="iptv_sports_your_region">Лиги от</string>
     <string name="iptv_sports_your_region_hint">Всички събития показва лигите от вашия регион, плюс всичко, което следвате</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (това устройство)</string>
     <string name="iptv_sports_hide_scores_hint">За когато гледате от архива или по-късно. Мачовете показват кой играе и кога, но не и резултата</string>

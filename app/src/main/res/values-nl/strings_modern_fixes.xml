@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Groepspictogrammen</string>
     <string name="mui_set_group_icons">Groepspictogrammen</string>
     <string name="mui_set_group_icons_summary">De vlag of het pictogram voor elke groep in de nieuwe weergave.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Tabblad bij openen van Live TV</string>
-    <string name="mui_set_open_tab">Live TV openen op tabblad</string>
+    <string name="mui_set_open_tab">Startpagina</string>
     <string name="mui_set_open_tab_summary">Het tabblad waarop de nieuwe weergave opent: de Gids, de Zenderlijst of het laatst gebruikte.</string>
     <string name="mui_set_open_tab_last">Laatst gebruikt</string>
     <string name="mui_groups">Groepen</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Groepen, zenders, gids en uiterlijk</string>
     <string name="mui_disp_tab_groups">Groepen &amp; zenders</string>
     <string name="mui_disp_tab_look">Uiterlijk &amp; filters</string>
-    <string name="mui_disp_open_group">Openen op groep</string>
+    <string name="mui_disp_open_group">Startgroep</string>
     <string name="mui_disp_group_list">Groepenlijst</string>
     <string name="mui_disp_both_tabs">beide tabbladen</string>
     <string name="mui_disp_group_icons_note">Vlaggen en pictogrammen links</string>

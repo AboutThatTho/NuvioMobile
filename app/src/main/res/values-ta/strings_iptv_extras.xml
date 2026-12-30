@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" மற்றும் %1$d மேலும்"</string>
     <string name="iptv_sports_arrange_my_sports">என் விளையாட்டை ஒழுங்கமைக்கவும்</string>
     <string name="iptv_sports_arrange_my_sports_hint">என் விளையாட்டு பக்கத்தில் உங்கள் அணிகள் மற்றும் லீக்குகளின் வரிசைகளின் வரிசை</string>
-    <string name="iptv_sports_your_region">உங்கள் பகுதி</string>
+    <string name="iptv_sports_your_region">லீக்குகள் உள்ள இடம்</string>
     <string name="iptv_sports_your_region_hint">அனைத்து நிகழ்வுகளும் உங்கள் பகுதியின் லீக்குகளையும், நீங்கள் பின்தொடரும் எதையும் காட்டும்</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (இந்த சாதனம்)</string>
     <string name="iptv_sports_hide_scores_hint">கேட்ச்-அப்பில் அல்லது பிறகு பார்க்கும்போது. விளையாட்டுகள் யார் விளையாடுகிறார்கள், எப்போது என்பதைக் காட்டும், ஆனால் மதிப்பெண்ணைக் காட்டாது</string>

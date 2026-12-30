@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">ترتيب قوائم الاحتياطية</string>
     <string name="sharing_f_live_banner_seconds">مدة شريط المعلومات (ثوانٍ)</string>
     <string name="sharing_f_live_bar_hidden">أزرار شريط التشغيل المخفية</string>
-    <string name="sharing_f_live_browse_by_channel_name">التصفح باسم القناة</string>
     <string name="sharing_f_live_channel_audio">المسار الصوتي لكل قناة</string>
     <string name="sharing_f_live_channel_copies">نُسخ القنوات في المجموعات</string>
     <string name="sharing_f_live_channel_logos">شعارات قنوات مخصصة</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">مصادر الشعارات المتوقفة</string>
     <string name="sharing_f_live_mark_playing_channel">تمييز القناة العاملة</string>
     <string name="sharing_f_live_overlay_keep_open">إبقاء القائمة مفتوحة</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">إظهار التفاصيل في التراكب</string>
     <string name="sharing_f_live_panel_background">خلفية اللوحة</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">القنوات السريعة: آخر قائمة</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">أشكال الصورة</string>
     <string name="sharing_f_live_playlist_refresh_hours">تحديث قائمة التشغيل كل (ساعات)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">يفتح Live TV على مجموعة</string>
     <string name="sharing_f_live_resume_in_preview">إبقاء التشغيل في المعاينة</string>
     <string name="sharing_f_live_reverse_zap">عكس القناة للأعلى/الأسفل</string>
     <string name="sharing_f_live_search_order">ترتيب نتائج البحث</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">مجموعات القنوات المفضلة</string>
     <string name="sharing_f_live_sports_leaguechannels">قنوات الدوريات المفضلة</string>
     <string name="sharing_f_live_sports_teamchannels">قنوات الفرق المفضلة</string>
-    <string name="sharing_f_live_sports_region">المنطقة</string>
     <string name="sharing_f_live_sports_remindminutes">ذكّرني قبل (دقائق)</string>
     <string name="sharing_f_live_sports_remindmyteams">ذكّرني بفرقي</string>
     <string name="sharing_f_live_sports_scoredelayseconds">تأخير النتيجة (ثوانٍ)</string>

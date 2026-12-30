@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Atsarginių kanalų grojaraščio tvarka</string>
     <string name="sharing_f_live_banner_seconds">Informacinės juostos rodymo laikas (sekundėmis)</string>
     <string name="sharing_f_live_bar_hidden">Paslėpti leidimo juostos mygtukai</string>
-    <string name="sharing_f_live_browse_by_channel_name">Naršyti pagal kanalo pavadinimą</string>
     <string name="sharing_f_live_channel_audio">Garso takelis kiekvienam kanalui</string>
     <string name="sharing_f_live_channel_copies">Kanalų kopijos grupėse</string>
     <string name="sharing_f_live_channel_logos">Pasirinktiniai kanalų logotipai</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Išjungti logotipų šaltiniai</string>
     <string name="sharing_f_live_mark_playing_channel">Pažymėti leidžiamą kanalą</string>
     <string name="sharing_f_live_overlay_keep_open">Palikti sąrašą atidarytą</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Rodyti išsamius duomenis perdangoje</string>
     <string name="sharing_f_live_panel_background">Skydelio fonas</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: paskutinis sąrašas</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Vaizdo formos</string>
     <string name="sharing_f_live_playlist_refresh_hours">Grojaraščio atnaujinimas kas (valandų)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV atsidaro grupėje</string>
     <string name="sharing_f_live_resume_in_preview">Tęsti leidimą peržiūroje</string>
     <string name="sharing_f_live_reverse_zap">Apversti kanalų aukštyn/žemyn</string>
     <string name="sharing_f_live_search_order">Paieškos rezultatų tvarka</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Pageidaujamos kanalų grupės</string>
     <string name="sharing_f_live_sports_leaguechannels">Pageidaujami lygos kanalai</string>
     <string name="sharing_f_live_sports_teamchannels">Pageidaujami komandos kanalai</string>
-    <string name="sharing_f_live_sports_region">Regionas</string>
     <string name="sharing_f_live_sports_remindminutes">Priminti prieš (minutėmis)</string>
     <string name="sharing_f_live_sports_remindmyteams">Priminti apie mano komandas</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Rezultato vėlavimas (sekundėmis)</string>

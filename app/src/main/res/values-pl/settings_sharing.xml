@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Kolejność playlist kopii zapasowych</string>
     <string name="sharing_f_live_banner_seconds">Czas banera informacyjnego (sekundy)</string>
     <string name="sharing_f_live_bar_hidden">Ukryte przyciski paska odtwarzania</string>
-    <string name="sharing_f_live_browse_by_channel_name">Przeglądaj po nazwie kanału</string>
     <string name="sharing_f_live_channel_audio">Ścieżka audio dla kanału</string>
     <string name="sharing_f_live_channel_copies">Kopie kanałów w grupach</string>
     <string name="sharing_f_live_channel_logos">Własne logo kanałów</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Wyłączone źródła logo</string>
     <string name="sharing_f_live_mark_playing_channel">Oznacz odtwarzany kanał</string>
     <string name="sharing_f_live_overlay_keep_open">Zostaw listę otwartą</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Pokaż szczegóły w nakładce</string>
     <string name="sharing_f_live_panel_background">Tło panelu</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: ostatnia lista</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Kształty obrazu</string>
     <string name="sharing_f_live_playlist_refresh_hours">Aktualizacja playlisty co (godziny)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV otwiera się na grupie</string>
     <string name="sharing_f_live_resume_in_preview">Zostaw odtwarzanie w podglądzie</string>
     <string name="sharing_f_live_reverse_zap">Odwróć kanał góra/dół</string>
     <string name="sharing_f_live_search_order">Kolejność wyników wyszukiwania</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Preferowane grupy kanałów</string>
     <string name="sharing_f_live_sports_leaguechannels">Preferowane kanały lig</string>
     <string name="sharing_f_live_sports_teamchannels">Preferowane kanały drużyn</string>
-    <string name="sharing_f_live_sports_region">Region</string>
     <string name="sharing_f_live_sports_remindminutes">Przypomnij mi wcześniej (minuty)</string>
     <string name="sharing_f_live_sports_remindmyteams">Przypominaj mi o moich drużynach</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Opóźnienie wyników (sekundy)</string>

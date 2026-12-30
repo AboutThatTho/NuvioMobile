@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Pushime reklamash: %1$d</string>
     <string name="iptv_dvr_status_none">Nuk u gjetën pushime reklamash</string>
     <string name="iptv_dvr_status_failed">Reklamat nuk mund të kontrolloheshin</string>
-    <string name="iptv_settings_open_live_tv_on">"Hap TV-në live te"</string>
+    <string name="iptv_settings_open_live_tv_on">Grupi fillestar</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Grupi me të cilin fillon lista e kanaleve kur hap TV-në live"</string>
     <string name="iptv_settings_open_group_last">"Grupi i fundit"</string>
     <string name="iptv_settings_open_group_last_desc">"Grupi ku ke parë së fundi një kanal"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Kur shikon Live TV, OK hap kanalet e fundit. Shtyp OK sërish për udhëzuesin e programeve."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK hap ekranin e plotë"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK në një shfaqje shkon drejt në ekran të plotë, në vend që ta luajë fillimisht në parapamje"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Zbrit te emrat e kanaleve (si dekoder kabllor)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Ndrysho kanal nga lista e emrave</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Zgjedhja e një grupi zbret te emrat e kanaleve: Lart dhe Poshtë ndërrojnë kanalin, OK luan, Djathtas shfaq orarin, Majtas kthehet te grupet"</string>
-    <string name="iptv_settings_overlay_mode">"Modaliteti mbivendosës"</string>
+    <string name="iptv_settings_overlay_mode">Lista e kanaleve mbi figurë</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Majtas gjatë shikimit shfaq kanalet dhe oraret mbi video. E çaktivizuar: Majtas kthehet te udhëzuesi."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Mbaj listat hapur kur ndërron kanalin"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Modaliteti mbivendosës, rezervat dhe Multiview: OK në një kanal tjetër kalon te ai dhe lista mbetet hapur, që të vazhdosh të shfletosh. OK në kanalin që luhet ose Prapa e mbyll."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Mbivendosje: Shfaq orarin dhe hollësitë pranë listës"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Lista e kanaleve mbi figurë, Kanalet rezervë dhe Shikim i shumëfishtë: OK te një kanal tjetër kalon tek ai dhe lista mbetet hapur, që të vazhdosh të shfletosh. OK te kanali që po luhet ose Prapa e mbyll.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Shfaq programin përbri listës</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Shfaqjet e ardhshme të kanalit të theksuar dhe çfarë transmetohet tani, pranë listës së kanaleve. E çaktivizuar: vetëm lista; Djathtas ende i hap."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Kanal Lart / Poshtë lëviz brenda"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Nëpër cilat kanale kalojnë Lart dhe Poshtë (ose CH+ dhe CH−) gjatë shikimit"</string>

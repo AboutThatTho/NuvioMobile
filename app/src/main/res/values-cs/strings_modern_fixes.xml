@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Ikony skupin</string>
     <string name="mui_set_group_icons">Ikony skupin</string>
     <string name="mui_set_group_icons_summary">Vlajka nebo ikona před každou skupinou v novém vzhledu.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Karta při otevření živé TV</string>
-    <string name="mui_set_open_tab">Otevřít živou TV na kartě</string>
+    <string name="mui_set_open_tab">Úvodní stránka</string>
     <string name="mui_set_open_tab_summary">Karta, na které se nový vzhled otevře: Průvodce, seznam Kanálů nebo naposledy použitá.</string>
     <string name="mui_set_open_tab_last">Naposledy použitá</string>
     <string name="mui_groups">Skupiny</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Skupiny, kanály, průvodce a vzhled</string>
     <string name="mui_disp_tab_groups">Skupiny a kanály</string>
     <string name="mui_disp_tab_look">Vzhled a filtry</string>
-    <string name="mui_disp_open_group">Otevřít ve skupině</string>
+    <string name="mui_disp_open_group">Úvodní skupina</string>
     <string name="mui_disp_group_list">Seznam skupin</string>
     <string name="mui_disp_both_tabs">obě karty</string>
     <string name="mui_disp_group_icons_note">Vlajky a ikony vlevo</string>

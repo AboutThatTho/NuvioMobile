@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" ועוד %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">סידור הספורט שלי</string>
     <string name="iptv_sports_arrange_my_sports_hint">הסדר של שורות הקבוצות והליגות שלכם בספורט שלי</string>
-    <string name="iptv_sports_your_region">האזור שלכם</string>
+    <string name="iptv_sports_your_region">ליגות מ</string>
     <string name="iptv_sports_your_region_hint">כל האירועים מציג את הליגות של האזור שלכם, פלוס כל מה שאתם עוקבים אחריו</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (המכשיר הזה)</string>
     <string name="iptv_sports_hide_scores_hint">למקרה שאתם צופים בצפייה חוזרת או מאוחר יותר. משחקים מציגים מי משחק ומתי, אבל לא את התוצאה</string>

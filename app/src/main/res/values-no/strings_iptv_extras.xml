@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" og %1$d til"</string>
     <string name="iptv_sports_arrange_my_sports">Ordne Min sports</string>
     <string name="iptv_sports_arrange_my_sports_hint">Rekkefølgen på lag- og ligaradene dine på Min sports</string>
-    <string name="iptv_sports_your_region">Din region</string>
+    <string name="iptv_sports_your_region">Ligaer fra</string>
     <string name="iptv_sports_your_region_hint">Alle arrangementer viser regionens ligaer, pluss alt du følger</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (denne enheten)</string>
     <string name="iptv_sports_hide_scores_hint">For når du ser på catch-up eller senere. Kamper viser hvem som spiller og når, men ikke resultatet</string>

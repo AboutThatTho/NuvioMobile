@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">أيقونات المجموعات</string>
     <string name="mui_set_group_icons">أيقونات المجموعات</string>
     <string name="mui_set_group_icons_summary">العلم أو الأيقونة أمام كل مجموعة في الشكل الجديد.</string>
-    <string name="sharing_f_live_open_live_tv_tab">علامة التبويب التي يفتح عليها البث المباشر</string>
-    <string name="mui_set_open_tab">فتح البث المباشر على علامة التبويب</string>
+    <string name="mui_set_open_tab">صفحة البداية</string>
     <string name="mui_set_open_tab_summary">علامة التبويب التي يفتح عليها الشكل الجديد: الدليل أو قائمة القنوات أو آخر ما استخدمته.</string>
     <string name="mui_set_open_tab_last">آخر ما استُخدم</string>
     <string name="mui_groups">المجموعات</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">المجموعات والقنوات والدليل والمظهر</string>
     <string name="mui_disp_tab_groups">المجموعات والقنوات</string>
     <string name="mui_disp_tab_look">المظهر والفلاتر</string>
-    <string name="mui_disp_open_group">الفتح على مجموعة</string>
+    <string name="mui_disp_open_group">مجموعة البداية</string>
     <string name="mui_disp_group_list">قائمة المجموعات</string>
     <string name="mui_disp_both_tabs">كلتا علامتي التبويب</string>
     <string name="mui_disp_group_icons_note">الأعلام والأيقونات على اليسار</string>

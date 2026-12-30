@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Pictograme grupuri</string>
     <string name="mui_set_group_icons">Pictograme grupuri</string>
     <string name="mui_set_group_icons_summary">Steagul sau pictograma din fața fiecărui grup în noul aspect.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Fila la deschiderea TV live</string>
-    <string name="mui_set_open_tab">Deschide TV live pe fila</string>
+    <string name="mui_set_open_tab">Pagina de pornire</string>
     <string name="mui_set_open_tab_summary">Fila pe care se deschide noul aspect: Ghidul, lista de Canale sau ultima folosită.</string>
     <string name="mui_set_open_tab_last">Ultima folosită</string>
     <string name="mui_groups">Grupuri</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Grupuri, canale, ghid și aspect</string>
     <string name="mui_disp_tab_groups">Grupuri și canale</string>
     <string name="mui_disp_tab_look">Aspect și filtre</string>
-    <string name="mui_disp_open_group">Deschide pe grupul</string>
+    <string name="mui_disp_open_group">Grupul de pornire</string>
     <string name="mui_disp_group_list">Lista de grupuri</string>
     <string name="mui_disp_both_tabs">ambele file</string>
     <string name="mui_disp_group_icons_note">Steaguri și pictograme în stânga</string>

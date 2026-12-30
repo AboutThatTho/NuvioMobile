@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">分组图标</string>
     <string name="mui_set_group_icons">分组图标</string>
     <string name="mui_set_group_icons_summary">新界面中每个分组前的国旗或图标。</string>
-    <string name="sharing_f_live_open_live_tv_tab">直播电视打开的标签页</string>
-    <string name="mui_set_open_tab">直播电视打开时的标签页</string>
+    <string name="mui_set_open_tab">起始页面</string>
     <string name="mui_set_open_tab_summary">新界面打开时的标签页：节目指南、频道列表或上次使用的标签页。</string>
     <string name="mui_set_open_tab_last">上次使用</string>
     <string name="mui_groups">分组</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">分组、频道、指南和外观</string>
     <string name="mui_disp_tab_groups">分组和频道</string>
     <string name="mui_disp_tab_look">外观和筛选</string>
-    <string name="mui_disp_open_group">打开时的分组</string>
+    <string name="mui_disp_open_group">起始分组</string>
     <string name="mui_disp_group_list">分组列表</string>
     <string name="mui_disp_both_tabs">两个标签页</string>
     <string name="mui_disp_group_icons_note">左侧的国旗和图标</string>

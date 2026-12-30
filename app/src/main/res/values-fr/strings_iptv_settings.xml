@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"Les chaînes que vous regardez apparaîtront ici."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK ouvre en plein écran"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK sur un programme passe directement en plein écran, au lieu de le lire d’abord dans l’aperçu"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Arriver sur les noms des chaînes (comme un décodeur)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Changer de chaîne depuis la liste des noms</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Choisir un groupe vous place sur les noms des chaînes : Haut et Bas changent de chaîne, OK lit, Droite affiche les programmes, Gauche revient aux groupes"</string>
-    <string name="iptv_settings_overlay_mode">"Mode superposé"</string>
+    <string name="iptv_settings_overlay_mode">Liste des chaînes sur l’image</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Gauche pendant le visionnage affiche les chaînes et les programmes par-dessus la vidéo. Désactivé : Gauche revient au guide."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Garder la liste ouverte en changeant de chaîne"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Mode superposé, Secours et Multivue : OK sur une autre chaîne la lance et la liste reste ouverte, pour continuer à zapper. OK sur la chaîne en cours ou Retour la ferme."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Superposé : afficher les programmes et détails à côté de la liste"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Liste des chaînes sur l’image, Secours et Multivue : OK sur une autre chaîne y passe et la liste reste ouverte, pour continuer à zapper. OK sur la chaîne en cours ou Retour la ferme.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Afficher le programme à côté de la liste</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Les prochains programmes de la chaîne sélectionnée et ce qui passe maintenant, à côté de la liste des chaînes. Désactivé : seulement la liste ; Droite les ouvre quand même."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Chaîne +/− se déplace dans"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Les chaînes que Haut et Bas (ou CH+ et CH−) parcourent pendant le visionnage"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">Pages de publicité : %1$d</string>
     <string name="iptv_dvr_status_none">Aucune page de publicité trouvée</string>
     <string name="iptv_dvr_status_failed">Impossible de rechercher les publicités</string>
-    <string name="iptv_settings_open_live_tv_on">"Ouvrir la TV en direct sur"</string>
+    <string name="iptv_settings_open_live_tv_on">Groupe de départ</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Le groupe par lequel commence la liste des chaînes à l'ouverture de la TV en direct"</string>
     <string name="iptv_settings_open_group_last">"Dernier groupe"</string>
     <string name="iptv_settings_open_group_last_desc">"Le groupe où vous avez regardé une chaîne en dernier"</string>

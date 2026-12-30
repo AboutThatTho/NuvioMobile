@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">סמלי קבוצות</string>
     <string name="mui_set_group_icons">סמלי קבוצות</string>
     <string name="mui_set_group_icons_summary">הדגל או הסמל לפני כל קבוצה במראה החדש.</string>
-    <string name="sharing_f_live_open_live_tv_tab">הכרטיסייה שבה נפתחת הטלוויזיה החיה</string>
-    <string name="mui_set_open_tab">פתח טלוויזיה חיה בכרטיסייה</string>
+    <string name="mui_set_open_tab">דף פתיחה</string>
     <string name="mui_set_open_tab_summary">הכרטיסייה שבה נפתח המראה החדש: המדריך, רשימת הערוצים או האחרונה שבה השתמשת.</string>
     <string name="mui_set_open_tab_last">האחרונה בשימוש</string>
     <string name="mui_groups">קבוצות</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">קבוצות, ערוצים, מדריך ומראה</string>
     <string name="mui_disp_tab_groups">קבוצות וערוצים</string>
     <string name="mui_disp_tab_look">מראה ומסננים</string>
-    <string name="mui_disp_open_group">פתח בקבוצה</string>
+    <string name="mui_disp_open_group">קבוצת פתיחה</string>
     <string name="mui_disp_group_list">רשימת קבוצות</string>
     <string name="mui_disp_both_tabs">שתי הכרטיסיות</string>
     <string name="mui_disp_group_icons_note">דגלים וסמלים משמאל</string>

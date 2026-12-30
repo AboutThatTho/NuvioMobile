@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Ikonat e grupeve</string>
     <string name="mui_set_group_icons">Ikonat e grupeve</string>
     <string name="mui_set_group_icons_summary">Flamuri ose ikona para çdo grupi në pamjen e re.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Skeda kur hapet TV live</string>
-    <string name="mui_set_open_tab">Hap TV live në skedën</string>
+    <string name="mui_set_open_tab">Faqja fillestare</string>
     <string name="mui_set_open_tab_summary">Skeda ku hapet pamja e re: Udhëzuesi, lista e Kanaleve ose e fundit që përdorët.</string>
     <string name="mui_set_open_tab_last">E fundit e përdorur</string>
     <string name="mui_groups">Grupet</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Grupet, kanalet, udhëzuesi dhe pamja</string>
     <string name="mui_disp_tab_groups">Grupet dhe kanalet</string>
     <string name="mui_disp_tab_look">Pamja dhe filtrat</string>
-    <string name="mui_disp_open_group">Hap te grupi</string>
+    <string name="mui_disp_open_group">Grupi fillestar</string>
     <string name="mui_disp_group_list">Lista e grupeve</string>
     <string name="mui_disp_both_tabs">të dyja skedat</string>
     <string name="mui_disp_group_icons_note">Flamujt dhe ikonat majtas</string>

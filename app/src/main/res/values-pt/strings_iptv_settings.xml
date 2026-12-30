@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"Os canais que você assistir aparecerão aqui."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK abre em tela cheia"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK num programa vai direto para a tela cheia, em vez de reproduzi-lo primeiro na prévia"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Cair nos nomes dos canais (como um decodificador)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Mudar de canal pela lista de nomes</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Escolher um grupo leva aos nomes dos canais: Para cima e Para baixo trocam de canal, OK reproduz, Direita mostra a programação, Esquerda volta aos grupos"</string>
-    <string name="iptv_settings_overlay_mode">"Modo sobreposto"</string>
+    <string name="iptv_settings_overlay_mode">Lista de canais sobre a imagem</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Esquerda enquanto assiste mostra canais e programação sobre o vídeo. Desligado: Esquerda volta ao guia."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Manter a lista aberta ao trocar de canal"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Modo sobreposto, Reservas e Multiview: OK em outro canal troca para ele e a lista continua aberta, para você seguir zapeando. OK no canal em reprodução ou Voltar fecha a lista."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Sobreposto: mostrar programação e detalhes ao lado da lista"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Lista de canais sobre a imagem, Alternativas e Multivista: OK noutro canal muda para ele e a lista continua aberta, para poder continuar a percorrer. OK no canal em reprodução ou Voltar fecha-a.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Mostrar a programação ao lado da lista</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Os próximos programas do canal destacado e o que está passando agora, ao lado da lista de canais. Desligado: só a lista; Direita ainda os abre."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Canal +/− navega dentro de"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Por quais canais Para cima e Para baixo (ou CH+ e CH−) passam enquanto você assiste"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">Intervalos publicitários: %1$d</string>
     <string name="iptv_dvr_status_none">Nenhum intervalo publicitário encontrado</string>
     <string name="iptv_dvr_status_failed">Não foi possível procurar anúncios</string>
-    <string name="iptv_settings_open_live_tv_on">"Abrir TV em direto em"</string>
+    <string name="iptv_settings_open_live_tv_on">Grupo inicial</string>
     <string name="iptv_settings_open_live_tv_on_summary">"O grupo em que a lista de canais começa ao abrir a TV em direto"</string>
     <string name="iptv_settings_open_group_last">"Último grupo"</string>
     <string name="iptv_settings_open_group_last_desc">"O grupo em que viu um canal pela última vez"</string>

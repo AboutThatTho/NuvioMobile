@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Reklamni blokovi: %1$d</string>
     <string name="iptv_dvr_status_none">Nisu pronađeni reklamni blokovi</string>
     <string name="iptv_dvr_status_failed">Provjera reklama nije uspjela</string>
-    <string name="iptv_settings_open_live_tv_on">"Otvori TV uživo na"</string>
+    <string name="iptv_settings_open_live_tv_on">Početna grupa</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Grupa kojom popis kanala počinje kad otvorite TV uživo"</string>
     <string name="iptv_settings_open_group_last">"Zadnja grupa"</string>
     <string name="iptv_settings_open_group_last_desc">"Grupa u kojoj ste zadnji put gledali kanal"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Dok gledaš Live TV, OK otvara Nedavne kanale. Pritisni OK ponovno za TV vodič."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK otvara preko cijelog zaslona"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK na emisiji ide izravno preko cijelog zaslona, umjesto da je prvo reproducira u pregledu"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Sleti na nazive kanala (kao kabelski prijamnik)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Promijeni kanal s popisa naziva</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Odabir grupe slijeće na nazive kanala: Gore i Dolje mijenjaju kanal, OK reproducira, Desno prikazuje raspored, Lijevo se vraća na grupe"</string>
-    <string name="iptv_settings_overlay_mode">"Način preklapanja"</string>
+    <string name="iptv_settings_overlay_mode">Popis kanala preko slike</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Lijevo tijekom gledanja prikazuje kanale i rasporede preko videa. Isključeno: Lijevo se vraća na vodič."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Zadrži popise otvorene pri mijenjanju kanala"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Način preklapanja, Sigurnosne kopije i Multiview: OK na drugom kanalu prebacuje na njega i popis ostaje otvoren, pa možeš nastaviti listati. OK na kanalu koji se reproducira ili Natrag zatvara ga."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Preklapanje: prikaži raspored i detalje pokraj popisa"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Popis kanala preko slike, Rezervni kanali i Višestruki prikaz: OK na drugom kanalu prebacuje na njega, a popis ostaje otvoren pa možete listati dalje. OK na kanalu koji se reproducira ili Natrag zatvara ga.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Prikaži raspored uz popis</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Nadolazeće emisije istaknutog kanala i što je sada na programu, pokraj popisa kanala. Isključeno: samo popis; Desno ih i dalje otvara."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Kanal gore / dolje kreće se unutar"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Kroz koje kanale prolaze Gore i Dolje (ili CH+ i CH−) tijekom gledanja"</string>

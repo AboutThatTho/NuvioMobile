@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">バックアッププレイリストの順序</string>
     <string name="sharing_f_live_banner_seconds">情報バナーの表示時間（秒）</string>
     <string name="sharing_f_live_bar_hidden">非表示の再生バーボタン</string>
-    <string name="sharing_f_live_browse_by_channel_name">チャンネル名で探す</string>
     <string name="sharing_f_live_channel_audio">チャンネルごとの音声トラック</string>
     <string name="sharing_f_live_channel_copies">グループ内のチャンネルのコピー</string>
     <string name="sharing_f_live_channel_logos">カスタムチャンネルロゴ</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">オフにしたロゴソース</string>
     <string name="sharing_f_live_mark_playing_channel">再生中のチャンネルに印を付ける</string>
     <string name="sharing_f_live_overlay_keep_open">リストを開いたままにする</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">オーバーレイに詳細を表示</string>
     <string name="sharing_f_live_panel_background">パネルの背景</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">クイックチャンネル: 最後のリスト</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">画面の形</string>
     <string name="sharing_f_live_playlist_refresh_hours">プレイリストの更新間隔（時間）</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV で開くグループ</string>
     <string name="sharing_f_live_resume_in_preview">プレビューで再生を続ける</string>
     <string name="sharing_f_live_reverse_zap">チャンネル上下を反転</string>
     <string name="sharing_f_live_search_order">検索結果の順序</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">優先チャンネルグループ</string>
     <string name="sharing_f_live_sports_leaguechannels">優先リーグチャンネル</string>
     <string name="sharing_f_live_sports_teamchannels">優先チームチャンネル</string>
-    <string name="sharing_f_live_sports_region">地域</string>
     <string name="sharing_f_live_sports_remindminutes">何分前に通知するか（分）</string>
     <string name="sharing_f_live_sports_remindmyteams">自分のチームについて通知</string>
     <string name="sharing_f_live_sports_scoredelayseconds">スコアの遅延（秒）</string>

@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Ordre des playlists de secours</string>
     <string name="sharing_f_live_banner_seconds">Durée de la bannière d’infos (secondes)</string>
     <string name="sharing_f_live_bar_hidden">Boutons masqués de la barre de lecture</string>
-    <string name="sharing_f_live_browse_by_channel_name">Parcourir par nom de chaîne</string>
     <string name="sharing_f_live_channel_audio">Piste audio par chaîne</string>
     <string name="sharing_f_live_channel_copies">Copies de chaînes dans les groupes</string>
     <string name="sharing_f_live_channel_logos">Logos de chaînes personnalisés</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Sources de logos désactivées</string>
     <string name="sharing_f_live_mark_playing_channel">Marquer la chaîne en cours de lecture</string>
     <string name="sharing_f_live_overlay_keep_open">Garder la liste ouverte</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Afficher les détails en superposition</string>
     <string name="sharing_f_live_panel_background">Fond du panneau</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Chaînes rapides : dernière liste</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Formats d’image</string>
     <string name="sharing_f_live_playlist_refresh_hours">Mise à jour des playlists toutes les (heures)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV s’ouvre sur le groupe</string>
     <string name="sharing_f_live_resume_in_preview">Continuer la lecture dans l’aperçu</string>
     <string name="sharing_f_live_reverse_zap">Inverser Chaîne +/−</string>
     <string name="sharing_f_live_search_order">Ordre des résultats de recherche</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Groupes de chaînes préférés</string>
     <string name="sharing_f_live_sports_leaguechannels">Chaînes de ligues préférées</string>
     <string name="sharing_f_live_sports_teamchannels">Chaînes d’équipes préférées</string>
-    <string name="sharing_f_live_sports_region">Région</string>
     <string name="sharing_f_live_sports_remindminutes">Me rappeler avant (minutes)</string>
     <string name="sharing_f_live_sports_remindmyteams">Me rappeler les matchs de mes équipes</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Délai des scores (secondes)</string>

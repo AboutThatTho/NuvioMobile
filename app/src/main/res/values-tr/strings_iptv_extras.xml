@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" ve %1$d tane daha"</string>
     <string name="iptv_sports_arrange_my_sports">Sporlarım\'ı Düzenle</string>
     <string name="iptv_sports_arrange_my_sports_hint">Takımlarının ve liglerinin Sporlarım\'daki satır sırası</string>
-    <string name="iptv_sports_your_region">Bölgen</string>
+    <string name="iptv_sports_your_region">Ligler</string>
     <string name="iptv_sports_your_region_hint">Tüm Etkinlikler bölgenin liglerini ve takip ettiğin her şeyi gösterir</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (bu cihaz)</string>
     <string name="iptv_sports_hide_scores_hint">Geriye dönük yayınla veya daha sonra izlerken kullanılır. Maçlar kimin oynadığını ve ne zaman olduğunu gösterir ama skoru göstermez</string>

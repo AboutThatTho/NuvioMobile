@@ -189,7 +189,7 @@
     <string name="iptv_calendar_ok_watches">OK assiste (ou grava, se ainda não começou lá) · Segure OK para gravar</string>
     <string name="iptv_calendar_uses_channel_now_on">%1$s usa %2$s a partir de agora</string>
     <string name="iptv_calendar_uses_guide_channels_again">%1$s volta a usar os canais encontrados no seu guia</string>
-    <string name="iptv_sports_your_region">Sua região</string>
+    <string name="iptv_sports_your_region">Ligas de</string>
     <string name="iptv_sports_your_region_hint">Todos os eventos mostra as ligas da sua região, além de tudo que você segue</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (este dispositivo)</string>
     <string name="iptv_sports_score_delay">Atraso do placar</string>

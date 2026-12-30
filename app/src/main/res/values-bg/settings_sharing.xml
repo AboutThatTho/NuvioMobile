@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Ред на плейлистите на резервните канали</string>
     <string name="sharing_f_live_banner_seconds">Време на информационния банер (секунди)</string>
     <string name="sharing_f_live_bar_hidden">Скрити бутони на лентата за възпроизвеждане</string>
-    <string name="sharing_f_live_browse_by_channel_name">Преглед по име на канала</string>
     <string name="sharing_f_live_channel_audio">Аудио пътека за всеки канал</string>
     <string name="sharing_f_live_channel_copies">Копия на каналите в групите</string>
     <string name="sharing_f_live_channel_logos">Потребителски лога на каналите</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Изключени източници на лога</string>
     <string name="sharing_f_live_mark_playing_channel">Отбелязване на възпроизвеждащия се канал</string>
     <string name="sharing_f_live_overlay_keep_open">Списъкът да остане отворен</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Показване на подробности в панела</string>
     <string name="sharing_f_live_panel_background">Фон на панела</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Бързи канали: последен списък</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Форми на картината</string>
     <string name="sharing_f_live_playlist_refresh_hours">Актуализиране на плейлиста на всеки (часове)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV се отваря на група</string>
     <string name="sharing_f_live_resume_in_preview">Възпроизвеждането да продължи в прегледа</string>
     <string name="sharing_f_live_reverse_zap">Обръщане на каналите нагоре/надолу</string>
     <string name="sharing_f_live_search_order">Ред на резултатите от търсенето</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Предпочитани групи канали</string>
     <string name="sharing_f_live_sports_leaguechannels">Предпочитани канали на лиги</string>
     <string name="sharing_f_live_sports_teamchannels">Предпочитани канали на отбори</string>
-    <string name="sharing_f_live_sports_region">Регион</string>
     <string name="sharing_f_live_sports_remindminutes">Напомняне преди (минути)</string>
     <string name="sharing_f_live_sports_remindmyteams">Напомняне за моите отбори</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Забавяне на резултата (секунди)</string>

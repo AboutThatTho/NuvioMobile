@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Reklamné prestávky: %1$d</string>
     <string name="iptv_dvr_status_none">Nenašli sa žiadne reklamné prestávky</string>
     <string name="iptv_dvr_status_failed">Reklamy sa nepodarilo skontrolovať</string>
-    <string name="iptv_settings_open_live_tv_on">"Otvoriť živé TV na"</string>
+    <string name="iptv_settings_open_live_tv_on">Úvodná skupina</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Skupina, ktorou začína zoznam kanálov pri otvorení živého TV"</string>
     <string name="iptv_settings_open_group_last">"Posledná skupina"</string>
     <string name="iptv_settings_open_group_last_desc">"Skupina, v ktorej ste naposledy sledovali kanál"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"Pri sledovaní Live TV otvorí OK nedávne kanály. Stlačte OK znova pre TV sprievodcu."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK otvorí celú obrazovku"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK na programe prejde priamo na celú obrazovku namiesto prehrania v náhľade najprv"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Pristáť na názvoch kanálov (ako káblový prijímač)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Prepínať kanály zo zoznamu názvov</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Výber skupiny pristane na názvoch kanálov: Hore a Dole menia kanál, OK prehrá, Vpravo zobrazí program, Vľavo sa vráti na skupiny"</string>
-    <string name="iptv_settings_overlay_mode">"Režim prekrytia"</string>
+    <string name="iptv_settings_overlay_mode">Zoznam kanálov cez obraz</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Vľavo pri sledovaní zobrazí kanály a programy cez video. Vypnuté: Vľavo sa vráti do sprievodcu."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Ponechať zoznamy otvorené pri zmene kanála"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Režim prekrytia, zálohy a Multiview: OK na inom kanáli naň prepne a zoznam zostane otvorený, aby ste mohli ďalej prechádzať. OK na prehrávanom kanáli alebo Späť ho zatvorí."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Prekrytie: Zobrazovať program a podrobnosti vedľa zoznamu"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Zoznam kanálov cez obraz, Záložné kanály a Viac obrazov: OK na inom kanáli naň prepne a zoznam zostane otvorený, takže môžete listovať ďalej. OK na prehrávanom kanáli alebo Späť ho zavrie.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Zobraziť program vedľa zoznamu</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Nadchádzajúce programy zvýrazneného kanála a čo ide teraz, vedľa zoznamu kanálov. Vypnuté: len zoznam; Vpravo ich stále otvorí."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Kanál hore / dole sa pohybuje v rámci"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Ktorými kanálmi Hore a Dole (alebo CH+ a CH−) prechádzajú pri sledovaní"</string>

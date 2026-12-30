@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" dhe %1$d të tjera"</string>
     <string name="iptv_sports_arrange_my_sports">Rregullo Sportet e mia</string>
     <string name="iptv_sports_arrange_my_sports_hint">Rendi i rreshtave të skuadrave dhe ligave tuaja te Sportet e mia</string>
-    <string name="iptv_sports_your_region">Rajoni juaj</string>
+    <string name="iptv_sports_your_region">Ligat nga</string>
     <string name="iptv_sports_your_region_hint">Të gjitha ngjarjet tregon ligat e rajonit tuaj, plus çdo gjë që ndiqni</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (kjo pajisje)</string>
     <string name="iptv_sports_hide_scores_hint">Për kur po shikoni me catch-up ose më vonë. Ndeshjet tregojnë kush po luan dhe kur, por jo rezultatin</string>

@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Rendi i listës së kanaleve të rezervave</string>
     <string name="sharing_f_live_banner_seconds">Koha e banerit të informacionit (sekonda)</string>
     <string name="sharing_f_live_bar_hidden">Butonat e fshehur të shiritit të luajtjes</string>
-    <string name="sharing_f_live_browse_by_channel_name">Shfleto sipas emrit të kanalit</string>
     <string name="sharing_f_live_channel_audio">Pista audio për kanal</string>
     <string name="sharing_f_live_channel_copies">Kopjet e kanaleve në grupe</string>
     <string name="sharing_f_live_channel_logos">Logot e personalizuara të kanaleve</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Burimet e logove të fikura</string>
     <string name="sharing_f_live_mark_playing_channel">Shëno kanalin që po luan</string>
     <string name="sharing_f_live_overlay_keep_open">Mbaj listën hapur</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Shfaq detajet në mbivendosje</string>
     <string name="sharing_f_live_panel_background">Sfondi i panelit</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Kanalet e shpejta: lista e fundit</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Format e figurës</string>
     <string name="sharing_f_live_playlist_refresh_hours">Përditësimi i listës së kanaleve çdo (orë)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV hapet te grupi</string>
     <string name="sharing_f_live_resume_in_preview">Vazhdo luajtjen në parapamje</string>
     <string name="sharing_f_live_reverse_zap">Kthe mbrapsht kanalin lart/poshtë</string>
     <string name="sharing_f_live_search_order">Rendi i rezultateve të kërkimit</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Grupet e preferuara të kanaleve</string>
     <string name="sharing_f_live_sports_leaguechannels">Kanalet e preferuara të ligave</string>
     <string name="sharing_f_live_sports_teamchannels">Kanalet e preferuara të ekipeve</string>
-    <string name="sharing_f_live_sports_region">Rajoni</string>
     <string name="sharing_f_live_sports_remindminutes">Më kujto përpara (minuta)</string>
     <string name="sharing_f_live_sports_remindmyteams">Më kujto për ekipet e mia</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Vonesa e rezultateve (sekonda)</string>

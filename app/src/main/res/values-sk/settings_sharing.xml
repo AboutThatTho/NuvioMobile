@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Poradie playlistov záloh</string>
     <string name="sharing_f_live_banner_seconds">Doba zobrazenia informačného banneru (sekundy)</string>
     <string name="sharing_f_live_bar_hidden">Skryté tlačidlá lišty prehrávania</string>
-    <string name="sharing_f_live_browse_by_channel_name">Prehliadať podľa názvu kanála</string>
     <string name="sharing_f_live_channel_audio">Zvuková stopa pre každý kanál</string>
     <string name="sharing_f_live_channel_copies">Kópie kanálov v skupinách</string>
     <string name="sharing_f_live_channel_logos">Vlastné logá kanálov</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Vypnuté zdroje log</string>
     <string name="sharing_f_live_mark_playing_channel">Označiť prehrávaný kanál</string>
     <string name="sharing_f_live_overlay_keep_open">Nechať zoznam otvorený</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Zobraziť podrobnosti v prekrytí</string>
     <string name="sharing_f_live_panel_background">Pozadie panela</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Rýchle kanály: posledný zoznam</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Tvary obrazu</string>
     <string name="sharing_f_live_playlist_refresh_hours">Aktualizácia playlistu každých (hodín)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV sa otvorí na skupine</string>
     <string name="sharing_f_live_resume_in_preview">Nechať hrať v náhľade</string>
     <string name="sharing_f_live_reverse_zap">Obrátiť prepínanie kanálov hore/dole</string>
     <string name="sharing_f_live_search_order">Poradie výsledkov vyhľadávania</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Preferované skupiny kanálov</string>
     <string name="sharing_f_live_sports_leaguechannels">Preferované kanály líg</string>
     <string name="sharing_f_live_sports_teamchannels">Preferované kanály tímov</string>
-    <string name="sharing_f_live_sports_region">Región</string>
     <string name="sharing_f_live_sports_remindminutes">Pripomenúť vopred (minúty)</string>
     <string name="sharing_f_live_sports_remindmyteams">Pripomenúť mi moje tímy</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Oneskorenie skóre (sekundy)</string>

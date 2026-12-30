@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Thứ tự danh sách phát dự phòng</string>
     <string name="sharing_f_live_banner_seconds">Thời gian biểu ngữ thông tin (giây)</string>
     <string name="sharing_f_live_bar_hidden">Nút thanh phát đã ẩn</string>
-    <string name="sharing_f_live_browse_by_channel_name">Duyệt theo tên kênh</string>
     <string name="sharing_f_live_channel_audio">Rãnh âm thanh theo kênh</string>
     <string name="sharing_f_live_channel_copies">Bản sao kênh trong nhóm</string>
     <string name="sharing_f_live_channel_logos">Logo kênh tùy chỉnh</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Nguồn logo đã tắt</string>
     <string name="sharing_f_live_mark_playing_channel">Đánh dấu kênh đang phát</string>
     <string name="sharing_f_live_overlay_keep_open">Giữ danh sách mở</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Hiện chi tiết trong lớp phủ</string>
     <string name="sharing_f_live_panel_background">Nền bảng</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Kênh nhanh: danh sách cuối</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Hình dạng hình ảnh</string>
     <string name="sharing_f_live_playlist_refresh_hours">Cập nhật danh sách phát mỗi (giờ)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV mở ở nhóm</string>
     <string name="sharing_f_live_resume_in_preview">Giữ phát trong xem trước</string>
     <string name="sharing_f_live_reverse_zap">Đảo ngược kênh lên/xuống</string>
     <string name="sharing_f_live_search_order">Thứ tự kết quả tìm kiếm</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Nhóm kênh ưu tiên</string>
     <string name="sharing_f_live_sports_leaguechannels">Kênh giải đấu ưu tiên</string>
     <string name="sharing_f_live_sports_teamchannels">Kênh đội ưu tiên</string>
-    <string name="sharing_f_live_sports_region">Khu vực</string>
     <string name="sharing_f_live_sports_remindminutes">Nhắc tôi trước (phút)</string>
     <string name="sharing_f_live_sports_remindmyteams">Nhắc tôi về các đội của tôi</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Độ trễ tỷ số (giây)</string>

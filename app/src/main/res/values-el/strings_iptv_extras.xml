@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" και %1$d ακόμα"</string>
     <string name="iptv_sports_arrange_my_sports">Τακτοποίηση των Αθλημάτων μου</string>
     <string name="iptv_sports_arrange_my_sports_hint">Η σειρά των σειρών των ομάδων και των λιγκών σας στα Αθλήματά μου</string>
-    <string name="iptv_sports_your_region">Η περιοχή σας</string>
+    <string name="iptv_sports_your_region">Πρωταθλήματα από</string>
     <string name="iptv_sports_your_region_hint">Το «Όλα τα γεγονότα» δείχνει τις λίγκες της περιοχής σας, συν ό,τι ακολουθείτε</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (αυτή η συσκευή)</string>
     <string name="iptv_sports_hide_scores_hint">Για όταν παρακολουθείτε σε catch-up ή αργότερα. Οι αγώνες δείχνουν ποιοι παίζουν και πότε, αλλά όχι το σκορ</string>

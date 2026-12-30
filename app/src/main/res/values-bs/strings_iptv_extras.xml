@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" i još %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Rasporedi Moj sport</string>
     <string name="iptv_sports_arrange_my_sports_hint">Redoslijed redova vaših timova i liga u Moj sport</string>
-    <string name="iptv_sports_your_region">Vaša regija</string>
+    <string name="iptv_sports_your_region">Lige iz</string>
     <string name="iptv_sports_your_region_hint">Svi događaji prikazuju lige vaše regije, plus sve što pratite</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (ovaj uređaj)</string>
     <string name="iptv_sports_hide_scores_hint">Za kad gledate iz catch-upa ili kasnije. Utakmice prikazuju ko igra i kada, ali ne i rezultat</string>

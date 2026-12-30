@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" og %1$d mere"</string>
     <string name="iptv_sports_arrange_my_sports">Arranger Min Sport</string>
     <string name="iptv_sports_arrange_my_sports_hint">Rækkefølgen af dine holds og ligaers rækker under Min Sport</string>
-    <string name="iptv_sports_your_region">Din region</string>
+    <string name="iptv_sports_your_region">Ligaer fra</string>
     <string name="iptv_sports_your_region_hint">Alle begivenheder viser din regions ligaer plus alt, du følger</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (denne enhed)</string>
     <string name="iptv_sports_hide_scores_hint">Til når du ser på catch-up eller senere. Kampe viser, hvem der spiller, og hvornår, men ikke resultatet</string>

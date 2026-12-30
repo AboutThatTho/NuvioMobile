@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Csoportikonok</string>
     <string name="mui_set_group_icons">Csoportikonok</string>
     <string name="mui_set_group_icons_summary">A zászló vagy ikon minden csoport előtt az új megjelenésben.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Élő TV nyitó lapja</string>
-    <string name="mui_set_open_tab">Élő TV megnyitása ezen a lapon</string>
+    <string name="mui_set_open_tab">Kezdőoldal</string>
     <string name="mui_set_open_tab_summary">Az a lap, amelyen az új megjelenés megnyílik: a Műsorújság, a Csatornalista vagy a legutóbb használt.</string>
     <string name="mui_set_open_tab_last">Legutóbbi</string>
     <string name="mui_groups">Csoportok</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Csoportok, csatornák, műsorújság és megjelenés</string>
     <string name="mui_disp_tab_groups">Csoportok és csatornák</string>
     <string name="mui_disp_tab_look">Megjelenés és szűrők</string>
-    <string name="mui_disp_open_group">Megnyitás csoportnál</string>
+    <string name="mui_disp_open_group">Kezdő csoport</string>
     <string name="mui_disp_group_list">Csoportlista</string>
     <string name="mui_disp_both_tabs">mindkét lap</string>
     <string name="mui_disp_group_icons_note">Zászlók és ikonok bal oldalt</string>

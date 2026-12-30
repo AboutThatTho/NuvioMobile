@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" dan %1$d lagi"</string>
     <string name="iptv_sports_arrange_my_sports">Atur Olahragaku</string>
     <string name="iptv_sports_arrange_my_sports_hint">Urutan baris tim dan ligamu di Olahragaku</string>
-    <string name="iptv_sports_your_region">Wilayahmu</string>
+    <string name="iptv_sports_your_region">Liga dari</string>
     <string name="iptv_sports_your_region_hint">Semua Acara menampilkan liga wilayahmu, plus yang kamu ikuti</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (perangkat ini)</string>
     <string name="iptv_sports_hide_scores_hint">Untuk saat kamu menonton lewat catch-up atau nanti. Pertandingan menampilkan siapa yang bermain dan kapan, tapi bukan skornya</string>

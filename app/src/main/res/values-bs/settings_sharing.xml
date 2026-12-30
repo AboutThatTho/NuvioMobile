@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Redoslijed plejlista rezervnih kanala</string>
     <string name="sharing_f_live_banner_seconds">Vrijeme banera s informacijama (sekundi)</string>
     <string name="sharing_f_live_bar_hidden">Skrivena dugmad trake za reprodukciju</string>
-    <string name="sharing_f_live_browse_by_channel_name">Pregledaj po nazivu kanala</string>
     <string name="sharing_f_live_channel_audio">Zvučni zapis po kanalu</string>
     <string name="sharing_f_live_channel_copies">Kopije kanala u grupama</string>
     <string name="sharing_f_live_channel_logos">Prilagođeni logotipi kanala</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Izvori logotipa isključeni</string>
     <string name="sharing_f_live_mark_playing_channel">Označi kanal koji se reprodukuje</string>
     <string name="sharing_f_live_overlay_keep_open">Drži listu otvorenom</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Prikaži detalje u preklapanju</string>
     <string name="sharing_f_live_panel_background">Pozadina panela</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: posljednja lista</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Oblici slike</string>
     <string name="sharing_f_live_playlist_refresh_hours">Ažuriranje plejliste svakih (sati)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV se otvara na grupi</string>
     <string name="sharing_f_live_resume_in_preview">Nastavi reprodukciju u pregledu</string>
     <string name="sharing_f_live_reverse_zap">Obrni prebacivanje kanala gore/dolje</string>
     <string name="sharing_f_live_search_order">Redoslijed rezultata pretrage</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Preferirane grupe kanala</string>
     <string name="sharing_f_live_sports_leaguechannels">Preferirani kanali lige</string>
     <string name="sharing_f_live_sports_teamchannels">Preferirani kanali tima</string>
-    <string name="sharing_f_live_sports_region">Regija</string>
     <string name="sharing_f_live_sports_remindminutes">Podsjeti me prije (minuta)</string>
     <string name="sharing_f_live_sports_remindmyteams">Podsjeti me na moje timove</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Odgoda rezultata (sekundi)</string>

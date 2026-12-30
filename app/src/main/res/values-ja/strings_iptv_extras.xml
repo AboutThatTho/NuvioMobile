@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" ほか%1$d件"</string>
     <string name="iptv_sports_arrange_my_sports">マイ・スポーツを並べ替える</string>
     <string name="iptv_sports_arrange_my_sports_hint">マイ・スポーツでのチームとリーグの行の順序</string>
-    <string name="iptv_sports_your_region">あなたの地域</string>
+    <string name="iptv_sports_your_region">リーグの地域</string>
     <string name="iptv_sports_your_region_hint">すべて表示では、あなたの地域のリーグとフォロー中のものが表示されます</string>
     <string name="iptv_sports_region_name_this_tv">%1$s（このデバイス）</string>
     <string name="iptv_sports_hide_scores_hint">キャッチアップやあとで観るとき用。試合は対戦相手と時刻を表示しますが、スコアは表示しません</string>

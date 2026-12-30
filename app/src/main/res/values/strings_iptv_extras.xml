@@ -464,7 +464,7 @@
     <string name="iptv_sports_follow_more">" and %1$d more"</string>
     <string name="iptv_sports_arrange_my_sports">Arrange My Sports</string>
     <string name="iptv_sports_arrange_my_sports_hint">The order of your teams\' and leagues\' rows on My Sports</string>
-    <string name="iptv_sports_your_region">Your Region</string>
+    <string name="iptv_sports_your_region">Leagues From</string>
     <string name="iptv_sports_your_region_hint">All Events shows your region\'s leagues, plus anything you follow</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (this device)</string>
     <string name="iptv_sports_hide_scores_hint">For when you\'re watching on catch-up or later. Games show who\'s playing and when, but not the score</string>

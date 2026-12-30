@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" és még %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Saját Sportom rendezése</string>
     <string name="iptv_sports_arrange_my_sports_hint">A csapataid és ligáid sorainak sorrendje a Saját Sportom oldalon</string>
-    <string name="iptv_sports_your_region">A régiód</string>
+    <string name="iptv_sports_your_region">Ligák innen</string>
     <string name="iptv_sports_your_region_hint">Az Összes esemény a régiód ligáit mutatja, plusz mindent, amit követsz</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (ez az eszköz)</string>
     <string name="iptv_sports_hide_scores_hint">Amikor visszajátszásból vagy később nézed. A meccsek megmutatják, ki játszik és mikor, de az eredményt nem</string>

@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">群組圖示</string>
     <string name="mui_set_group_icons">群組圖示</string>
     <string name="mui_set_group_icons_summary">新介面中每個群組前的國旗或圖示。</string>
-    <string name="sharing_f_live_open_live_tv_tab">直播電視開啟的分頁</string>
-    <string name="mui_set_open_tab">直播電視開啟時的分頁</string>
+    <string name="mui_set_open_tab">起始頁面</string>
     <string name="mui_set_open_tab_summary">新介面開啟時的分頁：節目表、頻道清單或上次使用的分頁。</string>
     <string name="mui_set_open_tab_last">上次使用</string>
     <string name="mui_groups">群組</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">群組、頻道、節目表和外觀</string>
     <string name="mui_disp_tab_groups">群組和頻道</string>
     <string name="mui_disp_tab_look">外觀和篩選</string>
-    <string name="mui_disp_open_group">開啟時的群組</string>
+    <string name="mui_disp_open_group">起始群組</string>
     <string name="mui_disp_group_list">群組清單</string>
     <string name="mui_disp_both_tabs">兩個分頁</string>
     <string name="mui_disp_group_icons_note">左側的國旗和圖示</string>

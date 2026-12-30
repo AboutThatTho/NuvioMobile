@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more">" e mais %1$d"</string>
     <string name="iptv_sports_arrange_my_sports">Organizar Meus Esportes</string>
     <string name="iptv_sports_arrange_my_sports_hint">A ordem das fileiras dos seus times e ligas em Meus Esportes</string>
-    <string name="iptv_sports_your_region">Sua região</string>
+    <string name="iptv_sports_your_region">Ligas de</string>
     <string name="iptv_sports_your_region_hint">Todos os eventos mostra as ligas da sua região, além de tudo que você segue</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (este dispositivo)</string>
     <string name="iptv_sports_hide_scores_hint">Para quando você assiste no catch-up ou depois. Os jogos mostram quem joga e quando, mas não o placar</string>

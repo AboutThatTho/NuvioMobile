@@ -463,7 +463,7 @@
     <string name="iptv_sports_follow_more"> a ešte %1$d</string>
     <string name="iptv_sports_arrange_my_sports">Usporiadať Môj šport</string>
     <string name="iptv_sports_arrange_my_sports_hint">Poradie riadkov vašich tímov a líg v časti Môj šport</string>
-    <string name="iptv_sports_your_region">Váš región</string>
+    <string name="iptv_sports_your_region">Ligy z</string>
     <string name="iptv_sports_your_region_hint">Všetky udalosti zobrazujú ligy vášho regiónu a všetko, čo sledujete</string>
     <string name="iptv_sports_region_name_this_tv">%1$s (toto zariadenie)</string>
     <string name="iptv_sports_hide_scores_hint">Pre prípad, že sledujete z catch-up alebo neskôr. Zápasy ukážu, kto hrá a kedy, ale nie skóre</string>

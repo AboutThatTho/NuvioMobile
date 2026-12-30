@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Ikone grupa</string>
     <string name="mui_set_group_icons">Ikone grupa</string>
     <string name="mui_set_group_icons_summary">Zastava ili ikona ispred svake grupe u novom izgledu.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Kartica pri otvaranju TV uživo</string>
-    <string name="mui_set_open_tab">Otvori TV uživo na kartici</string>
+    <string name="mui_set_open_tab">Početna stranica</string>
     <string name="mui_set_open_tab_summary">Kartica na kojoj se otvara novi izgled: Vodič, lista Kanala ili posljednja koju ste koristili.</string>
     <string name="mui_set_open_tab_last">Posljednja korištena</string>
     <string name="mui_groups">Grupe</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Grupe, kanali, vodič i izgled</string>
     <string name="mui_disp_tab_groups">Grupe i kanali</string>
     <string name="mui_disp_tab_look">Izgled i filteri</string>
-    <string name="mui_disp_open_group">Otvori na grupi</string>
+    <string name="mui_disp_open_group">Početna grupa</string>
     <string name="mui_disp_group_list">Lista grupa</string>
     <string name="mui_disp_both_tabs">obje kartice</string>
     <string name="mui_disp_group_icons_note">Zastave i ikone lijevo</string>

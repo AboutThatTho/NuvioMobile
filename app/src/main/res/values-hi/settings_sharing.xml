@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">बैकअप प्लेलिस्ट क्रम</string>
     <string name="sharing_f_live_banner_seconds">जानकारी बैनर समय (सेकंड)</string>
     <string name="sharing_f_live_bar_hidden">छिपे हुए प्ले बार बटन</string>
-    <string name="sharing_f_live_browse_by_channel_name">चैनल नाम से ब्राउज़ करें</string>
     <string name="sharing_f_live_channel_audio">हर चैनल के लिए ऑडियो ट्रैक</string>
     <string name="sharing_f_live_channel_copies">ग्रुप में चैनल कॉपी</string>
     <string name="sharing_f_live_channel_logos">कस्टम चैनल लोगो</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">लोगो स्रोत बंद किए गए</string>
     <string name="sharing_f_live_mark_playing_channel">चल रहे चैनल को चिह्नित करें</string>
     <string name="sharing_f_live_overlay_keep_open">सूची खुली रखें</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">ओवरले में विवरण दिखाएँ</string>
     <string name="sharing_f_live_panel_background">पैनल पृष्ठभूमि</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">क्विक चैनल: आख़िरी सूची</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">चित्र आकार</string>
     <string name="sharing_f_live_playlist_refresh_hours">प्लेलिस्ट अपडेट हर (घंटे)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV ग्रुप पर खुलता है</string>
     <string name="sharing_f_live_resume_in_preview">प्रिव्यू में चलता रखें</string>
     <string name="sharing_f_live_reverse_zap">चैनल ऊपर/नीचे उलटें</string>
     <string name="sharing_f_live_search_order">खोज परिणाम क्रम</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">पसंदीदा चैनल ग्रुप</string>
     <string name="sharing_f_live_sports_leaguechannels">पसंदीदा लीग चैनल</string>
     <string name="sharing_f_live_sports_teamchannels">पसंदीदा टीम चैनल</string>
-    <string name="sharing_f_live_sports_region">क्षेत्र</string>
     <string name="sharing_f_live_sports_remindminutes">मुझे पहले याद दिलाएँ (मिनट)</string>
     <string name="sharing_f_live_sports_remindmyteams">मुझे मेरी टीमों के बारे में याद दिलाएँ</string>
     <string name="sharing_f_live_sports_scoredelayseconds">स्कोर विलंब (सेकंड)</string>

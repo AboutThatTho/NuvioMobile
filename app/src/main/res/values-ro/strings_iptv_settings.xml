@@ -21,7 +21,7 @@
     <string name="iptv_dvr_status_found">Pauze publicitare: %1$d</string>
     <string name="iptv_dvr_status_none">Nu s-au găsit pauze publicitare</string>
     <string name="iptv_dvr_status_failed">Nu s-au putut căuta reclamele</string>
-    <string name="iptv_settings_open_live_tv_on">"Deschide TV live pe"</string>
+    <string name="iptv_settings_open_live_tv_on">Grupul de pornire</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Grupul cu care începe lista de canale când deschizi TV live"</string>
     <string name="iptv_settings_open_group_last">"Ultimul grup"</string>
     <string name="iptv_settings_open_group_last_desc">"Grupul în care ai urmărit ultima dată un canal"</string>
@@ -301,13 +301,13 @@
     <string name="iptv_settings_simple_live_tv_description">"În timp ce vizionezi Live TV, OK deschide Canale recente. Apasă OK din nou pentru Ghidul TV."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK deschide pe tot ecranul"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK pe o emisiune trece direct pe tot ecranul, în loc s-o redea mai întâi în previzualizare"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Ajungi pe numele canalelor (ca la un decodor de cablu)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Schimbă canalul din lista de nume</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Alegerea unui grup te duce pe numele canalelor: Sus și Jos schimbă canalul, OK redă, Dreapta afișează programul, Stânga revine la grupuri"</string>
-    <string name="iptv_settings_overlay_mode">"Mod Overlay"</string>
+    <string name="iptv_settings_overlay_mode">Lista de canale peste imagine</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Stânga în timpul vizionării afișează canale și programe peste video. Oprit: Stânga revine la ghid."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Păstrează listele deschise la schimbarea canalului"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Modul Overlay, Rezerve și Multiview: OK pe alt canal comută la el și lista rămâne deschisă, ca să poți continua să răsfoiești. OK pe canalul redat sau Înapoi o închide."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Overlay: afișează programul și detaliile lângă listă"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Lista de canale peste imagine, Canale de rezervă și Multivizualizare: OK pe alt canal trece la el și lista rămâne deschisă, ca să poți răsfoi mai departe. OK pe canalul redat sau Înapoi o închide.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Arată programul lângă listă</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Emisiunile următoare ale canalului evidențiat și ce este acum, lângă lista de canale. Oprit: doar lista; Dreapta le deschide în continuare."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Canal sus / jos navighează în"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Prin ce canale trec Sus și Jos (sau CH+ și CH−) în timpul vizionării"</string>

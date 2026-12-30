@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Ordine playlist rezerve</string>
     <string name="sharing_f_live_banner_seconds">Durată banner info (secunde)</string>
     <string name="sharing_f_live_bar_hidden">Butoane ascunse din bara de redare</string>
-    <string name="sharing_f_live_browse_by_channel_name">Răsfoiește după numele canalului</string>
     <string name="sharing_f_live_channel_audio">Pistă audio per canal</string>
     <string name="sharing_f_live_channel_copies">Copii ale canalelor în grupuri</string>
     <string name="sharing_f_live_channel_logos">Logo-uri personalizate pentru canale</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Surse logo oprite</string>
     <string name="sharing_f_live_mark_playing_channel">Marchează canalul care rulează</string>
     <string name="sharing_f_live_overlay_keep_open">Păstrează lista deschisă</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Afișează detaliile în overlay</string>
     <string name="sharing_f_live_panel_background">Fundal panou</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: ultima listă</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Forme imagine</string>
     <string name="sharing_f_live_playlist_refresh_hours">Actualizare playlist la fiecare (ore)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV se deschide pe grupul</string>
     <string name="sharing_f_live_resume_in_preview">Continuă redarea în previzualizare</string>
     <string name="sharing_f_live_reverse_zap">Inversează canal sus/jos</string>
     <string name="sharing_f_live_search_order">Ordine rezultate căutare</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Grupuri de canale preferate</string>
     <string name="sharing_f_live_sports_leaguechannels">Canale preferate pentru ligi</string>
     <string name="sharing_f_live_sports_teamchannels">Canale preferate pentru echipe</string>
-    <string name="sharing_f_live_sports_region">Regiune</string>
     <string name="sharing_f_live_sports_remindminutes">Amintește-mi înainte cu (minute)</string>
     <string name="sharing_f_live_sports_remindmyteams">Amintește-mi de echipele mele</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Întârziere scor (secunde)</string>

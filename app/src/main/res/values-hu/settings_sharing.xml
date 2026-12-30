@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Tartalék lejátszási listák sorrendje</string>
     <string name="sharing_f_live_banner_seconds">Információs sáv ideje (másodperc)</string>
     <string name="sharing_f_live_bar_hidden">Elrejtett lejátszósáv gombok</string>
-    <string name="sharing_f_live_browse_by_channel_name">Böngészés csatornanév alapján</string>
     <string name="sharing_f_live_channel_audio">Hangsáv csatornánként</string>
     <string name="sharing_f_live_channel_copies">Csatornamásolatok a csoportokban</string>
     <string name="sharing_f_live_channel_logos">Egyéni csatornalogók</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Kikapcsolt logoforrások</string>
     <string name="sharing_f_live_mark_playing_channel">Lejátszott csatorna megjelölése</string>
     <string name="sharing_f_live_overlay_keep_open">Lista nyitva tartása</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Részletek megjelenítése az átfedésben</string>
     <string name="sharing_f_live_panel_background">Panel háttere</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Gyors csatornák: utolsó lista</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Képformák</string>
     <string name="sharing_f_live_playlist_refresh_hours">Lejátszási lista frissítése (óra)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV megnyitása ezen a csoporton</string>
     <string name="sharing_f_live_resume_in_preview">Lejátszás folytatása az előnézetben</string>
     <string name="sharing_f_live_reverse_zap">Csatorna fel/le megfordítása</string>
     <string name="sharing_f_live_search_order">Keresési eredmények sorrendje</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Preferált csatornacsoportok</string>
     <string name="sharing_f_live_sports_leaguechannels">Preferált ligacsatornák</string>
     <string name="sharing_f_live_sports_teamchannels">Preferált csapatcsatornák</string>
-    <string name="sharing_f_live_sports_region">Régió</string>
     <string name="sharing_f_live_sports_remindminutes">Emlékeztess előtte (perc)</string>
     <string name="sharing_f_live_sports_remindmyteams">Emlékeztess a csapataimra</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Eredmény késleltetése (másodperc)</string>

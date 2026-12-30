@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Порядок резервных каналов по плейлисту</string>
     <string name="sharing_f_live_banner_seconds">Время информационного баннера (секунд)</string>
     <string name="sharing_f_live_bar_hidden">Скрытые кнопки панели воспроизведения</string>
-    <string name="sharing_f_live_browse_by_channel_name">Просмотр по названию канала</string>
     <string name="sharing_f_live_channel_audio">Аудиодорожка для каждого канала</string>
     <string name="sharing_f_live_channel_copies">Копии каналов в группах</string>
     <string name="sharing_f_live_channel_logos">Свои логотипы каналов</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Отключённые источники логотипов</string>
     <string name="sharing_f_live_mark_playing_channel">Отмечать играющий канал</string>
     <string name="sharing_f_live_overlay_keep_open">Оставлять список открытым</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Показывать сведения в наложении</string>
     <string name="sharing_f_live_panel_background">Фон панели</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Quick Channels: последний список</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Формы изображений</string>
     <string name="sharing_f_live_playlist_refresh_hours">Обновление плейлиста каждые (часов)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV открывается на группе</string>
     <string name="sharing_f_live_resume_in_preview">Продолжать воспроизведение в предпросмотре</string>
     <string name="sharing_f_live_reverse_zap">Обратное переключение каналов вверх/вниз</string>
     <string name="sharing_f_live_search_order">Порядок результатов поиска</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Предпочтительные группы каналов</string>
     <string name="sharing_f_live_sports_leaguechannels">Предпочтительные каналы лиг</string>
     <string name="sharing_f_live_sports_teamchannels">Предпочтительные каналы команд</string>
-    <string name="sharing_f_live_sports_region">Регион</string>
     <string name="sharing_f_live_sports_remindminutes">Напомнить за (минут)</string>
     <string name="sharing_f_live_sports_remindmyteams">Напоминать о моих командах</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Задержка счёта (секунд)</string>

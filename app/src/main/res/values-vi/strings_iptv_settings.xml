@@ -276,13 +276,13 @@
     <string name="iptv_simple_live_tv_no_recent_channels">"Các kênh bạn xem sẽ xuất hiện ở đây."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK mở toàn màn hình"</string>
     <string name="iptv_settings_ok_on_a_show_goes_straight_to_full">"OK trên một chương trình chuyển thẳng sang toàn màn hình, thay vì phát trong xem trước trước"</string>
-    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">"Đáp vào tên kênh (như hộp truyền hình cáp)"</string>
+    <string name="iptv_settings_land_on_channel_names_like_a_cable_box">Đổi kênh từ danh sách tên</string>
     <string name="iptv_settings_picking_a_group_lands_on_the_channel_names">"Chọn nhóm sẽ đáp vào tên kênh: Lên và Xuống đổi kênh, OK để phát, Phải hiện lịch, Trái quay lại nhóm"</string>
-    <string name="iptv_settings_overlay_mode">"Chế độ lớp phủ"</string>
+    <string name="iptv_settings_overlay_mode">Danh sách kênh trên hình</string>
     <string name="iptv_settings_left_while_watching_shows_channels_and_schedules_over">"Trái khi đang xem sẽ hiện kênh và lịch đè lên video. Tắt: Trái quay lại lịch."</string>
     <string name="iptv_settings_overlay_keep_list_open_when_changing_channel">"Giữ danh sách mở khi đổi kênh"</string>
-    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">"Chế độ lớp phủ, Dự phòng và Đa màn hình: OK trên kênh khác sẽ chuyển sang kênh đó và danh sách vẫn mở, để bạn tiếp tục lướt. OK trên kênh đang phát hoặc Quay lại sẽ đóng."</string>
-    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">"Lớp phủ: hiện lịch và chi tiết cạnh danh sách"</string>
+    <string name="iptv_settings_ok_on_another_channel_switches_to_it_and">Danh sách kênh trên hình, Kênh dự phòng và Đa màn hình: nhấn OK ở kênh khác để chuyển sang và danh sách vẫn mở, để bạn lướt tiếp. Nhấn OK ở kênh đang phát hoặc Quay lại để đóng.</string>
+    <string name="iptv_settings_overlay_show_schedule_and_details_beside_the_list">Hiện lịch phát cạnh danh sách</string>
     <string name="iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what">"Các chương trình sắp tới của kênh đang chọn và nội dung đang phát, cạnh danh sách kênh. Tắt: chỉ danh sách; Phải vẫn mở được."</string>
     <string name="iptv_settings_channel_up_down_moves_within">"Kênh Lên / Xuống di chuyển trong"</string>
     <string name="iptv_settings_which_channels_up_and_down_or_ch_and">"Lên và Xuống (hoặc CH+ và CH−) chuyển qua những kênh nào khi đang xem"</string>
@@ -708,7 +708,7 @@
     <string name="iptv_dvr_status_found">Đoạn quảng cáo: %1$d</string>
     <string name="iptv_dvr_status_none">Không tìm thấy đoạn quảng cáo</string>
     <string name="iptv_dvr_status_failed">Không thể kiểm tra quảng cáo</string>
-    <string name="iptv_settings_open_live_tv_on">"Mở TV trực tiếp tại"</string>
+    <string name="iptv_settings_open_live_tv_on">Nhóm mở đầu</string>
     <string name="iptv_settings_open_live_tv_on_summary">"Nhóm mà danh sách kênh bắt đầu khi bạn mở TV trực tiếp"</string>
     <string name="iptv_settings_open_group_last">"Nhóm gần nhất"</string>
     <string name="iptv_settings_open_group_last_desc">"Nhóm bạn xem kênh gần đây nhất"</string>

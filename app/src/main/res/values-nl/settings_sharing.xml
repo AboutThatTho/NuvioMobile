@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Volgorde back-upplaylists</string>
     <string name="sharing_f_live_banner_seconds">Tijd infobanner (seconden)</string>
     <string name="sharing_f_live_bar_hidden">Verborgen knoppen afspeelbalk</string>
-    <string name="sharing_f_live_browse_by_channel_name">Bladeren op zendernaam</string>
     <string name="sharing_f_live_channel_audio">Audiotrack per zender</string>
     <string name="sharing_f_live_channel_copies">Zenderkopieën in groepen</string>
     <string name="sharing_f_live_channel_logos">Aangepaste zenderlogo\'s</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Uitgeschakelde logobronnen</string>
     <string name="sharing_f_live_mark_playing_channel">Spelende zender markeren</string>
     <string name="sharing_f_live_overlay_keep_open">Lijst openhouden</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Details in overlay tonen</string>
     <string name="sharing_f_live_panel_background">Achtergrond paneel</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Snelle zenders: laatste lijst</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Beeldvormen</string>
     <string name="sharing_f_live_playlist_refresh_hours">Playlist bijwerken elke (uur)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV opent op groep</string>
     <string name="sharing_f_live_resume_in_preview">Doorspelen in voorbeeld</string>
     <string name="sharing_f_live_reverse_zap">Zender op/neer omkeren</string>
     <string name="sharing_f_live_search_order">Volgorde zoekresultaten</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Voorkeurszendersgroepen</string>
     <string name="sharing_f_live_sports_leaguechannels">Voorkeurszenders competities</string>
     <string name="sharing_f_live_sports_teamchannels">Voorkeurszenders teams</string>
-    <string name="sharing_f_live_sports_region">Regio</string>
     <string name="sharing_f_live_sports_remindminutes">Herinner mij vóór (minuten)</string>
     <string name="sharing_f_live_sports_remindmyteams">Herinner mij aan mijn teams</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Scorevertraging (seconden)</string>
