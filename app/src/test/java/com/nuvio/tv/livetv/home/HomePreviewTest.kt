@@ -40,6 +40,15 @@ class HomePreviewTest {
         assertFalse(isHomePreviewRoute(null))
     }
 
+    @Test fun theRemotePausesAndResumesWhatPlaysOnHome() {
+        state.value = LivePlaybackState(channelKey = "a", isPlaying = true)
+        preview("a").togglePause()
+        verify { playback.setPaused(true) }
+        state.value = LivePlaybackState(channelKey = "a", userPaused = true)
+        preview("a").togglePause()
+        verify { playback.setPaused(false) }
+    }
+
     @Test fun offByDefault() {
         assertFalse(settings.keepLiveOnHome)
         assertFalse(settings.previewHomeChannels)

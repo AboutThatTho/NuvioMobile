@@ -6,6 +6,8 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.util.tryRequestFocus
+import com.nuvio.tv.livetv.home.homePreviewKeys
 import com.nuvio.tv.ui.components.underSideMenu
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.input.key.Key
@@ -855,12 +857,7 @@ fun ModernHomeContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .onPreviewKeyEvent { event ->
-                if (showingLive && event.key == Key.MediaStop) {
-                    if (event.type == KeyEventType.KeyDown) livePreview?.stop()
-                    true
-                } else false
-            }
+            .homePreviewKeys(livePreview)
             .mobileHeroDrag(phoneHero, uprightHero && !phoneNoHero, bottomPx = { touchHeroHeightPx - verticalRowListState.heroScrolledPx() })
             .mobileHeroSwipe(touchHero && !uprightHero && !phoneNoHero, bottomPx = { touchHeroHeightPx - verticalRowListState.heroScrolledPx() }) { forward ->
                 if (phoneHero.count > 1) phoneHeroScope.launch { phoneHero.step(forward) }
@@ -1213,15 +1210,7 @@ fun ModernHomeContent(
             }
 
             if (!phoneNoHero && !uprightHero) Box(Modifier.fillMaxSize().graphicsLayer { if (touchHero) translationY = -verticalRowListState.heroScrolledPx() }.hiddenUnderHeroLanding(heroPeek)) { // The phone's hero scrolls up and away with the rows
-            if (livePreview?.active == true) {
-                com.nuvio.tv.livetv.home.HomePreviewSurface(
-                    livePreview,
-                    Modifier.align(Alignment.TopEnd)
-                        .padding(top = 16.dp, end = 28.dp)
-                        .height(screenHeight - rowsViewportHeight - 32.dp)
-                        .aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
-                )
-            } else Box(heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier.fadesWithItsShade(heroPeek))) { // Full-screen there is no edge to see
+            if (livePreview?.active != true) Box(heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier.fadesWithItsShade(heroPeek))) { // Full-screen there is no edge to see
                 ModernHeroSection(
                     heroSceneState = heroSceneStateLambda,
                     isFullScreen = isFullScreenLambda,
@@ -1234,6 +1223,16 @@ fun ModernHomeContent(
             }
             // A highlighted Apps-row app replaces the hero picture with its own artwork, unless it keeps the hero.
             val appsRowShowing = AppsRowBackdrop(coverHero = true, suppressForHero = appsHeroAnchor != null || carouselKeepingKey == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY)
+            if (livePreview?.active == true) { // Over the Apps row's picture too
+                com.nuvio.tv.livetv.home.HomePreviewSurface(
+                    livePreview,
+                    Modifier.align(Alignment.TopEnd)
+                        .padding(top = 16.dp, end = 28.dp)
+                        .height(screenHeight - rowsViewportHeight - 32.dp)
+                        .aspectRatio(16f / 9f, matchHeightConstraintsFirst = true),
+                    onLeave = { contentFocusRequester.tryRequestFocus() }
+                )
+            }
 
             val mobileHeroExtra = com.nuvio.tv.mobile.mobileDp(0.dp, 44.dp) // Fork
             val mobileHeroEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, rowHorizontalPadding) // Fork

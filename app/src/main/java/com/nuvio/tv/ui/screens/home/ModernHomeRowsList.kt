@@ -377,13 +377,13 @@ internal fun ModernHomeRowsList(
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) {
-                        // One way up: the Live TV row, then the full-screen hero, then the top bar.
+                        // One way up: the Live TV row, then the full-screen hero or the channel playing on Home, then the top bar.
                         if (liveTvRowOn && activeRowKey.value == liveTvAnchorKey && LiveTvHomeDrawer.openFromBelow()) {
                             return@onPreviewKeyEvent true
                         }
                         if (activeRowKey.value == firstRowKey) {
                             if (onTopRowUp?.invoke() == true) return@onPreviewKeyEvent true
-                            if (HeroLanding.focusHero()) return@onPreviewKeyEvent true
+                            if (HeroLanding.focusHero() || com.nuvio.tv.livetv.home.HomePreviewFocus.focus()) return@onPreviewKeyEvent true
                             // An open card (its trailer playing) would swallow Up, leaving the top bar out of reach.
                             if (effectiveExpandEnabled && expandedCatalogFocusKey.value != null) {
                                 if (HomeTopBarFocus.attached) HomeTopBarFocus.requester.tryRequestFocus()

@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.home.HomePreviewSurface
+import com.nuvio.tv.livetv.home.homePreviewKeys
 import com.nuvio.tv.livetv.home.rememberHomePreview
 
 import androidx.activity.compose.BackHandler
@@ -124,11 +125,8 @@ fun FolderDetailScreen(
     // Modern folders use Home's existing hero. Other layouts reserve the end of
     // the heading, including while the folder's catalogs are still loading.
     val classic = followsHome && uiState.homeLayout == HomeLayout.CLASSIC
-    Box(Modifier.fillMaxSize().onPreviewKeyEvent { event ->
-        if (preview == null || event.key != Key.MediaStop) return@onPreviewKeyEvent false
-        if (event.type == KeyEventType.KeyDown) preview.stop()
-        true
-    }) {
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    Box(Modifier.fillMaxSize().homePreviewKeys(preview)) {
         Box(Modifier.fillMaxSize().padding(top = if (preview != null && classic) PreviewHeight else 0.dp)) {
             FolderDetailContent(viewModel, uiState, onNavigateToDetail, onBack)
         }
@@ -137,7 +135,8 @@ fun FolderDetailScreen(
                 preview,
                 Modifier.align(Alignment.TopEnd)
                     .padding(end = NuvioTheme.spacing.xxxl, top = if (followsHome) 0.dp else NuvioTheme.spacing.xl)
-                    .height(PreviewHeight).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
+                    .height(PreviewHeight).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true),
+                onLeave = { if (!focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Down)) focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Left) }
             )
         }
     }
