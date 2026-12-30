@@ -851,6 +851,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsScreen.kt`: AppsScreen()
 
+## tv/ui/screens/cast
+
+- `CastDetailTouch.kt`: CastDetailTouch()
+
 ## tv/ui/screens/collection
 
 - `CollectionItemPreview.kt`: collectionPreviewItem(), withMissingFrom(), CollectionItemPreview()
@@ -1768,6 +1772,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/pages
 
+- `CastDetailScreenTest.kt`: PersonOnEveryScreenTest, PersonErrorOnEveryScreenTest
 - `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SearchTabsOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
 - `ManageVodGroupsPanelTest.kt`: ManageVodGroupsPanelTest
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
@@ -1963,6 +1968,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
+- `NuTubePlayerRowTest.kt`: NuTubePlayerRowTest
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
 - `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
@@ -4006,7 +4012,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/cast
 
 - `CastDetailScreen.kt`: CastDetailScreen(), PersonCredits, personFacts(), FilmographyFilter
-- `CastDetailTouch.kt`: CastDetailTouch()
 - `CastDetailUiState.kt`: CastDetailUiState
 - `CastDetailViewModel.kt`: CastDetailViewModel
 
