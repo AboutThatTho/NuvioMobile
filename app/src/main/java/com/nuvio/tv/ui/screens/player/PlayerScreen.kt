@@ -140,7 +140,8 @@ internal fun playerBackOpensCurrentEpisodeStreams(
 fun PlayerScreen(
     viewModel: PlayerViewModel = hiltViewModel(),
     onBackPress: (currentVideoId: String?, currentSeason: Int?, currentEpisode: Int?, autoPlayEnabled: Boolean, playbackCompleted: Boolean) -> Unit,
-    onPlaybackErrorBack: () -> Unit = { onBackPress(null, null, null, false, false) },
+    onPlaybackErrorBack: (currentVideoId: String?, currentSeason: Int?, currentEpisode: Int?) -> Unit =
+        { _, _, _ -> onBackPress(null, null, null, false, false) },
     onPlaybackEnded: ((nextVideoId: String?, nextSeason: Int?, nextEpisode: Int?, exitReason: PlayerExitReason?) -> Unit)? = null,
     /** Anything extra to draw over the player, such as the "up next" card. */
     extraOverlay: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {},
@@ -267,7 +268,7 @@ fun PlayerScreen(
         if (exitDispatched) return@exitPlayerFromError
         exitDispatched = true
         viewModel.stopAndRelease()
-        onPlaybackErrorBack()
+        onPlaybackErrorBack(uiState.currentVideoId, uiState.currentSeason, uiState.currentEpisode)
     }
     val dismissStreamInfoOverlay = {
         viewModel.onEvent(PlayerEvent.OnDismissStreamInfo)

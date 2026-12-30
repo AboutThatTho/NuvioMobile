@@ -1425,7 +1425,7 @@
     <string name="tmdb_language_dialog_title">Idioma do TMDB</string>
     <string name="trakt_description">Sincroniza a sua lista de interesses, progresso de visualização, continuar a ver, scrobbles e listas pessoais com o Trakt.</string>
     <string name="trakt_connected_as">Ligado como %1$s</string>
-    <string name="trakt_awaiting_instruction">Vá a trakt.tv/activate e introduza este código:</string>
+    <string name="trakt_awaiting_instruction">Vá a auth.trakt.tv/activate e introduza este código:</string>
     <string name="trakt_waiting_approval">A aguardar aprovação…</string>
     <string name="qr_login_approved">Início de sessão aprovado. A concluir…</string>
     <string name="qr_login_pending">A aguardar aprovação no seu telemóvel…</string>
@@ -2247,7 +2247,7 @@
     <string name="trakt_error_public_request_failed">O pedido ao Trakt falhou</string>
     <string name="trakt_error_list_not_found_or_private">Lista do Trakt não encontrada ou não pública</string>
     <string name="trakt_error_rate_limit_reached">Limite de pedidos do Trakt atingido</string>
-    <string name="trakt_status_enter_activation_code">Introduza o código em trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Introduza o código em auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">A sincronizar...</string>
     <string name="trakt_status_sync_completed">Sincronização concluída</string>
     <string name="trakt_status_disconnected">Desligado do Trakt</string>

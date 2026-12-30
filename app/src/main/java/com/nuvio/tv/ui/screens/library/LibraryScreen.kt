@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import androidx.compose.runtime.mutableLongStateOf
 import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioTab
@@ -152,6 +153,7 @@ fun LibraryScreen(
     }
     // Only read this in effects and focus callbacks, never on every grid recomposition.
     var lastFocusedPosterKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var handledSortVersion by remember(viewModel) { mutableLongStateOf(uiState.sortSelectionVersion) }
     // Changing the list, the order or a filter deals the posters out again; anything else shows at once.
     val deal = rememberCardDeal(
         items = uiState.visibleItems,
@@ -173,7 +175,6 @@ fun LibraryScreen(
         mutableMapOf<String, FocusRequester>()
     }
     val layoutDirection = LocalLayoutDirection.current
-    val firstVisiblePosterKey = visibleItemKeys.firstOrNull()
     val firstVisibleCardKey = visibleItemKeys.let { keys ->
         if (layoutDirection == LayoutDirection.Rtl) {
             keys.lastOrNull()  // Last in logical order = rightmost in RTL
@@ -248,9 +249,13 @@ fun LibraryScreen(
         }
     }
 
-    LaunchedEffect(uiState.sortSelectionVersion, firstVisiblePosterKey, gathering) {
-        if (uiState.sortSelectionVersion <= 0L || gathering) return@LaunchedEffect
-        val targetKey = firstVisiblePosterKey ?: return@LaunchedEffect
+    LaunchedEffect(uiState.sortSelectionVersion, gathering) {
+        val version = uiState.sortSelectionVersion
+        if (version == handledSortVersion || gathering) return@LaunchedEffect
+        // Only a new sort selection can move focus. Filtering and returning from details
+        // can also change the first card, including after this selection was handled.
+        handledSortVersion = version
+        val targetKey = visibleItemKeys.firstOrNull() ?: return@LaunchedEffect
         runCatching { gridState.scrollToItem(0) }
         val targetRequester = posterFocusRequesters.getOrPut(targetKey) { FocusRequester() }
         requestLibraryFocus(attempts = 6, retryDelayMs = 24) { targetRequester.requestFocus() }

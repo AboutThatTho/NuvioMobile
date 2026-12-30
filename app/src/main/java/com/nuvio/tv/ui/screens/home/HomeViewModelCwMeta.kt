@@ -86,19 +86,21 @@ internal data class CwMetaSummary(
      * Used as a revalidation deadline so currently-airing "caught up" series are
      * re-checked the day a new episode drops, instead of waiting the default 7-day TTL.
      */
-    fun earliestUpcomingEpisodeMs(now: Instant = Instant.now()): Long? {
+    fun earliestUpcomingEpisodeMs(now: Instant = Instant.now(), includeUnavailable: Boolean = false): Long? {
         return videos
             .asSequence()
-            .filter { (it.season ?: 0) > 0 && it.available != false }
+            .filter { (it.season ?: 0) > 0 && (includeUnavailable || it.available != false) }
             .mapNotNull { video -> parseEpisodeReleaseInstant(video.released) }
             .filter { it.isAfter(now) }
             .minOrNull()
             ?.toEpochMilli()
     }
 
-    /** Best revalidation deadline: next episode air time, else next-season window. */
-    fun earliestRevalidationMs(now: Instant = Instant.now()): Long? =
-        listOfNotNull(earliestUpcomingEpisodeMs(now), earliestUpcomingSeasonMs()).minOrNull()
+    fun earliestRevalidationMs(now: Instant = Instant.now(), showUnairedNextUp: Boolean = true): Long? {
+        // With previews hidden, recheck at airtime even if the add-on still flags it unavailable.
+        if (!showUnairedNextUp) return earliestUpcomingEpisodeMs(now, includeUnavailable = true)
+        return listOfNotNull(earliestUpcomingEpisodeMs(now), earliestUpcomingSeasonMs()).minOrNull()
+    }
 }
 
 internal data class CwVideoSummary(

@@ -608,7 +608,8 @@ internal fun ModernCarouselCard(
                 .recompositionHighlighter()
         ) {
             renderCard()
-            if (item.title.isNotBlank()) {
+            val reservesLabelSpace = item.imageUrl.isPlaceholder()
+            if (item.title.isNotBlank() || reservesLabelSpace) {
                 val resolvedLabelTitleStyle = remember(item.title, labelTitleStyle) {
                     labelTitleStyle.copy(textDirection = item.title.contentTextDirection())
                 }
@@ -626,7 +627,7 @@ internal fun ModernCarouselCard(
                         end = labelHorizontalPadding
                     )
                 )
-                item.subtitle?.takeIf { it.isNotBlank() }?.let { subtitle ->
+                (item.subtitle?.takeIf { it.isNotBlank() } ?: "".takeIf { reservesLabelSpace })?.let { subtitle ->
                     val resolvedSubtitleStyle = remember(subtitle, labelSmallStyle) {
                         labelSmallStyle.copy(textDirection = subtitle.contentTextDirection())
                     }

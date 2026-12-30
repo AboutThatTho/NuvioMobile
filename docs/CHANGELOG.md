@@ -106,6 +106,27 @@ Everything since 1.3.0-beta.3.
 - Reminders: one that came due while the app was closed is no longer shown hours later.
 - Removing a profile also removes its Live TV data, and signing out keeps your downloads list.
 - Sync: the order of backup channels syncs across devices.
+- Player: numbered openings and endings ("Opening 2") and longer credits are recognised, so Skip and the next episode card show up for them too.
+- Player: a video that stops with plenty already loaded starts again by itself, and keeps the subtitles and sound you chose.
+- Player: some videos that wouldn't start now play, and the picture's frame rate is read from more MKV files.
+- Player: Back from a playback error opens the streams of the episode you were on, and an expired link is only swapped for the same file.
+- Player: skip times are looked up again after a failed try, and details of an earlier episode no longer show on the next one.
+- Player: seek previews skip blank or black pictures when there is a better one close by.
+- Trailers no longer end with an error at their last second.
+- Streams that come with a title's own details are listed beside the ones from your add-ons.
+- Continue Watching: Next Up goes by the exact time an episode airs, and a title's page shows the newer next episode.
+- Home without add-ons shows Continue Watching when there is something in it, and the remote still reaches the side menu.
+- Title pages: long series open faster, and the highlight stays on the season you picked.
+- Library: choosing lists for a title opens at once, the remote moves between trackers, lists and Save as you'd expect, and no highlighted button is cut off or covers another.
+- Search: picking a recent search no longer closes the app.
+- Trackers: marking a show watched sends only the episodes that were missing.
+- Trakt: your lists download only what changed, you stay signed in, and the sign-in page is now auth.trakt.tv/activate.
+- Ratings from MDBList show right away from the last time, and a tracker that can't be refreshed says so.
+- Add-ons: signing in on a new TV adds its add-ons to your account's list instead of replacing the list, and add-ons with an unusual description file can be installed.
+- Plugins: ones you turned off stay off after an update, removed ones go away, and they stay when you switch profiles.
+- Sync: favorite and hidden channels changed on two devices are combined instead of one replacing the other.
+- Profiles: when a change can't be saved, the editor stays open and says so.
+- Setup from a phone: the TV shows its home network address instead of a VPN's, which a phone can't open.
 - Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.

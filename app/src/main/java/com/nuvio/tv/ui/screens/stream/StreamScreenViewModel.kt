@@ -11,6 +11,7 @@ import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
 import com.nuvio.tv.core.plugin.PluginManager
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.streams.EmbeddedStreams
 import com.nuvio.tv.core.torrent.TorrentSettings
 import com.nuvio.tv.core.torrent.TorrentService
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
@@ -623,20 +624,30 @@ class StreamScreenViewModel @Inject constructor(
                 contentId?.let { bingeGroupCacheDataStore.getInfoHash(it) }
             } else null
 
+            // Links the metadata add-on put on this episode, listed beside what the add-ons find.
+            val embeddedGroup = (if (shouldAttemptEmbeddedMetaStreamLookup()) getEmbeddedStreamsFromMeta() else null)
+                ?.takeIf { group -> !downloadMode || group.streams.any(::canDownloadFromList) }
+            val isUnlimitedTimeout = playerSettings.streamAutoPlayTimeoutSeconds == PlayerSettings.STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
+            var allSourcesFinished = false
+
             fun applySuccess(addonStreamGroups: List<AddonStreams>, isAllLoaded: Boolean) {
                 val sourceGroups = if (recovering) {
                     (_uiState.value.addonStreams + addonStreamGroups).associateBy { it.addonName }.values.toList()
                 } else addonStreamGroups
-                val visibleGroups = if (downloadMode) {
-                    sourceGroups.mapNotNull { group ->
-                        val streams = group.streams.filter(::canDownloadFromList)
-                        streams.takeIf { it.isNotEmpty() }?.let { group.copy(streams = it) }
-                    }
-                } else sourceGroups
-                val orderedAddonStreams = StreamAutoPlaySelector.orderAddonStreams(
-                    visibleGroups,
-                    sourceOrder,
-                    preferredServerNames
+                fun downloadable(group: AddonStreams): AddonStreams? {
+                    if (!downloadMode) return group
+                    val streams = group.streams.filter(::canDownloadFromList)
+                    return streams.takeIf { it.isNotEmpty() }?.let { group.copy(streams = it) }
+                }
+                val visibleGroups = sourceGroups.mapNotNull(::downloadable)
+                val orderedAddonStreams = EmbeddedStreams.place(
+                    groups = StreamAutoPlaySelector.orderAddonStreams(
+                        visibleGroups,
+                        sourceOrder,
+                        preferredServerNames
+                    ),
+                    embedded = embeddedGroup?.let(::downloadable),
+                    finished = allSourcesFinished
                 )
 
                 // Preserve badges already computed by prior badge jobs so they
@@ -740,8 +751,8 @@ class StreamScreenViewModel @Inject constructor(
                 } else if (!shouldAutoSelect) {
                     null
                 } else {
-                    StreamAutoPlaySelector.selectAutoPlayStream(
-                        streams = allStreams,
+                    fun pick(streams: List<Stream>): Stream? = StreamAutoPlaySelector.selectAutoPlayStream(
+                        streams = streams,
                         mode = playerSettings.streamAutoPlayMode,
                         regexPattern = playerSettings.streamAutoPlayRegex,
                         source = playerSettings.streamAutoPlaySource,
@@ -753,6 +764,15 @@ class StreamScreenViewModel @Inject constructor(
                         qualityRules = playerSettings.streamQualityRules,
                         lowQualityGroups = playerSettings.streamLowQualityGroups
                     )
+                    // Embedded links only play by themselves when no other source had a match. With no
+                    // time limit set, that is known once every source has answered.
+                    pick(if (embeddedGroup == null) allStreams else allStreams.filterNot { it.addonName == embeddedGroup.addonName })
+                        ?: if (allSourcesFinished || (!isUnlimitedTimeout && allStreams.none { stream ->
+                                stream.isTorrent() && stream.debridCacheStatus?.state == com.nuvio.tv.domain.model.StreamDebridCacheState.CHECKING
+                            })
+                        ) {
+                            pick(EmbeddedStreams.autoPlayCandidates(embeddedGroup, videoId))
+                        } else null
                 }
                 if (selectedAutoPlayStream != null) {
                     resolvedAutoPlayTarget = true
@@ -803,30 +823,6 @@ class StreamScreenViewModel @Inject constructor(
                 scheduleStreamBadgePresentation(mergedAddonStreams)
             }
 
-            if (shouldAttemptEmbeddedMetaStreamLookup()) {
-                getEmbeddedStreamsFromMeta()?.takeIf { group ->
-                    !downloadMode || group.streams.any(::canDownloadFromList)
-                }?.let { embeddedAddonStreams ->
-                    Log.d(
-                        TAG,
-                        "Using embedded video streams for videoId=$videoId count=${embeddedAddonStreams.streams.size}"
-                    )
-                    applySuccess(listOf(embeddedAddonStreams), isAllLoaded = true)
-                    updateSourceChipsForEmbedded(embeddedAddonStreams.addonName)
-                    if (directAutoPlayFlowEnabledForSession && !resolvedAutoPlayTarget) {
-                        directAutoPlayFlowEnabledForSession = false
-                        updateUiStateIfChanged {
-                            it.copy(
-                                isDirectAutoPlayFlow = false,
-                                showDirectAutoPlayOverlay = false,
-                                directAutoPlayMessage = null
-                            )
-                        }
-                    }
-                    return@launch
-                }
-            }
-
             val alreadySucceededNames = if (forceRefresh) {
                 emptySet()
             } else {
@@ -839,12 +835,15 @@ class StreamScreenViewModel @Inject constructor(
                 includePlugins = !isNativeServerRequest,
                 alreadySucceededNames = alreadySucceededNames
             )
+            // Playable embedded links show right away; the add-ons' results join them.
+            if (embeddedGroup?.streams?.any { !EmbeddedStreams.isExtra(it) } == true && _uiState.value.addonStreams.isEmpty()) {
+                applySuccess(emptyList(), isAllLoaded = false)
+            }
 
             var lastSuccessData: List<AddonStreams>? = null
             var autoSelectTriggered = false
             var timeoutElapsed = false
             var debridPreparationLaunched = false
-            val isUnlimitedTimeout = playerSettings.streamAutoPlayTimeoutSeconds == PlayerSettings.STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
 
             fun launchDirectDebridPreparationIfNeeded(streamGroups: List<AddonStreams>) {
                 if (debridPreparationLaunched || streamGroups.none { group -> group.streams.any { it.isReadyForDebridPreparation() } }) {
@@ -987,6 +986,8 @@ class StreamScreenViewModel @Inject constructor(
                             }
                         }
                         is NetworkResult.Error -> {
+                            // The embedded links are still there to pick from; the end of the search lists them.
+                            if (embeddedGroup != null) return@collect
                             if (directAutoPlayFlowEnabledForSession) {
                                 directAutoPlayFlowEnabledForSession = false
                             }
@@ -1015,9 +1016,10 @@ class StreamScreenViewModel @Inject constructor(
                     }
                 }
                 // All addons finished — run auto-select if not yet triggered
+                allSourcesFinished = true
                 if (!autoSelectTriggered) {
                     autoSelectTriggered = true
-                    lastSuccessData?.let { applySuccess(it, isAllLoaded = true) }
+                    (lastSuccessData ?: emptyList<AddonStreams>().takeIf { embeddedGroup != null })?.let { applySuccess(it, isAllLoaded = true) }
                 }
                 if (downloadMode) updateUiStateIfChanged { it.copy(isLoading = false) }
                 markRemainingSourceChipsAsError()
@@ -1119,7 +1121,8 @@ class StreamScreenViewModel @Inject constructor(
                 )
                 if ((directAutoPlayFlowEnabledForSession && !resolvedAutoPlayTarget) || phantomStuck) {
                     Log.w(TAG, "Direct autoplay hard timeout reached; falling back to manual selection")
-                    lastSuccessData?.let {
+                    allSourcesFinished = true
+                    (lastSuccessData ?: emptyList<AddonStreams>().takeIf { embeddedGroup != null })?.let {
                         if (!autoSelectTriggered) {
                             autoSelectTriggered = true
                             applySuccess(it, isAllLoaded = true)
@@ -1160,7 +1163,7 @@ class StreamScreenViewModel @Inject constructor(
             // A recovery can precede a slow request's failure. Recheck when that old run ends.
             recoverSourcesAfterNetwork()
         }.also { outer ->
-            // Also release waiters for embedded sources, failed setup, or a cancelled load.
+            // Also release waiters for failed setup or a cancelled load.
             outer.invokeOnCompletion { collectionCompleted.complete(Unit) }
         }
     }

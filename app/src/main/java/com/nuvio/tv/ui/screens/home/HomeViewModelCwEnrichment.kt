@@ -293,7 +293,10 @@ private suspend fun HomeViewModel.enrichNextUpItem(
     } else null
 
     val meta = resolveMetaForProgress(progressSeed, metaCache, debug) ?: return@coroutineScope item
-    val video = selectVideo?.invoke(meta) ?: resolveNextUpVideoFromMeta(progressSeed, meta)
+    // Enrich the selected episode. Selecting again with unaired episodes enabled can undo the filter.
+    val video = selectVideo?.invoke(meta) ?: meta.videos.firstOrNull {
+        it.season == item.info.season && it.episode == item.info.episode
+    }
 
     val tmdbData = if (shouldEnrichTmdb) {
         val earlyTmdbId = tmdbIdDeferred?.await()
