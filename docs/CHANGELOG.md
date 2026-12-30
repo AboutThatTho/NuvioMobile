@@ -13,7 +13,7 @@ Everything since 1.3.0-beta.3.
 - Next Episode shows as soon as the marked end credits start, however long they are, unless a scene follows them. An episode without marks uses where the show's other episodes had theirs; then only the button comes early, and the next episode still starts by itself at the time you set. Minutes Before End now goes up to 10.
 - Music settings: the list of Home's rows is closed until you open it. In Now Playing, Radio is now called Start Song Radio.
 - nuTube: subscribing no longer shows a message; the button already says it.
-- Phones: Music's Library has a New Playlist button with its name on it, and nuTube's "…" menu under a video shows the channel.
+- Phones: nuTube's "…" menu under a video shows the channel.
 - Music: a song waiting in Up Next can move up or down, from its menu.
 - Music settings: Send Radio Songs to Last.fm shows only while you're signed in to Last.fm or ListenBrainz, and switching a setting on or off no longer moves its text. In Integrations each service's text lines up with its icon.
 - Phones: a nuTube video has a Headphones button that plays its sound in the background. External Player and Stream Info are under More in its menu, and Hide This Channel is in the "…" menu under the video.
@@ -433,6 +433,7 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
+- Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
 - Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.
 - New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.

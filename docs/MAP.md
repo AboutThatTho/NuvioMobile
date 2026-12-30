@@ -124,6 +124,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudDebridModule.kt`: CloudDebridModule
 - `MusicGeminiModule.kt`: MusicGeminiModule
+- `WeTrakrModule.kt`: WeTrakrModule, WeTrakrBindingsModule
 
 ## tv/core/diagnostics
 
@@ -410,6 +411,18 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TraktSnapshotTaste.kt`: tasteHistory()
 
+## tv/data/wetrakr
+
+- `WeTrakrAccount.kt`: WeTrakrAccount, WeTrakrTrackingProvider
+- `WeTrakrApiClient.kt`: WeTrakrDevicePoll, WeTrakrResponse, WeTrakrApiClient
+- `WeTrakrAuthStore.kt`: WeTrakrAuthPersistence, AndroidWeTrakrAuthPersistence, WeTrakrAuthStore
+- `WeTrakrLibraryProvider.kt`: WeTrakrLibraryProvider
+- `WeTrakrModels.kt`: weTrakrJson, WeTrakrConfig, WeTrakrStatus, WeTrakrMediaType, WeTrakrIds, WeTrakrMedia, WeTrakrListEntry, WeTrakrWatchedEpisode, WeTrakrPlayback, WeTrakrRatingEntry, +34
+- `WeTrakrProgressProvider.kt`: WeTrakrProgressProvider, WeTrakrRatings
+- `WeTrakrProjection.kt`: WETRAKR_SOURCE_PLAYBACK, WETRAKR_SOURCE_PROGRESS, WETRAKR_STATUS_SELECTION_GROUP, WeTrakrStatusDefinition, weTrakrStatusDefinitions, weTrakrStatusDefinition(), weTrakrStatusDefinitionFor(), weTrakrStatusFor(), weTrakrTypeMatches(), weTrakrShowKey(), +1
+- `WeTrakrSyncRepository.kt`: WeTrakrSyncStorage, AndroidWeTrakrSyncStorage, WeTrakrProjectionState, WeTrakrSyncRepository, sameTitleAs(), sameTargetAs()
+- `WeTrakrWrites.kt`: WeTrakrTarget, WeTrakrEpisodeWrite, WeTrakrWrites, putIdentity(), titleObject(), toJson(), isoTimestamp(), WeTrakrScrobbler, WeTrakrHistoryWriter
+
 ## tv/domain/model
 
 - `AppSkin.kt`: ThemeChoice, AppSkin
@@ -496,6 +509,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
 - `HomeMusicRowChoices.kt`: MusicRowSection, MusicRowChoice, MusicRowChoices, MusicRowsHere, readMusicRowChoices(), rememberMusicRowChoices(), musicRowChoices(), musicRowOptions()
 - `HomeMusicRows.kt`: MusicHomeFeed, MusicCardActions, actionCard(), musicRowCards(), playMusicCard(), holdMusicCard()
+- `HomePreviewControls.kt`: LocalPreviewFullScreen, PreviewSessionEntryPoint, openPreviewFullScreen(), HomePreviewFocus, homePreviewKeys(), HomePreviewControls()
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
 - `HomeSportsCard.kt`: HomeSportsCard()
@@ -535,6 +549,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, NuvioSize(), MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), +2
 - `MuiOwnBackups.kt`: MuiOwnBackups()
+- `MuiPickFavorites.kt`: canPickFavorites(), MuiPickFavorites()
 - `MuiPreviewInfo.kt`: PreviewInfo()
 - `MuiShowMenu.kt`: ShowRecording, showRecording(), toggleShowRecording(), isReminded(), isNamed(), recordItems(), MuiRecordMenu(), MuiGuideShowMenu()
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
@@ -1235,6 +1250,7 @@ shared helpers: `docs/HELPERS.md`.
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
+- `WeTrakrTracking.kt`: WeTrakrSettingsViewModel, WeTrakrRow(), WeTrakrAccountDialog()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent(), NuTubeAccountMenu()
 
 ## tv/ui/screens/setup
@@ -1590,6 +1606,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
 
+## app/src/test/java/com/nuvio/tv/data/wetrakr
+
+- `WeTrakrSignInTest.kt`: WeTrakrSignInTest
+
 ## app/src/test/java/com/nuvio/tv/domain/model
 
 - `AmbientArtworkSourceTest.kt`: AmbientArtworkSourceTest
@@ -1681,6 +1701,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSportsTablesTest.kt`: MuiSportsTablesTest
 - `MuiStartMarginTest.kt`: MuiStartMarginTest
 - `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
+- `PickFavoritesTest.kt`: PickFavoritesTest
 - `PlayTimeColumnTest.kt`: PlayTimeColumnTest
 - `RecordingStartTest.kt`: RecordingStartTest
 - `ShowRecordingTest.kt`: ShowRecordingTest
@@ -2732,7 +2753,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TorrentModule.kt`: TorrentModule
 - `TrackingModule.kt`: TrackingModule
 - `UsenetModule.kt`: UsenetModule
-- `WeTrakrModule.kt`: WeTrakrModule, WeTrakrBindingsModule
 
 ## tv/core/diagnostics
 
@@ -3375,18 +3395,6 @@ shared helpers: `docs/HELPERS.md`.
 - `WatchStatsModels.kt`: WatchActivityKind, WatchActivity, WatchStatsRange, WatchStatsBreakdown, WatchStatsSummary, WatchStatsDaySlice, watchStatsDaySlices(), watchStatsDays(), WatchStatsBucket
 - `WatchStatsRepository.kt`: WatchStatsRepository
 - `WatchStatsSession.kt`: WatchStatsSession
-
-## tv/data/wetrakr
-
-- `WeTrakrAccount.kt`: WeTrakrAccount, WeTrakrTrackingProvider
-- `WeTrakrApiClient.kt`: WeTrakrDevicePoll, WeTrakrResponse, WeTrakrApiClient
-- `WeTrakrAuthStore.kt`: WeTrakrAuthPersistence, AndroidWeTrakrAuthPersistence, WeTrakrAuthStore
-- `WeTrakrLibraryProvider.kt`: WeTrakrLibraryProvider
-- `WeTrakrModels.kt`: weTrakrJson, WeTrakrConfig, WeTrakrStatus, WeTrakrMediaType, WeTrakrIds, WeTrakrMedia, WeTrakrListEntry, WeTrakrWatchedEpisode, WeTrakrPlayback, WeTrakrRatingEntry, +34
-- `WeTrakrProgressProvider.kt`: WeTrakrProgressProvider, WeTrakrRatings
-- `WeTrakrProjection.kt`: WETRAKR_SOURCE_PLAYBACK, WETRAKR_SOURCE_PROGRESS, WETRAKR_STATUS_SELECTION_GROUP, WeTrakrStatusDefinition, weTrakrStatusDefinitions, weTrakrStatusDefinition(), weTrakrStatusDefinitionFor(), weTrakrStatusFor(), weTrakrTypeMatches(), weTrakrShowKey(), +1
-- `WeTrakrSyncRepository.kt`: WeTrakrSyncStorage, AndroidWeTrakrSyncStorage, WeTrakrProjectionState, WeTrakrSyncRepository, sameTitleAs(), sameTargetAs()
-- `WeTrakrWrites.kt`: WeTrakrTarget, WeTrakrEpisodeWrite, WeTrakrWrites, putIdentity(), titleObject(), toJson(), isoTimestamp(), WeTrakrScrobbler, WeTrakrHistoryWriter
 
 ## tv/domain/deeplink
 

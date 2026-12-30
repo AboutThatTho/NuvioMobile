@@ -7,6 +7,8 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.material.icons.filled.MoreVert
+import com.nuvio.tv.mobile.MobileTopLine
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
@@ -161,6 +163,8 @@ internal fun MusicLibraryScreen(
     var menuFor by remember { mutableStateOf<LibItem?>(null) }
     var songMenu by remember { mutableStateOf<Song?>(null) }
     var sorting by remember { mutableStateOf(false) }
+    var choosing by remember { mutableStateOf(false) }
+    val upright = rememberIsMobileView()
 
     // Opening the page shows the saved library and reads the account again when it's a few minutes old
     // (no Refresh button). A read that is already running carries on.
@@ -233,27 +237,34 @@ internal fun MusicLibraryScreen(
     val cover = rememberMusicCoverSize()
     val listening = remember(recents) { MusicListening.read() }
 
-    Column(modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(if (rememberIsMobileView()) 16.dp else NuvioTheme.spacing.none)) {
-        MusicNamed { MusicTextAndActions(
-            text = { width ->
-                Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                    LibChip.entries.forEach { c ->
-                        MusicSubTab(stringResource(c.label), selected = chip == c, onClick = { chip = if (chip == c) null else c })
-                    }
-                }
-            },
+    Column(modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(if (upright) 16.dp else NuvioTheme.spacing.none)) {
+        val chips: @Composable () -> Unit = {
+            LibChip.entries.forEach { c ->
+                MusicSubTab(stringResource(c.label), selected = chip == c, onClick = { chip = if (chip == c) null else c })
+            }
+        }
+        val viewLabel = stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid)
+        // An upright phone has one line: the rest is in More.
+        if (upright) MobileTopLine(
+            buttons = { MenuButton({ choosing = true }) { place, open -> MusicRoundButton(Icons.Filled.MoreVert, stringResource(R.string.mobile_more), open, place) } },
+            tabs = chips
+        ) else MusicNamed { MusicTextAndActions(
+            text = { width -> Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { chips() } },
             actions = {
                 MenuButton({ sorting = true }) { place, open -> MusicButton(stringResource(sort.label), open, place, icon = Icons.Filled.SwapVert) }
-                MusicRoundButton(
-                    if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView,
-                    stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid),
-                    onClick = { grid = !grid },
-                )
-                // By touch nothing is ever focused, so a round button's name never shows.
-                if (rememberIsMobileView()) MusicButton(stringResource(R.string.music_action_new_playlist), onCreatePlaylist, icon = Icons.Filled.Add)
-                else MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
+                MusicRoundButton(if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView, viewLabel, onClick = { grid = !grid })
+                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
             }
         ) }
+        if (choosing) MuiMenu(
+            title = stringResource(R.string.music_tab_library),
+            items = listOf(MuiItem(stringResource(R.string.music_action_new_playlist)) { choosing = false; onCreatePlaylist() }) +
+                // Songs are always a list.
+                (if (chip == LibChip.SONGS) emptyList() else listOf(MuiItem(viewLabel) { choosing = false; grid = !grid })) +
+                MuiItem(stringResource(R.string.music_lib_sort), header = true) {} +
+                LibSort.entries.map { MuiItem(stringResource(it.label), selected = it == sort) { sort = it; choosing = false } },
+            onClose = { choosing = false },
+        )
 
         val gridState = rememberLazyGridState()
         LazyVerticalGrid(
@@ -273,7 +284,7 @@ internal fun MusicLibraryScreen(
                         onClick = onOpenLocal)
                     PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub), onClick = onOpenHistory)
                 }
-                if (rememberIsMobileView()) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
+                if (upright) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
                 else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
             }
             if (chip == null && listening != null) item(key = "listening", span = { GridItemSpan(maxLineSpan) }) {
