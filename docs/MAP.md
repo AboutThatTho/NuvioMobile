@@ -1887,6 +1887,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/search
+
+- `SearchNuTubeNameTest.kt`: SearchNuTubeNameTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
 - `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest

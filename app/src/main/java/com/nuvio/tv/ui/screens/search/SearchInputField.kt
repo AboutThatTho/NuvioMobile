@@ -59,6 +59,8 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
@@ -318,7 +320,8 @@ internal fun SearchInputField(
             shape = skinShape(NuvioTheme.skin.parts.fieldCorner),
             placeholder = {
                 Text(
-                    text = placeholder,
+                    text = sidebarLabelText(placeholder), // nuTube's "nu" as in the side menu
+                    inlineContent = sidebarLabelInline(NuvioTheme.colors.TextTertiary),
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     color = NuvioTheme.colors.TextTertiary
