@@ -346,6 +346,7 @@ internal fun settingsSearchCatalogue(
         if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
             row(string(R.string.phone_bar_style), "Bottom Bar Style, Adaptive, Always Expanded, Always Compact, Classic")
             row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
+            row(R.string.tv_link_bar, R.string.tv_link_bar_sub)
         }
     }
     group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_settings_look)) {

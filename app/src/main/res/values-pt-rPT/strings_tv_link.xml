@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Esse não é o código da TV. Tente novamente.</string>
     <string name="tv_link_dont_allow">Não permitir</string>
     <string name="tv_link_not_now">Ninguém respondeu em %1$s. Escolha-a para perguntar novamente.</string>
+    <string name="tv_link_bar">Barra para ligar à TV</string>
+    <string name="tv_link_bar_sub">Na parte inferior do ecrã quando há uma TV por perto. Se estiver desativada, “Reproduzir na TV” fica em Mais.</string>
+    <string name="tv_link_bar_hidden">“Reproduzir na TV” está agora em Mais. Para repor a barra, vá a Definições › Barra de menu.</string>
 </resources>

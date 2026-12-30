@@ -750,6 +750,7 @@
     <string name="phone_sync_menu_bar">"Synkroniser menylinjen med TV-en"</string>
     <string name="phone_app_bar">"Kontekstavhengig menylinje"</string>
     <string name="phone_app_bar_sub">"I nuTube og Musikk viser linjen appens egne sider. Alle Nuvios sider ligger under Mer."</string>
+    <string name="phone_search_nuvio">"Søk i Nuvio"</string>
     <string name="phone_same_menu_on">"Denne enheten og TV-en deler de samme sidene, rekkefølgen og startsiden."</string>
     <string name="phone_last_profile_sub">Hopper over profilvalget og åpner profilen som sist ble brukt på denne enheten. TV-en beholder sitt eget valg.</string>
     <string name="phone_same_menu_off">"Denne enheten har egne sider, rekkefølge og startside."</string>

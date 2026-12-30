@@ -1,5 +1,8 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.youtube.retryPage
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,11 +51,20 @@ internal fun ColumnScope.TvChannelPage(channel: ShownChannel, viewModel: YouTube
     // Its front page has only some of them; the tab goes on to the first one ever made.
     val all = page?.tabs?.firstOrNull { it.kind == ChannelTab.Kind.VIDEOS }
     LaunchedEffect(all) { if (all != null) viewModel.selectChannelTab(all) }
-    val videos = remember(state, channel.id) { if (page == null) emptyList() else channelVideos(state) }
+    val shown = remember(state, channel.id) { if (page == null) emptyList() else channelVideos(state) }
+    // The front page's stay until the tab has some, and are asked for when it has none.
+    var front by remember(channel.id) { mutableStateOf(emptyList<YtItem>()) }
+    val onFront = page != null && page.tab == null
+    LaunchedEffect(onFront, shown) { if (onFront && shown.isNotEmpty()) front = shown }
+    val videos = shown.ifEmpty { front }
+    var askedFront by remember(channel.id) { mutableStateOf(false) }
+    LaunchedEffect(page?.tab, state.loading, videos.isEmpty()) {
+        if (page?.tab != null && !state.loading && state.error == null && videos.isEmpty() && !askedFront) { askedFront = true; viewModel.selectChannelTab(null) }
+    }
     Row(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.sm), Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) {
         TapButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onClick = onClose)
         ChannelPicture(channel.picture ?: page?.avatar, channel.name, 48.dp)
-        TvTitle(channel.name, page?.factsLine ?: channel.subscribers.orEmpty(), Modifier.weight(1f), large = true)
+        TvTitle(channel.name, page?.factsLine ?: channel.subscribers.orEmpty(), Modifier.weight(1f), large = true, underLines = 2)
     }
     val list = rememberLazyListState()
     val nearEnd by remember { derivedStateOf { list.layoutInfo.run { (visibleItemsInfo.lastOrNull()?.index ?: 0) >= totalItemsCount - NEAR_END } } }
@@ -60,7 +72,7 @@ internal fun ColumnScope.TvChannelPage(channel: ShownChannel, viewModel: YouTube
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, PaddingValues(vertical = NuvioTheme.spacing.xs)) {
         items(videos) { TvVideoLine(it, send) }
         if (page == null || state.loading || state.loadingMore) item { Box(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg), Alignment.Center) { LoadingIndicator() } }
-        else if (videos.isEmpty()) item { NothingHere() }
+        else if (videos.isEmpty()) item { state.error?.let { TvPageFailed(it, viewModel::retryPage) } ?: NothingHere() }
     }
 }
 

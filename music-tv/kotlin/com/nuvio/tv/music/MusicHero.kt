@@ -63,7 +63,6 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
-import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.modern.ModernPrefs
 import com.nuvio.tv.mobile.focusedAlignment
@@ -140,10 +139,11 @@ private fun MusicUprightHeroPicture(state: MusicHeroState, modifier: Modifier) {
                 },
             animationSpec = tween(300)
         ) { url ->
-            val focus = rememberBackdropFocusState(url)
+            val sharp = rememberSharpPicture(url)
+            val focus = rememberBackdropFocusState(sharp.model)
             var barred by remember(url) { mutableStateOf(false) }
             AsyncImage(
-                model = url?.artworkAt(1080),
+                model = sharp.model,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 alignment = focus.focusedAlignment(Alignment.Center),
@@ -151,7 +151,7 @@ private fun MusicUprightHeroPicture(state: MusicHeroState, modifier: Modifier) {
                     barred = it.result.image.run { width > height * WIDE_PICTURE && width < height * BARRED_PICTURE }
                     focus.onImageLoaded(it.result.image)
                 },
-                onError = { focus.onImageFailed() },
+                onError = { if (sharp.failed(it.result.throwable)) focus.onImageFailed() },
                 modifier = Modifier.fillMaxWidth().requiredHeight(if (barred) tall * BARS_CUT else tall).graphicsLayer { this.alpha = focus.revealAlpha }
             )
         }
@@ -170,13 +170,15 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
     // The size first, then up behind the status bar, so [modifier] covers both.
     Box((if (whole) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(BACKDROP_HEIGHT)).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
+            val sharp = rememberSharpPicture(url)
             Box(Modifier.fillMaxSize()) {
-                if (!person) MusicWholePicture(url, Modifier.align(Alignment.TopEnd))
+                if (!person) MusicWholePicture(sharp, Modifier.align(Alignment.TopEnd))
                 else AsyncImage(
-                    model = url?.artworkAt(1080),
+                    model = sharp.model,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     alignment = Alignment.TopCenter,
+                    onError = { sharp.failed(it.result.throwable) },
                     modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (upright) 1f else if (whole) 0.76f else 0.68f).fillMaxHeight()
                 )
             }
@@ -198,18 +200,19 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
  * top right, its foot fading into the page.
  */
 @Composable
-private fun MusicWholePicture(url: String?, modifier: Modifier) {
-    var wide by remember(url) { mutableStateOf<Boolean?>(null) }
+private fun MusicWholePicture(sharp: SharpPicture, modifier: Modifier) {
+    var wide by remember(sharp) { mutableStateOf<Boolean?>(null) }
     val shape = wide
     val fades = Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen; alpha = if (shape == null) 0f else 1f }.drawWithContent {
         drawContent()
         drawRect(Brush.verticalGradient(0f to Color.Black, 0.78f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
     }
     AsyncImage(
-        model = url?.artworkAt(1080),
+        model = sharp.model,
         contentDescription = null,
         contentScale = ContentScale.Crop, // Only the black bars some video pictures come with
         onSuccess = { wide = it.result.image.run { width > height * WIDE_PICTURE } },
+        onError = { sharp.failed(it.result.throwable) },
         modifier = modifier
             .fillMaxWidth(0.76f)
             .then(if (shape == false) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))

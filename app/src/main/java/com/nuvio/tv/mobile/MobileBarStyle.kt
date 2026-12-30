@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -201,15 +202,16 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable Ro
 
 private val PILL_WIDTH = 460.dp
 
-/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
+/** One of the bar's buttons: its icon with its name under it, in [lit] for the page that is open, else its icon in [quiet]. */
 @Composable
-internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
+internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier, lit: Color = NuvioTheme.colors.Secondary, quiet: Color = NuvioTheme.colors.TextSecondary) {
     val look = LocalBarLook.current
-    val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
+    val tint = if (selected) lit else NuvioTheme.colors.TextSecondary
+    val iconTint = if (selected) lit else quiet
     val style = MaterialTheme.typography.labelSmall.copy(letterSpacing = TextUnit.Unspecified)
     if (look.style.floats) {
         val names by animateFloatAsState(if (look.small) 0f else 1f, NuvioMotion.mediumTween(), label = "barName") // theme-check: ok: an animation's debug name, never shown
-        val behind by animateColorAsState(NuvioTheme.colors.Secondary.copy(alpha = if (selected) 0.16f else 0f), label = "barButton") // theme-check: ok: an animation's debug name, never shown
+        val behind by animateColorAsState(lit.copy(alpha = if (selected) 0.16f else 0f), label = "barButton") // theme-check: ok: an animation's debug name, never shown
         Column(
             Modifier.weight(1f).clip(RoundedCornerShape(NuvioTheme.radii.full)).background(behind).then(press)
                 .heightIn(min = lerp(PILL_SMALL, PILL_HEIGHT, names) - NuvioTheme.spacing.sm)
@@ -218,13 +220,17 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
             verticalArrangement = Arrangement.Center,
         ) {
             // Without its name shown, a button still says it.
-            if (icon != null) Icon(icon, contentDescription = label.takeIf { look.small }, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
+            if (icon != null) Icon(icon, contentDescription = label.takeIf { look.small }, tint = iconTint, modifier = Modifier.size(NuvioTheme.spacing.xl))
             if (names > 0f) Box(
                 Modifier.graphicsLayer { alpha = names }.layout { name, space ->
                     val shown = name.measure(space)
                     layout(shown.width, (shown.height * names).roundToInt()) { shown.place(0, 0) }
                 }
-            ) { AutoResizeText(label, tint, style = style.copy(textAlign = TextAlign.Center), minFontSize = SMALLEST_NAME) }
+            ) {
+                // nuTube has its own lettering, which needs no shrinking.
+                if (com.nuvio.tv.NUTUBE_LABEL in label) Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = style, maxLines = 1)
+                else AutoResizeText(label, tint, style = style.copy(textAlign = TextAlign.Center), minFontSize = SMALLEST_NAME)
+            }
         }
         return
     }
@@ -238,8 +244,8 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
-        if (icon != null) Icon(icon, contentDescription = label.takeIf { !named }, tint = tint, modifier = Modifier.size(if (named) NuvioTheme.spacing.xl else 28.dp))
-        if (named) Text(label, color = tint, style = style, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
+        if (icon != null) Icon(icon, contentDescription = label.takeIf { !named }, tint = iconTint, modifier = Modifier.size(if (named) NuvioTheme.spacing.xl else 28.dp))
+        if (named) Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = style, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
     }
 }
 

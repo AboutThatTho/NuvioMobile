@@ -85,7 +85,7 @@ class MobileTvRemoteTest {
         compose.setContent {
             NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
                 if (slidUp || !sheet) Column(Modifier.align(Alignment.BottomCenter)) {
-                    if (state.connected) OnTvBar(state) {}
+                    if (state.connected) OnTvBar(state, onHide = {}) {}
                     MobileBottomBar(listOf(DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), "home", false, {}, {})
                 }
                 if (sheet && slidUp) MobileSheet(onDismiss = {}) { TvPages(state) {} }
@@ -328,13 +328,13 @@ class MobileTvRemoteTest {
     private fun switch(name: String) {
         try {
             show("switch-$name", PhoneTvState(listOf(bedroom, living, shield), living, connected = true), sheet = true)
-            compose.onNodeWithText(text(R.string.tv_link_switch)).assertIsDisplayed().performClick()
+            compose.onNodeWithText(living.name).assertIsDisplayed().performClick()
             settle()
             touch.picture(compose, "tv-switch-$name-list")
             listOf("Bedroom", "Nvidia Shield", text(R.string.tv_link_not_listed)).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
             compose.onNodeWithText(living.name).performClick() // The one it is on: nothing changes
             settle()
-            compose.onNodeWithText(text(R.string.tv_link_switch)).assertIsDisplayed()
+            compose.onNodeWithText("Bedroom").assertDoesNotExist()
         } finally { PhoneTvPages.close() }
     }
 

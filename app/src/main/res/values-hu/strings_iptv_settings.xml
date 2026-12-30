@@ -750,6 +750,7 @@
     <string name="phone_sync_menu_bar">"Menüsor szinkronizálása a tévével"</string>
     <string name="phone_app_bar">"Alkalmazásfüggő menüsor"</string>
     <string name="phone_app_bar_sub">"A nuTube-ban és a Zenében a sáv az adott alkalmazás oldalait mutatja. A Nuvio összes oldala a Továbbiak alatt van."</string>
+    <string name="phone_search_nuvio">"Keresés a Nuvióban"</string>
     <string name="phone_same_menu_on">"Ezen az eszközön és a tévén ugyanazok az oldalak, ugyanaz a sorrend és a nyitóoldal."</string>
     <string name="phone_last_profile_sub">Kihagyja a profilválasztást, és az ezen az eszközön utoljára használt profilt nyitja meg. A tévé megtartja a saját beállítását.</string>
     <string name="phone_same_menu_off">"Ennek az eszköznek saját oldalai, sorrendje és nyitóoldala van."</string>

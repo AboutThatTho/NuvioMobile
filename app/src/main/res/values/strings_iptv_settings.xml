@@ -757,6 +757,7 @@
     <string name="phone_sync_menu_bar">"Sync Menu Bar With TV"</string>
     <string name="phone_app_bar">"Contextual Menu Bar"</string>
     <string name="phone_app_bar_sub">"In nuTube and Music, the bar shows that app's own pages. Nuvio's pages are all under More."</string>
+    <string name="phone_search_nuvio">"Search Nuvio"</string>
     <string name="phone_same_menu_on">"This device and your TV share the same pages, order and opening page."</string>
     <string name="phone_last_profile_sub">Skip Who\'s Watching and open the last profile used on this device. Your TV keeps its own choice.</string>
     <string name="phone_same_menu_off">"This device has its own pages, order and opening page."</string>

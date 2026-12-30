@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">هذا ليس الرمز الظاهر على التلفاز. حاول مرة أخرى.</string>
     <string name="tv_link_dont_allow">عدم السماح</string>
     <string name="tv_link_not_now">لم يُجب أحد على %1$s. اختره للسؤال مرة أخرى.</string>
+    <string name="tv_link_bar">شريط الاتصال بالتلفاز</string>
+    <string name="tv_link_bar_sub">يظهر أسفل الشاشة عند وجود تلفاز قريب. وعند إيقافه تجد «تشغيل على التلفاز» ضمن المزيد.</string>
+    <string name="tv_link_bar_hidden">تجد «تشغيل على التلفاز» الآن ضمن المزيد. لإعادة الشريط، انتقل إلى الإعدادات › شريط القائمة.</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
@@ -120,10 +121,10 @@ fun MobileScaffold(
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val pages = pageItems(items)
+    val searchNuvio = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_search_nuvio)
     // nuTube and Music have their own pages in the bar; Nuvio's are then all in More, its Home and Search first.
     val app = MobileAppBar.app?.takeIf { rememberAppBarOn() && it.route == currentRoute?.substringBefore('?') }
-    val more = if (app == null) morePages(pages, ownOrder) else
-        pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }.sortedBy { p -> mainRoutes.take(2).indexOf(p.route).let { if (it < 0) 2 else it } }
+    val more = if (app == null) morePages(pages, ownOrder) else nuvioPagesInMore(pages, searchNuvio)
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
     if (showMore) {
         MobileMoreSheet(
@@ -229,7 +230,7 @@ internal fun MobileMoreSheet(
             }
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
         }
-        MobileSleepingTvRow(close)
+        MobileTvRow(close)
         if (title != null) Text(
             title, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs),
             style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary
@@ -242,6 +243,12 @@ internal fun MobileMoreSheet(
         }
     }
 }
+
+/** Nuvio's pages in More while nuTube or Music has the bar: Home and Search first, Search called [searchNuvio] as the bar has a Search of its own. */
+internal fun nuvioPagesInMore(pages: List<DrawerItem>, searchNuvio: String): List<DrawerItem> =
+    pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
+        .sortedBy { p -> mainRoutes.take(2).indexOf(p.route).let { if (it < 0) 2 else it } }
+        .map { if (it.route == com.nuvio.tv.ui.navigation.Screen.Search.route) it.copy(label = searchNuvio) else it }
 
 /** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
 internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")

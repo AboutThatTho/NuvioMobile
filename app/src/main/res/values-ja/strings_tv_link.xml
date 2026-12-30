@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">テレビのコードと違います。もう一度お試しください。</string>
     <string name="tv_link_dont_allow">許可しない</string>
     <string name="tv_link_not_now">%1$s で応答がありませんでした。選ぶともう一度確認します。</string>
+    <string name="tv_link_bar">テレビ接続バー</string>
+    <string name="tv_link_bar_sub">近くにテレビがあるとき、画面の下に表示されます。オフのときは「テレビで再生」が「その他」にあります。</string>
+    <string name="tv_link_bar_hidden">「テレビで再生」は「その他」に移りました。バーを戻すには、設定 › メニューバー を開いてください。</string>
 </resources>

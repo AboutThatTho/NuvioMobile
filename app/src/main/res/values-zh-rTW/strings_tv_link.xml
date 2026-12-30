@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">這不是電視上的代碼。請再試一次。</string>
     <string name="tv_link_dont_allow">不允許</string>
     <string name="tv_link_not_now">%1$s 上無人回應。選擇它可再次詢問。</string>
+    <string name="tv_link_bar">連接電視列</string>
+    <string name="tv_link_bar_sub">附近有電視時顯示在螢幕底部。關閉後，「在電視上播放」位於「更多」中。</string>
+    <string name="tv_link_bar_hidden">「在電視上播放」現在位於「更多」中。若要恢復此列，請前往 設定 › 選單列。</string>
 </resources>

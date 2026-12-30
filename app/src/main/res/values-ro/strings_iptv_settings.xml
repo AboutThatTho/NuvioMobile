@@ -751,6 +751,7 @@
     <string name="phone_sync_menu_bar">"Sincronizează bara de meniu cu televizorul"</string>
     <string name="phone_app_bar">"Bară de meniu contextuală"</string>
     <string name="phone_app_bar_sub">"În nuTube și Muzică, bara arată paginile acelei aplicații. Toate paginile Nuvio sunt la Mai mult."</string>
+    <string name="phone_search_nuvio">"Caută în Nuvio"</string>
     <string name="phone_same_menu_on">"Acest dispozitiv și televizorul au aceleași pagini, aceeași ordine și aceeași pagină de pornire."</string>
     <string name="phone_last_profile_sub">Sare peste alegerea profilului și deschide ultimul profil folosit pe acest dispozitiv. Televizorul își păstrează propria opțiune.</string>
     <string name="phone_same_menu_off">"Acest dispozitiv are propriile pagini, ordine și pagină de pornire."</string>

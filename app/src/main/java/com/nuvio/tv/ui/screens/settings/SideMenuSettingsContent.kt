@@ -205,6 +205,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 if (phone && upright) {
                     com.nuvio.tv.mobile.BarStyleRow()
                     com.nuvio.tv.mobile.AppBarRow()
+                    com.nuvio.tv.mobile.TvBarRow()
                 }
             }
         }

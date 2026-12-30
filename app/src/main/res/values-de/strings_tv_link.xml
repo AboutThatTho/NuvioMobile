@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Das ist nicht der Code auf dem TV. Versuche es noch einmal.</string>
     <string name="tv_link_dont_allow">Nicht zulassen</string>
     <string name="tv_link_not_now">Auf %1$s hat niemand geantwortet. Wähle es aus, um erneut zu fragen.</string>
+    <string name="tv_link_bar">Leiste zum Verbinden mit dem TV</string>
+    <string name="tv_link_bar_sub">Unten auf dem Bildschirm, wenn ein TV in der Nähe ist. Ist sie aus, steht „Auf dem TV abspielen“ unter Mehr.</string>
+    <string name="tv_link_bar_hidden">„Auf dem TV abspielen“ steht jetzt unter Mehr. Die Leiste holst du unter Einstellungen › Menüleiste zurück.</string>
 </resources>

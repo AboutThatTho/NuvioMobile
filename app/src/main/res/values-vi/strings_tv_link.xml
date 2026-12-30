@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Đó không phải mã trên TV. Hãy thử lại.</string>
     <string name="tv_link_dont_allow">Không cho phép</string>
     <string name="tv_link_not_now">Không ai trả lời trên %1$s. Chọn lại để hỏi lần nữa.</string>
+    <string name="tv_link_bar">Thanh Kết nối với TV</string>
+    <string name="tv_link_bar_sub">Ở cuối màn hình khi có TV ở gần. Khi tắt, “Phát Trên TV” nằm trong Thêm.</string>
+    <string name="tv_link_bar_hidden">“Phát Trên TV” giờ nằm trong Thêm. Để hiện lại thanh này, hãy vào Cài đặt › Thanh menu.</string>
 </resources>

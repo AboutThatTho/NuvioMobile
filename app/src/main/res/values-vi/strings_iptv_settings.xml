@@ -752,6 +752,7 @@
     <string name="phone_sync_menu_bar">"Đồng bộ thanh menu với TV"</string>
     <string name="phone_app_bar">"Thanh menu theo ứng dụng"</string>
     <string name="phone_app_bar_sub">"Trong nuTube và Nhạc, thanh hiển thị các trang của ứng dụng đó. Mọi trang của Nuvio nằm trong Thêm."</string>
+    <string name="phone_search_nuvio">"Tìm trong Nuvio"</string>
     <string name="phone_same_menu_on">"Thiết bị này và TV dùng chung các trang, thứ tự và trang mở đầu."</string>
     <string name="phone_last_profile_sub">Bỏ qua bước chọn hồ sơ và mở hồ sơ dùng gần nhất trên thiết bị này. TV vẫn giữ lựa chọn riêng.</string>
     <string name="phone_same_menu_off">"Thiết bị này có các trang, thứ tự và trang mở đầu riêng."</string>

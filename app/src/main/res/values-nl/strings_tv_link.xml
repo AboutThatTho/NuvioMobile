@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Dat is niet de code op de tv. Probeer het opnieuw.</string>
     <string name="tv_link_dont_allow">Niet toestaan</string>
     <string name="tv_link_not_now">Niemand antwoordde op %1$s. Kies hem om het opnieuw te vragen.</string>
+    <string name="tv_link_bar">Balk om met tv te verbinden</string>
+    <string name="tv_link_bar_sub">Onder aan het scherm als er een tv in de buurt is. Staat de balk uit, dan vind je ‘Afspelen op tv’ onder Meer.</string>
+    <string name="tv_link_bar_hidden">‘Afspelen op tv’ staat nu onder Meer. Je haalt de balk terug via Instellingen › Menubalk.</string>
 </resources>

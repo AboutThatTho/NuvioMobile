@@ -1,5 +1,7 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.music.MusicLaunch
+import com.music.bitchord.data.model.BrowseItem
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -166,11 +168,18 @@ internal object PhoneTvPages {
 @Composable
 internal fun rememberTvNearby(): Boolean = PhoneTvLink.state.collectAsStateWithLifecycle().value.anyAwake
 
-/** In More while the only TVs are in standby, so [MobileOnTvBar] doesn't show: the way to connect all the same. */
+/** Whether [MobileOnTvBar] is there: hidden with its X, only while a TV is in use. */
 @Composable
-internal fun MobileSleepingTvRow(close: (then: () -> Unit) -> Unit) {
+internal fun rememberTvBarShown(): Boolean {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    if (state.any && !state.anyAwake) MobileSheetRow(stringResource(R.string.tv_link_play_on_tv), onClick = { close { PhoneTvPages.open() } }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
+    return state.anyAwake && (state.tv != null || MobileAppBar.showsTv(LocalContext.current))
+}
+
+/** In More while there is a TV but no [MobileOnTvBar] (hidden, or the TVs are in standby): the way to connect all the same. */
+@Composable
+internal fun MobileTvRow(close: (then: () -> Unit) -> Unit) {
+    val state by PhoneTvLink.state.collectAsStateWithLifecycle()
+    if (state.any && !rememberTvBarShown()) MobileSheetRow(stringResource(R.string.tv_link_play_on_tv), onClick = { close { PhoneTvPages.open() } }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
 }
 
 @Composable
@@ -197,7 +206,7 @@ internal fun PhoneTvLinkEffect(nav: NavHostController, onOpenMusic: () -> Unit) 
     val busy = WindowInsets.isImeVisible && !PhoneTvPages.isOpen // Someone is typing on the phone itself
     LaunchedEffect(box?.number, busy) { if (!busy) PhoneTvPages.boxChanged(box) }
     if (PhoneTvPages.isOpen) MobileSheet(onDismiss = PhoneTvPages::close, fills = state.connected && (typesCode || box != null || (PhoneTvPages.party && state.now.party != null) || state.now.about() != null)) { close ->
-        TvPages(state, onOpenMusic = { close(onOpenMusic) }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
+        TvPages(state, onOpenMusicPage = { page -> close { MusicLaunch.page.value = page; onOpenMusic() } }, onOpenPerson = { id, name -> close { nav.navigate(Screen.CastDetail.createRoute(id, name)) } }, close)
     }
     // The TV went away while something else was open here.
     val lost = state.problem?.takeIf { !PhoneTvPages.isOpen }?.let { problemText(it, state.tv?.name.orEmpty()) }
@@ -262,14 +271,18 @@ internal fun TvFoundCard(name: String, onConnect: () -> Unit, onNotNow: () -> Un
 @Composable
 internal fun MobileOnTvBar(page: String?, introduced: Boolean) {
     val state by PhoneTvLink.state.collectAsStateWithLifecycle()
-    AnimatedVisibility(rememberTvNearby() && !introduced) { OnTvBar(state) { PhoneTvPages.open(page) } }
+    val context = LocalContext.current
+    val hidden = stringResource(R.string.tv_link_bar_hidden)
+    AnimatedVisibility(rememberTvBarShown() && !introduced) {
+        OnTvBar(state, onHide = { MobileAppBar.showTv(context, false); Toast.makeText(context, hidden, Toast.LENGTH_LONG).show() }) { PhoneTvPages.open(page) }
+    }
 }
 
 /** How tall the TV's bar is with a name on one line. */
 internal val TV_BAR_HEIGHT = 56.dp
 
 @Composable
-internal fun OnTvBar(state: PhoneTvState, onOpen: () -> Unit) {
+internal fun OnTvBar(state: PhoneTvState, onHide: () -> Unit, onOpen: () -> Unit) {
     val now = state.now
     val floats = LocalBarLook.current.style.floats
     Row(
@@ -297,12 +310,13 @@ internal fun OnTvBar(state: PhoneTvState, onOpen: () -> Unit) {
             Text(on, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (now.kind != TvState.Kind.NOTHING) PlayPause(now, 48.dp)
+        else if (state.tv == null) TapButton(Icons.Default.Close, stringResource(R.string.nutube_tab_hide), 48.dp, onClick = onHide)
     }
 }
 
 /** Picking a TV, waiting for its yes, then the remote. */
 @Composable
-internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = {}, onOpenPerson: (Int, String) -> Unit = { _, _ -> }, close: (then: () -> Unit) -> Unit) {
+internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusicPage: (BrowseItem) -> Unit = {}, onOpenPerson: (Int, String) -> Unit = { _, _ -> }, close: (then: () -> Unit) -> Unit) {
     val tv = state.tv
     when {
         state.connected && tv != null -> {
@@ -314,11 +328,12 @@ internal fun ColumnScope.TvPages(state: PhoneTvState, onOpenMusic: () -> Unit = 
             val party = state.now.party
             if (PhoneTvPages.picking) {
                 BackHandler { PhoneTvPages.picking = false }
-                TvList(state.tvs, current = tv) { if (it.id == tv.id) PhoneTvPages.picking = false else PhoneTvLink.connect(it) }
+                TvList((state.tvs + tv).distinctBy { it.id }, current = tv) { if (it.id == tv.id) PhoneTvPages.picking = false else PhoneTvLink.connect(it) }
+                DisconnectRow()
             } else if (control == BoxControl.CODE || control == BoxControl.WRONG_CODE) TvCodePage(tv.name, wrong = control == BoxControl.WRONG_CODE)
             else if (box != null) TvTypingPage(tv.name, box, PhoneTvLink::send) { PhoneTvPages.typingDone(box); typed = true }
             else if (PhoneTvPages.party && party != null) TvPartyPage(party, PhoneTvLink::send) { PhoneTvPages.party = false }
-            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusic, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
+            else if (state.now.about() == null) remote(true) else TvCompanion(tv.name, state, PhoneTvLink::send, onOpenMusicPage, openOnRemote = typed, onOpenPerson = onOpenPerson) { remote(false) }
         }
         tv != null && state.problem == null -> {
             Heading(tv.name)
@@ -343,6 +358,11 @@ private fun TvList(tvs: List<NearbyTv>, current: NearbyTv? = null, problem: Stri
     tvs.forEach { TvRow(it, selected = it.id == current?.id, onPick) }
     Line(stringResource(R.string.tv_link_not_listed))
 }
+
+/** The page stays, with the TVs to connect to. */
+@Composable
+private fun DisconnectRow() =
+    MobileSheetRow(stringResource(R.string.music_mx_disconnect), onClick = { PhoneTvPages.picking = false; PhoneTvLink.disconnect() }) { Icon(Icons.Default.Close, null, tint = NuvioTheme.colors.TextSecondary) }
 
 @Composable
 private fun TvRow(tv: NearbyTv, selected: Boolean = false, onPick: (NearbyTv) -> Unit = { PhoneTvLink.connect(it) }) =
@@ -406,7 +426,7 @@ private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Un
     val control by PhoneBoxLink.control.collectAsStateWithLifecycle()
     val otherApp = now.awake && !now.inFront && control != BoxControl.READY
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        name?.let { TvName(it) }
+        name?.let { TvName(it, onSwitch = { PhoneTvPages.picking = true }) }
         val about = now.awake && !otherApp
         if (about && now.title.isNotEmpty()) TvTitle(now.title, now.detail, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm), centered = true)
         else if (!about) Line(
@@ -438,9 +458,7 @@ private fun TvRemote(name: String?, state: PhoneTvState, send: (PhoneSays) -> Un
             HeldButton(Icons.Default.Home, stringResource(R.string.nav_home), onPress = press(TvKey.HOME))
         }
         if (now.queue.isNotEmpty()) TvQueue(now.queue, send)
-        if (state.tvs.any { it.id != state.tv?.id }) MobileSheetRow(stringResource(R.string.tv_link_switch), onClick = { PhoneTvPages.picking = true }) { Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextSecondary) }
-        // The page stays, with the TVs to connect to.
-        MobileSheetRow(stringResource(R.string.music_mx_disconnect), onClick = PhoneTvLink::disconnect) { Icon(Icons.Default.Close, null, tint = NuvioTheme.colors.TextSecondary) }
+        DisconnectRow()
     }
 }
 

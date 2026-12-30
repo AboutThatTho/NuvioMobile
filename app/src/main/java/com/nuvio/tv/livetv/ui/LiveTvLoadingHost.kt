@@ -173,7 +173,7 @@ fun LiveTvLoadingHost(navController: NavController) {
         com.nuvio.tv.livetv.record.LiveTvNotice.clear(n)
     }
     val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Its buttons are at the top, so the card goes above the bar at the bottom
-    val aboveBars = 96.dp + if (phone && com.nuvio.tv.mobile.rememberTvNearby()) com.nuvio.tv.mobile.TV_BAR_HEIGHT else 0.dp
+    val aboveBars = 96.dp + if (phone && com.nuvio.tv.mobile.rememberTvBarShown()) com.nuvio.tv.mobile.TV_BAR_HEIGHT else 0.dp
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
         AnimatedVisibility(
             visible = notice != null,

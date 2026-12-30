@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Nu este codul de pe TV. Încearcă din nou.</string>
     <string name="tv_link_dont_allow">Nu permite</string>
     <string name="tv_link_not_now">Nimeni nu a răspuns pe %1$s. Alege-l ca să întrebi din nou.</string>
+    <string name="tv_link_bar">Bară de conectare la TV</string>
+    <string name="tv_link_bar_sub">În partea de jos a ecranului când e un TV în apropiere. Când e dezactivată, „Redă pe TV” e la Mai mult.</string>
+    <string name="tv_link_bar_hidden">„Redă pe TV” e acum la Mai mult. Ca să readuci bara, mergi la Setări › Bară de meniu.</string>
 </resources>

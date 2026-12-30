@@ -6,6 +6,9 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.material.icons.filled.MusicNote
+import com.nuvio.tv.mobile.AppMark
+import com.nuvio.tv.mobile.AppBarLook
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.mobile.rememberAppBarOn
 import com.nuvio.tv.mobile.AppPage
@@ -369,10 +372,7 @@ fun MusicScreen(
     // On a phone the tabs and Search are in the bar at the bottom.
     val inBar = rememberAppBarOn()
     if (inBar) {
-        val searching = search.expanded || state.tab == MusicTab.SEARCH
-        AppBarPages(Screen.Music.route, MusicBarTabs.map { (tab, icon) ->
-            AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && state.tab == tab)
-        }) { place ->
+        MusicBarPages(state.tab, searching = search.expanded || state.tab == MusicTab.SEARCH) { place ->
             val tab = MusicBarTabs[place].first
             if (tab != MusicTab.SEARCH) { search.collapse(); selectTab(tab) } else {
                 if (showIntegrations || showSources || showWebDav || showNavidrome || showEmby) selectTab(state.tab) // These have no line for the box
@@ -950,6 +950,14 @@ private val MusicTopTabs = listOf(
     MusicTab.LOCAL to R.string.music_tab_local,
     MusicTab.RADIO to R.string.radio_nav_label,
 )
+
+/** Puts Music's pages in a phone's bar, with a music note on Home and Search. */
+@Composable
+internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
+    AppBarPages(Screen.Music.route, AppBarLook(Icons.Default.MusicNote, MusicPalette.Bar), MusicBarTabs.map { (tab, icon) ->
+        val mark = when (tab) { MusicTab.HOME -> AppMark.FOOT; MusicTab.SEARCH -> AppMark.LENS; else -> null }
+        AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
+    }, onOpen)
 
 /** Music's pages in a phone's bar; those that don't fit are under Browse. */
 private val MusicBarTabs = listOf(

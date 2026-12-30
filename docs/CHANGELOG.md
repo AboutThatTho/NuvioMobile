@@ -29,6 +29,7 @@ Everything since 1.3.0-beta.3.
 - Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
 - Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
 - Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
+- Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
 - Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
@@ -51,6 +52,12 @@ Everything since 1.3.0-beta.3.
 - Library on a TV: filters in use are named beside the list, and one button clears them all.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
+- Phone remote: the TV's name at the top opens the list of TVs to connect to, on every page of the remote. The Switch TV row is gone, and the switch between what's playing and the remote is now a small one beside the name.
+- Phone remote, Music: tap the cover for the album and the artist's name for the artist. A heart likes the song (filled if it's already in Liked Songs), and Add to Playlist is beside it.
+- Phone remote, Music: Add Songs searches for songs right in the remote, and adds them without closing it.
+- Phone remote: a YouTube channel's page shows its videos instead of "Nothing here yet", and a page that couldn't load offers Try Again.
+- Phone remote: a long music queue no longer drops the connection to the TV.
+- Phones: an X hides the bar for connecting to a TV. Play on TV is then under More, and Connect to TV Bar in Settings > Menu Bar brings the bar back.
 - Modern Sidebar is now on by default on a TV. If you switched it off yourself it stays off; to go back to the classic sidebar, turn it off in Settings > Sidebar.
 - Manage Add-ons shows its title again with Modern Sidebar on.
 - The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 8 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.
@@ -345,6 +352,10 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
+- Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
+- nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
+- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
+- Phones, and tablets held upright: nuTube's and Music's buttons in the bar look different from Nuvio's. Home and Search carry a small play mark or music note, and the icons have a light touch of red or light blue.
 
 ## 1.3.0-beta.3
 

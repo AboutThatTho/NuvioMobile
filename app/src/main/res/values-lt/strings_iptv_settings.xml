@@ -752,6 +752,7 @@
     <string name="phone_sync_menu_bar">"Sinchronizuoti meniu juostą su TV"</string>
     <string name="phone_app_bar">"Kontekstinė meniu juosta"</string>
     <string name="phone_app_bar_sub">"„nuTube“ ir Muzikoje juosta rodo tos programos puslapius. Visi „Nuvio“ puslapiai yra skiltyje Daugiau."</string>
+    <string name="phone_search_nuvio">"Ieškoti „Nuvio“"</string>
     <string name="phone_same_menu_on">"Šis įrenginys ir televizorius naudoja tuos pačius puslapius, tvarką ir pradžios puslapį."</string>
     <string name="phone_last_profile_sub">Praleidžia profilio pasirinkimą ir atidaro paskutinį šiame įrenginyje naudotą profilį. Televizorius išlaiko savo pasirinkimą.</string>
     <string name="phone_same_menu_off">"Šis įrenginys turi savo puslapius, tvarką ir pradžios puslapį."</string>

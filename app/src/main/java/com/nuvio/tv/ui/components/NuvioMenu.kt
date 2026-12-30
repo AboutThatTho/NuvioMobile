@@ -158,7 +158,7 @@ fun NuvioMenuRow(
                 Box(Modifier.padding(end = NuvioTheme.spacing.md)) { leading() }
             }
             Column(Modifier.weight(1f)) {
-                Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
+                Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(LocalContentColor.current), maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
                 if (description != null) {
                     Text(
                         description,
@@ -170,7 +170,8 @@ fun NuvioMenuRow(
             }
             if (value != null) {
                 Text(
-                    value,
+                    com.nuvio.tv.sidebarLabelText(value),
+                    inlineContent = com.nuvio.tv.sidebarLabelInline(LocalContentColor.current.copy(alpha = 0.7f)),
                     style = MaterialTheme.typography.labelMedium,
                     color = LocalContentColor.current.copy(alpha = 0.7f),
                     maxLines = 1,

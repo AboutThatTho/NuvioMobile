@@ -31,6 +31,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
@@ -93,9 +95,10 @@ internal fun MobileSheetRow(label: String, selected: Boolean = false, above: Str
         Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { icon() }
         Column {
             if (above != null) Text(above, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val color = if (selected) NuvioTheme.colors.Secondary else if (above == null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
             Text(
-                label, style = if (above == null) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodySmall,
-                color = if (selected) NuvioTheme.colors.Secondary else if (above == null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+                sidebarLabelText(label), inlineContent = sidebarLabelInline(color), // nuTube's "nu" as in the side menu
+                style = if (above == null) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodySmall, color = color,
                 maxLines = 2, overflow = TextOverflow.Ellipsis
             )
         }

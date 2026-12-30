@@ -753,6 +753,7 @@
     <string name="phone_sync_menu_bar">"Menubalk synchroniseren met tv"</string>
     <string name="phone_app_bar">"Contextuele menubalk"</string>
     <string name="phone_app_bar_sub">"In nuTube en Muziek toont de balk de pagina’s van die app. Alle pagina’s van Nuvio staan onder Meer."</string>
+    <string name="phone_search_nuvio">"Zoeken in Nuvio"</string>
     <string name="phone_same_menu_on">"Dit apparaat en je tv delen dezelfde pagina's, volgorde en openingspagina."</string>
     <string name="phone_last_profile_sub">Slaat de profielkeuze over en opent het profiel dat het laatst op dit apparaat is gebruikt. Je tv houdt zijn eigen keuze.</string>
     <string name="phone_same_menu_off">"Dit apparaat heeft eigen pagina's, een eigen volgorde en openingspagina."</string>

@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Det är inte koden på TV:n. Försök igen.</string>
     <string name="tv_link_dont_allow">Tillåt inte</string>
     <string name="tv_link_not_now">Ingen svarade på %1$s. Välj den för att fråga igen.</string>
+    <string name="tv_link_bar">Rad för TV-anslutning</string>
+    <string name="tv_link_bar_sub">Längst ned på skärmen när en TV finns i närheten. När den är av finns ”Spela på TV” under Mer.</string>
+    <string name="tv_link_bar_hidden">”Spela på TV” finns nu under Mer. Du får tillbaka raden i Inställningar › Menyrad.</string>
 </resources>

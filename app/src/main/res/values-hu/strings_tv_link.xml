@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Nem ez a kód látható a TV-n. Próbáld újra.</string>
     <string name="tv_link_dont_allow">Tiltás</string>
     <string name="tv_link_not_now">Senki sem válaszolt itt: %1$s. Válaszd ki, hogy újra megkérdezze.</string>
+    <string name="tv_link_bar">TV-csatlakozási sáv</string>
+    <string name="tv_link_bar_sub">A képernyő alján látható, ha TV van a közelben. Kikapcsolva a „Lejátszás a TV-n” a Továbbiak alatt van.</string>
+    <string name="tv_link_bar_hidden">A „Lejátszás a TV-n” mostantól a Továbbiak alatt van. A sávot itt hozhatod vissza: Beállítások › Menüsor.</string>
 </resources>

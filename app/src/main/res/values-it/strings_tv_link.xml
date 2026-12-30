@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Non è il codice mostrato sulla TV. Riprova.</string>
     <string name="tv_link_dont_allow">Non consentire</string>
     <string name="tv_link_not_now">Nessuno ha risposto su %1$s. Sceglila per chiedere di nuovo.</string>
+    <string name="tv_link_bar">Barra per collegarsi alla TV</string>
+    <string name="tv_link_bar_sub">In fondo allo schermo quando c’è una TV nelle vicinanze. Se è disattivata, «Riproduci sulla TV» è in Altro.</string>
+    <string name="tv_link_bar_hidden">«Riproduci sulla TV» ora è in Altro. Per ripristinare la barra, vai in Impostazioni › Barra dei menu.</string>
 </resources>

@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Това не е кодът на телевизора. Опитайте отново.</string>
     <string name="tv_link_dont_allow">Не разрешавай</string>
     <string name="tv_link_not_now">Никой не отговори на %1$s. Изберете го, за да попитате отново.</string>
+    <string name="tv_link_bar">Лента за свързване с телевизор</string>
+    <string name="tv_link_bar_sub">В долната част на екрана, когато наблизо има телевизор. Когато е изключена, „Пускане на телевизора“ е в Още.</string>
+    <string name="tv_link_bar_hidden">„Пускане на телевизора“ вече е в Още. За да върнете лентата, отворете Настройки › Лента с менюто.</string>
 </resources>

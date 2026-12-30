@@ -752,6 +752,7 @@
     <string name="phone_sync_menu_bar">"Synchronizovať lištu ponuky s televízorom"</string>
     <string name="phone_app_bar">"Kontextová lišta ponuky"</string>
     <string name="phone_app_bar_sub">"V nuTube a Hudbe lišta ukazuje stránky danej aplikácie. Všetky stránky Nuvia sú pod Viac."</string>
+    <string name="phone_search_nuvio">"Hľadať v Nuviu"</string>
     <string name="phone_same_menu_on">"Toto zariadenie a televízor majú rovnaké stránky, poradie aj úvodnú stránku."</string>
     <string name="phone_last_profile_sub">Preskočí výber profilu a otvorí posledný profil použitý na tomto zariadení. Televízor si ponechá vlastnú voľbu.</string>
     <string name="phone_same_menu_off">"Toto zariadenie má vlastné stránky, poradie a úvodnú stránku."</string>

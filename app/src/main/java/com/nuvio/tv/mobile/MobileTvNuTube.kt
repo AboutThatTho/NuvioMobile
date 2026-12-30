@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -122,6 +123,7 @@ internal fun ColumnScope.TvNuTubePage(tv: PhoneTvState, send: (PhoneSays) -> Uni
             }
         }
     ) {
+        if (info == null && !state.loading) return@TvPageParts TvPageFailed(stringResource(R.string.nutube_details_failed), viewModel::retry)
         if (!typing) Row(
             Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
@@ -189,6 +191,13 @@ private fun Next(tv: PhoneTvState, state: YtPlayerState, send: (PhoneSays) -> Un
 @Composable
 internal fun NothingHere() =
     Text(stringResource(R.string.cloud_library_empty_title), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+
+/** What a page is about didn't come: [message], and a button to ask again. */
+@Composable
+internal fun TvPageFailed(message: String, onRetry: () -> Unit) = Column(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg), Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+    Text(message, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+    NuvioActionButton(stringResource(R.string.nutube_try_again), onRetry, lift = false)
+}
 
 /** A video to play on the TV, or with its button, after what plays there now. Holding it has the same and Play Next. */
 @Composable
