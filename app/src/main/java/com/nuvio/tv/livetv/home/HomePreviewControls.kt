@@ -154,7 +154,11 @@ internal fun BoxScope.HomePreviewControls(preview: HomePreview, onLeave: () -> U
     }
     if (menu) {
         NuvioMenuDialog(title = channel, onDismiss = { menu = false }, suppressFirstKeyUp = false) {
-            NuvioMenuRow(stringResource(R.string.pip_full_screen), onClick = { menu = false; fullScreen() })
+            NuvioMenuRow(stringResource(R.string.pip_full_screen), onClick = {
+                menu = false
+                preview.playback.setPaused(false) // A paused picture is black after the move
+                fullScreen()
+            })
             NuvioMenuRow(
                 stringResource(if (state.userPaused) R.string.cd_play else R.string.cd_pause),
                 onClick = { menu = false; preview.togglePause() }
