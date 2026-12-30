@@ -108,6 +108,28 @@ class PrivatePinTest {
         assertEquals(listOf("2222"), saved)
     }
 
+    /** Android 13 and later hand Back to the window, not to the keys (seen on the Android 14 emulator, Dec 29). */
+    @Test fun `Android's own Back deletes a digit, then closes, and a new PIN starts at the first row`() {
+        var closed = 0
+        val sent = mutableListOf<String>()
+        show { PinInputDialog("Enter PIN", "PIN", "OK", length = 4, wrong = false, onDismiss = { closed++ }, onConfirm = { sent += it }) }
+        fun type(vararg keys: Key) = keys.forEach { key ->
+            compose.onNode(hasContentDescription("PIN", substring = true)).performKeyInput { pressKey(key) }
+            compose.mainClock.advanceTimeBy(100)
+        }
+        fun back() {
+            compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
+            compose.mainClock.advanceTimeBy(100)
+        }
+        type(Key.DirectionLeft, Key.DirectionRight); back()
+        assertEquals(0, closed)
+        type(Key.DirectionDown, Key.DirectionCenter, Key.DirectionDown, Key.DirectionDown, Key.DirectionLeft)
+        type(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft)
+        assertEquals(listOf("1507", "1111"), sent)
+        back()
+        assertEquals(1, closed)
+    }
+
     @Test @Config(qualifiers = "w411dp-h891dp-port-xhdpi") fun `a phone keeps its keyboard`() {
         var used = true
         MobileMode.phoneDevice = true

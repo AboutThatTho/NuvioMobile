@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.profile
 
 import android.content.Context
 import android.view.KeyEvent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -75,6 +76,9 @@ internal fun rememberPrivatePin(): Boolean {
 internal class PrivatePinKeys {
     var row by mutableIntStateOf(0)
         private set
+
+    /** The next PIN, or the next try, starts at the first row again. */
+    fun startOver() { row = 0 }
 
     /** The digit [keyCode] types, or null when it types none (it may have moved to another row). */
     fun press(keyCode: Int): Char? {
@@ -153,12 +157,14 @@ internal fun PrivatePinDialog(title: String, subtitle: String?, length: Int, wro
     LaunchedEffect(Unit) { focus.requestFocusAfterFrames() }
     val entered = stringResource(R.string.profile_pin_enter)
     NuvioDialog(onDismiss = onClose, title = title, subtitle = subtitle, suppressFirstKeyUp = false) {
+        // From Android 13 Back comes to the dialog itself, not as a key.
+        BackHandler(enabled = pin.isNotEmpty()) { pin = pin.dropLast(1) }
         Column(
             Modifier.fillMaxWidth().focusRequester(focus)
                 .onPreviewKeyEvent { event ->
                     keys.handle(event.nativeKeyEvent, pin.isEmpty(), onDelete = { pin = pin.dropLast(1) }, onLeave = onClose, onDigit = {
                         pin += it
-                        if (pin.length >= length) { val typed = pin; pin = ""; onDone(typed) }
+                        if (pin.length >= length) { val typed = pin; pin = ""; keys.startOver(); onDone(typed) }
                     })
                 }
                 .focusable() // theme-check: ok: the lit row is the highlight
