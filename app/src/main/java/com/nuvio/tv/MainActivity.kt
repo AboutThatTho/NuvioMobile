@@ -112,19 +112,13 @@ import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.data.remote.supabase.AvatarRepository
 import com.nuvio.tv.data.simkl.SimklRewatchConsentRepository
-import com.nuvio.tv.domain.model.AppFont
-import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
-import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.AuthState
-import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CosmeticEntitlement
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.ExperienceMode
-import com.nuvio.tv.domain.model.MemberAccess
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
-import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.domain.model.resolveAppTheme
 import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.domain.deeplink.AppDeepLink
@@ -240,33 +234,6 @@ internal const val APP_SHORTCUT_ROUTE_PREFIX = "launcher_app:"
 
 /** The menu entry that holds Guide, On Demand and Recordings. */
 internal const val LIVE_TV_GROUP_ROUTE = "livetv_menu_group"
-
-private data class MainUiPrefs(
-    val theme: AppTheme = AppTheme.WHITE,
-    val customThemeColors: CustomThemeColors = CustomThemeColors.Default,
-    val memberAccess: MemberAccess = MemberAccess.None,
-    val font: AppFont = AppFont.INTER,
-    val amoledMode: Boolean = false,
-    val amoledSurfacesMode: Boolean = false,
-    val hasChosenLayout: Boolean? = null,
-    val experienceMode: ExperienceMode? = null,
-    val experienceModeLoaded: Boolean = false,
-    val addonSetupSkipped: Boolean = false,
-    val sidebarCollapsed: Boolean = false,
-    val modernSidebarEnabled: Boolean = false,
-    val modernSidebarBlurPref: Boolean = false,
-    val modernSidebarLightGlass: Boolean = false,
-    val discoverLocation: DiscoverLocation? = null,
-    val hideCalendar: Boolean = false,
-    val smoothBringIntoViewEnabled: Boolean = true,
-    val fastHorizontalNavigationEnabled: Boolean = false,
-    val composeHighlighterEnabled: Boolean = false,
-    val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
-    val launcherSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC, val settingsSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC,
-    val cardDepthStyle: CardDepthStyle = CardDepthStyle(),
-    val landscapePosterMode: Boolean = false,
-    val alwaysBackdropWithLogo: Boolean = false
-)
 
 @AndroidEntryPoint
 open class MainActivity : ComponentActivity() {
