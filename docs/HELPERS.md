@@ -215,7 +215,7 @@ to change a line, change the KDoc.
   - `overlayEdge()`: The line round them.
   - `NuvioOverlayButton()`: One button.
 - `NuvioPageTop.kt`
-  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon), the name with [subtitle] un...
+  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon; a phone puts its Back button...
 - `NuvioParts.kt`
   - `NuvioSwitch()`: An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
   - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
