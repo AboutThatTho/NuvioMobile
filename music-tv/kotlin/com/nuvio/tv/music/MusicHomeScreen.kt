@@ -39,8 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -90,7 +88,6 @@ internal fun MusicHomeScreen(
     /** How many songs are liked, on this TV and in the account. */
     likedCount: Int = 0,
     onOpenLiked: () -> Unit = {},
-    likedFocus: FocusRequester = remember { FocusRequester() },
     onOpenPin: (MusicHomePin) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -130,7 +127,6 @@ internal fun MusicHomeScreen(
             onOpenAccountPlaylist = onOpenAccountPlaylist,
             likedCount = likedCount,
             onOpenLiked = onOpenLiked,
-            likedFocus = likedFocus,
             onOpenPin = onOpenPin,
             modifier = modifier
         )
@@ -170,7 +166,6 @@ private fun MusicHomeFeed(
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
     likedCount: Int,
     onOpenLiked: () -> Unit,
-    likedFocus: FocusRequester,
     onOpenPin: (MusicHomePin) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -356,7 +351,7 @@ private fun MusicHomeFeed(
                     }
                     MusicHomeRow.PLAYLISTS -> if (hasPlaylists) {
                         item(key = "curated-playlists") {
-                            MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist, spotifyPlaylists, onOpenSpotifyPlaylist)
+                            MusicPlaylistsRow(likedCount, onOpenLiked, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist, spotifyPlaylists, onOpenSpotifyPlaylist)
                         }
                     }
                 }
@@ -489,7 +484,6 @@ private fun MusicCuratedMixesRow(
 internal fun MusicPlaylistsRow(
     likedCount: Int,
     onOpenLiked: () -> Unit,
-    likedFocus: FocusRequester,
     playlists: List<StoredPlaylist>,
     onOpen: (StoredPlaylist) -> Unit,
     accountPlaylists: List<MusicAccountPlaylist>,
@@ -504,7 +498,7 @@ internal fun MusicPlaylistsRow(
             item(key = "liked") {
                 val name = stringResource(R.string.music_p2_liked_songs)
                 MusicCard(
-                    modifier = first.focusRequester(likedFocus),
+                    modifier = first,
                     item = ShelfItem(name, pluralStringResource(R.plurals.music_song_count, likedCount, likedCount), null, videoId = null, browseId = null),
                     picture = { size -> MusicCollectionCover(size, name, url = null, icon = Icons.Default.Favorite) },
                     onHold = onOpenLiked,

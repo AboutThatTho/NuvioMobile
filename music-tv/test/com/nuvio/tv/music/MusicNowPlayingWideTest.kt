@@ -191,12 +191,15 @@ class MusicNowPlayingWideTest {
     @Test fun `on a TV, another source for the lyrics`() {
         asTelevision()
         open(song(1))
-        light("Try Another Source")
+        light("Pause")
+        go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "Lyrics: LRCLIB")
         screen.picture(compose, "tv lyrics source")
         compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         screen.picture(compose, "tv lyrics source changing")
         settle()
+        compose.onNodeWithText("Lyrics: NetEase Cloud Music").assertIsFocused()
         compose.onNodeWithText("Another source has this line as number 5").assertExists()
         compose.onNodeWithText("all this noise 4", substring = true).assertDoesNotExist()
     }
@@ -265,9 +268,9 @@ class MusicNowPlayingWideTest {
         screen.picture(compose, "tv info release")
         go(Key.DirectionDown, "Seek bar")
         go(Key.DirectionDown, "Pause")
-        repeat(4) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
+        repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
         go(Key.DirectionRight, "Like")
-        repeat(4) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
+        repeat(5) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
         go(Key.DirectionRight, "Music Video")
         go(Key.DirectionUp, "Seek bar")
         compose.assertNothingCutOff { settle() }
@@ -347,16 +350,19 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(1))
         light("Pause")
-        listOf("Previous", "Next", "Shuffle", "Repeat", "Like", "Playlist", "Pin", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
+        listOf("Previous", "Next", "Like", "Playlist", "Pin", "Shuffle", "Repeat", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionDown, "Pause")
         go(Key.DirectionLeft, "Pause")
         go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "Lyrics: LRCLIB")
+        go(Key.DirectionLeft, "Lyrics: LRCLIB")
         go(Key.DirectionUp, "Lyrics")
+        go(Key.DirectionDown, "Lyrics: LRCLIB")
         go(Key.DirectionDown, "Seek bar")
-        go(Key.DirectionUp, "Lyrics")
-        listOf("Up Next", "Info", "Try Another Source").forEach { go(Key.DirectionRight, it) }
-        go(Key.DirectionDown, "Seek bar")
+        repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionUp) }; settle() }
+        listOf("Up Next", "Info").forEach { go(Key.DirectionRight, it) }
+        go(Key.DirectionDown, "Lyrics: LRCLIB")
         go(Key.DirectionUp, "Lyrics")
         go(Key.DirectionLeft, "Tame Impala")
         go(Key.DirectionDown, "Seek bar")

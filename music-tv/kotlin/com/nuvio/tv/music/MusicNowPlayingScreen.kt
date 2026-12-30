@@ -7,8 +7,9 @@
 package com.nuvio.tv.music
 
 import androidx.compose.foundation.focusGroup
-import androidx.compose.material.icons.filled.Sync
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.unit.TextUnit
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.animation.Crossfade
@@ -148,6 +149,7 @@ internal fun MusicNowPlayingScreen(
     val playFocus = remember { FocusRequester() }
     val seekFocus = remember { FocusRequester() }
     val tabFocus = remember { FocusRequester() }
+    val sourceFocus = remember { FocusRequester() }
     val panelFocus = remember { FocusRequester() }
     val cleanFocus = remember { FocusRequester() }
     val cleanButton = remember { FocusRequester() }
@@ -181,13 +183,13 @@ internal fun MusicNowPlayingScreen(
 
     var onLyricsSource by remember { mutableStateOf(false) }
     LaunchedEffect(song?.videoId) {
-        // The next song's lyrics take that button away: the remote goes back to Play.
-        val leaveButton = onLyricsSource
+        // The next song's lyrics take the way to another source away: the remote goes back to Play.
+        val leaveSource = onLyricsSource
         if (onPhone) panels.lyricsExpanded = false
         nowTab = tabs.first()
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
-        if (leaveButton) focusSoon(playFocus)
+        if (leaveSource) focusSoon(playFocus)
     }
 
     var hasFocus by remember { mutableStateOf(false) }
@@ -313,6 +315,12 @@ internal fun MusicNowPlayingScreen(
             Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
         }
         song?.let { MusicNowPlayingPins(it) }
+    }
+    val playButtons: @Composable () -> Unit = {
+        if (station == null) {
+            ShuffleButton(state)
+            RepeatButton(state)
+        }
         if (song?.localUri == null) {
             MusicPlayerButton(
                 icon = Icons.Outlined.Radio,
@@ -394,9 +402,24 @@ internal fun MusicNowPlayingScreen(
                 artwork = artwork,
                 name = name,
                 details = { width ->
-                    // Up from the seek bar (the buttons, with a radio station) goes to what the tab shows.
-                    val up = { (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
+                    // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
+                    val up = { sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
+                        // Where the lyrics come from, and OK for the next source. It keeps its height, so nothing moves with the tabs.
+                        if (station == null) Box(Modifier.fillMaxWidth().heightIn(min = LYRICS_SOURCE_LINE), contentAlignment = Alignment.Center) {
+                            (lyricsState as? MusicLyricsViewModel.State.Ready)?.takeIf { nowTab == NowPlayingTab.LYRICS }?.let { ready ->
+                                NowPlayingLink(
+                                    lyricsSource(ready), stringResource(R.string.music_lyrics_try_another),
+                                    Modifier.focusRequester(sourceFocus).onFocusChanged { onLyricsSource = it.isFocused }
+                                        .remoteStep(Key.DirectionUp) { tabFocus.tryRequestFocus() }
+                                        .remoteStep(Key.DirectionDown) { seekFocus.tryRequestFocus() }
+                                        // Alone on its line: the row under it isn't beside it.
+                                        .remoteStep(Key.DirectionLeft) { true }.remoteStep(Key.DirectionRight) { true },
+                                    onClick = if (ready.others) lyricsViewModel::tryAnotherSource else null,
+                                    room = if (rememberIsPhoneDevice()) 8.dp else 2.dp, size = MusicType.Small
+                                )
+                            }
+                        }
                         NowPlayingProgress(
                             state, live = station != null, beside = true,
                             bar = Modifier.focusRequester(seekFocus).focusProperties { down = playFocus }.remoteStep(Key.DirectionUp, up)
@@ -415,17 +438,14 @@ internal fun MusicNowPlayingScreen(
                             )
                             MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
                             MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
-                            if (station == null) {
-                                ShuffleButton(state)
-                                RepeatButton(state)
-                            }
+                            songButtons()
                             if (!sizes.scrolls) {
                                 Spacer(Modifier.weight(1f))
-                                songButtons()
+                                playButtons()
                             }
                         }
                         // A phone on its side has no room for them all in one row.
-                        if (sizes.scrolls) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { songButtons() }
+                        if (sizes.scrolls) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { playButtons() }
                         // Room for the name under the highlighted button.
                         Spacer(Modifier.height(20.dp))
                     }
@@ -433,7 +453,7 @@ internal fun MusicNowPlayingScreen(
                 panel = { shape ->
                     Column(shape) {
                         Row(
-                            Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS || station != null) Modifier.remoteStep(Key.DirectionDown) { seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
+                            Modifier.fillMaxWidth().then(if (nowTab == NowPlayingTab.LYRICS || station != null) Modifier.remoteStep(Key.DirectionDown) { sourceFocus.tryRequestFocus() || seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() } else Modifier),
                             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
                         ) {
                             MusicNuvioSize { GlassButtons {
@@ -446,22 +466,6 @@ internal fun MusicNowPlayingScreen(
                                     }
                                 }
                             } }
-                            (lyricsState as? MusicLyricsViewModel.State.Ready)?.takeIf { nowTab == NowPlayingTab.LYRICS }?.let { ready ->
-                                Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                                    // The button's name, where it doesn't push anything aside.
-                                    if (onLyricsSource) Text(
-                                        stringResource(R.string.music_lyrics_try_another), color = MusicLook.OnImage, fontSize = MusicType.Small,
-                                        maxLines = 1, overflow = TextOverflow.Ellipsis
-                                    )
-                                    LyricsSource(ready, MusicType.Tiny, Modifier)
-                                }
-                                if (ready.others) GlassButtons {
-                                    MusicRoundButton(
-                                        Icons.Default.Sync, stringResource(R.string.music_lyrics_try_another), lyricsViewModel::tryAnotherSource,
-                                        Modifier.onFocusChanged { onLyricsSource = it.isFocused }
-                                    )
-                                }
-                            }
                         }
                         Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp).focusRequester(panelFocus).focusProperties {
                             onExit = { if (requestedFocusDirection == FocusDirection.Down) seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }
@@ -539,18 +543,16 @@ private fun NowPlayingBackdrop(tint: Color?, cover: String?) {
 }
 
 /** [key] pressed on anything in here does [go]: the seek bar is as wide as the page, so by itself the remote would skip it. */
-private fun Modifier.remoteStep(key: Key, go: () -> Boolean) = onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == key && go() }
-
-/** Left and Right stop at the ends of this row instead of leaving it for something above. */
-private fun Modifier.stayInRow() = focusProperties {
-    onExit = { if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange() }
-}.focusGroup()
+internal fun Modifier.remoteStep(key: Key, go: () -> Boolean) = onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == key && go() }
 
 internal val LINK_ROOM = 6.dp
 
-/** The song's artist: opens their page when there is one ([onClick]). [room]: above and below the name, in the highlight and for a finger. */
+/** The line over the seek bar that names the lyrics' source. */
+private val LYRICS_SOURCE_LINE = 24.dp
+
+/** A name that opens something when there is an [onClick] (the song's artist, the next lyrics source). [room]: above and below the name, in the highlight and for a finger. */
 @Composable
-internal fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onClick: (() -> Unit)?, room: Dp = 2.dp) {
+internal fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onClick: (() -> Unit)?, room: Dp = 2.dp, size: TextUnit = MusicType.Title) {
     var focused by remember { mutableStateOf(false) }
     val color = musicInk(focused).copy(alpha = if (focused) 1f else 0.78f)
     val link = if (onClick == null) Modifier else Modifier
@@ -558,5 +560,5 @@ internal fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onC
         .onFocusChanged { focused = it.isFocused }
         .clickable(role = Role.Button, onClickLabel = opens, onClick = onClick)
         .padding(horizontal = LINK_ROOM, vertical = room)
-    Text(name, color = color, fontSize = MusicType.Title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier.then(link))
+    Text(name, color = color, fontSize = size, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier.then(link))
 }

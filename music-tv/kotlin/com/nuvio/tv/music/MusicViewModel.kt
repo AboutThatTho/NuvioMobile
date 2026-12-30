@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
@@ -60,7 +61,9 @@ data class MusicHomeState(
     val account: Boolean = false,
     /** Local, personal Home/Discover sections built from listening history and the library. */
     val curation: MusicCuration = MusicCuration(),
-    val curationLoading: Boolean = false
+    val curationLoading: Boolean = false,
+    /** The last try to make them got no answer. */
+    val curationFailed: Boolean = false
 )
 
 data class MusicSearchState(
@@ -124,6 +127,9 @@ data class MusicSearchState(
             .filter { it.item.type == BrowseType.PLAYLIST && it.item.browseId != topBrowseId }
 }
 
+/** How many pages Back can go through, one opened from another. */
+private const val PAGES_UNDER = 10
+
 data class MusicDetailState(
     val open: Boolean = false,
     val loading: Boolean = false,
@@ -181,6 +187,8 @@ class MusicViewModel @Inject constructor(
 ) : ViewModel() {
     private companion object {
         const val TAG = "MusicVM"
+        /** The longest Discover says it's loading, whatever holds it up. */
+        const val CURATION_MS = 45_000L
     }
 
     private fun text(@StringRes id: Int, vararg args: Any): String =
@@ -323,24 +331,31 @@ class MusicViewModel @Inject constructor(
             val cached = MusicCurator.loadCached(context)
             if (cached != null && !MusicCurator.isStale(cached, fingerprint)) {
                 _state.update {
-                    it.copy(home = it.home.copy(curation = cached, curationLoading = false))
+                    it.copy(home = it.home.copy(curation = cached, curationLoading = false, curationFailed = false))
                 }
                 return@launch
             }
             _state.update { it.copy(home = it.home.copy(curationLoading = true)) }
-            val built = withContext(Dispatchers.IO) {
+            // On its own and only waited for here: work stuck on a thread can't be cancelled.
+            val building = viewModelScope.async(Dispatchers.IO) {
                 runCatching { MusicCurator.build(liked, recents, playlists) }.getOrNull()
             }
-            if (built != null && (!built.isEmpty || cached == null)) {
-                MusicCurator.save(context, built)
-                _state.update {
-                    it.copy(home = it.home.copy(curation = built, curationLoading = false))
-                }
-            } else {
-                // Throttled or empty build: keep the last good curation on screen.
-                _state.update { it.copy(home = it.home.copy(curationLoading = false)) }
+            val built = withTimeoutOrNull(CURATION_MS) { building.await() }
+            if (built == null) building.cancel()
+            val failed = built == null || built.unanswered
+            // Throttled or empty build: keep the last good curation on screen.
+            val shown = built?.takeIf { cached == null || !it.isEmpty && !it.unanswered }
+            if (shown != null && !failed) withContext(Dispatchers.IO) { MusicCurator.save(context, shown) }
+            _state.update {
+                it.copy(home = it.home.copy(curation = shown ?: it.home.curation, curationLoading = false, curationFailed = failed))
             }
         }
+    }
+
+    /** Try Again on Discover. */
+    fun retryDiscover() {
+        loadCuration()
+        if (_state.value.explore.releases.isEmpty() && !_state.value.explore.loading) loadExplore() // New's cover.
     }
 
     fun loadHome() {
@@ -698,6 +713,7 @@ class MusicViewModel @Inject constructor(
         type: BrowseType
     ) {
         if (browseId.isBlank()) return
+        leaveOpenDetail(browseId)
         closeSpotifyPage()
         if (browseId.startsWith("account:")) {
             openAccountDetail(browseId, title, subtitle, thumbnailUrl, type)
@@ -963,6 +979,7 @@ class MusicViewModel @Inject constructor(
 
     /** A mix's page: its songs are here already. */
     fun openMix(mix: MusicCuratedMix, title: String) {
+        leaveOpenDetail("mix:${mix.id}")
         closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
@@ -981,11 +998,41 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    /** The pages under the open one (the artist an album was opened from), the last opened last. */
+    private val pagesUnder = ArrayDeque<MusicDetailState>()
+
+    /** The open page and those under it, the open one last. */
+    fun openDetails(): List<String> = (pagesUnder + _state.value.detail).filter { it.open }.mapIndexed { place, page -> "$place ${page.browseId}" }
+
+    /** Another page opens over the one that is open, which Back goes to then. The same one again is a retry. */
+    private fun leaveOpenDetail(next: String) {
+        val open = _state.value.detail
+        if (!open.open || open.browseId == next) return
+        pagesUnder.addLast(open)
+        if (pagesUnder.size > PAGES_UNDER) pagesUnder.removeFirst()
+    }
+
+    /** Leaves the open page for the one it was opened from, if any. */
+    fun backFromDetail() {
+        val under = pagesUnder.removeLastOrNull() ?: return closeDetail()
+        closeDetail(under)
+        // It was still being read, or its Spotify songs looked up: that starts again.
+        if (under.loading || under.loadingMore || under.browseId.startsWith(SPOTIFY_PAGE_PREFIX)) {
+            openDetail(under.browseId, under.title, under.subtitle, under.thumbnailUrl, under.type)
+        }
+    }
+
+    /** Closes the open page and all under it. */
     fun closeDetail() {
+        pagesUnder.clear()
+        closeDetail(MusicDetailState())
+    }
+
+    private fun closeDetail(then: MusicDetailState) {
         closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
-        _state.update { it.copy(detail = MusicDetailState()) }
+        _state.update { it.copy(detail = then) }
     }
 
     // ---- explore ----

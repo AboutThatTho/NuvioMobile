@@ -273,6 +273,8 @@ internal fun MusicArtwork(
     artworkPx: Int = 480,
     /** What the picture is of: without one, or if it doesn't load, a music note in this name's colour stands in. */
     name: String? = null,
+    /** Shows that note until the picture is there too, where a blank one would look broken. */
+    noteWhileLoading: Boolean = false,
     /** Gets the picture's own colour once it has loaded ([rememberArtTint]). */
     onArtColor: ((Color) -> Unit)? = null
 ) {
@@ -311,6 +313,7 @@ internal fun MusicArtwork(
             AsyncImage(
                 model = imageUrl,
                 contentDescription = null,
+                placeholder = note.takeIf { noteWhileLoading },
                 error = note,
                 contentScale = ContentScale.Crop,
                 onSuccess = { loaded ->

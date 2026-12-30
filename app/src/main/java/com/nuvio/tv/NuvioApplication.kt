@@ -2,6 +2,7 @@ package com.nuvio.tv
 
 import com.nuvio.tv.core.image.PictureRescue
 import com.nuvio.tv.core.image.ownPictureThreads
+import com.nuvio.tv.core.image.pictureQueue
 import kotlinx.coroutines.launch
 import android.app.Activity
 import android.app.ActivityManager
@@ -237,12 +238,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     override fun newImageLoader(context: android.content.Context): ImageLoader {
         val lowRam = MemoryBudget.isLowRamTier
         val imageOkHttpClient by lazy {
-            val imageDispatcher = okhttp3.Dispatcher().apply {
-                maxRequests = if (lowRam) 2 else 32
-                maxRequestsPerHost = if (lowRam) 2 else 16
-            }
             OkHttpClient.Builder()
-                .dispatcher(imageDispatcher)
+                .dispatcher(pictureQueue(lowRam))
                 .dns(IPv4FirstDns())
                 .socketFactory(NoDelaySocketFactory)
                 .connectTimeout(4, TimeUnit.SECONDS)

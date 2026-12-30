@@ -9,8 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.model.HomeShelf
@@ -25,11 +23,13 @@ import com.nuvio.tv.ui.components.listTopFade
 internal fun MusicDiscoverScreen(
     curation: MusicCuration,
     loading: Boolean,
+    /** YouTube Music didn't answer. */
+    failed: Boolean,
+    onRetry: () -> Unit,
     onOpenMix: (MusicCuratedMix) -> Unit,
     onOpenRelease: (MusicRelease) -> Unit,
     onOpenArtist: (MusicRelatedArtist) -> Unit,
     onOpenNew: () -> Unit,
-    newFocus: FocusRequester,
     /** The cover on New's card. */
     newCover: String?,
     modifier: Modifier = Modifier
@@ -51,7 +51,7 @@ internal fun MusicDiscoverScreen(
                     title = stringResource(R.string.music_tab_new),
                     subtitle = stringResource(R.string.music_new_subtitle),
                     imageUrl = newCover,
-                    modifier = width.focusRequester(newFocus),
+                    modifier = width,
                     onClick = onOpenNew
                 ) else MusicMixTile(
                     title = knownText(mix.name),
@@ -64,11 +64,15 @@ internal fun MusicDiscoverScreen(
         }
         if (tiles.size == 1 && curation.releaseRadar.isEmpty() && curation.fansAlsoLike.isEmpty()) item(key = "learning") {
             val room = Modifier.fillMaxWidth().height(240.dp)
-            if (loading) MusicLoading(room) else MusicEmptyState(
-                title = stringResource(R.string.music_discover_learning),
-                message = stringResource(R.string.music_discover_subtitle),
-                modifier = room
-            )
+            when {
+                loading -> MusicLoading(room)
+                failed -> MusicErrorState(stringResource(R.string.music_error_load), onRetry, room)
+                else -> MusicEmptyState(
+                    title = stringResource(R.string.music_discover_learning),
+                    message = stringResource(R.string.music_discover_subtitle),
+                    modifier = room
+                )
+            }
         }
         if (curation.releaseRadar.isNotEmpty()) item(key = "release-radar") {
             MusicShelfRow(

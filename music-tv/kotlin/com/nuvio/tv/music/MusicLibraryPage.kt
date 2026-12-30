@@ -7,10 +7,14 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.youtube.focusSoon
 import com.nuvio.tv.ui.components.nuvioTileLook
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -117,7 +121,6 @@ private class LibItem(
     val pin: MusicHomePin? = null,
 )
 
-private enum class SongListKind { LIKED, HISTORY }
 
 @Composable
 internal fun MusicLibraryScreen(
@@ -138,14 +141,14 @@ internal fun MusicLibraryScreen(
     onOpenArtist: (Song) -> Unit,
     onOpenLocal: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit,
+    onOpenLiked: () -> Unit,
+    onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
-    pageArt: MusicPageArt = remember { MusicPageArt() },
 ) {
     val downloads by MusicDownloads.state.collectAsState()
     var chip by rememberSaveable { mutableStateOf<LibChip?>(null) }
     var sort by rememberSaveable { mutableStateOf(LibSort.RECENT) }
     var grid by rememberSaveable { mutableStateOf(true) }
-    var songList by rememberSaveable { mutableStateOf<SongListKind?>(null) }
     var menuFor by remember { mutableStateOf<LibItem?>(null) }
     var songMenu by remember { mutableStateOf<Song?>(null) }
     var sorting by remember { mutableStateOf(false) }
@@ -157,30 +160,6 @@ internal fun MusicLibraryScreen(
     val downloaded = remember(downloads.items) { downloads.completed.map { it.song } }
     val accountIds = remember(accountLiked) { accountLiked.map { it.videoId }.toSet() }
     val likedAll = remember(liked, accountLiked) { allLiked(liked, accountLiked) }
-
-    when (songList) {
-        SongListKind.LIKED -> {
-            BackHandler { songList = null }
-            MusicLikedSongsScreen(liked, accountLiked, onBack = { songList = null }, onPlay, pageArt, modifier)
-            return
-        }
-        SongListKind.HISTORY -> {
-            BackHandler { songList = null }
-            SongListPage(
-                title = stringResource(R.string.music_lib_history),
-                icon = Icons.Filled.History,
-                tint = MusicPalette.error,
-                songs = recents,
-                isYoutube = { it.localUri.isNullOrBlank() },
-                onBack = { songList = null },
-                onPlay = onPlay,
-                pageArt = pageArt,
-                modifier = modifier,
-            )
-            return
-        }
-        null -> Unit
-    }
 
     val playlistLabel = stringResource(R.string.music_lib_playlist)
     val albumLabel = stringResource(R.string.music_p2_album)
@@ -248,8 +227,8 @@ internal fun MusicLibraryScreen(
     val cover = rememberMusicCoverSize()
     val listening = remember(recents) { MusicListening.read() }
 
-    Column(modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        MusicTextAndActions(
+    Column(modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(if (rememberIsMobileView()) 16.dp else NuvioTheme.spacing.none)) {
+        MusicNamed { MusicTextAndActions(
             text = { width ->
                 Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                     LibChip.entries.forEach { c ->
@@ -262,11 +241,11 @@ internal fun MusicLibraryScreen(
                 MusicRoundButton(
                     if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView,
                     stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid),
-                    onClick = { grid = !grid }, named = true,
+                    onClick = { grid = !grid },
                 )
-                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist, named = true)
+                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
             }
-        )
+        ) }
 
         val gridState = rememberLazyGridState()
         LazyVerticalGrid(
@@ -280,21 +259,17 @@ internal fun MusicLibraryScreen(
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
                 val pins: @Composable (Modifier) -> Unit = { width ->
                     PinCard(width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
-                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device))) {
-                        songList = SongListKind.LIKED
-                    }
+                        pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(com.nuvio.tv.mobile.touchHint(R.string.music_lib_liked_where, R.string.music_lib_liked_where_device)), onClick = onOpenLiked)
                     PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
                         pluralStringResource(R.plurals.music_dl_songs, downloads.items.size, downloads.items.size) + " · " + stringResource(R.string.music_lib_offline),
                         onClick = onOpenLocal)
-                    PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub)) {
-                        songList = SongListKind.HISTORY
-                    }
+                    PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub), onClick = onOpenHistory)
                 }
                 if (rememberIsMobileView()) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
                 else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
             }
             if (chip == null && listening != null) item(key = "listening", span = { GridItemSpan(maxLineSpan) }) {
-                ListeningStats(listening, onOpenArtist, onPlay = { top -> onPlay(listOf((recents + likedAll).firstOrNull { it.videoId == top.videoId } ?: top), 0) }, onHistory = { songList = SongListKind.HISTORY })
+                ListeningStats(listening, onOpenArtist, onPlay = { top -> onPlay(listOf((recents + likedAll).firstOrNull { it.videoId == top.videoId } ?: top), 0) }, onHistory = onOpenHistory)
             }
             if (shown.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                 MuiText(stringResource(R.string.music_lib_empty), size = 14, color = MusicPalette.textSecondary, maxLines = 3)
@@ -490,6 +465,20 @@ internal fun MusicLikedSongsScreen(
     )
 }
 
+/** The songs played last, laid out like Liked Songs. */
+@Composable
+internal fun MusicHistoryScreen(recents: List<Song>, onBack: () -> Unit, onPlay: (List<Song>, Int) -> Unit, pageArt: MusicPageArt, modifier: Modifier = Modifier) = SongListPage(
+    title = stringResource(R.string.music_lib_history),
+    icon = Icons.Filled.History,
+    tint = MusicPalette.error,
+    songs = recents,
+    isYoutube = { it.localUri.isNullOrBlank() },
+    onBack = onBack,
+    onPlay = onPlay,
+    pageArt = pageArt,
+    modifier = modifier,
+)
+
 /** One song list (Liked Songs, History), laid out like a playlist, with Search, Sort and filters by where the songs are. */
 @Composable
 private fun SongListPage(
@@ -540,13 +529,15 @@ private fun SongListPage(
     val columns = rememberTrackColumns(songs)
     val playFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }
+    val firstSong = remember { FocusRequester() }
+    val sortFocus = remember { FocusRequester() }
     val listState = rememberLazyListState()
     pageArt.Show(photo = null, tint = tint, list = listState, onBack = onBack)
     LaunchedEffect(Unit) {
         focusSoon(if (list.isEmpty()) backFocus else playFocus)
     }
     val page = Modifier.padding(horizontal = musicEdge())
-    LazyColumn(
+    MusicHeaderScroll(listState, pageArt) { LazyColumn(
         modifier.fillMaxSize().listTopFade(listState),
         state = listState,
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -564,24 +555,32 @@ private fun SongListPage(
                 pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
+                playFocus = playFocus,
+                firstSong = firstSong,
                 cover = { size -> MusicCollectionCover(size, title, url = null, icon = icon, tint = tint) },
             ) {
                 if (list.isNotEmpty()) {
                     MusicPlayButtons(playFocus, compact = upright && LocalConfiguration.current.screenWidthDp < ROOMY_PHONE, onPlay = { onPlay(list, 0) }, onShuffle = { onPlay(list.shuffled(), 0) })
                     MusicDownloadAllButton(list)
                 }
-                MusicRoundButton(Icons.Filled.Search, stringResource(R.string.music_lib_search), named = true, active = query.isNotBlank(), onClick = { searching = true })
-                MenuButton({ sorting = true }) { place, open ->
-                    MusicRoundButton(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), open, place, named = true)
+                MusicRoundButton(Icons.Filled.Search, stringResource(R.string.music_lib_search), active = query.isNotBlank(), onClick = { searching = true })
+                // Elsewhere these two are over the list.
+                if (upright) MenuButton({ sorting = true }) { place, open ->
+                    MusicRoundButton(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), open, place)
                 }
                 if (upright) MenuButton({ filtering = true }) { place, open ->
-                    MusicRoundButton(Icons.Filled.FilterList, stringResource(R.string.sources_title), open, place, named = true, active = filter != SongFilter.ALL)
+                    MusicRoundButton(Icons.Filled.FilterList, stringResource(R.string.sources_title), open, place, active = filter != SongFilter.ALL)
                 }
             }
         }
         if (!upright) item(key = "filters") {
             MusicTextAndActions(
-                modifier = page.padding(bottom = 8.dp),
+                modifier = page.padding(bottom = 8.dp).focusProperties {
+                    onExit = {
+                        if (requestedFocusDirection == FocusDirection.Down) firstSong.tryRequestFocus()
+                        else if (requestedFocusDirection == FocusDirection.Up) playFocus.tryRequestFocus() || backFocus.tryRequestFocus()
+                    }
+                }.focusGroup(),
                 text = { width ->
                     Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                         SongFilter.entries.forEach { f ->
@@ -589,7 +588,11 @@ private fun SongListPage(
                         }
                     }
                 },
-                actions = { MuiText(stringResource(R.string.music_lib_sorted_by, stringResource(sort.label)), size = 14, color = MusicPalette.textSecondary) }
+                actions = {
+                    MenuButton({ sorting = true }) { place, open ->
+                        MusicButton(stringResource(R.string.music_lib_sorted_by, stringResource(sort.label)), open, place.focusRequester(sortFocus), icon = Icons.Filled.SwapVert)
+                    }
+                }
             )
         }
         if (list.isEmpty()) item(key = "none") { MuiText(stringResource(R.string.music_lib_no_match), size = 14, color = MusicPalette.textSecondary, modifier = page) }
@@ -602,7 +605,8 @@ private fun SongListPage(
                 isPlaying = playing.running && playing.videoId == s.videoId,
                 onClick = { onPlay(list, i) },
                 columns = columns,
-                modifier = musicSongRow(),
+                // Up from the list is its sort menu, at the end of the line over it.
+                modifier = musicSongRow().then(if (i == 0) Modifier.focusRequester(firstSong).focusProperties { if (!upright) up = sortFocus } else Modifier),
                 numbered = !upright,
                 cover = if (upright) 52.dp else 44.dp,
                 trailing = {
@@ -611,7 +615,7 @@ private fun SongListPage(
                 },
             )
         }
-    }
+    } }
     if (sorting) MuiMenu(
         title = stringResource(R.string.music_lib_sort),
         items = SongSort.entries.map { MuiItem(stringResource(it.label), selected = it == sort) { sort = it; sorting = false } },

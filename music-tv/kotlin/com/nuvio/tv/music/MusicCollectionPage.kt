@@ -4,6 +4,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,8 +40,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -69,6 +73,7 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.components.SynopsisOverlay
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -87,6 +92,8 @@ internal class MusicPageArt {
     var back by mutableStateOf<(() -> Unit)?>(null)
     /** Where the page's cover is on the screen: a glow in [tint] lies behind it. */
     var coverAt by mutableStateOf<Rect?>(null)
+    /** The highlight is in the page's header ([MusicHeaderScroll]). */
+    var inHeader = false
     /** 1 at the page's top, 0 once its header has scrolled away. */
     var shown by mutableFloatStateOf(1f)
 }
@@ -168,6 +175,9 @@ internal fun MusicCollectionHeader(
     cover: (@Composable (Dp) -> Unit)? = null,
     /** What a phone shows over the whole [description]: the artist's photo or the cover. */
     picture: String? = null,
+    /** The first of the [actions], where Up from the songs goes, and the first song, where Down from any of them goes. */
+    playFocus: FocusRequester,
+    firstSong: FocusRequester,
     actions: @Composable () -> Unit
 ) {
     val upright = rememberIsMobileView()
@@ -205,15 +215,26 @@ internal fun MusicCollectionHeader(
             }
             if (description.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
-                MusicNuvioSize {
+                MusicNuvioSize { Box(Modifier.stayInRow()) {
                     SynopsisDescription(description, onShowFullDescription = { reading = true }, maxLines = 2, style = MaterialTheme.typography.bodyLarge)
-                }
+                } }
             }
             Spacer(Modifier.height(18.dp))
-            MusicActions(actions)
+            // Down goes to the first song and Up to Back, or the description between them, whichever button you are on.
+            MusicNamed(Modifier.focusProperties {
+                onEnter = { if (requestedFocusDirection == FocusDirection.Down || requestedFocusDirection == FocusDirection.Up) playFocus.tryRequestFocus() }
+                onExit = {
+                    when (requestedFocusDirection) {
+                        FocusDirection.Down -> firstSong.tryRequestFocus()
+                        FocusDirection.Up -> if (description.isBlank()) backFocus.tryRequestFocus()
+                        FocusDirection.Left, FocusDirection.Right -> cancelFocusChange()
+                        else -> Unit
+                    }
+                }
+            }.focusGroup()) { MusicActions(actions) }
         }
     }
-    Column(modifier.fillMaxWidth().padding(horizontal = musicEdge())) {
+    Column(modifier.fillMaxWidth().padding(horizontal = musicEdge()).onFocusChanged { pageArt.inHeader = it.hasFocus }) {
         if (!upright) MusicBackButton(onBack, Modifier.focusRequester(backFocus)) // Upright it is in the top line ([MusicPageArt.back]).
         // An artist's name stands under the face, a fifth of the way down the page.
         Spacer(Modifier.height(if (cover == null) (LocalConfiguration.current.screenHeightDp * 0.2f).dp else 14.dp))
@@ -224,7 +245,7 @@ internal fun MusicCollectionHeader(
             coverArt()
             words(Modifier.weight(1f))
         }
-        Spacer(Modifier.height(16.dp))
+        if (upright) Spacer(Modifier.height(16.dp)) // Otherwise the buttons' names have a line there.
     }
 }
 
@@ -272,25 +293,25 @@ internal fun musicSongRow(): Modifier = Modifier.padding(horizontal = if (rememb
 
 /** Play and Shuffle, the first buttons of a collection's page. [compact]: a narrower Play, where many stand beside it. */
 @Composable
-internal fun MusicPlayButtons(playFocus: FocusRequester, modifier: Modifier = Modifier, compact: Boolean = false, onPlay: () -> Unit, onShuffle: () -> Unit) {
+internal fun MusicPlayButtons(playFocus: FocusRequester, compact: Boolean = false, onPlay: () -> Unit, onShuffle: () -> Unit) {
     MusicButton(
         icon = Icons.Default.PlayArrow,
         label = stringResource(R.string.music_action_play),
-        modifier = Modifier.focusRequester(playFocus).then(modifier),
+        modifier = Modifier.focusRequester(playFocus),
         compact = compact,
         onClick = onPlay
     )
-    MusicShuffleButton(modifier, onShuffle)
+    MusicShuffleButton(onShuffle)
 }
 
 /** Plays a whole list in a random order, first song included. */
 @Composable
-internal fun MusicShuffleButton(modifier: Modifier = Modifier, onShuffle: () -> Unit) =
-    MusicRoundButton(Icons.Default.Shuffle, stringResource(R.string.music_p2_shuffle), named = true, modifier = modifier, onClick = onShuffle)
+internal fun MusicShuffleButton(onShuffle: () -> Unit) =
+    MusicRoundButton(Icons.Default.Shuffle, stringResource(R.string.music_p2_shuffle), onClick = onShuffle)
 
 /** Downloads all of [songs] that aren't yet, with a ring for how far it is. Nothing when none can be. */
 @Composable
-internal fun MusicDownloadAllButton(songs: List<Song>, modifier: Modifier = Modifier) {
+internal fun MusicDownloadAllButton(songs: List<Song>) {
     val downloads by MusicDownloads.state.collectAsState()
     val wanted = remember(songs) { songs.filter { it.videoId.isNotBlank() && it.localUri.isNullOrBlank() } }
     if (wanted.isEmpty()) return
@@ -318,8 +339,6 @@ internal fun MusicDownloadAllButton(songs: List<Song>, modifier: Modifier = Modi
             done > 0 -> stringResource(R.string.music_p2_download_rest)
             else -> stringResource(R.string.music_p2_download_all)
         },
-        named = true,
-        modifier = modifier,
         active = all,
         progress = if (active) shownProgress else null,
         onClick = { if (!all) MusicDownloads.downloadAll(wanted.filterIndexed { i, _ -> entries[i]?.status != MusicDownloadStatus.COMPLETE }) }

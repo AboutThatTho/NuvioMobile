@@ -178,7 +178,10 @@ private fun LyricsSourceLine(state: MusicLyricsViewModel.State.Ready, onTryAnoth
     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     verticalAlignment = Alignment.CenterVertically
 ) {
-    LyricsSource(state, MusicType.Small, Modifier.weight(1f, fill = false))
+    Text(
+        lyricsSource(state), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = MusicType.Small,
+        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)
+    )
     if (state.others) CompositionLocalProvider(LocalGlassButtons provides true) {
         MusicButton(
             stringResource(R.string.music_lyrics_try_another), onTryAnother,
@@ -187,15 +190,10 @@ private fun LyricsSourceLine(state: MusicLyricsViewModel.State.Ready, onTryAnoth
     }
 }
 
-/** Where the lyrics come from. */
+/** Where the lyrics come from, in words. */
 @Composable
-internal fun LyricsSource(state: MusicLyricsViewModel.State.Ready, size: TextUnit, modifier: Modifier) {
-    val source = state.lyrics.source.let { if (it == MusicLyricsRepository.CAPTIONS) stringResource(R.string.music_lyrics_captions) else it }
-    Text(
-        text = stringResource(R.string.music_lyrics_source, source), color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = size,
-        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier
-    )
-}
+internal fun lyricsSource(state: MusicLyricsViewModel.State.Ready): String =
+    stringResource(R.string.music_lyrics_source, state.lyrics.source.let { if (it == MusicLyricsRepository.CAPTIONS) stringResource(R.string.music_lyrics_captions) else it })
 
 /** Lyrics without times: all of them, to scroll through. */
 @Composable

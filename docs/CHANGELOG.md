@@ -26,8 +26,18 @@ Everything since 1.3.0-beta.3.
 - Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
 - Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
 - Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
+- Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
+- Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
+- Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
 - Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
-- Try Another Source for lyrics is now a small button beside the Lyrics, Up Next and Info tabs, and the lyrics fade from one source to the next.
+- Now Playing on a TV and a tablet held sideways: the lyrics' source is plain text above the seek bar. OK on it goes to the next source, and the lyrics fade from one to the other.
+- Now Playing: Like, Add to Playlist and Pin are next to the play buttons, and Shuffle and Repeat moved to the other end of the row.
+- Music: round buttons no longer stretch when they're highlighted. Each keeps its size and shows a small label under it, like on a movie's page.
+- Liked Songs and History on a TV: Down from the buttons goes to the first song, and Up from it goes to the sort menu, now a button at the end of the line over the songs.
+- Music: Back returns to the card you opened and to where you had scrolled, instead of to the tabs at the top.
+- Music: Back from an album opened on an artist's page returns to the artist, and your own playlist opened from Home goes back to Home.
+- Music on a TV: Left and Right stop at the end of a row instead of jumping to the top bar, Up from the top of a page goes to the tab you're on, and Up from an album's or playlist's songs goes to Play.
+- Music on a TV: Show All in search results can be reached with the remote, and an album, artist or playlist opens with its whole top showing.
 - The full screen button in Now Playing opens a Clean View: just the cover, the song, its lyrics and the seek bar. OK pauses, Back leaves.
 - Now Playing's Info shows the artist, the album and more releases at once, with nothing cut off.
 - Songs in Up Next and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
