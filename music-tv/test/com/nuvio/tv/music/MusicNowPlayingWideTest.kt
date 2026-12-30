@@ -347,7 +347,9 @@ class MusicNowPlayingWideTest {
         settle()
         light("Pause")
         go(Key.DirectionUp, "Seek bar")
-        go(Key.DirectionUp, "Let It Happen 4")
+        go(Key.DirectionUp, "Add Songs")
+        compose.onNodeWithText("Let It Happen 4").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
         holdOk()
         assertEquals((5..14).map { "v$it" }, waiting())
         assertEquals("The song that plays goes on", "v1", MusicPlayer.state.value.song?.videoId)
@@ -407,8 +409,10 @@ class MusicNowPlayingWideTest {
         settle()
         light("Pause")
         go(Key.DirectionUp, "Seek bar")
-        go(Key.DirectionUp, "Let It Happen 4")
+        go(Key.DirectionUp, "Add Songs")
         screen.picture(compose, "tv queue")
+        go(Key.DirectionUp, "7:49") // The lowest song in view
+        go(Key.DirectionUp, "Let It Happen 8")
         compose.assertNothingCutOff { settle() }
         compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
         settle()
