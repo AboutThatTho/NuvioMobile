@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
 - Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
@@ -343,6 +344,10 @@ Everything since 1.3.0-beta.3.
 - Phones and tablets: a person's page is one page that scrolls, with the whole name, the life story and every title in a grid.
 - Phones and tablets: texts that told you to press OK or an arrow on a remote now say tap or hold, or are gone.
 - Phones and tablets: Settings has the same pages whichever way you hold it, and on an upright tablet its rows are no longer stretched across the screen.
+- Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
+- nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
+- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
+- Phones, and tablets held upright: nuTube's and Music's buttons in the bar look different from Nuvio's. Home and Search carry a small play mark or music note, and the icons have a light touch of red or light blue.
 
 ## 1.3.0-beta.3
 

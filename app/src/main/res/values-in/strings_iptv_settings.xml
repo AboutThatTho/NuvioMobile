@@ -754,6 +754,7 @@
     <string name="phone_sync_menu_bar">"Sinkronkan Bilah Menu dengan TV"</string>
     <string name="phone_app_bar">"Bilah Menu Kontekstual"</string>
     <string name="phone_app_bar_sub">"Di nuTube dan Musik, bilah menampilkan halaman aplikasi itu. Semua halaman Nuvio ada di Lainnya."</string>
+    <string name="phone_search_nuvio">"Cari di Nuvio"</string>
     <string name="phone_same_menu_on">"Perangkat ini dan TV Anda memakai halaman, urutan, dan halaman pembuka yang sama."</string>
     <string name="phone_last_profile_sub">Lewati pemilihan profil dan buka profil yang terakhir digunakan di perangkat ini. TV Anda tetap memakai pilihannya sendiri.</string>
     <string name="phone_same_menu_off">"Perangkat ini punya halaman, urutan, dan halaman pembuka sendiri."</string>

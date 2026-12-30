@@ -90,6 +90,15 @@ class MobileBottomBarTest {
     @Test fun `four pages and More, each with its name`() = check("phone")
 
     @Test
+    fun `nuTube in the bar has the menu's lettering`() {
+        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+            MobileBottomBar(listOf(DrawerItem("youtube", "nuTube", iconRes = R.raw.sidebar_nutube), DrawerItem("home", text(R.string.nav_home), icon = Icons.Default.Home)), "youtube", false, {}, {}, Modifier.align(Alignment.BottomCenter))
+        } } }
+        compose.onNodeWithText("nuTube").assertExists()
+        touch.picture(compose, "bar-nutube")
+    }
+
+    @Test
     @Config(qualifiers = "w360dp-h640dp-port-xhdpi")
     fun `on a small phone`() = check("small")
 

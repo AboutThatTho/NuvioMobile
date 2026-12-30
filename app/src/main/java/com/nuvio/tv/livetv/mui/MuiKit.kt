@@ -1363,7 +1363,7 @@ internal fun muiButtonHeight(small: Boolean = false): Dp = if (small) NUVIO_SUB_
 internal fun MuiButtonText(text: String, color: Color, small: Boolean = false) {
     val style = if (small) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge
     val fit = muiFit()
-    Text(text, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    Text(com.nuvio.tv.sidebarLabelText(text), inlineContent = com.nuvio.tv.sidebarLabelInline(color), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
         style = style.copy(fontSize = style.fontSize / fit, lineHeight = style.lineHeight / fit, letterSpacing = style.letterSpacing / fit))
 }
 
