@@ -149,9 +149,7 @@ data class YtItemMenu(
     val playlistId: String? = null,
     val message: String? = null,
     /** Opened on the History page (NuTubeHistoryMenu.kt). */
-    val onHistory: Boolean = false,
-    /** Opened with Save under a video: only your playlists. */
-    val saving: Boolean = false
+    val onHistory: Boolean = false
 )
 
 /** What the player needs to start a video. */

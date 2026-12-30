@@ -40,7 +40,7 @@ class NuTubeUprightPageTest {
     private val actions = NuTubeUprightActions(
         onLoadRelated = {}, onLoadComments = {}, onChannel = { done += "channel" }, onSubscribe = { done += "subscribe" },
         onLike = { done += "like" }, onDislike = { done += "dislike" }, onComments = { done += "comments" }, onChat = { done += "chat" },
-        onSave = { done += "save" }, onDownload = { done += "download" }, onSeekTo = {}, onPlay = { played += it.videoId.orEmpty() }, onOpenChannel = { _, _ -> },
+        onSave = { done += "save" }, onDownload = { done += "download" }, onHideChannel = { done += "hide" }, onSeekTo = {}, onPlay = { played += it.videoId.orEmpty() }, onOpenChannel = { _, _ -> },
     )
     private val info = YtVideoInfo(
         videoId = "v", title = "Ocarina of Time Any% v1.0 in 1:24:27 [Former WR]", author = "Player 5", channelId = "c", authorImage = null,
@@ -90,14 +90,24 @@ class NuTubeUprightPageTest {
         compose.onNodeWithText(text(R.string.nutube_channel_subscribed)).performClick()
         compose.onNodeWithContentDescription(text(R.string.nutube_label_unlike)).performClick()
         compose.onNodeWithContentDescription(text(R.string.nutube_label_dislike)).performClick()
-        for (row in listOf(R.string.nutube_download, R.string.nutube_save_to_playlist)) {
+        for (row in listOf(R.string.nutube_download, R.string.nutube_save_to_playlist, R.string.nutube_label_channel_hide)) {
             compose.onNodeWithContentDescription(text(R.string.mobile_more)).performClick()
             settle()
             compose.picture("upright menu")
             compose.onNodeWithText(text(row)).performClick()
             settle()
         }
-        assertEquals(listOf("channel", "subscribe", "like", "dislike", "download", "save"), done)
+        assertEquals(listOf("channel", "subscribe", "like", "dislike", "download", "save", "hide"), done)
+    }
+
+    @Test
+    fun `the chapters are one line until it is tapped`() {
+        show("upright chapters closed", YtPlayerState(info = info.copy(chapters = listOf("The Start" to 0L, "The End" to 60_000L)), comments = comments))
+        compose.onNodeWithText("The Start", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.player_chapters)).performClick()
+        settle()
+        compose.picture("upright chapters open")
+        compose.onNodeWithText("The Start", useUnmergedTree = true).assertExists()
     }
 
     @Test

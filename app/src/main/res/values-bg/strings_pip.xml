@@ -10,4 +10,7 @@
     <string name="pip_size_small">Малък</string>
     <string name="pip_size_medium">Среден</string>
     <string name="pip_size_large">Голям</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Възпроизвежданото видео минава в малък прозорец, когато излезете от него, или само с бутона му.</string>
+    <string name="pip_mode_button">Само с бутона</string>
 </resources>

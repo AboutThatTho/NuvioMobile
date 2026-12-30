@@ -10,4 +10,7 @@
     <string name="pip_size_small">Pequeño</string>
     <string name="pip_size_medium">Mediano</string>
     <string name="pip_size_large">Grande</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">El vídeo en curso pasa a una ventana pequeña al salir de él, o solo con su botón.</string>
+    <string name="pip_mode_button">Solo con el botón</string>
 </resources>

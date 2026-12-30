@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.outlined.Share
@@ -84,6 +86,8 @@ class NuTubeUprightActions(
     val onSave: () -> Unit,
     /** Null when the video can't be downloaded (live). */
     val onDownload: (() -> Unit)?,
+    /** Hides the channel's videos, or shows them again. */
+    val onHideChannel: (() -> Unit)? = null,
     val onSeekTo: (Long) -> Unit,
     val onPlay: (YtItem) -> Unit,
     val onOpenChannel: (channelId: String, name: String) -> Unit,
@@ -113,7 +117,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
         item(key = "title") { TitleBlock(info, fallbackTitle, actions.onSeekTo, Modifier.padding(horizontal = edge)) }
         if (info != null) {
             // The last icon, not the room round it, ends at the page's edge.
-            item(key = "buttons") { ButtonsLine(info, actions, Modifier.padding(start = edge, end = NuvioTheme.spacing.xs)) }
+            item(key = "buttons") { ButtonsLine(info, state.channelHidden, actions, Modifier.padding(start = edge, end = NuvioTheme.spacing.xs)) }
             if (info.liveChatKey != null) item(key = "chat") {
                 NuTubeChatCard(chat().lastOrNull(), actions.onChat, Modifier.padding(horizontal = edge))
             }
@@ -191,11 +195,13 @@ private fun TitleBlock(info: YtVideoInfo?, fallbackTitle: String, onSeekTo: (Lon
             }
             val subscribers = info.subscribers?.let { subscriberCountOnly(it) }?.let { stringResource(R.string.nutube_channel_subscriber_count, it) }
             val likes = info.likeCount?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.nutube_n_likes, it) }
+            // Bolder than the description, and with a line between them: the two read as one text.
             listOf(listOfNotNull(info.author, subscribers), listOfNotNull(info.viewCount, likes, info.publishedDate)).forEach { facts ->
                 val line = facts.filter { it.isNotBlank() }.joinToString("  ·  ")
-                if (line.isNotBlank()) Text(line, style = MaterialTheme.typography.bodyMedium, color = colors.TextSecondary)
+                if (line.isNotBlank()) Text(line, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colors.TextPrimary)
             }
-            info.description?.let {
+            info.description?.takeIf { it.isNotBlank() }?.let {
+                Box(Modifier.padding(top = NuvioTheme.spacing.sm).fillMaxWidth().height(NuvioTheme.spacing.hairline).background(colors.Border))
                 Text(
                     withTappableTimes(it, colors.Secondary, onSeekTo),
                     Modifier.padding(top = NuvioTheme.spacing.sm),
@@ -223,7 +229,7 @@ private fun FactsLine(info: YtVideoInfo) = Row(horizontalArrangement = Arrangeme
 /** The channel's picture and Subscribe, then the video's buttons; these go to a line of their own where they don't fit beside it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifier: Modifier) {
+private fun ButtonsLine(info: YtVideoInfo, channelHidden: Boolean, actions: NuTubeUprightActions, modifier: Modifier) {
     val context = LocalContext.current
     var more by remember(info.videoId) { mutableStateOf(false) }
     FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
@@ -257,6 +263,9 @@ private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifi
     if (more) NuvioMenuDialog(title = info.title, subtitle = info.author, onDismiss = { more = false }, suppressFirstKeyUp = false) {
         actions.onDownload?.let { NuvioMenuRow(stringResource(R.string.nutube_download), onClick = { more = false; it() }) }
         NuvioMenuRow(stringResource(R.string.nutube_save_to_playlist), onClick = { more = false; actions.onSave() })
+        actions.onHideChannel?.let {
+            NuvioMenuRow(stringResource(if (channelHidden) R.string.nutube_label_channel_show else R.string.nutube_label_channel_hide), onClick = { more = false; it() })
+        }
     }
 }
 
@@ -291,9 +300,18 @@ internal fun IconAction(icon: ImageVector, label: String, onClick: () -> Unit, o
 
 @Composable
 private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx.compose.ui.unit.Dp) {
+    var open by remember(info.videoId) { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        Heading(stringResource(R.string.player_chapters), Modifier.padding(horizontal = edge))
-        LazyRow(
+        // One line until it is tapped: the pictures pushed the related videos off the screen.
+        Row(
+            Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }.padding(horizontal = edge, vertical = NuvioTheme.spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Heading(stringResource(R.string.player_chapters))
+            Text(info.chapters.size.toString(), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+            Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
+        }
+        if (open) LazyRow(
             contentPadding = PaddingValues(horizontal = edge),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         ) {

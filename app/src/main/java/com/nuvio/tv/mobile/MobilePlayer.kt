@@ -43,6 +43,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 @Composable
 fun rememberMobilePictureInPicture(activity: Activity?, playing: Boolean): Boolean {
+    @Suppress("NAME_SHADOWING") val playing = playing && PhonePip.onLeaving(androidx.compose.ui.platform.LocalContext.current)
     DisposableEffect(playing) {
         MobileMode.pipReady = playing
         if (activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

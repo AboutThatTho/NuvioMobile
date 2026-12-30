@@ -12,4 +12,7 @@
     <string name="pip_size_small">Small</string>
     <string name="pip_size_medium">Medium</string>
     <string name="pip_size_large">Large</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">A playing video goes into a small window when you leave it, or only with its button.</string>
+    <string name="pip_mode_button">Button Only</string>
 </resources>

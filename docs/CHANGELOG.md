@@ -14,6 +14,14 @@ Everything since 1.3.0-beta.3.
 - Music settings: the list of Home's rows is closed until you open it. In Now Playing, Radio is now called Start Song Radio.
 - nuTube: subscribing no longer shows a message; the button already says it.
 - Phones: Music's Library has a New Playlist button with its name on it, and nuTube's "…" menu under a video shows the channel.
+- Music: a song waiting in Up Next can move up or down, from its menu.
+- Music settings: Send Radio Songs to Last.fm shows only while you're signed in to Last.fm or ListenBrainz, and switching a setting on or off no longer moves its text. In Integrations each service's text lines up with its icon.
+- Phones: a nuTube video has a Headphones button that plays its sound in the background. External Player and Stream Info are under More in its menu, and Hide This Channel is in the "…" menu under the video.
+- Phones: under a nuTube video, Chapters is one line until you tap it, and the views and likes stand apart from the description. In lists only Like stays under a video; Comments and Add to Playlist are in its larger "⋮" menu.
+- Phones: Settings > nuTube > Picture-in-Picture chooses when a playing video goes into the small window: Automatic when you leave the video or Nuvio, Button Only, or Off.
+- Phones: search results start in line with the search box and its filters.
+- Phones: Home's rows stand a little closer together. Held sideways, the buttons at the top right are smaller and the big picture's Play is lower.
+- Phones: the texts in Settings > Notifications are shorter. Account: even line spacing.
 - nuTube: videos start sooner, above all one you go on with: it no longer loads several seconds of video before the place you stopped.
 - nuTube opens YouTube links from other apps: videos, Shorts, live streams, playlists, channels and searches. Android may ask which app to use.
 - Live TV: a new parental PIN has 4 digits, typed twice, like a profile's. A longer one you already have still works.

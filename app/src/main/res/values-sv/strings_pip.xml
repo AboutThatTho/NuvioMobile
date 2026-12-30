@@ -10,4 +10,7 @@
     <string name="pip_size_small">Liten</string>
     <string name="pip_size_medium">Mellan</string>
     <string name="pip_size_large">Stor</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">En video som spelas går till ett litet fönster när du lämnar den, eller bara med sin knapp.</string>
+    <string name="pip_mode_button">Bara med knappen</string>
 </resources>
