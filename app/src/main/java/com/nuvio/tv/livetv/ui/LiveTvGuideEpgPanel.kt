@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.darkGlassPanel
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -241,7 +242,9 @@ internal fun EpgSidePanel(
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
             }
             .then(
-                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO)
+                else if (style == LiveMenuStyle.MODERN_BLUR && !com.nuvio.tv.mobile.MobileMode.blursLive) Modifier.darkGlassPanel(panelShape, blurs = true)
+                else Modifier
                     .clip(panelShape)
                     .then(
                         if (style == LiveMenuStyle.MODERN_BLUR) {

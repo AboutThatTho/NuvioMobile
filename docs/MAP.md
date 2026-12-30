@@ -1361,6 +1361,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `SidebarFocusRecoveryTest.kt`: SidebarFocusRecoveryTest
 - `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
+- `StillBlurTest.kt`: StillBlurTest
 
 ## app/src/test/java/com/nuvio/tv/alerts
 

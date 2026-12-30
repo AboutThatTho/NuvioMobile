@@ -88,29 +88,29 @@ fun Modifier.skinPanel(
         return this.clip(shape).background(still, shape).then(panel.sheen?.let { Modifier.background(it, shape) } ?: Modifier).border(borderWidth, panel.rim, shape)
     }
 
-    return frostedPanel(shape, panel.fill, panel.fillOverFrost, panel.rim, borderWidth, panel.sheen, panel.frost)
+    return frostedPanel(shape, panel.fill, panel.fillOverFrost, panel.rim, borderWidth, panel.sheen, blurs = panel.frost && !PerformanceMode.active.value)
 }
 
 /**
  * A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on. A theme with panels of
- * its own draws those. Nearly solid where nothing is blurred (Performance Mode, before Android 8), so its text stays easy to read.
+ * its own draws those. Nearly solid where nothing is blurred ([blurs] off, before Android 8), so its text stays easy to read.
  */
 @Composable
-fun Modifier.darkGlassPanel(shape: Shape): Modifier {
+fun Modifier.darkGlassPanel(shape: Shape, blurs: Boolean = !PerformanceMode.active.value): Modifier {
     if (NuvioTheme.skin.panel != null) return skinPanel(shape)
     val dark = if (NuvioTheme.colors.blackSurfaces) Color.Black else Color(0xFF161618) // theme-check: ok: the side menu's own dark (ModernSidebarBlurPanel)
     return frostedPanel(
         shape, SolidColor(dark.copy(alpha = 0.97f)), SolidColor(dark.copy(alpha = 0.65f)),
-        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline
+        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline, blurs = blurs
     )
 }
 
 /** [fill], or [fillOverFrost] on a blurred copy of the page once there is one, inside a [rim]. */
 @Composable
 private fun Modifier.frostedPanel(
-    shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean = true
+    shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean
 ): Modifier {
-    val frost by rememberFrost(enabled = blurs && !PerformanceMode.active.value)
+    val frost by rememberFrost(enabled = blurs)
     val fade = remember { Animatable(0f) }
     LaunchedEffect(frost) { if (frost != null) fade.animateTo(1f, tween(FROST_FADE_MS)) else fade.snapTo(0f) }
     var position by remember { mutableStateOf(Offset.Zero) }

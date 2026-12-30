@@ -1423,7 +1423,7 @@ private fun LiveTvGuideScreenBody(
             modifier = Modifier
                 .fillMaxSize()
                 .then(
-                    if (menuStyle == LiveMenuStyle.MODERN_BLUR) Modifier.hazeSource(state = panelHaze)
+                    if (menuStyle == LiveMenuStyle.MODERN_BLUR && com.nuvio.tv.mobile.MobileMode.blursLive) Modifier.hazeSource(state = panelHaze)
                     else Modifier
                 )
         ) {

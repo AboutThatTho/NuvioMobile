@@ -256,7 +256,8 @@ internal fun ModernSidebarScaffold(
         animationSpec = tween(durationMillis = if (isSidebarExpanded) 280 else 200, easing = animationEasing),
         label = "sidebarSurfaceAlpha"
     )
-    val shouldApplySidebarHaze = showSidebar && modernSidebarBlurEnabled
+    val blursLive = modernSidebarBlurEnabled && com.nuvio.tv.mobile.MobileMode.blursLive
+    val shouldApplySidebarHaze = showSidebar && blursLive
     val sidebarTransition = updateTransition(
         targetState = isSidebarExpanded,
         label = "sidebarTransition"
@@ -563,7 +564,8 @@ internal fun ModernSidebarScaffold(
                         sidebarLabelAlpha = sidebarLabelAlpha,
                         sidebarIconScale = sidebarIconScale,
                         sidebarExpandProgressState = sidebarExpandProgressState,
-                        blurEnabled = modernSidebarBlurEnabled,
+                        blurEnabled = blursLive,
+                        stillBlur = modernSidebarBlurEnabled && !blursLive,
                         sidebarHazeState = sidebarHazeState,
                         panelShape = panelShape,
                         drawerItemFocusRequesters = drawerItemFocusRequesters,
@@ -613,8 +615,8 @@ internal fun ModernSidebarScaffold(
                     icon = if (selectedDrawerItem.route == Screen.LiveTv.route) Icons.Default.LiveTv else selectedDrawerItem.icon,
                     iconOnly = (isFloatingPillIconOnly && !keepFloatingPillExpanded) ||
                         selectedDrawerRoute == Screen.Search.route, // Its name would lie over the search box
-                    blurEnabled = modernSidebarBlurEnabled,
-                    hazeState = if (modernSidebarBlurEnabled) sidebarHazeState else null,
+                    blurEnabled = blursLive,
+                    hazeState = if (blursLive) sidebarHazeState else null,
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .offset {
