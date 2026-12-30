@@ -118,6 +118,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/deeplink
 
 - `AreaLink.kt`: AreaLink
+- `YouTubeWebLink.kt`: YouTubeWebLink
 
 ## tv/core/di
 
@@ -687,13 +688,15 @@ shared helpers: `docs/HELPERS.md`.
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
 - `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
 - `MobileAppBar.kt`: AppPage, AppPages, MobileAppBar, rememberAppBarOn(), AppBarPages(), MobileAppPagesBar(), AppBarRow()
-- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), LocalBackInTopLine, BACK_IN_LINE, MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), +3
+- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), backInTitle(), MobileTitleBack(), LocalBackInTopLine, BACK_IN_LINE, MobileFillsPage(), MobileOwnBack(), +6
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
+- `MobileBarStyle.kt`: BarStyle, BarLook, LocalBarLook, runsUnderBar(), liftsOverBar(), BAR_HEIGHT, MobileBarRow(), MobileBarButton(), BarStyleRow(), BarStyles()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
 - `MobileFilmUpright.kt`: MobileFilmControls(), MobileFilmPage(), SmallPictureRoom(), needsWholeScreen()
+- `MobileFolderPage.kt`: MobileFolderPage()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
 - `MobileFullscreen.kt`: MobileOrientationHold, MobileFullscreenLandscape(), MobileFullscreenFollowRotation(), mobileSwipeVertical(), MobileRotationCover(), MobileLeavingCover()
 - `MobileGuidePanel.kt`: playingInGuide()
@@ -701,7 +704,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHeroTurn.kt`: MobileHeroTurn, mobileHeroDrag()
 - `MobileHold.kt`: mobileHold(), HoldMoved, stopsAMovingList(), HOLD_MS
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
-- `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
+- `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), PILL_GAP_DISCOVER, PILL_GAP_NUTUBE, besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), +1
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice(), rememberMenuBlurs()
@@ -720,7 +723,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), MOVE_FRAMES, mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileBarRow(), MobileMoreButton(), MobileBarButton(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
+- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileMoreButton(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
@@ -752,6 +755,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneBoxLink.kt`: BoxControl, PhoneBoxLink
 - `PhoneEdge.kt`: PHONE_EDGE, phoneEdge(), unscaled()
+- `PhoneLeave.kt`: backKeepsPhoneOpen()
 - `PhoneMenuStart.kt`: PhoneMenuStart(), watchNewMenus()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
@@ -1055,6 +1059,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSecondSubtitles.kt`: selectSecondAddonSubtitle(), stopSecondAddonSubtitle(), renderSecondCuesAtCurrentPosition(), attachSecondSubtitleView(), showSecondSubtitle(), relayoutSecondSubtitle(), secondLineBottomFraction(), SecondSubtitleEvent, onSecondSubtitleEvent()
 - `PlayerSourceListView.kt`: PlayerSourceListView, prepareSourceList(), orderedSources(), viewSources(), chooseSourceList(), rememberSourceControls()
 - `PlayerSubtitleLift.kt`: SubtitleLiftEffect(), StyledSubtitleOverlayHost()
+- `PlayerSubtitleMemory.kt`: SubtitleMemory, loadRememberedSubtitles(), subtitleMemory(), rememberSubtitlesOff(), rememberSubtitlesOn(), startSubtitleLanguage(), startSubtitleTargets(), subtitlesOffInSettings()
 - `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
 - `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerTimeFormat.kt`: formatTime()
@@ -1129,6 +1134,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `PrivatePin.kt`: PrivatePin, rememberPrivatePin(), PrivatePinKeys, PrivatePinPad(), PrivatePinDialog(), PrivatePinRow(), PinInputDialog(), NewPinDialog()
 - `ProfileEditorLayout.kt`: profileEditorPanel(), profileEditorGap(), profileEditorPictureSize(), profileAvatarsRoom(), ProfileEditorSides()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), EditorSectionDivider(), OverlayButton()
@@ -1248,7 +1254,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
-- `NuTubeAlertFeed.kt`: NuTubeAlertFeed
+- `NuTubeAlertFeed.kt`: channelsWithIds(), NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeBarPages.kt`: NuTubeBarPages()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), rememberNuTubeHomeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
@@ -1387,6 +1393,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/deeplink
 
 - `AreaLinkTest.kt`: AreaLinkTest
+- `YouTubeWebLinkTest.kt`: YouTubeWebLinkTest
 
 ## app/src/test/java/com/nuvio/tv/core/discover
 
@@ -1631,6 +1638,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ChannelAheadTest.kt`: ChannelAheadTest
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+- `RememberedCaptionsTest.kt`: RememberedCaptionsTest
 - `ReplaySpeedTest.kt`: ReplaySpeedTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/sports
@@ -1681,6 +1689,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuBlursTest.kt`: MenuBlursTest
 - `MenuPillRoomTest.kt`: MenuPillRoomTest
 - `MobileAppBarTest.kt`: MobileAppBarTest
+- `MobileBarStyleTest.kt`: MobileBarStyleTest
 - `MobileBottomBarTest.kt`: MobileBottomBarTest
 - `MobileDetailHeroTest.kt`: MobileDetailHeroTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
@@ -1703,6 +1712,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
+- `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
 - `PhoneHomeRowsTest.kt`: PhoneHomeRowsTest
 - `PhoneLiveTurnTest.kt`: PhoneLiveTurnTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
@@ -1852,6 +1862,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
+- `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
@@ -1866,6 +1877,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SmoothPlaybackWatchTest.kt`: SmoothPlaybackWatchTest
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `StandbyReleaseTest.kt`: StandbyReleaseTest
+- `SubtitleMemoryTest.kt`: SubtitleMemoryTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
 
@@ -1882,6 +1894,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/profile
 
+- `PrivatePinTest.kt`: PrivatePinTest
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
@@ -1968,6 +1981,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
 - `NuTubeSubscribedChannelTest.kt`: NuTubeSubscribedChannelTest
+- `NuTubeSubtitleChoiceTest.kt`: NuTubeSubtitleChoiceTest
 - `NuTubeTimesTest.kt`: NuTubeTimesTest
 - `NuTubeTouchTest.kt`: NuTubeTouchTest
 - `NuTubeTvPagesTest.kt`: NuTubeTvPagesTest
@@ -2225,7 +2239,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
 - `MusicVideoSession.kt`: hasMusicVideo(), musicVideoTarget(), musicVideoPlace(), MusicVideoSession
-- `SpotifyLoginActivity.kt`: SpotifyLoginActivity
+- `SpotifyLoginActivity.kt`: SpotifyLoginActivity, isGoogleSignIn()
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
 
@@ -2257,6 +2271,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/test/com/nuvio/tv/music
 
+- `GoogleSignInPageTest.kt`: GoogleSignInPageTest
 - `LockScreenButtonsTest.kt`: LockScreenButtonsTest
 - `LyricGapsTest.kt`: LyricGapsTest
 - `MusicCuratorAnswerTest.kt`: MusicCuratorAnswerTest
