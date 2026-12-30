@@ -57,6 +57,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), RADIO_MENU_ROUTE, navigateToDrawerRoute(), DISCOVER_PAGES, isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
+- `SidebarGlassEffect.kt`: LIGHT_GLASS_DIM, LIGHT_GLASS_LIMIT, applySidebarGlass(), sidebarPanelBlur(), sidebarGlassColor()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
 
 ## tv/alerts
@@ -310,6 +311,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DolbyAtmosMetadata.java`
 - `DolbyAudioUtil.java`
+- `DolbyVisionPrimer.java`
 - `DtsStreamType.java`
 - `MatroskaEarlyAudioAnalyzer.java`
 
@@ -445,11 +447,13 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/domain/model
 
 - `AppSkin.kt`: ThemeChoice, AppSkin
+- `BackgroundMode.kt`: BackgroundMode
 - `Discover.kt`: DiscoverFeature, DiscoverRating, DiscoverTitle, DiscoverRatingEntry, limitImported(), DISCOVER_IMPORTED_SEEDS, DISCOVER_IMPORTED_TASTE_TITLES, DISCOVER_IMPORTED_WEIGHT, DiscoverSettings, DiscoverProfile, +6
 - `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, pickDiscoverMixEpisode(), DiscoverMixNameWords, suggestDiscoverMixName(), +9
 - `DiscoverPicks.kt`: DISCOVER_POOL_SIZE, DISCOVER_MAX_SEEDS, DISCOVER_MAX_NEGATIVE_SEEDS, DISCOVER_MIN_SEEDS, DISCOVER_REFRESH_MS, DISCOVER_MIN_REBUILD_GAP_MS, DISCOVER_POOL_VERSION, DiscoverPick, DiscoverBecause, DiscoverPool, +11
 - `EpisodeOrder.kt`: EpisodeOrder, OTHER_ORDER, listSeason, listEpisode, listSeason(), EpisodeOrders, withEveryEpisode()
 - `ListedTitles.kt`: ListedTitles, listedTitles()
+- `SidebarGlass.kt`: SidebarGlass
 
 ## tv/launcher
 
@@ -906,6 +910,18 @@ shared helpers: `docs/HELPERS.md`.
 - `VisibleFocusIndices.kt`: rememberVisibleFocusIndices()
 - `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
+## tv/ui/components/artwork
+
+- `ArtworkBackgroundPainter.kt`: ArtworkBackgroundPainter, shaderOver(), createEdgeTexture()
+- `ArtworkBackgroundSpec.kt`: ArtworkBackgroundSpec
+- `ArtworkControlColor.kt`: CONTROL_ALPHA, artworkControlColor(), artworkContainerColor(), artworkTabColor()
+- `ArtworkGlass.kt`: LocalArtworkGlass, ArtworkGlass, artworkGlass()
+- `ArtworkGlassRenderer.kt`: glassArea, renderGlass()
+- `ArtworkGrid.kt`: ArtworkPicture, ArtworkGrid, sample(), linearChannel(), luminance(), toLinear(), toSrgb()
+- `ArtworkPalette.kt`: GRID_WIDTH, GRID_HEIGHT, EDGE_WIDTH, EDGE_HEIGHT, OPAQUE, ArtworkPalette, ArtworkOpening, renderEdge(), toByte(), packColor(), +1
+- `ArtworkPaletteLoader.kt`: ArtworkPaletteLoader
+- `ArtworkPaletteRenderer.kt`: ArtworkPaletteRenderer
+
 ## tv/ui/components/posteroptions
 
 - `PosterTitleIdentity.kt`: PosterTitleIdentity
@@ -962,9 +978,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/detail
 
+- `DetailBackground.kt`: DetailBackground, LocalDetailBackground, rememberDetailBackground(), DetailBackdropFade()
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
 - `DetailPageParts.kt`: DetailPeople, rememberDetailPeople(), rememberVisibleEpisodeRatings(), moreLikeThisLabel(), rememberPeopleTabItems(), rememberSeasonPosterStyle(), EntryEpisodeEffect(), SeasonOptions(), TitleRatingDialog()
-- `DetailPictures.kt`: DetailPictures, rememberDetailPictures(), rememberLeftGradient(), drawLeftGradient()
+- `DetailPictures.kt`: DetailPictures, rememberDetailPictures(), BACKDROP_CROSSFADE_MS, rememberLeftGradient(), drawLeftGradient()
 - `DetailRate.kt`: DetailRate, rememberDetailRate(), orKept()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
@@ -976,7 +993,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MetaDetailsViewModelLibrary.kt`: toggleLibrary(), openListPicker(), togglePickerMembership(), savePickerMembership(), dismissListPicker(), confirmPickerRemoval(), confirmDefaultLibraryRemoval(), cancelPickerRemoval(), completePickerSave()
 - `MetaDetailsViewModelLoad.kt`: loadMeta(), tryApplyTmdbFallbackMeta(), resolveMetaLookupId(), buildMetaLoadErrorMessage(), syncEffectiveContentId(), applyMeta(), applyMetaWithEnrichment(), cachedMdbListRatings(), loadMDBListRatings(), loadEpisodeRatingsAsync(), +3
 - `MetaDetailsViewModelNextToWatch.kt`: selectEntryEpisodeSeason(), selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), currentSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), +1
-- `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +12
+- `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +13
 - `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
 - `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
 - `MetaDetailsViewModelWatched.kt`: toggleMovieWatched(), toggleSeriesWatched(), toggleEpisodeWatched(), markEpisodeRewatched(), unmarkEpisodeRewatched(), markSeasonWatched(), markSeasonUnwatched(), markPreviousEpisodesWatched(), markPreviousSeasonsWatched(), resolveFallbackVideoId(), +6
@@ -1079,6 +1096,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSettledFocus.kt`: rememberSettledFocus()
 - `ModernAppsRow.kt`: AppMoveHolder, ModernAppsRowState, rememberModernAppsRow(), ModernAppsRowEffects(), ModernAppsRowTile()
 - `ModernDiscoverCards.kt`: DiscoverMixCardWords(), HeroDiscoverLine(), heroDescriptionLines(), HeroLogoRow()
+- `ModernHeroArtworkBackground.kt`: HeroArtworkState, HeroArtworkSource, heroArtworkSpec(), rememberHeroArtworkSpec(), clipBesideSidebar(), ModernHeroArtworkBackground()
 - `ModernHomeCarouselCard.kt`: ModernCarouselCard()
 - `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
@@ -1108,6 +1126,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NextEpisodeOffer.kt`: NextEpisodeOffer, UsualCredits, isNextEpisodeOffered(), isNextEpisodeButtonOnly(), offerNextEpisode()
 - `NuTubeAudioTrackDefault.kt`: NuTubeAudioTrackDefault, applyNuTubeAudioPreferenceIfUnset()
 - `NuTubeFake403.kt`: NuTubeFake403
+- `OmxDvPrimingAdapter.kt`: OmxDvPrimingAdapter
 - `OnnDtsAudioTrackProvider.kt`: OnnDtsAudioTrackProvider, SteadyPlaybackCounter
 - `ParallelConnectionMeter.kt`: ParallelConnectionMeter
 - `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
@@ -1268,6 +1287,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
+- `BackgroundModeRow.kt`: BackgroundModeRow()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
 - `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), recentAppsActionOption(), nowPlayingActionOptions()
@@ -1308,6 +1328,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
+- `SidebarGlassRow.kt`: SidebarGlassRow()
 - `ThemeHome.kt`: ThemeHome()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
@@ -2008,6 +2029,11 @@ shared helpers: `docs/HELPERS.md`.
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 - `WatchQueuePagesTest.kt`: WatchQueuePagesTest
 
+## app/src/test/java/com/nuvio/tv/ui/components/artwork
+
+- `ArtworkGlassRendererTest.kt`: ArtworkGlassRendererTest
+- `ArtworkPaletteRendererTest.kt`: ArtworkPaletteRendererTest
+
 ## app/src/test/java/com/nuvio/tv/ui/discover
 
 - `DiscoverRateRowTest.kt`: DiscoverRateRowTest
@@ -2097,6 +2123,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
 - `HomeTopBarPlayingSlotTest.kt`: HomeTopBarPlayingSlotTest
 - `HomeTopBarShadeTest.kt`: HomeTopBarShadeTest
+- `ModernHeroArtworkBackgroundTest.kt`: ModernHeroArtworkBackgroundTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
 - `WatchedBadgeSyncFixesTest.kt`: WatchedBadgeSyncFixesTest
@@ -2116,6 +2143,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
 - `NuTubeStartFormatTest.kt`: NuTubeStartFormatTest
 - `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
+- `OmxDvPrimingAdapterTest.kt`: OmxDvPrimingAdapterTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
@@ -2940,11 +2968,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AdaptiveVodBufferLimit.kt`: AdaptiveVodBufferLimit
 - `Av1Hdr10PlusStripper.java`
-- `BackgroundTrailerController.kt`: BackgroundTrailerRequest, BackgroundTrailerTransfer, BackgroundTrailerController, LocalBackgroundTrailerController
+- `BackgroundTrailerController.kt`: BackgroundTrailerRequest, TrailerSurround, BackgroundTrailerOpening, BackgroundTrailerTransfer, BackgroundTrailerController, LocalBackgroundTrailerController
 - `BitrateAwareLoadControl.kt`: BitrateAwareLoadControl
 - `DisplayCapabilities.kt`: DisplayCapabilities
 - `DolbyVisionExtractorsFactory.kt`: DolbyVisionExtractorsFactory, NalFormat, DolbyVisionConversionStats, DolbyVisionConversionConfig
-- `DolbyVisionMatroskaTransformer.kt`: DolbyVisionMatroskaTransformer
+- `DolbyVisionMatroskaTransformer.kt`: DolbyVisionMatroskaTransformer, OMX_DV_ST_DECODER
 - `DolbyVisionRpuMetadata.kt`: DolbyVisionEnhancementLayer, DolbyVisionCmVersion, DolbyVisionRpuMetadata, DolbyVisionMetadataFormatter
 - `DoviBridge.kt`: DoviBridge
 - `EpisodeShufflePlayback.kt`: PlaybackShuffleState, EpisodeShufflePlayback
@@ -4379,7 +4407,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged(), batchFetchRatingsForRowAndNext(), batchFetchRatingsForItems()
 - `HomeViewModelPresentationPipeline.kt`: observeLayoutPreferencesPipeline(), observeModernHomePresentationPipeline(), observeExternalMetaPrefetchPreferencePipeline(), requestTrailerPreviewPipeline(), findVodCard(), onItemFocusPipeline(), preloadAdjacentItemPipeline(), updateCatalogItemsMdbListRatingsBatch(), updateCatalogItemImdbRating(), enrichHeroItemsPipeline(), +2
 - `ModernHomeContent.kt`: ModernHomeContent()
-- `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HeroImdbMeta(), +1
+- `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), heroBackdropFadeSpec(), HeroBackdropSlots(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), +4
 - `ModernHomeModels.kt`: YEAR_REGEX, MODERN_HERO_TEXT_WIDTH_FRACTION, MODERN_HERO_MEDIA_WIDTH_FRACTION, MODERN_TRAILER_OVERSCAN_ZOOM, MODERN_HERO_FOCUS_DEBOUNCE_MS, MODERN_ROW_TITLE_GAP, MODERN_CONTINUE_WATCHING_ROW_KEY, MODERN_YOUTUBE_ROW_KEY, MODERN_UPCOMING_ROW_KEY, MODERN_LANDSCAPE_LOGO_GRADIENT, +35
 - `ModernHomePlaceholderShimmer.kt`: showsPlaceholderShimmer()
 - `ModernHomePresentation.kt`: ModernHomePresentationInput, buildModernHomePresentation(), buildCarouselRowLookups()

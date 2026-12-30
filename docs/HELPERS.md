@@ -425,6 +425,47 @@ to change a line, change the KDoc.
   - `WatchQueueLine()`: The queue's row in a film's or show's menu; none for what the queue can't hold (null).
 - `WatchedMarker.kt`
   - `WatchedMarker()`
+- `ArtworkBackgroundPainter.kt`
+  - `ArtworkBackgroundPainter`
+  - `shaderOver()`
+  - `createEdgeTexture()`
+- `ArtworkBackgroundSpec.kt`
+  - `ArtworkBackgroundSpec`
+- `ArtworkControlColor.kt`
+  - `CONTROL_ALPHA`
+  - `artworkControlColor()`
+  - `artworkContainerColor()`
+  - `artworkTabColor()`
+- `ArtworkGlass.kt`
+  - `LocalArtworkGlass`
+  - `ArtworkGlass`
+  - `artworkGlass()`
+- `ArtworkGlassRenderer.kt`
+  - `renderGlass()`
+- `ArtworkGrid.kt`
+  - `ArtworkPicture`
+  - `ArtworkGrid`
+  - `sample()`
+  - `linearChannel()`
+  - `luminance()`
+  - `toLinear()`
+  - `toSrgb()`
+- `ArtworkPalette.kt`
+  - `GRID_WIDTH`
+  - `GRID_HEIGHT`
+  - `EDGE_WIDTH`
+  - `EDGE_HEIGHT`
+  - `OPAQUE`
+  - `ArtworkPalette`
+  - `ArtworkOpening`
+  - `renderEdge()`
+  - `toByte()`
+  - `packColor()`
+  - `smoothStep()`
+- `ArtworkPaletteLoader.kt`
+  - `ArtworkPaletteLoader`
+- `ArtworkPaletteRenderer.kt`
+  - `ArtworkPaletteRenderer`
 - `PosterListPickerDialog.kt`
   - `PosterListPickerDialog()`
 - `PosterOptionsController.kt`
