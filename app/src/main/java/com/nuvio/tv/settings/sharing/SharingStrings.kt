@@ -496,6 +496,7 @@ internal object SharingStrings {
         "live/buffer_size" to R.string.sharing_f_live_buffer_size,
         "live/replay_speed_percent" to R.string.sharing_f_live_replay_speed_percent,
         "profile:track_preference/last_playback_speed" to R.string.player_speed_title,
+        "profile:track_preference/last_subtitles" to R.string.sub_section,
         "live/captions_by_default" to R.string.sharing_f_live_captions_by_default,
         "live/channel_captions" to R.string.sharing_f_live_channel_captions,
         "live/frame_rate_mode" to R.string.sharing_f_live_frame_rate_mode,

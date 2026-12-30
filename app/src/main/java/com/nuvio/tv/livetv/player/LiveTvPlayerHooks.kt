@@ -167,6 +167,7 @@ class LiveTvPlayerHooks @Inject constructor(
         playback.onAudioChosen = { key, audio -> scope.launch { prefs.setChannelAudio(key, audio) } }
         // Same for captions: on or off, as you left them on that channel.
         playback.onCaptionsChosen = { key, captions -> scope.launch { prefs.setChannelCaptions(key, captions) } }
+        playback.onCaptionsRemembered = { on -> scope.launch { prefs.updateSettings { it.copy(captionsByDefault = on) } } }
         // A provider whose catch-up only works as TS: ask for TS for a day (saves a failed HLS
         // try, about a second, on every replay), then try HLS again. Only after HLS failed on two
         // different shows: one failure (a hiccup, the provider turning away a second connection

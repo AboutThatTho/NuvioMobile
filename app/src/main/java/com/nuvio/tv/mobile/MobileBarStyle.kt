@@ -243,7 +243,7 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
     }
 }
 
-private val SMALLEST_NAME = 8.sp
+private val SMALLEST_NAME = 8.sp // theme-check: ok: the least a long name shrinks to, under the smallest text style
 
 /** The setting's row on Settings › Menu Bar; it opens the styles with a bar to try them on. */
 @Composable

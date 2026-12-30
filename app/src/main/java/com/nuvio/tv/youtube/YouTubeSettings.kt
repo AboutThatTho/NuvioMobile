@@ -96,6 +96,11 @@ object YouTubeSettings {
     fun autoSubtitles(context: Context) = prefs(context).getBoolean(KEY_AUTO_SUBTITLES, true)
     fun setAutoSubtitles(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_AUTO_SUBTITLES, on).apply()
 
+    /** Subtitles turned on or off in the player while [contentId] plays: nuTube's next videos start the same way. */
+    fun rememberSubtitles(context: Context, contentId: String?, on: Boolean) {
+        if (YouTubeProgress.isYouTubeId(contentId) && autoSubtitles(context) != on) setAutoSubtitles(context, on)
+    }
+
     /** The country whose videos show in News and Live; blank follows the device region. */
     fun contentRegion(context: Context): String = prefs(context).getString(KEY_CONTENT_REGION, "") ?: ""
     fun setContentRegion(context: Context, region: String) =

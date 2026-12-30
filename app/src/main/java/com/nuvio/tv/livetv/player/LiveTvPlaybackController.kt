@@ -1127,6 +1127,8 @@ class LiveTvPlaybackController @Inject constructor(
     var channelCaptions: Map<String, String> = emptyMap()
     /** Called when you switch captions on or off, to remember it for that channel. */
     var onCaptionsChosen: ((channelKey: String, captions: String) -> Unit)? = null
+    /** Captions were turned on or off: channels without a choice of their own follow. */
+    var onCaptionsRemembered: ((on: Boolean) -> Unit)? = null
 
     internal var captionWatch: Job? = null
 

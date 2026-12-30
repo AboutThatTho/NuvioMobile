@@ -327,11 +327,12 @@ private fun FolderDetailContent(
 
 @Composable
 private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .reservePreview()
-            .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.sm),
+            .padding(horizontal = if (upright) NuvioTheme.spacing.lg else NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {

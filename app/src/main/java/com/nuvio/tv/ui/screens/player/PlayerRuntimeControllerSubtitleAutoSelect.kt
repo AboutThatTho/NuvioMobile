@@ -29,7 +29,8 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
         return
     }
     val state = _uiState.value
-    val preferredTargets = subtitleLanguageTargets()
+    val memory = subtitleMemory()
+    val preferredTargets = startSubtitleTargets()
     val primaryTarget = preferredTargets.firstOrNull()
 
     if (autoSubtitleSelected) {
@@ -46,7 +47,7 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
         if (!hasBetterAddonMatch) return
     }
     val selectedAudioTrack = selectedAudioTrackForSubtitleMatching(state)
-    val useForcedSubtitles = state.subtitleStyle.useForcedSubtitles
+    val useForcedSubtitles = state.subtitleStyle.useForcedSubtitles && memory?.on != true
     val forcedTarget = when {
         !useForcedSubtitles -> null
         primaryTarget != null && selectedAudioTrack != null && audioMatchesSubtitleTargetForForced(selectedAudioTrack, primaryTarget) ->
@@ -71,6 +72,15 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
     )
     if (useForcedSubtitles && selectedAudioTrack == null) {
         Log.d(PlayerRuntimeController.TAG, "AUTO_SUB defer: selected audio track unknown")
+        return
+    }
+    if (memory?.on == false && !forcedOnly) {
+        // Turned off in the player earlier. Only lines the settings force (foreign parts) still show.
+        if (!youtubeSubtitleStartApplied && (if (isUsingMpvEngine()) mpvView != null else _exoPlayer != null)) {
+            youtubeSubtitleStartApplied = true
+            disableSubtitles()
+            autoSubtitleSelected = true
+        }
         return
     }
     if (targets.isEmpty()) {
@@ -243,8 +253,9 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
     }
 }
 
-internal fun PlayerRuntimeController.applySubtitlePreferences(preferred: String, secondary: String?) {
+internal fun PlayerRuntimeController.applySubtitlePreferences(setting: String, secondary: String?) {
     if (isUserExplicitSubtitleSelection) return
+    val preferred = startSubtitleLanguage(setting)
     if (isUsingMpvEngine()) {
         mpvView?.applySubtitleLanguagePreferences(preferred, secondary)
         if (preferred == "none") {

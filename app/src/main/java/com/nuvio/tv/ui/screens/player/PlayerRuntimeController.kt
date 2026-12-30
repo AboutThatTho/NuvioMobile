@@ -603,6 +603,7 @@ class PlayerRuntimeController(
     internal var sponsorSession: com.nuvio.tv.youtube.SponsorBlockSession? = null
     internal var youtubeQualityApplied = false
     internal var youtubeSubtitleStartApplied = false
+    internal var storedSubtitleMemory: String? = null // PlayerSubtitleMemory.kt
     // Tunneled playback sets hasRenderedFirstFrame on READY before any frame is decoded.
     internal var tunneledFirstFrameAssumed = false
     // Prevent the previous stream's end from completing the new stream.

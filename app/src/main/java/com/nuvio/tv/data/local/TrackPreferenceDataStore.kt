@@ -33,6 +33,7 @@ class TrackPreferenceDataStore @Inject constructor(
         private const val SUB_DELAY_MS = "sub_delay_ms"
         private const val SECOND_SUB_OFF = "second_sub_off"
         private val LAST_PLAYBACK_SPEED = floatPreferencesKey("last_playback_speed")
+        private val LAST_SUBTITLES = stringPreferencesKey("last_subtitles")
         // Manual zoom is per title/show (like the track choices), so the next episode opens the same.
         private const val ZOOM_SCALE_X = "zoom_scale_x"
         private const val ZOOM_SCALE_Y = "zoom_scale_y"
@@ -161,6 +162,13 @@ class TrackPreferenceDataStore @Inject constructor(
 
     suspend fun loadPlaybackSpeed(): Float =
         (store().data.first().asMap()[LAST_PLAYBACK_SPEED] as? Number)?.toFloat()?.coerceIn(0.25f, 2f) ?: 1f
+
+    /** Subtitles last turned on or off in the player (PlayerSubtitleMemory.kt); null when the settings decide. */
+    suspend fun saveLastSubtitles(choice: String?) {
+        store().edit { if (choice == null) it.remove(LAST_SUBTITLES) else it[LAST_SUBTITLES] = choice }
+    }
+
+    suspend fun loadLastSubtitles(): String? = store().data.first().asMap()[LAST_SUBTITLES] as? String
 }
 
 data class PersistedTrackPreference(

@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Settings > Downloads: Show Download Buttons takes the download buttons off the title pages and menus (by HeliumMarcos).
+- Home: the watched badges are there right after a start or waking the TV, and go when a series gets new episodes (by HeliumMarcos).
+- Every player remembers whether you turned subtitles on or off, for what you watch next too: movies and shows (in the language you picked), Live TV and nuTube. A title or channel where you chose before keeps its own.
 - Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.
 - Phones: Back stands beside a page's title instead of on a line of its own above it, so more of the page fits.
 - Phones: a collection's page slides up over its picture as you scroll.
