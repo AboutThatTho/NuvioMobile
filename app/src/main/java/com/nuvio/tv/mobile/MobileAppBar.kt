@@ -15,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
@@ -83,8 +82,8 @@ internal fun AppBarPages(route: String, look: AppBarLook, pages: List<AppPage>, 
     DisposableEffect(open) { onDispose { if (MobileAppBar.app?.open === open) MobileAppBar.app = null } }
 }
 
-private const val QUIET_TINT = 0.2f
-private const val LIT_TINT = 0.45f
+/** How much of the app's colour the bar takes: still gray, only leaning to it. */
+private const val BAR_TINT = 0.06f
 
 /** How many pages fit beside More; with more than that, the last place is Browse, which has the rest. */
 private const val APP_PAGES = 4
@@ -95,23 +94,20 @@ internal fun MobileAppPagesBar(app: AppPages, onMore: () -> Unit, modifier: Modi
     val inBar = if (app.pages.size > APP_PAGES) APP_PAGES - 1 else app.pages.size
     val rest = app.pages.drop(inBar)
     var browsing by remember(app.route) { mutableStateOf(false) }
-    // Only a touch of the app's colour, more of it on the page that is open; More is Nuvio's and stays as it was.
-    val quiet = lerp(NuvioTheme.colors.TextSecondary, app.look.color, QUIET_TINT)
-    val lit = lerp(NuvioTheme.colors.TextPrimary, app.look.color, LIT_TINT)
-    MobileBarRow(modifier) {
+    MobileBarRow(modifier, tint = app.look.color.copy(alpha = BAR_TINT)) {
         app.pages.take(inBar).forEachIndexed { place, page ->
-            MobileBarButton(rememberAppBarIcon(page, app.look), page.label, page.selected, Modifier.selectable(page.selected, role = Role.Tab) { app.open(place) }, lit, quiet)
+            MobileBarButton(rememberAppBarIcon(page, app.look), page.label, page.selected, Modifier.selectable(page.selected, role = Role.Tab) { app.open(place) })
         }
         if (rest.isNotEmpty()) MobileBarButton(
             rememberVectorPainter(Icons.Default.GridView), stringResource(R.string.button_mapper_x_browse), rest.any { it.selected },
-            Modifier.clickable(role = Role.Button) { browsing = true }, lit, quiet
+            Modifier.clickable(role = Role.Button) { browsing = true }
         )
         MobileMoreButton(selected = false, onMore)
     }
     if (browsing) MobileSheet({ browsing = false }) { close ->
         rest.forEachIndexed { place, page ->
             MobileSheetRow(page.label, page.selected, onClick = { close { app.open(inBar + place) } }) {
-                Icon(page.icon, contentDescription = null, tint = if (page.selected) lit else quiet)
+                Icon(page.icon, contentDescription = null, tint = if (page.selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary)
             }
         }
     }

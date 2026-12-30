@@ -586,6 +586,8 @@
     <string name="music_menu_unpin">Удалить из «Вашей музыки»</string>
     <string name="music_pin_added">%1$s закреплено в «Вашей музыке».</string>
     <string name="music_pin_open_failed">Не удалось открыть %1$s.</string>
+    <string name="music_lib_full_artist">Полная страница исполнителя</string>
+    <string name="music_lib_full_album">Весь альбом</string>
     <string name="music_pin_removed">%1$s удалено из «Вашей музыки».</string>
     <string name="music_pin_to_home">Закрепить в «Вашей музыке»</string>
     <string name="radio_collection_add">Добавить в коллекцию</string>

@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Αφαίρεση από τη Μουσική σας</string>
     <string name="music_pin_added">Το %1$s καρφιτσώθηκε στη Μουσική σας.</string>
     <string name="music_pin_open_failed">Δεν ήταν δυνατό το άνοιγμα: %1$s.</string>
+    <string name="music_lib_full_artist">Πλήρης σελίδα καλλιτέχνη</string>
+    <string name="music_lib_full_album">Ολόκληρο το άλμπουμ</string>
     <string name="music_pin_removed">Το %1$s αφαιρέθηκε από τη Μουσική σας.</string>
     <string name="music_pin_to_home">Καρφίτσωμα στη Μουσική σας</string>
     <string name="radio_collection_add">Προσθήκη σε συλλογή</string>

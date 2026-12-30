@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Müziğiniz\'den kaldır</string>
     <string name="music_pin_added">%1$s, Müziğiniz\'e sabitlendi.</string>
     <string name="music_pin_open_failed">%1$s açılamadı.</string>
+    <string name="music_lib_full_artist">Sanatçının tam sayfası</string>
+    <string name="music_lib_full_album">Albümün tamamı</string>
     <string name="music_pin_removed">%1$s, Müziğiniz\'den kaldırıldı.</string>
     <string name="music_pin_to_home">Müziğiniz\'e sabitle</string>
     <string name="radio_collection_add">Koleksiyona ekle</string>

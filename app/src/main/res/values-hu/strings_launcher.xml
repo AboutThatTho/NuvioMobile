@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Eltávolítás a Saját zenédből</string>
     <string name="music_pin_added">%1$s kitűzve a Saját zenéd közé.</string>
     <string name="music_pin_open_failed">Nem sikerült megnyitni: %1$s.</string>
+    <string name="music_lib_full_artist">Az előadó teljes oldala</string>
+    <string name="music_lib_full_album">Teljes album</string>
     <string name="music_pin_removed">%1$s eltávolítva a Saját zenédből.</string>
     <string name="music_pin_to_home">Kitűzés a Saját zenéd közé</string>
     <string name="radio_collection_add">Hozzáadás gyűjteményhez</string>

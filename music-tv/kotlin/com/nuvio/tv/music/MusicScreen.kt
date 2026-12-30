@@ -248,6 +248,7 @@ fun MusicScreen(
     val connectSpotify = rememberSpotifySignIn { showIntegrations = true }
     val spotify by MusicSpotify.state.collectAsState()
     LaunchedEffect(Unit) { MusicSpotify.refresh(context) }
+    LaunchedEffect(state.tab) { if (state.tab == MusicTab.LIBRARY) MusicSpotify.refresh(context, olderThanMs = MusicSpotifyStore.LIBRARY_FRESH_MS) }
 
     fun play(items: List<Song>, index: Int) {
         if (items.isEmpty()) return
@@ -586,7 +587,8 @@ fun MusicScreen(
                             )
                         },
                         onShelfItemClick = ::openShelfItem,
-                        onLoadMore = viewModel::loadMoreDetail
+                        onLoadMore = viewModel::loadMoreDetail,
+                        onOpenFull = viewModel::openFullPage
                     )
                     // A mood opened from Home or the Search tab, over whichever it was.
                     state.explore.selected != null -> MusicMoodScreen(
@@ -730,7 +732,9 @@ fun MusicScreen(
                             openPlaylistId = created.id
                         },
                         onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
-                        onOpenAlbum = { song -> viewModel.openAlbum(song) },
+                        onOpenGroup = { group ->
+                            viewModel.openDetail(group.pageId, group.name, if (group.type == BrowseType.ALBUM) group.artist else "", group.picture, group.type)
+                        },
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
@@ -955,7 +959,7 @@ private val MusicTopTabs = listOf(
 @Composable
 internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
     AppBarPages(Screen.Music.route, AppBarLook(Icons.Default.MusicNote, MusicPalette.Bar), MusicBarTabs.map { (tab, icon) ->
-        val mark = when (tab) { MusicTab.HOME -> AppMark.FOOT; MusicTab.SEARCH -> AppMark.LENS; else -> null }
+        val mark = when (tab) { MusicTab.HOME -> AppMark.CORNER; MusicTab.SEARCH -> AppMark.LENS; else -> null }
         AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
     }, onOpen)
 
@@ -1150,7 +1154,7 @@ internal class MusicBarButtons {
 
 /** The browse id prefixes YouTube Music uses, for cards that don't carry a type. */
 private fun browseTypeOf(browseId: String): BrowseType = when {
-    browseId.startsWith("MPREb") -> BrowseType.ALBUM
+    browseId.startsWith("MPREb") || isLibraryPage(browseId) -> BrowseType.ALBUM
     browseId.startsWith("UC") -> BrowseType.ARTIST
     browseId.startsWith("VL") || browseId.startsWith("PL") ||
         browseId.startsWith("OLAK5uy_") -> BrowseType.PLAYLIST

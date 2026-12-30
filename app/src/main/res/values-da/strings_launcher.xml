@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Fjern fra Din musik</string>
     <string name="music_pin_added">%1$s er fastgjort til Din musik.</string>
     <string name="music_pin_open_failed">%1$s kunne ikke åbnes.</string>
+    <string name="music_lib_full_artist">Kunstnerens fulde side</string>
+    <string name="music_lib_full_album">Hele albummet</string>
     <string name="music_pin_removed">%1$s er fjernet fra Din musik.</string>
     <string name="music_pin_to_home">Fastgør til Din musik</string>
     <string name="radio_collection_add">Føj til samling</string>

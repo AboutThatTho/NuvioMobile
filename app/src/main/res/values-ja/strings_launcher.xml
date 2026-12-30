@@ -577,6 +577,8 @@
     <string name="music_menu_unpin">マイミュージックから削除</string>
     <string name="music_pin_added">%1$sをマイミュージックにピン留めしました。</string>
     <string name="music_pin_open_failed">%1$sを開けませんでした。</string>
+    <string name="music_lib_full_artist">アーティストの全ページ</string>
+    <string name="music_lib_full_album">アルバム全体</string>
     <string name="music_pin_removed">%1$sをマイミュージックから削除しました。</string>
     <string name="music_pin_to_home">マイミュージックにピン留め</string>
     <string name="radio_collection_add">コレクションに追加</string>

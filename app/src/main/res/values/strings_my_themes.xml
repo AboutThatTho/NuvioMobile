@@ -14,7 +14,7 @@
     <string name="my_themes_web_choose">Choose a File</string>
     <string name="my_themes_web_wrong">That isn\'t a theme file.</string>
     <string name="my_themes_web_make">Make Your Own</string>
-    <string name="my_themes_web_make_about">Your TV changes when you press Add. Press it again under the same name to change it some more.</string>
+    <string name="my_themes_web_make_about">Your TV shows each change as you make it. Press Add to keep the theme. Press it again under the same name to change it some more.</string>
     <string name="my_themes_web_start">Start from</string>
     <string name="my_themes_web_name">Theme name</string>
     <string name="my_themes_web_maker">Made by</string>

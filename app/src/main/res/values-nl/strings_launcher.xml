@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Verwijderen uit Je muziek</string>
     <string name="music_pin_added">%1$s vastgezet in Je muziek.</string>
     <string name="music_pin_open_failed">Kan %1$s niet openen.</string>
+    <string name="music_lib_full_artist">Volledige artiestenpagina</string>
+    <string name="music_lib_full_album">Volledig album</string>
     <string name="music_pin_removed">%1$s verwijderd uit Je muziek.</string>
     <string name="music_pin_to_home">Vastzetten in Je muziek</string>
     <string name="radio_collection_add">Toevoegen aan collectie</string>

@@ -90,8 +90,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     @Synchronized
     internal fun matcher(app: Context) = matcher ?: MusicSpotifyMatcher(library, app).also { matcher = it }
 
-    /** Shows the playlists saved last time, then reads the account again when that was a while ago or [force]d. */
-    fun refresh(context: Context, force: Boolean = false) {
+    /** Shows the playlists saved last time, then reads the account again when that was [olderThanMs] ago or [force]d. */
+    fun refresh(context: Context, force: Boolean = false, olderThanMs: Long = FRESH_MS) {
         val app = context.applicationContext
         if (reading?.isActive == true) return
         reading = scope.launch {
@@ -102,7 +102,7 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
                 readAt = if (saved.liked == null) 0L else saved.at
                 _state.update { it.copy(playlists = saved.playlists, liked = saved.liked) }
             }
-            if (!force && System.currentTimeMillis() - readAt in 0 until FRESH_MS) return@launch
+            if (!force && System.currentTimeMillis() - readAt in 0 until olderThanMs) return@launch
             _state.update { it.copy(loading = true, error = null) }
             // On its own, so that neither waits for the other.
             val syncing = async { runCatching { likes(app).sync() } }
@@ -360,6 +360,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
         private const val AHEAD_WAIT_MS = 700L
         private const val AHEAD_REST_MS = 10 * 60_000L
         private const val FRESH_MS = 30 * 60_000L
+        /** Opening Library, where a change made in Spotify is looked for. */
+        const val LIBRARY_FRESH_MS = 5 * 60_000L
         /** Spotify's own picture for Liked Songs. */
         private const val LIKED_COVER = "https://misc.scdn.co/liked-songs/liked-songs-640.png"
     }

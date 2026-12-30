@@ -20,8 +20,9 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = android.app.Application::class)
 class ThemeUploadServerTest {
     private val got = mutableListOf<UserTheme>()
+    private val tried = mutableListOf<UserTheme>()
     private var room = true
-    private val server = ThemeUploadServer.start(ApplicationProvider.getApplicationContext(), { theme -> room.also { if (it) got += theme } }, { null })!!
+    private val server = ThemeUploadServer.start(ApplicationProvider.getApplicationContext(), { theme -> room.also { if (it) got += theme } }, { tried += it }, { null })!!
 
     @After
     fun stop() = server.stop()
@@ -46,6 +47,17 @@ class ThemeUploadServerTest {
             assertTrue(answer, answer.contains("My ${skin.name}"))
             assertEquals(file, ThemeFile.write(got.last()))
         }
+    }
+
+    @Test
+    fun `a theme being made is shown, not added`() {
+        val file = ThemeFile.write(UserTheme("Trying", "", NuvioSkins.spec(AppSkin.GLASS)))
+        assertEquals(200, ask("/api/try", file).first)
+        assertEquals("Trying", tried.single().name)
+        assertEquals("a page on another site can't show one", 404, ask("/api/try", file, header = false).first)
+        assertEquals(400, ask("/api/try", "not a theme").first)
+        assertEquals(1, tried.size)
+        assertTrue(got.isEmpty())
     }
 
     /** The maker's script edits these by name. */

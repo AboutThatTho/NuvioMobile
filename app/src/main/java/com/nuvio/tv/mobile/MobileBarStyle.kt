@@ -165,13 +165,13 @@ private val CLASSIC_HEIGHT = 48.dp
 private val PILL_HEIGHT = 60.dp
 private val PILL_SMALL = 48.dp
 
-/** What holds the bar's buttons at the bottom of a phone: a panel across it, or a pill that floats ([BarStyle.floats]). */
+/** What holds the bar's buttons at the bottom of a phone, with a see-through [tint] over it: a panel across it, or a pill that floats ([BarStyle.floats]). */
 @Composable
-internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable RowScope.() -> Unit) {
+internal fun MobileBarRow(modifier: Modifier = Modifier, tint: Color = Color.Transparent, buttons: @Composable RowScope.() -> Unit) {
     val look = LocalBarLook.current
     if (!look.style.floats) {
         Row(
-            modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).navigationBarsPadding(),
+            modifier.fillMaxWidth().skinPanel(RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE).background(tint).navigationBarsPadding(),
             content = buttons,
         )
         return
@@ -193,6 +193,7 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable Ro
                 .widthIn(max = PILL_WIDTH)
                 .fillMaxWidth()
                 .skinPanel(RoundedCornerShape(NuvioTheme.radii.full), kind = SkinPanelKind.RESTING)
+                .background(tint, RoundedCornerShape(NuvioTheme.radii.full))
                 .pointerInput(Unit) { detectTapGestures { } } // Between its buttons a tap isn't for the page under it
                 .padding(NuvioTheme.spacing.xs),
             content = buttons,
@@ -202,16 +203,15 @@ internal fun MobileBarRow(modifier: Modifier = Modifier, buttons: @Composable Ro
 
 private val PILL_WIDTH = 460.dp
 
-/** One of the bar's buttons: its icon with its name under it, in [lit] for the page that is open, else its icon in [quiet]. */
+/** One of the bar's buttons: its icon with its name under it, in the theme's accent for the page that is open. */
 @Composable
-internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier, lit: Color = NuvioTheme.colors.Secondary, quiet: Color = NuvioTheme.colors.TextSecondary) {
+internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: Boolean, press: Modifier) {
     val look = LocalBarLook.current
-    val tint = if (selected) lit else NuvioTheme.colors.TextSecondary
-    val iconTint = if (selected) lit else quiet
+    val tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
     val style = MaterialTheme.typography.labelSmall.copy(letterSpacing = TextUnit.Unspecified)
     if (look.style.floats) {
         val names by animateFloatAsState(if (look.small) 0f else 1f, NuvioMotion.mediumTween(), label = "barName") // theme-check: ok: an animation's debug name, never shown
-        val behind by animateColorAsState(lit.copy(alpha = if (selected) 0.16f else 0f), label = "barButton") // theme-check: ok: an animation's debug name, never shown
+        val behind by animateColorAsState(NuvioTheme.colors.Secondary.copy(alpha = if (selected) 0.16f else 0f), label = "barButton") // theme-check: ok: an animation's debug name, never shown
         Column(
             Modifier.weight(1f).clip(RoundedCornerShape(NuvioTheme.radii.full)).background(behind).then(press)
                 .heightIn(min = lerp(PILL_SMALL, PILL_HEIGHT, names) - NuvioTheme.spacing.sm)
@@ -220,7 +220,7 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
             verticalArrangement = Arrangement.Center,
         ) {
             // Without its name shown, a button still says it.
-            if (icon != null) Icon(icon, contentDescription = label.takeIf { look.small }, tint = iconTint, modifier = Modifier.size(NuvioTheme.spacing.xl))
+            if (icon != null) Icon(icon, contentDescription = label.takeIf { look.small }, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.xl))
             if (names > 0f) Box(
                 Modifier.graphicsLayer { alpha = names }.layout { name, space ->
                     val shown = name.measure(space)
@@ -244,7 +244,7 @@ internal fun RowScope.MobileBarButton(icon: Painter?, label: String, selected: B
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
-        if (icon != null) Icon(icon, contentDescription = label.takeIf { !named }, tint = iconTint, modifier = Modifier.size(if (named) NuvioTheme.spacing.xl else 28.dp))
+        if (icon != null) Icon(icon, contentDescription = label.takeIf { !named }, tint = tint, modifier = Modifier.size(if (named) NuvioTheme.spacing.xl else 28.dp))
         if (named) Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(tint), color = tint, style = style, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis) // Live TV is three words in Russian
     }
 }

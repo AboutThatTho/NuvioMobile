@@ -586,6 +586,8 @@
     <string name="music_menu_unpin">הסרה מהמוזיקה שלכם</string>
     <string name="music_pin_added">%1$s ננעץ במוזיקה שלכם.</string>
     <string name="music_pin_open_failed">לא ניתן לפתוח את %1$s.</string>
+    <string name="music_lib_full_artist">העמוד המלא של האמן</string>
+    <string name="music_lib_full_album">האלבום המלא</string>
     <string name="music_pin_removed">%1$s הוסר מהמוזיקה שלכם.</string>
     <string name="music_pin_to_home">נעיצה במוזיקה שלכם</string>
     <string name="radio_collection_add">הוספה לאוסף</string>

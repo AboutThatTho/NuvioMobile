@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">ফাইল বেছে নিন</string>
     <string name="my_themes_web_wrong">এটি থিম ফাইল নয়।</string>
     <string name="my_themes_web_make">নিজের থিম তৈরি করুন</string>
-    <string name="my_themes_web_make_about">যোগ করুন চাপলে আপনার টিভি বদলে যায়। আরও বদলাতে একই নামে আবার চাপুন।</string>
+    <string name="my_themes_web_make_about">আপনি প্রতিটি পরিবর্তন করার সঙ্গে সঙ্গে টিভিতে দেখা যায়। থিমটি রাখতে যোগ করুন চাপুন। আরও বদলাতে একই নামে আবার চাপুন।</string>
     <string name="my_themes_web_start">যেটি থেকে শুরু</string>
     <string name="my_themes_web_name">থিমের নাম</string>
     <string name="my_themes_web_maker">নির্মাতা</string>

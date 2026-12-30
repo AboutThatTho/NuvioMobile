@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">फ़ाइल चुनें</string>
     <string name="my_themes_web_wrong">यह थीम फ़ाइल नहीं है।</string>
     <string name="my_themes_web_make">अपनी थीम बनाएँ</string>
-    <string name="my_themes_web_make_about">जोड़ें दबाने पर आपका टीवी बदल जाता है। और बदलने के लिए उसी नाम से फिर दबाएँ।</string>
+    <string name="my_themes_web_make_about">आपका हर बदलाव टीवी पर तुरंत दिखता है। थीम रखने के लिए जोड़ें दबाएँ। और बदलने के लिए उसी नाम से फिर दबाएँ।</string>
     <string name="my_themes_web_start">यहाँ से शुरू करें</string>
     <string name="my_themes_web_name">थीम का नाम</string>
     <string name="my_themes_web_maker">बनाने वाला</string>

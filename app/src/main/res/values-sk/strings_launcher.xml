@@ -586,6 +586,8 @@
     <string name="music_menu_unpin">Odstrániť z Vašej hudby</string>
     <string name="music_pin_added">%1$s pripnuté do Vašej hudby.</string>
     <string name="music_pin_open_failed">%1$s sa nepodarilo otvoriť.</string>
+    <string name="music_lib_full_artist">Celá stránka interpreta</string>
+    <string name="music_lib_full_album">Celý album</string>
     <string name="music_pin_removed">%1$s odstránené z Vašej hudby.</string>
     <string name="music_pin_to_home">Pripnúť do Vašej hudby</string>
     <string name="radio_collection_add">Pridať do kolekcie</string>

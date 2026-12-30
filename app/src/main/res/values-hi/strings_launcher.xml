@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">आपका म्यूज़िक से हटाएँ</string>
     <string name="music_pin_added">%1$s को आपका म्यूज़िक में पिन किया गया।</string>
     <string name="music_pin_open_failed">%1$s नहीं खुल सका।</string>
+    <string name="music_lib_full_artist">कलाकार का पूरा पेज</string>
+    <string name="music_lib_full_album">पूरा एल्बम</string>
     <string name="music_pin_removed">%1$s को आपका म्यूज़िक से हटाया गया।</string>
     <string name="music_pin_to_home">आपका म्यूज़िक में पिन करें</string>
     <string name="radio_collection_add">कलेक्शन में जोड़ें</string>

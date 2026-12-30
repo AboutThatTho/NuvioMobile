@@ -577,6 +577,8 @@
     <string name="music_menu_unpin">Xóa khỏi Nhạc của bạn</string>
     <string name="music_pin_added">Đã ghim %1$s vào Nhạc của bạn.</string>
     <string name="music_pin_open_failed">Không mở được %1$s.</string>
+    <string name="music_lib_full_artist">Trang đầy đủ của nghệ sĩ</string>
+    <string name="music_lib_full_album">Toàn bộ album</string>
     <string name="music_pin_removed">Đã xóa %1$s khỏi Nhạc của bạn.</string>
     <string name="music_pin_to_home">Ghim vào Nhạc của bạn</string>
     <string name="radio_collection_add">Thêm vào bộ sưu tập</string>

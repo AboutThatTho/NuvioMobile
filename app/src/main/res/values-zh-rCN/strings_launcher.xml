@@ -577,6 +577,8 @@
     <string name="music_menu_unpin">从“您的音乐”中移除</string>
     <string name="music_pin_added">已将 %1$s 固定到“您的音乐”。</string>
     <string name="music_pin_open_failed">无法打开 %1$s。</string>
+    <string name="music_lib_full_artist">艺人完整页面</string>
+    <string name="music_lib_full_album">完整专辑</string>
     <string name="music_pin_removed">已将 %1$s 从“您的音乐”中移除。</string>
     <string name="music_pin_to_home">固定到“您的音乐”</string>
     <string name="radio_collection_add">添加到收藏夹</string>

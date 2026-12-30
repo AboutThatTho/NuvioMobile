@@ -51,6 +51,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -83,14 +84,18 @@ import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.mui.MuiTextPrompt
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
+import com.music.bitchord.data.model.BrowseType
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /*
  * Music › Library on the TV (boards T3 and T4), like the phone's: one list of everything you keep. Chips filter it
  * (Playlists · Songs · Albums · Artists; OK again shows everything), with sort and grid/list on the right and + for a
  * new playlist. Liked songs, Downloaded and History are pinned at the top. YouTube Music and this TV's items sit in
- * one list with a badge saying where they live. Albums are the ones with two or more of your songs (liked, downloaded,
- * in your playlists), artists likewise. Hold OK on a playlist or album: Open, Play, Download. Liked songs and History
- * open one song list with Play, Shuffle, Download all, Search and Sort.
+ * one list with a badge saying where they live. Albums and artists are those of your songs (liked, downloaded, in your
+ * playlists; MusicLibraryGroups) and open to those songs; beside the playlists only the ones with two or more show. Hold
+ * OK on any: Open, Play, Download. Liked songs and History open one song list with Play, Shuffle, Download all, Search
+ * and Sort.
  */
 
 private enum class LibChip(val label: Int) {
@@ -108,17 +113,20 @@ private class LibItem(
     val title: String,
     val sub: String,
     val art: String?,
-    val youtube: Boolean,
+    /** Null: its songs can be from several places. */
+    val youtube: Boolean?,
     val spotify: Boolean = false,
     /** Lower = played more recently. */
     val recency: Int,
     val plays: Int,
     val open: () -> Unit,
-    /** Album or playlist songs for hold OK's Play and Download; null: it has neither. */
+    /** Its songs, for hold OK's Play and Download; null: it has neither. */
     val browse: (suspend () -> List<Song>)? = null,
     val song: Song? = null,
     /** What Pin to Your Music pins from its menu. */
     val pin: MusicHomePin? = null,
+    /** An album or artist with a single song: only under its own chip. */
+    val single: Boolean = false,
 )
 
 
@@ -137,7 +145,8 @@ internal fun MusicLibraryScreen(
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
     onCreatePlaylist: () -> Unit,
     onOpenPlaylist: (StoredPlaylist) -> Unit,
-    onOpenAlbum: (Song) -> Unit,
+    /** One of your artists or albums. */
+    onOpenGroup: (MusicGroup) -> Unit,
     onOpenArtist: (Song) -> Unit,
     onOpenLocal: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit,
@@ -164,13 +173,15 @@ internal fun MusicLibraryScreen(
     val playlistLabel = stringResource(R.string.music_lib_playlist)
     val albumLabel = stringResource(R.string.music_p2_album)
     val artistLabel = stringResource(R.string.music_p2_artist)
-    val items = remember(liked, accountLiked, playlists, accountPlaylists, spotifyPlaylists, downloaded, recents) {
+    val yours = remember(liked, accountLiked, playlists, downloaded) { yourSongs(liked, accountLiked, downloaded, playlists) }
+    // Null until they are first sorted out.
+    val groups by produceState<List<MusicGroup>?>(null, yours) { value = withContext(Dispatchers.Default) { byAlbum(yours) + byArtist(yours) } }
+    val items = remember(yours, groups, accountPlaylists, spotifyPlaylists, recents) {
         val recency = HashMap<String, Int>()
         recents.forEachIndexed { i, s -> recency.putIfAbsent(s.videoId, i) }
         val plays = runCatching { MusicListeningStore.topTracks(1000).associate { it.videoId to it.plays } }.getOrDefault(emptyMap())
         fun rec(songs: List<Song>) = songs.mapNotNull { recency[it.videoId] }.minOrNull() ?: Int.MAX_VALUE
         fun played(songs: List<Song>) = songs.sumOf { plays[it.videoId] ?: 0 }
-        val yours = (accountLiked + liked + downloaded + playlists.flatMap { p -> p.songs.map { it.toSong() } }).distinctBy { it.videoId }
         val list = ArrayList<LibItem>()
         playlists.forEach { p ->
             val songs = p.songs.map { it.toSong() }
@@ -189,16 +200,11 @@ internal fun MusicLibraryScreen(
                 youtube = false, spotify = true, recency = Int.MAX_VALUE - 1, plays = 0, open = { onOpenSpotifyPlaylist(p) },
                 pin = MusicHomePin.of(page, p.name, p.line, p.imageUrl))
         }
-        yours.filter { !it.albumId.isNullOrBlank() }.groupBy { it.albumId!! }.filter { it.value.size >= 2 }.forEach { (id, songs) ->
-            val first = songs.first()
-            list += LibItem("al:$id", LibKind.ALBUM, first.albumName?.takeIf { it.isNotBlank() } ?: first.title,
-                listOfNotNull(albumLabel, first.artist.takeIf { it.isNotBlank() }).joinToString(" · "), first.thumbnailUrl,
-                youtube = true, recency = rec(songs), plays = played(songs), open = { onOpenAlbum(first) }, browse = { musicBrowseSongs(id) })
-        }
-        yours.filter { !it.artistId.isNullOrBlank() }.groupBy { it.artistId!! }.filter { it.value.size >= 2 }.forEach { (id, songs) ->
-            val first = songs.first()
-            list += LibItem("ar:$id", LibKind.ARTIST, first.artist, artistLabel, first.thumbnailUrl,
-                youtube = true, recency = rec(songs), plays = played(songs), open = { onOpenArtist(first) })
+        groups.orEmpty().forEach { g ->
+            val artist = g.type == BrowseType.ARTIST
+            list += LibItem(g.pageId, if (artist) LibKind.ARTIST else LibKind.ALBUM, g.name,
+                if (artist) artistLabel else listOfNotNull(albumLabel, g.artist.takeIf { it.isNotBlank() }).joinToString(" · "), g.picture,
+                youtube = null, recency = rec(g.songs), plays = played(g.songs), open = { onOpenGroup(g) }, browse = { g.songs }, single = g.songs.size < 2)
         }
         yours.forEach { s ->
             list += LibItem("so:" + s.videoId, LibKind.SONG, s.title, s.artist, s.thumbnailUrl,
@@ -210,7 +216,7 @@ internal fun MusicLibraryScreen(
     val shown = remember(items, chip, sort) {
         val filtered = items.filter { i ->
             when (chip) {
-                null -> i.kind != LibKind.SONG
+                null -> i.kind != LibKind.SONG && !i.single
                 LibChip.PLAYLISTS -> i.kind == LibKind.PLAYLIST
                 LibChip.SONGS -> i.kind == LibKind.SONG
                 LibChip.ALBUMS -> i.kind == LibKind.ALBUM
@@ -273,7 +279,7 @@ internal fun MusicLibraryScreen(
             if (chip == null && listening != null) item(key = "listening", span = { GridItemSpan(maxLineSpan) }) {
                 ListeningStats(listening, onOpenArtist, onPlay = { top -> onPlay(listOf((recents + likedAll).firstOrNull { it.videoId == top.videoId } ?: top), 0) }, onHistory = onOpenHistory)
             }
-            if (shown.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+            if (shown.isEmpty() && (groups != null || chip == LibChip.PLAYLISTS || chip == LibChip.SONGS)) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                 MuiText(stringResource(R.string.music_lib_empty), size = 14, color = MusicPalette.textSecondary, maxLines = 3)
             }
             items(shown, key = { it.key }) { item ->
@@ -338,7 +344,8 @@ private fun PinCard(modifier: Modifier, icon: ImageVector, color: Color, title: 
 
 /** Where a song or list is from. On a phone only what is from elsewhere is marked. */
 @Composable
-private fun Badge(youtube: Boolean, spotify: Boolean = false) {
+private fun Badge(youtube: Boolean?, spotify: Boolean = false) {
+    if (youtube == null) return
     if (!youtube && !spotify && rememberIsPhoneDevice()) return
     Box(Modifier.clip(RoundedCornerShape(4.dp)).background(MusicPalette.text.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
         MuiText(if (spotify) "Spotify" else stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = MusicPalette.background)
