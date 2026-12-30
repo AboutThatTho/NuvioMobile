@@ -579,7 +579,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val queue = current.queue.toMutableList().apply { removeAt(at) }
         val newIndex = if (at < current.index) current.index - 1 else current.index
         _state.update { it.copy(queue = queue, index = newIndex) }
-        originalQueue = originalQueue.filterNot { it.videoId == videoId }
+        originalQueue = originalQueue.toMutableList().apply { indexOfLast { it.videoId == videoId }.let { if (it >= 0) removeAt(it) } } // One in it twice stays once
         persistQueue()
         return true
     }

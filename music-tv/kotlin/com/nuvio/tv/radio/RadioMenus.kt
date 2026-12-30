@@ -86,7 +86,7 @@ internal fun RadioCollectionsMenu(station: RadioStation, onClose: () -> Unit) {
     }
     NuTubeSheet(
         title = stringResource(R.string.radio_collection_menu_title),
-        subtitle = stringResource(R.string.radio_collection_menu_hint, station.name),
+        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.radio_collection_menu_hint, R.string.radio_collection_menu_hint_touch), station.name),
         onClose = onClose
     ) { first ->
         NuTubeSheetRow(stringResource(R.string.radio_collection_new), requester = first, onClick = { creating = true })

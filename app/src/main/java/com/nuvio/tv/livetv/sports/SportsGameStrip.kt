@@ -564,7 +564,7 @@ internal fun SportsGameStrip(
             others > 1 -> " · " + sportsText(R.string.sportsui_hold_n_other, others)
             else -> ""
         }
-        LiveText(if (streamsOpen) sportsText(R.string.sportsui_strip_hint_streams, destination)
+        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(if (streamsOpen) sportsText(R.string.sportsui_strip_hint_streams, destination)
             else sportsText(R.string.sportsui_strip_hint, destination, hold),
             size = SportsType.Tiny, color = NuvioTheme.colors.TextSecondary)
     }

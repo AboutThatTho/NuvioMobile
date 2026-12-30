@@ -55,5 +55,15 @@ internal fun visibleSettingsCategories(
     }
 }
 
+/**
+ * Whether a phone or tablet ([touch]) has this page, the same whichever way it is held: no remote's buttons, and the
+ * Launcher page (the apps row and the tiles beside it) only on a tablet. A TV has them all.
+ */
+internal fun touchSettingsShow(category: SettingsCategory, touch: Boolean, tablet: Boolean): Boolean = when (category) {
+    SettingsCategory.LAUNCHER_BUTTONS -> !touch
+    SettingsCategory.DEFAULT_LAUNCHER -> !touch || tablet
+    else -> true
+}
+
 internal fun List<SettingsCategory>.startsNewGroup(index: Int): Boolean =
     index > 0 && this[index - 1].group != this[index].group

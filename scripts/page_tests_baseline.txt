@@ -42,5 +42,4 @@ DiscoverQuickStart
 DiscoverWords
 DiscoverMixes
 ProfileSelection
-CastDetail
 TmdbEntityBrowse

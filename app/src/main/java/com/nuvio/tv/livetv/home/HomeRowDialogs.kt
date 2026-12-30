@@ -200,7 +200,7 @@ fun AddHomeRowDialog(
                 color = NuvioTheme.colors.TextTertiary,
                 modifier = Modifier.weight(1f)
             )
-            Text(
+            if (com.nuvio.tv.mobile.keyHintsShown) Text(
                 text = stringResource(if (step == null && pending == null) R.string.home_rows_add_keys_main else R.string.home_rows_add_keys_pick),
                 style = MaterialTheme.typography.labelMedium,
                 color = NuvioTheme.colors.TextTertiary
@@ -704,7 +704,7 @@ fun HomeRowOptionsDialog(
         "shape" -> { ChoiceDialog(stringResource(R.string.home_rows_option_shape), shapeLabels, row.shape, { save(row.copy(shape = it)) }, { choosing = null }); return }
         "ok_game" -> {
             ChoiceDialog(
-                stringResource(R.string.home_rows_option_ok),
+                stringResource(com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok, R.string.home_rows_option_tap)),
                 listOf(
                     "page" to stringResource(R.string.home_rows_option_ok_page),
                     "play" to stringResource(R.string.home_rows_option_ok_plays_game)
@@ -716,7 +716,7 @@ fun HomeRowOptionsDialog(
         }
         "ok_channel" -> {
             ChoiceDialog(
-                stringResource(R.string.home_rows_option_ok),
+                stringResource(com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok, R.string.home_rows_option_tap)),
                 listOf(
                     "full" to stringResource(R.string.home_rows_option_ok_full),
                     "guide" to stringResource(R.string.home_rows_option_ok_guide)
@@ -785,7 +785,7 @@ fun HomeRowOptionsDialog(
                 }
                 item(key = "ok") {
                     SettingsActionRow(
-                        title = stringResource(R.string.home_rows_option_ok),
+                        title = stringResource(com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok, R.string.home_rows_option_tap)),
                         subtitle = stringResource(if (row.playsGame) com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok_plays_game_hint, R.string.home_rows_option_hold_page_touch) else com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok_page_hint, R.string.home_rows_option_hold_play_touch)),
                         value = stringResource(if (row.playsGame) R.string.home_rows_option_ok_plays_game else R.string.home_rows_option_ok_page),
                         onClick = { choosing = "ok_game" }
@@ -818,7 +818,7 @@ fun HomeRowOptionsDialog(
                 }
                 item(key = "ok") {
                     SettingsActionRow(
-                        title = stringResource(R.string.home_rows_option_ok),
+                        title = stringResource(com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok, R.string.home_rows_option_tap)),
                         subtitle = null,
                         value = stringResource(if (row.opensGuide) R.string.home_rows_option_ok_guide else R.string.home_rows_option_ok_full),
                         onClick = { choosing = "ok_channel" }

@@ -368,7 +368,7 @@ private fun MusicGroupCard(
             }
         }
         MuiText(
-            listOfNotNull(where, stringResource(R.string.dl_music_hint)).joinToString(" · "),
+            listOfNotNull(where, stringResource(com.nuvio.tv.mobile.touchHint(R.string.dl_music_hint, R.string.dl_music_hint_touch))).joinToString(" · "),
             size = 13, color = Mui.Dim, maxLines = 2,
         )
     }

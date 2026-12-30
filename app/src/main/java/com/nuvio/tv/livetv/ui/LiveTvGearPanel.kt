@@ -264,7 +264,7 @@ internal fun GearPanel(
                 }
                 val hint = when (page) {
                     "sleep" -> stringResource(R.string.iptv_gp_sleep_hint); "audio" -> stringResource(R.string.iptv_gp_audio_hint)
-                    "subs" -> stringResource(R.string.settings_card_depth_fine_tune_hint_tv)
+                    "subs" -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.settings_card_depth_fine_tune_hint_tv, R.string.settings_card_depth_fine_tune_hint_touch))
                     "record" -> stringResource(R.string.iptv_gp_record_hint); "recordTime" -> if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.iptv_gp_record_time_hint) else null
                     "zoom" -> com.nuvio.tv.ui.screens.player.VideoZoomPolicy.scaleLabel(zoom); else -> null
                 }
@@ -621,7 +621,7 @@ internal fun GearPanel(
             LaunchedEffect(Unit) { delay(60); runCatching { keep.requestFocus() } }
             com.nuvio.tv.livetv.mui.MuiDialogFrame(
                 title = stringResource(R.string.mpb_hide_confirm_title, channelName),
-                subtitle = stringResource(R.string.mpb_hide_confirm_body),
+                subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.mpb_hide_confirm_body, R.string.mpb_hide_confirm_body_touch)),
                 onClose = { confirmHide = false },
             ) {
                 com.nuvio.tv.livetv.mui.MuiDialogButtons {

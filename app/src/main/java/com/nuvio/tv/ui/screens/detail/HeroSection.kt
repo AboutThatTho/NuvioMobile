@@ -309,7 +309,7 @@ fun HeroContentSection(
 
             // Everything below the logo fades out during trailer
             AnimatedVisibility(
-                visible = isTrailerPlaying && !hideLogoDuringTrailer,
+                visible = isTrailerPlaying && !hideLogoDuringTrailer && com.nuvio.tv.mobile.keyHintsShown,
                 enter = fadeIn(tween(600)),
                 exit = fadeOut(tween(300))
             ) {

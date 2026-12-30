@@ -77,7 +77,7 @@ internal fun ChannelRowDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = stringResource(R.string.iptv_quick_channels_title),
-        subtitle = stringResource(R.string.iptv_quick_channels_subtitle),
+        subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.iptv_quick_channels_subtitle)),
         width = 640.dp
     ) {
         LazyColumn(
@@ -104,7 +104,7 @@ internal fun ChannelRowDialog(
             }
             item(key = "heading") {
                 Text(
-                    text = stringResource(R.string.iptv_quick_channels_lists_hint),
+                    text = stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_quick_channels_lists_hint, R.string.iptv_quick_channels_lists_hint_touch)),
                     style = MaterialTheme.typography.labelMedium,
                     color = NuvioTheme.colors.TextTertiary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)

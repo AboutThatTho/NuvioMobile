@@ -73,7 +73,7 @@ internal fun ProfilePickerAfterRow(modifier: Modifier = Modifier) {
 
     SettingsActionRow(
         title = stringResource(R.string.profile_idle_title),
-        subtitle = stringResource(R.string.profile_idle_subtitle).let {
+        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.profile_idle_subtitle, R.string.profile_idle_subtitle_touch)).let {
             if (com.nuvio.tv.mobile.keyHintsShown) it
             else stringResource(R.string.touch_profile_idle_sub) + " " + com.nuvio.tv.mobile.afterFirstSentence(it)
         },

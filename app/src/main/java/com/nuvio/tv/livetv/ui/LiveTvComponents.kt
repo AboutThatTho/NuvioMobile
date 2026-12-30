@@ -230,10 +230,10 @@ internal fun ReadableDescription(
                 color = color,
                 fontSize = size,
                 lineHeight = lineHeight,
-                modifier = Modifier.verticalScroll(scroll, enabled = false)
+                modifier = Modifier.verticalScroll(scroll, enabled = !com.nuvio.tv.mobile.keyHintsShown) // A finger scrolls it on a phone
             )
         }
-        if (scroll.maxValue > 0) {
+        if (scroll.maxValue > 0 && com.nuvio.tv.mobile.keyHintsShown) {
             val atTop = scroll.value <= 0
             val atEnd = scroll.value >= scroll.maxValue
             val hint = when {

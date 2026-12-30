@@ -956,7 +956,7 @@ internal fun LiveTvSettingsContent(
                     )
                     SettingsToggleRow(
                         context.getString(R.string.home_live_rows),
-                        context.getString(R.string.home_live_rows_hint),
+                        context.getString(com.nuvio.tv.mobile.touchHint(R.string.home_live_rows_hint, R.string.home_live_rows_hint_touch)),
                         s.previewHomeChannels,
                         { update { it.copy(previewHomeChannels = !it.previewHomeChannels) } }
                     )
@@ -987,8 +987,8 @@ internal fun LiveTvSettingsContent(
                         { update { it.copy(simpleLiveTv = !it.simpleLiveTv) } }
                     )
                     SettingsToggleRow(
-                        context.getString(R.string.iptv_settings_ok_opens_full_screen),
-                        context.getString(R.string.iptv_settings_ok_on_a_show_goes_straight_to_full),
+                        context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_opens_full_screen, R.string.iptv_settings_tap_opens_full_screen)),
+                        context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_on_a_show_goes_straight_to_full, R.string.iptv_settings_tap_goes_straight_to_full)),
                         s.openFullscreenOnSelect,
                         { update { it.copy(openFullscreenOnSelect = !it.openFullscreenOnSelect) } }
                     )
@@ -998,7 +998,7 @@ internal fun LiveTvSettingsContent(
                         s.browseByChannelName,
                         { update { it.copy(browseByChannelName = !it.browseByChannelName) } }
                     )
-                    SettingsToggleRow(
+                    if (com.nuvio.tv.mobile.keyHintsShown) SettingsToggleRow(
                         context.getString(R.string.iptv_settings_groups_on_hold_left),
                         context.getString(R.string.iptv_settings_groups_on_hold_left_hint),
                         s.groupsOnHoldLeft,
@@ -1013,7 +1013,7 @@ internal fun LiveTvSettingsContent(
                     // Shown either way: it also covers the Backups lists and the Multiview picker.
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_overlay_keep_list_open_when_changing_channel),
-                        context.getString(R.string.iptv_settings_ok_on_another_channel_switches_to_it_and),
+                        context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_on_another_channel_switches_to_it_and, R.string.iptv_settings_tap_keeps_list_open)),
                         s.overlayKeepOpen,
                         { update { it.copy(overlayKeepOpen = !it.overlayKeepOpen) } }
                     )
@@ -1076,7 +1076,7 @@ internal fun LiveTvSettingsContent(
                     )
                     SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_info_bar_stays_for),
-                        subtitle = context.getString(R.string.iptv_settings_how_long_the_show_info_stays_on_screen),
+                        subtitle = context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_how_long_the_show_info_stays_on_screen, R.string.iptv_settings_show_info_stays_touch)),
                         value = context.getString(R.string.iptv_settings_1_s_seconds, s.infoBannerSeconds),
                         onClick = { dialog = LiveDialog.BannerTime }
                     )
@@ -1361,7 +1361,7 @@ internal fun LiveTvSettingsContent(
                     SubHeading(context.getString(R.string.iptv_settings_row_inside_nuvio_s_home_page))
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_live_tv_row_on_the_home_screen),
-                        context.getString(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row),
+                        com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row)),
                         homeRowOn,
                         {
                             update { st ->
@@ -1402,8 +1402,8 @@ internal fun LiveTvSettingsContent(
                             { update { it.copy(homeRowHidePlaceholders = !it.homeRowHidePlaceholders) } }
                         )
                         SettingsToggleRow(
-                            context.getString(R.string.iptv_settings_ok_opens_the_guide),
-                            context.getString(R.string.iptv_settings_off_ok_plays_the_channel_full_screen_on),
+                            context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_opens_the_guide, R.string.iptv_settings_tap_opens_the_guide)),
+                            context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_off_ok_plays_the_channel_full_screen_on, R.string.iptv_settings_tap_opens_the_guide_sub)),
                             s.homeRowOpensGuide,
                             { update { it.copy(homeRowOpensGuide = !it.homeRowOpensGuide) } }
                         )
@@ -1440,7 +1440,7 @@ internal fun LiveTvSettingsContent(
                     )
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_preview_channels_behind_search),
-                        context.getString(R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the),
+                        context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the, R.string.iptv_settings_tap_plays_behind_search)),
                         s.searchPreview,
                         { update { it.copy(searchPreview = !it.searchPreview) } }
                     )
@@ -1629,7 +1629,7 @@ internal fun LiveTvSettingsContent(
                         title = context.getString(R.string.iptv_settings_save_recordings_to),
                         subtitle = if (chosen == null && s.recordingStorage.isNotEmpty())
                             context.getString(R.string.iptv_settings_the_chosen_drive_isn_t_plugged_in_recordings)
-                        else context.getString(R.string.iptv_settings_where_new_recordings_go_to_move_ones_already),
+                        else com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_settings_where_new_recordings_go_to_move_ones_already)),
                         value = chosen?.label ?: context.getString(R.string.iptv_settings_this_device),
                         onClick = { pickingDrive = true }
                     )

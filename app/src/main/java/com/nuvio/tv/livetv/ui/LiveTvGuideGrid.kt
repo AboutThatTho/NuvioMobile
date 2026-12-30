@@ -333,7 +333,7 @@ internal fun GuideHeader(
                 Box(Modifier.fillMaxSize().onGloballyPositioned { onPreviewBounds(it.boundsInRoot()) })
                 androidx.compose.runtime.DisposableEffect(Unit) { onDispose { onPreviewBounds(null) } }
                 val overlay = when {
-                    playingKey == null -> stringResource(R.string.iptv_gx_press_ok_preview)
+                    playingKey == null -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_gx_press_ok_preview, R.string.iptv_gx_tap_preview))
                     playbackError != null -> null // shown with its reason below
                     playbackBuffering -> stringResource(R.string.iptv_gx_loading)
                     else -> null

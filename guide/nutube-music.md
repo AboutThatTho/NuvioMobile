@@ -53,7 +53,7 @@ YouTube is handled by **MediaServiceCore**, the engine behind SmartTube, vendore
 
 ## Music
 
-Music has its own page in the side menu, with top tabs, an Up Next list and plain Back navigation for the remote.
+Music has its own page in the side menu, with top tabs, a queue and plain Back navigation for the remote.
 
 - **Ad-free** listening.
 - **YouTube Music:** sign in for your playlists, liked songs and a personalised home. Likes sync across your devices.

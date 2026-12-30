@@ -45,7 +45,7 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SHARING, SharingSections.PROFILES, string(R.string.sharing_section_profiles)) {
         row(R.string.profile_manage_button, R.string.sharing_manage_profiles_summary)
         row(R.string.sharing_copy_title, R.string.sharing_copy_row_summary)
-        row(R.string.profile_idle_title, R.string.profile_idle_subtitle)
+        row(R.string.profile_idle_title, com.nuvio.tv.mobile.touchHint(R.string.profile_idle_subtitle, R.string.profile_idle_subtitle_touch))
         row(R.string.profile_standby_title, R.string.profile_standby_subtitle)
     }
     group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
@@ -142,13 +142,13 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_play_last_channel_in_the_preview, R.string.iptv_settings_opening_live_tv_starts_the_channel_you_watched)
         row(R.string.iptv_settings_start_in_full_screen, R.string.iptv_settings_the_first_time_you_open_live_tv_after)
         row(R.string.home_live_keep, R.string.home_live_keep_hint)
-        row(R.string.home_live_rows, R.string.home_live_rows_hint)
+        row(R.string.home_live_rows, com.nuvio.tv.mobile.touchHint(R.string.home_live_rows_hint, R.string.home_live_rows_hint_touch))
         row(R.string.home_live_mute, R.string.home_live_mute_hint)
         row(R.string.home_live_timeout, R.string.home_live_timeout_hint)
         row(R.string.iptv_settings_simple_live_tv, R.string.iptv_settings_simple_live_tv_description)
-        row(R.string.iptv_settings_ok_opens_full_screen, R.string.iptv_settings_ok_on_a_show_goes_straight_to_full)
+        row(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_opens_full_screen, R.string.iptv_settings_tap_opens_full_screen), com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_on_a_show_goes_straight_to_full, R.string.iptv_settings_tap_goes_straight_to_full))
         row(R.string.iptv_settings_land_on_channel_names_like_a_cable_box, R.string.iptv_settings_picking_a_group_lands_on_the_channel_names)
-        row(R.string.iptv_settings_groups_on_hold_left, R.string.iptv_settings_groups_on_hold_left_hint)
+        if (com.nuvio.tv.mobile.keyHintsShown) row(R.string.iptv_settings_groups_on_hold_left, R.string.iptv_settings_groups_on_hold_left_hint)
         row(R.string.iptv_settings_overlay_mode, R.string.iptv_settings_left_while_watching_shows_channels_and_schedules_over)
         row(R.string.iptv_settings_channel_up_down_moves_within, R.string.iptv_settings_which_channels_up_and_down_or_ch_and)
         row(R.string.iptv_settings_channel_surfing_browse_before_switching, R.string.iptv_settings_up_down_and_ch_ch_show_what_s)
@@ -156,7 +156,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_quick_channels, R.string.iptv_settings_shortcuts_under_the_play_bar_press_ok_while)
         row(R.string.iptv_backup_order_title, R.string.iptv_backup_order_row_subtitle)
         row(R.string.iptv_settings_play_bar_background, R.string.iptv_settings_how_dark_the_play_bar_is_standard_or)
-        row(R.string.iptv_settings_info_bar_stays_for, R.string.iptv_settings_how_long_the_show_info_stays_on_screen)
+        row(R.string.iptv_settings_info_bar_stays_for, com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_how_long_the_show_info_stays_on_screen, R.string.iptv_settings_show_info_stays_touch))
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.PLAYBACK, "picture") {
         row(R.string.iptv_settings_show_clock, R.string.iptv_settings_a_clock_in_the_corner_while_you_watch)
@@ -182,7 +182,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_hide_channels_with_no_listings, R.string.iptv_settings_leaves_out_channels_showing_only_programming_or_no)
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "search_streams") {
-        row(R.string.iptv_settings_preview_channels_behind_search, R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the)
+        row(R.string.iptv_settings_preview_channels_behind_search, com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the, R.string.iptv_settings_tap_plays_behind_search))
         row(R.string.on_demand_first, R.string.on_demand_first_sub)
         row(R.string.iptv_settings_on_demand_in_streams, R.string.iptv_settings_your_provider_s_copy_offered_with_your_addon)
         row(R.string.iptv_settings_on_demand_tab_position, R.string.iptv_settings_where_its_tab_goes_in_the_stream_list)

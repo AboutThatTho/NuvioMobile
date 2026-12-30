@@ -1333,8 +1333,8 @@ fun LiveTvPlayerScreen(
         // A problem: what's happening, and why underneath (wrapped, so it isn't cut off).
         playback.error?.let { reason ->
             PlayerStatusMessage(
-                title = if (playingRecording) stringResource(R.string.iptv_pl_rec_play_failed)
-                    else if (playback.reconnectAttempt > 8) stringResource(R.string.iptv_pl_stream_unavailable)
+                title = if (playingRecording) stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_pl_rec_play_failed, R.string.iptv_pl_rec_play_failed_touch))
+                    else if (playback.reconnectAttempt > 8) stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_pl_stream_unavailable, R.string.iptv_pl_stream_unavailable_touch))
                     else stringResource(R.string.iptv_pl_reconnecting_attempt, playback.reconnectAttempt),
                 detail = reason,
                 modifier = Modifier.align(Alignment.Center).mobileTap(onClick = { viewModel.playback.retry() }) // Phone: tap to try again

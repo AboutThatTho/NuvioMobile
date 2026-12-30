@@ -110,7 +110,7 @@ fun CatalogOrderScreen(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
         SettingsActionRow(
             title = stringResource(R.string.settings_home_live_row),
-            subtitle = stringResource(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row),
+            subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row)),
             value = stringResource(if (liveRowShown) R.string.launcher_settings_on else R.string.launcher_settings_off),
             leadingIcon = Icons.Default.LiveTv,
             onClick = { editingLiveRow = true }
@@ -425,12 +425,12 @@ private fun CatalogOrderCard(
                         )
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS -> stringResource(R.string.home_rows_pick_downloads_hint)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_pick_recordings_hint)
-                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_NUTUBE -> stringResource(
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_NUTUBE -> com.nuvio.tv.mobile.touchDescription(stringResource(
                             com.nuvio.tv.livetv.home.NuTubeHomeRows.hintRes(live?.source.orEmpty())
-                        )
-                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> stringResource(
+                        ))
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> com.nuvio.tv.mobile.touchDescription(stringResource(
                             com.nuvio.tv.livetv.home.MusicHomeFeed.hintRes(live?.source.orEmpty())
-                        )
+                        ))
                         else -> item.addonName
                     }
                     // Beside a long description there is no room for "Disabled on Home": it goes on its own line.

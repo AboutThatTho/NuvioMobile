@@ -328,7 +328,7 @@ internal fun ProfilePinOverlay(
             !resolvedErrorMessage.isNullOrEmpty() -> resolvedErrorMessage
             isWorking && isSingleEntryMode -> stringResource(R.string.profile_pin_verifying)
             isWorking -> stringResource(R.string.action_saving)
-            state is ProfilePinOverlayState.Unlock -> stringResource(R.string.profile_pin_overlay_unlock_support)
+            state is ProfilePinOverlayState.Unlock -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.profile_pin_overlay_unlock_support, R.string.profile_pin_overlay_unlock_support_touch))
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_support)

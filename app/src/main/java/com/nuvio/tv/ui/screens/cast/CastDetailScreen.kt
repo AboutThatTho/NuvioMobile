@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.cast
 
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.ui.graphics.graphicsLayer
@@ -20,6 +22,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -79,8 +82,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -94,6 +95,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PersonDetail
 import com.nuvio.tv.ui.components.GridContentCard
+import com.nuvio.tv.ui.components.NuvioMessage
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.rememberShimmerBrush
@@ -132,6 +134,8 @@ fun CastDetailScreen(
         }
     }
 
+    val touch = rememberIsPhoneDevice() || rememberIsMobileView()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -143,7 +147,9 @@ fun CastDetailScreen(
         ) { state ->
             when (state) {
                 is CastDetailUiState.Loading -> {
-                    CastDetailSkeleton(personName = viewModel.personName)
+                    if (touch) CastDetailBackdrop {
+                        CastDetailTouch(viewModel.personName, null, false, {}, com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle(), rememberShimmerBrush(), {}, {}, { false })
+                    } else CastDetailSkeleton(personName = viewModel.personName)
                 }
                 is CastDetailUiState.Error -> {
                     CastDetailError(
@@ -152,17 +158,30 @@ fun CastDetailScreen(
                     )
                 }
                 is CastDetailUiState.Success -> {
-                    CastDetailContent(
+                    val isItemWatched: (MetaPreview) -> Boolean = { item ->
+                        if (item.apiType == "movie") item.id in watchedMovieIds else item.id in watchedSeriesIds
+                    }
+                    val corner = viewModel.posterCardCornerRadiusDp.collectAsState().value
+                    if (touch) CastDetailBackdrop {
+                        CastDetailTouch(
+                            name = state.personDetail.name,
+                            person = state.personDetail,
+                            storyOpen = isBiographyExpanded,
+                            onStoryOpen = { isBiographyExpanded = it },
+                            posterStyle = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle().copy(cornerRadius = corner.dp),
+                            shimmer = rememberShimmerBrush(),
+                            onItemClick = { onNavigateToDetail(it.id, it.apiType, null) },
+                            onItemLongPress = { viewModel.posterOptions.show(it, null) },
+                            isItemWatched = isItemWatched
+                        )
+                    } else CastDetailContent(
                         person = state.personDetail,
                         isBiographyExpanded = isBiographyExpanded,
                         onBiographyExpandedChange = { isBiographyExpanded = it },
                         onNavigateToDetail = onNavigateToDetail,
                         posterOptions = viewModel.posterOptions,
-                        posterCardCornerRadiusDp = viewModel.posterCardCornerRadiusDp.collectAsState().value,
-                        isItemWatched = { item ->
-                            if (item.apiType == "movie") item.id in watchedMovieIds
-                            else item.id in watchedSeriesIds
-                        }
+                        posterCardCornerRadiusDp = corner,
+                        isItemWatched = isItemWatched
                     )
                 }
             }
@@ -190,21 +209,8 @@ private fun CastDetailContent(
     posterCardCornerRadiusDp: Int = 12,
     isItemWatched: (MetaPreview) -> Boolean = { false }
 ) {
-    val backgroundColor = NuvioTheme.colors.Background
-    val accentColor = NuvioTheme.colors.Secondary
-
-    val allCredits = remember(person.movieCredits, person.tvCredits) {
-        (person.movieCredits + person.tvCredits)
-            .distinctBy { it.id }
-            .sortedByDescending { releaseYearSortKey(it.releaseInfo) }
-    }
-    val movieCredits = remember(person.movieCredits) {
-        person.movieCredits.sortedByDescending { releaseYearSortKey(it.releaseInfo) }
-    }
-    val seriesCredits = remember(person.tvCredits) {
-        person.tvCredits.sortedByDescending { releaseYearSortKey(it.releaseInfo) }
-    }
-    val showFilmographyFilter = movieCredits.isNotEmpty() && seriesCredits.isNotEmpty()
+    val credits = remember(person) { PersonCredits(person) }
+    val showFilmographyFilter = credits.filters
     var filmographyFilter by rememberSaveable(person.tmdbId) { mutableStateOf(FilmographyFilter.ALL) }
     val filterTabFocusRequesters = remember { FilmographyFilter.entries.associateWith { FocusRequester() } }
     // Posters sit under the portrait, so geometric focus search would skip the tabs on D-pad up.
@@ -213,12 +219,7 @@ private fun CastDetailContent(
     } else {
         FocusRequester.Default
     }
-    val visibleCredits = when {
-        !showFilmographyFilter -> allCredits
-        filmographyFilter == FilmographyFilter.MOVIES -> movieCredits
-        filmographyFilter == FilmographyFilter.SERIES -> seriesCredits
-        else -> allCredits
-    }
+    val visibleCredits = credits.of(filmographyFilter)
     // Initial focus goes to the first poster once per screen visit, not on every filter change.
     val hasRequestedInitialFocus = remember { mutableStateOf(false) }
 
@@ -244,29 +245,7 @@ private fun CastDetailContent(
         }
     }
 
-        Box(modifier = Modifier.fillMaxSize().background(backgroundColor)) {
-        // Left accent gradient overlay
-        val accentGradient = remember(accentColor, backgroundColor) {
-            Brush.horizontalGradient(
-                colorStops = arrayOf(
-                    0.0f to accentColor.copy(alpha = 0.26f),
-                    0.12f to accentColor.copy(alpha = 0.18f),
-                    0.28f to accentColor.copy(alpha = 0.10f),
-                    0.45f to accentColor.copy(alpha = 0.04f),
-                    0.60f to Color.Transparent
-                )
-            )
-        }
-        // Accent goes on top of the plain background to provide the Cast theme coloring
-        // (mirrored in RTL so the accent stays on the start side, like the content)
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .behindStatusBar()
-                .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
-                .background(accentGradient)
-        )
-
+    CastDetailBackdrop {
         // Main content
         AnimatedVisibility(
             visible = true,
@@ -288,7 +267,7 @@ private fun CastDetailContent(
                 )
 
                 AnimatedVisibility(
-                    visible = allCredits.isNotEmpty() && !isBiographyExpanded,
+                    visible = credits.all.isNotEmpty() && !isBiographyExpanded,
                     enter = fadeIn() +
                         expandVertically(expandFrom = Alignment.Top) +
                         slideInVertically(initialOffsetY = { it / 2 }),
@@ -334,6 +313,75 @@ private fun CastDetailContent(
                 }
             }
         }
+    }
+}
+
+/** The page's plain background with the theme's accent fading in from the start side. */
+@Composable
+private fun CastDetailBackdrop(content: @Composable BoxScope.() -> Unit) {
+    val backgroundColor = NuvioTheme.colors.Background
+    val accentColor = NuvioTheme.colors.Secondary
+    Box(modifier = Modifier.fillMaxSize().background(backgroundColor)) {
+        // Left accent gradient overlay
+        val accentGradient = remember(accentColor, backgroundColor) {
+            Brush.horizontalGradient(
+                colorStops = arrayOf(
+                    0.0f to accentColor.copy(alpha = 0.26f),
+                    0.12f to accentColor.copy(alpha = 0.18f),
+                    0.28f to accentColor.copy(alpha = 0.10f),
+                    0.45f to accentColor.copy(alpha = 0.04f),
+                    0.60f to Color.Transparent
+                )
+            )
+        }
+        // Accent goes on top of the plain background to provide the Cast theme coloring
+        // (mirrored in RTL so the accent stays on the start side, like the content)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .behindStatusBar()
+                .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
+                .background(accentGradient)
+        )
+        content()
+    }
+}
+
+/** A person's films and shows, newest first. [filters]: there are both, so the tabs can pick. */
+internal class PersonCredits(person: PersonDetail) {
+    private val movies = person.movieCredits.sortedByDescending { releaseYearSortKey(it.releaseInfo) }
+    private val series = person.tvCredits.sortedByDescending { releaseYearSortKey(it.releaseInfo) }
+    val all = (person.movieCredits + person.tvCredits).distinctBy { it.id }.sortedByDescending { releaseYearSortKey(it.releaseInfo) }
+    val filters = movies.isNotEmpty() && series.isNotEmpty()
+
+    fun of(filter: FilmographyFilter): List<MetaPreview> = when {
+        !filters -> all
+        filter == FilmographyFilter.MOVIES -> movies
+        filter == FilmographyFilter.SERIES -> series
+        else -> all
+    }
+}
+
+/** When and where a person was born (and died), a line each. */
+@Composable
+internal fun personFacts(person: PersonDetail): List<String> {
+    val strBorn = stringResource(R.string.cast_detail_born)
+    val strBornDied = stringResource(R.string.cast_detail_born_died)
+    val strAge = stringResource(R.string.cast_detail_age)
+    return buildList {
+        person.birthday?.let { bday ->
+            val age = calculateAge(bday, person.deathday)
+            val ageStr = if (age != null) " (${strAge.format(age)})" else ""
+            val bdayDisplay = formatDateForDisplay(bday) ?: bday
+            val deathDisplay = person.deathday?.let { formatDateForDisplay(it) ?: it }
+            val line = if (deathDisplay != null) {
+                strBornDied.format(bdayDisplay, deathDisplay) + ageStr
+            } else {
+                strBorn.format(bdayDisplay) + ageStr
+            }
+            add(line)
+        }
+        person.placeOfBirth?.let { add(it) }
     }
 }
 
@@ -495,24 +543,7 @@ private fun HeroSection(
             Spacer(modifier = Modifier.height(10.dp))
 
             // Personal Info Row
-            val strBorn = stringResource(R.string.cast_detail_born)
-            val strBornDied = stringResource(R.string.cast_detail_born_died)
-            val strAge = stringResource(R.string.cast_detail_age)
-            val infoItems = buildList {
-                person.birthday?.let { bday ->
-                    val age = calculateAge(bday, person.deathday)
-                    val ageStr = if (age != null) " (${strAge.format(age)})" else ""
-                    val bdayDisplay = formatDateForDisplay(bday) ?: bday
-                    val deathDisplay = person.deathday?.let { formatDateForDisplay(it) ?: it }
-                    val line = if (deathDisplay != null) {
-                        strBornDied.format(bdayDisplay, deathDisplay) + ageStr
-                    } else {
-                        strBorn.format(bdayDisplay) + ageStr
-                    }
-                    add(line)
-                }
-                person.placeOfBirth?.let { add(it) }
-            }
+            val infoItems = personFacts(person)
             if (infoItems.isNotEmpty()) {
                 infoItems.forEach { info ->
                     Text(
@@ -612,7 +643,9 @@ private fun SectionHeader(
     }
 }
 
-private enum class FilmographyFilter { ALL, MOVIES, SERIES }
+internal enum class FilmographyFilter(@androidx.annotation.StringRes val title: Int) {
+    ALL(R.string.cast_detail_filter_all), MOVIES(R.string.type_movies), SERIES(R.string.type_series_plural)
+}
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
@@ -634,11 +667,7 @@ private fun FilmographyFilterTabs(
                 modifier = Modifier.focusRequester(tabFocusRequesters.getValue(filter))
             ) {
                 Text(
-                    text = when (filter) {
-                        FilmographyFilter.ALL -> stringResource(R.string.cast_detail_filter_all)
-                        FilmographyFilter.MOVIES -> stringResource(R.string.type_movies)
-                        FilmographyFilter.SERIES -> stringResource(R.string.type_series_plural)
-                    },
+                    text = stringResource(filter.title),
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(
                         horizontal = NuvioTheme.spacing.lg,
@@ -742,31 +771,9 @@ private fun FilmographyRow(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun CastDetailSkeleton(personName: String) {
-    val backgroundColor = NuvioTheme.colors.Background
-    val accentColor = NuvioTheme.colors.Secondary
     val shimmerBrush = rememberShimmerBrush()
 
-    Box(modifier = Modifier.fillMaxSize().background(backgroundColor)) {
-        val accentGradient = remember(accentColor, backgroundColor) {
-            Brush.horizontalGradient(
-                colorStops = arrayOf(
-                    0.0f to accentColor.copy(alpha = 0.26f),
-                    0.12f to accentColor.copy(alpha = 0.18f),
-                    0.28f to accentColor.copy(alpha = 0.10f),
-                    0.45f to accentColor.copy(alpha = 0.04f),
-                    0.60f to Color.Transparent
-                )
-            )
-        }
-        // Accent gradient provides skeleton color depth
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .behindStatusBar()
-                .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
-                .background(accentGradient)
-        )
-
+    CastDetailBackdrop {
         Column(modifier = Modifier.fillMaxSize()) {
             // Hero skeleton
             Row(
@@ -884,44 +891,19 @@ private fun CastDetailError(
     message: String,
     onRetry: () -> Unit
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(NuvioTheme.colors.Background),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = stringResource(R.string.cast_detail_error),
-                style = MaterialTheme.typography.titleLarge,
-                color = NuvioTheme.colors.TextPrimary
-            )
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextSecondary
-            )
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
-            val retryFocus = remember { androidx.compose.ui.focus.FocusRequester() }
-            LaunchedEffect(Unit) {
-                androidx.compose.runtime.withFrameNanos { }
-                retryFocus.tryRequestFocus()
-            }
-            Button(
-                onClick = onRetry,
-                modifier = Modifier.focusRequester(retryFocus),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.Secondary,
-                    contentColor = NuvioTheme.colors.OnSecondary,
-                    focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                    focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-                )
-            ) {
-                Text(stringResource(R.string.cast_detail_retry))
-            }
-        }
+    val retryFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        androidx.compose.runtime.withFrameNanos { }
+        retryFocus.tryRequestFocus()
     }
+    NuvioMessage(
+        title = stringResource(R.string.cast_detail_error),
+        text = message,
+        modifier = Modifier.fillMaxSize().padding(NuvioTheme.spacing.xl),
+        action = stringResource(R.string.cast_detail_retry),
+        actionFocus = retryFocus,
+        onAction = onRetry
+    )
 }
 
 // ─── Utility ───

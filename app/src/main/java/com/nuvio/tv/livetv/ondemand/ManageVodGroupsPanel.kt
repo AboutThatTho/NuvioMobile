@@ -341,7 +341,7 @@ internal fun ManageVodGroupsPanel(
                         }
                         item(key = "tidy_hidden_title") { SectionTitle(stringResource(R.string.iptv_od_tidy_hidden)) }
                         if (hidden.isEmpty()) item(key = "tidy_hidden_none") {
-                            LiveText(stringResource(R.string.iptv_od_tidy_hidden_none), size = LiveType.Body, color = colors.TextTertiary,
+                            LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_od_tidy_hidden_none, R.string.iptv_od_tidy_hidden_none_touch)), size = LiveType.Body, color = colors.TextTertiary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                         }
                         itemsIndexed(hidden, key = { _, h -> "hidden_" + h.id }) { i, h ->

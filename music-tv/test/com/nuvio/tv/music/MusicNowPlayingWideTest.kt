@@ -5,7 +5,10 @@ import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ArtistPage
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.platform.LocalWindowInfo
 import android.util.LruCache
@@ -253,7 +256,7 @@ class MusicNowPlayingWideTest {
         screen.picture(compose, "tv clean view")
         compose.onNodeWithContentDescription("Seek bar").assertIsFocused()
         listOf("Pause", "Like", "Clean View").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
-        listOf("Lyrics", "Up Next").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
+        listOf("Lyrics", "Queue").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText(long).assertExists()
         compose.onNodeWithText("Justice", substring = true).assertExists()
         compose.assertNothingCutOff { settle() }
@@ -326,15 +329,86 @@ class MusicNowPlayingWideTest {
         screen.picture(compose, "tablet clean view")
     }
 
-    @Test fun `on a TV, Up Next`() {
+    /** Holds the remote's OK until the menu of a hold would open, and lets go. */
+    private fun holdOk() {
+        val lit = compose.onNode(isFocused())
+        lit.performKeyInput { keyDown(Key.DirectionCenter) }
+        repeat(10) { compose.mainClock.advanceTimeBy(100); Thread.sleep(5); compose.waitForIdle() }
+        compose.onNode(isFocused()).performKeyInput { keyUp(Key.DirectionCenter) }
+        settle()
+    }
+
+    private fun waiting() = MusicPlayer.state.value.upNext.map { it.videoId }
+
+    @Test fun `holding OK on a song in the queue takes it out, and the highlight goes to the next one`() {
         asTelevision()
-        open(song(3))
-        compose.onNodeWithText("Up Next").performSemanticsAction(SemanticsActions.OnClick)
+        open(song(1))
+        compose.onNodeWithText("Queue").performSemanticsAction(SemanticsActions.OnClick)
         settle()
         light("Pause")
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionUp, "Let It Happen 4")
-        screen.picture(compose, "tv up next")
+        holdOk()
+        assertEquals((5..14).map { "v$it" }, waiting())
+        assertEquals("The song that plays goes on", "v1", MusicPlayer.state.value.song?.videoId)
+        compose.onNode(isFocused()).assert(hasText("Let It Happen 5"))
+        screen.picture(compose, "tv queue removed")
+        repeat(9) { holdOk() }
+        assertEquals(listOf("v14"), waiting())
+        holdOk()
+        assertTrue(waiting().isEmpty())
+        compose.onNode(isFocused()).assert(hasText("Add Songs"))
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `Add Songs under the queue has similar songs and a search, in the same place`() {
+        asTelevision()
+        mockkObject(MusicPlayer)
+        coEvery { MusicPlayer.similarTo(any()) } returns Result.success((20..27).map(::song))
+        open(song(1))
+        compose.onNodeWithText("Queue").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        val add = place("Add Songs")
+        assertTrue("Add Songs is over the seek bar", add.bottom <= compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot().top)
+        light("Pause")
+        go(Key.DirectionUp, "Seek bar")
+        repeat(12) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionDown) }; settle() }
+        compose.onNodeWithText("Add Songs").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        screen.picture(compose, "tv queue add songs button")
+        compose.onNodeWithText("Add Songs").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        screen.picture(compose, "tv add songs")
+        go(Key.DirectionDown, "Let It Happen 20")
+        compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertEquals("v20", waiting().last())
+        screen.picture(compose, "tv add songs added")
+        compose.onNode(isFocused()).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertEquals("v14", waiting().last())
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `a song without lyrics opens on the queue, and has no Clean View`() {
+        asTelevision()
+        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(emptyList(), done = true))
+        open(song(1))
+        screen.picture(compose, "tv no lyrics")
+        compose.onNodeWithText("Let It Happen 4").assertExists()
+        compose.onNodeWithContentDescription("Clean View").assertIsNotEnabled()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `on a TV, the queue`() {
+        asTelevision()
+        open(song(3))
+        compose.onNodeWithText("Queue").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        light("Pause")
+        go(Key.DirectionUp, "Seek bar")
+        go(Key.DirectionUp, "Let It Happen 4")
+        screen.picture(compose, "tv queue")
         compose.assertNothingCutOff { settle() }
         compose.onNodeWithText("Info").performSemanticsAction(SemanticsActions.OnClick)
         settle()
@@ -389,7 +463,7 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(1))
         light("Pause")
-        listOf("Previous", "Next", "Like", "Playlist", "Shuffle", "Repeat", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
+        listOf("Previous", "Next", "Like", "Playlist", "Shuffle", "Repeat", "Similar", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionDown, "Pause")
         go(Key.DirectionLeft, "Pause")
@@ -402,7 +476,7 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionRight, "Lyrics: LRCLIB")
         go(Key.DirectionDown, "Seek bar")
         repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionUp) }; settle() }
-        listOf("Up Next", "Info").forEach { go(Key.DirectionRight, it) }
+        listOf("Queue", "Info").forEach { go(Key.DirectionRight, it) }
         go(Key.DirectionDown, "Lyrics: LRCLIB")
         go(Key.DirectionUp, "Lyrics")
         go(Key.DirectionLeft, "Tame Impala")

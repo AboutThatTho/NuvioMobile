@@ -342,7 +342,7 @@ fun SynopsisOverlay(
                     )
                 }
 
-                Text(
+                if (com.nuvio.tv.mobile.keyHintsShown) Text(
                     text = stringResource(R.string.hero_synopsis_dismiss_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.62f)

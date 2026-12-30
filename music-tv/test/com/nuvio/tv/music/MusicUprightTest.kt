@@ -221,14 +221,14 @@ open class MusicUprightTest {
         look("error")
     }
 
-    @Test fun `lyrics, Up Next and Info take the artwork's place`() {
+    @Test fun `lyrics, the queue and Info take the artwork's place`() {
         playing(song(1))
         nowPlaying()
         tap("Lyrics")
         look("lyrics")
-        tap("Up Next")
+        tap("Queue")
         look("up next")
-        tap("Up Next")
+        tap("Queue")
         assertEquals(0, compose.onAllNodesWithText("Justice, Tame Impala, SZA, and a Whole Orchestra").fetchSemanticsNodes().size)
     }
 

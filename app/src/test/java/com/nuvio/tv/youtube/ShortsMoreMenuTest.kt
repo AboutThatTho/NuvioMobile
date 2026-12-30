@@ -31,7 +31,7 @@ class ShortsMoreMenuTest {
             ShortsMoreMenu(
                 title = "Little Blep Cat", downloaded = false, info = null, channelHidden = false, speed = 1.75f,
                 onSpeed = { picked += "speed" }, onDownload = if (download) ({ picked += "download" }) else null,
-                onPlaylists = { picked += "playlists" }, onDislike = {}, onDescription = {}, onHideChannel = {}, onDismiss = {},
+                onPlaylists = { picked += "playlists" }, onDislike = {}, onDescription = { picked += "description" }, onHideChannel = {}, onDismiss = {},
             )
         }
     }
@@ -42,6 +42,13 @@ class ShortsMoreMenuTest {
         row(R.string.nutube_label_dislike).assertIsDisplayed()
         row(R.string.nutube_download).assertIsDisplayed().performClick()
         assertEquals(listOf("download"), picked)
+    }
+
+    @Test fun `Description is in the menu, and opening the channel is not`() {
+        open(download = false)
+        row(R.string.nutube_open_channel).assertDoesNotExist()
+        row(R.string.iptv_bar_description).assertIsDisplayed().performClick()
+        assertEquals(listOf("description"), picked)
     }
 
     @Test fun `Playback Speed says the speed that is on`() {
